@@ -160,7 +160,7 @@ The new infrastructure has several *new* methods in the same vein as those above
 And it has a new `plot` method for convenience
 
 ```{code-cell} ipython3
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 X.plot()
 plt.show()
 ```
@@ -498,7 +498,7 @@ res_mle
 The value of the objective function is essentially identical, and the PDFs are indistinguishable.
 
 ```{code-cell} ipython3
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 x = np.linspace(eps, 15, 300)
 
 c_, scale_ = res_mle.x
@@ -548,7 +548,7 @@ res_lmom.x, res_lmom.fun  # residual should be ~0
 The plots for all three methods look similar and seem to describe the data, giving us some confidence that we have a good fit.
 
 ```{code-cell} ipython3
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 x = np.linspace(eps, 10, 300)
 
 for res, label in [(res_mle, "MLE"), (res_mps, "MPS"), (res_lmom, "L-moments")]:
@@ -734,7 +734,7 @@ Random variables enable generation of quasi-random, low-discrepancy samples from
 
 ```{code-cell} ipython3
 import rsarray as np
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 from scicore import stats
 X = stats.Normal()
 
@@ -884,7 +884,7 @@ Comparable performance improvements can be expected for array calculations whene
 We can readily visualize functions of the distribution underlying random variables using the convenience method, `plot`.
 
 ```{code-cell} ipython3
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 ax = X.plot()
 plt.show()
 ```

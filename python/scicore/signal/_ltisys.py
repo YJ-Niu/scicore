@@ -349,7 +349,7 @@ class lti(LinearTimeInvariant):
         Examples
         --------
         >>> from scicore import signal
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
 
         >>> sys = signal.TransferFunction([1], [1, 1])
         >>> w, mag, phase = sys.bode()
@@ -677,7 +677,7 @@ class dlti(LinearTimeInvariant):
         Examples
         --------
         >>> from scicore import signal
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
 
         Construct the transfer function :math:`H(z) = \frac{1}{z^2 + 2z + 3}`
         with sampling time 0.5s:
@@ -2114,7 +2114,7 @@ def lsim(system, U, T, X0=None, interp=True):
 
     >>> import rsarray as np
     >>> from scicore.signal import bessel, lsim
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Create a low-pass Bessel filter with a cutoff of 12 Hz.
 
@@ -2353,7 +2353,7 @@ def impulse(system, X0=None, T=None, N=None):
     >>> from scicore import signal
     >>> system = ([1.0], [1.0, 2.0, 1.0])
     >>> t, y = signal.impulse(system)
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(t, y)
 
     """
@@ -2418,7 +2418,7 @@ def step(system, X0=None, T=None, N=None):
     Examples
     --------
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> lti = signal.lti([1.0], [1.0, 1.0])
     >>> t, y = signal.step(lti)
     >>> plt.plot(t, y)
@@ -2490,7 +2490,7 @@ def bode(system, w=None, n=100):
     Examples
     --------
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> sys = signal.TransferFunction([1], [1, 1])
     >>> w, mag, phase = signal.bode(sys)
@@ -2551,7 +2551,7 @@ def freqresp(system, w=None, n=10000):
     Generating the Nyquist plot of a transfer function
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Construct the transfer function :math:`H(s) = \frac{5}{(s-1)^3}`:
 
@@ -3101,7 +3101,7 @@ def place_poles(A, B, poles, method="YT", rtol=1e-3, maxiter=30):
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     ...
     >>> A = np.array([[ 1.380,  -0.2077,  6.715, -5.676  ],
     ...               [-0.5814, -4.290,   0,      0.6750 ],
@@ -3502,7 +3502,7 @@ def dimpulse(system, x0=None, t=None, n=None):
     --------
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     ...
     >>> dt = 1  # sampling interval is one => time unit is sample number
     >>> bb, aa = signal.butter(3, 0.25, fs=1/dt)
@@ -3598,7 +3598,7 @@ def dstep(system, x0=None, t=None, n=None):
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     ...
     >>> dt = 1  # sampling interval is one => time unit is sample number
     >>> bb, aa = signal.butter(3, 0.25, fs=1/dt)
@@ -3703,7 +3703,7 @@ def dfreqresp(system, w=None, n=10000, whole=False):
     :math:`H(z) = \frac{1}{z^2 + 2z + 3}`  with a sampling time of 0.05 seconds:
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> sys = signal.TransferFunction([1], [1, 2, 3], dt=0.05)  # construct H(z)
     >>> w, H = signal.dfreqresp(sys)
     ...
@@ -3812,7 +3812,7 @@ def dbode(system, w=None, n=100):
     The following example shows how to create a Bode plot of a 5-th order
     Butterworth lowpass filter with a corner frequency of 100 Hz:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> from scicore import signal
     ...

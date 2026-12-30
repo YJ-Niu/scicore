@@ -107,7 +107,7 @@ def geometric_slerp(
 
     >>> import rsarray as np
     >>> from scicore.spatial import geometric_slerp
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> ax = fig.add_subplot(111)
     >>> start = np.array([1, 0])

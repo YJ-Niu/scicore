@@ -703,7 +703,7 @@ def read(filename, mmap=False):
 
     Plot the waveform.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> time = np.linspace(0., length, data.shape[0])
     >>> plt.plot(time, data[:, 0], label="Left channel")

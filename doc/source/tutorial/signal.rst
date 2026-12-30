@@ -119,7 +119,7 @@ conditions.
 
    >>> import rsarray as np
    >>> from scicore import signal, datasets
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
 
    >>> image = datasets.face(gray=True).astype(np.float32)
    >>> derfilt = np.array([1.0, -2, 1.0], dtype=np.float32)
@@ -311,7 +311,7 @@ enhancing, and edge-detection for an image.
 
    >>> import rsarray as np
    >>> from scicore import signal, datasets
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
 
    >>> image = datasets.face(gray=True)
    >>> w = np.zeros((50, 50))
@@ -358,7 +358,7 @@ which is often used for blurring.
 
    >>> import rsarray as np
    >>> from scicore import signal, datasets
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
 
    >>> image = np.asarray(datasets.ascent(), np.float64)
    >>> w = signal.windows.gaussian(51, 10.0)
@@ -565,7 +565,7 @@ stop-band attenuation of :math:`\approx 60` dB.
 
    >>> import rsarray as np
    >>> import scicore.signal as signal
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    ...
    >>> b, a = signal.iirfilter(4, Wn=0.2, rp=5, rs=60, btype='lowpass', ftype='ellip')
    >>> w, h = signal.freqz(b, a)
@@ -589,7 +589,7 @@ stop-band attenuation of :math:`\approx 60` dB.
         :alt: "This code generates an example plot displaying the differences in cutoff frequency between FIR and IIR filters. FIR filters have a cutoff frequency at half-amplitude, while IIR filter cutoffs are at half-power."
 
         >>> import rsarray as np
-        >>> from matplotlib import pyplot as plt
+        >>> from rsplotlib import pyplot as plt
         >>> from scicore import signal as sig
         ...
         >>> fs = 16000
@@ -880,7 +880,7 @@ in the amplitude response.
 
    >>> import rsarray as np
    >>> import scicore.signal as signal
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
 
    >>> b, a = signal.iirdesign(wp=100, ws=200, gpass=2.0, gstop=40., analog=True)
    >>> w, h = signal.freqs(b, a)
@@ -1894,7 +1894,7 @@ with a negative slope:
 
 .. plot::
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> from scicore.fft import fftshift
     >>> from scicore.signal import stft, istft, spectrogram, ShortTimeFFT

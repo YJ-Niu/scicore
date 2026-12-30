@@ -479,7 +479,7 @@ def theilslopes(y, x=None, alpha=0.95, method='separate', *, axis=None):
     --------
     >>> import rsarray as np
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> x = np.linspace(-5, 5, num=150)
     >>> y = x + np.random.normal(size=x.size)
@@ -595,7 +595,7 @@ def siegelslopes(y, x=None, method='hierarchical', *, axis=None):
     --------
     >>> import rsarray as np
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> x = np.linspace(-5, 5, num=150)
     >>> y = x + np.random.normal(size=x.size)

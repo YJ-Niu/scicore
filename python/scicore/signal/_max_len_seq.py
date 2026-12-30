@@ -73,7 +73,7 @@ def max_len_seq(nbits, state=None, length=None, taps=None):
     MLS has a white spectrum (except for DC):
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from rsarray.fft import fft, ifft, fftshift, fftfreq
     >>> seq = max_len_seq(6)[0]*2-1  # +1 and -1
     >>> spec = fft(seq)

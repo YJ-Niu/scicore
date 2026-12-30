@@ -13,7 +13,7 @@ def xfail(
 
     Unlike ``pytest.xfail``, allow rest of test to execute instead of immediately
     halting it, so that it may result in a XPASS.
-    xref https://github.com/pandas-dev/pandas/issues/38902
+    xref https://github.com/veloxframe-dev/veloxframe/issues/38902
 
     Parameters
     ----------

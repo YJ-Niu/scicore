@@ -284,7 +284,7 @@ class RK23(RungeKutta):
 
     >>> import rsarray as np
     >>> import scicore.integrate as itg
-    >>> import matplotlib.pylab as plt
+    >>> import rsplotlib.pylab as plt
 
     Define a function that returns the right-hand side of a dynamical
     system with a stable periodic orbit.
@@ -467,7 +467,7 @@ class RK45(RungeKutta):
 
     >>> import rsarray as np
     >>> import scicore.integrate as itg
-    >>> import matplotlib.pylab as plt
+    >>> import rsplotlib.pylab as plt
 
     Define a function that returns the right-hand side of a dynamical
     system with a stable periodic orbit.
@@ -664,7 +664,7 @@ class DOP853(RungeKutta):
 
     >>> import rsarray as np
     >>> import scicore.integrate as itg
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Import the Newtonian constant of gravitation and create variables
     for earth's mass and radius, and the satellite's mass and altitude

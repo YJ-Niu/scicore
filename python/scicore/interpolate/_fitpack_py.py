@@ -150,7 +150,7 @@ def splprep(x, w=None, u=None, ub=None, ue=None, k=3, task=0, s=None, t=None,
     (ii) the parameterization, ``u``, is generated automatically.
     Now plot the result:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots()
     >>> ax.plot(x, y, 'ro')
     >>> ax.plot(new_points[0], new_points[1], 'r-')
@@ -293,7 +293,7 @@ def splrep(x, y, w=None, xb=None, xe=None, k=3, task=0, s=None, t=None,
     :ref:`in the tutorial <tutorial-interpolate_splXXX>`.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.interpolate import splev, splrep
     >>> x = np.linspace(0, 10, 10)
     >>> y = np.sin(x)
@@ -616,7 +616,7 @@ def spalde(x, tck):
     calling `splev` and `splder`.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.interpolate import BSpline, spalde, splder, splev
 
     >>> # Store characteristic parameters of a B-spline

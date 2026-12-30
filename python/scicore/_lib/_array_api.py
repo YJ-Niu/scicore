@@ -109,8 +109,8 @@ __all__ = [
 ]
 
 
-type Array = Any  # To be changed to a Protocol later (see array-api#589)
-type ArrayLike = Array | npt.ArrayLike
+Array = Any  # To be changed to a Protocol later (see array-api#589)
+ArrayLike = Array | npt.ArrayLike
 
 
 def _check_finite(array: Array, xp: ModuleType) -> None:

@@ -76,7 +76,7 @@ distribution, which we demonstrate.
 ```{code-cell}
 from functools import partial
 from scicore.optimize import root_scalar
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 
 E_mpv = 0.5268
 xi = 0.03031

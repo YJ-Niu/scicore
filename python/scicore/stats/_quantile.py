@@ -717,7 +717,7 @@ def estimated_cdf(x, y, *, method='linear',
     Estimate the cumulative distribution function at many points for each of two
     samples.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng(6110515095)
     >>> x = stats.Normal(mu=[-1, 1]).sample(10000)
     >>> y = np.linspace(-4, 4, 5000)[:, np.newaxis]

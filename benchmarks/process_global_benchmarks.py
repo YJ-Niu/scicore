@@ -1,10 +1,10 @@
 import json
-import pandas as pd
+import veloxframe as pd
 
 
 def process_global_benchmarks(f):
     """
-    Processes the global benchmarks results into pandas DataFrame.
+    Processes the global benchmarks results into veloxframe DataFrame.
 
     Parameters
     ----------

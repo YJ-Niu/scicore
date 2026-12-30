@@ -343,10 +343,10 @@ class Rotation:
     array([[-90.,   0.,   0.],
            [-45.,   0.,   0.]])
 
-    The following function can be used to plot rotations with Matplotlib by
+    The following function can be used to plot rotations with rsplotlib by
     showing how they transform the standard x, y, z coordinate axes:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> def plot_rotated_axes(ax, r, name=None, offset=(0, 0, 0), scale=1):
     ...     colors = ("#FF6666", "#005533", "#1199EE")  # Colorblind-safe RGB

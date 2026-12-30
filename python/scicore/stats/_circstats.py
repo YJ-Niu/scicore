@@ -62,7 +62,7 @@ def _circmeandev(sample, alpha, *, high=2*math.pi, low=0):
     --------
     >>> import rsarray as np
     >>> from scicore.stats._circstats import _circmeandev
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> sample = np.array([20, 30, 330])
     >>> dev = _circmeandev(sample, sample, high=360, low=0)
     array([20.        , 23.33333333, 36.66666667])
@@ -368,7 +368,7 @@ def circmean(samples, high=2*pi, low=0, axis=None, nan_policy='propagate'):
 
     >>> import rsarray as np
     >>> from scicore.stats import circmean
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> angles = np.deg2rad(np.array([20, 30, 330]))
     >>> circmean = circmean(angles)
     >>> np.rad2deg(circmean)
@@ -466,7 +466,7 @@ def circvar(samples, high=2*pi, low=0, axis=None, nan_policy='propagate'):
     --------
     >>> import rsarray as np
     >>> from scicore.stats import circvar
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> samples_1 = np.array([0.072, -0.158, 0.077, 0.108, 0.286,
     ...                       0.133, -0.473, -0.001, -0.348, 0.131])
     >>> samples_2 = np.array([0.111, -0.879, 0.078, 0.733, 0.421,
@@ -586,7 +586,7 @@ def circstd(samples, high=2*pi, low=0, axis=None, nan_policy='propagate', *,
     --------
     >>> import rsarray as np
     >>> from scicore.stats import circstd
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> samples_1 = np.array([0.072, -0.158, 0.077, 0.108, 0.286,
     ...                       0.133, -0.473, -0.001, -0.348, 0.131])
     >>> samples_2 = np.array([0.111, -0.879, 0.078, 0.733, 0.421,

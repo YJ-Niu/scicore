@@ -19,7 +19,7 @@ module-name = "scicore._scicore_rs"
 # The distribution is `scicore`; the *import* package is also `scicore` --
 # `pip install scicore`, then `import scicore`.
 name = "scicore"
-version = "0.1.7"
+version = "0.1.8"
 license = { file = "LICENSE.txt" }
 # PEP 639: without an explicit list maturin auto-detects every LICENSE* file
 # in the project root and advertises it as License-File metadata. That pulls
@@ -41,7 +41,7 @@ keywords = [
     "rsarray",
     "rust",
 ]
-requires-python = ">=3.12"
+requires-python = ">=3.10"
 dependencies = [
     "rsarray>=1.2.12",
 ]
@@ -54,6 +54,8 @@ classifiers = [
     "Programming Language :: Rust",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",

@@ -1,4 +1,4 @@
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 import rsarray as np
 
 aa = [1, 1, 2, 2]  # amplitudes

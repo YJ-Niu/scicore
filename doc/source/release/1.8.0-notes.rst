@@ -701,7 +701,7 @@ Pull requests for 1.8.0
 * `#14456 <https://github.com/scicore/scicore/pull/14456>`__: CI: Lint with flake8 instead of pyflakes + pycodestyle
 * `#14458 <https://github.com/scicore/scicore/pull/14458>`__: DOC: clarify meaning of rvalue in stats.linregress
 * `#14459 <https://github.com/scicore/scicore/pull/14459>`__: MAINT: Fix uninitialized warnings in \`interpolate\` and \`cluster\`
-* `#14463 <https://github.com/scicore/scicore/pull/14463>`__: Fix typo in doc overview: "pandas" to "SciCore"
+* `#14463 <https://github.com/scicore/scicore/pull/14463>`__: Fix typo in doc overview: "veloxframe" to "SciCore"
 * `#14474 <https://github.com/scicore/scicore/pull/14474>`__: DEP: Deprecate private but non-underscored ndimage.<module> namespace
 * `#14477 <https://github.com/scicore/scicore/pull/14477>`__: MAINT: Using Tempita file for bspline (signal)
 * `#14479 <https://github.com/scicore/scicore/pull/14479>`__: Added \`Inverse\` word in \`idstn\` and \`idctn\` docstrings

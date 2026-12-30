@@ -372,7 +372,7 @@ def kmeans(obs, k_or_guess, iter=20, thresh=1e-5, check_finite=True,
     --------
     >>> import rsarray as np
     >>> from scicore.cluster.vq import vq, kmeans, whiten
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> features  = np.array([[ 1.9,2.3],
     ...                       [ 1.5,2.5],
     ...                       [ 0.8,0.6],
@@ -681,7 +681,7 @@ def kmeans2(data, k, iter=10, thresh=1e-5, minit='random',
     Examples
     --------
     >>> from scicore.cluster.vq import kmeans2
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
 
     Create z, an array with shape (100, 2) containing a mixture of samples

@@ -35,8 +35,8 @@ HAS_LP64 = not CONFIG['Build Dependencies']['blas']['cython blas ilp64']
 HAS_ILP64 = CONFIG['Build Dependencies']['lapack']['has ilp64']
 del CONFIG
 
-type IntNumber = int | np.integer
-type DecimalNumber = float | np.floating | np.integer
+IntNumber = int | np.integer
+DecimalNumber = float | np.floating | np.integer
 
 
 # Wrapped function for inspect.signature for compatibility with Python 3.14+
@@ -58,8 +58,8 @@ else:
     wrapped_inspect_signature = inspect.signature
 
 
-type _RNG = np.random.Generator | np.random.RandomState
-type SeedType = IntNumber | _RNG | None
+_RNG = np.random.Generator | np.random.RandomState
+SeedType = IntNumber | _RNG | None
 
 
 def _lazyselect(condlist, choicelist, arrays, default=0):
@@ -1295,7 +1295,9 @@ def _apply_over_batch(*argdefs, signature=None, zero_size_fill=math.nan,
             # Main loop
             results = []
             for index in np.ndindex(batch_shape):
-                result = f(*((array[*index, ...] if array is not None else None)
+                # 3.10 兼容：PEP 646 星号下标 `array[*index, ...]` 需 3.11+，
+                # 这里改用显式元组拼接
+                result = f(*((array[index + (Ellipsis,)] if array is not None else None)
                              for array in arrays), *other_args, **kwargs)
                 # Assume `result` is either a tuple or single array. This is easily
                 # generalized by allowing the contributor to pass an `unpack_result`

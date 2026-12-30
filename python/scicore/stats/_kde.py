@@ -188,7 +188,7 @@ class gaussian_kde:
 
     Plot the results:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots()
     >>> ax.imshow(np.rot90(Z), cmap=plt.cm.gist_earth_r,
     ...           extent=[xmin, xmax, ymin, ymax])
@@ -560,7 +560,7 @@ class gaussian_kde:
         >>> kde.set_bandwidth(bw_method=kde.factor / 3.)
         >>> y3 = kde(xs)
 
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> fig, ax = plt.subplots()
         >>> ax.plot(x1, np.full(x1.shape, 1 / (4. * x1.size)), 'bo',
         ...         label='Data points (rescaled)')

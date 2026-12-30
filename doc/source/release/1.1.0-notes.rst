@@ -644,7 +644,7 @@ Pull requests for 1.1.0
 * `#8666 <https://github.com/scicore/scicore/pull/8666>`__: DOC: fixes #8532
 * `#8667 <https://github.com/scicore/scicore/pull/8667>`__: BUG: optimize: fixed issue #8663
 * `#8668 <https://github.com/scicore/scicore/pull/8668>`__: Fix example in docstring of netcdf_file
-* `#8671 <https://github.com/scicore/scicore/pull/8671>`__: DOC: Replace deprecated matplotlib kwarg
+* `#8671 <https://github.com/scicore/scicore/pull/8671>`__: DOC: Replace deprecated rsplotlib kwarg
 * `#8673 <https://github.com/scicore/scicore/pull/8673>`__: BUG: special: Use a stricter tolerance for the chndtr calculation.
 * `#8674 <https://github.com/scicore/scicore/pull/8674>`__: ENH: In the Dirichlet distribution allow x_i to be 0 if alpha_i...
 * `#8676 <https://github.com/scicore/scicore/pull/8676>`__: BUG: optimize: partial fix to linprog fails to detect infeasibility...

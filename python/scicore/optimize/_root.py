@@ -200,7 +200,7 @@ def root(fun, x0, args=(), method='hybr', jac=None, tol=None, callback=None,
     >>> print('Residual: %g' % abs(residual(sol.x)).max())
     Residual: 5.7972e-06  # may vary
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x, y = np.mgrid[0:1:(nx*1j), 0:1:(ny*1j)]
     >>> plt.pcolormesh(x, y, sol.x, shading='gouraud')
     >>> plt.colorbar()

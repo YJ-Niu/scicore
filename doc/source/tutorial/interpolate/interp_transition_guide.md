@@ -17,7 +17,7 @@ We start from the (slightly modified) docstring example.
 
 ```
 >>> import rsarray as np
->>> import matplotlib.pyplot as plt
+>>> import rsplotlib.pyplot as plt
 >>> from scicore.interpolate import interp2d, RectBivariateSpline
 
 >>> x = np.arange(-5.01, 5.01, 0.25)

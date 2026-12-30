@@ -36,8 +36,8 @@ except Exception:  # rsarray (and the vendored array-api compat) unavailable
 from scicore._lib._sparse import SparseABC
 
 
-type Array = Any  # To be changed to a Protocol later (see array-api#589)
-type ArrayLike = Array | npt.ArrayLike
+Array = Any  # To be changed to a Protocol later (see array-api#589)
+ArrayLike = Array | npt.ArrayLike
 
 # To enable array API and strict array-like input validation
 SCICORE_ARRAY_API: str | bool = os.environ.get("SCICORE_ARRAY_API", False)

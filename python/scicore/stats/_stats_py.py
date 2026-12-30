@@ -1401,7 +1401,7 @@ def kurtosis(a, axis=0, fisher=True, bias=True, nan_policy='propagate'):
     The zero valued kurtosis of the normal distribution in Fisher's definition
     can serve as a reference point.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import scicore.stats as stats
     >>> from scicore.stats import kurtosis
 
@@ -2391,7 +2391,7 @@ def cumfreq(a, numbins=10, defaultreallimits=None, weights=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
     >>> x = [1, 4, 2, 1, 3, 1]
@@ -2474,7 +2474,7 @@ def relfreq(a, numbins=10, defaultreallimits=None, weights=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
     >>> a = np.array([2, 4, 1, 2, 3, 2])
@@ -2827,7 +2827,7 @@ def gzscore(a, *, axis=0, ddof=0, nan_policy='propagate'):
 
     >>> import rsarray as np
     >>> from scicore.stats import zscore, gzscore
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> rng = np.random.default_rng()
     >>> mu, sigma = 3., 1.  # mean and standard deviation
@@ -10928,7 +10928,7 @@ def linregress(x, y, alternative='two-sided', *, axis=0):
     Examples
     --------
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
 

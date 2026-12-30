@@ -144,7 +144,7 @@ def closest_STFT_dual_window(win: np.ndarray, hop: int,
         --------
         Let's show that a Bartlett window with 75% overlap fulfills the COLA condition:
 
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> import rsarray as np
         >>> from scicore.signal import closest_STFT_dual_window, windows
         ...
@@ -316,7 +316,7 @@ class ShortTimeFFT:
     varying frequency :math:`f_i(t)` (marked by a red dashed line in the plot):
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.signal import ShortTimeFFT
     >>> from scicore.signal.windows import gaussian
     ...
@@ -485,7 +485,7 @@ class ShortTimeFFT:
         one made up of 51 samples will be used:
 
         >>> import rsarray as np
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> from scicore.signal import ShortTimeFFT
         >>> from scicore.signal.windows import gaussian
         ...
@@ -705,7 +705,7 @@ class ShortTimeFFT:
         --------
         The following example shows that an STFT can be indeed unitary:
 
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> import rsarray as np
         >>> from scicore.signal import ShortTimeFFT, windows
         ...
@@ -1349,7 +1349,7 @@ class ShortTimeFFT:
         vertical dashed lines, and the shaded areas mark the presence of border
         effects.
 
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> import rsarray as np
         >>> from scicore.signal import square, ShortTimeFFT
         >>> from scicore.signal.windows import gaussian
@@ -2226,12 +2226,12 @@ class ShortTimeFFT:
             A tuple with four floats  ``(t0, t1, f0, f1)`` for 'tf' and
             ``(f0, f1, t0, t1)`` for 'ft' is returned describing the corners
             of the time-frequency domain of the `~ShortTimeFFT.stft`.
-            That tuple can be passed to `matplotlib.pyplot.imshow` as a parameter
+            That tuple can be passed to `rsplotlib.pyplot.imshow` as a parameter
             with the same name.
 
         See Also
         --------
-        :func:`matplotlib.pyplot.imshow`: Display data as an image.
+        :func:`rsplotlib.pyplot.imshow`: Display data as an image.
         :class:`scicore.signal.ShortTimeFFT`: Class this method belongs to.
 
         Examples
@@ -2240,13 +2240,13 @@ class ShortTimeFFT:
         The grid lines represent the three time and the four frequency values of the
         STFT.
         The left plot, where ``(t0, t1, f0, f1) = (0, 3, 0, 4)`` is passed as parameter
-        ``extent`` to `~matplotlib.pyplot.imshow`, shows the standard behavior of the
+        ``extent`` to `~rsplotlib.pyplot.imshow`, shows the standard behavior of the
         time and frequency values being at the lower edge of the corresponding bin.
         The right plot, with ``(t0, t1, f0, f1) = (-0.5, 2.5, -0.5, 3.5)``, shows that
         the bins are centered over the respective values when passing
         ``center_bins=True``.
 
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> import rsarray as np
         >>> from scicore.signal import ShortTimeFFT
         ...
@@ -2267,7 +2267,7 @@ class ShortTimeFFT:
         >>> plt.show()
 
         Note that the step-like behavior with the constant colors is caused by passing
-        ``interpolation=None`` to `~matplotlib.pyplot.imshow`.
+        ``interpolation=None`` to `~rsplotlib.pyplot.imshow`.
         """
         if axes_seq not in ('tf', 'ft'):
             raise ValueError(f"Parameter {axes_seq=} not in ['tf', 'ft']!")

@@ -2,7 +2,7 @@ from functools import partial
 
 import rsarray as np
 from scicore import stats
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 
 
 def my_kde_bandwidth(obj, fac=1./5):

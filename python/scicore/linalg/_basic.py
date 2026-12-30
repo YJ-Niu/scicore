@@ -1336,7 +1336,7 @@ def lstsq(a, b, cond=None, overwrite_a=False, overwrite_b=False,
     --------
     >>> import rsarray as np
     >>> from scicore.linalg import lstsq
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Suppose we have the following data:
 

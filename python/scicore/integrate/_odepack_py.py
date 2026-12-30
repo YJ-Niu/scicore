@@ -229,7 +229,7 @@ def odeint(func, y0, t, args=(), Dfun=None, col_deriv=0, full_output=0,
     is `theta(t)`, and the second is `omega(t)`. The following code
     plots both components.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(t, sol[:, 0], 'b', label='theta(t)')
     >>> plt.plot(t, sol[:, 1], 'g', label='omega(t)')
     >>> plt.legend(loc='best')

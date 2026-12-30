@@ -387,7 +387,7 @@ def rosen(x):
     In the following example, we use this to plot a 2D landscape.
     Note that ``rosen_hess`` does not broadcast in this manner.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from mpl_toolkits.mplot3d import Axes3D
     >>> x = np.linspace(-1, 1, 50)
     >>> X, Y = np.meshgrid(x, x)
@@ -3015,7 +3015,7 @@ def bracket(func, xa=0.0, xb=1.0, args=(), grow_limit=110.0, maxiter=1000):
     This function can find a downward convex region of a function:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.optimize import bracket
     >>> def f(x):
     ...     return 10*x**2 + 3*x + 5

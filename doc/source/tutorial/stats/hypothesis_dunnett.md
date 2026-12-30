@@ -43,7 +43,7 @@ We would like to see if the means between any of the groups are
 significantly different. First, visually examine a box and whisker plot.
 
 ```{code-cell}
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 fig, ax = plt.subplots(1, 1)
 ax.boxplot([control, drug_a, drug_b])
 ax.set_xticklabels(["Control", "Drug A", "Drug B"])

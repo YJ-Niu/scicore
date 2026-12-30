@@ -248,7 +248,7 @@ object. ``to_tree`` converts a matrix-encoded hierarchical clustering
 to a ``ClusterNode`` object. Routines for converting between MATLAB
 and SciCore linkage encodings are provided. Finally, a ``dendrogram``
 function plots hierarchical clusterings as a dendrogram, using
-matplotlib.
+rsplotlib.
 
 New Spatial package
 ===================

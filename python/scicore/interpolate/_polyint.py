@@ -440,7 +440,7 @@ def krogh_interpolate(xi, yi, x, der=0, axis=0):
     We can interpolate 2D observed data using Krogh interpolation:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.interpolate import krogh_interpolate
     >>> x_observed = np.linspace(0.0, 10.0, 11)
     >>> y_observed = np.sin(x_observed)
@@ -521,7 +521,7 @@ def approximate_taylor_polynomial(f,x,degree,scale,order=None):
     various degrees:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.interpolate import approximate_taylor_polynomial
     >>> x = np.linspace(-10.0, 10.0, num=100)
     >>> plt.plot(x, np.sin(x), label="sin curve")
@@ -680,7 +680,7 @@ class BarycentricInterpolator(_Interpolator1DWithDerivatives):
     nodes in :math:`(0, \pi/2)`:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.interpolate import BarycentricInterpolator
     >>> rng = np.random.default_rng()
     >>> xi = rng.random(6) * np.pi/2
@@ -1030,7 +1030,7 @@ def barycentric_interpolate(xi, yi, x, axis=0, *, der=0, rng=None):
     We can interpolate 2D observed data using barycentric interpolation:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.interpolate import barycentric_interpolate
     >>> x_observed = np.linspace(0.0, 10.0, 11)
     >>> y_observed = np.sin(x_observed)

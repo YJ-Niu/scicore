@@ -536,7 +536,7 @@ class UnivariateSpline:
     Examples
     --------
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.interpolate import UnivariateSpline
     >>> rng = np.random.default_rng()
     >>> x = np.linspace(-3, 3, 50)
@@ -1080,7 +1080,7 @@ class InterpolatedUnivariateSpline(UnivariateSpline):
     Examples
     --------
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.interpolate import InterpolatedUnivariateSpline
     >>> rng = np.random.default_rng()
     >>> x = np.linspace(-3, 3, 50)
@@ -1213,7 +1213,7 @@ class LSQUnivariateSpline(UnivariateSpline):
     --------
     >>> import rsarray as np
     >>> from scicore.interpolate import LSQUnivariateSpline, UnivariateSpline
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
     >>> x = np.linspace(-3, 3, 50)
     >>> y = np.exp(-x**2) + 0.1 * rng.standard_normal(50)
@@ -1406,7 +1406,7 @@ class _BivariateSplineBase:
 
         And check that the result agrees with the input by plotting both.
 
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> fig = plt.figure()
         >>> ax1 = fig.add_subplot(1, 2, 1, aspect="equal")
         >>> ax2 = fig.add_subplot(1, 2, 2, aspect="equal")
@@ -1656,7 +1656,7 @@ class BivariateSpline(_BivariateSplineBase):
         And check that the interpolation passes through the function evaluations as a
         function of the distance from the origin along the slice.
 
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> fig = plt.figure()
         >>> ax1 = fig.add_subplot(1, 1, 1)
         >>> ax1.plot(np.sqrt(xarr**2 + yarr**2), np.diag(zdata), "or")
@@ -2141,7 +2141,7 @@ class SphereBivariateSpline(_BivariateSplineBase):
         Finally we plot the coarsly-sampled input data alongside the
         finely-sampled interpolated data to check that they agree.
 
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> fig = plt.figure()
         >>> ax1 = fig.add_subplot(1, 2, 1)
         >>> ax2 = fig.add_subplot(1, 2, 2)
@@ -2217,7 +2217,7 @@ class SphereBivariateSpline(_BivariateSplineBase):
         Finally we plot the original data for a diagonal slice through the
         initial grid, and the spline approximation along the same slice.
 
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> fig = plt.figure()
         >>> ax1 = fig.add_subplot(1, 1, 1)
         >>> ax1.plot(np.sin(thetaarr) * np.sin(phiarr), np.diag(zdata), "or")
@@ -2316,7 +2316,7 @@ class SmoothSphereBivariateSpline(SphereBivariateSpline):
 
     >>> data_smth = lut(fine_lats, fine_lons)
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> ax1 = fig.add_subplot(131)
     >>> ax1.imshow(data, interpolation='nearest')
@@ -2429,7 +2429,7 @@ class LSQSphereBivariateSpline(SphereBivariateSpline):
 
     >>> from scicore.interpolate import LSQSphereBivariateSpline
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> theta = np.linspace(0, np.pi, num=7)
     >>> phi = np.linspace(0, 2*np.pi, num=9)
@@ -2658,7 +2658,7 @@ class RectSphereBivariateSpline(SphereBivariateSpline):
     Looking at the original and the interpolated data, one can see that the
     interpolant reproduces the original data very well:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> ax1 = fig.add_subplot(211)
     >>> ax1.imshow(data, interpolation='nearest')

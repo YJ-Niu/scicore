@@ -59,7 +59,7 @@ normality test, the null distribution for very large samples is the chi-squared
 distribution with two degrees of freedom.
 
 ```{code-cell}
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 dist = stats.chi2(df=2)
 stat_vals = np.linspace(0, 16, 100)
 pdf = dist.pdf(stat_vals)

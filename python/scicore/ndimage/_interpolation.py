@@ -100,7 +100,7 @@ def spline_filter1d(input, order=3, axis=-1, output=np.float64,
 
     >>> from scicore.ndimage import spline_filter1d
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> orig_img = np.eye(20)  # create an image
     >>> orig_img[10, :] = 1.0
     >>> sp_filter_axis_0 = spline_filter1d(orig_img, axis=0)
@@ -177,7 +177,7 @@ def spline_filter(input, order=3, output=np.float64, mode='mirror'):
 
     >>> from scicore.ndimage import spline_filter
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> orig_img = np.eye(20)  # create an image
     >>> orig_img[10, :] = 1.0
     >>> sp_filter = spline_filter(orig_img, order=3)
@@ -540,7 +540,7 @@ def affine_transform(input, matrix, offset=0.0, output_shape=None,
 
     >>> from scicore.ndimage import affine_transform
     >>> from scicore.datasets import face
-    >>> from matplotlib import pyplot as plt
+    >>> from rsplotlib import pyplot as plt
     >>> import rsarray as np
     >>> im = face(gray=True)
     >>> matrix = (0.5, 2)
@@ -701,7 +701,7 @@ def shift(input, shift, output=None, order=3, mode='constant', cval=0.0,
     Import the necessary modules and an exemplary image.
 
     >>> from scicore.ndimage import shift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import datasets
     >>> image = datasets.ascent()
 
@@ -814,7 +814,7 @@ def zoom(input, zoom, output=None, order=3, mode='constant', cval=0.0,
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> fig = plt.figure()
     >>> ax1 = fig.add_subplot(121)  # left side
@@ -939,7 +939,7 @@ def rotate(input, angle, axes=(1, 0), reshape=True, output=None, order=3,
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure(figsize=(10, 3))
     >>> ax1, ax2, ax3 = fig.subplots(1, 3)
     >>> img = datasets.ascent()

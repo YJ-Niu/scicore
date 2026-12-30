@@ -11,6 +11,7 @@ from typing import (
     Literal,
     overload,
     TYPE_CHECKING,
+    TypeVar,
 )
 from collections.abc import Callable
 
@@ -18,6 +19,9 @@ import rsarray as np
 
 from scicore._lib._array_api import xp_capabilities
 from scicore._lib._util import _RNG, DecimalNumber, IntNumber, SeedType
+
+# 3.10 兼容：PEP 695 泛型函数语法的 TypeVar 替代
+_GeneratorT = TypeVar("_GeneratorT", bound=_RNG)
 
 if TYPE_CHECKING:
     import rsarray.typing as npt
@@ -48,7 +52,7 @@ __all__ = ['scale', 'discrepancy', 'geometric_discrepancy', 'update_discrepancy'
 
 
 @overload
-def check_random_state[GeneratorT: _RNG](seed: GeneratorT) -> GeneratorT:...
+def check_random_state(seed: _GeneratorT) -> _GeneratorT: ...
 @overload
 def check_random_state(seed: IntNumber | None = None) -> np.random.Generator: ...
 
@@ -411,8 +415,8 @@ def geometric_discrepancy(
     Display the minimum spanning tree and the points with
     the smallest distance:
 
-    >>> import matplotlib.pyplot as plt
-    >>> from matplotlib.lines import Line2D
+    >>> import rsplotlib.pyplot as plt
+    >>> from rsplotlib.lines import Line2D
     >>> from scicore.sparse.csgraph import minimum_spanning_tree
     >>> from scicore.spatial.distance import pdist, squareform
     >>> dist = pdist(sample)
@@ -2052,8 +2056,8 @@ class PoissonDisk(QMCEngine):
     Generate a 2D sample using a `radius` of 0.2.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
-    >>> from matplotlib.collections import PatchCollection
+    >>> import rsplotlib.pyplot as plt
+    >>> from rsplotlib.collections import PatchCollection
     >>> from scicore.stats import qmc
     >>>
     >>> rng = np.random.default_rng()
@@ -2346,7 +2350,7 @@ class MultivariateNormalQMC:
 
     Examples
     --------
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.stats import qmc
     >>> dist = qmc.MultivariateNormalQMC(mean=[0, 5], cov=[[1, 0], [0, 1]])
     >>> sample = dist.random(512)
@@ -2521,7 +2525,7 @@ class MultinomialQMC:
     by the `pvals` associated to each category.
     Then, we sample this distribution 64 times.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.stats import qmc
     >>> dist = qmc.MultinomialQMC(
     ...     pvals=[0.2, 0.4, 0.4], n_trials=10, engine=qmc.Halton(d=1)

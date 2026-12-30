@@ -100,7 +100,7 @@ def binned_statistic(x, values, statistic='mean',
     --------
     >>> import rsarray as np
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     First some basic examples:
 
@@ -494,7 +494,7 @@ def binned_statistic_dd(sample, values, statistic='mean',
     --------
     >>> import rsarray as np
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from mpl_toolkits.mplot3d import Axes3D
 
     Take an array of 600 (x, y) coordinates as an example.

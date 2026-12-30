@@ -1,5 +1,5 @@
 import rsarray as np
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 from scicore import stats
 
 x1 = np.array([-7, -5, 1, 4, 5], dtype=float)

@@ -304,7 +304,7 @@ class RotationSpline:
 
     On this plot you see that Euler angles are continuous and smooth:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(times_plot, angles_plot)
     >>> plt.plot(times, angles, 'x')
     >>> plt.title("Euler angles")

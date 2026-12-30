@@ -229,7 +229,7 @@ def check_fpu_mode(request):
 
 @pytest.fixture
 def mpl_agg():
-    """Run a plotting test on matplotlib's non-interactive Agg backend and
+    """Run a plotting test on rsplotlib's non-interactive Agg backend and
     switch back to the previously active backend afterwards.
 
     The plotting tests used to select Agg at import time, which leaked into
@@ -238,17 +238,17 @@ def mpl_agg():
     self-contained regardless of ordering or an aborted run.
 
     Notes: the backend that was *resolved* before the test is what gets
-    restored (matplotlib offers no public way to return to the unresolved
+    restored (rsplotlib offers no public way to return to the unresolved
     "auto" state), and all open figures are closed on teardown. Tests that
     use this fixture should also be marked ``thread_unsafe``: pyplot's global
     state is not thread-safe.
     """
     try:
-        import matplotlib
-        import matplotlib.pyplot as plt
+        import rsplotlib
+        import rsplotlib.pyplot as plt
     except Exception as e:  # ImportError, or ValueError from a bad rc setting
-        pytest.skip(f"matplotlib not usable: {e!r}")
-    prev = matplotlib.get_backend()
+        pytest.skip(f"rsplotlib not usable: {e!r}")
+    prev = rsplotlib.get_backend()
     plt.switch_backend("Agg")
     yield
     plt.close("all")
@@ -962,6 +962,6 @@ if HAVE_SCPDT:
 
     dt_config.strict_check = True
 
-    # ignore Matplotlib's `ax.text`:
+    # ignore rsplotlib's `ax.text`:
     dt_config.stopwords.add('.text(')
 ############################################################################

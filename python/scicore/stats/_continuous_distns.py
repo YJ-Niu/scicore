@@ -140,7 +140,7 @@ class ksone_gen(rv_continuous):
     --------
     >>> import rsarray as np
     >>> from scicore.stats import ksone
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
 
     Display the probability density function (``pdf``):
@@ -232,7 +232,7 @@ class kstwo_gen(rv_continuous):
     --------
     >>> import rsarray as np
     >>> from scicore.stats import kstwo
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
 
     Display the probability density function (``pdf``):
@@ -6362,7 +6362,7 @@ class levy_gen(rv_continuous):
     --------
     >>> import rsarray as np
     >>> from scicore.stats import levy
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
 
     Calculate the first four moments:
@@ -6465,7 +6465,7 @@ class levy_l_gen(rv_continuous):
     --------
     >>> import rsarray as np
     >>> from scicore.stats import levy_l
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
 
     Calculate the first four moments:
@@ -6932,7 +6932,7 @@ class lognorm_gen(rv_continuous):
     normally distributed:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import stats
     >>> fig, ax = plt.subplots(1, 1)
     >>> mu, sigma = 2, 0.5
@@ -9303,7 +9303,7 @@ class reciprocal_gen(rv_continuous):
     ``1``. This is best when the x-axis is log-scaled:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
     >>> ax.hist(np.log10(r))
     >>> ax.set_ylabel("Frequency")
@@ -11233,7 +11233,7 @@ class vonmises_gen(rv_continuous):
     Import the necessary modules.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.stats import vonmises
 
     Define distribution parameters.
@@ -12217,7 +12217,7 @@ class rv_histogram(rv_continuous):
 
     PDF and CDF follow the histogram
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> X = np.linspace(-5.0, 5.0, 100)
     >>> fig, ax = plt.subplots()
     >>> ax.set_title("PDF from Template")
@@ -12369,7 +12369,7 @@ class studentized_range_gen(rv_continuous):
     --------
     >>> import rsarray as np
     >>> from scicore.stats import studentized_range
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
 
     Display the probability density function (``pdf``):

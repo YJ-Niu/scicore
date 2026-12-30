@@ -57,7 +57,7 @@ its histogram:
 
     >>> from scicore.stats.sampling import SimpleRatioUniforms
     >>> from scicore.stats import norm
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> class StdNorm:
     ...     def pdf(self, x):
     ...         return np.exp(-0.5 * x**2)

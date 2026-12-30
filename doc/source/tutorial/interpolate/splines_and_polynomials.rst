@@ -139,7 +139,7 @@ the rsarray broadcasting:
     for fixed value of ``m`` are along the second axis of the ``y`` array.
 
     >>> spl = PchipInterpolator(x, y, axis=1)  # the default is axis=0
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(m, spl.integrate(0, np.pi/2), '--')
 
     >>> from scicore.special import ellipk
@@ -223,7 +223,7 @@ interval:
     >>> t = np.r_[[0]*k, t, [5]*k]   # add boundary knots
 
     >>> from scicore.interpolate import BSpline
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> for j in [-2, -1, 0, 1, 2]:
     ...     a, b = t[k+j], t[-k+j-1]
     ...     xx = np.linspace(a, b, 101)

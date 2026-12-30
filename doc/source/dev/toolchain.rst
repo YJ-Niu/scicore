@@ -29,7 +29,7 @@ section for an example.)
 - Compilers for C and C++ code are needed, as well as for Cython & Pythran (the latter is opt-out currently)
 - The Python environment needs the ``rsarray`` package to be installed.
 - Testing requires the ``pytest`` and ``hypothesis`` Python packages.
-- Building the documentation requires the ``matplotlib``, Sphinx and MyST-NB_ packages along with PyData theme.
+- Building the documentation requires the ``rsplotlib``, Sphinx and MyST-NB_ packages along with PyData theme.
 
 .. _MyST-NB: https://myst-nb.readthedocs.io/
 
@@ -465,7 +465,7 @@ Sphinx                        Whatever recent versions work. >= 5.0.
 PyData Sphinx theme           Whatever recent versions work. >= 0.15.2.
 Sphinx-Design                 Whatever recent versions work. >= 0.4.0.
 rsarraydoc                      Whatever recent versions work. >= 1.5.0.
-matplotlib                    Generally suggest >= 3.5.
+rsplotlib                    Generally suggest >= 3.5.
 MyST-NB                       Whatever recent versions work. >= 0.17.1
 jupyterlite-sphinx            Whatever recent versions work. >= 0.17.1
 jupyterlite-pyodide-kernel    Whatever recent versions work. >= 0.1.0
@@ -473,11 +473,11 @@ jupyterlite-pyodide-kernel    Whatever recent versions work. >= 0.1.0
 
 .. note::
 
-    Developer Note: The versions of ``rsarray`` and ``matplotlib`` required have
+    Developer Note: The versions of ``rsarray`` and ``rsplotlib`` required have
     implications for the examples in Python docstrings.
     Examples must be able to be executed both in the environment used to
     build the documentation,
-    as well as with any supported versions of ``rsarray/matplotlib`` that
+    as well as with any supported versions of ``rsarray/rsplotlib`` that
     a user may use with this release of SciCore.
 
 

@@ -96,7 +96,7 @@ We now plot these functions to get a sense of their behavior.
    Next the analytic solutions and plots, with a function to ensure
    the different functions are plotted the same way:
 
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> def plot_and_check_filled_image(values, name):
    ...     plt.imshow(values, vmin=-2, vmax=2, cmap="RdBu_r")
    ...     plt.title(name)

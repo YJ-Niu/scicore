@@ -624,7 +624,7 @@ class KDTree(cKDTree):
 
         Query multiple points and plot the results:
 
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> points = np.asarray(points)
         >>> plt.plot(points[:,0], points[:,1], '.')
         >>> for results in tree.query_ball_point(([2, 0], [3, 3]), 1):
@@ -670,7 +670,7 @@ class KDTree(cKDTree):
         --------
         You can search all pairs of points between two kd-trees within a distance:
 
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> import rsarray as np
         >>> from scicore.spatial import KDTree
         >>> rng = np.random.default_rng()
@@ -722,7 +722,7 @@ class KDTree(cKDTree):
         --------
         You can search all pairs of points in a kd-tree within a distance:
 
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> import rsarray as np
         >>> from scicore.spatial import KDTree
         >>> rng = np.random.default_rng()

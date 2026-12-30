@@ -1,7 +1,7 @@
 """Multiple MC to show how it can be bad."""
 import rsarray as np
 
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 
 
 rng = np.random.default_rng()

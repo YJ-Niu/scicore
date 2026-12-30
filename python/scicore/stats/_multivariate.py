@@ -410,7 +410,7 @@ class multivariate_normal_gen(multi_rv_generic):
     Examples
     --------
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.stats import multivariate_normal
 
     >>> x = np.linspace(0, 5, 10, endpoint=False)
@@ -2704,7 +2704,7 @@ class wishart_gen(multi_rv_generic):
     Examples
     --------
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.stats import wishart, chi2
     >>> x = np.linspace(1e-5, 8, 100)
     >>> w = wishart.pdf(x, df=3, scale=1); w[:5]
@@ -3389,7 +3389,7 @@ class invwishart_gen(wishart_gen):
     Examples
     --------
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.stats import invwishart, invgamma
     >>> x = np.linspace(0.01, 1, 100)
     >>> iw = invwishart.pdf(x, df=6, scale=1)
@@ -5112,7 +5112,7 @@ class multivariate_t_gen(multi_rv_generic):
 
     Create a contour plot of the PDF.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x, y = np.mgrid[-1:3:.01, -2:1.5:.01]
     >>> pos = np.dstack((x, y))
     >>> fig, ax = plt.subplots(1, 1)
@@ -7134,9 +7134,9 @@ class vonmises_fisher_gen(multi_rv_generic):
     method.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.stats import vonmises_fisher
-    >>> from matplotlib.colors import Normalize
+    >>> from rsplotlib.colors import Normalize
     >>> n_grid = 100
     >>> u = np.linspace(0, np.pi, n_grid)
     >>> v = np.linspace(0, 2 * np.pi, n_grid)
@@ -7796,7 +7796,7 @@ class normal_inverse_gamma_gen(multi_rv_generic):
 
     >>> import rsarray as np
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng(527484872345)
     >>> mu, lmbda, a, b = 0, 1, 20, 20
     >>> norm_inv_gamma = stats.normal_inverse_gamma(mu, lmbda, a, b)

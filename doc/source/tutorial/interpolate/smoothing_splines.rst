@@ -104,7 +104,7 @@ sine curve with some noise:
    Construct and plot smoothing splines for a series of values of the penalty
    parameter:
 
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> xnew = np.arange(0, 9/4, 1/50) * np.pi
    >>> for lam in [0, 0.02, 10, None]:
    ...     spl = make_smoothing_spline(x, y, lam=lam)
@@ -146,7 +146,7 @@ the boundary knots to a vector of interior knots:
 
     >>> import rsarray as np
     >>> from scicore.interpolate import make_smoothing_spline
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>>
     >>> def clamped_knots(interior):
     ...     return np.concatenate([[x[0]] * 4, interior, [x[-1]] * 4])
@@ -551,7 +551,7 @@ We now illustrate `make_splrep` results, using the same toy dataset as in the pr
    Construct and plot smoothing splines for a series of values of the ``s``
    parameter:
 
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> xnew = np.arange(0, 9/4, 1/50) * np.pi
 
    >>> plt.plot(xnew, np.sin(xnew), '-.', label='sin(x)')
@@ -655,7 +655,7 @@ a folium of Descartes *plus* some noise.
    And plot the results (the result of ``spl(u)`` is a 2D array, so we unpack it
    into a pair of ``x`` and ``y`` arrays for plotting).
 
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> plt.plot(xn, yn, 'o')
    >>> plt.plot(*spl(u), '--')
    >>> plt.plot(*spl_n(u_n), '-')
@@ -798,7 +798,7 @@ synthetic noisy data
 
    And plot them
 
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> xnew = np.arange(0, 9/4, 1/50) * np.pi
    >>> plt.plot(xnew, np.sin(xnew), '-.', label='sin(x)')
    >>> plt.plot(xnew, BSpline(*tck)(xnew), '-', label='s=0')
@@ -833,7 +833,7 @@ example that follows.
    :alt: " "
 
    >>> import rsarray as np
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> from scicore import interpolate
 
    Cubic spline
@@ -979,7 +979,7 @@ spline.
    :alt: " "
 
    >>> import rsarray as np
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> from scicore import interpolate
 
    InterpolatedUnivariateSpline
@@ -1142,7 +1142,7 @@ passed in :obj:`mgrid <rsarray.mgrid>`.
 
    >>> import rsarray as np
    >>> from scicore import interpolate
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
 
    Define function over a sparse 20x20 grid
 
@@ -1194,7 +1194,7 @@ We illustrate the effect of the smoothing factor using the following example:
 .. plot::
 
     import rsarray as np
-    import matplotlib.pyplot as plt
+    import rsplotlib.pyplot as plt
     from scicore.interpolate import SmoothBivariateSpline
 
     import warnings
@@ -1277,7 +1277,7 @@ to always specify ``s`` explicitly.
 .. plot::
 
     import rsarray as np
-    import matplotlib.pyplot as plt
+    import rsplotlib.pyplot as plt
     from scicore.interpolate import RectBivariateSpline
 
     x = np.arange(-5.01, 5.01, 0.25)        # the grid is an outer product

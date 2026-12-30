@@ -462,7 +462,7 @@ def bootstrap(data, statistic, *, n_resamples=9999, batch=None,
     statistic of each resample. This results in a "bootstrap distribution" of
     the statistic.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.stats import bootstrap
     >>> data = (data,)  # samples must be in a sequence
     >>> res = bootstrap(data, np.std, confidence_level=0.9, rng=rng)
@@ -951,7 +951,7 @@ def monte_carlo_test(data, rvs, statistic, *, vectorized=None,
     The Monte Carlo distribution of the test statistic is provided for
     further investigation.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots()
     >>> ax.hist(res.null_distribution, bins=50)
     >>> ax.set_title("Monte Carlo distribution of test statistic")
@@ -1254,7 +1254,7 @@ def power(test, rvs, n_observations, *, significance=0.01, vectorized=None,
     alternative. We can investigate the effect of sample size on the power
     by passing sample size arrays.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> nobs_x = np.arange(5, 21)
     >>> nobs_y = nobs_x
     >>> n_observations = (nobs_x, nobs_y)
@@ -2037,7 +2037,7 @@ def permutation_test(data, statistic, *, permutation_type='independent',
     The permutation distribution of the test statistic is provided for
     further investigation.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.hist(res.null_distribution, bins=50)
     >>> plt.title("Permutation distribution of test statistic")
     >>> plt.xlabel("Value of Statistic")

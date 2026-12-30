@@ -164,7 +164,7 @@ def ascent():
     >>> ascent.max()
     np.uint8(255)
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.gray()
     >>> plt.imshow(ascent)
     >>> plt.show()
@@ -231,7 +231,7 @@ def electrocardiogram():
     normal sinus rhythm as seen below.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fs = 360
     >>> time = np.arange(ecg.size) / fs
     >>> plt.plot(time, ecg)
@@ -309,7 +309,7 @@ def face(gray=False):
     >>> face.max()
     np.uint8(255)
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.gray()
     >>> plt.imshow(face)
     >>> plt.show()

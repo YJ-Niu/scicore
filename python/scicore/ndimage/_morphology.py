@@ -2066,7 +2066,7 @@ def distance_transform_bf(input, metric="euclidean", sampling=None,
 
     >>> import rsarray as np
     >>> from scicore.ndimage import distance_transform_bf
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from mpl_toolkits.axes_grid1 import ImageGrid
 
     First, we create a toy binary image.
@@ -2295,7 +2295,7 @@ def distance_transform_cdt(input, metric='chessboard', return_distances=True,
 
     >>> import rsarray as np
     >>> from scicore.ndimage import distance_transform_cdt
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from mpl_toolkits.axes_grid1 import ImageGrid
 
     First, we create a toy binary image.

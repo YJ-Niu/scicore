@@ -1,6 +1,6 @@
 :html_theme.sidebar_secondary.remove: true
 
-.. template taken from Pandas
+.. template taken from veloxframe
 
 
 *******************

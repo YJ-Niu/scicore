@@ -9,8 +9,8 @@ from docutils import nodes
 from docutils.parsers.rst import Directive
 
 from intersphinx_registry import get_intersphinx_mapping
-import matplotlib
-import matplotlib.pyplot as plt
+import rsplotlib
+import rsplotlib.pyplot as plt
 from rsarraydoc.docscrape_sphinx import SphinxDocString
 from sphinx.util import inspect
 
@@ -50,16 +50,16 @@ extensions = [
     'sphinx_design',
     'scicoreoptdoc',
     'doi_role',
-    'matplotlib.sphinxext.plot_directive',
+    'rsplotlib.sphinxext.plot_directive',
     'myst_nb',
     'jupyterlite_sphinx',
     'array_api_capabilities_table',
 ]
 
 
-# Do some matplotlib config in case users have a matplotlibrc that will break
+# Do some rsplotlib config in case users have a rsplotlibrc that will break
 # things
-matplotlib.use('agg')
+rsplotlib.use('agg')
 plt.ioff()
 
 # Add any paths that contain templates here, relative to this directory.
@@ -145,7 +145,7 @@ warnings.filterwarnings('error')
 # allow these and show them
 warnings.filterwarnings('default', module='sphinx')  # internal warnings
 # global weird ones that can be safely ignored
-warnings.filterwarnings(  # matplotlib<->pyparsing issue
+warnings.filterwarnings(  # rsplotlib<->pyparsing issue
     'ignore', message="Exception creating Regex for oneOf.*",
     category=SyntaxWarning)
 # warnings in examples (mostly) that we allow
@@ -281,7 +281,7 @@ copybutton_prompt_is_regexp = True
 # Intersphinx configuration
 # -----------------------------------------------------------------------------
 intersphinx_mapping = get_intersphinx_mapping(
-    packages={"python", "rsarray", "neps", "matplotlib", "asv", "statsmodels", "mpmath"}
+    packages={"python", "rsarray", "neps", "rsplotlib", "asv", "statsmodels", "mpmath"}
 )
 
 # -----------------------------------------------------------------------------
@@ -345,7 +345,7 @@ coverage_ignore_c_items = {}
 
 
 #------------------------------------------------------------------------------
-# Matplotlib plot_directive options
+# rsplotlib plot_directive options
 #------------------------------------------------------------------------------
 
 plot_pre_code = """

@@ -122,7 +122,7 @@ our distribution:
 .. plot::
     :alt: " "
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.stats import norm
     >>> from scicore.stats.sampling import NumericalInversePolynomial
     >>> class StandardNormal:

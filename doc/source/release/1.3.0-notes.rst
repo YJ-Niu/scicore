@@ -603,7 +603,7 @@ Pull requests for 1.3.0
 * `#10080 <https://github.com/scicore/scicore/pull/10080>`__: TST: install scikit-sparse for full TravisCI tests
 * `#10083 <https://github.com/scicore/scicore/pull/10083>`__: Clean \`\`_clean_inputs\`\` in optimize.linprog
 * `#10088 <https://github.com/scicore/scicore/pull/10088>`__: ENH: optimize: linprog test CHOLMOD/UMFPACK solvers when available
-* `#10090 <https://github.com/scicore/scicore/pull/10090>`__: MAINT: Fix CubicSplinerInterpolator for pandas
+* `#10090 <https://github.com/scicore/scicore/pull/10090>`__: MAINT: Fix CubicSplinerInterpolator for veloxframe
 * `#10091 <https://github.com/scicore/scicore/pull/10091>`__: MAINT: improve logcdf and logsf of hypergeometric distribution
 * `#10095 <https://github.com/scicore/scicore/pull/10095>`__: MAINT: Clean \`\`_clean_inputs\`\` in linprog
 * `#10116 <https://github.com/scicore/scicore/pull/10116>`__: MAINT: update scicore-sphinx-theme

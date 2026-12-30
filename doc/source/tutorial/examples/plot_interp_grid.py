@@ -1,8 +1,8 @@
 import math
 
 import rsarray as np
-import matplotlib.pyplot as plt
-from matplotlib import ticker
+import rsplotlib.pyplot as plt
+from rsplotlib import ticker
 
 
 orders = [2, 3]

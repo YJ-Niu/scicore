@@ -813,7 +813,7 @@ def least_squares(
     >>> y_soft_l1 = gen_data(t_test, *res_soft_l1.x)
     >>> y_log = gen_data(t_test, *res_log.x)
     ...
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(t_train, y_train, 'o')
     >>> plt.plot(t_test, y_true, 'k', linewidth=2, label='true')
     >>> plt.plot(t_test, y_lsq, label='linear loss')

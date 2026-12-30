@@ -43,7 +43,7 @@ that do not form a regular grid.
     cubic interpolant gives the best results (black dots show the data being
     interpolated):
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.subplot(221)
     >>> plt.imshow(func(grid_x, grid_y).T, extent=(0, 1, 0, 1), origin='lower')
     >>> plt.plot(points[:, 0], points[:, 1], 'k.', ms=1)   # data
@@ -105,7 +105,7 @@ usage of the `RBFInterpolator` and a 1D-specific routine, `make_interp_spline`.
 
     >>> import rsarray as np
     >>> from scicore.interpolate import RBFInterpolator, make_interp_spline
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> # setup data
     >>> x = np.linspace(0, 10, 9)
     >>> y = np.sin(x)
@@ -145,7 +145,7 @@ This example shows how to interpolate scattered 2-D data:
 
     >>> import rsarray as np
     >>> from scicore.interpolate import RBFInterpolator
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> # 2-d tests - setup scattered data
     >>> rng = np.random.default_rng()

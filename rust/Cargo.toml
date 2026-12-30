@@ -6,7 +6,7 @@
 # `[tool.maturin]` in pyproject.toml).
 [package]
 name = "scicore"
-version = "0.1.7"
+version = "0.1.8"
 edition = "2024"
 license = "BSD-3-Clause"
 description = "Rust extension kernels for SciCore"

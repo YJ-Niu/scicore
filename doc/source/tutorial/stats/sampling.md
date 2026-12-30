@@ -219,7 +219,7 @@ mystnb:
       clear imperfections.
 ---
 import rsarray as np
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 from scicore.stats import norm
 from scicore.stats.sampling import TransformedDensityRejection
 from math import exp

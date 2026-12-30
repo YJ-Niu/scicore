@@ -271,7 +271,7 @@ def derivative(f, x, n=1, *, args=(), kwargs=None, tolerances=None, maxiter=10,
     factor of ``1/step_factor**order`` until finite precision arithmetic
     inhibits further improvement.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> iter = list(range(1, 12))  # maximum iterations
     >>> hfac = 2  # step size reduction per iteration
     >>> hdir = [-1, 0, 1]  # compare left-, central-, and right- steps

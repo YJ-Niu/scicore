@@ -70,37 +70,37 @@ class EmpiricalDistributionFunction:
         """
         return self._f(x)
 
-    def plot(self, ax=None, **matplotlib_kwargs):
+    def plot(self, ax=None, **rsplotlib_kwargs):
         """Plot the empirical distribution function
 
-        Available only if ``matplotlib`` is installed.
+        Available only if ``rsplotlib`` is installed.
 
         Parameters
         ----------
-        ax : matplotlib.axes.Axes
+        ax : rsplotlib.axes.Axes
             Axes object to draw the plot onto, otherwise uses the current Axes.
 
-        **matplotlib_kwargs : dict, optional
-            Keyword arguments passed directly to `matplotlib.axes.Axes.step`.
+        **rsplotlib_kwargs : dict, optional
+            Keyword arguments passed directly to `rsplotlib.axes.Axes.step`.
             Unless overridden, ``where='post'``.
 
         Returns
         -------
-        lines : list of `matplotlib.lines.Line2D`
+        lines : list of `rsplotlib.lines.Line2D`
             Objects representing the plotted data
         """
         try:
-            import matplotlib  # noqa: F401
+            import rsplotlib  # noqa: F401
         except ModuleNotFoundError as exc:
-            message = "matplotlib must be installed to use method `plot`."
+            message = "rsplotlib must be installed to use method `plot`."
             raise ModuleNotFoundError(message) from exc
 
         if ax is None:
-            import matplotlib.pyplot as plt
+            import rsplotlib.pyplot as plt
             ax = plt.gca()
 
         kwargs = {'where': 'post'}
-        kwargs.update(matplotlib_kwargs)
+        kwargs.update(rsplotlib_kwargs)
 
         delta = np.ptp(self.quantiles)*0.05  # how far past sample edge to plot
         q = self.quantiles
@@ -354,7 +354,7 @@ def ecdf(sample: "npt.ArrayLike | CensoredData") -> ECDFResult:
 
     To plot the result as a step function:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> ax = plt.subplot()
     >>> res.cdf.plot(ax)
     >>> ax.set_xlabel('One-Mile Run Time (minutes)')
@@ -611,7 +611,7 @@ def logrank(
     of both groups as follows.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> ax = plt.subplot()
     >>> ecdf_x = stats.ecdf(x)
     >>> ecdf_x.sf.plot(ax, label='Astrocytoma')

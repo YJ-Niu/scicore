@@ -441,7 +441,7 @@ class MVNProblem:
     def plot_integrand(self):
         """Plot the univariate integrand and its component terms for understanding.
         """
-        from matplotlib import pyplot as plt
+        from rsplotlib import pyplot as plt
 
         t = np.linspace(-9.0, 9.0, 1001)
         plt.plot(t, norm_pdf(t), label=r'$\phi(t)$')
@@ -533,7 +533,7 @@ class SingularMVNProblem:
     def plot_integrand(self):
         """Plot the univariate integrand and its component terms for understanding.
         """
-        from matplotlib import pyplot as plt
+        from rsplotlib import pyplot as plt
 
         t = np.linspace(-9.0, 9.0, 1001)
         plt.plot(t, norm_pdf(t), label=r'$\phi(t)$')

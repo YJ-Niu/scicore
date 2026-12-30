@@ -722,7 +722,7 @@ def idst(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False,
     bin has a non-zero value. The signal for all four DST types is plotted:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.fft import idst
     ...
     >>> N = 15

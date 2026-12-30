@@ -91,7 +91,7 @@ def lagrange(x, w):
     >>> Polynomial(poly.coef[::-1]).coef
     array([ 0., -2.,  3.])
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x_new = np.arange(0, 2.1, 0.1)
     >>> plt.scatter(x, y, label='data')
     >>> plt.plot(x_new, Polynomial(poly.coef[::-1])(x_new), label='Polynomial')
@@ -241,7 +241,7 @@ class interp1d(_Interpolator1D):
     Examples
     --------
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import interpolate
     >>> x = np.arange(0, 10)
     >>> y = np.exp(-x/3.0)
