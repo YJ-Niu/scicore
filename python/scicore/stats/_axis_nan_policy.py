@@ -180,7 +180,9 @@ def _broadcast_shapes_remove_axis(shapes, axis=None):
     shape = shapes[0]
     if axis is not None:
         shape = np.delete(shape, [int(a) for a in np.atleast_1d(axis)])
-    return tuple(shape)
+    # rsarray's np.delete returns an f64-backed array: coerce back to ints
+    # so the result is a plain tuple of ints (numpy semantics).
+    return tuple(int(s) for s in shape)
 
 
 @xp_capabilities()

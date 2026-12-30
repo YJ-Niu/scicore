@@ -272,9 +272,10 @@ class StrategyChain:
         self.K = 100 * len(energy_state.current_location)
 
     def accept_reject(self, j, e, x_visit):
-        # rsarray Generator scalars are 0-d arrays (and float() on them is
-        # broken); extract Python scalars with .tolist().
-        r = self._rand_gen.uniform().tolist()
+        # rsarray Generator.uniform() 无 size 参数时返回 Python float（numpy
+        # 返回 np.float64 标量）；两者都兼容地提取 Python 标量。
+        _r = self._rand_gen.uniform()
+        r = _r.tolist() if hasattr(_r, 'tolist') else float(_r)
         pqv_temp = 1.0 - ((1.0 - self.acceptance_param) *
             (e - self.energy_state.current_energy) / self.temperature_step)
         if pqv_temp <= 0.:
