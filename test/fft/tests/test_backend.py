@@ -1,11 +1,11 @@
 from functools import partial
 
-import rsnumpy as np
+import rsarray as np
 import scicore.fft
 from scicore.fft import _fftlog, _duccfft, set_backend
 from scicore.fft.tests import mock_backend
 
-from rsnumpy.testing import assert_allclose, assert_equal
+from rsarray.testing import assert_allclose, assert_equal
 import pytest
 
 fnames = ('fft', 'fft2', 'fftn',

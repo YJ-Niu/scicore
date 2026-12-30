@@ -1,6 +1,6 @@
 """scicore.interpolate — functional tests against analytical references."""
 import pytest
-import rsnumpy as np
+import rsarray as np
 
 import scicore.interpolate as sinterp
 

@@ -1,11 +1,11 @@
 """scicore.sparse — functional tests against analytical references.
 
 The whole sparse stack is currently broken: matrix construction hits
-rsnumpy conversion-arity bugs, and the linalg/csgraph layers still
+rsarray conversion-arity bugs, and the linalg/csgraph layers still
 import upstream scipy (not installed).
 """
 import pytest
-import rsnumpy as np
+import rsarray as np
 
 import scicore.sparse as sps
 

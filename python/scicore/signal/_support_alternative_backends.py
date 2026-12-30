@@ -35,7 +35,7 @@ def delegate_xp(delegator, module_name):
             except TypeError:
                 # object arrays
                 if func.__name__ == "tf2ss":
-                    import rsnumpy as np
+                    import rsarray as np
                     xp = np
                 else:
                     raise

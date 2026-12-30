@@ -1,7 +1,7 @@
 from collections.abc import Callable, Iterable
 from typing import Concatenate
 
-import rsnumpy as np
+import rsarray as np
 from scicore.optimize._optimize import OptimizeResult
 from ._constraints import old_bound_to_new, Bounds
 from ._biteopt import minimize as _minimize  # type: ignore[import-not-found]
@@ -58,8 +58,8 @@ def biteopt(
         objective value found is less than or equal to `f_min`. By default
         (-inf) this criterion is disabled and the full iteration budget is
         used.
-    rng : {None, int, `rsnumpy.random.Generator`}, optional
-        Controls reproducibility. Passed to `rsnumpy.random.default_rng`; the
+    rng : {None, int, `rsarray.random.Generator`}, optional
+        Controls reproducibility. Passed to `rsarray.random.default_rng`; the
         resulting Generator's bit stream directly drives BiteOpt's internal
         random draws.
 

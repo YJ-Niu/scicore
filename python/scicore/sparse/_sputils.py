@@ -6,7 +6,7 @@ from __future__ import annotations
 import sys
 from typing import Any, Literal
 import operator
-import rsnumpy as np
+import rsarray as np
 from math import prod
 import scicore.sparse as sp
 
@@ -20,8 +20,8 @@ supported_dtypes = [np.bool_, np.byte, np.ubyte, np.short, np.ushort, np.intc,
                     np.float32, np.float64, np.longdouble,
                     np.complex64, np.complex128, np.clongdouble]
 
-# Canonical names of the supported dtypes. rsnumpy's ``dtype.type`` returns a
-# builtin scalar type (``float``/``int``/``complex``) rather than the rsnumpy
+# Canonical names of the supported dtypes. rsarray's ``dtype.type`` returns a
+# builtin scalar type (``float``/``int``/``complex``) rather than the rsarray
 # scalar wrapper, so validating by ``dtype.type`` identity (as upstream NumPy
 # does) always fails here. Comparing by canonical dtype name is robust.
 _supported_dtype_names = set()
@@ -44,13 +44,13 @@ def upcast(*args):
     --------
     >>> from scicore.sparse._sputils import upcast
     >>> upcast('int32')
-    <class 'rsnumpy.int32'>
+    <class 'rsarray.int32'>
     >>> upcast('bool')
-    <class 'rsnumpy.bool'>
+    <class 'rsarray.bool'>
     >>> upcast('int32','float32')
-    <class 'rsnumpy.float64'>
+    <class 'rsarray.float64'>
     >>> upcast('bool',complex,float)
-    <class 'rsnumpy.complex128'>
+    <class 'rsarray.complex128'>
 
     """
 
@@ -122,9 +122,9 @@ def to_native(A):
 
 
 def getdtype(dtype, a=None, default=None):
-    """Form a supported rsnumpy dtype based on input arguments.
+    """Form a supported rsarray dtype based on input arguments.
 
-    Returns a valid ``rsnumpy.dtype`` from `dtype` if not None,
+    Returns a valid ``rsarray.dtype`` from `dtype` if not None,
     or else ``a.dtype`` if possible, or else the given `default`
     if not None, or else raise a ``TypeError``.
 
@@ -144,8 +144,8 @@ def getdtype(dtype, a=None, default=None):
     else:
         newdtype = np.dtype(dtype)
 
-    # Validate by canonical dtype name (see `_supported_dtype_names`); rsnumpy's
-    # `dtype.type` returns a builtin rather than the rsnumpy scalar type.
+    # Validate by canonical dtype name (see `_supported_dtype_names`); rsarray's
+    # `dtype.type` returns a builtin rather than the rsarray scalar type.
     if newdtype.name not in _supported_dtype_names:
         supported_dtypes_fmt = ", ".join(t.__name__ for t in supported_dtypes)
         raise ValueError(f"scipy.sparse does not support dtype {newdtype}. "
@@ -211,7 +211,7 @@ def safely_cast_index_arrays(A, idx_dtype=np.int32, msg=""):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import sparse
     >>> data = [3]
     >>> coords = (np.array([3]), np.array([1]))  # Note: int64 arrays
@@ -297,7 +297,7 @@ def get_index_dtype(arrays=(), maxval=None, check_contents=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import sparse
     >>> # select index dtype based on shape
     >>> shape = (3, 3)
@@ -313,7 +313,7 @@ def get_index_dtype(arrays=(), maxval=None, check_contents=False):
     >>> shape = (3, 3)
     >>> idx_dtype = sparse.get_index_dtype(A.indptr, maxval=max(shape))
     >>> idx_dtype
-    <class 'rsnumpy.int32'>
+    <class 'rsarray.int32'>
     """
     # not using intc directly due to misinteractions with pythran
     if np.intc().itemsize != 4:
@@ -348,7 +348,7 @@ def get_index_dtype(arrays=(), maxval=None, check_contents=False):
 
 
 def get_sum_dtype(dtype: np.dtype) -> np.dtype | type[np.generic]:
-    """Mimic rsnumpy's casting for np.sum"""
+    """Mimic rsarray's casting for np.sum"""
     if dtype.kind == 'u' and np.can_cast(dtype, np.uint):
         return np.dtype(np.uint)
     if np.can_cast(dtype, np.int_):
@@ -456,7 +456,7 @@ def validateaxis(axis, *, ndim=2) -> tuple[int, ...] | None:
 
 
 def check_shape(args, current_shape=None, *, allow_nd=(2,)) -> tuple[int, ...]:
-    """Imitate rsnumpy.matrix handling of shape arguments
+    """Imitate rsarray.matrix handling of shape arguments
 
     Parameters
     ----------
@@ -590,7 +590,7 @@ def convert_pydata_sparse_to_scipy(
 # ones below do not.
 
 def matrix(*args, **kwargs):
-    # rsnumpy has no `np.matrix` subclass; plain 2-D arrays are sufficient
+    # rsarray has no `np.matrix` subclass; plain 2-D arrays are sufficient
     # for all callers (matrix semantics are deprecated in NumPy anyway).
     return np.array(*args, **kwargs)
 

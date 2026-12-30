@@ -1,6 +1,6 @@
 import math
 import pytest
-import rsnumpy as np
+import rsarray as np
 from copy import deepcopy
 
 from scicore import stats, special

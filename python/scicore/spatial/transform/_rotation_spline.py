@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import xp_capabilities
 from scicore.linalg import solve_banded
@@ -281,7 +281,7 @@ class RotationSpline:
     Examples
     --------
     >>> from scicore.spatial.transform import Rotation, RotationSpline
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     Define the sequence of times and rotations from the Euler angles:
 

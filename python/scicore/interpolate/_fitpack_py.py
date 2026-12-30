@@ -4,7 +4,7 @@ __all__ = ['splrep', 'splprep', 'splev', 'splint', 'sproot', 'spalde',
 
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 
 # These are in the API for fitpack even if not used in fitpack.py itself.
 from ._fitpack_impl import bisplrep, bisplev, dblint  # noqa: F401
@@ -135,7 +135,7 @@ def splprep(x, w=None, u=None, ub=None, ue=None, k=3, task=0, s=None, t=None,
     --------
     Generate a discretization of a limacon curve in the polar coordinates:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> phi = np.linspace(0, 2.*np.pi, 40)
     >>> r = 0.5 + np.cos(phi)         # polar coords
     >>> x, y = r * np.cos(phi), r * np.sin(phi)    # convert to cartesian
@@ -292,7 +292,7 @@ def splrep(x, y, w=None, xb=None, xe=None, k=3, task=0, s=None, t=None,
     Further examples are given in
     :ref:`in the tutorial <tutorial-interpolate_splXXX>`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.interpolate import splev, splrep
     >>> x = np.linspace(0, 10, 10)
@@ -615,7 +615,7 @@ def spalde(x, tck):
     In this example, we will demonstrate that `spalde` is equivalent to
     calling `splev` and `splder`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.interpolate import BSpline, spalde, splder, splev
 
@@ -730,7 +730,7 @@ def insert(x, tck, m=1, per=0):
     You can insert knots into a B-spline.
 
     >>> from scicore.interpolate import splrep, insert
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.linspace(0, 10, 5)
     >>> y = np.sin(x)
     >>> tck = splrep(x, y)
@@ -810,7 +810,7 @@ def splder(tck, n=1):
     This can be used for finding maxima of a curve:
 
     >>> from scicore.interpolate import splrep, splder, sproot
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.linspace(0, 10, 70)
     >>> y = np.sin(x)
     >>> spl = splrep(x, y, k=4)
@@ -877,7 +877,7 @@ def splantider(tck, n=1):
     Examples
     --------
     >>> from scicore.interpolate import splrep, splder, splantider, splev
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.linspace(0, np.pi/2, 70)
     >>> y = 1 / np.sqrt(1 - 0.8*np.sin(x)**2)
     >>> spl = splrep(x, y)

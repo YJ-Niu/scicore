@@ -3,7 +3,7 @@
 Replaces the Cython module ``scipy/linalg/_cythonized_array_utils.pyx``; the
 element walks now run in the unified Rust extension.
 
-Three data paths are used, because rsnumpy only exposes a zero-copy buffer for
+Three data paths are used, because rsarray only exposes a zero-copy buffer for
 float64 arrays:
 
 * float64  -> ``is_sym_f64``          (``memoryview``, zero copy)
@@ -12,7 +12,7 @@ float64 arrays:
   integer dtypes)
 """
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._util import _apply_over_batch
 

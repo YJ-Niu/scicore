@@ -4,7 +4,7 @@ programming equality constraints.
 """
 # Author: Matt Haberland
 
-import rsnumpy as np
+import rsarray as np
 from scicore.linalg import svd
 from scicore.linalg.interpolative import interp_decomp
 import scicore

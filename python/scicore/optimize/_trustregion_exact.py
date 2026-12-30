@@ -1,5 +1,5 @@
 """Nearly exact trust-region optimization subproblem."""
-import rsnumpy as np
+import rsarray as np
 from scicore.linalg import (norm, get_lapack_funcs, solve_triangular,
                           cho_solve)
 from ._trustregion import (_minimize_trust_region, BaseQuadraticSubproblem)

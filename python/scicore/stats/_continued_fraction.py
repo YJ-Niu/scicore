@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 from scicore._external import array_api_extra as xpx
 from scicore._lib._array_api import (
@@ -193,7 +193,7 @@ def _continued_fraction(a, b, *, args=(), tolerances=None, maxiter=100, log=Fals
     In this case, all the terms have been precomputed, so we call `_continued_fraction`
     with simple callables which simply return the precomputed coefficients:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special._continued_fraction import _continued_fraction
     >>> res = _continued_fraction(a=lambda n: 1, b=lambda n: b[n], maxiter=len(b) - 1)
     >>> (res.f - np.pi) / np.pi

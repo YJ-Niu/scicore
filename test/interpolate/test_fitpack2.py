@@ -4,14 +4,14 @@ import os
 import sys
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 from pytest import raises as assert_raises
 from scicore._lib._array_api import (
     xp_assert_equal, xp_assert_close, assert_almost_equal, assert_array_almost_equal
 )
 
-from rsnumpy import array, diff, linspace, meshgrid, ones, pi, shape
+from rsarray import array, diff, linspace, meshgrid, ones, pi, shape
 from scicore.interpolate._fitpack_py import bisplrep, bisplev, splrep, spalde
 from scicore.interpolate._fitpack2 import (UnivariateSpline,
         LSQUnivariateSpline, InterpolatedUnivariateSpline,

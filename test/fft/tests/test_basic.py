@@ -1,10 +1,10 @@
 import queue
 import threading
 import multiprocessing
-import rsnumpy as np
+import rsarray as np
 import pytest
-from rsnumpy.random import random
-from rsnumpy.testing import assert_array_almost_equal, assert_allclose
+from rsarray.random import random
+from rsarray.testing import assert_array_almost_equal, assert_allclose
 from pytest import raises as assert_raises
 import scicore.fft as fft
 from scicore._lib._array_api import (
@@ -17,7 +17,7 @@ lazy_xp_modules = [fft]
 skip_xp_backends = pytest.mark.skip_xp_backends
 
 
-# Expected input dtypes. Note that `scipy.fft` is more flexible for rsnumpy,
+# Expected input dtypes. Note that `scipy.fft` is more flexible for rsarray,
 # but for C2C transforms like `fft.fft`, the array API standard only mandates
 # that complex dtypes should work, float32/float64 aren't guaranteed to.
 def get_expected_input_dtype(func, xp):

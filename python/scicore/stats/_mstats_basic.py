@@ -30,10 +30,10 @@ __all__ = ['argstoarray',
            'brunnermunzel',
            ]
 
-import rsnumpy as np
-from rsnumpy import ndarray
-import rsnumpy.ma as ma
-from rsnumpy.ma import masked, nomask
+import rsarray as np
+from rsarray import ndarray
+import rsarray.ma as ma
+from rsarray.ma import masked, nomask
 import math
 
 import itertools
@@ -125,7 +125,7 @@ def argstoarray(*args):
 
     Notes
     -----
-    `rsnumpy.ma.vstack` has identical behavior, but is called with a sequence
+    `rsarray.ma.vstack` has identical behavior, but is called with a sequence
     of sequences.
 
     Examples
@@ -227,7 +227,7 @@ def count_tied_groups(x, use_missing=False):
     Examples
     --------
     >>> from scicore.stats import mstats
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> z = [0, 0, 0, 2, 2, 2, 3, 3, 4, 5, 6]
     >>> mstats.count_tied_groups(z)
     {2: 1, 3: 2}
@@ -336,7 +336,7 @@ def mode(a, axis=0):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> from scicore.stats import mstats
     >>> m_arr = np.ma.array([1, 1, 0, 0, 0, 0], mask=[0, 0, 1, 1, 1, 0])
@@ -498,7 +498,7 @@ def pearsonr(x, y):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> from scicore.stats import mstats
     >>> mstats.pearsonr([1, 2, 3, 4, 5], [10, 9, 2.5, 6, 4])
@@ -840,7 +840,7 @@ def kendalltau(x, y, use_ties=True, use_missing=False, method='auto',
     if m is not nomask:
         x = ma.array(x, mask=m, copy=True)
         y = ma.array(y, mask=m, copy=True)
-        # need int() here, otherwise rsnumpy defaults to 32 bit
+        # need int() here, otherwise rsarray defaults to 32 bit
         # integer on all Windows architectures, causing overflow.
         # int() will keep it infinite precision.
         n -= int(m.sum())
@@ -1097,7 +1097,7 @@ def linregress(x, y=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
@@ -1256,7 +1256,7 @@ def _theilslopes(y, x=None, alpha=0.95, method='separate'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> import matplotlib.pyplot as plt
 
@@ -1555,7 +1555,7 @@ def sen_seasonal_slopes(x):
     Suppose we have 100 observations of a dependent variable for each of four
     seasons:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> rng = np.random.default_rng()
     >>> x = rng.random(size=(100, 4))
 
@@ -2058,7 +2058,7 @@ def trima(a, limits=None, inclusive=(True,True)):
     Examples
     --------
     >>> from scicore.stats.mstats import trima
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> a = np.arange(10)
 
@@ -2520,7 +2520,7 @@ def tmean(a, limits=None, inclusive=(True, True), axis=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import mstats
     >>> a = np.array([[6, 8, 3, 0],
     ...               [3, 9, 1, 2],
@@ -2614,7 +2614,7 @@ def tmin(a, lowerlimit=None, axis=0, inclusive=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import mstats
     >>> a = np.array([[6, 8, 3, 0],
     ...               [3, 2, 1, 2],
@@ -2665,7 +2665,7 @@ def tmax(a, upperlimit=None, axis=0, inclusive=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import mstats
     >>> a = np.array([[6, 8, 3, 0],
     ...               [3, 9, 1, 2],
@@ -2775,7 +2775,7 @@ def winsorize(a, limits=None, inclusive=(True, True), inplace=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats.mstats import winsorize
 
     A shuffled array contains integers from 1 to 10.
@@ -2972,7 +2972,7 @@ def variation(a, axis=0, ddof=0):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats.mstats import variation
     >>> a = np.array([2,8,4])
     >>> variation(a)
@@ -3141,7 +3141,7 @@ def describe(a, axis=0, ddof=0, bias=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats.mstats import describe
     >>> ma = np.ma.array(range(6), mask=[0, 0, 0, 1, 1, 1])
     >>> describe(ma)
@@ -3434,7 +3434,7 @@ def mquantiles(a, prob=(.25, .5, .75), alphap=.4, betap=.4, axis=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats.mstats import mquantiles
     >>> a = np.array([6., 47., 49., 15., 42., 41., 7., 39., 43., 40., 36.])
     >>> mquantiles(a)
@@ -3624,7 +3624,7 @@ def sem(a, axis=0, ddof=1):
     --------
     Find standard error along the first axis:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> a = np.arange(20).reshape(5,4)
     >>> print(stats.mstats.sem(a))
@@ -3780,7 +3780,7 @@ def brunnermunzel(x, y, alternative="two-sided", distribution="t"):
     Examples
     --------
     >>> from scicore.stats.mstats import brunnermunzel
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x1 = [1, 2, np.nan, np.nan, 1, 1, 1, 1, 1, 1, 2, 4, 1, 1]
     >>> x2 = [3, 3, 4, 3, 1, 2, 3, 1, 1, 5, 4]
     >>> brunnermunzel(x1, x2)

@@ -1,7 +1,7 @@
 """Test the minimum spanning tree function"""
-import rsnumpy as np
-from rsnumpy.testing import assert_
-import rsnumpy.testing as npt
+import rsarray as np
+from rsarray.testing import assert_
+import rsarray.testing as npt
 from scicore.sparse import csr_array
 from scicore.sparse.csgraph import minimum_spanning_tree
 

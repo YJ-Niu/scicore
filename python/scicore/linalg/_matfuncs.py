@@ -3,8 +3,8 @@
 #
 import warnings
 
-import rsnumpy as np
-from rsnumpy import (dot, diag, prod, logical_not, ravel, transpose,
+import rsarray as np
+from rsarray import (dot, diag, prod, logical_not, ravel, transpose,
                    conjugate, absolute, amax, sign, isfinite, triu)
 
 from scicore._lib._util import _apply_over_batch, _deprecate_dtypes
@@ -124,7 +124,7 @@ def fractional_matrix_power(A, t):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import fractional_matrix_power
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> b = fractional_matrix_power(a, 0.5)
@@ -180,7 +180,7 @@ def logm(A):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import logm, expm
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> b = logm(a)
@@ -251,7 +251,7 @@ def expm(A):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import expm, sinm, cosm
 
     Matrix version of the formula exp(0) = 1:
@@ -374,7 +374,7 @@ def sqrtm(A):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import sqrtm
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> r = sqrtm(a)
@@ -453,7 +453,7 @@ def cosm(A):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import expm, sinm, cosm
 
     Euler's identity (exp(i*theta) = cos(theta) + i*sin(theta))
@@ -494,7 +494,7 @@ def sinm(A):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import expm, sinm, cosm
 
     Euler's identity (exp(i*theta) = cos(theta) + i*sin(theta))
@@ -535,7 +535,7 @@ def tanm(A):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import tanm, sinm, cosm
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> t = tanm(a)
@@ -575,7 +575,7 @@ def coshm(A):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import tanhm, sinhm, coshm
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> c = coshm(a)
@@ -615,7 +615,7 @@ def sinhm(A):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import tanhm, sinhm, coshm
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> s = sinhm(a)
@@ -655,7 +655,7 @@ def tanhm(A):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import tanhm, sinhm, coshm
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> t = tanhm(a)
@@ -733,7 +733,7 @@ def funm(A, func, disp=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import funm
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> funm(a, lambda x: x*x)
@@ -880,7 +880,7 @@ def khatri_rao(a, b):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> a = np.array([[1, 2, 3], [4, 5, 6]])
     >>> b = np.array([[3, 4, 5], [6, 7, 8], [2, 3, 9]])

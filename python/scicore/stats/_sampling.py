@@ -1,6 +1,6 @@
 import math
 import numbers
-import rsnumpy as np
+import rsarray as np
 from scicore import stats
 from scicore import special as sc
 from ._qmc import (check_random_state as check_random_state_qmc,
@@ -191,7 +191,7 @@ def powerlaw_pdf(x, a):
 # - pdf: the pdf of the distribution (callable). The signature of the pdf
 #   is float -> float (i.e., the function does not have to be vectorized).
 #   If possible, functions like log or exp from the module math should be
-#   preferred over functions from rsnumpy since the PINV setup will be faster
+#   preferred over functions from rsarray since the PINV setup will be faster
 #   in that case.
 # - check_pinv_params: callable f that returns true if the shape parameters
 #   (args) are recommended parameters for PINV (i.e., the u-error does
@@ -446,8 +446,8 @@ class FastGeneratorInversion:
         high, raise a ValueError. If True, any shape parameters that are valid
         for the distribution are accepted. This can be useful for testing.
         The default is False.
-    random_state : {None, int, `rsnumpy.random.Generator`,
-                        `rsnumpy.random.RandomState`}, optional
+    random_state : {None, int, `rsarray.random.Generator`,
+                        `rsarray.random.RandomState`}, optional
 
             A NumPy random number generator or seed for the underlying NumPy
             random number generator used to generate the stream of uniform
@@ -462,7 +462,7 @@ class FastGeneratorInversion:
     ----------
     loc : float
         The location parameter.
-    random_state : {`rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}
+    random_state : {`rsarray.random.Generator`, `rsarray.random.RandomState`}
         The random state used in relevant methods like `rvs` (unless
         another `random_state` is passed as an argument to these methods).
     scale : float
@@ -549,7 +549,7 @@ class FastGeneratorInversion:
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> from scicore.stats.sampling import FastGeneratorInversion
 
@@ -935,8 +935,8 @@ class FastGeneratorInversion:
         size : int, optional
             The number of random points over which the error is estimated.
             Default is ``100000``.
-        random_state : {None, int, `rsnumpy.random.Generator`,
-                        `rsnumpy.random.RandomState`}, optional
+        random_state : {None, int, `rsarray.random.Generator`,
+                        `rsarray.random.RandomState`}, optional
 
             A NumPy random number generator or seed for the underlying NumPy
             random number generator used to generate the stream of uniform
@@ -989,7 +989,7 @@ class FastGeneratorInversion:
         Examples
         --------
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> from scicore.stats.sampling import FastGeneratorInversion
 
@@ -1145,10 +1145,10 @@ class RatioUniforms:
         The upper bound of the bounding rectangle in the v-direction.
     c : float, optional
         Shift parameter of ratio-of-uniforms method, see Notes. Default is 0.
-    random_state : {None, int, `rsnumpy.random.Generator`,
-                    `rsnumpy.random.RandomState`}, optional
+    random_state : {None, int, `rsarray.random.Generator`,
+                    `rsarray.random.RandomState`}, optional
 
-        If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+        If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
         singleton is used.
         If `seed` is an int, a new ``RandomState`` instance is used,
         seeded with `seed`.
@@ -1219,7 +1219,7 @@ class RatioUniforms:
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
 
     >>> from scicore.stats.sampling import RatioUniforms

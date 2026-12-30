@@ -4,12 +4,12 @@ from functools import lru_cache
 
 import pytest
 
-from rsnumpy.testing import (assert_,
+from rsarray.testing import (assert_,
                            assert_allclose,
                            assert_equal,
                            assert_array_equal)
-import rsnumpy as np
-from rsnumpy import finfo, power, nan, isclose, sqrt, exp, sin, cos
+import rsarray as np
+from rsarray import finfo, power, nan, isclose, sqrt, exp, sin, cos
 
 from scicore import optimize
 from scicore.optimize import (_zeros_py as zeros, newton, root_scalar,

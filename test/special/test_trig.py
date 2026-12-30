@@ -1,8 +1,8 @@
 import warnings
 
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_allclose
+import rsarray as np
+from rsarray.testing import assert_equal, assert_allclose
 
 from scicore.special._ufuncs import _sinpi as sinpi
 from scicore.special._ufuncs import _cospi as cospi

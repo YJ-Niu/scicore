@@ -14,7 +14,7 @@ Functions
 import math
 from warnings import warn
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import array_namespace, xp_capabilities
 from ._dcsrch import DCSRCH
 
@@ -285,7 +285,7 @@ def line_search_wolfe2(f, myfprime, xk, pk, gfk=None, old_fval=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.optimize import line_search
 
     An objective function and its gradient are defined.

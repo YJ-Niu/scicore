@@ -1,7 +1,7 @@
 """Schur decomposition functions."""
-import rsnumpy as np
-from rsnumpy import asarray_chkfinite, single, asarray, array
-from rsnumpy.linalg import norm
+import rsarray as np
+from rsarray import asarray_chkfinite, single, asarray, array
+from rsarray.linalg import norm
 
 from scicore._lib._util import _apply_over_batch
 from scicore._lib.deprecation import _NoValue
@@ -113,7 +113,7 @@ def schur(a, output='real', lwork=_NoValue, overwrite_a=False, sort=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import schur, eigvals
     >>> A = np.array([[0, 2, 2], [0, 1, 2], [1, 0, 1]])
     >>> T, Z = schur(A)
@@ -308,7 +308,7 @@ def rsf2csf(T, Z, check_finite=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import schur, rsf2csf
     >>> A = np.array([[0, 2, 2], [0, 1, 2], [1, 0, 1]])
     >>> T, Z = schur(A)

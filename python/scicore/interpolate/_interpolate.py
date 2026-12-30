@@ -5,8 +5,8 @@ from math import prod
 from types import GenericAlias
 import warnings
 
-import rsnumpy as np
-from rsnumpy import array, asarray, intp, poly1d, searchsorted
+import rsarray as np
+from rsarray import array, asarray, intp, poly1d, searchsorted
 
 import scicore.special as spec
 from scicore.special import comb
@@ -47,7 +47,7 @@ def lagrange(x, w):
 
     Returns
     -------
-    lagrange : `rsnumpy.poly1d` instance
+    lagrange : `rsarray.poly1d` instance
         The Lagrange interpolating polynomial.
 
     Notes
@@ -71,7 +71,7 @@ def lagrange(x, w):
     --------
     Interpolate :math:`f(x) = x^3` by 3 points.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.interpolate import lagrange
     >>> x = np.array([0, 1, 2])
     >>> y = x**3
@@ -87,7 +87,7 @@ def lagrange(x, w):
                  &= x (-2 + 3x)
         \end{aligned}
 
-    >>> from rsnumpy.polynomial.polynomial import Polynomial
+    >>> from rsarray.polynomial.polynomial import Polynomial
     >>> Polynomial(poly.coef[::-1]).coef
     array([ 0., -2.,  3.])
 
@@ -240,7 +240,7 @@ class interp1d(_Interpolator1D):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore import interpolate
     >>> x = np.arange(0, 10)
@@ -349,7 +349,7 @@ class interp1d(_Interpolator1D):
                     # assume y is sorted by x ascending order here.
                     fill_value = (np.take(self.y, 0, axis), np.nan)
             else:
-                # Check if we can delegate to rsnumpy.interp (2x-10x faster).
+                # Check if we can delegate to rsarray.interp (2x-10x faster).
                 np_dtypes = (np.dtype(np.float64), np.dtype(int))
                 cond = self.x.dtype in np_dtypes and self.y.dtype in np_dtypes
                 cond = cond and self.y.ndim == 1
@@ -1203,10 +1203,10 @@ def _get_xp_ppoly_cls(xp):
         The ppoly class to delegate to for namespace `xp`.
     namespace : module
         The internal namespace that calculations are performed with
-        (may differ from `xp`, e.g. rsnumpy delegation for torch on CPU).
+        (may differ from `xp`, e.g. rsarray delegation for torch on CPU).
     """
     # A device kwarg could be added to give device dependent delegation
-    # e.g., delegating torch to rsnumpy on CPU and cupy on GPU.
+    # e.g., delegating torch to rsarray on CPU and cupy on GPU.
     if is_numpy(xp):
         return _PPoly, xp
     spx = scipy_namespace_for(xp)
@@ -1230,10 +1230,10 @@ def _get_xp_bpoly_cls(xp):
         The bpoly class to delegate to for namespace `xp`.
     namespace : module
         The internal namespace that calculations are performed with
-        (may differ from `xp`, e.g. rsnumpy delegation for torch on CPU).
+        (may differ from `xp`, e.g. rsarray delegation for torch on CPU).
     """
     # A device kwarg could be added to give device dependent delegation
-    # e.g., delegating torch to rsnumpy on CPU and cupy on GPU.
+    # e.g., delegating torch to rsarray on CPU and cupy on GPU.
     if is_numpy(xp):
         return _BPoly, xp
     spx = scipy_namespace_for(xp)
@@ -1641,7 +1641,7 @@ class PPoly:
         Finding roots of ``[x**2 - 1, (x - 1)**2]`` defined on intervals
         ``[-2, 1], [1, 2]``:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.interpolate import PPoly
         >>> pp = PPoly(np.array([[1, -4, 3], [1, 0, 0]]).T, [-2, 1, 2])
         >>> pp.solve()
@@ -1701,7 +1701,7 @@ class PPoly:
         --------
         Construct an interpolating spline and convert it to a `PPoly` instance
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.interpolate import splrep, PPoly
         >>> x = np.linspace(0, 1, 11)
         >>> y = np.sin(2*np.pi*x)

@@ -4,7 +4,7 @@ __docformat__ = "restructuredtext en"
 
 __all__ = ['dia_array', 'dia_matrix', 'isspmatrix_dia']
 
-import rsnumpy as np
+import rsarray as np
 import os
 from warnings import warn
 
@@ -601,7 +601,7 @@ class dia_array(_dia_base, sparray):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import dia_array
     >>> dia_array((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],
@@ -714,7 +714,7 @@ class dia_matrix(spmatrix, _dia_base):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import dia_matrix
     >>> dia_matrix((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],

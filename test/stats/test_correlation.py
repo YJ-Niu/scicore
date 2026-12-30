@@ -1,6 +1,6 @@
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 
 from scicore.conftest import skip_xp_invalid_arg
 import scicore._external.array_api_extra as xpx

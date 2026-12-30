@@ -14,7 +14,7 @@ Functions
 
 """
 
-import rsnumpy as np
+import rsarray as np
 
 from ._optimize import OptimizeResult, OptimizeWarning
 from warnings import warn
@@ -44,7 +44,7 @@ def _linprog_fallback(lp, solver_options):
 
     Fallback for the HiGHS methods when the HiGHS backend is unavailable
     (the C++ extension was replaced by a stub). Deliberately works on
-    plain Python floats and lists, avoiding parts of the rsnumpy array
+    plain Python floats and lists, avoiding parts of the rsarray array
     API that are not yet reliable.
 
     Returns the same result dict as ``_linprog_highs``.
@@ -690,7 +690,7 @@ def linprog(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
 
         For mixed integrality constraints, supply an array of shape ``c.shape``.
         To infer a constraint on each decision variable from shorter inputs,
-        the argument will be broadcast to ``c.shape`` using `rsnumpy.broadcast_to`.
+        the argument will be broadcast to ``c.shape`` using `rsarray.broadcast_to`.
 
         This argument is currently used only by the
         :ref:`'highs' <optimize.linprog-highs>` method and is ignored otherwise.

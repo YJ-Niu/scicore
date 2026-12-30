@@ -1,8 +1,8 @@
-//! Rust port of the pure-rsnumpy 1-D filter kernels from
+//! Rust port of the pure-rsarray 1-D filter kernels from
 //! `scicore/ndimage/_nd_image.py` (`correlate1d`, `uniform_filter1d`,
 //! `min_or_max_filter1d`; scipy `ni_filters.c` semantics).
 //!
-//! rsnumpy only exposes a **read-only** float64 buffer, so the kernels read
+//! rsarray only exposes a **read-only** float64 buffer, so the kernels read
 //! the input zero-copy through `PyBuffer<f64>` and return a flat C-ordered
 //! result that the Python layer writes back with
 //! `out[...] = np.asarray(result).reshape(shape)`.
@@ -92,7 +92,7 @@ fn borrow_f64<'a>(view: &'a PyBuffer<f64>, shape: &[usize]) -> PyResult<&'a [f64
 
 /// Borrow a C-contiguous **writable** float64 buffer as a mutable slice,
 /// without copying.  Requires the source to have exported a writable buffer —
-/// rsnumpy `ndarray` always does (owned data, no shared views), so this backs
+/// rsarray `ndarray` always does (owned data, no shared views), so this backs
 /// zero-copy in-place write-back for the kernels below.
 fn borrow_f64_mut<'a>(view: &'a mut PyBuffer<f64>, shape: &[usize]) -> PyResult<&'a mut [f64]> {
     if view.readonly() {

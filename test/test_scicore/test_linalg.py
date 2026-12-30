@@ -5,7 +5,7 @@ broken; they will XPASS once the port catches up (strict=False, so an
 XPASS is reported, not a failure).
 """
 import pytest
-import rsnumpy as np
+import rsarray as np
 
 import scicore.linalg as sla
 

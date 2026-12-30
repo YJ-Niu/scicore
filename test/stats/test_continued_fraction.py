@@ -1,7 +1,7 @@
 import math
 
 import pytest
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import array_namespace
 from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_less, xp_assert_equal

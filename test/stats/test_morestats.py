@@ -6,9 +6,9 @@ import sys
 import warnings
 from functools import partial
 
-import rsnumpy as np
-from rsnumpy.random import RandomState
-from rsnumpy.testing import (assert_almost_equal,
+import rsarray as np
+from rsarray.random import RandomState
+from rsarray.testing import (assert_almost_equal,
                            assert_array_almost_equal, assert_array_less,
                            assert_, assert_allclose, assert_equal)
 import pytest
@@ -3095,7 +3095,7 @@ class TestYeojohnson_llf:
                               (2., 13.040657538043835)])
     def test_against_reference(self, lmb, ref, xp):
         # Reference values generated with mpsci, e.g.
-        # import rsnumpy as np
+        # import rsarray as np
         # from mpmath import mp
         # from mpsci.stats import yeojohnson_llf
         # mp.dps = 100

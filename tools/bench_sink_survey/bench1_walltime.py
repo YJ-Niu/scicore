@@ -1,11 +1,11 @@
-"""scicore (rsnumpy) vs scipy (real numpy) wall-time comparison.
+"""scicore (rsarray) vs scipy (real numpy) wall-time comparison.
 
 Same problems, same process. Measures only wall time; see bench2_profile.py
 for the callback-vs-inner-loop breakdown.
 """
 import time
 
-import rsnumpy as np
+import rsarray as np
 import numpy as npr
 import scipy.integrate as spi
 import scipy.optimize as spo
@@ -59,7 +59,7 @@ def y_heat(n):
     return [1.0 if i % 3 == 0 else 0.0 for i in range(n)]
 
 
-# NOTE: float() wraps work around the rsnumpy getitem quirk (scalar index
+# NOTE: float() wraps work around the rsarray getitem quirk (scalar index
 # returns a (1,) sub-array), which otherwise makes scicore fsolve/leastsq
 # see shape (n,1).  Symmetric for both libraries; realistic user code.
 def fsys(x):

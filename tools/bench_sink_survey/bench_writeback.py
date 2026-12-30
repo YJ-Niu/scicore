@@ -6,7 +6,7 @@ matches the old path and scipy to 1e-12.
 import statistics
 import time
 
-import rsnumpy as np
+import rsarray as np
 import numpy as npr
 import scipy.ndimage as sni
 import scicore.ndimage._nd_image as nni

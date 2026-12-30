@@ -7,7 +7,7 @@ potentials, O(n^2 m) for an n x m cost matrix.
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['linear_sum_assignment']
 

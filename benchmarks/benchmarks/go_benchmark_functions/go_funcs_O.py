@@ -1,4 +1,4 @@
-from rsnumpy import sum, cos, exp, pi, asarray
+from rsarray import sum, cos, exp, pi, asarray
 from .go_benchmark import Benchmark
 
 

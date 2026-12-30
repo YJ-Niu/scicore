@@ -1,12 +1,12 @@
 """Stub replacement for the deleted C ``_csparsetools`` extension.
 
 Provides low-level sparse-matrix routines used by ``scipy.sparse._lil`` and
-other modules, implemented on top of :mod:`rsnumpy`.  This is a stub.
+other modules, implemented on top of :mod:`rsarray`.  This is a stub.
 """
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 
 def lil_flatten_to_array(data, out):

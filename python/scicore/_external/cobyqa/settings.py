@@ -1,7 +1,7 @@
 import sys
 from enum import Enum
 
-import rsnumpy as np
+import rsarray as np
 
 
 # Exit status.

@@ -141,11 +141,11 @@ class _ProbabilityDistribution(ABC):
             Not all `method` options are available for all distributions.
             If the selected `method` is not available, a `NotImplementedError``
             will be raised.
-        rng : `rsnumpy.random.Generator` or `scipy.stats.qmc.QMCEngine`, optional
+        rng : `rsarray.random.Generator` or `scipy.stats.qmc.QMCEngine`, optional
             Pseudo- or quasi-random number generator state. When `rng` is None,
-            a new `rsnumpy.random.Generator` is created using entropy from the
-            operating system. Types other than `rsnumpy.random.Generator` and
-            `scipy.stats.qmc.QMCEngine` are passed to `rsnumpy.random.default_rng`
+            a new `rsarray.random.Generator` is created using entropy from the
+            operating system. Types other than `rsarray.random.Generator` and
+            `scipy.stats.qmc.QMCEngine` are passed to `rsarray.random.default_rng`
             to instantiate a ``Generator``.
 
             If `rng` is an instance of `scipy.stats.qmc.QMCEngine` configured to use
@@ -167,7 +167,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> X = stats.Uniform(a=0., b=1.)
 
@@ -459,7 +459,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> X = stats.Normal(mu=1., sigma=2.)
 
@@ -1097,7 +1097,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> X = stats.Uniform(a=-1.0, b=1.0)
 
@@ -1247,7 +1247,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> X = stats.Binomial(n=10, p=0.5)
 
@@ -1465,7 +1465,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
@@ -1593,7 +1593,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
@@ -1679,7 +1679,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
@@ -1801,7 +1801,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
@@ -1888,7 +1888,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
@@ -2001,7 +2001,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
@@ -2087,7 +2087,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
@@ -2163,7 +2163,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> X = stats.Uniform(a=-1., b=1.)
 

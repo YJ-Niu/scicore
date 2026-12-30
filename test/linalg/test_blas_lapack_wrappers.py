@@ -21,9 +21,9 @@ Covered here:
 import gc
 import sys
 
-import rsnumpy as np
+import rsarray as np
 import pytest
-from rsnumpy.testing import assert_allclose, assert_equal
+from rsarray.testing import assert_allclose, assert_equal
 from pytest import raises as assert_raises
 
 from scicore.linalg import get_lapack_funcs

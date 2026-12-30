@@ -3,7 +3,7 @@
 # Author: Jordi Montes <jomsdev@gmail.com>
 # August 28, 2017
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._util import (check_random_state, rng_integers,
                               _transition_to_rng, _apply_over_batch)
@@ -28,11 +28,11 @@ def _cwt_matrix(n_rows, n_columns, dtype, rng=None):
         Number of columns of S
     dtype : dtype
         The dtype of the array.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
     Returns
     -------
@@ -79,11 +79,11 @@ def clarkson_woodruff_transform(input_matrix, sketch_size, rng=None):
         Input matrix.
     sketch_size : int
         Number of rows for the sketch.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
     Returns
     -------
@@ -113,7 +113,7 @@ def clarkson_woodruff_transform(input_matrix, sketch_size, rng=None):
     is in ``scipy.sparse.csc_array`` format gives the quickest
     computation time for sparse input.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> from scicore import sparse
     >>> rng = np.random.default_rng()
@@ -141,7 +141,7 @@ def clarkson_woodruff_transform(input_matrix, sketch_size, rng=None):
     --------
     Create a big dense matrix ``A`` for the example:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> n_rows, n_columns  = 15000, 100
     >>> rng = np.random.default_rng()

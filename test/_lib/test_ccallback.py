@@ -1,4 +1,4 @@
-from rsnumpy.testing import assert_equal, assert_
+from rsarray.testing import assert_equal, assert_
 from pytest import raises as assert_raises
 
 import time

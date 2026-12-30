@@ -1,7 +1,7 @@
 from scicore._lib.uarray import generate_multimethod, Dispatchable
 from scicore._lib._array_api import xp_capabilities
 
-import rsnumpy as np
+import rsarray as np
 
 
 def _x_replacer(args, kwargs, dispatchables):
@@ -19,7 +19,7 @@ def _dispatch(func):
     """
     Function annotation that creates a uarray multimethod from the function
     """
-    return generate_multimethod(func, _x_replacer, domain="rsnumpy.scipy.fft")
+    return generate_multimethod(func, _x_replacer, domain="rsarray.scipy.fft")
 
 
 @xp_capabilities(allow_dask_compute=True)
@@ -144,7 +144,7 @@ def fft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     Examples
     --------
     >>> import scicore.fft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> scipy.fft.fft(np.exp(2j * np.pi * np.arange(8) / 8))
     array([-2.33486982e-16+1.14423775e-17j,  8.00000000e+00-1.25557246e-15j,
             2.33486982e-16+2.33486982e-16j,  0.00000000e+00+1.22464680e-16j,
@@ -253,7 +253,7 @@ def ifft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     Examples
     --------
     >>> import scicore.fft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> scipy.fft.ifft([0, 4, 0, 0])
     array([ 1.+0.j,  0.+1.j, -1.+0.j,  0.-1.j]) # may vary
 
@@ -542,7 +542,7 @@ def hfft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     Examples
     --------
     >>> from scicore.fft import fft, hfft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = 2 * np.pi * np.arange(10) / 10
     >>> signal = np.cos(a) + 3j * np.sin(3 * a)
     >>> fft(signal).round(10)
@@ -614,7 +614,7 @@ def ihfft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     Examples
     --------
     >>> from scicore.fft import ifft, ihfft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> spectrum = np.array([ 15, -4, 0, -1, 0, -4])
     >>> ifft(spectrum)
     array([1.+0.j,  2.+0.j,  3.+0.j,  4.+0.j,  3.+0.j,  2.+0.j]) # may vary
@@ -698,7 +698,7 @@ def fftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     Examples
     --------
     >>> import scicore.fft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.mgrid[:3, :3, :3][0]
     >>> scipy.fft.fftn(x, axes=(1, 2))
     array([[[ 0.+0.j,   0.+0.j,   0.+0.j], # may vary
@@ -811,7 +811,7 @@ def ifftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     Examples
     --------
     >>> import scicore.fft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.eye(4)
     >>> scipy.fft.ifftn(scipy.fft.fftn(x, axes=(0,)), axes=(1,))
     array([[1.+0.j,  0.+0.j,  0.+0.j,  0.+0.j], # may vary
@@ -917,7 +917,7 @@ def fft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None, *
     Examples
     --------
     >>> import scicore.fft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.mgrid[:5, :5][0]
     >>> scipy.fft.fft2(x)
     array([[ 50.  +0.j        ,   0.  +0.j        ,   0.  +0.j        , # may vary
@@ -1020,7 +1020,7 @@ def ifft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None, 
     Examples
     --------
     >>> import scicore.fft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = 4 * np.eye(4)
     >>> scipy.fft.ifft2(x)
     array([[1.+0.j,  0.+0.j,  0.+0.j,  0.+0.j], # may vary
@@ -1115,7 +1115,7 @@ def rfftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     Examples
     --------
     >>> import scicore.fft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.ones((2, 2, 2))
     >>> scipy.fft.rfftn(x)
     array([[[8.+0.j,  0.+0.j], # may vary
@@ -1183,7 +1183,7 @@ def rfft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None, 
     Examples
     --------
     >>> import scicore.fft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.broadcast_to([1, 0, -1, 0], (4, 4))
     >>> scipy.fft.rfft2(x)
     array([[0.+0.j, 8.+0.j, 0.+0.j],
@@ -1288,7 +1288,7 @@ def irfftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     Examples
     --------
     >>> import scicore.fft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.zeros((3, 2, 2))
     >>> x[0, 0, 0] = 3 * 2 * 2
     >>> scipy.fft.irfftn(x)
@@ -1358,7 +1358,7 @@ def irfft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None,
     it to the frequency domain, apply a lowpass filter, and then transform back
     to the spatial domain with `irfft2`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.fft import rfft2, irfft2, fftfreq, rfftfreq
     ...
@@ -1508,7 +1508,7 @@ def hfftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     Examples
     --------
     >>> import scicore.fft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.ones((3, 2, 2))
     >>> scipy.fft.hfftn(x)
     array([[[12.,  0.],
@@ -1570,7 +1570,7 @@ def hfft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None, 
     Examples
     --------
     >>> import scicore.fft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.array([[1+0j, 2+0j], [2+0j, 1+0j]])  # Hermitian-symmetric input
     >>> scipy.fft.hfft2(x, s=(2, 2))
     array([[ 6.,  0.],
@@ -1658,7 +1658,7 @@ def ihfftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     Examples
     --------
     >>> import scicore.fft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.ones((2, 2, 2))
     >>> scipy.fft.ihfftn(x)
     array([[[1.+0.j,  0.+0.j], # may vary

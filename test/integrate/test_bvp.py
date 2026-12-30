@@ -1,8 +1,8 @@
 import sys
 from io import StringIO
 
-import rsnumpy as np
-from rsnumpy.testing import (assert_, assert_array_equal, assert_allclose,
+import rsarray as np
+from rsarray.testing import (assert_, assert_array_equal, assert_allclose,
                            assert_equal)
 from pytest import raises as assert_raises
 

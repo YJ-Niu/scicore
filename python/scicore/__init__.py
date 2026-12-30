@@ -22,11 +22,11 @@ The sole public attribute is:
 
 import importlib as _importlib
 
-# Registers the rsnumpy compatibility layer (`rsnumpy.testing` & friends).
-# Must happen before anything else imports rsnumpy.
-from scicore import _rsnumpy_compat  # noqa: F401
+# Registers the rsarray compatibility layer (`rsarray.testing` & friends).
+# Must happen before anything else imports rsarray.
+from scicore import _rsarray_compat  # noqa: F401
 
-from rsnumpy import __version__ as __numpy_version__
+from rsarray import __version__ as __numpy_version__
 
 
 try:
@@ -47,7 +47,7 @@ del _distributor_init
 
 
 from scicore._external.packaging_version.version import Version, parse
-# In maintenance branch, change to np_maxversion N+3 if rsnumpy is at N
+# In maintenance branch, change to np_maxversion N+3 if rsarray is at N
 np_minversion = '1.2.0'
 np_maxversion = '9.9.99'
 if (parse(__numpy_version__) < Version(np_minversion) or

@@ -2,7 +2,7 @@ import math
 import pytest
 from pytest import raises as assert_raises
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore import stats
 from scicore.stats import norm, expon

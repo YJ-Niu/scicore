@@ -27,7 +27,7 @@ import warnings
 import operator
 from types import GenericAlias
 
-import rsnumpy as np
+import rsarray as np
 import scicore
 
 
@@ -338,7 +338,7 @@ class AAA(_BarycentricRational):
     Here we reproduce a number of the numerical examples from [1]_ as a demonstration
     of the functionality offered by this method.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.interpolate import AAA
     >>> import warnings
@@ -716,7 +716,7 @@ class FloaterHormannInterpolator(_BarycentricRational):
     Here we compare the method against polynomial interpolation for an example where
     the polynomial interpolation fails due to Runge's phenomenon.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.interpolate import (FloaterHormannInterpolator,
     ...                                BarycentricInterpolator)
     >>> def f(x):

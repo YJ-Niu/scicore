@@ -1,8 +1,8 @@
 # Tests for the CensoredData class.
 
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_array_equal
+import rsarray as np
+from rsarray.testing import assert_equal, assert_array_equal
 from scicore.stats import CensoredData
 
 

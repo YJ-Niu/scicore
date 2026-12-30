@@ -31,7 +31,7 @@
 # NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import xp_result_device, array_namespace
 from ._upfirdn_apply import _output_len, _apply, mode_enum
@@ -92,7 +92,7 @@ class _UpFIRDn:
         """Apply the prepared filter to the specified axis of N-D signal x."""
         output_len = _output_len(self._h_len_orig, x.shape[axis],
                                  self._up, self._down)
-        # rsnumpy's zeros() only accepts plain integer shapes, not int arrays.
+        # rsarray's zeros() only accepts plain integer shapes, not int arrays.
         output_shape = list(x.shape)
         output_shape[axis] = int(output_len)
         out = np.zeros(output_shape, dtype=self._output_type, order='C')
@@ -124,7 +124,7 @@ def upfirdn(h, x, up=1, down=1, axis=-1, mode='constant', cval=0):
     mode : str, optional
         The signal extension mode to use. The set
         ``{"constant", "symmetric", "reflect", "edge", "wrap"}`` correspond to
-        modes provided by `rsnumpy.pad`. ``"smooth"`` implements a smooth
+        modes provided by `rsarray.pad`. ``"smooth"`` implements a smooth
         extension by extending based on the slope of the last 2 points at each
         end of the array. ``"antireflect"`` and ``"antisymmetric"`` are
         anti-symmetric versions of ``"reflect"`` and ``"symmetric"``. The mode
@@ -165,7 +165,7 @@ def upfirdn(h, x, up=1, down=1, axis=-1, mode='constant', cval=0):
     --------
     Simple operations:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import upfirdn
     >>> upfirdn([1, 1, 1], [1, 1, 1])   # FIR filter
     array([ 1.,  2.,  3.,  2.,  1.])

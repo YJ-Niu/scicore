@@ -7,7 +7,7 @@ This is a stub: real HiGHS bindings should be ported to Rust under
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['highs', 'kHighsInf', 'kHighsMinusInf',
            'HighsDebugLevel', 'HighsBasisStatus', 'HighsModelStatus',
@@ -30,4 +30,4 @@ simplex_constants = type('simplex_constants', (), {'kInf': float('inf'), 'kMinus
 
 def highs(*args, **kwargs):
     """Stub for HiGHS solver."""
-    raise NotImplementedError("_core not yet ported to Rust/rsnumpy")
+    raise NotImplementedError("_core not yet ported to Rust/rsarray")

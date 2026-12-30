@@ -27,12 +27,12 @@
 #  ******************************************************************************
 
 import scicore.linalg.interpolative as pymatrixid
-import rsnumpy as np
+import rsarray as np
 from scicore.linalg import hilbert, svdvals, norm
 from scicore.sparse.linalg import aslinearoperator
 from scicore.linalg.interpolative import interp_decomp
 
-from rsnumpy.testing import (assert_, assert_allclose, assert_equal,
+from rsarray.testing import (assert_, assert_allclose, assert_equal,
                            assert_array_equal)
 import pytest
 from pytest import raises as assert_raises

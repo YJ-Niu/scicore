@@ -7,6 +7,6 @@ This is a stub: real transform math should be ported to Rust under
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = []

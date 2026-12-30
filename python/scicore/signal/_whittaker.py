@@ -1,5 +1,5 @@
 import warnings
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._util import _RichResult, _validate_int
 from scicore.linalg.lapack import get_lapack_funcs
 from scicore.optimize import minimize_scalar
@@ -158,7 +158,7 @@ def whittaker_henderson(signal, *, lamb="reml", order=2, weights=None):
     We use weights to indicate where to inter- and extrapolate the missing data.
 
     >>> from pathlib import Path
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore
     >>> from scicore.signal import whittaker_henderson
     >>> # For the most recent data, use

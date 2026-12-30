@@ -1,8 +1,8 @@
 import warnings
 from . import _minpack
 
-import rsnumpy as np
-from rsnumpy import (atleast_1d, shape, transpose, zeros, prod, greater,
+import rsarray as np
+from rsarray import (atleast_1d, shape, transpose, zeros, prod, greater,
                    asarray, inf,
                    finfo, inexact, issubdtype, dtype)
 from scicore import linalg
@@ -138,7 +138,7 @@ def fsolve(func, x0, args=(), fprime=None, full_output=False,
     Find a solution to the system of equations:
     ``x0*cos(x1) = 4,  x1*x0 - x1 = 5``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.optimize import fsolve
     >>> def func(x):
     ...     return [x[0] * np.cos(x[1]) - 4,
@@ -293,7 +293,7 @@ def _triu_inverse_upper(r):
     """Inverse of a square upper triangular matrix (LAPACK dtrtri algorithm).
 
     Pure-Python column-by-column back substitution used as a fallback for
-    backends without a dtrtri binding (e.g. rsnumpy). ``r`` is a list of
+    backends without a dtrtri binding (e.g. rsarray). ``r`` is a list of
     lists; raises LinAlgError on a zero diagonal.
     """
     n = len(r)
@@ -518,7 +518,7 @@ def leastsq(func, x0, args=(), Dfun=None, full_output=False,
                     raise LinAlgError(f'trtri returned info {trtri_info}')
                 invR = [list(map(float, row)) for row in np.asarray(invR).tolist()]
             except (LinAlgError, ValueError, NotImplementedError):
-                # The backend may lack triangular inversion (e.g. rsnumpy
+                # The backend may lack triangular inversion (e.g. rsarray
                 # without dtrtri); fall back to pure-Python back
                 # substitution (the LAPACK dtrtri algorithm).
                 r = [list(map(float, row)) for row in np.asarray(r).tolist()]
@@ -755,7 +755,7 @@ def curve_fit(f, xdata, ydata, p0=None, sigma=None, absolute_sigma=False,
         'lm' method returns a matrix filled with ``np.inf``, on the other hand
         'trf'  and 'dogbox' methods use Moore-Penrose pseudoinverse to compute
         the covariance matrix. Covariance matrices with large condition numbers
-        (e.g. computed with `rsnumpy.linalg.cond`) may indicate that results are
+        (e.g. computed with `rsarray.linalg.cond`) may indicate that results are
         unreliable.
     infodict : dict (returned only if `full_output` is True)
         a dictionary of optional outputs with the keys:
@@ -849,7 +849,7 @@ def curve_fit(f, xdata, ydata, p0=None, sigma=None, absolute_sigma=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.optimize import curve_fit
 
@@ -1204,7 +1204,7 @@ def fixed_point(func, x0, args=(), xtol=1e-8, maxiter=500, method='del2'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import optimize
     >>> def func(x, c1, c2):
     ...    return np.sqrt(c1/(x+c2))

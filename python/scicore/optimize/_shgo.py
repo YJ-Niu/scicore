@@ -5,7 +5,7 @@ import logging
 import warnings
 import sys
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore import spatial
 from scicore.optimize._optimize import OptimizeResult
@@ -326,7 +326,7 @@ def shgo(
     the capabilities of `shgo`.
     (https://en.wikipedia.org/wiki/Test_functions_for_optimization)
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> def eggholder(x):
     ...     return (-(x[1] + 47.0)
     ...             * np.sin(np.sqrt(abs(x[0]/2.0 + (x[1] + 47.0))))

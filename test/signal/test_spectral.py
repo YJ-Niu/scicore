@@ -1,8 +1,8 @@
 import sys
 import warnings
 
-import rsnumpy as np
-from rsnumpy.testing import (assert_,
+import rsarray as np
+from rsarray.testing import (assert_,
                            assert_allclose, assert_array_equal, assert_equal,
                            assert_array_almost_equal_nulp)
 import pytest

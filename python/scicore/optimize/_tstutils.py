@@ -43,7 +43,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from random import random
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore.optimize import _zeros_py as cc
 from scicore._lib._array_api import array_namespace

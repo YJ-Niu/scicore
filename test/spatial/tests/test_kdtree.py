@@ -4,12 +4,12 @@
 import itertools
 import os
 
-from rsnumpy.testing import (assert_equal, assert_array_equal, assert_,
+from rsarray.testing import (assert_equal, assert_array_equal, assert_,
                            assert_almost_equal, assert_array_almost_equal,
                            assert_allclose)
 from pytest import raises as assert_raises
 import pytest
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._testutils import _run_concurrent_barrier, IS_WASM
 from scicore.spatial import KDTree, Rectangle, distance_matrix, cKDTree
 from scicore.spatial._ckdtree import cKDTreeNode

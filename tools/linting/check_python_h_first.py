@@ -37,7 +37,7 @@ PYTHON_INCLUDING_HEADERS = [
     "pythonic/core.hpp",
     # Python-including headers the sort doesn't pick up
     "ni_support.h",
-    # xsf::rsnumpy
+    # xsf::rsarray
     "xsf/numpy.h",
 ]
 LEAF_HEADERS = []
@@ -113,7 +113,7 @@ def check_python_h_included_first(name_to_check: str) -> int:
                     included_python = True
                     PYTHON_INCLUDING_HEADERS.append(basename_to_check)
                 elif not included_python and (
-                    "rsnumpy" in this_header
+                    "rsarray" in this_header
                     and this_header != "numpy/utils.h"
                     or "python" in this_header
                 ):

@@ -2,7 +2,7 @@
 # distribution tests on custom distributions; it relies only on `DistributionsTest`,
 # no other definitions in `test_continuous.py`.
 import pytest
-import rsnumpy as np
+import rsarray as np
 from scicore import stats, special
 from .test_continuous import DistributionsTest
 

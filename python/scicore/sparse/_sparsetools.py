@@ -1,13 +1,13 @@
 """Stub replacement for the deleted C ``_sparsetools`` extension.
 
 Provides the sparse-matrix low-level routines used by ``scipy.sparse``,
-implemented on top of :mod:`rsnumpy`.  This is a stub: performance-critical
+implemented on top of :mod:`rsarray`.  This is a stub: performance-critical
 routines should later be ported to Rust under ``rust/src/``.
 """
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 
 def _as_rs(arr):
@@ -196,11 +196,11 @@ def csr_tocsc(M, N, indptr, indices, data, csc_indptr, csc_indices, csc_data):
 
 
 def csr_tobsr(indptr, indices, data, shape, blockdim):
-    raise NotImplementedError("csr_tobsr not yet ported to Rust/rsnumpy")
+    raise NotImplementedError("csr_tobsr not yet ported to Rust/rsarray")
 
 
 def csr_hstack(blocks, col_starts, m, n):
-    raise NotImplementedError("csr_hstack not yet ported to Rust/rsnumpy")
+    raise NotImplementedError("csr_hstack not yet ported to Rust/rsarray")
 
 
 def get_csr_submatrix(indptr, indices, data, shape, row_start, row_end, col_start, col_end):
@@ -234,14 +234,14 @@ def csr_eliminate_zeros(M, N, indptr, indices, data):
 def coo_tocsr(M, N, nnz, major, minor, data, indptr, indices, out_data):
     """Scipy-compatible ``coo_tocsr``: fill pre-allocated CSR buffers.
 
-    Pure rsnumpy replacement for the C ``coo_tocsr``.  Entries are
+    Pure rsarray replacement for the C ``coo_tocsr``.  Entries are
     scattered in input order (stable within each row) and duplicate
     coordinates are preserved, mirroring the C implementation.
     """
-    # Count entries per row with bincount: rsnumpy's in-place fancy
+    # Count entries per row with bincount: rsarray's in-place fancy
     # indexing with repeated indices (``c[[0, 0]] += 1``) applies the
     # update only once, which would undercount rows that appear more
-    # than once.  bincount is correct and available in rsnumpy.
+    # than once.  bincount is correct and available in rsarray.
     counts = np.bincount(major.astype(np.intp), minlength=M)
     indptr[0] = 0
     indptr[1:] = np.cumsum(counts)
@@ -257,11 +257,11 @@ def coo_tocsr(M, N, nnz, major, minor, data, indptr, indices, out_data):
 def coo_todense(M, N, nnz, row, col, data, out, fortran):
     """Scatter COO entries into a flat dense buffer (2-D).
 
-    Pure rsnumpy replacement for the C ``coo_todense``.  ``out`` is the
+    Pure rsarray replacement for the C ``coo_todense``.  ``out`` is the
     raveled dense array (length ``M*N``); the flat index is computed for the
     C or Fortran layout selected by ``fortran``.
     """
-    # Scatter with a plain loop: rsnumpy's in-place fancy indexing with
+    # Scatter with a plain loop: rsarray's in-place fancy indexing with
     # repeated indices (``out[idx] += data``) only applies each update
     # once, so duplicate coordinates would lose contributions.  scipy's
     # C coo_todense accumulates duplicates.
@@ -352,7 +352,7 @@ def csr_count_blocks(indptr, indices, blockdim):
 
 def csr_sample_values(M, N, indptr, indices, data, nnz, row, col, val):
     """Sample values from a CSR matrix at given (row, col) positions."""
-    import rsnumpy as _np
+    import rsarray as _np
     indptr = _np.asarray(indptr)
     indices = _np.asarray(indices)
     data = _np.asarray(data)
@@ -372,7 +372,7 @@ def csr_sample_values(M, N, indptr, indices, data, nnz, row, col, val):
 
 def csr_row_index(M, indices, indptr, sindices, sdata, res_indices, res_data):
     """Gather row indices/data for CSR fancy indexing (stub)."""
-    import rsnumpy as _np
+    import rsarray as _np
     res_indices[:] = _np.asarray(sindices)[: len(res_indices)]
     res_data[:] = _np.asarray(sdata)[: len(res_data)]
 

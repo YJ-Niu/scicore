@@ -39,7 +39,7 @@ def savgol_coeffs(window_length, polyorder, deriv=0, delta=1.0, pos=None,
         Optional array namespace.
         Should be compatible with the array API standard, or supported by
         array-api-compat.
-        Default: ``rsnumpy``
+        Default: ``rsarray``
     device : any
         optional device specification for output. Should match one of the
         supported device specifications in ``xp``.
@@ -68,7 +68,7 @@ def savgol_coeffs(window_length, polyorder, deriv=0, delta=1.0, pos=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import savgol_coeffs
     >>> savgol_coeffs(5, 2)
     array([-0.08571429,  0.34285714,  0.48571429,  0.34285714, -0.08571429])
@@ -165,7 +165,7 @@ def _polyder(p, m, *, xp):
     p must be a 1-D or 2-D array.  In the 2-D case, each column gives
     the coefficients of a polynomial; the first row holds the coefficients
     associated with the highest power. m must be a nonnegative integer.
-    (rsnumpy.polyder doesn't handle the 2-D case.)
+    (rsarray.polyder doesn't handle the 2-D case.)
     """
 
     if m == 0:
@@ -268,7 +268,7 @@ def savgol_filter(x, window_length, polyorder, deriv=0, delta=1.0,
     ----------
     x : array_like
         The data to be filtered. If `x` is not a single or double precision
-        floating point array, it will be converted to type ``rsnumpy.float64``
+        floating point array, it will be converted to type ``rsarray.float64``
         before filtering.
     window_length : int
         The length of the filter window (i.e., the number of coefficients).
@@ -339,7 +339,7 @@ def savgol_filter(x, window_length, polyorder, deriv=0, delta=1.0,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import savgol_filter
     >>> np.set_printoptions(precision=2)  # For compact display.
     >>> x = np.array([2, 2, 5, 2, 1, 0, 1, 4, 9])

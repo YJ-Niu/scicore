@@ -8,8 +8,8 @@ from scicore._external import array_api_extra as xpx
 from pytest import raises as assert_raises
 import pytest
 
-from rsnumpy import poly1d
-import rsnumpy as np
+from rsarray import poly1d
+import rsarray as np
 
 from scicore.interpolate import (interp1d, lagrange, PPoly, BPoly,
         splrep, splev, splantider, splint, sproot, Akima1DInterpolator,
@@ -214,7 +214,7 @@ class TestInterp1D:
 
     def test_linear_dtypes(self):
         # regression test for gh-5898, where 1D linear interpolation has been
-        # delegated to rsnumpy.interp for all float dtypes, and the latter was
+        # delegated to rsarray.interp for all float dtypes, and the latter was
         # not handling e.g. np.float128.
         for dtyp in [np.float16,
                      np.float32,
@@ -227,7 +227,7 @@ class TestInterp1D:
             xp_assert_close(yp, y, atol=1e-15)
 
         # regression test for gh-14531, where 1D linear interpolation has been
-        # has been extended to delegate to rsnumpy.interp for integer dtypes
+        # has been extended to delegate to rsarray.interp for integer dtypes
         x = [0, 1, 2]
         y = [np.nan, 0, 1]
         yp = interp1d(x, y)(x)

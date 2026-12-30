@@ -1,12 +1,12 @@
 from typing import TYPE_CHECKING
 
-import rsnumpy as np
+import rsarray as np
 
 from ._optimize import OptimizeResult
 from ._pava_pybind import pava
 
 if TYPE_CHECKING:
-    import rsnumpy.typing as npt
+    import rsarray.typing as npt
 
 
 __all__ = ["isotonic_regression"]
@@ -92,7 +92,7 @@ def isotonic_regression(
     This example demonstrates that ``isotonic_regression`` really solves a
     constrained optimization problem.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.optimize import isotonic_regression, minimize
     >>> y = [1.5, 1.0, 4.0, 6.0, 5.7, 5.0, 7.8, 9.0, 7.5, 9.5, 9.0]
     >>> def objective(yhat, y):

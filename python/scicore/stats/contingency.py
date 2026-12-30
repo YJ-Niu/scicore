@@ -23,7 +23,7 @@ Functions for creating and analyzing contingency tables.
 
 from functools import reduce
 import math
-import rsnumpy as np
+import rsarray as np
 from ._stats_py import power_divergence, _untabulate, Power_divergenceResult
 from ._relative_risk import relative_risk
 from ._crosstab import crosstab
@@ -57,7 +57,7 @@ def margins(a):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats.contingency import margins
 
     >>> a = np.arange(12).reshape(2, 6)
@@ -116,7 +116,7 @@ def expected_freq(observed):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats.contingency import expected_freq
     >>> observed = np.array([[10, 10, 20],[20, 20, 20]])
     >>> expected_freq(observed)
@@ -155,7 +155,7 @@ def chi2_contingency(observed, correction=True, lambda_=None, *, method=None):
     contingency table [1]_ `observed`.  The expected frequencies are computed
     based on the marginal sums under the assumption of independence; see
     `scipy.stats.contingency.expected_freq`.  The number of degrees of
-    freedom is (expressed using rsnumpy functions and attributes)::
+    freedom is (expressed using rsarray functions and attributes)::
 
         dof = observed.size - sum(observed.shape) + observed.ndim - 1
 
@@ -259,7 +259,7 @@ def chi2_contingency(observed, correction=True, lambda_=None, *, method=None):
     --------
     A two-way example (2 x 3):
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import chi2_contingency
     >>> obs = np.array([[10, 10, 20], [20, 20, 20]])
     >>> res = chi2_contingency(obs)
@@ -523,7 +523,7 @@ def association(observed, method="cramer", correction=False, lambda_=None):
     --------
     An example with a 4x2 contingency table:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats.contingency import association
     >>> obs4x2 = np.array([[100, 150], [203, 322], [420, 700], [320, 210]])
 

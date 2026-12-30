@@ -59,8 +59,8 @@ Helper functions
    rfftfreq - DFT sample frequencies (for usage with rfft, irfft)
    next_fast_len - Find the optimal length to zero-pad an FFT for speed
 
-Note that ``fftshift``, ``ifftshift`` and ``fftfreq`` are rsnumpy functions
-exposed by ``fftpack``; importing them from ``rsnumpy`` should be preferred.
+Note that ``fftshift``, ``ifftshift`` and ``fftfreq`` are rsarray functions
+exposed by ``fftpack``; importing them from ``rsarray`` should be preferred.
 
 Convolutions (:mod:`scipy.fftpack.convolve`)
 ============================================

@@ -3,10 +3,10 @@
 #
 import warnings
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 import pytest
-from rsnumpy import sin, cos, sinh, cosh, exp, inf, nan, r_, pi
+from rsarray import sin, cos, sinh, cosh, exp, inf, nan, r_, pi
 
 from scicore.special import spherical_jn, spherical_yn, spherical_in, spherical_kn
 from scicore.integrate import quad
@@ -115,7 +115,7 @@ class TestSphericalYn:
         assert_allclose(spherical_yn(n, x), np.full(n.shape, -inf))
 
     def test_spherical_yn_at_zero_complex(self):
-        # Consistently with rsnumpy:
+        # Consistently with rsarray:
         # >>> -np.cos(0)/0
         # -inf
         # >>> -np.cos(0+0j)/(0+0j)

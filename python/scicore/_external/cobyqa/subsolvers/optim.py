@@ -1,6 +1,6 @@
 import inspect
 
-import rsnumpy as np
+import rsarray as np
 from scicore.linalg import qr
 
 from ..utils import get_arrays_tol

@@ -7,7 +7,7 @@ __all__ = ['bsr_array', 'bsr_matrix', 'isspmatrix_bsr']
 import os
 from warnings import warn
 
-import rsnumpy as np
+import rsarray as np
 
 from ._matrix import spmatrix
 from ._data import _data_matrix, _minmax_mixin
@@ -757,7 +757,7 @@ class bsr_array(_bsr_base, sparray):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import bsr_array
     >>> bsr_array((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],
@@ -885,7 +885,7 @@ class bsr_matrix(spmatrix, _bsr_base):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import bsr_matrix
     >>> bsr_matrix((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],

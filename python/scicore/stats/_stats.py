@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['_kendall_dis', '_toint64', '_weightedrankedtau',
            'gaussian_kernel_estimate', 'gaussian_kernel_estimate_log',

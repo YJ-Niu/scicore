@@ -1,6 +1,6 @@
 import pytest
 
-import rsnumpy as np
+import rsarray as np
 from .._ni_support import _get_output
 
 

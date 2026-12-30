@@ -9,8 +9,8 @@ import sys
 import math
 import warnings
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose, assert_equal
+import rsarray as np
+from rsarray.testing import assert_allclose, assert_equal
 from scicore.stats.sampling import (
     TransformedDensityRejection,
     DiscreteAliasUrn,

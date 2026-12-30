@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import struct
 
-import rsnumpy as np
+import rsarray as np
 
 from ._miobase import MatReadError
 from ._mio5_params import (
@@ -97,7 +97,7 @@ class VarReader5:
     def _decode_data(self, data, mdtype):
         """Decode a raw element's bytes into an array.
 
-        rsnumpy's frombuffer is broken (returns wrong size/data), so decode
+        rsarray's frombuffer is broken (returns wrong size/data), so decode
         the bytes with struct into a native Python list and build the array
         from that list.
         """
@@ -160,7 +160,7 @@ class VarReader5:
             arr = arr.astype(bool)
         if shape and arr.size:
             if len(shape) == 2:
-                # data is column-major (F order) and rsnumpy's reshape has
+                # data is column-major (F order) and rsarray's reshape has
                 # no order argument: reshape the transposed shape, then .T
                 arr = arr.reshape(shape[::-1]).T
             else:

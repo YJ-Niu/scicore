@@ -1,12 +1,12 @@
 //! Rust port of `scipy/linalg/_cythonized_array_utils.pyx`.
 //!
-//! Two data paths are offered because rsnumpy only exposes a **zero-copy
+//! Two data paths are offered because rsarray only exposes a **zero-copy
 //! buffer for float64 arrays** (`BufferError` for every other dtype) and refuses
 //! `__array_interface__` for complex data:
 //!
 //! * `*_f64` take `memoryview`s of float64 data and read the raw memory without
 //!   copying (complex arrays are passed as two float64 views, real/imaginary
-//!   parts, which is how `.real` / `.imag` come back from rsnumpy).
+//!   parts, which is how `.real` / `.imag` come back from rsarray).
 //! * `is_sym_her_bytes` takes the `bytes` blob from `__array_interface__` and
 //!   decodes it element by element, preserving exact comparison semantics for
 //!   integer dtypes that would survive a round trip through float64.

@@ -1,6 +1,6 @@
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 import scicore.special._ufuncs as scu
 from scicore.integrate import tanhsinh
 

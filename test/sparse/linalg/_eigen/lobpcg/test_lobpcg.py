@@ -5,9 +5,9 @@ import itertools
 import platform
 import sys
 import pytest
-import rsnumpy as np
-from rsnumpy import ones, r_, diag
-from rsnumpy.testing import (assert_almost_equal, assert_equal,
+import rsarray as np
+from rsarray import ones, r_, diag
+from rsarray.testing import (assert_almost_equal, assert_equal,
                            assert_allclose, assert_array_less)
 
 from scicore import sparse

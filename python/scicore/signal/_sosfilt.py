@@ -1,6 +1,6 @@
 """Python adapter for the Rust second-order-sections filtering kernel."""
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import signal as _rust_signal
 _sosfilt_complex = _rust_signal._sosfilt_complex

@@ -1,8 +1,8 @@
 """test sparse matrix construction functions"""
 
-import rsnumpy as np
-from rsnumpy import array
-from rsnumpy.testing import (assert_equal, assert_,
+import rsarray as np
+from rsarray import array
+from rsarray.testing import (assert_equal, assert_,
         assert_array_equal, assert_array_almost_equal_nulp)
 import pytest
 from pytest import raises as assert_raises

@@ -1,9 +1,9 @@
 """ Testing miobase module
 """
 
-import rsnumpy as np
+import rsarray as np
 
-from rsnumpy.testing import assert_equal
+from rsarray.testing import assert_equal
 from pytest import raises as assert_raises
 
 from scicore.io.matlab._miobase import matdims

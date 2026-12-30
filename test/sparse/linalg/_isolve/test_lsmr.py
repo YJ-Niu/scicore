@@ -16,10 +16,10 @@ Dept of MS&E, Stanford University.
 
 """
 
-import rsnumpy as np
-from rsnumpy import array, arange, eye, zeros, ones, transpose, hstack
-from rsnumpy.linalg import norm
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray import array, arange, eye, zeros, ones, transpose, hstack
+from rsarray.linalg import norm
+from rsarray.testing import assert_allclose
 import pytest
 from scicore.sparse import coo_array
 from scicore.sparse.linalg import lsmr, LinearOperator, aslinearoperator

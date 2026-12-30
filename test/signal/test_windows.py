@@ -1,8 +1,8 @@
 import math
 import warnings
 
-import rsnumpy as np
-from rsnumpy import array
+import rsarray as np
+from rsarray import array
 import pytest
 from pytest import raises as assert_raises
 
@@ -984,7 +984,7 @@ class TestGetWindow:
                         get_window('sinc', 6, xp=xp, device=device))
 
     def test_xp_default(self, xp):
-        # no explicit xp= argument, default to rsnumpy
+        # no explicit xp= argument, default to rsarray
         win = get_window('lanczos', 6)
         assert isinstance(win, np.ndarray)
 

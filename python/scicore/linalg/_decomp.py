@@ -16,8 +16,8 @@ __all__ = ['eig', 'eigvals', 'eigh', 'eigvalsh',
            'eig_banded', 'eigvals_banded',
            'eigh_tridiagonal', 'eigvalsh_tridiagonal', 'hessenberg', 'cdf2rdf']
 
-import rsnumpy as np
-from rsnumpy import (array, isfinite, inexact, nonzero, asarray, argsort, empty,
+import rsarray as np
+from rsarray import (array, isfinite, inexact, nonzero, asarray, argsort, empty,
                     iscomplex, zeros, einsum, eye, inf)
 # Local imports
 from scicore._lib._util import _asarray_validated, _apply_over_batch, _deprecate_dtypes
@@ -146,7 +146,7 @@ def eig(a, b=None, left=False, right=True, overwrite_a=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> a = np.array([[0., -1.],
     ...               [1.,  0.]])
@@ -437,7 +437,7 @@ def eigh(a, b=None, *, lower=True, eigvals_only=False, overwrite_a=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import eigh
     >>> A = np.array([[6, 3, 1, 5], [3, 0, 5, 1], [1, 5, 6, 2], [5, 1, 2, 2]])
     >>> w, v = eigh(A)
@@ -732,7 +732,7 @@ def eig_banded(a_band, lower=False, eigvals_only=False, overwrite_a_band=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import eig_banded
     >>> A = np.array([[1, 5, 2, 0], [5, 2, 5, 2], [2, 5, 3, 5], [0, 2, 5, 4]])
     >>> Ab = np.array([[1, 2, 3, 4], [5, 5, 5, 0], [2, 2, 0, 0]])
@@ -883,7 +883,7 @@ def eigvals(a, b=None, overwrite_a=False, overwrite_b=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> a = np.array([[0., -1.],
     ...               [1.,  0.]])
@@ -1029,7 +1029,7 @@ def eigvalsh(a, b=None, *, lower=True, overwrite_a=False,
     --------
     For more examples see `scipy.linalg.eigh`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import eigvalsh
     >>> A = np.array([[6, 3, 1, 5], [3, 0, 5, 1], [1, 5, 6, 2], [5, 1, 2, 2]])
     >>> w = eigvalsh(A)
@@ -1125,7 +1125,7 @@ def eigvals_banded(a_band, lower=False, overwrite_a_band=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import eigvals_banded
     >>> A = np.array([[1, 5, 2, 0], [5, 2, 5, 2], [2, 5, 3, 5], [0, 2, 5, 4]])
     >>> Ab = np.array([[1, 2, 3, 4], [5, 5, 5, 0], [2, 2, 0, 0]])
@@ -1205,7 +1205,7 @@ def eigvalsh_tridiagonal(d, e, select='a', select_range=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import eigvalsh_tridiagonal, eigvalsh
     >>> d = 3*np.ones(4)
     >>> e = -1*np.ones(3)
@@ -1311,7 +1311,7 @@ def eigh_tridiagonal(d, e, eigvals_only=False, select='a', select_range=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import eigh_tridiagonal
     >>> d = 3*np.ones(4)
     >>> e = -1*np.ones(3)
@@ -1460,7 +1460,7 @@ def hessenberg(a, calc_q=False, overwrite_a=False, check_finite=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import hessenberg
     >>> A = np.array([[2, 5, 8, 7], [5, 2, 2, 8], [7, 5, 6, 6], [5, 4, 4, 8]])
     >>> H, Q = hessenberg(A, calc_q=True)
@@ -1564,14 +1564,14 @@ def cdf2rdf(w, v):
     -----
     ``w``, ``v`` must be the eigenstructure for some *real* matrix ``X``.
     For example, obtained by ``w, v = scipy.linalg.eig(X)`` or
-    ``w, v = rsnumpy.linalg.eig(X)`` in which case ``X`` can also represent
+    ``w, v = rsarray.linalg.eig(X)`` in which case ``X`` can also represent
     stacked arrays.
 
     .. versionadded:: 1.1.0
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> X = np.array([[1, 2, 3], [0, 4, 5], [0, -5, 4]])
     >>> X
     array([[ 1,  2,  3],

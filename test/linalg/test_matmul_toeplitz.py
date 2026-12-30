@@ -1,11 +1,11 @@
 """Test functions for linalg.matmul_toeplitz function
 """
 
-import rsnumpy as np
+import rsarray as np
 from scicore.linalg import toeplitz, matmul_toeplitz
 
 from pytest import raises as assert_raises
-from rsnumpy.testing import assert_allclose
+from rsarray.testing import assert_allclose
 
 
 class TestMatmulToeplitz:

@@ -1,9 +1,9 @@
 """Stub replacement for the deleted Cython ``_ufuncs`` extension.
 
 This module provides the same public names that the original Cython
-``_ufuncs`` exposed, implemented on top of :mod:`rsnumpy` and the Python
+``_ufuncs`` exposed, implemented on top of :mod:`rsarray` and the Python
 standard library.  Functions that do not yet have a Rust implementation
-delegate to a pure-Python/rsnumpy fallback (or raise ``NotImplementedError``
+delegate to a pure-Python/rsarray fallback (or raise ``NotImplementedError``
 for truly missing special functions).
 
 The module is intentionally a stub: as Rust kernels are added under
@@ -16,7 +16,7 @@ from __future__ import annotations
 import math
 from typing import Any, Callable
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = [
     'geterr', 'seterr', 'errstate',
@@ -122,7 +122,7 @@ class errstate:
 # ufunc-like callable wrapper
 #
 # Each special function is exposed as an object that behaves like a NumPy
-# ufunc: it accepts rsnumpy arrays (and scalars) and applies the underlying
+# ufunc: it accepts rsarray arrays (and scalars) and applies the underlying
 # scalar function elementwise.
 # ---------------------------------------------------------------------------
 
@@ -144,17 +144,17 @@ class _ufunc(np.ufunc):
     def resolve_dtypes(self, dtypes=None, *args, **kwargs):
         """Find the dtypes that the ufunc would use for the given inputs."""
         raise NotImplementedError(
-            "rsnumpy ufunc does not expose a NumPy ufunc C-API object")
+            "rsarray ufunc does not expose a NumPy ufunc C-API object")
 
     def __call__(self, *args, **kwargs):
-        # Convert rsnumpy arrays to plain Python lists / scalars, apply
-        # elementwise, then wrap back in rsnumpy.
+        # Convert rsarray arrays to plain Python lists / scalars, apply
+        # elementwise, then wrap back in rsarray.
         # ufunc calls may pass the output buffer positionally (scipy does
         # `_riemann_zeta(x, out)`); a None buffer means "return the result".
         while args and args[-1] is None:
             args = args[:-1]
         kwargs.pop('out', None)
-        import rsnumpy as _np
+        import rsarray as _np
         rs_arrays = [a for a in args if isinstance(a, _np.ndarray)]
         if rs_arrays:
             # Determine broadcast shape from all array args
@@ -208,7 +208,7 @@ class _ufunc(np.ufunc):
         return self.name
 
     def __repr__(self):
-        return f"<rsnumpy ufunc '{self.name}'>"
+        return f"<rsarray ufunc '{self.name}'>"
 
     def __getattr__(self, item):
         # ufuncs expose attributes like ``reduce``, ``accumulate``, ``outer``
@@ -600,7 +600,7 @@ def _binom(n, k):
     # Binomial coefficient C(n, k). Exact for integer n, k (the common case,
     # e.g. the moment transforms); Gamma-based for general real arguments.
     # NB: avoid the builtin ``round`` here — it is shadowed in this module's
-    # namespace by rsnumpy's ``round`` ufunc, so use ``int`` + an exact check.
+    # namespace by rsarray's ``round`` ufunc, so use ``int`` + an exact check.
     ni = int(n); ki = int(k)
     if n == ni and k == ki:
         if ni < 0 or ki < 0 or ki > ni:

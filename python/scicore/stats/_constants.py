@@ -2,7 +2,7 @@
 Statistics-related constants.
 
 """
-import rsnumpy as np
+import rsarray as np
 
 
 # The smallest representable positive number such that 1.0 + _EPS != 1.0.

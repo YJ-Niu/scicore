@@ -19,7 +19,7 @@ from functools import partial, cached_property
 from types import GenericAlias
 from typing import get_args, Literal
 
-import rsnumpy as np
+import rsarray as np
 
 import scicore.fft as fft_lib
 from scicore.signal._signaltools import detrend
@@ -145,7 +145,7 @@ def closest_STFT_dual_window(win: np.ndarray, hop: int,
         Let's show that a Bartlett window with 75% overlap fulfills the COLA condition:
 
         >>> import matplotlib.pyplot as plt
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.signal import closest_STFT_dual_window, windows
         ...
         >>> m = 24
@@ -315,7 +315,7 @@ class ShortTimeFFT:
     The following example shows the magnitude of the STFT of a sine with
     varying frequency :math:`f_i(t)` (marked by a red dashed line in the plot):
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.signal import ShortTimeFFT
     >>> from scicore.signal.windows import gaussian
@@ -484,7 +484,7 @@ class ShortTimeFFT:
         frequency-shifted Gaussians. A Gaussian with standard deviation of
         one made up of 51 samples will be used:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> import matplotlib.pyplot as plt
         >>> from scicore.signal import ShortTimeFFT
         >>> from scicore.signal.windows import gaussian
@@ -706,7 +706,7 @@ class ShortTimeFFT:
         The following example shows that an STFT can be indeed unitary:
 
         >>> import matplotlib.pyplot as plt
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.signal import ShortTimeFFT, windows
         ...
         >>> m, hop, std = 36, 8, 5
@@ -801,7 +801,7 @@ class ShortTimeFFT:
         mfft: Length of input for the FFT used - may be larger than `m_num`.
         hop: Time increment in signal samples for sliding window.
         win: Window function as real- or complex-valued 1d array.
-        rsnumpy.ndarray.setflags: Modify array flags.
+        rsarray.ndarray.setflags: Modify array flags.
         ShortTimeFFT: Class this property belongs to.
         """
         return self._win
@@ -1350,7 +1350,7 @@ class ShortTimeFFT:
         effects.
 
         >>> import matplotlib.pyplot as plt
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.signal import square, ShortTimeFFT
         >>> from scicore.signal.windows import gaussian
         ...
@@ -1427,7 +1427,7 @@ class ShortTimeFFT:
         win: Window function as real- or complex-valued 1d array.
         from_win_equals_dual: Create instance where `win` and `dual_win` are equal.
         closest_STFT_dual_window: Calculate dual window closest to a desired window.
-        rsnumpy.ndarray.setflags: Modify array flags.
+        rsarray.ndarray.setflags: Modify array flags.
         ShortTimeFFT: Class this property belongs to.
         """
         if self._dual_win is None:
@@ -2247,7 +2247,7 @@ class ShortTimeFFT:
         ``center_bins=True``.
 
         >>> import matplotlib.pyplot as plt
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.signal import ShortTimeFFT
         ...
         >>> n, m = 12, 6

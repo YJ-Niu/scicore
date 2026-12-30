@@ -15,7 +15,7 @@ the oldest supported version of LAPACK (currently 3.9.1).
 
 import glob
 import os
-from rsnumpy.f2py import crackfortran
+from rsarray.f2py import crackfortran
 
 sig_types = {'integer': 'int',
              'complex': 'c',

@@ -51,7 +51,7 @@ Adapted for SciPy by Stefan van der Walt.
 
 __all__ = ['lsqr']
 
-import rsnumpy as np
+import rsarray as np
 from math import sqrt
 from scicore.sparse.linalg._interface import aslinearoperator
 from scicore.sparse._sputils import convert_pydata_sparse_to_scipy
@@ -268,7 +268,7 @@ def lsqr(A, b, damp=0.0, atol=1e-6, btol=1e-6, conlim=1e8,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import lsqr
     >>> A = csc_array([[1., 0.], [1., 1.], [0., 1.]], dtype=float)

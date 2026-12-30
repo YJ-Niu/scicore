@@ -75,7 +75,7 @@ to point out where improvements are needed.
 import os
 import csv
 import argparse
-import rsnumpy as np
+import rsarray as np
 from itertools import product
 from multiprocessing import Pool
 

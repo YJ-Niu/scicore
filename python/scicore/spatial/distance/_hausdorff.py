@@ -9,7 +9,7 @@ the index mapping back to the original arrays.
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import spatial as _rust_spatial
 

@@ -235,7 +235,7 @@ fn flatten_f64_into(v: &Bound<'_, PyAny>, out: &mut Vec<f64>) -> PyResult<()> {
     Ok(())
 }
 
-/// Extract a flat row-major `Vec<f64>` from an rsnumpy array (or nested list).
+/// Extract a flat row-major `Vec<f64>` from an rsarray array (or nested list).
 fn extract_f64_flat(obj: &Bound<'_, PyAny>) -> PyResult<Vec<f64>> {
     if let Ok(buf) = PyBuffer::<f64>::get(obj) {
         let n = buf.item_count();
@@ -624,9 +624,7 @@ impl KdTree {
         }
         let n = &self.nodes[node];
         if max_d < upper_bound / ef {
-            for i in n.start_idx..n.end_idx {
-                out.push(self.raw_indices[i]);
-            }
+            out.extend(&self.raw_indices[n.start_idx..n.end_idx]);
             return;
         }
         if n.is_leaf() {
@@ -670,10 +668,9 @@ impl KdTree {
         let less2 = node2.less;
         let greater2 = node2.greater;
         if max_d < upper_bound / ef {
-            for i in node1.start_idx..node1.end_idx {
-                let si = self.raw_indices[i];
-                for j in node2.start_idx..node2.end_idx {
-                    results[si].push(other.raw_indices[j]);
+            for &si in &self.raw_indices[node1.start_idx..node1.end_idx] {
+                for &j in &other.raw_indices[node2.start_idx..node2.end_idx] {
+                    results[si].push(j);
                 }
             }
             return;
@@ -739,15 +736,14 @@ impl KdTree {
             if same {
                 for i in node1.start_idx..node1.end_idx {
                     let si = self.raw_indices[i];
-                    for j in (i + 1)..node1.end_idx {
-                        push_ordered_pair(pairs, si, self.raw_indices[j]);
+                    for &j in &self.raw_indices[i + 1..node1.end_idx] {
+                        push_ordered_pair(pairs, si, j);
                     }
                 }
             } else {
-                for i in node1.start_idx..node1.end_idx {
-                    let si = self.raw_indices[i];
-                    for j in node2.start_idx..node2.end_idx {
-                        push_ordered_pair(pairs, si, self.raw_indices[j]);
+                for &si in &self.raw_indices[node1.start_idx..node1.end_idx] {
+                    for &j in &self.raw_indices[node2.start_idx..node2.end_idx] {
+                        push_ordered_pair(pairs, si, j);
                     }
                 }
             }

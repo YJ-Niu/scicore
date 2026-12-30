@@ -14,7 +14,7 @@ from bench1_walltime import (  # noqa: E402
     ksum1d, rb2_jac, rb2_res, run_ode, slsqp_grad, slsqp_obj,
     y_heat, y_osc, heat_jac_b, heat_rhs, fsys, osc_rhs,
 )
-import rsnumpy as np  # noqa: E402
+import rsarray as np  # noqa: E402
 import scicore.integrate as si  # noqa: E402
 import scicore.optimize as so  # noqa: E402
 import scicore.ndimage as snd  # noqa: E402

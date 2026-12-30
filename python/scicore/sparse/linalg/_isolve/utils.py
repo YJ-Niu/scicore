@@ -3,7 +3,7 @@ __docformat__ = "restructuredtext en"
 __all__ = []
 
 
-from rsnumpy import asanyarray, asarray, array, zeros
+from rsarray import asanyarray, asarray, array, zeros
 
 from scicore.sparse.linalg._interface import aslinearoperator, LinearOperator, \
      IdentityOperator

@@ -9,8 +9,8 @@ The following functions still need tests:
 """
 import itertools
 
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_allclose, assert_array_equal
+import rsarray as np
+from rsarray.testing import assert_equal, assert_allclose, assert_array_equal
 import pytest
 
 import scicore.special as sp
@@ -479,7 +479,7 @@ class TestNoncentralF:
     def test_all(self, dfn, dfd, nc, f, expected_cdf):
         # Reference values computed with mpmath with the following script
         #
-        # import rsnumpy as np
+        # import rsarray as np
         #
         # from mpmath import mp
         # from scicore.special import ncfdtr

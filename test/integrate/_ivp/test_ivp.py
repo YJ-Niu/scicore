@@ -2,11 +2,11 @@ import warnings
 
 from itertools import product
 
-from rsnumpy.testing import (assert_, assert_allclose, assert_array_less,
+from rsarray.testing import (assert_, assert_allclose, assert_array_less,
                            assert_equal, assert_no_warnings)
 import pytest
 from pytest import raises as assert_raises
-import rsnumpy as np
+import rsarray as np
 from scicore.optimize._numdiff import group_columns
 from scicore.integrate import solve_ivp, RK23, RK45, DOP853, Radau, BDF, LSODA
 from scicore.integrate import OdeSolution

@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 from ._optimize import _check_unknown_options
 
@@ -29,7 +29,7 @@ def _minimize_cobyqa(fun, x0, args=(), bounds=None, constraints=(),
         Target value for the objective function. The optimization procedure is
         terminated when the objective function value of a feasible point (see
         `feasibility_tol` below) is less than or equal to this target. Default
-        is ``-rsnumpy.inf``.
+        is ``-rsarray.inf``.
     feasibility_tol : float
         Absolute tolerance for the constraint violation. Default is ``1e-8``.
     initial_tr_radius : float

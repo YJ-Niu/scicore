@@ -33,7 +33,7 @@
 
 
 import math
-import rsnumpy as np
+import rsarray as np
 
 from scicore.fft import fft, ifft
 from scicore.special import ndtr as phi, ndtri as phinv
@@ -76,7 +76,7 @@ def _primitive_root(p):
     k = 0
     while k < n:
         d = pm // factors[k]
-        # pow() doesn't like rsnumpy scalar types.
+        # pow() doesn't like rsarray scalar types.
         rd = pow(int(r), int(d), int(p))
         if rd == 1:
             r += 1

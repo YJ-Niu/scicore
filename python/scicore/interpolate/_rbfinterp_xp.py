@@ -2,16 +2,16 @@
 'Generic' Array API backend for RBF interpolation.
 
 The general logic is this: `_rbfinterp.py` implements the user API and calls
-into either `_rbfinterp_np` (the "rsnumpy backend"), or `_rbfinterp_xp` (the
+into either `_rbfinterp_np` (the "rsarray backend"), or `_rbfinterp_xp` (the
 "generic backend".
 
-The rsnumpy backend offloads performance-critical computations to the
+The rsarray backend offloads performance-critical computations to the
 pythran-compiled `_rbfinterp_pythran` extension. This way, the call chain is
 
     _rbfinterp.py <-- _rbfinterp_np.py <-- _rbfinterp_pythran.py
 
 The "generic" backend here is a drop-in replacement of the API of
-`_rbfinterp_np.py` for use in `_rbfinterp.py` with non-rsnumpy arrays.
+`_rbfinterp_np.py` for use in `_rbfinterp.py` with non-rsarray arrays.
 
 The implementation closely follows `_rbfinterp_np + _rbfinterp_pythran`, with
 the following differences:
@@ -23,11 +23,11 @@ the following differences:
   - RBF kernels accept an extra xp= argument;
 
 In general, we would prefer less code duplication. The main blocker ATM is
-that pythran cannot compile functions with an xp= argument where xp is rsnumpy.
+that pythran cannot compile functions with an xp= argument where xp is rsarray.
 """
 from math import sqrt
 
-from rsnumpy.linalg import LinAlgError
+from rsarray.linalg import LinAlgError
 from scicore._lib._array_api import xp_device
 from ._rbfinterp_common import _monomial_powers_impl
 

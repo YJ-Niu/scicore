@@ -1,6 +1,6 @@
 """Rust-backed column grouping for sparse finite-difference Jacobians."""
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import optimize as _rust_optimize
 

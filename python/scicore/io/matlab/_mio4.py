@@ -5,7 +5,7 @@ import warnings
 import math
 from operator import mul
 
-import rsnumpy as np
+import rsarray as np
 
 import scicore.sparse
 

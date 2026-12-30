@@ -2,15 +2,15 @@ import threading
 import itertools
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 
-from rsnumpy.testing import assert_allclose, assert_equal
+from rsarray.testing import assert_allclose, assert_equal
 from pytest import raises as assert_raises
 import pytest
 
 from scicore._lib._testutils import IS_WASM
 
-from rsnumpy import dot, conj
+from rsarray import dot, conj
 from scicore.linalg import eig, eigh
 from scicore.sparse import csc_array, csr_array, diags_array, random_array
 from scicore.sparse.linalg import LinearOperator, aslinearoperator

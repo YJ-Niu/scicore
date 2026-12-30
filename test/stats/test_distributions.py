@@ -11,16 +11,16 @@ import os
 import json
 import platform
 
-from rsnumpy.testing import (assert_equal, assert_array_equal,
+from rsarray.testing import (assert_equal, assert_array_equal,
                            assert_almost_equal, assert_array_almost_equal,
                            assert_allclose, assert_,
                            assert_array_less, assert_array_max_ulp)
 import pytest
 from pytest import raises as assert_raises
 
-import rsnumpy as np
-from rsnumpy import typecodes, array
-from rsnumpy.lib.recfunctions import rec_append_fields
+import rsarray as np
+from rsarray import typecodes, array
+from rsarray.lib.recfunctions import rec_append_fields
 from scicore import special
 from scicore._lib._util import check_random_state
 from scicore.integrate import (IntegrationWarning, quad, trapezoid,
@@ -1837,7 +1837,7 @@ class TestTruncnorm:
                              (1e-06, 2e-06, -13.815510557964274)])
     def test_entropy(self, a, b, ref):
         # All reference values were calculated with mpmath:
-        # import rsnumpy as np
+        # import rsarray as np
         # from mpmath import mp
         # mp.dps = 50
         # def entropy_trun(a, b):
@@ -1858,7 +1858,7 @@ class TestTruncnorm:
                              (-1e+100, 1e+100, 1.4189385332046727)])
     def test_extreme_entropy(self, a, b, ref):
         # The reference values were calculated with mpmath
-        # import rsnumpy as np
+        # import rsarray as np
         # from mpmath import mp
         # mp.dps = 50
         # def trunc_norm_entropy(a, b):
@@ -3075,7 +3075,7 @@ class TestKappa4:
 
     def test_integers_ctor(self):
         # regression test for gh-7416: _argcheck fails for integer h and k
-        # in rsnumpy 1.12
+        # in rsarray 1.12
         stats.kappa4(1, 2)
 
 
@@ -10082,7 +10082,7 @@ class TestNakagami:
     def test_entropy(self, m, ref):
         # from sympy import *
         # from mpmath import mp
-        # import rsnumpy as np
+        # import rsarray as np
         # v, x = symbols('v, x', real=True, positive=True)
         # pdf = 2 * v ** v / gamma(v) * x ** (2 * v - 1) * exp(-v * x ** 2)
         # h = simplify(simplify(integrate(-pdf * log(pdf), (x, 0, oo))))

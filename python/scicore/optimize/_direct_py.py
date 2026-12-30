@@ -4,7 +4,7 @@ from typing import (  # noqa: UP035
     Any, Callable, Iterable
 )
 
-import rsnumpy as np
+import rsarray as np
 from scicore.optimize._optimize import OptimizeResult
 from ._constraints import old_bound_to_new, Bounds
 from ._direct import direct as _direct  # pyrefly: ignore[missing-module-attribute]

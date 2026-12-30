@@ -1,5 +1,5 @@
 from math import sqrt, exp, cos, sin
-import rsnumpy as np
+import rsarray as np
 
 from .common import Benchmark, safe_import
 

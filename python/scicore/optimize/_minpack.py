@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import math
 
-import rsnumpy as np
+import rsarray as np
 
 _MACHINE_EPS = 2.220446049250313e-16
 

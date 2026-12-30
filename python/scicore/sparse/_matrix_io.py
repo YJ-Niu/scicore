@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 import scicore as sp
 
 __all__ = ['save_npz', 'load_npz']
@@ -27,14 +27,14 @@ def save_npz(file, matrix, compressed=True):
     See Also
     --------
     scipy.sparse.load_npz: Load a sparse matrix from a file using ``.npz`` format.
-    rsnumpy.savez: Save several arrays into a ``.npz`` archive.
-    rsnumpy.savez_compressed : Save several arrays into a compressed ``.npz`` archive.
+    rsarray.savez: Save several arrays into a ``.npz`` archive.
+    rsarray.savez_compressed : Save several arrays into a compressed ``.npz`` archive.
 
     Examples
     --------
     Store sparse matrix to disk, and load it again:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore as sp
     >>> sparse_array = sp.sparse.csc_array([[0, 0, 3], [4, 0, 0]])
     >>> sparse_array
@@ -105,13 +105,13 @@ def load_npz(file):
     See Also
     --------
     scipy.sparse.save_npz: Save a sparse array/matrix to a file using ``.npz`` format.
-    rsnumpy.load: Load several arrays from a ``.npz`` archive.
+    rsarray.load: Load several arrays from a ``.npz`` archive.
 
     Examples
     --------
     Store sparse array/matrix to disk, and load it again:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore as sp
     >>> sparse_array = sp.sparse.csc_array([[0, 0, 3], [4, 0, 0]])
     >>> sparse_array

@@ -164,7 +164,7 @@ To do a vector product between a 2D sparse array and a vector use
 the matmul operator (i.e., ``@``) which performs a dot product (like the
 ``dot`` method):
 
->>> import rsnumpy as np
+>>> import rsarray as np
 >>> from scicore.sparse import csr_array
 >>> A = csr_array([[1, 2, 0], [0, 0, 3], [4, 0, 5]])
 >>> v = np.array([1, 0, -1])
@@ -180,8 +180,8 @@ Construct a 1000x1000 `lil_array` and add some values to it:
 
 >>> from scicore.sparse import lil_array
 >>> from scicore.sparse.linalg import spsolve
->>> from rsnumpy.linalg import solve, norm
->>> from rsnumpy.random import rand
+>>> from rsarray.linalg import solve, norm
+>>> from rsarray.random import rand
 
 >>> A = lil_array((1000, 1000))
 >>> A[0, :100] = rand(100)
@@ -213,7 +213,7 @@ Example 2
 Construct an array in COO format:
 
 >>> from scicore import sparse
->>> from rsnumpy import array
+>>> from rsarray import array
 >>> I = array([0,3,1,0])
 >>> J = array([0,3,1,2])
 >>> V = array([4,5,7,9])
@@ -266,7 +266,7 @@ _submodules = ["csgraph", "linalg"]
 
 __all__ = [s for s in dir() if not s.startswith('_')] + _submodules
 
-# Filter PendingDeprecationWarning for np.matrix introduced with rsnumpy 1.15
+# Filter PendingDeprecationWarning for np.matrix introduced with rsarray 1.15
 msg = 'the matrix subclass is not the recommended way'
 _warnings.filterwarnings('ignore', message=msg)
 

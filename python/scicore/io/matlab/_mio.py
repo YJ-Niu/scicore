@@ -335,7 +335,7 @@ def savemat(file_name, mdict,
     Examples
     --------
     >>> from scicore.io import savemat
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.arange(20)
     >>> mdic = {"a": a, "label": "experiment"}
     >>> mdic
@@ -395,7 +395,7 @@ def whosmat(file_name, appendmat=True, **kwargs):
     Examples
     --------
     >>> from io import BytesIO
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.io import savemat, whosmat
 
     Create some arrays, and use `savemat` to write them to a ``BytesIO``

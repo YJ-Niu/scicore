@@ -31,7 +31,7 @@
 import itertools
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._util import normalize_axis_index
 from scicore._external import array_api_extra as xpx
 
@@ -64,7 +64,7 @@ def spline_filter1d(input, order=3, axis=-1, output=np.float64,
         axis.
     output : ndarray or dtype, optional
         The array in which to place the output, or the dtype of the returned
-        array. Default is ``rsnumpy.float64``.
+        array. Default is ``rsarray.float64``.
     %(mode_interp_mirror)s
 
     Returns
@@ -99,7 +99,7 @@ def spline_filter1d(input, order=3, axis=-1, output=np.float64,
     We can filter an image using 1-D spline along the given axis:
 
     >>> from scicore.ndimage import spline_filter1d
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> orig_img = np.eye(20)  # create an image
     >>> orig_img[10, :] = 1.0
@@ -145,7 +145,7 @@ def spline_filter(input, order=3, output=np.float64, mode='mirror'):
         The order of the spline, default is 3.
     output : ndarray or dtype, optional
         The array in which to place the output, or the dtype of the returned
-        array. Default is ``rsnumpy.float64``.
+        array. Default is ``rsarray.float64``.
     %(mode_interp_mirror)s
 
     Returns
@@ -176,7 +176,7 @@ def spline_filter(input, order=3, output=np.float64, mode='mirror'):
     We can filter an image using multidimensional splines:
 
     >>> from scicore.ndimage import spline_filter
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> orig_img = np.eye(20)  # create an image
     >>> orig_img[10, :] = 1.0
@@ -308,7 +308,7 @@ def geometric_transform(input, mapping, output_shape=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.ndimage import geometric_transform
     >>> a = np.arange(12.).reshape((4, 3))
     >>> def shift_func(output_coords):
@@ -421,7 +421,7 @@ def map_coordinates(input, coordinates, output=None, order=3,
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.arange(12.).reshape((4, 3))
     >>> a
     array([[  0.,   1.,   2.],
@@ -491,7 +491,7 @@ def affine_transform(input, matrix, offset=0.0, output_shape=None,
     to the input to locate data. Affine transformations are often described in
     the 'push' (or 'forward') direction, transforming input to output. If you
     have a matrix for the 'push' transformation, use its inverse
-    (:func:`rsnumpy.linalg.inv`) in this function.
+    (:func:`rsarray.linalg.inv`) in this function.
 
     Parameters
     ----------
@@ -541,7 +541,7 @@ def affine_transform(input, matrix, offset=0.0, output_shape=None,
     >>> from scicore.ndimage import affine_transform
     >>> from scicore.datasets import face
     >>> from matplotlib import pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> im = face(gray=True)
     >>> matrix = (0.5, 2)
     >>> im2 = affine_transform(im, matrix)
@@ -884,7 +884,7 @@ def zoom(input, zoom, output=None, order=3, mode='constant', cval=0.0,
         zoom_nominator -= 1
 
     # Zooming to infinite values is unpredictable, so just choose
-    # zoom factor 1 instead (rsnumpy's divide() has no out=/where= kwargs)
+    # zoom factor 1 instead (rsarray's divide() has no out=/where= kwargs)
     zoom = np.ones(len(input.shape), dtype=np.float64)
     for ax in range(len(input.shape)):
         if float(zoom_div[ax]) != 0.0:

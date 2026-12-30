@@ -7,7 +7,7 @@ This is a stub.
 from __future__ import annotations
 
 import io
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['ZlibInputStream']
 

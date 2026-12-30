@@ -3,7 +3,7 @@ import inspect
 
 from ._duccfft import helper as _helper
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import array_namespace
 from scicore._lib._array_api import xp_capabilities
 
@@ -48,7 +48,7 @@ def next_fast_len(target, real=False):
     On a particular machine, an FFT of prime length takes 11.4 ms:
 
     >>> from scicore import fft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> rng = np.random.default_rng()
     >>> min_len = 93059  # prime length is worst case for speed
     >>> a = rng.standard_normal(min_len)
@@ -120,7 +120,7 @@ def prev_fast_len(target, real=False):
     On a particular machine, an FFT of prime length takes 16.2 ms:
 
     >>> from scicore import fft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> rng = np.random.default_rng()
     >>> max_len = 93059  # prime length is worst case for speed
     >>> a = rng.standard_normal(max_len)
@@ -178,7 +178,7 @@ def fftfreq(n, d=1.0, *, xp=None, device=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore.fft
     >>> signal = np.array([-2, 8, 6, 4, 1, 0, 3, 5], dtype=float)
     >>> fourier = scipy.fft.fft(signal)
@@ -191,7 +191,7 @@ def fftfreq(n, d=1.0, *, xp=None, device=None):
     """
     xp = np if xp is None else xp
     if device is None:
-        # rsnumpy's fft.fftfreq does not accept the device keyword.
+        # rsarray's fft.fftfreq does not accept the device keyword.
         if hasattr(xp, 'fft'):
             return xp.fft.fftfreq(n, d=d)
         return np.fft.fftfreq(n, d=d)
@@ -236,7 +236,7 @@ def rfftfreq(n, d=1.0, *, xp=None, device=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore.fft
     >>> signal = np.array([-2, 8, 6, 4, 1, 0, 3, 5, -3, 4], dtype=float)
     >>> fourier = scipy.fft.rfft(signal)
@@ -252,7 +252,7 @@ def rfftfreq(n, d=1.0, *, xp=None, device=None):
     """
     xp = np if xp is None else xp
     if device is None:
-        # rsnumpy's fft.rfftfreq does not accept the device keyword.
+        # rsarray's fft.rfftfreq does not accept the device keyword.
         if hasattr(xp, 'fft'):
             return xp.fft.rfftfreq(n, d=d)
         return np.fft.rfftfreq(n, d=d)
@@ -286,7 +286,7 @@ def fftshift(x, axes=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> freqs = np.fft.fftfreq(10, 0.1)
     >>> freqs
     array([ 0.,  1.,  2., ..., -3., -2., -1.])
@@ -337,7 +337,7 @@ def ifftshift(x, axes=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> freqs = np.fft.fftfreq(9, d=1./9).reshape(3, 3)
     >>> freqs
     array([[ 0.,  1.,  2.],
@@ -390,7 +390,7 @@ def fftconvolve(in1, in2, mode='full', axes=None, norm='backward'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.fft import fftconvolve
     >>> fftconvolve(np.array([1.0, 2.0, 3.0]), np.array([0.0, 1.0, 0.5]))
     array([0. , 1. , 2.5, 3.5, 1.5])

@@ -1,6 +1,6 @@
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import TestCase, assert_array_equal
+import rsarray as np
+from rsarray.testing import TestCase, assert_array_equal
 import scicore.sparse as sps
 from scicore.optimize._constraints import (
     Bounds, LinearConstraint, NonlinearConstraint, PreparedConstraint,
@@ -171,7 +171,7 @@ def test_old_bounds_to_new():
 class TestBounds:
     def test_repr(self):
         # so that eval works
-        from rsnumpy import array, inf  # noqa: F401
+        from rsarray import array, inf  # noqa: F401
         for args in (
             (-1.0, 5.0),
             (-1.0, np.inf, True),

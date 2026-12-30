@@ -1,7 +1,7 @@
 import math
 
-import rsnumpy as np
-from rsnumpy.lib.stride_tricks import as_strided
+import rsarray as np
+from rsarray.lib.stride_tricks import as_strided
 from scicore._lib._util import _apply_over_batch
 from scicore._lib._array_api import (
     array_namespace, xp_capabilities, xp_promote, xp_device
@@ -86,7 +86,7 @@ def toeplitz(c, r=None):
 def _toeplitz(c, r):
     # Form a 1-D array containing a reversed c followed by r[1:]; row i of the
     # matrix is the slice vals[n-1-i : n-1-i+m]. scipy builds this with a
-    # negative-stride as_strided view over a *view* slice, but rsnumpy slicing
+    # negative-stride as_strided view over a *view* slice, but rsarray slicing
     # copies, so the view's storage begins past the elements a negative stride
     # would have to read — build the rows explicitly instead.
     vals = np.concatenate((c[::-1], r[1:]))
@@ -393,7 +393,7 @@ def block_diag(*arrs):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import block_diag
     >>> A = [[1, 0],
     ...      [0, 1]]
@@ -691,7 +691,7 @@ def pascal(n, kind='symmetric', exact=True):
         Default is 'symmetric'.
     exact : bool, optional
         If `exact` is True, the result is either an array of type
-        rsnumpy.uint64 (if n < 35) or an object array of Python long integers.
+        rsarray.uint64 (if n < 35) or an object array of Python long integers.
         If `exact` is False, the coefficients in the matrix are computed using
         `scipy.special.comb` with ``exact=False``. The result will be a floating
         point array, and the values in the array will not be the exact
@@ -777,7 +777,7 @@ def invpascal(n, kind='symmetric', exact=True):
         Default is 'symmetric'.
     exact : bool, optional
         If `exact` is True, the result is either an array of type
-        ``rsnumpy.int64`` (if `n` <= 35) or an object array of Python integers.
+        ``rsarray.int64`` (if `n` <= 35) or an object array of Python integers.
         If `exact` is False, the coefficients in the matrix are computed using
         `scipy.special.comb` with `exact=False`. The result will be a floating
         point array, and for large `n`, the values in the array will not be the
@@ -908,7 +908,7 @@ def dft(n, scale=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import dft
     >>> np.set_printoptions(precision=2, suppress=True)  # for compact output
     >>> m = dft(5)
@@ -984,7 +984,7 @@ def fiedler(a):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import det, inv, fiedler
     >>> a = [1, 4, 12, 45, 77]
     >>> n = len(a)
@@ -1069,7 +1069,7 @@ def fiedler_companion(a):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import fiedler_companion, eigvals
     >>> p = np.poly(np.arange(1, 9, 2))  # [1., -16., 86., -176., 105.]
     >>> fc = fiedler_companion(p)
@@ -1141,9 +1141,9 @@ def convolution_matrix(a, n, mode='full'):
     n : int
         The number of columns in the resulting matrix.  It gives the length
         of the input to be convolved with `a`.  This is analogous to the
-        length of `v` in ``rsnumpy.convolve(a, v)``.
+        length of `v` in ``rsarray.convolve(a, v)``.
     mode : str
-        This is analogous to `mode` in ``rsnumpy.convolve(v, a, mode)``.
+        This is analogous to `mode` in ``rsarray.convolve(v, a, mode)``.
         It must be one of ('full', 'valid', 'same').
         See below for how `mode` determines the shape of the result.
 
@@ -1239,7 +1239,7 @@ def convolution_matrix(a, n, mode='full'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import convolution_matrix
     >>> A = convolution_matrix([-1, 4, -2], 5, mode='same')
     >>> A
@@ -1249,7 +1249,7 @@ def convolution_matrix(a, n, mode='full'):
            [ 0,  0, -2,  4, -1],
            [ 0,  0,  0, -2,  4]])
 
-    Compare multiplication by `A` with the use of `rsnumpy.convolve`.
+    Compare multiplication by `A` with the use of `rsarray.convolve`.
 
     >>> x = np.array([1, 2, 0, -3, 0.5])
     >>> A @ x

@@ -6,7 +6,7 @@ functionality (N > 2 dimensions, ``HalfspaceIntersection``, raw ``Qhull``)
 is not yet available.
 """
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import spatial as _rust_spatial
 

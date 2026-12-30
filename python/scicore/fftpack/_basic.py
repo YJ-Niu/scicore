@@ -78,7 +78,7 @@ def fft(x, n=None, axis=-1, overwrite_x=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.fftpack import fft, ifft
     >>> x = np.arange(5)
     >>> np.allclose(fft(ifft(x)), x, atol=1e-15)  # within numerical accuracy.
@@ -135,7 +135,7 @@ def ifft(x, n=None, axis=-1, overwrite_x=False):
     Examples
     --------
     >>> from scicore.fftpack import fft, ifft
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.arange(5)
     >>> np.allclose(ifft(fft(x)), x, atol=1e-15)  # within numerical accuracy.
     True
@@ -292,7 +292,7 @@ def fftn(x, shape=None, axes=None, overwrite_x=False):
     shape : int or array_like of ints or None, optional
         The shape of the result. If both `shape` and `axes` (see below) are
         None, `shape` is ``x.shape``; if `shape` is None but `axes` is
-        not None, then `shape` is ``rsnumpy.take(x.shape, axes, axis=0)``.
+        not None, then `shape` is ``rsarray.take(x.shape, axes, axis=0)``.
         If ``shape[i] > x.shape[i]``, the ith dimension is padded with zeros.
         If ``shape[i] < x.shape[i]``, the ith dimension is truncated to
         length ``shape[i]``.
@@ -326,7 +326,7 @@ def fftn(x, shape=None, axes=None, overwrite_x=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.fftpack import fftn, ifftn
     >>> y = (-np.arange(16), 8 - np.arange(16), np.arange(16))
     >>> np.allclose(y, fftn(ifftn(y)))
@@ -359,7 +359,7 @@ def ifftn(x, shape=None, axes=None, overwrite_x=False):
     Examples
     --------
     >>> from scicore.fftpack import fftn, ifftn
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> y = (-np.arange(16), 8 - np.arange(16), np.arange(16))
     >>> np.allclose(y, ifftn(fftn(y)))
     True
@@ -382,7 +382,7 @@ def fft2(x, shape=None, axes=(-2,-1), overwrite_x=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.fftpack import fft2, ifft2
     >>> y = np.mgrid[:5, :5][0]
     >>> y
@@ -412,7 +412,7 @@ def ifft2(x, shape=None, axes=(-2,-1), overwrite_x=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.fftpack import fft2, ifft2
     >>> y = np.mgrid[:5, :5][0]
     >>> y

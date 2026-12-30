@@ -4,7 +4,7 @@
 import importlib
 import operator
 import re
-import rsnumpy as np
+import rsarray as np
 import warnings
 
 from scicore._external.packaging_version import version
@@ -229,7 +229,7 @@ def _with_cache_optimization(
         can be generated with the create name and argument names, improving
         documentation and autocomplete.
     docstring : str
-    ufunc : rsnumpy.ufunc
+    ufunc : rsarray.ufunc
     cache_arg_indices : list[int]
         Arguments to ufunc which are used in the kernel to compute an output
         which is being cached for reuse when iterating over other arguments.

@@ -1,8 +1,8 @@
 """
 Check the speed of the sparse triangular solve function.
 """
-import rsnumpy as np
-from rsnumpy.testing import assert_equal
+import rsarray as np
+from rsarray.testing import assert_equal
 
 from .common import Benchmark, safe_import
 

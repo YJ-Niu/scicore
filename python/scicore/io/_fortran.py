@@ -5,7 +5,7 @@ This is in the spirit of code written by Neil Martinsen-Burrell and Joe Zuntz.
 
 """
 import warnings
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['FortranFile', 'FortranEOFError', 'FortranFormattingError']
 
@@ -66,14 +66,14 @@ class FortranFile:
     gfortran 4.8.0 and gfortran 4.1.2 on x86_64 are known to work.
 
     Consider using Fortran direct-access files or files from the newer Stream
-    I/O, which can be easily read by `rsnumpy.fromfile`.
+    I/O, which can be easily read by `rsarray.fromfile`.
 
     Examples
     --------
     To create an unformatted sequential Fortran file:
 
     >>> from scicore.io import FortranFile
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> f = FortranFile('test.unf', 'w')
     >>> f.write_record(np.array([1,2,3,4,5], dtype=np.int32))
     >>> f.write_record(np.linspace(0,1,20).reshape((5,4)).T)
@@ -132,7 +132,7 @@ class FortranFile:
         elif len(b) < n:
             raise FortranFormattingError(
                 "End of file in the middle of the record size")
-        # rsnumpy's frombuffer(count=...) path panics in its byte-decode
+        # rsarray's frombuffer(count=...) path panics in its byte-decode
         # helper for short buffers (native abort); b is exactly n bytes, so
         # the count argument is unnecessary here.
         return int(np.frombuffer(b, dtype=self._header_dtype)[0])
@@ -165,7 +165,7 @@ class FortranFile:
 
         nb = np.array([total_size], dtype=self._header_dtype)
 
-        # rsnumpy's ndarray has no tofile(); write the raw bytes directly.
+        # rsarray's ndarray has no tofile(); write the raw bytes directly.
         self._fp.write(nb.tobytes())
         for item in items:
             self._fp.write(item.tobytes())

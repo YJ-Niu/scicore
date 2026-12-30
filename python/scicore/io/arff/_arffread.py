@@ -2,7 +2,7 @@
 import re
 import datetime
 
-import rsnumpy as np
+import rsarray as np
 
 import csv
 import ctypes
@@ -853,7 +853,7 @@ def _loadarff(ofile):
 
     if hasstr:
         # How to support string efficiently ? Ideally, we should know the max
-        # size of the string before allocating the rsnumpy array.
+        # size of the string before allocating the rsarray array.
         raise NotImplementedError("String attributes not supported yet, sorry")
 
     ni = len(attr)

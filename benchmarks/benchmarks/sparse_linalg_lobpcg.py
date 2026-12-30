@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 import warnings
 from .common import Benchmark, safe_import
 from asv_runner.benchmarks.mark import SkipNotImplemented

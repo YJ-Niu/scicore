@@ -8,12 +8,12 @@
 from itertools import product
 import sys
 
-import rsnumpy as np
+import rsarray as np
 import pytest
-from rsnumpy import float32, float64, complex64, complex128, arange, array, \
+from rsarray import float32, float64, complex64, complex128, arange, array, \
                   zeros, shape, transpose, newaxis, common_type, conjugate
 
-from rsnumpy.testing import (
+from rsarray.testing import (
     assert_array_equal, assert_allclose, assert_array_almost_equal, assert_
 )
 
@@ -30,7 +30,7 @@ from scicore.linalg import _fblas as fblas  # noqa: E402
 # decimal accuracy to require between Python and LAPACK/BLAS calculations
 accuracy = 5
 
-# Since rsnumpy.dot likely uses the same blas, use this routine
+# Since rsarray.dot likely uses the same blas, use this routine
 # to check.
 
 

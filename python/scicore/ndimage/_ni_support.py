@@ -31,7 +31,7 @@
 from collections.abc import Iterable
 import operator
 import warnings
-import rsnumpy as np
+import rsarray as np
 
 
 def _extend_mode_to_code(mode, is_filter=False):
@@ -86,7 +86,7 @@ def _get_output(output, input, shape=None, complex_output=False):
             output = np.zeros(shape, dtype=complex_type)
     elif isinstance(output, type) or (hasattr(output, "kind") and hasattr(output, "name")):
         # Classes (like `np.float32`) and dtype instances are interpreted as
-        # dtype.  (rsnumpy's ``np.dtype`` is a function, so the
+        # dtype.  (rsarray's ``np.dtype`` is a function, so the
         # ``type | np.dtype`` union form is not usable here.)
         if complex_output and np.dtype(output).kind != 'c':
             warnings.warn("promoting specified output dtype to complex", stacklevel=3)

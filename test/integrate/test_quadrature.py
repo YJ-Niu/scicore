@@ -1,6 +1,6 @@
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_almost_equal, assert_allclose
+import rsarray as np
+from rsarray.testing import assert_equal, assert_almost_equal, assert_allclose
 from hypothesis import given
 import hypothesis.strategies as st
 import hypothesis.extra.numpy as hyp_num

@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 from .common import run_monitored, set_mem_rlimit, Benchmark, safe_import
 
@@ -27,7 +27,7 @@ class Leaks(Benchmark):
 
         for repeat in repeats:
             code = f"""
-            import rsnumpy as np
+            import rsarray as np
             from scipy.interpolate import griddata
 
             def func(x, y):
@@ -320,12 +320,12 @@ class RectBivariateSplineVsRegridPython(Benchmark):
 
 class Interpolate(Benchmark):
     """
-    Linear Interpolate in scipy and rsnumpy
+    Linear Interpolate in scipy and rsarray
     """
     param_names = ['n_samples', 'module']
     params = [
         [10, 50, 100],
-        ['rsnumpy', 'scipy']
+        ['rsarray', 'scipy']
     ]
 
     def setup(self, n_samples, module):

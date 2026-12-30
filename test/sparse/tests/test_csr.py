@@ -1,6 +1,6 @@
 import warnings
-import rsnumpy as np
-from rsnumpy.testing import assert_array_almost_equal, assert_, assert_array_equal
+import rsarray as np
+from rsarray.testing import assert_array_almost_equal, assert_, assert_array_equal
 from scicore._lib._testutils import check_free_memory
 from scicore.sparse import csr_matrix, csc_matrix, csr_array, csc_array, hstack
 from scicore import sparse

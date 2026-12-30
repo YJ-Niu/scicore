@@ -4,9 +4,9 @@ import warnings
 from functools import partial
 from itertools import product
 
-import rsnumpy as np
+import rsarray as np
 import pytest
-from rsnumpy.testing import (assert_allclose, assert_, assert_equal)
+from rsarray.testing import (assert_allclose, assert_, assert_equal)
 from scicore.sparse import SparseEfficiencyWarning
 import scicore.sparse
 from scicore.sparse.linalg import aslinearoperator

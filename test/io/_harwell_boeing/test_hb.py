@@ -2,9 +2,9 @@ from io import StringIO
 import pytest
 import tempfile
 
-import rsnumpy as np
+import rsarray as np
 
-from rsnumpy.testing import assert_equal, \
+from rsarray.testing import assert_equal, \
     assert_array_almost_equal_nulp
 
 from scicore.sparse import coo_array, csc_array, random_array, sparray, issparse

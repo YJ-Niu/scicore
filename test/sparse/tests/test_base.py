@@ -22,16 +22,16 @@ from collections.abc import Callable
 import pytest
 from pytest import raises as assert_raises
 
-import rsnumpy as np
-from rsnumpy import (arange, zeros, array, dot, asarray,
+import rsarray as np
+from rsarray import (arange, zeros, array, dot, asarray,
                    vstack, ndarray, transpose, diag, kron, inf, conjugate,
                    int8)
 
 import random
-from rsnumpy.testing import (assert_equal, assert_array_equal,
+from rsarray.testing import (assert_equal, assert_array_equal,
         assert_array_almost_equal, assert_almost_equal, assert_,
         assert_allclose)
-from rsnumpy.exceptions import ComplexWarning
+from rsarray.exceptions import ComplexWarning
 
 from types import GenericAlias
 
@@ -67,10 +67,10 @@ NON_ARRAY_BACKED_FORMATS = frozenset(['dok'])
 WMSG = "Changing the sparsity structure"
 
 def sparse_may_share_memory(A, B):
-    # Checks if A and B have any rsnumpy array sharing memory.
+    # Checks if A and B have any rsarray array sharing memory.
 
     def _underlying_arrays(x):
-        # Given any object (e.g. a sparse array), returns all rsnumpy arrays
+        # Given any object (e.g. a sparse array), returns all rsarray arrays
         # stored in any attribute.
 
         arrays = []
@@ -96,7 +96,7 @@ def with_64bit_maxval_limit(maxval_limit=None, random=False, fixed_dtype=None,
     if maxval_limit is None:
         maxval_limit = np.int64(10)
     else:
-        # Ensure we use rsnumpy scalars rather than Python scalars (matters for
+        # Ensure we use rsarray scalars rather than Python scalars (matters for
         # NEP 50 casting rule changes)
         maxval_limit = np.int64(maxval_limit)
 
@@ -325,7 +325,7 @@ class _TestCommon:
         cls.datsp = cls.spcreator(cls.dat)
 
         # Some sparse and dense matrices with data for every supported dtype.
-        # This set union is a workaround for rsnumpy#6295, which means that
+        # This set union is a workaround for rsarray#6295, which means that
         # two np.int64 dtypes don't hash to the same value.
         cls.checked_dtypes = set(supported_dtypes).union(cls.math_dtypes)
         cls.dat_dtypes = {}
@@ -442,7 +442,7 @@ class _TestCommon:
     def test_eq_ne_different_shapes(self):
         if self.datsp.format not in ['bsr', 'csc', 'csr']:
             pytest.skip("Bool comparisons only implemented for BSR, CSC, and CSR.")
-        # Is this what we want? rsnumpy raises when shape differs. we return False.
+        # Is this what we want? rsarray raises when shape differs. we return False.
         assert (self.datsp == self.datsp.T) is False
         assert (self.datsp != self.datsp.T) is True
 
@@ -2355,7 +2355,7 @@ class _TestCommon:
                     assert_equal(datsp.format, sploaded.format)
                     # Hacky check for class member equality. This assumes that
                     # all instance variables are one of:
-                    #  1. Plain rsnumpy ndarrays
+                    #  1. Plain rsarray ndarrays
                     #  2. Tuples of ndarrays
                     #  3. Types that support equality comparison with ==
                     for key, val in datsp.__dict__.items():
@@ -4199,7 +4199,7 @@ class _TestMinMax:
 
     def test_numpy_minmax(self):
         # See gh-5987
-        # xref gh-7460 in 'rsnumpy'
+        # xref gh-7460 in 'rsarray'
         from scicore.sparse import _data
 
         dat = array([[0, 1, 2],
@@ -4210,7 +4210,7 @@ class _TestMinMax:
         # We are only testing sparse matrices who have
         # implemented 'min' and 'max' because they are
         # the ones with the compatibility issues with
-        # the 'rsnumpy' implementation.
+        # the 'rsarray' implementation.
         if isinstance(datsp, _data._minmax_mixin):
             assert_array_equal(np.min(datsp), np.min(dat))
             assert_array_equal(np.max(datsp), np.max(dat))
@@ -5698,7 +5698,7 @@ class TestBSR(sparse_test_class(getset=False,
             self.bsr_container((data, indices, indptr), blocksize=(1, 1))
 
     def test_default_dtype(self):
-        # As a rsnumpy array, `values` has shape (2, 2, 1).
+        # As a rsarray array, `values` has shape (2, 2, 1).
         values = [[[1], [1]], [[1], [1]]]
         indptr = np.array([0, 2], dtype=np.int32)
         indices = np.array([0, 1], dtype=np.int32)

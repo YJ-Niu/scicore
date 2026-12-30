@@ -1,9 +1,9 @@
 from itertools import product
 
-import rsnumpy as np
+import rsarray as np
 import functools
 import pytest
-from rsnumpy.testing import assert_, assert_equal, assert_allclose
+from rsarray.testing import assert_, assert_equal, assert_allclose
 from pytest import raises as assert_raises
 
 from scicore import stats, special

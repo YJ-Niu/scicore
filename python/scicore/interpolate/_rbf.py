@@ -43,7 +43,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 """
-import rsnumpy as np
+import rsarray as np
 
 from scicore import linalg
 from scicore.special import xlogy
@@ -137,7 +137,7 @@ class Rbf:
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.interpolate import Rbf
     >>> rng = np.random.default_rng()
     >>> x, y, z, d = rng.random((4, 50))
@@ -287,7 +287,7 @@ class Rbf:
             shp = args[0].shape + (self._target_dim,)
         else:
             shp = args[0].shape
-        # tolist() first: rsnumpy flattens a list of single-element arrays
+        # tolist() first: rsarray flattens a list of single-element arrays
         # to 1-D, which cdist rejects ("XA must be 2-dimensional").
         xa = np.asarray([np.asarray(a).flatten().tolist() for a in args],
                         dtype=np.float64)

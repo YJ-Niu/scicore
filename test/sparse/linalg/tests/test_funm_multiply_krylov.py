@@ -1,9 +1,9 @@
 """Test functions for the sparse.linalg._krylov_funm module."""
 from functools import partial
 
-import rsnumpy as np
+import rsarray as np
 import pytest
-from rsnumpy.testing import (assert_allclose)
+from rsarray.testing import (assert_allclose)
 import scicore.sparse
 import scicore.linalg
 from scicore.sparse.linalg import aslinearoperator

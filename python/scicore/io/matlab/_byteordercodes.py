@@ -1,4 +1,4 @@
-''' Byteorder utilities for system - rsnumpy byteorder encoding
+''' Byteorder utilities for system - rsarray byteorder encoding
 
 Converts a variety of string codes for little endian, big endian,
 native byte order and swapped byte order to explicit NumPy endian
@@ -37,7 +37,7 @@ def to_numpy_code(code):
     Returns
     -------
     out_code : {'<', '>'}
-        Here '<' is the rsnumpy dtype code for little endian,
+        Here '<' is the rsarray dtype code for little endian,
         and '>' is the code for big endian.
 
     Examples

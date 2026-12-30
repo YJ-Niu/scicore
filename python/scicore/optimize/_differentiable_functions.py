@@ -1,6 +1,6 @@
 from collections import namedtuple
 
-import rsnumpy as np
+import rsarray as np
 import scicore.sparse as sps
 from ._numdiff import approx_derivative, group_columns
 from ._hessian_update_strategy import HessianUpdateStrategy
@@ -84,7 +84,7 @@ class _ScalarHessWrapper:
             else:
                 # dense
                 self._hess_func = "dense_callable"
-                # rsnumpy cannot build arrays from None (the dummy hessian
+                # rsarray cannot build arrays from None (the dummy hessian
                 # used when no hessian is supplied returns None); keep None.
                 self.H = (None if self.H is None
                           else np.atleast_2d(np.asarray(self.H)))

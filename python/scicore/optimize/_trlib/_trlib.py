@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import math
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['TRLIBQuadraticSubproblem']
 
@@ -125,7 +125,7 @@ class TRLIBQuadraticSubproblem:
 
         g = [float(t) for t in np.asarray(self.jac).tolist()]
         n = len(g)
-        # Newton direction.  rsnumpy's solve does not raise on singular
+        # Newton direction.  rsarray's solve does not raise on singular
         # matrices, so detect a usable (descent) direction explicitly.
         try:
             pN = np.asarray(np.linalg.solve(self.hess, -np.array(g)))

@@ -1,8 +1,8 @@
 import sys
 import math
-import rsnumpy as np
-from rsnumpy import sqrt, cos, sin, arctan, exp, log, pi
-from rsnumpy.testing import (assert_,
+import rsarray as np
+from rsarray import sqrt, cos, sin, arctan, exp, log, pi
+from rsarray.testing import (assert_,
         assert_allclose, assert_array_less, assert_almost_equal, assert_equal)
 import pytest
 

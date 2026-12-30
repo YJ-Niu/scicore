@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy.linalg import LinAlgError
+import rsarray as np
+from rsarray.linalg import LinAlgError
 from scicore._lib._ccallback_c import get_capsule_signature
 
 from scicore.linalg.lapack import get_lapack_funcs

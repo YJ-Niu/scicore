@@ -1,6 +1,6 @@
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_allclose
+import rsarray as np
+from rsarray.testing import assert_equal, assert_allclose
 from scicore import stats
 from scicore.stats import _survival
 

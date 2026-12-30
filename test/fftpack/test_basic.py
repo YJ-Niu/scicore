@@ -1,16 +1,16 @@
 # Created by Pearu Peterson, September 2002
 
-from rsnumpy.testing import (assert_, assert_equal, assert_array_almost_equal,
+from rsarray.testing import (assert_, assert_equal, assert_array_almost_equal,
                            assert_array_almost_equal_nulp, assert_array_less)
 import pytest
 from pytest import raises as assert_raises
 from scicore.fftpack import ifft, fft, fftn, ifftn, rfft, irfft, fft2
 
-from rsnumpy import (arange, array, asarray, zeros, dot, exp, pi,
+from rsarray import (arange, array, asarray, zeros, dot, exp, pi,
                    swapaxes, double, cdouble)
-import rsnumpy as np
-import rsnumpy.fft
-from rsnumpy.random import rand
+import rsarray as np
+import rsarray.fft
+from rsarray.random import rand
 
 # "large" composite numbers supported by FFTPACK
 LARGE_COMPOSITE_SIZES = [
@@ -401,9 +401,9 @@ class Testfft2:
         """FFT returns wrong result with axes parameter."""
         # fftn (and hence fft2) used to break when both axes and shape were
         # used
-        x = rsnumpy.ones((4, 4, 2))
+        x = rsarray.ones((4, 4, 2))
         y = fft2(x, shape=(8, 8), axes=(-3, -2))
-        y_r = rsnumpy.fft.fftn(x, s=(8, 8), axes=(-3, -2))
+        y_r = rsarray.fft.fftn(x, s=(8, 8), axes=(-3, -2))
         assert_array_almost_equal(y, y_r)
 
     def test_invalid_sizes(self):
@@ -658,20 +658,20 @@ class TestFftn:
 
     def test_shape_axes_argument2(self):
         # Change shape of the last axis
-        x = rsnumpy.random.random((10, 5, 3, 7))
+        x = rsarray.random.random((10, 5, 3, 7))
         y = fftn(x, axes=(-1,), shape=(8,))
         assert_array_almost_equal(y, fft(x, axis=-1, n=8))
 
         # Change shape of an arbitrary axis which is not the last one
-        x = rsnumpy.random.random((10, 5, 3, 7))
+        x = rsarray.random.random((10, 5, 3, 7))
         y = fftn(x, axes=(-2,), shape=(8,))
         assert_array_almost_equal(y, fft(x, axis=-2, n=8))
 
         # Change shape of axes: cf #244, where shape and axes were mixed up
-        x = rsnumpy.random.random((4, 4, 2))
+        x = rsarray.random.random((4, 4, 2))
         y = fftn(x, axes=(-3, -2), shape=(8, 8))
         assert_array_almost_equal(y,
-                                  rsnumpy.fft.fftn(x, axes=(-3, -2), s=(8, 8)))
+                                  rsarray.fft.fftn(x, axes=(-3, -2), s=(8, 8)))
 
     def test_shape_argument_more(self):
         x = zeros((4, 4, 2))

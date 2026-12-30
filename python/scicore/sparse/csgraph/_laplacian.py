@@ -2,7 +2,7 @@
 Laplacian of a compressed-sparse graph
 """
 
-import rsnumpy as np
+import rsarray as np
 from scicore.sparse import issparse
 from scicore.sparse.linalg import LinearOperator
 from scicore.sparse._sputils import convert_pydata_sparse_to_scipy, is_pydata_spmatrix
@@ -45,7 +45,7 @@ def laplacian(
     form : 'array', or 'function', or 'lo'
         Determines the format of the output Laplacian:
 
-        * 'array' is a rsnumpy array;
+        * 'array' is a rsarray array;
         * 'function' is a pointer to evaluating the Laplacian-vector
           or Laplacian-matrix product;
         * 'lo' results in the format of the `LinearOperator`.
@@ -53,7 +53,7 @@ def laplacian(
         Choosing 'function' or 'lo' always avoids doubling
         the memory use, ignoring `copy` value.
         Default: 'array', for backward compatibility.
-    dtype : None or one of numeric rsnumpy dtypes, optional
+    dtype : None or one of numeric rsarray dtypes, optional
         The dtype of the output. If ``dtype=None``, the dtype of the
         output matches the dtype of the input csgraph, except for
         the case ``normed=True`` and integer-like csgraph, where
@@ -118,7 +118,7 @@ def laplacian(
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csgraph
 
     Our first illustration is the symmetric graph

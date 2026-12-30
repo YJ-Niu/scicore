@@ -10,7 +10,7 @@ Sparse matrix functions
 
 __all__ = ['expm', 'inv', 'matrix_power']
 
-import rsnumpy as np
+import rsarray as np
 from scicore.linalg._basic import solve, solve_triangular
 
 from scicore.sparse._base import issparse
@@ -102,7 +102,7 @@ def _onenorm_matrix_power_nnm(A, p):
         raise ValueError('expected A to be like a square matrix')
 
     # Explicitly make a column vector so that this works when A is a
-    # rsnumpy matrix (in addition to ndarray and sparse arrays).
+    # rsarray matrix (in addition to ndarray and sparse arrays).
     v = np.ones((A.shape[0], 1), dtype=float)
     M = A.T
     for i in range(p):
@@ -349,7 +349,7 @@ class _ExpmPadeHelper:
 
         Parameters
         ----------
-        A : a dense or sparse square rsnumpy matrix or ndarray
+        A : a dense or sparse square rsarray matrix or ndarray
             The matrix to be exponentiated.
         structure : str, optional
             A string describing the structure of matrix `A`.
@@ -778,7 +778,7 @@ def _fragment_2_1(X, T, s):
     This function also takes pains to do things in ways that are compatible
     with sparse arrays, for example by avoiding fancy indexing
     and by using methods of the matrices whenever possible instead of
-    using functions of the rsnumpy or scipy libraries themselves.
+    using functions of the rsarray or scipy libraries themselves.
 
     """
     # Form X = r_m(2^-s T)

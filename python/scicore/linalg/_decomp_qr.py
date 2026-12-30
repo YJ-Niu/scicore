@@ -1,5 +1,5 @@
 """QR decomposition functions."""
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._util import _apply_over_batch, _deprecate_dtypes, HAS_ILP64
 from scicore._lib.deprecation import _NoValue
@@ -99,7 +99,7 @@ def qr(a, overwrite_a=False, lwork=_NoValue, mode="full", pivoting=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> rng = np.random.default_rng()
     >>> a = rng.standard_normal((9, 6))
@@ -310,7 +310,7 @@ def qr_multiply(a, c, mode='right', pivoting=False, conjugate=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import qr_multiply, qr
     >>> A = np.array([[1, 3, 3], [2, 3, 2], [2, 3, 3], [1, 3, 2]])
     >>> qc, r1, piv1 = qr_multiply(A, 2*np.eye(4), pivoting=1)
@@ -473,7 +473,7 @@ def rq(a, overwrite_a=False, lwork=_NoValue, mode='full', check_finite=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> rng = np.random.default_rng()
     >>> a = rng.standard_normal((6, 9))

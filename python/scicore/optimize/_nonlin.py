@@ -6,8 +6,8 @@ import os
 import sys
 import warnings
 
-import rsnumpy as np
-from rsnumpy import asarray, dot, vdot
+import rsarray as np
+from rsarray import asarray, dot, vdot
 
 from scicore.linalg import norm, solve, inv, qr, svd, LinAlgError
 import scicore.sparse.linalg

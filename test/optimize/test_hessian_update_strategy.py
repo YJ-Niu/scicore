@@ -1,10 +1,10 @@
 import re
 from copy import deepcopy
 
-import rsnumpy as np
+import rsarray as np
 import pytest
-from rsnumpy.linalg import norm
-from rsnumpy.testing import (TestCase, assert_array_almost_equal,
+from rsarray.linalg import norm
+from rsarray.testing import (TestCase, assert_array_almost_equal,
                            assert_array_equal, assert_array_less)
 from scicore.optimize import (BFGS, SR1)
 

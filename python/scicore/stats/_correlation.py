@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 import math
 from scicore import stats, special
 from scicore._external import array_api_extra as xpx
@@ -162,7 +162,7 @@ def chatterjeexi(x, y, *, axis=0, y_continuous=False, method='asymptotic'):
     Generate perfectly correlated data, and observe that the xi correlation is
     nearly 1.0.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng(348932549825235)
     >>> x = rng.uniform(0, 10, size=100)
@@ -340,7 +340,7 @@ def spearmanrho(x, y, /, *, alternative='two-sided', method=None, axis=0):
     --------
     Univariate samples, approximate p-value.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> x = [1, 2, 3, 4, 5]
     >>> y = [5, 6, 7, 8, 7]
@@ -477,7 +477,7 @@ def theilslopes(y, x=None, alpha=0.95, method='separate', *, axis=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> import matplotlib.pyplot as plt
 
@@ -593,7 +593,7 @@ def siegelslopes(y, x=None, method='hierarchical', *, axis=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> import matplotlib.pyplot as plt
 

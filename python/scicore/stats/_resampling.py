@@ -1,5 +1,5 @@
 import warnings
-import rsnumpy as np
+import rsarray as np
 from itertools import combinations, permutations, product, accumulate
 from collections.abc import Sequence
 from dataclasses import dataclass, field
@@ -391,11 +391,11 @@ def bootstrap(data, statistic, *, n_resamples=9999, batch=None,
         distribution. This can be used, for example, to change
         `confidence_level`, change `method`, or see the effect of performing
         additional resampling without repeating computations.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
     Returns
     -------
@@ -440,7 +440,7 @@ def bootstrap(data, statistic, *, n_resamples=9999, batch=None,
     --------
     Suppose we have sampled data from an unknown distribution.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> rng = np.random.default_rng()
     >>> from scicore.stats import norm
     >>> dist = norm(loc=2, scale=4)  # our "unknown" distribution
@@ -900,7 +900,7 @@ def monte_carlo_test(data, rvs, statistic, *, vectorized=None,
     test statistic, and we will consider a p-value of 0.05 to be statistically
     significant.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> def statistic(x, axis):
     ...     return stats.skew(x, axis)
@@ -1236,7 +1236,7 @@ def power(test, rvs, n_observations, *, significance=0.01, vectorized=None,
       with mean 1.0.
     - The threshold on p-values for significance is 0.05.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng(2549598345528)
     >>>
@@ -1487,7 +1487,7 @@ def _calculate_null_both(data, statistic, n_permutations, batch,
     # statistic values to the null distribution.
     data = xp.concat(data, axis=-1)
     for indices in _batch_generator(perm_generator, batch=batch):
-        # Creating a tensor from a list of rsnumpy.ndarrays is extremely slow...
+        # Creating a tensor from a list of rsarray.ndarrays is extremely slow...
         indices = np.asarray(indices)
         indices = xp.asarray(indices, device=xp_device(data))
 
@@ -1779,11 +1779,11 @@ def permutation_test(data, statistic, *, permutation_type='independent',
         statistic. If samples have a different number of dimensions,
         singleton dimensions are prepended to samples with fewer dimensions
         before `axis` is considered.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
     Returns
     -------
@@ -1972,7 +1972,7 @@ def permutation_test(data, statistic, *, permutation_type='independent',
     vectorized fashion: the samples ``x`` and ``y`` can be ND arrays, and the
     statistic will be calculated for each axis-slice along `axis`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> def statistic(x, y, axis):
     ...     return np.mean(x, axis=axis) - np.mean(y, axis=axis)
 
@@ -2207,11 +2207,11 @@ class MonteCarloMethod(ResamplingMethod):
         samples are drawn from the standard normal distribution, so
         ``rvs = (rng.normal, rng.normal)`` where
         ``rng = np.random.default_rng()``.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
     """
     rvs: object = None
@@ -2264,12 +2264,12 @@ class PermutationMethod(ResamplingMethod):
         the statistic. Batch sizes >>1 tend to be faster when the statistic
         is vectorized, but memory usage scales linearly with the batch size.
         Default is ``None``, which processes all resamples in a single batch.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator used to perform resampling.
 
         If `rng` is passed by keyword to the initializer or the `rng` attribute is used
-        directly, types other than `rsnumpy.random.Generator` are passed to
-        `rsnumpy.random.default_rng` to instantiate a ``Generator`` before use.
+        directly, types other than `rsarray.random.Generator` are passed to
+        `rsarray.random.default_rng` to instantiate a ``Generator`` before use.
         If `rng` is already a ``Generator`` instance, then the provided instance is
         used. Specify `rng` for repeatable behavior.
 
@@ -2277,7 +2277,7 @@ class PermutationMethod(ResamplingMethod):
         into the initializer, or if the `random_state` attribute is used directly,
         legacy behavior for `random_state` applies:
 
-        - If `random_state` is None (or `rsnumpy.random`), the `rsnumpy.random.RandomState`
+        - If `random_state` is None (or `rsarray.random`), the `rsarray.random.RandomState`
           singleton is used.
         - If `random_state` is an int, a new ``RandomState`` instance is used,
           seeded with `random_state`.
@@ -2287,8 +2287,8 @@ class PermutationMethod(ResamplingMethod):
         .. versionchanged:: 1.15.0
 
             As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-            transition from use of `rsnumpy.random.RandomState` to
-            `rsnumpy.random.Generator`, this attribute name was changed from
+            transition from use of `rsarray.random.RandomState` to
+            `rsarray.random.Generator`, this attribute name was changed from
             `random_state` to `rng`. For an interim period, both names will continue to
             work, although only one may be specified at a time. After the interim
             period, uses of `random_state` will emit warnings. The behavior of both
@@ -2348,12 +2348,12 @@ class BootstrapMethod(ResamplingMethod):
         the statistic. Batch sizes >>1 tend to be faster when the statistic
         is vectorized, but memory usage scales linearly with the batch size.
         Default is ``None``, which processes all resamples in a single batch.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator used to perform resampling.
 
         If `rng` is passed by keyword to the initializer or the `rng` attribute is used
-        directly, types other than `rsnumpy.random.Generator` are passed to
-        `rsnumpy.random.default_rng` to instantiate a ``Generator``  before use.
+        directly, types other than `rsarray.random.Generator` are passed to
+        `rsarray.random.default_rng` to instantiate a ``Generator``  before use.
         If `rng` is already a ``Generator`` instance, then the provided instance is
         used. Specify `rng` for repeatable behavior.
 
@@ -2361,7 +2361,7 @@ class BootstrapMethod(ResamplingMethod):
         into the initializer, or if the `random_state` attribute is used directly,
         legacy behavior for `random_state` applies:
 
-        - If `random_state` is None (or `rsnumpy.random`), the `rsnumpy.random.RandomState`
+        - If `random_state` is None (or `rsarray.random`), the `rsarray.random.RandomState`
           singleton is used.
         - If `random_state` is an int, a new ``RandomState`` instance is used,
           seeded with `random_state`.
@@ -2371,8 +2371,8 @@ class BootstrapMethod(ResamplingMethod):
         .. versionchanged:: 1.15.0
 
             As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-            transition from use of `rsnumpy.random.RandomState` to
-            `rsnumpy.random.Generator`, this attribute name was changed from
+            transition from use of `rsarray.random.RandomState` to
+            `rsarray.random.Generator`, this attribute name was changed from
             `random_state` to `rng`. For an interim period, both names will continue to
             work, although only one may be specified at a time. After the interim
             period, uses of `random_state` will emit warnings. The behavior of both

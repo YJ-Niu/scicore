@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose, assert_equal
+import rsarray as np
+from rsarray.testing import assert_allclose, assert_equal
 
 from scicore.stats._tukeylambda_stats import (tukeylambda_variance,
                                             tukeylambda_kurtosis)

@@ -13,7 +13,7 @@ References
 """
 
 import scicore.sparse as sps
-import rsnumpy as np
+import rsarray as np
 from .equality_constrained_sqp import equality_constrained_sqp
 from scicore.sparse.linalg import LinearOperator
 

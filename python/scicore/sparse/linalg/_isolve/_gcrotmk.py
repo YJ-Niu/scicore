@@ -1,8 +1,8 @@
 # Copyright (C) 2015, Pauli Virtanen <pav@iki.fi>
 # Distributed under the same license as SciPy.
 
-import rsnumpy as np
-from rsnumpy.linalg import LinAlgError
+import rsarray as np
+from rsarray.linalg import LinAlgError
 # pyrefly:ignore[missing-module-attribute]
 from scicore.linalg import get_blas_funcs, qr, solve, svd, qr_insert, lstsq
 from .iterative import _get_atol_rtol
@@ -263,7 +263,7 @@ def gcrotmk(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=1000, M=None, callback
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import gcrotmk
     >>> R = np.random.randn(5, 5)

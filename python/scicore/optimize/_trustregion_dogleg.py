@@ -1,7 +1,7 @@
 """Dog-leg trust-region optimization."""
 import math
 
-import rsnumpy as np
+import rsarray as np
 import scicore.linalg
 from ._trustregion import (_minimize_trust_region, BaseQuadraticSubproblem)
 
@@ -58,7 +58,7 @@ class DoglegSubproblem(BaseQuadraticSubproblem):
             g = self.jac
             B = self.hess
             # Cholesky factorization with an explicit positive-definiteness
-            # check: rsnumpy's factorizations do not reliably raise on a
+            # check: rsarray's factorizations do not reliably raise on a
             # non-PD matrix, and the outer loop relies on LinAlgError.
             L = np.linalg.cholesky(B)
             L_rows = [list(map(float, row)) for row in np.asarray(L).tolist()]

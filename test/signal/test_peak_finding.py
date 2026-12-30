@@ -1,6 +1,6 @@
 import copy
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 from pytest import raises, warns
 from scicore._lib._array_api import xp_assert_close, xp_assert_equal

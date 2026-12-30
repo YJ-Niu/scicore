@@ -1,10 +1,10 @@
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 from scicore.linalg import block_diag
 from scicore.sparse import csc_array
-from rsnumpy.testing import (assert_array_almost_equal,
+from rsarray.testing import (assert_array_almost_equal,
                            assert_array_less, assert_)
 from scicore.optimize import (NonlinearConstraint,
                             LinearConstraint,

@@ -1,12 +1,12 @@
 # Created by John Travers, Robert Hetland, 2007
 """ Test functions for rbf module """
 
-import rsnumpy as np
+import rsarray as np
 
 
 from scicore._lib._array_api import assert_array_almost_equal, assert_almost_equal
 
-from rsnumpy import linspace, sin, cos, exp, allclose
+from rsarray import linspace, sin, cos, exp, allclose
 from scicore.interpolate._rbf import Rbf
 from scicore._lib._testutils import _run_concurrent_barrier, IS_WASM
 import pytest

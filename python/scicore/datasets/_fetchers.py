@@ -1,6 +1,6 @@
 import pickle
 
-from rsnumpy import array, dtype, frombuffer, load
+from rsarray import array, dtype, frombuffer, load
 from scicore.version import version as _scicore_version
 from ._registry import registry, registry_urls
 
@@ -11,7 +11,7 @@ class _DtypeProxy:
     """Placeholder for a pickled ``numpy.dtype`` object.
 
     The dataset pickles build the dtype as ``numpy.dtype('u1', ...)`` and
-    then load a numpy-specific ``__setstate__`` payload that rsnumpy
+    then load a numpy-specific ``__setstate__`` payload that rsarray
     cannot consume, so the proxy records the type string and ignores the
     state.
     """
@@ -30,7 +30,7 @@ class _ArrayProxy:
     ``numpy.core.multiarray._reconstruct`` and then load the real shape,
     dtype and raw bytes through
     ``__setstate__((version, shape, dtype, is_fortran, data))``.  The
-    proxy replays that payload as an rsnumpy array.
+    proxy replays that payload as an rsarray array.
     """
 
     def __init__(self):
@@ -56,12 +56,12 @@ def _numpy_dtype(spec, *args, **kwargs):
 
 
 class _NumPyUnpickler(pickle.Unpickler):
-    """Unpickler that resolves ``numpy.*`` globals as rsnumpy stand-ins.
+    """Unpickler that resolves ``numpy.*`` globals as rsarray stand-ins.
 
     The dataset files are pickled numpy arrays, so their pickle streams
     reference ``numpy.core.multiarray._reconstruct``, ``numpy.ndarray``
     and ``numpy.dtype`` by name.  These stand-ins reconstruct the data as
-    rsnumpy arrays without numpy installed.
+    rsarray arrays without numpy installed.
     """
 
     def find_class(self, module, name):
@@ -199,7 +199,7 @@ def electrocardiogram():
     E.g., the first few seconds show the electrical activity of a heart in
     normal sinus rhythm as seen below.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> fs = 360
     >>> time = np.arange(ecg.size) / fs

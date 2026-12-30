@@ -1,5 +1,5 @@
 import pytest
-import rsnumpy as np
+import rsarray as np
 
 from scicore import stats
 from scicore.stats._quantile import (_xp_searchsorted, _estimated_cdf_methods,

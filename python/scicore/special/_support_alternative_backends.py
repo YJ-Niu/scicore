@@ -4,7 +4,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from types import ModuleType
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import (
     array_namespace, scipy_namespace_for, is_numpy, is_dask, is_marray, is_jax_array,
     is_jax, xp_promote, xp_capabilities, SCIPY_ARRAY_API, get_native_namespace_name,
@@ -1054,7 +1054,7 @@ _special_funcs = (
         },
         scalar_or_0d_only={
             "array_api_strict": (False, True),
-            "rsnumpy": (False, True),
+            "rsarray": (False, True),
             "dask.array": (False, True),
             "marray": (False, True),
         },

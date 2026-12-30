@@ -4,8 +4,8 @@ from io import (BytesIO, UnsupportedOperation)
 import threading
 import warnings
 
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_, assert_array_equal
+import rsarray as np
+from rsarray.testing import assert_equal, assert_, assert_array_equal
 
 import pytest
 from pytest import raises, warns
@@ -285,7 +285,7 @@ def test_64_bit_even_size():
 
 
 def test_unsupported_mmap():
-    # Test containers that cannot be mapped to rsnumpy types
+    # Test containers that cannot be mapped to rsarray types
     for filename in {'test-8000Hz-le-3ch-5S-24bit.wav',
                      'test-8000Hz-le-3ch-5S-36bit.wav',
                      'test-8000Hz-le-3ch-5S-45bit.wav',

@@ -7,7 +7,7 @@ This is a stub: real graph algorithms should be ported to Rust under
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['breadth_first_order', 'depth_first_order', 'breadth_first_tree',
            'depth_first_tree', 'connected_components']

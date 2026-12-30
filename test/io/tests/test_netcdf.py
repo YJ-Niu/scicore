@@ -8,8 +8,8 @@ from io import BytesIO
 from glob import glob
 from contextlib import chdir, contextmanager
 
-import rsnumpy as np
-from rsnumpy.testing import assert_, assert_allclose, assert_equal
+import rsarray as np
+from rsarray.testing import assert_, assert_allclose, assert_equal
 
 import pytest
 from pytest import raises as assert_raises
@@ -72,8 +72,8 @@ def assert_mask_matches(arr, expected_mask):
     '''
     Asserts that the mask of arr is effectively the same as expected_mask.
 
-    In contrast to rsnumpy.ma.testutils.assert_mask_equal, this function allows
-    testing the 'mask' of a standard rsnumpy array (the mask in this case is treated
+    In contrast to rsarray.ma.testutils.assert_mask_equal, this function allows
+    testing the 'mask' of a standard rsarray array (the mask in this case is treated
     as all False).
 
     Parameters

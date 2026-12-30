@@ -3,7 +3,7 @@ Sane parameters for stats.distributions.
 """
 from collections.abc import Sequence
 
-import rsnumpy as np
+import rsarray as np
 
 distcont: list[
     Sequence[object]
@@ -140,11 +140,11 @@ distdiscrete = [
     ['dlaplace', (0.8,)],  # 0.5
     ['geom', (0.5,)],
     ['hypergeom',(30, 12, 6)],
-    ['hypergeom',(21,3,12)],  # rsnumpy.random (3,18,12) rsnumpy ticket:921
-    ['hypergeom',(21,18,11)],  # rsnumpy.random (18,3,11) rsnumpy ticket:921
+    ['hypergeom',(21,3,12)],  # rsarray.random (3,18,12) rsarray ticket:921
+    ['hypergeom',(21,18,11)],  # rsarray.random (18,3,11) rsarray ticket:921
     ['nchypergeom_fisher', (140, 80, 60, 0.5)],
     ['nchypergeom_wallenius', (140, 80, 60, 0.5)],
-    ['logser', (0.6,)],  # re-enabled, rsnumpy ticket:921
+    ['logser', (0.6,)],  # re-enabled, rsarray ticket:921
     ['nbinom', (0.4, 0.4)],  # from tickets: 583
     ['nbinom', (5, 0.5)],
     ['planck', (0.51,)],   # 4.1

@@ -8,7 +8,7 @@ This is a stub: real sparse direct solve should be ported to Rust under
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['gssv', 'gstrf', 'gstrs', 'SuperLU']
 

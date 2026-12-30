@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import xp_capabilities
 from scicore.linalg import lu_factor, lu_solve
 from scicore.sparse import issparse, eye_array, safely_cast_index_arrays

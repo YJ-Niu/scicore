@@ -1,8 +1,8 @@
 import itertools
 
-import rsnumpy as np
-from rsnumpy import exp
-from rsnumpy.testing import assert_, assert_equal
+import rsarray as np
+from rsarray import exp
+from rsarray.testing import assert_, assert_equal
 
 from scicore.optimize import root
 

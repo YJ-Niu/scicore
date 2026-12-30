@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 import math
 import warnings
 from collections import namedtuple
@@ -77,7 +77,7 @@ def trapezoid(y, x=None, dx=1.0, axis=-1):
     --------
     Use the trapezoidal rule on evenly spaced points:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import integrate
     >>> integrate.trapezoid([1, 2, 3])
     4.0
@@ -220,7 +220,7 @@ def fixed_quad(func, a, b, args=(), n=5):
     Examples
     --------
     >>> from scicore import integrate
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> f = lambda x: x**8
     >>> integrate.fixed_quad(f, 0.0, 1.0, n=4)
     (0.1110884353741496, None)
@@ -289,7 +289,7 @@ def cumulative_trapezoid(y, x=None, dx=1.0, axis=-1, initial=None):
 
     See Also
     --------
-    rsnumpy.cumsum, rsnumpy.cumprod
+    rsarray.cumsum, rsarray.cumprod
     cumulative_simpson : cumulative integration using Simpson's 1/3 rule
     quad : adaptive quadrature using QUADPACK
     fixed_quad : fixed-order Gaussian quadrature
@@ -300,7 +300,7 @@ def cumulative_trapezoid(y, x=None, dx=1.0, axis=-1, initial=None):
     Examples
     --------
     >>> from scicore import integrate
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
 
     >>> x = np.linspace(-2, 2, num=20)
@@ -438,7 +438,7 @@ def simpson(y, x=None, *, dx=1.0, axis=-1):
     Examples
     --------
     >>> from scicore import integrate
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.arange(0, 10)
     >>> y = np.arange(0, 10)
 
@@ -633,7 +633,7 @@ def cumulative_simpson(y, *, x=None, dx=1.0, axis=-1, initial=None):
 
     See Also
     --------
-    rsnumpy.cumsum
+    rsarray.cumsum
     cumulative_trapezoid : cumulative integration using the composite
         trapezoidal rule
     simpson : integrator for sampled data using the Composite Simpson's Rule
@@ -682,7 +682,7 @@ def cumulative_simpson(y, *, x=None, dx=1.0, axis=-1, initial=None):
     Examples
     --------
     >>> from scicore import integrate
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> x = np.linspace(-2, 2, num=20)
     >>> y = x**2
@@ -816,7 +816,7 @@ def romb(y, dx=1.0, axis=-1, show=False):
     Examples
     --------
     >>> from scicore import integrate
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.arange(10, 14.25, 0.25)
     >>> y = np.arange(3, 12)
 
@@ -1007,7 +1007,7 @@ def newton_cotes(rn, equal=0):
     Compute the integral of sin(x) in [0, :math:`\pi`]:
 
     >>> from scicore.integrate import newton_cotes
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> def f(x):
     ...     return np.sin(x)
     >>> a = 0
@@ -1234,7 +1234,7 @@ def qmc_quad(func, a, b, *, n_estimates=8, n_points=1024, qrng=None,
     dimensions. An example integrand is the probability density function
     of a multivariate normal distribution.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> dim = 8
     >>> mean = np.zeros(dim)

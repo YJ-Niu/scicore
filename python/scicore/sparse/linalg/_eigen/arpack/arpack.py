@@ -35,7 +35,7 @@ Uses ARPACK: https://github.com/opencollab/arpack-ng
 # ARPACK and handle shifted and shift-inverse computations
 # for eigenvalues by providing a shift (sigma) and a solver.
 
-import rsnumpy as np
+import rsarray as np
 import warnings
 from scicore.sparse.linalg._interface import aslinearoperator, LinearOperator
 from scicore.sparse import eye_array, issparse
@@ -1279,11 +1279,11 @@ def eigs(A, k=6, M=None, sigma=None, which='LM', v0=None,
         See notes in sigma, above.
     OPpart : {'r' or 'i'}, optional
         See notes in sigma, above
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         .. versionadded:: 1.17.0
 
@@ -1325,7 +1325,7 @@ def eigs(A, k=6, M=None, sigma=None, which='LM', v0=None,
     --------
     Find 6 eigenvectors of the identity matrix:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse.linalg import eigs
     >>> id = np.eye(13)
     >>> vals, vecs = eigs(id, k=6)
@@ -1640,11 +1640,11 @@ def eigsh(A, k=6, M=None, sigma=None, which='LM', v0=None,
         The choice of mode will affect which eigenvalues are selected by
         the keyword 'which', and can also impact the stability of
         convergence (see [2]_ for a discussion).
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         .. versionadded:: 1.17.0
 
@@ -1677,7 +1677,7 @@ def eigsh(A, k=6, M=None, sigma=None, which='LM', v0=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse.linalg import eigsh
     >>> identity = np.eye(13)
     >>> eigenvalues, eigenvectors = eigsh(identity, k=6)

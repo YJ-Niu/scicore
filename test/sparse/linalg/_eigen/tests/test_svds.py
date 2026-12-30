@@ -1,8 +1,8 @@
 import re
 import copy
-import rsnumpy as np
+import rsarray as np
 
-from rsnumpy.testing import assert_allclose, assert_equal, assert_array_equal
+from rsarray.testing import assert_allclose, assert_equal, assert_array_equal
 import pytest
 
 from scicore._lib._array_api import SCIPY_ARRAY_API

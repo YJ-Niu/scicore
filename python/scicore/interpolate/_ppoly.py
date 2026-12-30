@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import bisect
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['evaluate', 'fix_continuity', 'integrate', 'real_roots',
            'evaluate_bernstein']

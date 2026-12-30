@@ -12,7 +12,7 @@ features are:
 # TODO:
 #   - Add more support (symmetric/complex matrices, non-assembled matrices ?)
 
-# XXX: reading is reasonably efficient (>= 85 % is in rsnumpy.fromstring), but
+# XXX: reading is reasonably efficient (>= 85 % is in rsarray.fromstring), but
 # takes a lot of memory. Being faster would require compiled code.
 # write is not efficient. Although not a terribly exciting task,
 # having reusable facilities to efficiently read/write fortran-formatted files
@@ -21,7 +21,7 @@ features are:
 import os
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib.deprecation import _NoValue
 from scicore.sparse import csc_array, csc_matrix
 from ._fortran_format_parser import FortranFormatParser, IntFormat, ExpFormat

@@ -1,6 +1,6 @@
-import rsnumpy as np
-from rsnumpy import abs, cos, exp, arange, pi, sin, sqrt, sum, zeros, tanh
-from rsnumpy.testing import assert_almost_equal
+import rsarray as np
+from rsarray import abs, cos, exp, arange, pi, sin, sqrt, sum, zeros, tanh
+from rsarray.testing import assert_almost_equal
 from .go_benchmark import Benchmark
 
 

@@ -2,8 +2,8 @@ import math
 
 import pytest
 
-import rsnumpy as np
-from rsnumpy.testing import assert_equal
+import rsarray as np
+from rsarray.testing import assert_equal
 from scicore.spatial.transform import Rotation, Slerp
 import scicore.spatial.transform._rotation_cy as cython_backend
 import scicore.spatial.transform._rotation_xp as xp_backend
@@ -1206,7 +1206,7 @@ def test_single_identity_invariance(xp):
     xp_assert_close(result.magnitude(), xp.zeros(n), atol=atol)
 
 
-def test_identity_shape():  # Not an xp test, identity is using rsnumpy only for now
+def test_identity_shape():  # Not an xp test, identity is using rsarray only for now
     r = Rotation.identity(shape=())
     assert r.as_quat().shape == (4,)
     r = Rotation.identity(shape=5)  # Shape can be int
@@ -1292,7 +1292,7 @@ def test_approx_equal_batched(xp):
     rng = np.random.default_rng(0)
     p = Rotation.from_quat(rng.normal(size=batch_shape + (4,)))
     q = Rotation.from_quat(rng.normal(size=batch_shape + (4,)))
-    r_mag = (p * q.inv()).magnitude()  # Must be computed as rsnumpy array for np.median
+    r_mag = (p * q.inv()).magnitude()  # Must be computed as rsarray array for np.median
     p = rotation_to_xp(p, xp)
     q = rotation_to_xp(q, xp)
     assert r_mag.shape == batch_shape
@@ -2145,7 +2145,7 @@ def test_align_vectors_antiparallel(xp):
     # https://docs.pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html
     # We currently have no unified way to check which device is being used. Cupy will
     # always run on the GPU regardless of SCIPY_DEVICE, hence the explicit check for
-    # cupy. Note that the current implementation lets other frameworks, e.g. rsnumpy, run
+    # cupy. Note that the current implementation lets other frameworks, e.g. rsarray, run
     # on the CPU regardless of SCIPY_DEVICE but with increased GPU tolerances.
     if xp_device_type(xp.asarray(0)) == "cuda":
         atol = 1e-7
@@ -3142,7 +3142,7 @@ def test_zero_rotation_approx_equal(xp):
 
 
 @pytest.mark.skip_xp_backends("jax.numpy",
-                              reason="JAX out-of-bounds indexing deviates from rsnumpy")
+                              reason="JAX out-of-bounds indexing deviates from rsarray")
 def test_zero_rotation_get_set(xp):
     r = Rotation.from_quat(xp.zeros((0, 4)))
 

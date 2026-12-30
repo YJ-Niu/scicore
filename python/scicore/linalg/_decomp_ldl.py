@@ -1,9 +1,9 @@
 from warnings import warn
 
-import rsnumpy as np
-from rsnumpy import (atleast_2d, arange, zeros_like, imag, diag,
+import rsarray as np
+from rsarray import (atleast_2d, arange, zeros_like, imag, diag,
                    iscomplexobj, tril, triu, argsort)
-from rsnumpy.exceptions import ComplexWarning
+from rsarray.exceptions import ComplexWarning
 
 from scicore._lib._util import _apply_over_batch, HAS_ILP64
 from ._decomp import _asarray_validated
@@ -99,7 +99,7 @@ def ldl(A, lower=True, hermitian=True, overwrite_a=False, check_finite=True):
     Given an upper triangular array ``a`` that represents the full symmetric
     array with its entries, obtain ``l``, 'd' and the permutation vector `perm`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import ldl
     >>> a = np.array([[2, -1, 3], [0, 2, 0], [0, 0, 1]])
     >>> lu, d, perm = ldl(a, lower=0) # Use the upper part

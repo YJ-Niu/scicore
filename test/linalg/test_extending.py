@@ -2,7 +2,7 @@ import os
 import platform
 import sysconfig
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 
 from scicore._lib._testutils import IS_EDITABLE, _test_cython_extension, cython

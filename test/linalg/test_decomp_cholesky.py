@@ -1,9 +1,9 @@
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 from pytest import raises as assert_raises
 
-from rsnumpy import array, transpose, zeros_like, empty
+from rsarray import array, transpose, zeros_like, empty
 from scicore.linalg import (cholesky, cholesky_banded, cho_solve_banded,
      cho_factor, cho_solve, LinAlgError)
 

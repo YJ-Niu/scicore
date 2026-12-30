@@ -1,7 +1,7 @@
 import itertools
 import os
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import (
     xp_assert_equal, xp_assert_close, assert_almost_equal, assert_array_almost_equal
 )
@@ -375,7 +375,7 @@ class TestSplint:
 
 class TestBisplrep:
     def test_overflow(self):
-        from rsnumpy.lib.stride_tricks import as_strided
+        from rsarray.lib.stride_tricks import as_strided
         if dfitpack_int.itemsize == 8:
             size = 1500000**2
         else:

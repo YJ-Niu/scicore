@@ -6,7 +6,7 @@ import os
 from itertools import product
 
 from scicore._external.packaging_version import version
-import rsnumpy as np
+import rsarray as np
 import pytest
 from pytest import raises as assert_raises
 from scicore._lib._array_api import (
@@ -18,7 +18,7 @@ from scicore._lib._array_api import (
 from scicore._lib._array_api_no_0d import xp_assert_close as xp_assert_close_no_0d
 import scicore._external.array_api_extra as xpx
 
-from rsnumpy import array, spacing, sin, pi
+from rsarray import array, spacing, sin, pi
 from scicore.signal import (argrelextrema, BadCoefficients, bessel, besselap, bilinear,
                           buttap, butter, buttord, cheb1ap, cheb1ord, cheb2ap,
                           cheb2ord, cheby1, cheby2, ellip, ellipap, ellipord,
@@ -4659,7 +4659,7 @@ class TestIIRComb:
 
     # All built-in IIR filters are real, so should have perfectly
     # symmetrical poles and zeros. Then ba representation (using
-    # rsnumpy.poly) will be purely real instead of having negligible
+    # rsarray.poly) will be purely real instead of having negligible
     # imaginary parts.
     def test_iir_symmetry(self, xp):
         b, a = iircomb(400, 30, fs=24000, xp=xp)
@@ -4852,7 +4852,7 @@ class TestIIRFilter:
     def test_symmetry(self, func, ftype, xp):
         # All built-in IIR filters are real, so should have perfectly
         # symmetrical poles and zeros. Then ba representation (using
-        # rsnumpy.poly) will be purely real instead of having negligible
+        # rsarray.poly) will be purely real instead of having negligible
         # imaginary parts.
         for N in range(1, 26):
             z, p, k = iirfilter(N, xp.asarray(1.1), 1, 20, 'low', analog=True,
@@ -4871,7 +4871,7 @@ class TestIIRFilter:
     @make_xp_test_case(bessel)
     def test_int_inputs(self, xp):
         # Using integer frequency arguments and large N should not produce
-        # rsnumpy integers that wraparound to negative numbers
+        # rsarray integers that wraparound to negative numbers
         k = iirfilter(24, xp.asarray(100), btype='lowpass', analog=True, ftype='bessel',
                       output='zpk')[2]
         k2 = 9.999999999999989e+47
@@ -5009,7 +5009,7 @@ class TestGroupDelay:
                               0.229038045801298, 0.212185774208521])
         assert_array_almost_equal(gd, norm_gd)
 
-    @skip_xp_backends(np_only=True, reason='rsnumpy scalars')
+    @skip_xp_backends(np_only=True, reason='rsarray scalars')
     def test_w_or_N_types(self, xp):
         # Measure at 8 equally-spaced points
         for N in (8, np.int8(8), np.int16(8), np.int32(8), np.int64(8),
@@ -5125,7 +5125,7 @@ class TestGammatone:
 
     # All built-in IIR filters are real, so should have perfectly
     # symmetrical poles and zeros. Then ba representation (using
-    # rsnumpy.poly) will be purely real instead of having negligible
+    # rsarray.poly) will be purely real instead of having negligible
     # imaginary parts.
     def test_iir_symmetry(self, xp):
         b, a = gammatone(440, 'iir', fs=24000, xp=xp)

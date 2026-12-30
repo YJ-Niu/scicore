@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 """
 # 2023 - ported from minpack2.dcsrch, dcstep (Fortran) to Python

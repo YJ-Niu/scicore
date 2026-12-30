@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 import operator
 from ._lsap import linear_sum_assignment
 from ._optimize import OptimizeResult, _check_unknown_options
@@ -60,11 +60,11 @@ def quadratic_assignment(A, B, method="faq", options=None):
             ``partial_match[i, 1]`` of `B`. The array has shape ``(m, 2)``,
             where ``m`` is not greater than the number of nodes, :math:`n`.
 
-        rng : `rsnumpy.random.Generator`, optional
+        rng : `rsarray.random.Generator`, optional
             Pseudorandom number generator state. When `rng` is None, a new
-            `rsnumpy.random.Generator` is created using entropy from the
-            operating system. Types other than `rsnumpy.random.Generator` are
-            passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+            `rsarray.random.Generator` is created using entropy from the
+            operating system. Types other than `rsarray.random.Generator` are
+            passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         For method-specific options, see
         :func:`show_options('quadratic_assignment') <show_options>`.
@@ -108,7 +108,7 @@ def quadratic_assignment(A, B, method="faq", options=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.optimize import quadratic_assignment
     >>> rng = np.random.default_rng()
     >>> A = np.array([[0, 80, 150, 170], [80, 0, 130, 100],
@@ -284,7 +284,7 @@ def _quadratic_assignment_faq(A, B,
         ``partial_match[i, 1]`` of `B`. The array has shape ``(m, 2)``, where
         ``m`` is not greater than the number of nodes, :math:`n`.
 
-    rng : {None, int, `rsnumpy.random.Generator`}, optional
+    rng : {None, int, `rsarray.random.Generator`}, optional
         Pseudorandom number generator state. See `quadratic_assignment` for details.
     P0 : 2-D array, "barycenter", or "randomized" (default: "barycenter")
         Initial position. Must be a doubly-stochastic matrix [3]_.
@@ -339,7 +339,7 @@ def _quadratic_assignment_faq(A, B,
     solution than a single random initialization.
 
     >>> from scicore.optimize import quadratic_assignment
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> rng = np.random.default_rng()
     >>> n = 15
     >>> A = rng.random((n, n))
@@ -440,7 +440,7 @@ def _quadratic_assignment_faq(A, B,
 
     nonseed_B = np.setdiff1d(np.arange(n), partial_match[:, 1])
     if shuffle_input:
-        # rsnumpy's Generator.permutation only accepts an int, so shuffle
+        # rsarray's Generator.permutation only accepts an int, so shuffle
         # positions and map back through the value list.
         _vals = [int(t) for t in np.asarray(nonseed_B).tolist()]
         _sh = [int(t) for t in np.asarray(rng.permutation(len(_vals))).tolist()]
@@ -579,7 +579,7 @@ def _quadratic_assignment_2opt(A, B, maximize=False, rng=None,
     -------
     maximize : bool (default: False)
         Maximizes the objective function if ``True``.
-    rng : {None, int, `rsnumpy.random.Generator`}, optional
+    rng : {None, int, `rsarray.random.Generator`}, optional
         Pseudorandom number generator state. See `quadratic_assignment` for details.
     partial_match : 2-D array of integers, optional (default: None)
         Fixes part of the matching. Also known as a "seed" [2]_.
@@ -667,7 +667,7 @@ def _quadratic_assignment_2opt(A, B, maximize=False, rng=None,
     if msg is not None:
         raise ValueError(msg)
 
-    # rsnumpy lacks boolean-mask array assignment, so the seed/guess
+    # rsarray lacks boolean-mask array assignment, so the seed/guess
     # bookkeeping stays in plain Python containers.
     fixed_rows = set()
     if partial_match.size or partial_guess.size:

@@ -33,8 +33,8 @@ from ._filter_design import (tf2zpk, zpk2tf, normalize, freqs, freqz, freqs_zpk,
 from ._lti_conversion import (tf2ss, abcd_normalize, ss2tf, zpk2ss, ss2zpk,
                               cont2discrete)
 
-import rsnumpy as np
-from rsnumpy import (real, atleast_1d, squeeze, asarray, zeros,
+import rsarray as np
+from rsarray import (real, atleast_1d, squeeze, asarray, zeros,
                    dot, transpose, ones, linspace)
 import copy
 
@@ -1544,7 +1544,7 @@ class StateSpace(LinearTimeInvariant):
     Examples
     --------
     >>> from scicore import signal
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([[0, 1], [0, 0]])
     >>> b = np.array([[0], [1]])
     >>> c = np.array([[1, 0]])
@@ -1802,7 +1802,7 @@ class StateSpace(LinearTimeInvariant):
 
         if isinstance(other, np.ndarray) and other.ndim > 0:
             # It's ambiguous what this means, so disallow it
-            raise ValueError("Cannot divide StateSpace by non-scalar rsnumpy arrays")
+            raise ValueError("Cannot divide StateSpace by non-scalar rsarray arrays")
 
         return self.__mul__(1/other)
 
@@ -1942,7 +1942,7 @@ class StateSpaceContinuous(StateSpace, lti):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
 
     >>> a = np.array([[0, 1], [0, 0]])
@@ -2040,7 +2040,7 @@ class StateSpaceDiscrete(StateSpace, dlti):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
 
     >>> a = np.array([[1, 0.1], [0, 1]])
@@ -2112,7 +2112,7 @@ def lsim(system, U, T, X0=None, interp=True):
     We'll use `lsim` to simulate an analog Bessel filter applied to
     a signal.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import bessel, lsim
     >>> import matplotlib.pyplot as plt
 
@@ -2695,7 +2695,7 @@ def _KNV0(B, ker_pole, transfer_matrix, j, poles):
     # After merge of gh-4249 great speed improvements could be achieved
     # using QR updates instead of full QR in the line below
 
-    # To debug with rsnumpy qr uncomment the line below
+    # To debug with rsarray qr uncomment the line below
     # Q, R = np.linalg.qr(transfer_matrix_not_j, mode="complete")
     Q, R = s_qr(transfer_matrix_not_j, mode="full")
 
@@ -2740,7 +2740,7 @@ def _YT_real(ker_pole, Q, transfer_matrix, i, j):
     um, sm, vm = np.linalg.svd(m)
     # mu1, mu2 two first columns of U => 2 first lines of U.T
     mu1, mu2 = um.T[:2, :, np.newaxis]
-    # VM is V.T with rsnumpy we want the first two lines of V.T
+    # VM is V.T with rsarray we want the first two lines of V.T
     nu1, nu2 = vm[:2, :, np.newaxis]
 
     # what follows is a rough python translation of the formulas
@@ -2855,7 +2855,7 @@ def _YT_loop(ker_pole, transfer_matrix, poles, B, maxiter, rtol):
     # hnb => Half Nb Real
     hnb = nb_real // 2
 
-    # Stick to the indices in the paper and then remove one to get rsnumpy array
+    # Stick to the indices in the paper and then remove one to get rsarray array
     # index it is a bit easier to link the code to the paper this way even if it
     # is not very clean. The paper is unclear about what should be done when
     # there is only one real pole => use KNV0 on this real pole seem to work
@@ -2937,7 +2937,7 @@ def _YT_loop(ker_pole, transfer_matrix, poles, B, maxiter, rtol):
                 # after merge of gh-4249 great speed improvements could be
                 # achieved using QR updates instead of full QR in the line below
 
-                #to debug with rsnumpy qr uncomment the line below
+                #to debug with rsarray qr uncomment the line below
                 #Q, _ = np.linalg.qr(transfer_matrix_not_i_j, mode="complete")
                 Q, _ = s_qr(transfer_matrix_not_i_j, mode="full")
 
@@ -3099,7 +3099,7 @@ def place_poles(A, B, poles, method="YT", rtol=1e-3, maxiter=30):
     algorithms.  This is example number 1 from section 4 of the reference KNV
     publication ([1]_):
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     ...
@@ -3179,7 +3179,7 @@ def place_poles(A, B, poles, method="YT", rtol=1e-3, maxiter=30):
     nb_iter = 0
 
     # Step A: QR decomposition of B page 1132 KN
-    # to debug with rsnumpy qr uncomment the line below
+    # to debug with rsarray qr uncomment the line below
     # u, z = np.linalg.qr(B, mode="complete")
     u, z = s_qr(B, mode="full")
     rankB = np.linalg.matrix_rank(B)
@@ -3245,7 +3245,7 @@ def place_poles(A, B, poles, method="YT", rtol=1e-3, maxiter=30):
             # R when using mode "complete". In default mode Q1 and the zeros
             # in R are not computed
 
-            # To debug with rsnumpy qr uncomment the line below
+            # To debug with rsarray qr uncomment the line below
             # Q, _ = np.linalg.qr(pole_space_j, mode="complete")
             Q, _ = s_qr(pole_space_j, mode="full")
 
@@ -3390,7 +3390,7 @@ def dlsim(system, u, t=None, x0=None):
     A simple integrator transfer function with a discrete time step of 1.0
     could be implemented as:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> tf = ([1.0,], [1.0, -1.0], 1.0)
     >>> t_in = [0.0, 1.0, 2.0, 3.0]
@@ -3500,7 +3500,7 @@ def dimpulse(system, x0=None, t=None, n=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     ...
@@ -3596,7 +3596,7 @@ def dstep(system, x0=None, t=None, n=None):
     The following example illustrates how to create a digital Butterworth filer and
     plot its step response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     ...
@@ -3813,7 +3813,7 @@ def dbode(system, w=None, n=100):
     Butterworth lowpass filter with a corner frequency of 100 Hz:
 
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     ...
     >>> T = 1e-4  # sampling interval in s

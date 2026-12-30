@@ -3,8 +3,8 @@ Unit test for constraint conversion
 """
 import warnings
 
-import rsnumpy as np
-from rsnumpy.testing import (assert_array_almost_equal,
+import rsarray as np
+from rsarray.testing import (assert_array_almost_equal,
                            assert_allclose)
 import pytest
 from scicore.optimize import (NonlinearConstraint, LinearConstraint,

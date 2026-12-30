@@ -221,7 +221,7 @@ def cubature(f, a, b, *, rule="gk21", rtol=1e-8, atol=0, max_subdivisions=10000,
     specified, the default "gk21" is used, which corresponds to Gauss-Kronrod
     integration with 21 nodes.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.integrate import cubature
     >>> def f(x, n):
     ...    # Make sure x and n are broadcastable
@@ -245,7 +245,7 @@ def cubature(f, a, b, *, rule="gk21", rtol=1e-8, atol=0, max_subdivisions=10000,
     dimensions, "genz-malik" is used rather than the default "gauss-kronrod" to
     avoid constructing a product rule with :math:`21^7 \approx 2 \times 10^9` nodes.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.integrate import cubature
     >>> def f(x, r, alphas):
     ...     # f(x) = cos(2*pi*r + alphas @ x)

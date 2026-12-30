@@ -28,7 +28,7 @@ References
        Mathematical Programming", McGraw-Hill, Chapter 4.
 """
 
-import rsnumpy as np
+import rsarray as np
 from warnings import warn
 from ._optimize import OptimizeResult, OptimizeWarning, _check_unknown_options
 from ._linprog_util import _postsolve

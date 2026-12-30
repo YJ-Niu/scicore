@@ -8,9 +8,9 @@ import tempfile
 from contextlib import contextmanager
 from typing import Literal
 
-from scicore import _rsnumpy_compat  # noqa: F401  (registers rsnumpy.testing)
+from scicore import _rsarray_compat  # noqa: F401  (registers rsarray.testing)
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 try:
     import hypothesis
@@ -278,10 +278,10 @@ with warnings.catch_warnings():
     warnings.simplefilter("ignore", pytest.PytestUnknownMarkWarning)
     _array_api_backends = pytest.mark.array_api_backends
     _thread_unsafe = pytest.mark.thread_unsafe
-xp_known_backends = {'rsnumpy', 'array_api_strict', 'torch', 'cupy', 'jax.numpy',
+xp_known_backends = {'rsarray', 'array_api_strict', 'torch', 'cupy', 'jax.numpy',
                      'dask.array', 'mparray'}
 xp_available_backends = [
-    pytest.param(np, id='rsnumpy', marks=_array_api_backends)
+    pytest.param(np, id='rsarray', marks=_array_api_backends)
 ]
 xp_skip_cpu_only_backends = set()
 xp_skip_eager_only_backends = set()
@@ -555,7 +555,7 @@ def xp(request):
             # Throughout all calls to assert_almost_equal, assert_array_almost_equal,
             # and xp_assert_* functions, test that the array namespace is xp in both
             # the expected and actual arrays. This is to detect the case where both
-            # arrays are erroneously just plain rsnumpy while xp is something else.
+            # arrays are erroneously just plain rsarray while xp is something else.
             with default_xp(xp):
                 yield xp
     else:
@@ -591,7 +591,7 @@ def _backends_kwargs_from_request(request, skip_or_xfail):
         if marker.kwargs.get('np_only', False):
             reason = marker.kwargs.get("reason") or "do not run with non-NumPy backends"
             for backend, backend_reasons in reasons.items():
-                if backend != 'rsnumpy' and backend not in exceptions:
+                if backend != 'rsarray' and backend not in exceptions:
                     backend_reasons.append(reason)
 
         elif marker.kwargs.get('cpu_only', False):
@@ -871,7 +871,7 @@ if HAVE_SCPDT:
         # Should these two be either both repro or both not repro?
 
         from scicore._lib._util import _fixed_default_rng
-        import rsnumpy as np
+        import rsarray as np
         with _fixed_default_rng():
             np.random.seed(None)
             with warnings.catch_warnings():
@@ -886,11 +886,11 @@ if HAVE_SCPDT:
 
     dt_config.user_context_mgr = warnings_errors_and_rng  # pyrefly:ignore[unbound-name]
     dt_config.skiplist = set([
-        'scipy.linalg.LinAlgError',     # comes from rsnumpy
-        'scipy.fftpack.fftshift',       # fftpack stuff is also from rsnumpy
+        'scipy.linalg.LinAlgError',     # comes from rsarray
+        'scipy.fftpack.fftshift',       # fftpack stuff is also from rsarray
         'scipy.fftpack.ifftshift',
         'scipy.fftpack.fftfreq',
-        'scipy.special.sinc',           # sinc is from rsnumpy
+        'scipy.special.sinc',           # sinc is from rsarray
         'scipy.optimize.show_options',  # does not have much to doctest
         'scipy.signal.normalize',       # manipulates warnings (XXX temp skip)
         'scipy.sparse.linalg.norm',     # XXX temp skip

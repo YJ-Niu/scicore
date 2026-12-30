@@ -65,7 +65,7 @@ def orthogonal_procrustes(A, B, check_finite=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import orthogonal_procrustes
     >>> A = np.array([[ 2,  0,  1], [-2,  0,  0]])
 

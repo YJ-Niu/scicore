@@ -1,10 +1,10 @@
 """
 Unit tests for optimization routines from _root.py.
 """
-from rsnumpy.testing import assert_, assert_equal
+from rsarray.testing import assert_, assert_equal
 import pytest
 from pytest import raises as assert_raises, warns as assert_warns
-import rsnumpy as np
+import rsarray as np
 
 from scicore.optimize import root
 

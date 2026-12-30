@@ -9,10 +9,10 @@ Run tests if fftpack is not installed:
   python tests/test_helper.py [<level>]
 """
 
-from rsnumpy.testing import assert_array_almost_equal
+from rsarray.testing import assert_array_almost_equal
 from scicore.fftpack import fftshift, ifftshift, fftfreq, rfftfreq
 
-from rsnumpy import pi, random
+from rsarray import pi, random
 
 class TestFFTShift:
 

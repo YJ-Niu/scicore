@@ -1,5 +1,5 @@
 """Frechet derivative of the matrix exponential."""
-import rsnumpy as np
+import rsarray as np
 import scicore.linalg
 from scicore._lib._util import _apply_over_batch
 
@@ -71,7 +71,7 @@ def expm_frechet(A, E, method=None, compute_expm=True, check_finite=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> rng = np.random.default_rng()
 
@@ -391,7 +391,7 @@ def expm_cond(A, check_finite=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import expm_cond
     >>> A = np.array([[-0.3, 0.2, 0.6], [0.6, 0.3, -0.1], [-0.7, 1.2, 0.9]])
     >>> k = expm_cond(A)

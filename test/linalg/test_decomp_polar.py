@@ -1,7 +1,7 @@
 import pytest
-import rsnumpy as np
-from rsnumpy.linalg import norm
-from rsnumpy.testing import (assert_, assert_allclose, assert_equal)
+import rsarray as np
+from rsarray.linalg import norm
+from rsarray.testing import (assert_, assert_allclose, assert_equal)
 from scicore.linalg import polar, eigh
 
 

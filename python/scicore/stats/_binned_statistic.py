@@ -1,6 +1,6 @@
 import builtins
 from warnings import catch_warnings, simplefilter
-import rsnumpy as np
+import rsarray as np
 from operator import index
 from collections import namedtuple
 
@@ -85,7 +85,7 @@ def binned_statistic(x, values, statistic='mean',
 
     See Also
     --------
-    rsnumpy.digitize, rsnumpy.histogram, binned_statistic_2d, binned_statistic_dd
+    rsarray.digitize, rsarray.histogram, binned_statistic_2d, binned_statistic_dd
 
     Notes
     -----
@@ -98,7 +98,7 @@ def binned_statistic(x, values, statistic='mean',
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> import matplotlib.pyplot as plt
 
@@ -283,7 +283,7 @@ def binned_statistic_2d(x, y, values, statistic='mean',
 
     See Also
     --------
-    rsnumpy.digitize, rsnumpy.histogram2d, binned_statistic, binned_statistic_dd
+    rsarray.digitize, rsarray.histogram2d, binned_statistic, binned_statistic_dd
 
     Notes
     -----
@@ -467,7 +467,7 @@ def binned_statistic_dd(sample, values, statistic='mean',
 
     See Also
     --------
-    rsnumpy.digitize, rsnumpy.histogramdd, binned_statistic, binned_statistic_2d
+    rsarray.digitize, rsarray.histogramdd, binned_statistic, binned_statistic_2d
 
     Notes
     -----
@@ -492,7 +492,7 @@ def binned_statistic_dd(sample, values, statistic='mean',
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> import matplotlib.pyplot as plt
     >>> from mpl_toolkits.mplot3d import Axes3D

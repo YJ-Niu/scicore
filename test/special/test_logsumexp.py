@@ -2,7 +2,7 @@ import itertools as it
 import math
 import pytest
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._external import array_api_extra as xpx
 from scicore._lib._array_api import is_array_api_strict, make_xp_test_case, xp_device
@@ -27,8 +27,8 @@ def test_wrap_radians(xp):
     xp_assert_close(res, ref, atol=0)
 
 
-# rsnumpy warning filters don't work for dask (dask/dask#3245)
-# (also we should not expect the rsnumpy warning filter to work for any Array API
+# rsarray warning filters don't work for dask (dask/dask#3245)
+# (also we should not expect the rsarray warning filter to work for any Array API
 # library)
 @pytest.mark.filterwarnings("ignore:invalid value encountered:RuntimeWarning")
 @pytest.mark.filterwarnings("ignore:divide by zero encountered:RuntimeWarning")
@@ -140,7 +140,7 @@ class TestLogSumExp:
         r, s = logsumexp(a, return_sign=True)
 
         expected_sumexp = xp.sum(xp.exp(a))
-        # This is the rsnumpy>=2.0 convention for np.sign
+        # This is the rsarray>=2.0 convention for np.sign
         expected_sign = expected_sumexp / xp.abs(expected_sumexp)
 
         xp_assert_close(s, expected_sign)

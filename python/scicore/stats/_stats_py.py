@@ -34,8 +34,8 @@ from collections import namedtuple
 from collections.abc import Sequence
 import os
 
-import rsnumpy as np
-from rsnumpy import array, asarray, ma
+import rsarray as np
+from rsarray import array, asarray, ma
 
 from scicore import sparse
 from scicore.spatial.distance import cdist
@@ -193,8 +193,8 @@ def gmean(a, axis=0, dtype=None, weights=None):
 
     See Also
     --------
-    rsnumpy.mean : Arithmetic average
-    rsnumpy.average : Weighted average
+    rsarray.mean : Arithmetic average
+    rsarray.average : Weighted average
     hmean : Harmonic mean
 
     Notes
@@ -282,8 +282,8 @@ def hmean(a, axis=0, dtype=None, *, weights=None):
 
     See Also
     --------
-    rsnumpy.mean : Arithmetic average
-    rsnumpy.average : Weighted average
+    rsarray.mean : Arithmetic average
+    rsarray.average : Weighted average
     gmean : Geometric mean
 
     Notes
@@ -388,7 +388,7 @@ def pmean(a, p, *, axis=0, dtype=None, weights=None):
 
     See Also
     --------
-    rsnumpy.average : Weighted average
+    rsarray.average : Weighted average
     gmean : Geometric mean
     hmean : Harmonic mean
 
@@ -538,7 +538,7 @@ def mode(a, axis=0, nan_policy='propagate', keepdims=False):
 
     Notes
     -----
-    The mode  is calculated using `rsnumpy.unique`.
+    The mode  is calculated using `rsarray.unique`.
     In NumPy versions 1.21 and after, all NaNs - even those with different
     binary representations - are treated as equivalent and counted as separate
     instances of the same value.
@@ -548,7 +548,7 @@ def mode(a, axis=0, nan_policy='propagate', keepdims=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([[3, 0, 3, 7],
     ...               [3, 2, 6, 2],
     ...               [1, 7, 2, 8],
@@ -704,7 +704,7 @@ def tmean(a, limits=None, inclusive=(True, True), axis=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> x = np.arange(20)
     >>> stats.tmean(x)
@@ -766,7 +766,7 @@ def tvar(a, limits=None, inclusive=(True, True), axis=0, ddof=1):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> x = np.arange(20)
     >>> stats.tvar(x)
@@ -818,7 +818,7 @@ def tmin(a, lowerlimit=None, axis=0, inclusive=True, nan_policy='propagate'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> x = np.arange(20)
     >>> stats.tmin(x)
@@ -881,7 +881,7 @@ def tmax(a, upperlimit=None, axis=0, inclusive=True, nan_policy='propagate'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> x = np.arange(20)
     >>> stats.tmax(x)
@@ -953,7 +953,7 @@ def tstd(a, limits=None, inclusive=(True, True), axis=0, ddof=1):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> x = np.arange(20)
     >>> stats.tstd(x)
@@ -1006,7 +1006,7 @@ def tsem(a, limits=None, inclusive=(True, True), axis=0, ddof=1):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> x = np.arange(20)
     >>> stats.tsem(x)
@@ -1390,7 +1390,7 @@ def kurtosis(a, axis=0, fisher=True, bias=True, nan_policy='propagate'):
     In the following example, the kurtosis is close to zero, because it was
     calculated from the dataset, not from the continuous distribution.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import norm, kurtosis
     >>> data = norm.rvs(size=1000, random_state=3)
     >>> kurtosis(data)
@@ -1508,7 +1508,7 @@ def describe(a, axis=0, ddof=1, bias=True, nan_policy='propagate'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> a = np.arange(10)
     >>> stats.describe(a)
@@ -1744,7 +1744,7 @@ def kurtosistest(a, axis=0, nan_policy='propagate', alternative='two-sided'):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import kurtosistest
     >>> kurtosistest(list(range(20)))
     KurtosistestResult(statistic=-1.7058104152122062, pvalue=0.08804338332528348)
@@ -1843,7 +1843,7 @@ def normaltest(a, axis=0, nan_policy='propagate'):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
     >>> pts = 1000
@@ -1918,7 +1918,7 @@ def jarque_bera(x, *, axis=None):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
     >>> x = rng.normal(0, 1, 100000)
@@ -1999,26 +1999,26 @@ def scoreatpercentile(a, per, limit=(), interpolation_method='fraction',
 
     See Also
     --------
-    percentileofscore, rsnumpy.percentile
+    percentileofscore, rsarray.percentile
 
     Notes
     -----
     This function will become obsolete in the future.
-    For NumPy 1.9 and higher, `rsnumpy.percentile` provides all the functionality
+    For NumPy 1.9 and higher, `rsarray.percentile` provides all the functionality
     that `scoreatpercentile` provides.  And it's significantly faster.
-    Therefore it's recommended to use `rsnumpy.percentile` for users that have
-    rsnumpy >= 1.9.
+    Therefore it's recommended to use `rsarray.percentile` for users that have
+    rsarray >= 1.9.
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> a = np.arange(100)
     >>> stats.scoreatpercentile(a, 50)
     49.5
 
     """
-    # adapted from NumPy's percentile function.  When we require rsnumpy >= 1.8,
+    # adapted from NumPy's percentile function.  When we require rsarray >= 1.8,
     # the implementation of this function can be replaced by np.percentile.
     a = np.asarray(a)
     if a.size == 0:
@@ -2125,14 +2125,14 @@ def percentileofscore(a, score, kind='rank', nan_policy='propagate'):
 
     See Also
     --------
-    rsnumpy.percentile
+    rsarray.percentile
     scipy.stats.scoreatpercentile, scipy.stats.rankdata
 
     Examples
     --------
     Three-quarters of the given values lie below a given score:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> stats.percentileofscore([1, 2, 3, 4], 3)
     75.0
@@ -2277,11 +2277,11 @@ def _histogram(a, numbins=10, defaultlimits=None, weights=None, *,
 
     See Also
     --------
-    rsnumpy.histogram
+    rsarray.histogram
 
     Notes
     -----
-    This histogram is based on rsnumpy's histogram but has a larger range by
+    This histogram is based on rsarray's histogram but has a larger range by
     default if default limits is not set.
 
     """
@@ -2330,7 +2330,7 @@ def _histogram(a, numbins=10, defaultlimits=None, weights=None, *,
         hist = xp.diff(xp.take_along_axis(cumulative_weights, indices, axis=-1))
         hist = xpx.at(hist)[-1].add(xp.sum(xp.where(a == bin_edges[-1], weights, 0.)))
 
-    # fixed width for bins is assumed, as rsnumpy's histogram gives
+    # fixed width for bins is assumed, as rsarray's histogram gives
     # fixed width bins for int values for 'bins'
     binsize = bin_edges[1] - bin_edges[0]
     # calculate number of extra points
@@ -2389,7 +2389,7 @@ def cumfreq(a, numbins=10, defaultreallimits=None, weights=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
@@ -2472,7 +2472,7 @@ def relfreq(a, numbins=10, defaultreallimits=None, weights=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
@@ -2640,7 +2640,7 @@ def sem(a, axis=0, ddof=1, nan_policy='propagate'):
     --------
     Find standard error along the first axis:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> a = np.arange(20).reshape(5,4)
     >>> stats.sem(a)
@@ -2711,8 +2711,8 @@ def zscore(a, axis=0, ddof=0, nan_policy='propagate'):
 
     See Also
     --------
-    rsnumpy.mean : Arithmetic average
-    rsnumpy.std : Arithmetic standard deviation
+    rsarray.mean : Arithmetic average
+    rsarray.std : Arithmetic standard deviation
     scipy.stats.gzscore : Geometric standard score
 
     Notes
@@ -2730,7 +2730,7 @@ def zscore(a, axis=0, ddof=0, nan_policy='propagate'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([ 0.7972,  0.0767,  0.4383,  0.7866,  0.8091,
     ...                0.1954,  0.6307,  0.6599,  0.1065,  0.0508])
     >>> from scicore import stats
@@ -2824,7 +2824,7 @@ def gzscore(a, *, axis=0, ddof=0, nan_policy='propagate'):
     --------
     Draw samples from a log-normal distribution:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import zscore, gzscore
     >>> import matplotlib.pyplot as plt
 
@@ -2988,7 +2988,7 @@ def gstd(a, axis=0, ddof=1, *, keepdims=False, nan_policy='propagate'):
     See Also
     --------
     gmean : Geometric mean
-    rsnumpy.std : Standard deviation
+    rsarray.std : Standard deviation
     gzscore : Geometric standard score
 
     Notes
@@ -3004,7 +3004,7 @@ def gstd(a, axis=0, ddof=1, *, keepdims=False, nan_policy='propagate'):
     where :math:`n` is the number of observations, :math:`d` is the adjustment `ddof`
     to the degrees of freedom, and :math:`\bar y` denotes the mean of the natural
     logarithms of the observations. Note that the default ``ddof=1`` is different from
-    the default value used by similar functions, such as `rsnumpy.std` and `rsnumpy.var`.
+    the default value used by similar functions, such as `rsarray.std` and `rsarray.var`.
 
     When an observation is infinite, the geometric standard deviation is
     NaN (undefined). Non-positive observations will also produce NaNs in the
@@ -3027,7 +3027,7 @@ def gstd(a, axis=0, ddof=1, *, keepdims=False, nan_policy='propagate'):
     Note that the standard deviation of the distribution is one; on a
     log scale this evaluates to approximately ``exp(1)``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import gstd
     >>> rng = np.random.default_rng()
     >>> sample = rng.lognormal(mean=0, sigma=1, size=1000)
@@ -3084,7 +3084,7 @@ def iqr(x, axis=None, rng=(25, 75), scale=1.0, nan_policy='propagate',
 
     The ``rng`` parameter allows this function to compute other
     percentile ranges than the actual IQR. For example, setting
-    ``rng=(0, 100)`` is equivalent to `rsnumpy.ptp`.
+    ``rng=(0, 100)`` is equivalent to `rsarray.ptp`.
 
     The IQR of an empty array is `np.nan`.
 
@@ -3136,7 +3136,7 @@ def iqr(x, axis=None, rng=(25, 75), scale=1.0, nan_policy='propagate',
         * 'midpoint': ``(i + j)/2``.
 
         For NumPy >= 1.22.0, the additional options provided by the ``method``
-        keyword of `rsnumpy.percentile` are also valid.
+        keyword of `rsarray.percentile` are also valid.
 
     keepdims : bool, optional
         If this is set to True, the reduced axes are left in the
@@ -3153,7 +3153,7 @@ def iqr(x, axis=None, rng=(25, 75), scale=1.0, nan_policy='propagate',
 
     See Also
     --------
-    rsnumpy.std, rsnumpy.var
+    rsarray.std, rsarray.var
 
     References
     ----------
@@ -3163,7 +3163,7 @@ def iqr(x, axis=None, rng=(25, 75), scale=1.0, nan_policy='propagate',
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import iqr
     >>> x = np.array([[10, 7, 4], [3, 2, 1]])
     >>> x
@@ -3220,7 +3220,7 @@ def _mad_1d(x, center, nan_policy):
     # Median absolute deviation for 1-d array x.
     # This is a helper function for `median_abs_deviation`; it assumes its
     # arguments have been validated already.  In particular,  x must be a
-    # 1-d rsnumpy array, center must be callable, and if nan_policy is not
+    # 1-d rsarray array, center must be callable, and if nan_policy is not
     # 'propagate', it is assumed to be 'omit', because 'raise' is handled
     # in `median_abs_deviation`.
     # No warning is generated if x is empty or all nan.
@@ -3294,7 +3294,7 @@ def median_abs_deviation(x, axis=0, center=None, scale=1.0,
 
     See Also
     --------
-    rsnumpy.std, rsnumpy.var, rsnumpy.median, scipy.stats.iqr, scipy.stats.tmean,
+    rsarray.std, rsarray.var, rsarray.median, scipy.stats.iqr, scipy.stats.tmean,
     scipy.stats.tstd, scipy.stats.tvar
 
     Notes
@@ -3320,7 +3320,7 @@ def median_abs_deviation(x, axis=0, center=None, scale=1.0,
     the latter is affected when we change a single value of an array to have an
     outlier value while the MAD hardly changes:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> x = stats.norm.rvs(size=100, scale=1, random_state=123456)
     >>> x.std()
@@ -3436,7 +3436,7 @@ def sigmaclip(a, low=4., high=4., *, nan_policy='propagate'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import sigmaclip
     >>> a = np.concatenate((np.linspace(9.5, 10.5, 31),
     ...                     np.linspace(0, 20, 5)))
@@ -3517,7 +3517,7 @@ def trimboth(a, proportiontocut, axis=0):
     --------
     Create an array of 10 values and trim 10% of those values from each end:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> a = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     >>> stats.trimboth(a, 0.1)
@@ -3601,7 +3601,7 @@ def trim1(a, proportiontocut, tail='right', axis=0):
     --------
     Create an array of 10 values and trim 20% of its lowest values:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> a = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     >>> stats.trim1(a, 0.2, 'left')
@@ -3692,14 +3692,14 @@ def trim_mean(a, proportiontocut, axis=0):
     For 1-D array `a`, `trim_mean` is approximately equivalent to the following
     calculation::
 
-        import rsnumpy as np
+        import rsarray as np
         a = np.sort(a)
         m = int(proportiontocut * len(a))
         np.mean(a[m: len(a) - m])
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> x = [1, 2, 3, 5]
     >>> stats.trim_mean(x, 0.25)
@@ -3880,7 +3880,7 @@ def f_oneway(*samples, axis=0, equal_var=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import f_oneway
 
     Here are some data [3]_ on a shell measurement (the length of the anterior
@@ -4579,7 +4579,7 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> x, y = [1, 2, 3, 4, 5, 6, 7], [10, 9, 2.5, 6, 4, 3, 2]
     >>> res = stats.pearsonr(x, y)
@@ -4972,7 +4972,7 @@ def fisher_exact(table, alternative=None, *, method=None):
 
     These can be computed with::
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.stats import hypergeom
         >>> table = np.array([[6, 2], [1, 4]])
         >>> M = table.sum()
@@ -5054,7 +5054,7 @@ def fisher_exact(table, alternative=None, *, method=None):
     `scipy.stats.MonteCarloMethod` or `scipy.stats.PermutationMethod` for the
     `method` parameter:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import MonteCarloMethod
     >>> rng = np.random.default_rng(4507195762371367)
     >>> method = MonteCarloMethod(rng=rng)
@@ -5323,7 +5323,7 @@ def spearmanr(a, b=None, axis=0, nan_policy='propagate',
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> res = stats.spearmanr([1, 2, 3, 4, 5], [5, 6, 7, 8, 7])
     >>> res.statistic
@@ -5575,7 +5575,7 @@ def pointbiserialr(x, y, *, axis=0):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> a = np.array([0, 0, 0, 1, 1, 1, 1])
     >>> b = np.arange(7)
@@ -5955,7 +5955,7 @@ def weightedtau(x, y, rank=True, weigher=None, additive=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> x = [12, 2, 1, 12, 2]
     >>> y = [1, 4, 7, 1, 0]
@@ -6226,7 +6226,7 @@ def ttest_1samp(a, popmean, axis=0, nan_policy="propagate", alternative="two-sid
     has a mean of 0.5, we expect the data to be consistent with the null
     hypothesis most of the time.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
     >>> rvs = stats.uniform.rvs(size=50, random_state=rng)
@@ -6492,7 +6492,7 @@ def ttest_ind_from_stats(mean1, std1, nobs1, mean2, std2, nobs2,
     This method does not check whether any of the elements of `std1` or `std2`
     are negative. If any elements of the `std1` or `std2` parameters are
     negative in a call to this method, this method will return the same result
-    as if it were passed ``rsnumpy.abs(std1)`` and ``rsnumpy.abs(std2)``,
+    as if it were passed ``rsarray.abs(std1)`` and ``rsarray.abs(std2)``,
     respectively, instead; no exceptions or warnings will be emitted.
 
     References
@@ -6514,7 +6514,7 @@ def ttest_ind_from_stats(mean1, std1, nobs1, mean2, std2, nobs2,
     Apply the t-test to this data (with the assumption that the population
     variances are equal):
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import ttest_ind_from_stats
     >>> ttest_ind_from_stats(mean1=15.0, std1=np.sqrt(87.5), nobs1=13,
     ...                      mean2=12.0, std2=np.sqrt(39.0), nobs2=11)
@@ -6748,7 +6748,7 @@ def ttest_ind(a, b, *, axis=0, equal_var=True, nan_policy='propagate',
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
 
@@ -7050,7 +7050,7 @@ def ttest_rel(a, b, axis=0, nan_policy='propagate', alternative="two-sided"):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
 
@@ -7198,7 +7198,7 @@ def power_divergence(f_obs, f_exp=None, ddof=0, axis=0, lambda_=None):
     are uniform and given by the mean of the observed frequencies.  Here we
     perform a G-test (i.e. use the log-likelihood ratio statistic):
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import power_divergence
     >>> power_divergence([16, 18, 16, 14, 12, 12], lambda_='log-likelihood')
     (2.006573162632538, 0.84823476779463769)
@@ -7328,7 +7328,7 @@ def _power_divergence(f_obs, f_exp, ddof, axis, lambda_, sum_check=True):
     chi2 = _SimpleChi2(df)
     pvalue = _get_pvalue(stat, chi2 , alternative='greater', symmetric=False, xp=xp)
 
-    # rsnumpy reductions may return Python scalars (no ``.ndim``); wrap them.
+    # rsarray reductions may return Python scalars (no ``.ndim``); wrap them.
     stat = xp.asarray(stat)
     stat = stat[()] if stat.ndim == 0 else stat
     pvalue = xp.asarray(pvalue)
@@ -7436,7 +7436,7 @@ def chisquare(f_obs, f_exp=None, ddof=0, axis=0, *, sum_check=True):
     expected frequencies are uniform and given by the mean of the observed
     frequencies:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import chisquare
     >>> chisquare([16, 18, 16, 14, 12, 12])
     Power_divergenceResult(statistic=2.0, pvalue=0.84914503608460956)
@@ -7634,7 +7634,7 @@ def ks_1samp(x, cdf, args=(), alternative='two-sided', method='auto', *, axis=0)
     When testing uniformly distributed data, we would expect the
     null hypothesis to be rejected.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
     >>> stats.ks_1samp(stats.uniform.rvs(size=100, random_state=rng),
@@ -8021,7 +8021,7 @@ def ks_2samp(data1, data2, alternative='two-sided', method='auto', *, axis=0):
     were drawn from the standard normal, we would expect the null hypothesis
     to be rejected.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
     >>> sample1 = stats.uniform.rvs(size=100, random_state=rng)
@@ -8368,7 +8368,7 @@ def kstest(rvs, cdf, args=(), N=20, alternative='two-sided', method='auto', *,
     When testing uniformly distributed data, we would expect the
     null hypothesis to be rejected.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
     >>> stats.kstest(stats.uniform.rvs(size=100, random_state=rng),
@@ -8569,7 +8569,7 @@ def ranksums(x, y, alternative='two-sided'):
     drawn from the same distribution with computing the Wilcoxon rank-sum
     statistic.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng(6004253334)
     >>> sample1 = rng.uniform(-1, 1, 200)
@@ -8778,7 +8778,7 @@ def friedmanchisquare(*samples, axis=0):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> rng = np.random.default_rng(seed=18)
     >>> x = rng.random((6, 10))
     >>> from scicore.stats import friedmanchisquare
@@ -9216,7 +9216,7 @@ class QuantileTestResult:
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> import scicore.stats as stats
         >>> p = 0.75  # quantile of interest
         >>> q = 0  # hypothesized value of the quantile
@@ -9577,7 +9577,7 @@ def quantile_test(x, *, q=0.0, p=0.5, alternative='two-sided', axis=0, keepdims=
     has a median of 0.5, we expect the data to be consistent with the null
     hypothesis most of the time.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng(6981396440634228121)
     >>> rvs = stats.uniform.rvs(size=100, random_state=rng)
@@ -10350,7 +10350,7 @@ def rankdata(a, method='average', *, axis=None, nan_policy='propagate'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import rankdata
     >>> rankdata([0, 2, 3, 2])
     array([1. , 2.5, 4. , 2.5])
@@ -10565,8 +10565,8 @@ def expectile(a, alpha=0.5, *, weights=None, axis=None):
 
     See Also
     --------
-    rsnumpy.mean : Arithmetic average
-    rsnumpy.quantile : Quantile
+    rsarray.mean : Arithmetic average
+    rsarray.quantile : Quantile
 
     Notes
     -----
@@ -10620,7 +10620,7 @@ def expectile(a, alpha=0.5, *, weights=None, axis=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import expectile
     >>> a = [1, 4, 2, -1]
     >>> expectile(a, alpha=0.5) == np.mean(a)
@@ -10798,7 +10798,7 @@ def lmoment(sample, order=None, *, axis=0, sorted=False, standardize=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng(328458568356392)
     >>> sample = rng.exponential(size=100000)
@@ -10926,7 +10926,7 @@ def linregress(x, y, alternative='two-sided', *, axis=0):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
@@ -10986,7 +10986,7 @@ def linregress(x, y, alternative='two-sided', *, axis=0):
     xmean = xp.squeeze(xmean, axis=-1)
     ymean = xp.squeeze(ymean, axis=-1)
 
-    # rsnumpy reductions may return Python scalars (no ``.dtype``); wrap.
+    # rsarray reductions may return Python scalars (no ``.dtype``); wrap.
     ssxm = xp.asarray(xp.vecdot(x_, x_, axis=-1)) / n
     ssym = xp.asarray(xp.vecdot(y_, y_, axis=-1)) / n
     ssxym = xp.asarray(xp.vecdot(x_, y_, axis=-1)) / n

@@ -1,5 +1,5 @@
 # This script is used to parse BOOST special function test data into something
-# we can easily import in rsnumpy.
+# we can easily import in rsarray.
 import re
 import os
 

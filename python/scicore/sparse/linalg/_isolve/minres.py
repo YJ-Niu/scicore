@@ -1,5 +1,5 @@
-from rsnumpy import inner, vdot, iscomplexobj, zeros, inf, finfo
-from rsnumpy.linalg import norm
+from rsarray import inner, vdot, iscomplexobj, zeros, inf, finfo
+from rsarray.linalg import norm
 from math import sqrt
 
 from scicore._lib._array_api import xp_capabilities
@@ -83,7 +83,7 @@ def minres(A, b, x0=None, *, rtol=1e-5, shift=0.0, maxiter=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import minres
     >>> A = csc_array([[3, 2, 0], [1, -1, 0], [0, 5, 1]], dtype=float)

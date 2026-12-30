@@ -8,7 +8,7 @@ import math
 import os
 from warnings import warn
 
-import rsnumpy as np
+import rsarray as np
 
 from ._matrix import spmatrix
 from ._sparsetools import (coo_tocsr, coo_todense, coo_todense_nd,
@@ -299,7 +299,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
         fortran = int(B.flags.f_contiguous)
         if not fortran and not B.flags.c_contiguous:
             raise ValueError("Output array must be C or F contiguous")
-        # rsnumpy's `ravel` returns a writable copy rather than a view, so the
+        # rsarray's `ravel` returns a writable copy rather than a view, so the
         # sparse values are scattered into the flat buffer itself and the
         # buffer (not `B`) is the dense result.
         buf = B.ravel('A')
@@ -342,7 +342,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
 
         Examples
         --------
-        >>> from rsnumpy import array
+        >>> from rsarray import array
         >>> from scicore.sparse import coo_array
         >>> row  = array([0, 0, 1, 3, 1, 0, 0])
         >>> col  = array([0, 2, 1, 3, 1, 0, 0])
@@ -388,7 +388,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
 
         Examples
         --------
-        >>> from rsnumpy import array
+        >>> from rsarray import array
         >>> from scicore.sparse import coo_array
         >>> row  = array([0, 0, 1, 3, 1, 0, 0])
         >>> col  = array([0, 2, 1, 3, 1, 0, 0])
@@ -817,7 +817,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
             return coords, data
         # Sort coords w.r.t. rows, then cols. This corresponds to C-order,
         # which we rely on for argmin/argmax to return the first index in the
-        # same way that rsnumpy does (in the case of ties).
+        # same way that rsarray does (in the case of ties).
         order = np.lexsort(coords[::-1])
         coords = tuple(idx[order] for idx in coords)
         data = data[order]
@@ -849,7 +849,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
         dtype = upcast_char(self.dtype.char, other.dtype.char)
         result = np.array(other, dtype=dtype, copy=True)
         fortran = int(result.flags.f_contiguous)
-        # rsnumpy's `ravel` returns a writable copy, so scatter into the flat
+        # rsarray's `ravel` returns a writable copy, so scatter into the flat
         # buffer and use it (not `result`) as the dense result.
         buf = result.ravel('A')
         if self.ndim == 1:
@@ -1111,7 +1111,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
         Examples
         --------
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.sparse import coo_array
         >>> A = coo_array([[1, 2, 0], [0, 0, 3], [4, 0, 5]])
         >>> v = np.array([1, 0, -1])
@@ -1254,7 +1254,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> import scicore.sparse
         >>> A = scipy.sparse.coo_array([[[2, 3], [0, 0]], [[0, 1], [0, 5]]])
         >>> A.shape
@@ -1792,7 +1792,7 @@ class coo_array(_coo_base, sparray):
     --------
 
     >>> # Constructing an empty sparse array
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import coo_array
     >>> coo_array((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],
@@ -1919,7 +1919,7 @@ class coo_matrix(spmatrix, _coo_base):
     --------
 
     >>> # Constructing an empty matrix
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import coo_matrix
     >>> coo_matrix((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],

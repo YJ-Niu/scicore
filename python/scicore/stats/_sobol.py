@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 from zipfile import ZipFile
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import stats as _rust_stats
 

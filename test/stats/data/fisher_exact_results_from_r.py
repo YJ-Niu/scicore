@@ -5,7 +5,7 @@
 
 
 from collections import namedtuple
-import rsnumpy as np
+import rsarray as np
 
 
 Inf = np.inf

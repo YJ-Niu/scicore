@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from warnings import warn
 from ._basic import rfft, irfft
 from ..special import loggamma, poch

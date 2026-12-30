@@ -1,8 +1,8 @@
 import os
 import pytest
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 from pytest import raises as assert_raises
 from scicore.sparse.linalg._svdp import _svdp
 from scicore.sparse import csr_array, csc_array
@@ -176,7 +176,7 @@ def test_thin_hilbert(irl_mode, dtype):
     assert_allclose(np.eye(u.shape[1]), u.T @ u, atol=TOLS[dtype])
     assert_allclose(np.eye(vt.shape[0]), vt @ vt.T, atol=TOLS[dtype])
 
-    # Check orthogonality against rsnumpy svd results
+    # Check orthogonality against rsarray svd results
     assert_allclose(np.abs(uu.T @ u), np.eye(n), atol=TOLS[dtype])
     assert_allclose(np.abs(vv @ vt.T), np.eye(n), atol=TOLS[dtype])
 
@@ -198,6 +198,6 @@ def test_fat_random(dtype):
     assert_allclose(np.eye(u.shape[1]), u.conj().T @ u, atol=TOLS[dtype])
     assert_allclose(np.eye(vt.shape[0]), vt @ vt.conj().T, atol=TOLS[dtype])
 
-    # Check orthogonality against rsnumpy svd results
+    # Check orthogonality against rsarray svd results
     assert_allclose(np.abs(uu.conj().T @ u), np.eye(m), atol=TOLS[dtype])
     assert_allclose(np.abs(vv @ vt.conj().T), np.eye(m), atol=TOLS[dtype])

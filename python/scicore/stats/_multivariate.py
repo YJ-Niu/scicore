@@ -4,7 +4,7 @@
 import math
 import threading
 import types
-import rsnumpy as np
+import rsarray as np
 import scicore.linalg
 from scicore._lib import doccer
 from scicore.special import (gammaln, psi, multigammaln, xlogy, entr, betaln,
@@ -267,7 +267,7 @@ class multi_rv_generic:
     def random_state(self):
         """ Get or set the Generator object for generating random variates.
 
-        If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+        If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
         singleton is used.
         If `seed` is an int, a new ``RandomState`` instance is used,
         seeded with `seed`.
@@ -409,7 +409,7 @@ class multivariate_normal_gen(multi_rv_generic):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.stats import multivariate_normal
 
@@ -970,8 +970,8 @@ class multivariate_normal_frozen(multi_rv_frozen):
             distribution.
         allow_singular : bool, default: ``False``
             Whether to allow a singular covariance matrix.
-        seed : {None, int, `rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}, optional
-            If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+        seed : {None, int, `rsarray.random.Generator`, `rsarray.random.RandomState`}, optional
+            If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
             singleton is used.
             If `seed` is an int, a new ``RandomState`` instance is used,
             seeded with `seed`.
@@ -1177,7 +1177,7 @@ class matrix_normal_gen(multi_rv_generic):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import matrix_normal
 
     >>> M = np.arange(6).reshape(3,2); M
@@ -1479,7 +1479,7 @@ class matrix_normal_frozen(multi_rv_frozen):
     Parameters
     ----------
     %(_matnorm_doc_default_callparams)s
-    seed : {None, int, `rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}, optional
+    seed : {None, int, `rsarray.random.Generator`, `rsarray.random.RandomState`}, optional
         If `seed` is `None` the `~np.random.RandomState` singleton is used.
         If `seed` is an int, a new ``RandomState`` instance is used, seeded
         with seed.
@@ -1489,7 +1489,7 @@ class matrix_normal_frozen(multi_rv_frozen):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import matrix_normal
 
     >>> distn = matrix_normal(mean=np.zeros((3,3)))
@@ -1696,7 +1696,7 @@ class matrix_t_gen(multi_rv_generic):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import matrix_t
     >>> M = np.arange(6).reshape(3,2)
     >>> M
@@ -1931,7 +1931,7 @@ class matrix_t_gen(multi_rv_generic):
         Examples
         -------
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.stats import matrix_t
         >>> M = np.arange(6).reshape(3,2); M
         array([[0, 1],
@@ -1996,7 +1996,7 @@ class matrix_t_gen(multi_rv_generic):
         Examples
         --------
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.stats import matrix_t
         >>> M = np.arange(6).reshape(3,2); M
         array([[0, 1],
@@ -2328,7 +2328,7 @@ class dirichlet_gen(multi_rv_generic):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import dirichlet
 
     Generate a dirichlet random variable
@@ -2703,7 +2703,7 @@ class wishart_gen(multi_rv_generic):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.stats import wishart, chi2
     >>> x = np.linspace(1e-5, 8, 100)
@@ -3035,10 +3035,10 @@ class wishart_gen(multi_rv_generic):
             Dimension of the scale matrix
         df : int
             Degrees of freedom
-        random_state : {None, int, `rsnumpy.random.Generator`,
-                        `rsnumpy.random.RandomState`}, optional
+        random_state : {None, int, `rsarray.random.Generator`,
+                        `rsarray.random.RandomState`}, optional
 
-            If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+            If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
             singleton is used.
             If `seed` is an int, a new ``RandomState`` instance is used,
             seeded with `seed`.
@@ -3238,8 +3238,8 @@ class wishart_frozen(multi_rv_frozen):
         Degrees of freedom of the distribution
     scale : array_like
         Scale matrix of the distribution
-    seed : {None, int, `rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}, optional
-        If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+    seed : {None, int, `rsarray.random.Generator`, `rsarray.random.RandomState`}, optional
+        If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
         singleton is used.
         If `seed` is an int, a new ``RandomState`` instance is used,
         seeded with `seed`.
@@ -3388,7 +3388,7 @@ class invwishart_gen(wishart_gen):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.stats import invwishart, invgamma
     >>> x = np.linspace(0.01, 1, 100)
@@ -3646,10 +3646,10 @@ class invwishart_gen(wishart_gen):
             Dimension of the scale matrix
         df : int
             Degrees of freedom
-        random_state : {None, int, `rsnumpy.random.Generator`,
-                        `rsnumpy.random.RandomState`}, optional
+        random_state : {None, int, `rsarray.random.Generator`,
+                        `rsarray.random.RandomState`}, optional
 
-            If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+            If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
             singleton is used.
             If `seed` is an int, a new ``RandomState`` instance is used,
             seeded with `seed`.
@@ -3792,8 +3792,8 @@ class invwishart_frozen(multi_rv_frozen):
             Degrees of freedom of the distribution
         scale : array_like
             Scale matrix of the distribution
-        seed : {None, int, `rsnumpy.random.Generator`}, optional
-            If `seed` is None the `rsnumpy.random.Generator` singleton is used.
+        seed : {None, int, `rsarray.random.Generator`}, optional
+            If `seed` is None the `rsarray.random.Generator` singleton is used.
             If `seed` is an int, a new ``Generator`` instance is used,
             seeded with `seed`.
             If `seed` is already a ``Generator`` instance then that instance is
@@ -3908,7 +3908,7 @@ class multinomial_gen(multi_rv_generic):
     See Also
     --------
     scipy.stats.binom : The binomial distribution.
-    rsnumpy.random.Generator.multinomial : Sampling from the multinomial distribution.
+    rsarray.random.Generator.multinomial : Sampling from the multinomial distribution.
     scipy.stats.multivariate_hypergeom :
         The multivariate hypergeometric distribution.
 
@@ -4230,8 +4230,8 @@ class multinomial_frozen(multi_rv_frozen):
         number of trials
     p : array_like
         probability of a trial falling into each category; should sum to 1
-    seed : {None, int, `rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}, optional
-        If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+    seed : {None, int, `rsarray.random.Generator`, `rsarray.random.RandomState`}, optional
+        If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
         singleton is used.
         If `seed` is an int, a new ``RandomState`` instance is used,
         seeded with `seed`.
@@ -4321,7 +4321,7 @@ class special_ortho_group_gen(multi_rv_generic):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import special_ortho_group
     >>> x = special_ortho_group.rvs(3)
 
@@ -4401,8 +4401,8 @@ class special_ortho_group_frozen(multi_rv_frozen):
         ----------
         dim : scalar
             Dimension of matrices
-        seed : {None, int, `rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}, optional
-            If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+        seed : {None, int, `rsarray.random.Generator`, `rsarray.random.RandomState`}, optional
+            If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
             singleton is used.
             If `seed` is an int, a new ``RandomState`` instance is used,
             seeded with `seed`.
@@ -4467,7 +4467,7 @@ class ortho_group_gen(multi_rv_generic):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import ortho_group
     >>> x = ortho_group.rvs(3)
 
@@ -4557,8 +4557,8 @@ class ortho_group_frozen(multi_rv_frozen):
         ----------
         dim : scalar
             Dimension of matrices
-        seed : {None, int, `rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}, optional
-            If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+        seed : {None, int, `rsarray.random.Generator`, `rsarray.random.RandomState`}, optional
+            If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
             singleton is used.
             If `seed` is an int, a new ``RandomState`` instance is used,
             seeded with `seed`.
@@ -4594,8 +4594,8 @@ class random_correlation_gen(multi_rv_generic):
     eigs : 1d ndarray
         Eigenvalues of correlation matrix. All eigenvalues need to be non-negative and
         need to sum to the number of eigenvalues.
-    seed : {None, int, `rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}, optional
-        If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+    seed : {None, int, `rsarray.random.Generator`, `rsarray.random.RandomState`}, optional
+        If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
         singleton is used.
         If `seed` is an int, a new ``RandomState`` instance is used,
         seeded with `seed`.
@@ -4642,7 +4642,7 @@ class random_correlation_gen(multi_rv_generic):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import random_correlation
     >>> rng = np.random.default_rng()
     >>> x = random_correlation.rvs((.5, .8, 1.2, 1.5), random_state=rng)
@@ -4816,8 +4816,8 @@ class random_correlation_frozen(multi_rv_frozen):
         ----------
         eigs : 1d ndarray
             Eigenvalues of correlation matrix
-        seed : {None, int, `rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}, optional
-            If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+        seed : {None, int, `rsarray.random.Generator`, `rsarray.random.RandomState`}, optional
+            If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
             singleton is used.
             If `seed` is an int, a new ``RandomState`` instance is used,
             seeded with `seed`.
@@ -4893,7 +4893,7 @@ class unitary_group_gen(multi_rv_generic):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import unitary_group
     >>> x = unitary_group.rvs(3)
 
@@ -4978,8 +4978,8 @@ class unitary_group_frozen(multi_rv_frozen):
         ----------
         dim : scalar
             Dimension of matrices
-        seed : {None, int, `rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}, optional
-            If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+        seed : {None, int, `rsarray.random.Generator`, `rsarray.random.RandomState`}, optional
+            If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
             singleton is used.
             If `seed` is an int, a new ``RandomState`` instance is used,
             seeded with `seed`.
@@ -5104,7 +5104,7 @@ class multivariate_t_gen(multi_rv_generic):
     `df`, and `allow_singular` parameters, returning a "frozen"
     multivariate_t random variable:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import multivariate_t
     >>> rv = multivariate_t([1.0, -0.5], [[2.1, 0.3], [0.3, 1.5]], df=2)
     >>> # Frozen object with the same methods but holding the given location,
@@ -5549,7 +5549,7 @@ class multivariate_t_frozen(multi_rv_frozen):
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.stats import multivariate_t
         >>> loc = np.zeros(3)
         >>> shape = np.eye(3)
@@ -6035,7 +6035,7 @@ class multivariate_hypergeom_gen(multi_rv_generic):
             rvs = np.empty(size + (m.shape[-1], ), dtype=m.dtype)
         rem = M
 
-        # This sampler has been taken from rsnumpy gh-13794
+        # This sampler has been taken from rsarray gh-13794
         # https://github.com/numpy/numpy/pull/13794
         for c in range(m.shape[-1] - 1):
             rem = rem - m[..., c]
@@ -6201,7 +6201,7 @@ class random_table_gen(multi_rv_generic):
         Examples
         --------
         >>> from scicore.stats import random_table
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         >>> x = [[1, 5, 1], [2, 3, 1]]
         >>> row = np.sum(x, axis=1)
@@ -6276,7 +6276,7 @@ class random_table_gen(multi_rv_generic):
         Examples
         --------
         >>> from scicore.stats import random_table
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         >>> x = [[1, 5, 1], [2, 3, 1]]
         >>> row = np.sum(x, axis=1)
@@ -6549,8 +6549,8 @@ class uniform_direction_gen(multi_rv_generic):
     ----------
     dim : scalar
         Dimension of directions.
-    seed : {None, int, `rsnumpy.random.Generator`,
-            `rsnumpy.random.RandomState`}, optional
+    seed : {None, int, `rsarray.random.Generator`,
+            `rsarray.random.RandomState`}, optional
 
         Used for drawing random variates.
         If `seed` is `None`, the `~np.random.RandomState` singleton is used.
@@ -6580,7 +6580,7 @@ class uniform_direction_gen(multi_rv_generic):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import uniform_direction
     >>> x = uniform_direction.rvs(3)
     >>> np.linalg.norm(x)
@@ -6637,13 +6637,13 @@ class uniform_direction_gen(multi_rv_generic):
             Because each sample is N-dimensional, the output shape
             is (m,n,k,N). If no shape is specified, a single (N-D)
             sample is returned.
-        random_state : {None, int, `rsnumpy.random.Generator`,
-                        `rsnumpy.random.RandomState`}, optional
+        random_state : {None, int, `rsarray.random.Generator`,
+                        `rsarray.random.RandomState`}, optional
 
             Pseudorandom number generator state used to generate resamples.
 
             If `random_state` is ``None`` (or `np.random`), the
-            `rsnumpy.random.RandomState` singleton is used.
+            `rsarray.random.RandomState` singleton is used.
             If `random_state` is an int, a new ``RandomState`` instance is
             used, seeded with `random_state`.
             If `random_state` is already a ``Generator`` or ``RandomState``
@@ -6677,10 +6677,10 @@ class uniform_direction_frozen(multi_rv_frozen):
         ----------
         dim : int
             Dimension of matrices
-        seed : {None, int, `rsnumpy.random.Generator`,
-                `rsnumpy.random.RandomState`}, optional
+        seed : {None, int, `rsarray.random.Generator`,
+                `rsarray.random.RandomState`}, optional
 
-            If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+            If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
             singleton is used.
             If `seed` is an int, a new ``RandomState`` instance is used,
             seeded with `seed`.
@@ -7133,7 +7133,7 @@ class vonmises_fisher_gen(multi_rv_generic):
     concentration parameter. The density is calculated by the ``pdf``
     method.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.stats import vonmises_fisher
     >>> from matplotlib.colors import Normalize
@@ -7358,7 +7358,7 @@ class vonmises_fisher_gen(multi_rv_generic):
     def _rvs_2d(self, mu, kappa, size, random_state):
         """
         In 2D, the von Mises-Fisher distribution reduces to the
-        von Mises distribution which can be efficiently sampled by rsnumpy.
+        von Mises distribution which can be efficiently sampled by rsarray.
         This method is much faster than the general rejection
         sampling based algorithm.
 
@@ -7628,9 +7628,9 @@ class vonmises_fisher_frozen(multi_rv_frozen):
             Mean direction of the distribution.
         kappa : float, default: 1
             Concentration parameter. Must be positive.
-        seed : {None, int, `rsnumpy.random.Generator`,
-                `rsnumpy.random.RandomState`}, optional
-            If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+        seed : {None, int, `rsarray.random.Generator`,
+                `rsarray.random.RandomState`}, optional
+            If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
             singleton is used.
             If `seed` is an int, a new ``RandomState`` instance is used,
             seeded with `seed`.
@@ -7688,9 +7688,9 @@ class vonmises_fisher_frozen(multi_rv_frozen):
             Because each sample is N-dimensional, the output shape
             is (m,n,k,N). If no shape is specified, a single (N-D)
             sample is returned.
-        random_state : {None, int, `rsnumpy.random.Generator`,
-                        `rsnumpy.random.RandomState`}, optional
-            If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+        random_state : {None, int, `rsarray.random.Generator`,
+                        `rsarray.random.RandomState`}, optional
+            If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
             singleton is used.
             If `seed` is an int, a new ``RandomState`` instance is used,
             seeded with `seed`.
@@ -7794,7 +7794,7 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     Suppose we wish to investigate the relationship between the
     normal-inverse-gamma distribution and the inverse gamma distribution.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng(527484872345)

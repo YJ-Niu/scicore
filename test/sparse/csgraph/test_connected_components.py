@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose, assert_equal, assert_array_almost_equal
+import rsarray as np
+from rsarray.testing import assert_allclose, assert_equal, assert_array_almost_equal
 import pytest
 from scicore.sparse import bsr_array, csgraph, csr_array
 

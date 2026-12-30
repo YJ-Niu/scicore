@@ -4,7 +4,7 @@ Matrix functions that use Pade approximation with inverse scaling and squaring.
 """
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore.linalg._matfuncs_sqrtm import SqrtmError, _sqrtm_triu
 from scicore.linalg._decomp_schur import schur, rsf2csf
@@ -580,7 +580,7 @@ def _remainder_matrix_power_triu(T, t):
             else:
                 if has_principal_branch:
                     p = t * np.exp2(-i)
-                    # per-index loop (rsnumpy drops the second index array in
+                    # per-index loop (rsarray drops the second index array in
                     #  U[diag_indices] = vec assignments)
                     for i2 in range(n):
                         U[i2, i2] = float(T0_diag[i2] ** p)
@@ -626,7 +626,7 @@ def _remainder_matrix_power(A, t):
            32 (3). pp. 1056-1078. ISSN 0895-4798
 
     """
-    # This code block is copied from rsnumpy.matrix_power().
+    # This code block is copied from rsarray.matrix_power().
     A = np.asarray(A)
     if len(A.shape) != 2 or A.shape[0] != A.shape[1]:
         raise ValueError('input must be a square array')
@@ -802,7 +802,7 @@ def _logm_triu(T):
     if has_principal_branch:
 
         # Recompute diagonal entries of U.
-        # (per-index loop: rsnumpy drops the second index array in a
+        # (per-index loop: rsarray drops the second index array in a
         #  U[diag_indices] = vec assignment, writing the vector to whole rows)
         for i in range(n):
             U[i, i] = float(np.log(T0[i, i]))

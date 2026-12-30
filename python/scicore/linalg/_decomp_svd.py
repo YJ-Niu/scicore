@@ -1,5 +1,5 @@
 """SVD decomposition functions."""
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._util import _apply_over_batch, _deprecate_dtypes, HAS_ILP64
 from scicore._lib._array_api import array_namespace, xp_capabilities, xp_device
@@ -102,7 +102,7 @@ def svd(a, full_matrices=True, compute_uv=True, overwrite_a=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> rng = np.random.default_rng()
     >>> m, n = 9, 6
@@ -191,14 +191,14 @@ def svd(a, full_matrices=True, compute_uv=True, overwrite_a=False,
             if not HAS_ILP64 and max_mn*max_mn > np.iinfo(np.int32).max:
                 raise ValueError(f"Indexing a matrix size {max_mn} x {max_mn} "
                                   "would incur integer overflow in LAPACK. "
-                                  "Instead, either use using rsnumpy.linalg.svd or build"
+                                  "Instead, either use using rsarray.linalg.svd or build"
                                   "SciPy with ILP64 support.")
         else:
             sz = max(m * min_mn, n * min_mn)
             if not HAS_ILP64 and max(m * min_mn, n * min_mn) > np.iinfo(np.int32).max:
                 raise ValueError(f"Indexing a matrix of {sz} elements would "
                                   "incur an in integer overflow in LAPACK. "
-                                  "Instead, either use using rsnumpy.linalg.svd or build"
+                                  "Instead, either use using rsarray.linalg.svd or build"
                                   "SciPy with ILP64 support.")
 
     res = _batched_linalg._svd(
@@ -254,7 +254,7 @@ def svdvals(a, overwrite_a=False, check_finite=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import svdvals
     >>> m = np.array([[1.0, 0.0],
     ...               [2.0, 3.0],
@@ -335,7 +335,7 @@ def diagsvd(s, M, N):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import diagsvd
     >>> vals = np.array([1, 2, 3])  # The array representing the computed svd
     >>> diagsvd(vals, 3, 4)
@@ -392,7 +392,7 @@ def orth(A, rcond=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import orth
     >>> A = np.array([[2, 0, 0], [0, 5, 0]])  # rank 2 array
     >>> orth(A)
@@ -456,7 +456,7 @@ def null_space(A, rcond=None, *, overwrite_a=False, check_finite=True,
     --------
     1-D null space:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import null_space
     >>> A = np.array([[1, 1], [1, 1]])
     >>> ns = null_space(A)
@@ -466,7 +466,7 @@ def null_space(A, rcond=None, *, overwrite_a=False, check_finite=True,
 
     2-D null space:
 
-    >>> from rsnumpy.random import default_rng
+    >>> from rsarray.random import default_rng
     >>> rng = default_rng()
     >>> B = rng.random((3, 5))
     >>> Z = null_space(B)
@@ -541,7 +541,7 @@ def subspace_angles(A, B):
     A Hadamard matrix, which has orthogonal columns, so we expect that
     the subspace angle to be :math:`\frac{\pi}{2}`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import hadamard, subspace_angles
     >>> rng = np.random.default_rng()
     >>> H = hadamard(4)

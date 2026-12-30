@@ -47,7 +47,7 @@ def _namespace(xp):
     """A shim for the `device` arg of `np.asarray(x, device=device)` and acos/arccos.
 
     Will be able to replace with `np_compat if xp is None else xp` when we drop
-    support for rsnumpy 1.x and cupy 13.x
+    support for rsarray 1.x and cupy 13.x
     """
     return xp_compat_namespace(xp)
 
@@ -118,7 +118,7 @@ def general_cosine(M, a, sym=True):
     Figure 42 by plotting the window and its frequency response, and confirm
     the sidelobe level in red:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal.windows import general_cosine
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -215,7 +215,7 @@ def boxcar(M, sym=True, *, xp=None, device=None):
     spectrum is due to the underlying continuous-time function of the boxcar window
     being a 10-term Fourier series approximation of the rect function.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from matplotlib import pyplot as plt
     >>> from scicore.fft import fft, fftfreq, fftshift
     >>> from scicore.signal.windows import boxcar
@@ -256,7 +256,7 @@ def boxcar(M, sym=True, *, xp=None, device=None):
     spectrum. The x-axis has been rescaled to correspond to the FFT-bin number.
     The dashed green line represents the approximate sidelobe height.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from matplotlib import pyplot as plt
     ...
     >>> f = np.arange(0, 10, 0.01)
@@ -320,7 +320,7 @@ def triang(M, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -390,7 +390,7 @@ def parzen(M, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -452,7 +452,7 @@ def bohman(M, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -549,7 +549,7 @@ def blackman(M, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -616,7 +616,7 @@ def nuttall(M, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -671,7 +671,7 @@ def blackmanharris(M, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -740,7 +740,7 @@ def flattop(M, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -838,7 +838,7 @@ def bartlett(M, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -978,7 +978,7 @@ def hann(M, sym=True, *, xp=None, device=None):
     The following example compares the magnitude spectra of a periodic 10-point Hann
     window to its continuous-time counterpart.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from matplotlib import pyplot as plt
     >>> from scicore.fft import fft, fftfreq
     >>> from scicore.signal.windows import hann
@@ -1077,7 +1077,7 @@ def tukey(M, alpha=0.5, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -1152,7 +1152,7 @@ def barthann(M, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -1249,7 +1249,7 @@ def general_hamming(M, alpha, sym=True, *, xp=None, device=None):
     :math:`\alpha` values include 0.75, 0.7 and 0.52 [4]_. As an example, we
     plot these different windows.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal.windows import general_hamming
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -1336,7 +1336,7 @@ def hamming(M, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -1448,7 +1448,7 @@ def kaiser(M, beta, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -1534,7 +1534,7 @@ def kaiser_bessel_derived(M, beta, *, sym=True, xp=None, device=None):
     Plot the Kaiser-Bessel derived window based on the wikipedia
     reference [2]_:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     >>> fig, ax = plt.subplots()
@@ -1608,7 +1608,7 @@ def gaussian(M, std, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -1683,7 +1683,7 @@ def general_gaussian(M, p, sig, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -1785,7 +1785,7 @@ def chebwin(M, at, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -1888,7 +1888,7 @@ def cosine(M, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -1966,7 +1966,7 @@ def exponential(M, center=None, tau=1., sym=True, *, xp=None, device=None):
     --------
     Plot the symmetric window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -2075,7 +2075,7 @@ def taylor(M, nbar=4, sll=30, norm=True, sym=True, *, xp=None, device=None):
     --------
     Plot the window and its frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -2135,7 +2135,7 @@ def taylor(M, nbar=4, sll=30, norm=True, sym=True, *, xp=None, device=None):
     return _truncate(w, needs_trunc)
 
 
-@xp_capabilities(np_only=True, reason='banded linear algebra is rsnumpy-only')
+@xp_capabilities(np_only=True, reason='banded linear algebra is rsarray-only')
 def dpss(M, NW, Kmax=None, sym=True, norm=None, return_ratios=False,
          *, xp=None, device=None):
     """
@@ -2217,7 +2217,7 @@ def dpss(M, NW, Kmax=None, sym=True, norm=None, return_ratios=False,
     that was easier to calculate [3]_ (example adapted from
     `here <https://ccrma.stanford.edu/~jos/sasp/Kaiser_DPSS_Windows_Compared.html>`_):
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.signal import windows, freqz
     >>> M = 51
@@ -2460,7 +2460,7 @@ def lanczos(M, *, sym=True, xp=None, device=None):
     --------
     Plot the window
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal.windows import lanczos
     >>> from scicore.fft import fft, fftshift
     >>> import matplotlib.pyplot as plt
@@ -2766,7 +2766,7 @@ _xp_device_snippet = {'xp_device_snippet':
 xp : array_namespace, optional
     Optional array namespace.
     Should be compatible with the array API standard, or supported by array-api-compat.
-    Default: ``rsnumpy``
+    Default: ``rsarray``
 device : any
     optional device specification for output. Should match one of the
     supported device specification in ``xp``.

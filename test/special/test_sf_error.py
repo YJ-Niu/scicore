@@ -1,8 +1,8 @@
 import sys
 import warnings
 
-import rsnumpy as np
-from rsnumpy.testing import assert_, assert_equal, HAS_REFCOUNT
+import rsarray as np
+from rsarray.testing import assert_, assert_equal, HAS_REFCOUNT
 import pytest
 
 from scicore._lib._testutils import IS_WASM

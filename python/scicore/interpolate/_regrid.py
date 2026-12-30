@@ -147,7 +147,7 @@ as FITPACK, but without relying on the single monolithic REGRID entry point.
 - `F` + `root_rati` - maps `p -> fp(p)` and finds `p*` with `fp(p*) ~ s`.
 - `return_NdBSpline(...)` - packs `(tx, ty, C)` into an `NdBSpline`.
 """
-import rsnumpy as np
+import rsarray as np
 from scicore.interpolate._ndbspline import NdBSpline
 from scicore.interpolate._fitpack_repro import (
     root_rati, disc, add_knot, _not_a_knot)

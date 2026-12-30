@@ -23,10 +23,10 @@ from types import GenericAlias
 from scicore import linalg, special
 from scicore._lib._util import check_random_state
 
-from rsnumpy import (asarray, atleast_2d, reshape, zeros, newaxis, exp, pi,
+from rsarray import (asarray, atleast_2d, reshape, zeros, newaxis, exp, pi,
                    sqrt, ravel, power, atleast_1d, squeeze, sum, transpose,
                    ones, cov)
-import rsnumpy as np
+import rsarray as np
 
 # Local imports.
 from ._stats import gaussian_kernel_estimate, gaussian_kernel_estimate_log
@@ -164,7 +164,7 @@ class gaussian_kde:
     --------
     Generate some random two-dimensional data:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> def measure(n):
     ...     "Measurement model, return two coupled measurements."
@@ -390,11 +390,11 @@ class gaussian_kde:
             A 1-D array containing the upper bounds of integration.
         maxpts : int, optional
             The maximum number of points to use for integration.
-        rng : `rsnumpy.random.Generator`, optional
+        rng : `rsarray.random.Generator`, optional
             Pseudorandom number generator state. When `rng` is None, a new
             generator is created using entropy from the operating system. Types
-            other than `rsnumpy.random.Generator` are passed to
-            `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+            other than `rsarray.random.Generator` are passed to
+            `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         Returns
         -------
@@ -468,8 +468,8 @@ class gaussian_kde:
             The number of samples to draw.  If not provided, then the size is
             the same as the effective number of samples in the underlying
             dataset.
-        seed : {None, int, `rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}, optional
-            If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+        seed : {None, int, `rsarray.random.Generator`, `rsarray.random.RandomState`}, optional
+            If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
             singleton is used.
             If `seed` is an int, a new ``RandomState`` instance is used,
             seeded with `seed`.
@@ -549,7 +549,7 @@ class gaussian_kde:
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> import scicore.stats as stats
         >>> x1 = np.array([-7, -5, 1, 4, 5.])
         >>> kde = stats.gaussian_kde(x1)

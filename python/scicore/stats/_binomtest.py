@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 import scicore._external.array_api_extra as xpx
 from scicore._lib._array_api import (xp_capabilities, array_namespace, xp_promote,
                                    is_jax, xp_device, is_lazy_array)

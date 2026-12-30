@@ -1,6 +1,6 @@
 """Python compatibility adapter for the Rust vector-quantization kernels."""
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import cluster as _rust_cluster
 

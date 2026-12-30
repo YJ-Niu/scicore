@@ -1,7 +1,7 @@
 """The adaptation of Trust Region Reflective algorithm for a linear
 least-squares problem."""
-import rsnumpy as np
-from rsnumpy.linalg import norm
+import rsarray as np
+from rsarray.linalg import norm
 from scicore.linalg import qr, solve_triangular
 from scicore.sparse.linalg import lsmr
 from scicore.optimize._optimize import OptimizeResult

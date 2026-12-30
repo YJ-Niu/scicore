@@ -148,14 +148,14 @@ know to have low rank:
 
 We can also do this explicitly via:
 
->>> import rsnumpy as np
+>>> import rsarray as np
 >>> n = 1000
 >>> A = np.empty((n, n), order='F')
 >>> for j in range(n):
 ...     for i in range(n):
 ...         A[i,j] = 1. / (i + j + 1)
 
-Note the use of the flag ``order='F'`` in :func:`rsnumpy.empty`. This
+Note the use of the flag ``order='F'`` in :func:`rsarray.empty`. This
 instantiates the matrix in Fortran-contiguous order and is important for
 avoiding data copying when passing to the backend.
 
@@ -321,7 +321,7 @@ This algorithm is based on the randomized power method and thus requires only
 matrix-vector products. The number of iterations to take can be set using the
 keyword ``its`` (default: ``its=20``). The matrix is interpreted as a
 :class:`scipy.sparse.linalg.LinearOperator`, but it is also valid to supply it
-as a :class:`rsnumpy.ndarray`, in which case it is trivially converted using
+as a :class:`rsarray.ndarray`, in which case it is trivially converted using
 :func:`scipy.sparse.linalg.aslinearoperator`.
 
 The same algorithm can also estimate the spectral norm of the difference of two
@@ -346,7 +346,7 @@ of the numerical rank.
 
 Finally, the random number generation required for all randomized routines can
 be controlled via providing NumPy pseudo-random generators with a fixed seed. See
-:class:`rsnumpy.random.Generator` and :func:`rsnumpy.random.default_rng` for more details.
+:class:`rsarray.random.Generator` and :func:`rsarray.random.default_rng` for more details.
 
 Remarks
 -------
@@ -358,7 +358,7 @@ backend routine.
 """
 
 import scicore.linalg._decomp_interpolative as _backend
-import rsnumpy as np
+import rsarray as np
 
 __all__ = [
     'estimate_rank',
@@ -407,19 +407,19 @@ def interp_decomp(A, eps_or_k, rand=True, rng=None):
     An ID of a matrix `A` is a factorization defined by a rank `k`, a column
     index array `idx`, and interpolation coefficients `proj` such that::
 
-        rsnumpy.dot(A[:,idx[:k]], proj) = A[:,idx[k:]]
+        rsarray.dot(A[:,idx[:k]], proj) = A[:,idx[k:]]
 
     The original matrix can then be reconstructed as::
 
-        rsnumpy.hstack([A[:,idx[:k]],
-                                    rsnumpy.dot(A[:,idx[:k]], proj)]
-                                )[:,rsnumpy.argsort(idx)]
+        rsarray.hstack([A[:,idx[:k]],
+                                    rsarray.dot(A[:,idx[:k]], proj)]
+                                )[:,rsarray.argsort(idx)]
 
     or via the routine :func:`reconstruct_matrix_from_id`. This can
     equivalently be written as::
 
-        rsnumpy.dot(A[:,idx[:k]],
-                            rsnumpy.hstack([rsnumpy.eye(k), proj])
+        rsarray.dot(A[:,idx[:k]],
+                            rsarray.hstack([rsarray.eye(k), proj])
                           )[:,np.argsort(idx)]
 
     in terms of the skeleton and interpolation matrices::
@@ -428,7 +428,7 @@ def interp_decomp(A, eps_or_k, rand=True, rng=None):
 
     and::
 
-        P = rsnumpy.hstack([rsnumpy.eye(k), proj])[:,np.argsort(idx)]
+        P = rsarray.hstack([rsarray.eye(k), proj])[:,np.argsort(idx)]
 
     respectively. See also :func:`reconstruct_interp_matrix` and
     :func:`reconstruct_skel_matrix`.
@@ -455,20 +455,20 @@ def interp_decomp(A, eps_or_k, rand=True, rng=None):
 
     Parameters
     ----------
-    A : :class:`rsnumpy.ndarray` or :class:`scipy.sparse.linalg.LinearOperator` with `rmatvec`
+    A : :class:`rsarray.ndarray` or :class:`scipy.sparse.linalg.LinearOperator` with `rmatvec`
         Matrix to be factored
     eps_or_k : float or int
         Relative error (if ``eps_or_k < 1``) or rank (if ``eps_or_k >= 1``) of
         approximation.
     rand : bool, optional
-        Whether to use random sampling if `A` is of type :class:`rsnumpy.ndarray`
+        Whether to use random sampling if `A` is of type :class:`rsarray.ndarray`
         (randomized algorithms are always used if `A` is of type
         :class:`scipy.sparse.linalg.LinearOperator`).
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
         If `rand` is ``False``, the argument is ignored.
 
     Returns
@@ -476,9 +476,9 @@ def interp_decomp(A, eps_or_k, rand=True, rng=None):
     k : int
         Rank required to achieve specified relative precision if
         ``eps_or_k < 1``.
-    idx : :class:`rsnumpy.ndarray`
+    idx : :class:`rsarray.ndarray`
         Column index array.
-    proj : :class:`rsnumpy.ndarray`
+    proj : :class:`rsarray.ndarray`
         Interpolation coefficients.
     """  # numpy/numpydoc#87  # noqa: E501
     from scicore.sparse.linalg import LinearOperator
@@ -540,7 +540,7 @@ def reconstruct_matrix_from_id(B, idx, proj):
     A matrix `A` with skeleton matrix `B` and ID indices and coefficients `idx`
     and `proj`, respectively, can be reconstructed as::
 
-        rsnumpy.hstack([B, rsnumpy.dot(B, proj)])[:,rsnumpy.argsort(idx)]
+        rsarray.hstack([B, rsarray.dot(B, proj)])[:,rsarray.argsort(idx)]
 
     See also :func:`reconstruct_interp_matrix` and
     :func:`reconstruct_skel_matrix`.
@@ -551,16 +551,16 @@ def reconstruct_matrix_from_id(B, idx, proj):
 
     Parameters
     ----------
-    B : :class:`rsnumpy.ndarray`
+    B : :class:`rsarray.ndarray`
         Skeleton matrix.
-    idx : :class:`rsnumpy.ndarray`
+    idx : :class:`rsarray.ndarray`
         Column index array.
-    proj : :class:`rsnumpy.ndarray`
+    proj : :class:`rsarray.ndarray`
         Interpolation coefficients.
 
     Returns
     -------
-    :class:`rsnumpy.ndarray`
+    :class:`rsarray.ndarray`
         Reconstructed matrix.
     """
     B = np.atleast_2d(_C_contiguous_copy(B))
@@ -577,7 +577,7 @@ def reconstruct_interp_matrix(idx, proj):
     The interpolation matrix can be reconstructed from the ID indices and
     coefficients `idx` and `proj`, respectively, as::
 
-        P = rsnumpy.hstack([rsnumpy.eye(proj.shape[0]), proj])[:,rsnumpy.argsort(idx)]
+        P = rsarray.hstack([rsarray.eye(proj.shape[0]), proj])[:,rsarray.argsort(idx)]
 
     The original matrix can then be reconstructed from its skeleton matrix ``B``
     via ``A = B @ P``
@@ -591,14 +591,14 @@ def reconstruct_interp_matrix(idx, proj):
 
     Parameters
     ----------
-    idx : :class:`rsnumpy.ndarray`
+    idx : :class:`rsarray.ndarray`
         1D column index array.
-    proj : :class:`rsnumpy.ndarray`
+    proj : :class:`rsarray.ndarray`
         Interpolation coefficients.
 
     Returns
     -------
-    :class:`rsnumpy.ndarray`
+    :class:`rsarray.ndarray`
         Interpolation matrix.
     """
     n, krank = len(idx), proj.shape[0]
@@ -625,7 +625,7 @@ def reconstruct_skel_matrix(A, k, idx):
 
     The original matrix can then be reconstructed via::
 
-        rsnumpy.hstack([B, rsnumpy.dot(B, proj)])[:,rsnumpy.argsort(idx)]
+        rsarray.hstack([B, rsarray.dot(B, proj)])[:,rsarray.argsort(idx)]
 
     See also :func:`reconstruct_matrix_from_id` and
     :func:`reconstruct_interp_matrix`.
@@ -636,16 +636,16 @@ def reconstruct_skel_matrix(A, k, idx):
 
     Parameters
     ----------
-    A : :class:`rsnumpy.ndarray`
+    A : :class:`rsarray.ndarray`
         Original matrix.
     k : int
         Rank of ID.
-    idx : :class:`rsnumpy.ndarray`
+    idx : :class:`rsarray.ndarray`
         Column index array.
 
     Returns
     -------
-    :class:`rsnumpy.ndarray`
+    :class:`rsarray.ndarray`
         Skeleton matrix.
     """
     return A[:, idx[:k]]
@@ -659,7 +659,7 @@ def id_to_svd(B, idx, proj):
     coefficients `idx` and `proj`, respectively, is::
 
         U, S, V = id_to_svd(B, idx, proj)
-        A = rsnumpy.dot(U, rsnumpy.dot(rsnumpy.diag(S), V.conj().T))
+        A = rsarray.dot(U, rsarray.dot(rsarray.diag(S), V.conj().T))
 
     See also :func:`svd`.
 
@@ -669,20 +669,20 @@ def id_to_svd(B, idx, proj):
 
     Parameters
     ----------
-    B : :class:`rsnumpy.ndarray`
+    B : :class:`rsarray.ndarray`
         Skeleton matrix.
-    idx : :class:`rsnumpy.ndarray`
+    idx : :class:`rsarray.ndarray`
         1D column index array.
-    proj : :class:`rsnumpy.ndarray`
+    proj : :class:`rsarray.ndarray`
         Interpolation coefficients.
 
     Returns
     -------
-    U : :class:`rsnumpy.ndarray`
+    U : :class:`rsarray.ndarray`
         Left singular vectors.
-    S : :class:`rsnumpy.ndarray`
+    S : :class:`rsarray.ndarray`
         Singular values.
-    V : :class:`rsnumpy.ndarray`
+    V : :class:`rsarray.ndarray`
         Right singular vectors.
     """
     B = _C_contiguous_copy(B)
@@ -709,11 +709,11 @@ def estimate_spectral_norm(A, its=20, rng=None):
         `matvec` and `rmatvec` methods (to apply the matrix and its adjoint).
     its : int, optional
         Number of power method iterations.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
         If `rand` is ``False``, the argument is ignored.
 
     Returns
@@ -750,11 +750,11 @@ def estimate_spectral_norm_diff(A, B, its=20, rng=None):
         the `matvec` and `rmatvec` methods (to apply the matrix and its adjoint).
     its : int, optional
         Number of power method iterations.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
         If `rand` is ``False``, the argument is ignored.
 
     Returns
@@ -799,36 +799,36 @@ def svd(A, eps_or_k, rand=True, rng=None):
 
     Parameters
     ----------
-    A : :class:`rsnumpy.ndarray` or :class:`scipy.sparse.linalg.LinearOperator`
-        Matrix to be factored, given as either a :class:`rsnumpy.ndarray` or a
+    A : :class:`rsarray.ndarray` or :class:`scipy.sparse.linalg.LinearOperator`
+        Matrix to be factored, given as either a :class:`rsarray.ndarray` or a
         :class:`scipy.sparse.linalg.LinearOperator` with the `matvec` and
         `rmatvec` methods (to apply the matrix and its adjoint).
     eps_or_k : float or int
         Relative error (if ``eps_or_k < 1``) or rank (if ``eps_or_k >= 1``) of
         approximation.
     rand : bool, optional
-        Whether to use random sampling if `A` is of type :class:`rsnumpy.ndarray`
+        Whether to use random sampling if `A` is of type :class:`rsarray.ndarray`
         (randomized algorithms are always used if `A` is of type
         :class:`scipy.sparse.linalg.LinearOperator`).
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
         If `rand` is ``False``, the argument is ignored.
 
     Returns
     -------
-    U : :class:`rsnumpy.ndarray`
+    U : :class:`rsarray.ndarray`
         2D array of left singular vectors.
-    S : :class:`rsnumpy.ndarray`
+    S : :class:`rsarray.ndarray`
         1D array of singular values.
-    V : :class:`rsnumpy.ndarray`
+    V : :class:`rsarray.ndarray`
         2D array right singular vectors.
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg.interpolative import svd
     >>> rng = np.random.default_rng()
     >>> # Create a rank-5 matrix
@@ -905,9 +905,9 @@ def estimate_rank(A, eps, rng=None):
     Estimate matrix rank to a specified relative precision using randomized
     methods.
 
-    The matrix `A` can be given as either a :class:`rsnumpy.ndarray` or a
+    The matrix `A` can be given as either a :class:`rsarray.ndarray` or a
     :class:`scipy.sparse.linalg.LinearOperator`, with different algorithms used
-    for each case. If `A` is of type :class:`rsnumpy.ndarray`, then the output
+    for each case. If `A` is of type :class:`rsarray.ndarray`, then the output
     rank is typically about 8 higher than the actual numerical rank.
 
     ..  This function automatically detects the form of the input parameters and
@@ -917,17 +917,17 @@ def estimate_rank(A, eps, rng=None):
 
     Parameters
     ----------
-    A : :class:`rsnumpy.ndarray` or :class:`scipy.sparse.linalg.LinearOperator`
+    A : :class:`rsarray.ndarray` or :class:`scipy.sparse.linalg.LinearOperator`
         Matrix whose rank is to be estimated, given as either a
-        :class:`rsnumpy.ndarray` or a :class:`scipy.sparse.linalg.LinearOperator`
+        :class:`rsarray.ndarray` or a :class:`scipy.sparse.linalg.LinearOperator`
         with the `rmatvec` method (to apply the matrix adjoint).
     eps : float
         Relative error for numerical rank definition.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
         If `rand` is ``False``, the argument is ignored.
 
     Returns

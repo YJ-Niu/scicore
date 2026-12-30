@@ -1,7 +1,7 @@
 from collections.abc import Sequence
 
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_array_equal
+import rsarray as np
+from rsarray.testing import assert_equal, assert_array_equal
 import pytest
 
 from scicore import stats

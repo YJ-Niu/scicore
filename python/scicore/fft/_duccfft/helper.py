@@ -4,7 +4,7 @@ import os
 import threading
 import contextlib
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import xp_capabilities
 
@@ -57,7 +57,7 @@ def _init_nd_shape_and_axes(x, shape, axes):
     shape : int or array_like of ints or None
         The shape of the result. If both `shape` and `axes` (see below) are
         None, `shape` is ``x.shape``; if `shape` is None but `axes` is
-        not None, then `shape` is ``rsnumpy.take(x.shape, axes, axis=0)``.
+        not None, then `shape` is ``rsarray.take(x.shape, axes, axis=0)``.
         If `shape` is -1, the size of the corresponding dimension of `x` is
         used.
     axes : int or array_like of ints or None
@@ -219,7 +219,7 @@ def set_workers(workers):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import fft, signal
     >>> rng = np.random.default_rng()
     >>> x = rng.standard_normal((128, 64))

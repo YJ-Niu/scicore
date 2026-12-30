@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from functools import partial
 
 from scicore.stats._resampling import PermutationMethod, permutation_test
@@ -164,7 +164,7 @@ def bws_test(x, y, *, alternative="two-sided", axis=0, method=None):
     randomly into two groups. Their ranks at performing a specific tests are
     as follows.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = [1, 2, 3, 4, 6, 7, 8]
     >>> y = [5, 9, 10, 11, 12, 13, 14]
 

@@ -15,7 +15,7 @@ Functions
 
 __all__ = ['approx_jacobian', 'fmin_slsqp']
 
-import rsnumpy as np
+import rsarray as np
 from ._slsqplib import slsqp
 from scicore.linalg import norm as lanorm
 from ._optimize import (OptimizeResult, _check_unknown_options,
@@ -26,7 +26,7 @@ from ._constraints import old_bound_to_new, _arr_to_scalar
 from scicore._lib._array_api import array_namespace
 from scicore._external import array_api_extra as xpx
 from scicore._lib._util import _call_callback_maybe_halt, HAS_ILP64
-from rsnumpy.typing import NDArray
+from rsarray.typing import NDArray
 
 __docformat__ = "restructuredtext en"
 
@@ -217,7 +217,7 @@ def fmin_slsqp(func, x0, eqcons=(), f_eqcons=None, ieqcons=(), f_ieqcons=None,
 
 
 def _clip_to_bounds(x, lo, hi):
-    """Elementwise clip of ``x`` to [lo, hi].  rsnumpy's np.clip
+    """Elementwise clip of ``x`` to [lo, hi].  rsarray's np.clip
     mishandles array bounds, so clip by hand."""
     x_l = [float(t) for t in x.tolist()]
     lo_l = ([float(lo)] * len(x_l)) if isinstance(lo, (int, float)) \
@@ -330,7 +330,7 @@ def _minimize_slsqp(func, x0, args=(), jac=None, bounds=None,
         new_bounds = old_bound_to_new(bounds)
 
     # clip the initial guess to bounds, otherwise ScalarFunction doesn't work
-    # (elementwise: rsnumpy np.clip mishandles array bounds)
+    # (elementwise: rsarray np.clip mishandles array bounds)
     x = _clip_to_bounds(x, new_bounds[0], new_bounds[1])
 
     # Constraints are triaged per type into a dictionary of tuples
@@ -406,7 +406,7 @@ def _minimize_slsqp(func, x0, args=(), jac=None, bounds=None,
     # n = The number of independent variables
     n = len(x)
 
-    # Decompose bounds into xl and xu (pure-Python construction: rsnumpy
+    # Decompose bounds into xl and xu (pure-Python construction: rsarray
     # cannot build an array from a list of (lo, up) tuples)
     if bounds is None or len(bounds) == 0:
         xl = np.empty(n, dtype=float)

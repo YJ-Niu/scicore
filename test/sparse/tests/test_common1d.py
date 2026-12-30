@@ -3,9 +3,9 @@ import warnings
 
 import pytest
 
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_allclose
-from rsnumpy.exceptions import ComplexWarning
+import rsarray as np
+from rsarray.testing import assert_equal, assert_allclose
+from rsarray.exceptions import ComplexWarning
 
 from scicore.sparse import (
         bsr_array, csc_array, dia_array, lil_array,

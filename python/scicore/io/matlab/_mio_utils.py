@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import io as _rust_io
 

@@ -2,7 +2,7 @@ import os
 import os.path
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import (
     is_torch,
@@ -24,7 +24,7 @@ skip_xp_backends = pytest.mark.skip_xp_backends
 xfail_xp_backends = pytest.mark.xfail_xp_backends
 
 
-@skip_xp_backends(np_only=True, reason='test internal rsnumpy-only helpers')
+@skip_xp_backends(np_only=True, reason='test internal rsarray-only helpers')
 @pytest.mark.uses_xp_capabilities(False, reason="private")
 class Test_measurements_stats:
     """ndimage._measurements._stats() is a utility used by other functions.
@@ -108,7 +108,7 @@ class Test_measurements_stats:
             xp_assert_equal(centers, np.asarray([0.5, 8.0]))
 
 
-@skip_xp_backends(np_only=True, reason='test internal rsnumpy-only helpers')
+@skip_xp_backends(np_only=True, reason='test internal rsarray-only helpers')
 @pytest.mark.uses_xp_capabilities(False, reason="private")
 class Test_measurements_select:
     """ndimage._measurements._select() is a utility used by other functions."""
@@ -291,7 +291,7 @@ def test_label11(xp):
         assert n == 4
 
 
-@skip_xp_backends(np_only=True, reason='inplace output is rsnumpy-specific')
+@skip_xp_backends(np_only=True, reason='inplace output is rsarray-specific')
 @make_xp_test_case(ndimage.label)
 def test_label11_inplace(xp):
     for type in types:
@@ -354,7 +354,7 @@ def test_label13(xp):
 
 
 @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                  reason='output=dtype is rsnumpy-specific')
+                  reason='output=dtype is rsarray-specific')
 @xfail_xp_backends("cupy", reason="https://github.com/cupy/cupy/issues/10041")
 @make_xp_test_case(ndimage.label)
 def test_label_output_typed(xp):
@@ -369,7 +369,7 @@ def test_label_output_typed(xp):
 
 
 @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                  reason='output=dtype is rsnumpy-specific')
+                  reason='output=dtype is rsarray-specific')
 @make_xp_test_case(ndimage.label)
 def test_label_output_dtype(xp):
     data = xp.ones([5])
@@ -381,7 +381,7 @@ def test_label_output_dtype(xp):
         assert output.dtype == t
 
 
-@skip_xp_backends(np_only=True, reason="in-place output is rsnumpy-specific")
+@skip_xp_backends(np_only=True, reason="in-place output is rsarray-specific")
 @make_xp_test_case(ndimage.label)
 def test_label_output_wrong_size(xp):
     data = xp.ones([5])
@@ -1629,7 +1629,7 @@ class TestWatershedIft:
                     [-1, -1, -1, -1, -1, -1, -1]]
         assert_array_almost_equal(out, xp.asarray(expected))
 
-    @skip_xp_backends(np_only=True, reason="inplace ops are rsnumpy-specific")
+    @skip_xp_backends(np_only=True, reason="inplace ops are rsarray-specific")
     def test_watershed_ift07(self, xp):
         shape = (7, 6)
         data = np.zeros(shape, dtype=np.uint8)

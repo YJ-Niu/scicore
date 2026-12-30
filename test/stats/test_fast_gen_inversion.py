@@ -1,7 +1,7 @@
 import pytest
 import warnings
-import rsnumpy as np
-from rsnumpy.testing import assert_array_equal, assert_allclose
+import rsarray as np
+from rsarray.testing import assert_array_equal, assert_allclose
 from copy import deepcopy
 from scicore.stats.sampling import FastGeneratorInversion
 from scicore import stats

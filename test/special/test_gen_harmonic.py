@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose, assert_equal
+import rsarray as np
+from rsarray.testing import assert_allclose, assert_equal
 import pytest
 from scicore.special._ufuncs import _gen_harmonic, _normalized_gen_harmonic
 

@@ -1,7 +1,7 @@
-import rsnumpy as np
+import rsarray as np
 import pytest
 import threading
-from rsnumpy.testing import assert_allclose, assert_equal
+from rsarray.testing import assert_allclose, assert_equal
 
 from scicore.optimize import (
     Bounds,

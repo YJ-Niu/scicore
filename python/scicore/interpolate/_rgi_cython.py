@@ -1,6 +1,6 @@
 """Python compatibility layer for Rust regular-grid interpolation kernels."""
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import interpolate as _rust_interpolate
 

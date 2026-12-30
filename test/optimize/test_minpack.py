@@ -7,11 +7,11 @@ import pytest
 from scicore._lib._testutils import IS_WASM
 import threading
 
-from rsnumpy.testing import (assert_, assert_almost_equal, assert_array_equal,
+from rsarray.testing import (assert_, assert_almost_equal, assert_array_equal,
                            assert_array_almost_equal, assert_allclose)
 from pytest import raises as assert_raises
-import rsnumpy as np
-from rsnumpy import array, float64
+import rsarray as np
+from rsarray import array, float64
 from multiprocessing.pool import ThreadPool
 
 from scicore import optimize, linalg
@@ -25,7 +25,7 @@ class ReturnShape:
     """This class exists to create a callable that does not have a '__name__' attribute.
 
     __init__ takes the argument 'shape', which should be a tuple of ints.
-    When an instance is called with a single argument 'x', it returns rsnumpy.ones(shape).
+    When an instance is called with a single argument 'x', it returns rsarray.ones(shape).
     """
 
     def __init__(self, shape):

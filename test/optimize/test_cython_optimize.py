@@ -13,7 +13,7 @@ wrapper named after the zero function. See the private ``_zeros`` Cython module
 in `scipy.optimize.cython_optimize` for more information.
 """
 
-import rsnumpy.testing as npt
+import rsarray.testing as npt
 from scicore.optimize.cython_optimize import _zeros
 
 # CONSTANTS

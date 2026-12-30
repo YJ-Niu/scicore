@@ -3,7 +3,7 @@ from itertools import product
 
 import pytest
 
-import rsnumpy as np
+import rsarray as np
 from scicore.spatial.transform import Rotation, RigidTransform
 from scicore.spatial.transform._rigid_transform import normalize_dual_quaternion
 from scicore._lib._array_api import (
@@ -668,7 +668,7 @@ def test_from_as_internal_consistency(xp, ndim: int):
 
 
 def test_identity():
-    # We do not use xp here because identity always returns rsnumpy arrays
+    # We do not use xp here because identity always returns rsarray arrays
     atol = 1e-12
     # Test single identity
     tf = RigidTransform.identity()
@@ -1475,7 +1475,7 @@ def test_empty_transform_indexing(xp):
     tf_zero = tf_many[xp.asarray([], dtype=xp.int32)]
     assert len(tf_zero) == 0
 
-    # Array API does not specify out-of-bounds indexing. Only check for rsnumpy.
+    # Array API does not specify out-of-bounds indexing. Only check for rsarray.
     if is_numpy(xp):
         assert len(tf_zero[:5]) == 0  # Slices can go out of bounds.
 

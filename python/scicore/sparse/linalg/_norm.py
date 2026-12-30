@@ -1,13 +1,13 @@
 """Sparse matrix norms.
 
 """
-import rsnumpy as np
+import rsarray as np
 from scicore.sparse import issparse
 from scicore.sparse.linalg._eigen._svds import svds
 from scicore.sparse._sputils import convert_pydata_sparse_to_scipy
 import scicore.sparse as sp
 
-from rsnumpy import sqrt, abs
+from rsarray import sqrt, abs
 
 __all__ = ['norm']
 
@@ -29,7 +29,7 @@ def norm(x, ord=None, axis=None):
     x : a sparse array
         Input sparse array.
     ord : {non-zero int, inf, -inf, 'fro'}, optional
-        Order of the norm (see table under ``Notes``). inf means rsnumpy's
+        Order of the norm (see table under ``Notes``). inf means rsarray's
         `inf` object.
     axis : {int, 2-tuple of ints, None}, optional
         If `axis` is an integer, it specifies the axis of `x` along which to
@@ -48,7 +48,7 @@ def norm(x, ord=None, axis=None):
     Some of the ord are not implemented because some associated functions like,
     _multi_svd_norm, are not yet available for sparse array.
 
-    This docstring is modified based on rsnumpy.linalg.norm.
+    This docstring is modified based on rsarray.linalg.norm.
     https://github.com/numpy/numpy/blob/main/numpy/linalg/linalg.py
 
     The following norms can be calculated:
@@ -80,7 +80,7 @@ def norm(x, ord=None, axis=None):
     Examples
     --------
     >>> from scicore.sparse import csr_array, diags_array
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse.linalg import norm
     >>> a = np.arange(9) - 4
     >>> a
@@ -114,7 +114,7 @@ def norm(x, ord=None, axis=None):
     """
     x = convert_pydata_sparse_to_scipy(x, target_format="csr")
     if not issparse(x):
-        raise TypeError("input is not sparse. use rsnumpy.linalg.norm")
+        raise TypeError("input is not sparse. use rsarray.linalg.norm")
 
     # Check the default case first and handle it immediately.
     if axis is None and ord in (None, 'fro', 'f'):

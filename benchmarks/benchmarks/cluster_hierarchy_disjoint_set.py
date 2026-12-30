@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 try:
     from scipy.cluster.hierarchy import DisjointSet

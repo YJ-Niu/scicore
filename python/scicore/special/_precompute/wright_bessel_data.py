@@ -8,7 +8,7 @@ from functools import lru_cache
 import os
 from time import time
 
-import rsnumpy as np
+import rsarray as np
 from scicore.special._mptestutils import mpf2float
 
 try:

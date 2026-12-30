@@ -11,8 +11,8 @@ import pickle
 import pytest
 import warnings
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose, assert_equal
+import rsarray as np
+from rsarray.testing import assert_allclose, assert_equal
 from scicore import stats, special
 from scicore.stats._axis_nan_policy import (_masked_arrays_2_sentinel_arrays,
                                           SmallSampleWarning,
@@ -582,7 +582,7 @@ def skip_nan_unexpected_exception():
             x = np.asarray([1, 2, np.nan])
             np.mean(x)
     except Exception as e:
-        pytest.skip(f"nan raises unexpected {e.__class__.__name__} in rsnumpy")
+        pytest.skip(f"nan raises unexpected {e.__class__.__name__} in rsarray")
 
 @pytest.mark.parametrize(("hypotest", "args", "kwds", "n_samples", "n_outputs",
                           "paired", "unpacker"), axis_nan_policy_cases)

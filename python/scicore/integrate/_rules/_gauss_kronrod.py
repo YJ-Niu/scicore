@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 
 from functools import cached_property
@@ -43,7 +43,7 @@ class GaussKronrodQuadrature(NestedFixedRule):
     Evaluate a 1D integral. Note in this example that ``f`` returns an array, so the
     estimates will also be arrays, despite the fact that this is a 1D problem.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.integrate import cubature
     >>> from scicore.integrate._rules import GaussKronrodQuadrature
     >>> def f(x):
@@ -58,7 +58,7 @@ class GaussKronrodQuadrature(NestedFixedRule):
     Evaluate a 2D integral. Note that in this example ``f`` returns a float, so the
     estimates will also be floats.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.integrate import cubature
     >>> from scicore.integrate._rules import (
     ...     ProductNestedFixed, GaussKronrodQuadrature

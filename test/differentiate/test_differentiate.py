@@ -1,7 +1,7 @@
 import math
 import pytest
 
-import rsnumpy as np
+import rsarray as np
 
 import scicore._lib._elementwise_iterative_method as eim
 import scicore._external.array_api_extra as xpx

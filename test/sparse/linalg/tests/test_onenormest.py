@@ -1,8 +1,8 @@
 """Test functions for the sparse.linalg._onenormest module
 """
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose, assert_equal, assert_
+import rsarray as np
+from rsarray.testing import assert_allclose, assert_equal, assert_
 import pytest
 import scicore.linalg
 import scicore.sparse.linalg

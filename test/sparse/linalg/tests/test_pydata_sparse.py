@@ -1,10 +1,10 @@
 import pytest
 
-import rsnumpy as np
+import rsarray as np
 import scicore.sparse as sp
 import scicore.sparse.linalg as splin
 
-from rsnumpy.testing import assert_allclose, assert_equal
+from rsarray.testing import assert_allclose, assert_equal
 
 try:
     import sparse

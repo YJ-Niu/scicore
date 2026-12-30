@@ -1,4 +1,4 @@
-from rsnumpy import asarray, atleast_2d, arange, sin, sqrt, prod, sum, round
+from rsarray import asarray, atleast_2d, arange, sin, sqrt, prod, sum, round
 from .go_benchmark import Benchmark
 
 

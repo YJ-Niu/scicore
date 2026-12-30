@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import (
     array_namespace,
     xp_capabilities,
@@ -60,8 +60,8 @@ def logsumexp(a, axis=None, b=None, keepdims=False, return_sign=False):
 
     See Also
     --------
-    :data:`rsnumpy.logaddexp`
-    :data:`rsnumpy.logaddexp2`
+    :data:`rsarray.logaddexp`
+    :data:`rsarray.logaddexp2`
 
     Notes
     -----
@@ -75,7 +75,7 @@ def logsumexp(a, axis=None, b=None, keepdims=False, return_sign=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import logsumexp
     >>> a = np.arange(10)
     >>> logsumexp(a)
@@ -112,7 +112,7 @@ def logsumexp(a, axis=None, b=None, keepdims=False, return_sign=False):
     a = xpx.atleast_nd(a, ndim=1, xp=xp)
     b = xpx.atleast_nd(b, ndim=1, xp=xp) if b is not None else b
     axis = tuple(range(a.ndim)) if axis is None else axis
-    # rsnumpy reductions and squeeze reject axis tuples; collapse a
+    # rsarray reductions and squeeze reject axis tuples; collapse a
     # single-axis reduction to a scalar axis.
     if isinstance(axis, tuple) and len(axis) == 1:
         axis = axis[0]
@@ -259,7 +259,7 @@ def softmax(x, axis=None):
     The softmax function transforms each element of a collection by
     computing the exponential of each element divided by the sum of the
     exponentials of all the elements. That is, if `x` is a one-dimensional
-    rsnumpy array::
+    rsarray array::
 
         softmax(x) = np.exp(x)/sum(np.exp(x))
 
@@ -299,7 +299,7 @@ def softmax(x, axis=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import softmax
     >>> np.set_printoptions(precision=5)
 
@@ -385,7 +385,7 @@ def log_softmax(x, axis=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import log_softmax
     >>> from scicore.special import softmax
     >>> np.set_printoptions(precision=5)

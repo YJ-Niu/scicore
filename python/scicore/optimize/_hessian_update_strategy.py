@@ -1,6 +1,6 @@
 """Hessian update strategies for quasi-Newton optimization methods."""
-import rsnumpy as np
-from rsnumpy.linalg import norm
+import rsarray as np
+from rsarray.linalg import norm
 from scicore.linalg import get_blas_funcs, issymmetric
 from warnings import warn
 
@@ -197,7 +197,7 @@ class FullHessianUpdateStrategy(HessianUpdateStrategy):
             else:
                 scale = self.init_scale
 
-            # Check for complex: rsnumpy will silently cast a complex array to
+            # Check for complex: rsarray will silently cast a complex array to
             # a real one but not so for scalar as it raises a TypeError.
             # Checking here brings a consistent behavior.
             replace = False

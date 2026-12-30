@@ -8,7 +8,7 @@ explicitly exercises the fallback path by disabling the Rust extension.
 import sys
 import traceback
 
-import rsnumpy as np
+import rsarray as np
 import numpy as npr
 import scipy.ndimage as sni
 import scicore.ndimage as snd
@@ -123,11 +123,11 @@ for name, sc_func, sp_func in (('min', snd.minimum_filter1d,
                     f(d, s, axis=ax, mode=mo, cval=100.0))
 
 # ---- complex input -----------------------------------------------------
-# Pre-existing rsnumpy defects (NOT port regressions; scipy returns the
+# Pre-existing rsarray defects (NOT port regressions; scipy returns the
 # true complex result, both scicore paths share the same broken behavior):
 #   * np.asarray on a list of complex numbers silently drops the imaginary
 #     part (float64 result), while np.array keeps complex128.
-#   * .real/.imag views are read-only in rsnumpy (bulk AND element setitem
+#   * .real/.imag views are read-only in rsarray (bulk AND element setitem
 #     are silent no-ops), so complex array input yields an all-zero
 #     complex128 output.
 # The Rust port must preserve the current behavior exactly, so verify

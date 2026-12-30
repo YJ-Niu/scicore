@@ -1,6 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor, wait
 
-import rsnumpy as np
+import rsarray as np
 from .common import Benchmark, safe_import
 
 with safe_import():

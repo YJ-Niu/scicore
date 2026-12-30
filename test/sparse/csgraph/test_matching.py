@@ -1,7 +1,7 @@
 from itertools import product
 
-import rsnumpy as np
-from rsnumpy.testing import assert_array_equal, assert_equal
+import rsarray as np
+from rsarray.testing import assert_array_equal, assert_equal
 import pytest
 
 from scicore.sparse import csr_array, coo_array, diags_array

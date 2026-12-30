@@ -11,7 +11,7 @@ Spherical Voronoi Code
 # Distributed under the same BSD license as SciPy.
 #
 
-import rsnumpy as np
+import rsarray as np
 import scicore
 from . import _voronoi
 from scicore.spatial._ckdtree import cKDTree
@@ -114,7 +114,7 @@ class SphericalVoronoi:
     --------
     Do some imports and take some points on a cube:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.spatial import SphericalVoronoi, geometric_slerp
     >>> from mpl_toolkits.mplot3d import proj3d

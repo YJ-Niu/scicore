@@ -3,8 +3,8 @@ from math import pi
 import re
 import pytest
 from pytest import raises as assert_raises
-import rsnumpy as np
-from rsnumpy.testing import assert_, assert_allclose
+import rsarray as np
+from rsarray.testing import assert_, assert_allclose
 from scicore._external import array_api_extra as xpx
 from scicore._lib._array_api import make_xp_test_case, eager_warns, is_jax
 from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal, xp_assert_less
@@ -303,7 +303,7 @@ class TestCircFuncs:
 
     def test_circfuncs_uint8(self, xp):
         # regression test for gh-7255: overflow when working with
-        # rsnumpy uint8 data type
+        # rsarray uint8 data type
         x = xp.asarray([150, 10], dtype=xp.uint8)
         xp_assert_close(stats.circmean(x, high=180), xp.asarray(170.0))
         xp_assert_close(stats.circvar(x, high=180), xp.asarray(0.2339555554617))
@@ -500,7 +500,7 @@ class TestDirectionalStats:
 
     @skip_xp_backends(np_only=True, reason='checking array-like input')
     def test_directional_stats_list_ndarray_input(self, xp):
-        # test that list and rsnumpy array inputs yield same results
+        # test that list and rsarray array inputs yield same results
         data = [[0.8660254, 0.5, 0.], [0.8660254, -0.5, 0]]
         data_array = xp.asarray(data, dtype=xp.float64)
         ref = stats.directional_stats(data)

@@ -16,9 +16,9 @@ manifest-dir = "rust"
 module-name = "scicore._scicore_rs"
 
 [project]
-# The distribution is `scirs`; the *import* package stays `scicore` so this
-# remains a drop-in replacement -- `pip install scirs`, then `import scicore`.
-name = "scirs"
+# The distribution is `scicore`; the *import* package is also `scicore` --
+# `pip install scicore`, then `import scicore`.
+name = "scicore"
 version = "0.1.6"
 license = { file = "LICENSE.txt" }
 # PEP 639: without an explicit list maturin auto-detects every LICENSE* file
@@ -27,7 +27,7 @@ license = { file = "LICENSE.txt" }
 # not copied into the sdist, and PyPI rejects the sdist with a 400
 # ("License-File ... does not exist"). Pin the list to the real license.
 license-files = ["LICENSE.txt"]
-description = "Fundamental algorithms for scientific computing in Python, built on rsnumpy"
+description = "Fundamental algorithms for scientific computing in Python, built on rsarray"
 authors = [
     { name = "YJ-Niu" },
 ]
@@ -38,12 +38,12 @@ keywords = [
     "scientific",
     "computing",
     "linear-algebra",
-    "rsnumpy",
+    "rsarray",
     "rust",
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "rsnumpy>=1.2.8",
+    "rsarray>=1.2.11",
 ]
 readme = "README.rst"
 classifiers = [
@@ -71,7 +71,7 @@ classifiers = [
 homepage = "https://github.com/YJ-Niu/scicore"
 documentation = "https://github.com/YJ-Niu/scicore#readme"
 source = "https://github.com/YJ-Niu/scicore"
-download = "https://pypi.org/project/scirs/"
+download = "https://pypi.org/project/scicore/"
 tracker = "https://github.com/YJ-Niu/scicore/issues"
 
 # NOTE: when updating this table, also update `dependency-groups.optional-runtime-deps`

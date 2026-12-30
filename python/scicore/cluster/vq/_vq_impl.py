@@ -1,5 +1,5 @@
 import warnings
-import rsnumpy as np
+import rsarray as np
 from collections import deque
 from scicore._lib._array_api import (_asarray, array_namespace, is_lazy_array,
                                    xp_capabilities,
@@ -60,7 +60,7 @@ def whiten(obs, check_finite=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.cluster.vq import whiten
     >>> features  = np.array([[1.9, 2.3, 1.7],
     ...                       [1.5, 2.5, 2.2],
@@ -133,7 +133,7 @@ def vq(obs, code_book, check_finite=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.cluster.vq import vq
     >>> code_book = np.array([[1., 1., 1.],
     ...                       [2., 2., 2.]])
@@ -243,7 +243,7 @@ def _kmeans(obs, guess, thresh=1e-5, xp=None):
     --------
     Note: not whitened in this example.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.cluster.vq import _kmeans
     >>> features  = np.array([[ 1.9,2.3],
     ...                       [ 1.5,2.5],
@@ -329,11 +329,11 @@ def kmeans(obs, k_or_guess, iter=20, thresh=1e-5, check_finite=True,
         Disabling may give a performance gain, but may result in problems
         (crashes, non-termination) if the inputs do contain infinities or NaNs.
         Default: True
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
     Returns
     -------
@@ -370,7 +370,7 @@ def kmeans(obs, k_or_guess, iter=20, thresh=1e-5, check_finite=True,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.cluster.vq import vq, kmeans, whiten
     >>> import matplotlib.pyplot as plt
     >>> features  = np.array([[ 1.9,2.3],
@@ -460,7 +460,7 @@ def _kpoints(data, k, rng, xp):
         row is one observation.
     k : int
         Number of samples to generate.
-    rng : `rsnumpy.random.Generator` or `rsnumpy.random.RandomState`
+    rng : `rsarray.random.Generator` or `rsarray.random.RandomState`
         Random number generator.
 
     Returns
@@ -470,7 +470,7 @@ def _kpoints(data, k, rng, xp):
 
     """
     idx = rng.choice(data.shape[0], size=int(k), replace=False)
-    # convert to array with default integer dtype (avoids rsnumpy#25607)
+    # convert to array with default integer dtype (avoids rsarray#25607)
     int_dtype = xpx.default_dtype(xp, "integral")
     idx = xp.asarray(idx, dtype=int_dtype, device=xp_device(data))
     return xp.take(data, idx, axis=0)
@@ -490,7 +490,7 @@ def _krandinit(data, k, rng, xp):
         row is one observation.
     k : int
         Number of samples to generate.
-    rng : `rsnumpy.random.Generator` or `rsnumpy.random.RandomState`
+    rng : `rsarray.random.Generator` or `rsarray.random.RandomState`
         Random number generator.
 
     Returns
@@ -539,7 +539,7 @@ def _kpp(data, k, rng, xp):
         row is one observation.
     k : int
         Number of samples to generate.
-    rng : `rsnumpy.random.Generator` or `rsnumpy.random.RandomState`
+    rng : `rsarray.random.Generator` or `rsarray.random.RandomState`
         Random number generator.
 
     Returns
@@ -653,11 +653,11 @@ def kmeans2(data, k, iter=10, thresh=1e-5, minit='random',
         Disabling may give a performance gain, but may result in problems
         (crashes, non-termination) if the inputs do contain infinities or NaNs.
         Default: True
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
     Returns
     -------
@@ -682,7 +682,7 @@ def kmeans2(data, k, iter=10, thresh=1e-5, minit='random',
     --------
     >>> from scicore.cluster.vq import kmeans2
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     Create z, an array with shape (100, 2) containing a mixture of samples
     from three multivariate normal distributions.

@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 from ._resampling import PermutationMethod, permutation_test
 from ._stats_py import _get_pvalue, _rankdata, _SimpleNormal

@@ -4,7 +4,7 @@ See also mio5_utils.pyx where these same constants arise as c enums.
 
 If you make changes in this file, don't forget to change mio5_utils.pyx
 '''
-import rsnumpy as np
+import rsarray as np
 
 from ._miobase import convert_dtypes
 
@@ -234,7 +234,7 @@ class mat_struct:
 class MatlabObject(np.ndarray):
     """Subclass of ndarray to signal this is a matlab object.
 
-    This is a simple subclass of :class:`rsnumpy.ndarray` meant to be used
+    This is a simple subclass of :class:`rsarray.ndarray` meant to be used
     by :func:`scipy.io.loadmat` and should not be instantiated directly.
 
     Parameters
@@ -263,7 +263,7 @@ class MatlabObject(np.ndarray):
 class MatlabFunction(np.ndarray):
     """Subclass for a MATLAB function.
 
-    This is a simple subclass of :class:`rsnumpy.ndarray` meant to be used
+    This is a simple subclass of :class:`rsarray.ndarray` meant to be used
     by :func:`scipy.io.loadmat` and should not be directly instantiated.
 
     Parameters
@@ -280,7 +280,7 @@ class MatlabFunction(np.ndarray):
 class MatlabOpaque(np.ndarray):
     """Subclass for a MATLAB opaque matrix.
 
-    This is a simple subclass of :class:`rsnumpy.ndarray` meant to be used
+    This is a simple subclass of :class:`rsarray.ndarray` meant to be used
     by :func:`scipy.io.loadmat` and should not be directly instantiated.
 
     Parameters

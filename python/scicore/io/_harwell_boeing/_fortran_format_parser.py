@@ -9,7 +9,7 @@ strings (e.g. '(3I4)', '(10I3)', etc...)
 import re
 import threading
 
-import rsnumpy as np
+import rsarray as np
 
 
 __all__ = ["BadFortranFormat", "FortranFormatParser", "IntFormat", "ExpFormat"]

@@ -3,7 +3,7 @@
 import warnings
 import os
 
-import rsnumpy as np
+import rsarray as np
 from ._ckdtree import cKDTree, cKDTreeNode
 from .distance import minkowski
 from scicore._lib._array_api import xp_capabilities
@@ -501,7 +501,7 @@ class KDTree(cKDTree):
         Examples
         --------
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.spatial import KDTree
         >>> x, y = np.mgrid[0:5, 2:8]
         >>> tree = KDTree(np.c_[x.ravel(), y.ravel()])
@@ -614,7 +614,7 @@ class KDTree(cKDTree):
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import spatial
         >>> x, y = np.mgrid[0:5, 0:5]
         >>> points = np.c_[x.ravel(), y.ravel()]
@@ -671,7 +671,7 @@ class KDTree(cKDTree):
         You can search all pairs of points between two kd-trees within a distance:
 
         >>> import matplotlib.pyplot as plt
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.spatial import KDTree
         >>> rng = np.random.default_rng()
         >>> points1 = rng.random((15, 2))
@@ -723,7 +723,7 @@ class KDTree(cKDTree):
         You can search all pairs of points in a kd-tree within a distance:
 
         >>> import matplotlib.pyplot as plt
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.spatial import KDTree
         >>> rng = np.random.default_rng()
         >>> points = rng.random((20, 2))
@@ -867,7 +867,7 @@ class KDTree(cKDTree):
         --------
         You can count neighbors number between two kd-trees within a distance:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.spatial import KDTree
         >>> rng = np.random.default_rng()
         >>> points1 = rng.random((5, 2))
@@ -933,7 +933,7 @@ class KDTree(cKDTree):
         --------
         You can compute a sparse distance matrix between two kd-trees:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.spatial import KDTree
         >>> rng = np.random.default_rng()
         >>> points1 = rng.random((5, 2))

@@ -3,7 +3,7 @@
 import sys
 import warnings
 import pytest
-from rsnumpy.testing import assert_equal
+from rsarray.testing import assert_equal
 
 from scicore._lib import doccer
 

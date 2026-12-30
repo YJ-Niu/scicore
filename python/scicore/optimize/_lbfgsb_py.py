@@ -33,8 +33,8 @@ Functions
 
 ## Modifications by Travis Oliphant and Enthought, Inc. for inclusion in SciPy
 
-import rsnumpy as np
-from rsnumpy import asarray, array, zeros   # noqa: F401
+import rsarray as np
+from rsarray import asarray, array, zeros   # noqa: F401
 from . import _lbfgsb
 from ._optimize import (MemoizeJac, OptimizeResult, _call_callback_maybe_halt,
                         _wrap_callback, _check_unknown_options,
@@ -174,7 +174,7 @@ def fmin_l_bfgs_b(func, x0, fprime=None, args=(), approx_grad=0, bounds=None, m=
         `ftol` option is made available via that interface, while `factr` is
         provided via this interface, where `factr` is the factor multiplying
         the default machine floating-point precision to arrive at `ftol`:
-        ``ftol = factr * rsnumpy.finfo(float).eps``.
+        ``ftol = factr * rsarray.finfo(float).eps``.
 
     Notes
     -----
@@ -203,7 +203,7 @@ def fmin_l_bfgs_b(func, x0, fprime=None, args=(), approx_grad=0, bounds=None, m=
     as ``y_model = m*x + b``. The bounds for the parameters, ``m`` and ``b``,
     are arbitrarily chosen as ``(0,5)`` and ``(5,10)`` for this example.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.optimize import fmin_l_bfgs_b
     >>> X = np.arange(0, 10, 1)
     >>> M = 2
@@ -320,7 +320,7 @@ def _minimize_lbfgsb(fun, x0, args=(), jac=None, bounds=None, maxcor=10,
     -----
     The option `ftol` is exposed via the `scipy.optimize.minimize` interface,
     but calling `scipy.optimize.fmin_l_bfgs_b` directly exposes `factr`. The
-    relationship between the two is ``ftol = factr * rsnumpy.finfo(float).eps``.
+    relationship between the two is ``ftol = factr * rsarray.finfo(float).eps``.
     I.e., `factr` multiplies the default machine floating-point precision to
     arrive at `ftol`.
     If the minimization is slow to converge the optimizer may halt if the
@@ -378,7 +378,7 @@ def _minimize_lbfgsb(fun, x0, args=(), jac=None, bounds=None, maxcor=10,
 
     if bounds is not None:
         for i in range(0, n):
-            # rsnumpy indexing yields 0-d arrays; unbox so the
+            # rsarray indexing yields 0-d arrays; unbox so the
             # bounds_map tuple keys match plain floats.
             L, U = bounds[0, i].tolist(), bounds[1, i].tolist()
             if not np.isinf(L):
@@ -455,7 +455,7 @@ def _minimize_lbfgsb(fun, x0, args=(), jac=None, bounds=None, maxcor=10,
     n_corrs = min(n_bfgs_updates, maxcor)
     hess_inv = LbfgsInvHessProduct(s[:n_corrs], y[:n_corrs])
 
-    # rsnumpy integer indexing yields 0-d arrays, not scalars; hash as ints.
+    # rsarray integer indexing yields 0-d arrays, not scalars; hash as ints.
     t0, t1 = int(task[0].tolist()), int(task[1].tolist())
     msg = status_messages[t0] + ": " + task_messages[t1]
 

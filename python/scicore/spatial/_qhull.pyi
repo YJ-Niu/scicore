@@ -3,8 +3,8 @@ Static type checking stub file for scipy/spatial/qhull.pyx
 '''
 
 
-import rsnumpy as np
-from rsnumpy.typing import ArrayLike, NDArray
+import rsarray as np
+from rsarray.typing import ArrayLike, NDArray
 from typing import final
 
 class QhullError(RuntimeError):

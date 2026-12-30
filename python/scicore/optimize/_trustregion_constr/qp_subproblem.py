@@ -2,8 +2,8 @@
 
 from scicore.sparse import linalg, block_array
 from math import copysign
-import rsnumpy as np
-from rsnumpy.linalg import norm
+import rsarray as np
+from rsarray.linalg import norm
 
 __all__ = [
     'eqp_kktfact',
@@ -184,7 +184,7 @@ def box_intersections(z, d, lb, ub,
         and the rectangular box. On the other hand, when ``False``, there is no
         intersection.
     """
-    # Make sure it is a rsnumpy array
+    # Make sure it is a rsarray array
     z = np.asarray(z)
     d = np.asarray(d)
     lb = np.asarray(lb)

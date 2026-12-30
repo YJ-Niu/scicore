@@ -1,6 +1,6 @@
 # This is a python implementation of calfun.m,
 # provided at https://github.com/POptUS/BenDFO
-import rsnumpy as np
+import rsarray as np
 from .dfovec import dfovec
 
 

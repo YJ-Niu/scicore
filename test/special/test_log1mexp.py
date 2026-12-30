@@ -1,13 +1,13 @@
-import rsnumpy as np
+import rsarray as np
 import pytest
 
-from rsnumpy.testing import assert_allclose, assert_equal
+from rsarray.testing import assert_allclose, assert_equal
 
 from scicore.special._ufuncs import _log1mexp
 
 # # Test cases generated with the script
 #
-# import rsnumpy as np
+# import rsarray as np
 
 # from mpmath import mp
 

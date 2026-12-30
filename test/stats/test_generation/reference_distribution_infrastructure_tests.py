@@ -2,11 +2,11 @@
 # reference distribution *infrastructure*; unit tests of SciPy distributions
 # do not go here.
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 
 from scicore import stats
-from rsnumpy.testing import assert_allclose
+from rsarray.testing import assert_allclose
 import scicore.stats.tests.test_generation.reference_distributions as rd
 import mpmath
 from mpmath import mp

@@ -28,7 +28,7 @@
 # NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._util import normalize_axis_index
 from . import _ni_support
 from . import _nd_image
@@ -102,14 +102,14 @@ def fourier_gaussian(input, sigma, n=-1, axis=-1, output=None):
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import rsnumpy.fft
+    >>> import rsarray.fft
     >>> import matplotlib.pyplot as plt
     >>> fig, (ax1, ax2) = plt.subplots(1, 2)
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ascent = datasets.ascent()
-    >>> input_ = rsnumpy.fft.fft2(ascent)
+    >>> input_ = rsarray.fft.fft2(ascent)
     >>> result = ndimage.fourier_gaussian(input_, sigma=4)
-    >>> result = rsnumpy.fft.ifft2(result)
+    >>> result = rsarray.fft.ifft2(result)
     >>> ax1.imshow(ascent)
     >>> ax2.imshow(result.real)  # the imaginary part is an artifact
     >>> plt.show()
@@ -160,14 +160,14 @@ def fourier_uniform(input, size, n=-1, axis=-1, output=None):
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import rsnumpy.fft
+    >>> import rsarray.fft
     >>> import matplotlib.pyplot as plt
     >>> fig, (ax1, ax2) = plt.subplots(1, 2)
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ascent = datasets.ascent()
-    >>> input_ = rsnumpy.fft.fft2(ascent)
+    >>> input_ = rsarray.fft.fft2(ascent)
     >>> result = ndimage.fourier_uniform(input_, size=20)
-    >>> result = rsnumpy.fft.ifft2(result)
+    >>> result = rsarray.fft.ifft2(result)
     >>> ax1.imshow(ascent)
     >>> ax2.imshow(result.real)  # the imaginary part is an artifact
     >>> plt.show()
@@ -221,14 +221,14 @@ def fourier_ellipsoid(input, size, n=-1, axis=-1, output=None):
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import rsnumpy.fft
+    >>> import rsarray.fft
     >>> import matplotlib.pyplot as plt
     >>> fig, (ax1, ax2) = plt.subplots(1, 2)
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ascent = datasets.ascent()
-    >>> input_ = rsnumpy.fft.fft2(ascent)
+    >>> input_ = rsarray.fft.fft2(ascent)
     >>> result = ndimage.fourier_ellipsoid(input_, size=20)
-    >>> result = rsnumpy.fft.ifft2(result)
+    >>> result = rsarray.fft.ifft2(result)
     >>> ax1.imshow(ascent)
     >>> ax2.imshow(result.real)  # the imaginary part is an artifact
     >>> plt.show()
@@ -284,13 +284,13 @@ def fourier_shift(input, shift, n=-1, axis=-1, output=None):
     --------
     >>> from scicore import ndimage, datasets
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy.fft
+    >>> import rsarray.fft
     >>> fig, (ax1, ax2) = plt.subplots(1, 2)
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ascent = datasets.ascent()
-    >>> input_ = rsnumpy.fft.fft2(ascent)
+    >>> input_ = rsarray.fft.fft2(ascent)
     >>> result = ndimage.fourier_shift(input_, shift=200)
-    >>> result = rsnumpy.fft.ifft2(result)
+    >>> result = rsarray.fft.ifft2(result)
     >>> ax1.imshow(ascent)
     >>> ax2.imshow(result.real)  # the imaginary part is an artifact
     >>> plt.show()

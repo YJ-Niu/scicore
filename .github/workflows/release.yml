@@ -174,11 +174,11 @@ jobs:
           path: dist
 
       # scicore's only runtime dependency: the wheel below is installed with
-      # --no-deps, so the verification suite needs rsnumpy from PyPI — same
-      # pin as ci.yml's "Install rsnumpy" step (the suite relies on the 1.2.6
+      # --no-deps, so the verification suite needs rsarray from PyPI — same
+      # pin as ci.yml's "Install rsarray" step (the suite relies on the 1.2.6
       # fixes; see pyproject.toml).
-      - name: Install rsnumpy
-        run: pip install "rsnumpy>=1.2.6"
+      - name: Install rsarray
+        run: pip install "rsarray>=1.2.6"
 
       - name: Install built wheel + pytest
         run: |
@@ -192,7 +192,7 @@ jobs:
           pip install pytest
 
       - name: Run verification suite
-        run: python -m pytest -q test/test_rust_migrations.py test/test_scirs
+        run: python -m pytest -q test/test_rust_migrations.py test/test_scicore
 
   # ---------------- 发布到 PyPI（仅标签 / Release 触发）----------------
   publish:

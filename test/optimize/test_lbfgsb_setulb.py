@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from scicore.optimize import _lbfgsb, minimize
 from scicore._lib._util import HAS_ILP64
 

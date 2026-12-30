@@ -18,8 +18,8 @@ wrappers highlight the different philosophies of the implementations,
 especially in the border handling.
 """
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 
 from scicore.signal import ShortTimeFFT
 from scicore.signal import get_window, stft, istft

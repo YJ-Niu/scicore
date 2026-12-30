@@ -4,7 +4,7 @@ from math import ceil, log, log2
 import warnings
 from typing import Literal
 
-import rsnumpy as np
+import rsarray as np
 from scicore.fft import irfft, fft, ifft
 from scicore.linalg import (toeplitz, hankel, solve, LinAlgError, LinAlgWarning,
                           lstsq)
@@ -180,7 +180,7 @@ def kaiserord(ripple, width):
     the gain varies no more than 0.5%, and in the band [187, 500], the
     signal is attenuated by at least 65 dB.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import kaiserord, firwin, freqz
     >>> import matplotlib.pyplot as plt
     >>> fs = 1000.0
@@ -341,7 +341,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
     corner frequency and the gray background the transition region.
 
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore.signal as signal
     ...
     >>> fs = 200  # sampling frequency and number of taps
@@ -381,7 +381,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
     with 40 taps. This time the width of the transition region varies:
 
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore.signal as signal
     ...
     >>> fs = 200  # sampling frequency and number of taps
@@ -414,7 +414,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
     different windows:
 
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore.signal as signal
     ...
     >>> fs, n = 200, 80  # sampling frequency and number of taps
@@ -449,7 +449,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
 
     >>> from itertools import product
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore.signal as signal
     ...
     >>> cutoffs = [0.5, (.25, .75)]  # cutoff parameters
@@ -860,7 +860,7 @@ def remez(numtaps, bands, desired, *, weight=None, type='bandpass',
     the utility function ``plot_response`` defined below is used to plot
     the response.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
 
@@ -1041,7 +1041,7 @@ def firls(numtaps, bands, desired, *, weight=None, fs=None):
     frequency ranges between our stop bands and pass bands is unspecified,
     and thus may overshoot depending on the parameters of our filter:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     >>> fig, axs = plt.subplots(2)
@@ -1303,7 +1303,7 @@ def minimum_phase(h,
     Create an optimal linear-phase low-pass filter `h` with a transition band of
     [0.2, 0.3] (assuming a Nyquist frequency of 1):
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import remez, minimum_phase, freqz, group_delay
     >>> import matplotlib.pyplot as plt
     >>> freq = [0, 0.2, 0.3, 1.0]
@@ -1495,7 +1495,7 @@ def firwin_2d(hsize, window, *, fc=None, fs=2, circular=False,
     --------
     Generate a 5x5 low-pass filter with cutoff frequency 0.1:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import get_window
     >>> from scicore.signal import firwin_2d
     >>> hsize = (5, 5)

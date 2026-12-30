@@ -35,7 +35,7 @@
 
 """
 
-import rsnumpy as np
+import rsarray as np
 from scicore.linalg import norm
 from ._isolve.iterative import _get_atol_rtol
 
@@ -211,7 +211,7 @@ def funm_multiply_krylov(f, A, b, *, assume_a = "general", t = 1.0, atol = 0.0,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csr_array
     >>> from scicore.sparse.linalg import funm_multiply_krylov
     >>> from scicore.linalg import expm, solve

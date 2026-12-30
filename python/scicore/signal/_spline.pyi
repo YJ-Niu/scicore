@@ -1,6 +1,6 @@
 
-import rsnumpy as np
-from rsnumpy.typing import NDArray
+import rsarray as np
+from rsarray.typing import NDArray
 
 FloatingArray = NDArray[np.float32] | NDArray[np.float64]
 ComplexArray = NDArray[np.complex64] | NDArray[np.complex128]

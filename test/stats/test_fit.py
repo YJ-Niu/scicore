@@ -1,8 +1,8 @@
 import os
 import warnings
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose, assert_equal
+import rsarray as np
+from rsarray.testing import assert_allclose, assert_equal
 import pytest
 
 from scicore._lib._testutils import IS_WASM

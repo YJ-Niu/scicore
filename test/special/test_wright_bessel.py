@@ -19,8 +19,8 @@
 from itertools import product
 
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_allclose
+import rsarray as np
+from rsarray.testing import assert_equal, assert_allclose
 
 import scicore.special as sc
 from scicore.special import log_wright_bessel, loggamma, rgamma, wright_bessel

@@ -1,6 +1,6 @@
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_, assert_array_equal, assert_allclose
+import rsarray as np
+from rsarray.testing import assert_, assert_array_equal, assert_allclose
 
 # Do not select a backend here: plotting tests request the `mpl_agg` fixture
 # instead (gh-3588).

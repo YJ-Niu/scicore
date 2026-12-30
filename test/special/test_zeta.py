@@ -1,10 +1,10 @@
 import scicore
 import scicore.special as sc
 import sys
-import rsnumpy as np
+import rsarray as np
 import pytest
 
-from rsnumpy.testing import assert_equal, assert_allclose
+from rsarray.testing import assert_equal, assert_allclose
 
 
 def test_zeta():
@@ -58,7 +58,7 @@ def test_riemann_zeta_avoid_overflow():
     [
         ## Test cases taken from mpmath with the script:
 
-        # import rsnumpy as np
+        # import rsarray as np
         # import scicore.stats as stats
 
         # from mpmath import mp

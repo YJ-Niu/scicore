@@ -1,7 +1,7 @@
 import pytest
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 import scicore.special as sc
 from scicore.special._testutils import FuncData
 

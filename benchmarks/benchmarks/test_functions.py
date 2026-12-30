@@ -1,7 +1,7 @@
 import time
 
-import rsnumpy as np
-from rsnumpy import sin, cos, pi, exp, sqrt, abs
+import rsarray as np
+from rsarray import sin, cos, pi, exp, sqrt, abs
 from scipy.optimize import rosen
 
 

@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 from ._ufuncs import _ellip_harm
 from ._ellip_harm_2 import _ellipsoid, _ellipsoid_norm
@@ -80,7 +80,7 @@ def ellip_harm(h2, k2, n, p, s, signm=1, signn=1):
 
     Check that the functions indeed are solutions to the Lamé equation:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.interpolate import UnivariateSpline
     >>> def eigenvalue(f, df, ddf):
     ...     r = (((s**2 - h**2) * (s**2 - k**2) * ddf

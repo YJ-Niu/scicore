@@ -1,7 +1,7 @@
 from collections import namedtuple
 from dataclasses import dataclass
 import math
-import rsnumpy as np
+import rsarray as np
 import warnings
 from itertools import combinations
 from scicore.optimize import shgo
@@ -108,7 +108,7 @@ def epps_singleton_2samp(x, y, t=(0.4, 0.8), *, axis=0):
     --------
     Generate random samples ``x`` and ``y``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng(66326777)
     >>> x = rng.normal(0, 1, size=100)
@@ -635,7 +635,7 @@ def cramervonmises(rvs, cdf, args=(), *, axis=0):
     were, in fact, drawn from the standard normal distribution. We choose a
     significance level of ``alpha=0.05``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng(165417232101553420507139617764912913465)
     >>> x = stats.norm.rvs(size=500, random_state=rng)
@@ -1762,7 +1762,7 @@ def cramervonmises_2samp(x, y, method='auto', *, axis=0):
     ``scipy.stats.norm.rvs`` have the same distribution. We choose a
     significance level of alpha=0.05.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
     >>> x = stats.norm.rvs(size=100, random_state=rng)
@@ -2099,7 +2099,7 @@ def tukey_hsd(*samples, equal_var=True):
     Here are some data comparing the time to relief of three brands of
     headache medicine, reported in minutes. Data adapted from [3]_.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import tukey_hsd
     >>> group0 = [24.5, 23.5, 26.4, 27.1, 29.9]
     >>> group1 = [28.4, 34.2, 29.5, 32.2, 30.1]

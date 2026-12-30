@@ -3,8 +3,8 @@ import os
 import gc
 import threading
 
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_allclose
+import rsarray as np
+from rsarray.testing import assert_equal, assert_allclose
 from scicore.sparse import (_sparsetools, coo_array, csr_array, csc_array,
                           bsr_array, dia_array)
 from scicore.sparse._sputils import supported_dtypes

@@ -8,8 +8,8 @@ from glob import iglob
 import threading
 import re
 
-from rsnumpy.testing import assert_equal, assert_allclose
-import rsnumpy as np
+from rsarray.testing import assert_equal, assert_allclose
+import rsarray as np
 import pytest
 
 from scicore.io import (FortranFile,

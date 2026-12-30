@@ -1,13 +1,13 @@
 """Stub replacement for the deleted Cython ``_specfun`` extension.
 
 Provides Bessel/Zorn special-function helpers used by ``scipy.special._basic``,
-implemented on top of :mod:`rsnumpy`.  This is a stub.
+implemented on top of :mod:`rsarray`.  This is a stub.
 """
 
 from __future__ import annotations
 
 import math
-import rsnumpy as np
+import rsarray as np
 
 __all__ = []
 

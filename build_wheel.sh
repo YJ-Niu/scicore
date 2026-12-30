@@ -162,7 +162,7 @@ else
     echo "Error: pytest not found in .venv. Install it with: uv pip install pytest" >&2
     exit 1
   fi
-  if ! "$VENV_PY" -m pytest -q test/test_rust_migrations.py test/test_scirs; then
+  if ! "$VENV_PY" -m pytest -q test/test_rust_migrations.py test/test_scicore; then
     echo "Error: test suite failed - the built wheel has a regression." >&2
     exit 1
   fi

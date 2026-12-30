@@ -9,15 +9,15 @@ Run tests if fftpack is not installed:
   python tests/test_pseudo_diffs.py [<level>]
 """
 
-from rsnumpy.testing import (assert_equal, assert_almost_equal,
+from rsarray.testing import (assert_equal, assert_almost_equal,
                            assert_array_almost_equal)
 from scicore.fftpack import (diff, fft, ifft, tilbert, itilbert, hilbert,
                            ihilbert, shift, fftfreq, cs_diff, sc_diff,
                            ss_diff, cc_diff)
 
-import rsnumpy as np
-from rsnumpy import arange, sin, cos, pi, exp, tanh, sum, sign
-from rsnumpy.random import random
+import rsarray as np
+from rsarray import arange, sin, cos, pi, exp, tanh, sum, sign
+from rsarray.random import random
 
 
 def direct_diff(x,k=1,period=None):

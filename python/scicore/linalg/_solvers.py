@@ -9,8 +9,8 @@
 # September 13, 2016
 
 import warnings
-import rsnumpy as np
-from rsnumpy.linalg import inv, LinAlgError, norm, cond, svd
+import rsarray as np
+from rsarray.linalg import inv, LinAlgError, norm, cond, svd
 
 from scicore._lib._util import _apply_over_batch
 from ._basic import solve, solve_triangular, matrix_balance
@@ -68,7 +68,7 @@ def solve_sylvester(a, b, q):
     --------
     Given `a`, `b`, and `q` solve for `x`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> a = np.array([[-3, -2, 0], [-1, -1, 3], [3, -5, -1]])
     >>> b = np.array([[1]])
@@ -151,7 +151,7 @@ def solve_continuous_lyapunov(a, q):
     --------
     Given `a` and `q` solve for `x`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> a = np.array([[-3, -2, 0], [-1, -1, 0], [0, -5, -1]])
     >>> b = np.array([2, 4, -1])
@@ -307,7 +307,7 @@ def solve_discrete_lyapunov(a, q, method=None):
     --------
     Given `a` and `q` solve for `x`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> a = np.array([[0.2, 0.5],[0.7, -0.9]])
     >>> q = np.eye(2)
@@ -450,7 +450,7 @@ def solve_continuous_are(a, b, q, r, e=None, s=None, balanced=True):
     --------
     Given `a`, `b`, `q`, and `r` solve for `x`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> a = np.array([[4, 3], [-4.5, -3.5]])
     >>> b = np.array([[1], [-1]])
@@ -667,7 +667,7 @@ def solve_discrete_are(a, b, q, r, e=None, s=None, balanced=True):
     --------
     Given `a`, `b`, `q`, and `r` solve for `x`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg as la
     >>> a = np.array([[0, 1], [0, -1]])
     >>> b = np.array([[1, 0], [2, 1]])
@@ -786,7 +786,7 @@ def _are_validate_args(a, b, q, r, e, s, eq_type='care'):
     Essentially, it performs:
 
         - a check whether the input is free of NaN and Infs
-        - a pass for the data through ``rsnumpy.atleast_2d()``
+        - a pass for the data through ``rsarray.atleast_2d()``
         - squareness check of the relevant arrays
         - shape consistency check of the arrays
         - singularity check of the relevant arrays
@@ -867,7 +867,7 @@ def _are_validate_args(a, b, q, r, e, s, eq_type='care'):
                 raise ValueError("Matrix e should be square.")
             if m != e.shape[0]:
                 raise ValueError("Matrix a and e should have the same shape.")
-            # rsnumpy.linalg.cond doesn't check for exact zeros and
+            # rsarray.linalg.cond doesn't check for exact zeros and
             # emits a runtime warning. Hence the following manual check.
             min_sv = svd(e, compute_uv=False)[-1]
             if min_sv == 0. or min_sv < np.spacing(1.) * norm(e, 1):

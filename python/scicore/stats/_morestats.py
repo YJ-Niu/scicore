@@ -4,8 +4,8 @@ import warnings
 import threading
 from collections import namedtuple
 
-import rsnumpy as np
-from rsnumpy import (isscalar, sort, amin, amax, sqrt, array,
+import rsarray as np
+from rsarray import (isscalar, sort, amin, amax, sqrt, array,
                    exp, ravel)
 
 from scicore import optimize, special, interpolate, stats
@@ -295,7 +295,7 @@ def kstat(data, n=2, *, axis=None):
     Examples
     --------
     >>> from scicore import stats
-    >>> from rsnumpy.random import default_rng
+    >>> from rsarray.random import default_rng
     >>> rng = default_rng()
 
     As sample size increases, `n`-th moment and `n`-th k-statistic converge to the
@@ -385,7 +385,7 @@ def kstatvar(data, n=2, *, axis=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng(92366746)
 
@@ -446,7 +446,7 @@ def _calc_uniform_order_statistic_medians(n):
     the interval, but the distributions are skewed in a way that
     pushes the medians slightly towards the endpoints of the unit interval:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> n = 4
     >>> k = np.arange(1, n+1)
     >>> from scicore.stats import beta
@@ -606,7 +606,7 @@ def probplot(x, sparams=(), dist='norm', fit=True, plot=None, rvalue=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> import matplotlib.pyplot as plt
     >>> nsample = 100
@@ -748,7 +748,7 @@ def ppcc_max(x, brack=(0.0, 1.0), dist='tukeylambda'):
     First we generate some random data from a Weibull distribution
     with shape parameter 2.5:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
@@ -842,7 +842,7 @@ def ppcc_plot(x, a, b, dist='tukeylambda', plot=None, N=80):
     First we generate some random data from a Weibull distribution
     with shape parameter 2.5, and plot the histogram of the data:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
@@ -966,7 +966,7 @@ def boxcox_llf(lmb, data, *, axis=0, keepdims=False, nan_policy='propagate'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> import matplotlib.pyplot as plt
     >>> from mpl_toolkits.axes_grid1.inset_locator import inset_axes
@@ -1332,7 +1332,7 @@ def boxcox_normmax(
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> import matplotlib.pyplot as plt
 
@@ -1817,7 +1817,7 @@ def yeojohnson_llf(lmb, data, *, axis=0, nan_policy='propagate', keepdims=False)
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> import matplotlib.pyplot as plt
     >>> from mpl_toolkits.axes_grid1.inset_locator import inset_axes
@@ -1955,7 +1955,7 @@ def yeojohnson_normmax(x, brack=None, *, nan_policy='propagate'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> import matplotlib.pyplot as plt
 
@@ -2149,7 +2149,7 @@ def shapiro(x, *, axis=None):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
     >>> x = stats.norm.rvs(loc=5, scale=3, size=100, random_state=rng)
@@ -2439,7 +2439,7 @@ def anderson(x, dist='norm', *, method="interpolate", axis=0):
     Test the null hypothesis that a random sample was drawn from a normal
     distribution (with unspecified mean and standard deviation).
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import anderson
     >>> rng = np.random.default_rng(9781234521)
     >>> data = rng.random(size=35)
@@ -2831,7 +2831,7 @@ def anderson_ksamp(samples, *, variant="midrank", method=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng(44925884305279435)
     >>> res = stats.anderson_ksamp([rng.normal(size=50), rng.normal(loc=0.5, size=30)],
@@ -3100,7 +3100,7 @@ def ansari(x, y, alternative='two-sided', *, axis=0, method='auto'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import ansari
     >>> rng = np.random.default_rng()
 
@@ -3303,7 +3303,7 @@ def bartlett(*samples, axis=0):
     Test whether the lists `a`, `b` and `c` come from populations
     with equal variances.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> a = [8.88, 9.12, 9.04, 8.98, 9.00, 9.08, 9.01, 8.85, 9.06, 8.99]
     >>> b = [8.88, 8.95, 9.29, 9.44, 9.15, 9.58, 8.36, 9.18, 8.67, 9.05]
@@ -3437,7 +3437,7 @@ def levene(*samples, center='median', proportiontocut=0.05, axis=0):
     Test whether the lists `a`, `b` and `c` come from populations
     with equal variances.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> a = [8.88, 9.12, 9.04, 8.98, 9.00, 9.08, 9.01, 8.85, 9.06, 8.99]
     >>> b = [8.88, 8.95, 9.29, 9.44, 9.15, 9.58, 8.36, 9.18, 8.67, 9.05]
@@ -3588,7 +3588,7 @@ def fligner(*samples, center='median', proportiontocut=0.05, axis=0):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
 
     Test whether the lists `a`, `b` and `c` come from populations
@@ -3818,7 +3818,7 @@ def mood(x, y, axis=0, alternative="two-sided"):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
     >>> x2 = rng.standard_normal((2, 45, 6, 7))
@@ -4105,7 +4105,7 @@ def wilcoxon(x, y=None, zero_method="wilcox", correction=False,
     samples of equal length, calculates the differences between paired
     elements, then performs the test. Consider the samples ``x`` and ``y``:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.array([0.5, 0.825, 0.375, 0.5])
     >>> y = np.array([0.525, 0.775, 0.325, 0.55])
     >>> res = wilcoxon(x, y, alternative='greater')
@@ -4494,7 +4494,7 @@ def false_discovery_control(ps, *, axis=0, method='bh'):
     Bonferroni correction [1]_.  We begin by multiplying the p-values by the
     number of hypotheses tested.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> np.array(ps) * len(ps)
     array([1.5000e-03, 6.0000e-03, 2.8500e-02, 1.4250e-01, 3.0150e-01,
            4.1700e-01, 4.4700e-01, 5.1600e-01, 6.8850e-01, 4.8600e+00,

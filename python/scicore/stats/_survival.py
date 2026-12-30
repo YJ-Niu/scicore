@@ -2,7 +2,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 from scicore import special, interpolate
 from scicore._lib._array_api import xp_capabilities
 from scicore.stats._censored_data import CensoredData
@@ -10,7 +10,7 @@ from scicore.stats._common import ConfidenceInterval
 from scicore.stats._stats_py import _SimpleNormal, _get_pvalue
 
 if TYPE_CHECKING:
-    import rsnumpy.typing as npt
+    import rsarray.typing as npt
 
 
 __all__ = ['ecdf', 'logrank']
@@ -610,7 +610,7 @@ def logrank(
     We can calculate and visualize the empirical survival functions
     of both groups as follows.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> ax = plt.subplot()
     >>> ecdf_x = stats.ecdf(x)

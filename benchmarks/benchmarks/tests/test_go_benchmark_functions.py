@@ -1,7 +1,7 @@
 """
 Unit tests for the global optimization benchmark functions
 """
-import rsnumpy as np
+import rsarray as np
 from .. import go_benchmark_functions as gbf
 import inspect
 

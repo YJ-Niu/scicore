@@ -5,7 +5,7 @@ import json
 import traceback
 from collections import defaultdict
 
-import rsnumpy as np
+import rsarray as np
 
 from . import test_functions as funcs
 from . import go_benchmark_functions as gbf

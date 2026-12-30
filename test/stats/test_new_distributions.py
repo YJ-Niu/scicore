@@ -1,7 +1,7 @@
 # file for distribution-specific tests with new infrastructure (UnivariateDistribution)
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 from scicore import stats, special
 from scicore.stats.tests.test_continuous import DistributionsTest
 from scicore.stats._new_distributions import StandardNormal

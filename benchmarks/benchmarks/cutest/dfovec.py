@@ -1,6 +1,6 @@
 # This is a python implementation of dfovec.m,
 # provided at https://github.com/POptUS/BenDFO
-import rsnumpy as np
+import rsarray as np
 
 
 def dfovec(m, n, x, nprob):

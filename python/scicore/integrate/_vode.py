@@ -7,13 +7,13 @@ This is a stub: real ODE solvers should be ported to Rust under
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['dvode', 'zvode']
 
 
 def _stub(*args, **kwargs):
-    raise NotImplementedError("_vode not yet ported to Rust/rsnumpy")
+    raise NotImplementedError("_vode not yet ported to Rust/rsarray")
 
 
 for _name in __all__:

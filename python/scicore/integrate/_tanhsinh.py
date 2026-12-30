@@ -1,5 +1,5 @@
 import math
-import rsnumpy as np
+import rsarray as np
 from scicore import special
 import scicore._lib._elementwise_iterative_method as eim
 from scicore._lib._util import _RichResult
@@ -199,7 +199,7 @@ def tanhsinh(f, a, b, *, args=(), kwargs=None, log=False, maxlevel=None, minleve
     --------
     Evaluate the Gaussian integral:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.integrate import tanhsinh
     >>> def f(x):
     ...     return np.exp(-x**2)
@@ -1126,7 +1126,7 @@ def nsum(f, a, b, *, step=1, args=(), kwargs=None,
     --------
     Compute the infinite sum of the reciprocals of squared integers.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.integrate import nsum
     >>> res = nsum(lambda k: 1/k**2, 1, np.inf)
     >>> ref = np.pi**2/6  # true value

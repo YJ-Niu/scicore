@@ -4,7 +4,7 @@ from __future__ import annotations
 from builtins import bool as py_bool
 from typing import Any, cast
 
-import rsnumpy as np
+import rsarray as np
 
 from .._internal import get_xp
 from ..common import _aliases, _helpers
@@ -84,7 +84,7 @@ def asarray(
     """
     _helpers._check_device(np, device)
 
-    # rsnumpy does not support the 'copy' keyword; ignore it
+    # rsarray does not support the 'copy' keyword; ignore it
     return np.array(obj, dtype=dtype, **kwargs)
 
 

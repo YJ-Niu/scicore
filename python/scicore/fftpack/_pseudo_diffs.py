@@ -10,7 +10,7 @@ __all__ = ['diff',
 
 import threading
 
-from rsnumpy import pi, asarray, sin, cos, sinh, cosh, tanh, iscomplexobj
+from rsarray import pi, asarray, sin, cos, sinh, cosh, tanh, iscomplexobj
 from . import convolve
 
 from scicore.fft._duccfft.helper import _datacopied

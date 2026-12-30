@@ -1,6 +1,6 @@
 """ Testing data types for ndimage calls
 """
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import assert_array_almost_equal
 import pytest

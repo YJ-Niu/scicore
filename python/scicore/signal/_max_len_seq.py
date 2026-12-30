@@ -3,7 +3,7 @@
 
 """Tools for MLS generation"""
 
-import rsnumpy as np
+import rsarray as np
 
 from ._max_len_seq_inner import _max_len_seq_inner
 
@@ -72,9 +72,9 @@ def max_len_seq(nbits, state=None, length=None, taps=None):
 
     MLS has a white spectrum (except for DC):
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
-    >>> from rsnumpy.fft import fft, ifft, fftshift, fftfreq
+    >>> from rsarray.fft import fft, ifft, fftshift, fftfreq
     >>> seq = max_len_seq(6)[0]*2-1  # +1 and -1
     >>> spec = fft(seq)
     >>> N = len(seq)

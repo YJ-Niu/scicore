@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy import abs, sum, sin, cos, pi, exp, arange, prod, sqrt
+import rsarray as np
+from rsarray import abs, sum, sin, cos, pi, exp, arange, prod, sqrt
 from .go_benchmark import Benchmark
 
 

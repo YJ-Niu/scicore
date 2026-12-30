@@ -11,7 +11,7 @@ with ``trans_a``/``trans_b`` meaning ``0`` = no transpose, ``1`` = transpose,
 
 Argument conversion -- forcing Fortran order and the right dtype, which
 ``blas_helpers.hpp`` did with ``NPY_ARRAY_F_CONTIGUOUS`` -- is kept in Python
-because it needs rsnumpy.  The arithmetic then runs in Rust; see
+because it needs rsarray.  The arithmetic then runs in Rust; see
 the unified Rust extension.
 
 Only a subset of the 149 routines in ``cython_blas_signatures.txt`` is provided
@@ -20,17 +20,17 @@ so far.  Everything else raises the same ``ValueError`` that
 predictably rather than silently.
 """
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import linalg as _rust_linalg
 gemm_f32 = _rust_linalg.gemm_f32
 gemm_f64 = _rust_linalg.gemm_f64
 
-# NOTE: rsnumpy stores *every* numeric array as float64 internally, so a
+# NOTE: rsarray stores *every* numeric array as float64 internally, so a
 # `dtype=float32` array still reports a `<f8` buffer.  There is therefore no
 # single-precision data to feed `sgemm` with, and there is likewise no way to
 # reach a complex buffer (`__array_interface__` rejects complex arrays).  Until
-# rsnumpy grows those storage types this module can offer only the
+# rsarray grows those storage types this module can offer only the
 # double-precision real kernel.
 __all__ = ['dgemm']
 
@@ -50,7 +50,7 @@ def _prepare(value, dtype, ndim, name):
 
 
 def _as_result(buffer, shape, dtype):
-    """Wrap raw little-endian bytes back into an rsnumpy array."""
+    """Wrap raw little-endian bytes back into an rsarray array."""
     return np.ascontiguousarray(np.frombuffer(buffer, dtype=dtype).reshape(shape))
 
 

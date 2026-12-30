@@ -1,10 +1,10 @@
 import os
-import rsnumpy as np
+import rsarray as np
 import tempfile
 
 import pytest
 from pytest import raises as assert_raises
-from rsnumpy.testing import assert_equal, assert_
+from rsarray.testing import assert_equal, assert_
 
 from scicore.sparse import (sparray, save_npz, load_npz,
                           csc_matrix, csr_matrix, bsr_matrix, dia_matrix,

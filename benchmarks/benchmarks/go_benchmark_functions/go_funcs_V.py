@@ -1,4 +1,4 @@
-from rsnumpy import sum, cos, sin, log
+from rsarray import sum, cos, sin, log
 from .go_benchmark import Benchmark
 
 

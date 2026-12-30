@@ -1,7 +1,7 @@
 from scicore import fft
-import rsnumpy as np
+import rsarray as np
 import pytest
-from rsnumpy.testing import assert_allclose
+from rsarray.testing import assert_allclose
 import multiprocessing
 import os
 

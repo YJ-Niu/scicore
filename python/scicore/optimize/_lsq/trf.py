@@ -80,7 +80,7 @@ approach (sometimes called "indefinite dogleg"), where the problem is solved
 in a subspace spanned by the gradient and the approximate Gauss-Newton step
 found by ``scipy.sparse.linalg.lsmr``. A 2-D trust-region problem is
 reformulated as a 4th order algebraic equation and solved very accurately by
-``rsnumpy.roots``. The subspace approach allows to solve very large problems
+``rsarray.roots``. The subspace approach allows to solve very large problems
 (up to couple of millions of residuals on a regular PC), provided the Jacobian
 matrix is sufficiently sparse.
 
@@ -93,8 +93,8 @@ References
 .. [JJMore] More, J. J., "The Levenberg-Marquardt Algorithm: Implementation
     and Theory," Numerical Analysis, ed. G. A. Watson, Lecture
 """
-import rsnumpy as np
-from rsnumpy.linalg import norm
+import rsarray as np
+from rsarray.linalg import norm
 from scicore.linalg import svd, qr
 from scicore.sparse.linalg import lsmr
 from scicore.optimize._optimize import OptimizeResult

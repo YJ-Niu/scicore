@@ -1,5 +1,5 @@
 import threading
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import (array_namespace, xp_capabilities, xp_size,
                                    xp_device,
@@ -424,7 +424,7 @@ def mannwhitneyu(x, y, use_continuity=True, alternative="two-sided",
     Here, the :math:`U` statistic used is less than the mean, so we reduce
     the distance by adding 0.5 in the numerator.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import norm
     >>> U = min(U1, U2)
     >>> N = nx + ny

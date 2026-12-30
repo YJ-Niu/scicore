@@ -5,7 +5,7 @@
 #              and Jake Vanderplas, August 2012
 
 import warnings
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._util import _apply_over_batch, _deprecate_dtypes, HAS_ILP64
 from .lapack import (
     get_lapack_funcs, _normalize_lapack_dtype, _normalize_lapack_dtype1,
@@ -132,7 +132,7 @@ def solve(a, b, lower=False, overwrite_a=False,
     If the input b matrix is a 1-D array with N elements, when supplied
     together with an NxN input a, it is assumed as a valid column vector
     despite the apparent size mismatch. This is compatible with the
-    rsnumpy.dot() behavior and the returned result is still 1-D array.
+    rsarray.dot() behavior and the returned result is still 1-D array.
 
     The general, symmetric, Hermitian and positive definite solutions are
     obtained via calling ?GETRF/?GETRS, ?SYSV, ?HESV, and ?POTRF/?POTRS routines of
@@ -147,7 +147,7 @@ def solve(a, b, lower=False, overwrite_a=False,
     --------
     Given `a` and `b`, solve for `x`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([[3, 2, 0], [1, -1, 0], [0, 5, 1]])
     >>> b = np.array([2, 4, -1])
     >>> from scicore.linalg import solve
@@ -342,7 +342,7 @@ def solve_triangular(a, b, trans=0, lower=False, unit_diagonal=False,
              [1  0  1  0]       [4]
              [1  1  1  1]       [2]
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import solve_triangular
     >>> a = np.array([[3, 0, 0, 0], [2, 1, 0, 0], [1, 0, 1, 0], [1, 1, 1, 1]])
     >>> b = np.array([4, 2, 4, 2])
@@ -462,7 +462,7 @@ def solve_banded(l_and_u, ab, b, overwrite_ab=False, overwrite_b=False,
              [5  4  3  2  1]
              [1  1  1  1  *]
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import solve_banded
     >>> ab = np.array([[0,  0, -1, -1, -1],
     ...                [0,  2,  2,  2,  2],
@@ -615,7 +615,7 @@ def solveh_banded(ab, b, overwrite_ab=False, overwrite_b=False, lower=False,
             [ 0  0 -1  2  8  2]       [3]
             [ 0  0  0 -1  2  9]       [3]
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import solveh_banded
 
     ``ab`` contains the main diagonal and the nonzero diagonals below the
@@ -739,7 +739,7 @@ def solve_toeplitz(c_or_cr, b, check_finite=True):
     To specify the Toeplitz matrix, only the first column and the first
     row are needed.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> c = np.array([1, 3, 6, 10])    # First column of T
     >>> r = np.array([1, -1, -2, -3])  # First row of T
     >>> b = np.array([1, 2, 2, 5])
@@ -872,7 +872,7 @@ def solve_circulant(c, b, singular='raise', tol=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import solve_circulant, solve, circulant, lstsq
 
     >>> c = np.array([2, 2, 4])
@@ -1067,7 +1067,7 @@ def inv(a, overwrite_a=False, check_finite=True, *, assume_a=None, lower=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> a = np.array([[1., 2.], [3., 4.]])
     >>> linalg.inv(a)
@@ -1188,7 +1188,7 @@ def det(a, overwrite_a=False, check_finite=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> a = np.array([[1,2,3], [4,5,6], [7,8,9]])  # A singular matrix
     >>> linalg.det(a)
@@ -1334,7 +1334,7 @@ def lstsq(a, b, cond=None, overwrite_a=False, overwrite_b=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import lstsq
     >>> import matplotlib.pyplot as plt
 
@@ -1574,7 +1574,7 @@ def pinv(a, *, atol=None, rtol=None, return_rank=False, check_finite=True):
     As an example, we can calculate the Moore-Penrose pseudoinverse of a
     random non-square matrix and verify it satisfies the four conditions.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> rng = np.random.default_rng()
     >>> A = rng.standard_normal((9, 6))
@@ -1680,7 +1680,7 @@ def pinvh(a, atol=None, rtol=None, lower=True, return_rank=False,
 
     For a more detailed example see `pinv`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import pinvh
     >>> rng = np.random.default_rng()
     >>> a = rng.standard_normal((9, 6))
@@ -1805,7 +1805,7 @@ def matrix_balance(A, permute=True, scale=True, separate=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import linalg
     >>> x = np.array([[1,2,0], [9,1,0.01], [1,2,10*np.pi]])
 
@@ -1923,7 +1923,7 @@ def _validate_args_for_toeplitz_ops(c_or_cr, b, check_finite, keep_b_shape,
     b: array
         (M,), (M, 1) or (M, K) dimensional array, post validation,
         corresponding to ``b``.
-    dtype: rsnumpy datatype
+    dtype: rsarray datatype
         ``dtype`` stores the datatype of ``r``, ``c`` and ``b``. If any of
         ``r``, ``c`` or ``b`` are complex, ``dtype`` is ``np.complex128``,
         otherwise, it is ``np.float``.
@@ -2057,7 +2057,7 @@ def matmul_toeplitz(c_or_cr, x, check_finite=False, workers=None):
     To specify the Toeplitz matrix, only the first column and the first
     row are needed.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> c = np.array([1, 3, 6, 10])    # First column of T
     >>> r = np.array([1, -1, -2, -3])  # First row of T
     >>> x = np.array([[1, 10], [2, 11], [2, 11], [5, 19]])

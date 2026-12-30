@@ -1,6 +1,6 @@
 import csv
 
-import rsnumpy as np
+import rsarray as np
 
 
 def parse_txt_data(filename):

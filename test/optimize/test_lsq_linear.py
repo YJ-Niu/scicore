@@ -2,9 +2,9 @@ import warnings
 
 import pytest
 
-import rsnumpy as np
-from rsnumpy.linalg import lstsq
-from rsnumpy.testing import assert_allclose, assert_equal, assert_
+import rsarray as np
+from rsarray.linalg import lstsq
+from rsarray.testing import assert_allclose, assert_equal, assert_
 
 from scicore.sparse import random_array, coo_array
 from scicore.sparse.linalg import aslinearoperator

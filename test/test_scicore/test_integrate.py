@@ -2,7 +2,7 @@
 import math
 
 import pytest
-import rsnumpy as np
+import rsarray as np
 
 import scicore.integrate as sint
 

@@ -1,6 +1,6 @@
 """Python compatibility layer for Rust connected-component labeling."""
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import ndimage as _rust_ndimage
 

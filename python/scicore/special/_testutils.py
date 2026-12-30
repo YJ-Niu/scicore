@@ -3,8 +3,8 @@ import functools
 import operator
 from scicore._external.packaging_version import version
 
-import rsnumpy as np
-from rsnumpy.testing import assert_
+import rsarray as np
+from rsarray.testing import assert_
 import pytest
 
 import scicore.special as sc
@@ -93,7 +93,7 @@ class FuncData:
     ----------
     func : function
         Function to test
-    data : rsnumpy array
+    data : rsarray array
         columnar data to use for testing
     param_columns : int or tuple of ints
         Columns indices in which the parameters to `func` lie.

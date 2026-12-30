@@ -1,8 +1,8 @@
 import pytest
 
-import rsnumpy as np
-import rsnumpy.ma as ma
-from rsnumpy.testing import (assert_equal, assert_almost_equal, assert_,
+import rsarray as np
+import rsarray.ma as ma
+from rsarray.testing import (assert_equal, assert_almost_equal, assert_,
                            assert_allclose)
 from scicore import stats
 

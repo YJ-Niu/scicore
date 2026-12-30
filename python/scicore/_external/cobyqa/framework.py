@@ -1,6 +1,6 @@
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 from scicore.optimize import lsq_linear
 
 from .models import Models, Quadratic

@@ -4,11 +4,11 @@ import math
 import itertools
 import warnings
 
-import rsnumpy as np
-from rsnumpy import (arange, array, dot, zeros, identity, conjugate, transpose,
+import rsarray as np
+from rsarray import (arange, array, dot, zeros, identity, conjugate, transpose,
                    float32)
 
-from rsnumpy.testing import (assert_equal, assert_almost_equal, assert_,
+from rsarray.testing import (assert_equal, assert_almost_equal, assert_,
                            assert_array_almost_equal, assert_allclose,
                            assert_array_equal)
 import pytest
@@ -2335,7 +2335,7 @@ class TestLstsq:
         assert rank == n
 
         if driver != "gelsy":
-            assert resid.ndim == 0   # it's rsnumpy scalar, in fact
+            assert resid.ndim == 0   # it's rsarray scalar, in fact
 
             delta = b - a @ x
             manual_residuals = np.sum(delta * delta.conj(), axis=0)
@@ -2710,13 +2710,13 @@ class TestVectorNorms:
             assert_allclose(norm(x, 2), np.sqrt(14), rtol=tol)
 
     def test_overflow(self):
-        # unlike rsnumpy's norm, this one is
+        # unlike rsarray's norm, this one is
         # safer on overflow
         a = array([1e20], dtype=float32)
         assert_almost_equal(norm(a), a)
 
     def test_stable(self):
-        # more stable than rsnumpy's norm
+        # more stable than rsarray's norm
         a = array([1e4] + [1]*10000, dtype=float32)
         try:
             # snrm in double precision; we obtain the same as for float64

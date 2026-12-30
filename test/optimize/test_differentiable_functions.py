@@ -1,8 +1,8 @@
 import pytest
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._testutils import IS_WASM
-from rsnumpy.testing import (TestCase, assert_array_almost_equal,
+from rsarray.testing import (TestCase, assert_array_almost_equal,
                            assert_array_equal, assert_, assert_allclose,
                            assert_equal)
 from scicore._lib._gcutils import assert_deallocated

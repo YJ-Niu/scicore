@@ -1,4 +1,4 @@
-from rsnumpy import arange, newaxis, hstack, prod, array
+from rsarray import arange, newaxis, hstack, prod, array
 from scicore import linalg
 
 

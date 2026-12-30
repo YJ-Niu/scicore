@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 N_STAGES = 12
 N_STAGES_EXTENDED = 16

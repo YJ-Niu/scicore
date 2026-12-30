@@ -28,7 +28,7 @@
 # NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-import rsnumpy as np
+import rsarray as np
 from . import _ni_support
 from . import _ni_label
 from . import _nd_image
@@ -128,7 +128,7 @@ def label(input, structure=None, output=None):
     (cross-shaped) structuring element:
 
     >>> from scicore.ndimage import label, generate_binary_structure
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([[0,0,1,1,0,0],
     ...               [0,0,0,1,0,0],
     ...               [1,1,0,0,1,0],
@@ -269,7 +269,7 @@ def find_objects(input, max_label=0):
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.zeros((6,6), dtype=int)
     >>> a[2:4, 2:4] = 1
     >>> a[4, 4] = 1
@@ -335,12 +335,12 @@ def value_indices(arr, *, ignore_value=None):
     See Also
     --------
     label, maximum, median, minimum_position, extrema, sum, mean, variance,
-    standard_deviation, rsnumpy.where, rsnumpy.unique
+    standard_deviation, rsarray.where, rsarray.unique
 
     Notes
     -----
     For a small array with few distinct values, one might use
-    `rsnumpy.unique()` to find all possible values, and ``(arr == val)`` to
+    `rsarray.unique()` to find all possible values, and ``(arr == val)`` to
     locate each value within that array. However, for large arrays,
     with many distinct values, this can become extremely inefficient,
     as locating each value would require a new search through the entire
@@ -367,7 +367,7 @@ def value_indices(arr, *, ignore_value=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import ndimage
     >>> a = np.zeros((6, 6), dtype=int)
     >>> a[2:4, 2:4] = 1
@@ -411,7 +411,7 @@ def value_indices(arr, *, ignore_value=None):
 
     """
     # Cope with ignore_value being None, without too much extra complexity
-    # in the C code. If not None, the value is passed in as a rsnumpy array
+    # in the C code. If not None, the value is passed in as a rsarray array
     # with the same dtype as arr.
     arr = np.asarray(arr)
     ignore_value_arr = np.zeros((1,), dtype=arr.dtype)
@@ -463,7 +463,7 @@ def labeled_comprehension(input, labels, index, func, out_dtype, default,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([[1, 2, 0, 0],
     ...               [5, 3, 0, 4],
     ...               [0, 0, 0, 7],
@@ -788,7 +788,7 @@ def mean(input, labels=None, index=None):
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.arange(25).reshape((5,5))
     >>> labels = np.zeros_like(a)
     >>> labels[3:5,3:5] = 1
@@ -838,7 +838,7 @@ def variance(input, labels=None, index=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([[1, 2, 0, 0],
     ...               [5, 3, 0, 4],
     ...               [0, 0, 0, 7],
@@ -891,7 +891,7 @@ def standard_deviation(input, labels=None, index=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([[1, 2, 0, 0],
     ...               [5, 3, 0, 4],
     ...               [0, 0, 0, 7],
@@ -1075,7 +1075,7 @@ def minimum(input, labels=None, index=None):
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([[1, 2, 0, 0],
     ...               [5, 3, 0, 4],
     ...               [0, 0, 0, 7],
@@ -1137,7 +1137,7 @@ def maximum(input, labels=None, index=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.arange(16).reshape((4,4))
     >>> a
     array([[ 0,  1,  2,  3],
@@ -1217,7 +1217,7 @@ def median(input, labels=None, index=None):
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([[1, 2, 0, 1],
     ...               [5, 3, 0, 4],
     ...               [0, 0, 0, 7],
@@ -1279,7 +1279,7 @@ def minimum_position(input, labels=None, index=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([[10, 20, 30],
     ...               [40, 80, 100],
     ...               [1, 100, 200]])
@@ -1363,7 +1363,7 @@ def maximum_position(input, labels=None, index=None):
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([[1, 2, 0, 0],
     ...               [5, 3, 0, 4],
     ...               [0, 0, 0, 7],
@@ -1433,7 +1433,7 @@ def extrema(input, labels=None, index=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([[1, 2, 0, 0],
     ...               [5, 3, 0, 4],
     ...               [0, 0, 0, 7],
@@ -1506,7 +1506,7 @@ def center_of_mass(input, labels=None, index=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array(([0,0,0,0],
     ...               [0,1,1,0],
     ...               [0,1,1,0],
@@ -1545,7 +1545,7 @@ def center_of_mass(input, labels=None, index=None):
     """
     input = np.asarray(input)
     normalizer = sum_labels(input, labels, index)
-    # rsnumpy has no subscriptable ogrid; build the open-coordinate grids
+    # rsarray has no subscriptable ogrid; build the open-coordinate grids
     # manually (axis ``ax`` varies along dimension ``ax`` only).
     grids = []
     for ax in range(input.ndim):
@@ -1594,7 +1594,7 @@ def histogram(input, min, max, bins, labels=None, index=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([[ 0.    ,  0.2146,  0.5962,  0.    ],
     ...               [ 0.    ,  0.7778,  0.    ,  0.    ],
     ...               [ 0.    ,  0.    ,  0.    ,  0.    ],
@@ -1657,7 +1657,7 @@ def watershed_ift(input, markers, structure=None, output=None):
 
     """
     input = np.asarray(input)
-    # rsnumpy dtype.type is the generic Python class, so check by
+    # rsarray dtype.type is the generic Python class, so check by
     # subdtype + itemsize instead of identity against np.uint8/16
     if not (np.issubdtype(input.dtype, np.unsignedinteger)
             and input.dtype.itemsize in (1, 2)):

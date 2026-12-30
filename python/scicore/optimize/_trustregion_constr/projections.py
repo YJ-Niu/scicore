@@ -10,7 +10,7 @@ try:
 except ImportError:
     import warnings
     sksparse_available = False
-import rsnumpy as np
+import rsarray as np
 from warnings import warn, catch_warnings
 
 __all__ = [

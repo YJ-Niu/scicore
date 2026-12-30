@@ -4,8 +4,8 @@
 
 import cmath
 import numbers
-import rsnumpy as np
-from rsnumpy import pi, arange
+import rsarray as np
+from rsarray import pi, arange
 from scicore.fft import fft, ifft, next_fast_len
 
 __all__ = ['czt', 'zoom_fft', 'CZT', 'ZoomFFT', 'czt_points']
@@ -56,7 +56,7 @@ def czt_points(m, w=None, a=1+0j):
     --------
     Plot the points of a 16-point FFT:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import czt_points
     >>> points = czt_points(16)
     >>> import matplotlib.pyplot as plt
@@ -164,7 +164,7 @@ class CZT:
     Compute multiple prime-length FFTs:
 
     >>> from scicore.signal import CZT
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.random.rand(7)
     >>> b = np.random.rand(7)
     >>> c = np.random.rand(7)
@@ -325,7 +325,7 @@ class ZoomFFT(CZT):
     --------
     To plot the transform results use something like the following:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import ZoomFFT
     >>> t = np.linspace(0, 1, 1021)
     >>> x = np.cos(2*np.pi*15*t) + np.sin(2*np.pi*17*t)
@@ -429,7 +429,7 @@ def czt(x, m=None, w=None, a=1+0j, *, axis=-1):
     --------
     Generate a sinusoid:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> f1, f2, fs = 8, 10, 200  # Hz
     >>> t = np.linspace(0, 1, fs, endpoint=False)
     >>> x = np.sin(2*np.pi*t*f2)
@@ -545,7 +545,7 @@ def zoom_fft(x, fn, m=None, *, fs=2, endpoint=False, axis=-1):
     --------
     To plot the transform results use something like the following:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import zoom_fft
     >>> t = np.linspace(0, 1, 1021)
     >>> x = np.cos(2*np.pi*15*t) + np.sin(2*np.pi*17*t)

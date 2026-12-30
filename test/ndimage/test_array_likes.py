@@ -1,9 +1,9 @@
 """
 Smoke test "array_like" inputs.
 
-All cases here are rsnumpy-only: a list's namespace is `rsnumpy`.
+All cases here are rsarray-only: a list's namespace is `rsarray`.
 """
-import rsnumpy as np
+import rsarray as np
 from scicore import ndimage
 from scicore._lib._array_api import xp_assert_close
 

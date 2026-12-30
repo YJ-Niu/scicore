@@ -1,7 +1,7 @@
 import pytest
-import rsnumpy as np
-from rsnumpy import arange, array, eye, copy, sqrt
-from rsnumpy.testing import (assert_equal, assert_array_equal,
+import rsarray as np
+from rsarray import arange, array, eye, copy, sqrt
+from rsarray.testing import (assert_equal, assert_array_equal,
                            assert_array_almost_equal, assert_allclose)
 from pytest import raises as assert_raises
 
@@ -12,7 +12,7 @@ from scicore.linalg import (toeplitz, hankel, circulant, hadamard, leslie, dft,
                           helmert, hilbert, invhilbert, pascal, invpascal,
                           fiedler, fiedler_companion, eigvals,
                           convolution_matrix)
-from rsnumpy.linalg import cond
+from rsarray.linalg import cond
 from scicore._external import array_api_extra as xpx
 from scicore._lib._array_api import (make_xp_test_case, xp_assert_equal, xp_size,
                                    make_xp_pytest_param,
@@ -556,7 +556,7 @@ def test_fiedler_companion():
 
 class TestConvolutionMatrix:
     """
-    Test convolution_matrix vs. rsnumpy.convolve for various parameters.
+    Test convolution_matrix vs. rsarray.convolve for various parameters.
     """
 
     def create_vector(self, n, cpx):

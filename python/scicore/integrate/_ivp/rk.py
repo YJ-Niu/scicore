@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import xp_capabilities
 from .base import OdeSolver, DenseOutput
 from .common import (validate_max_step, validate_tol, select_initial_step,
@@ -282,7 +282,7 @@ class RK23(RungeKutta):
     This example demonstrates how to compute one period of a periodic
     orbit in a two-dimensional dynamical system.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore.integrate as itg
     >>> import matplotlib.pylab as plt
 
@@ -465,7 +465,7 @@ class RK45(RungeKutta):
     This example demonstrates how to compute one period of a periodic
     orbit in a two-dimensional dynamical system.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore.integrate as itg
     >>> import matplotlib.pylab as plt
 
@@ -662,7 +662,7 @@ class DOP853(RungeKutta):
     <https://en.wikipedia.org/wiki/Orbit_modeling#Cowell's_method>`_
     for orbit simulations.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore.integrate as itg
     >>> import matplotlib.pyplot as plt
 

@@ -4,16 +4,16 @@ Tests for the stats.mstats module (support for masked arrays)
 import warnings
 import platform
 
-import rsnumpy as np
-from rsnumpy import nan
-import rsnumpy.ma as ma
-from rsnumpy.ma import masked, nomask
+import rsarray as np
+from rsarray import nan
+import rsarray.ma as ma
+from rsarray.ma import masked, nomask
 
 from scicore import stats
 from .common_tests import check_named_results
 import pytest
 from pytest import raises as assert_raises
-from rsnumpy.ma.testutils import (assert_equal, assert_almost_equal,
+from rsarray.ma.testutils import (assert_equal, assert_almost_equal,
                                 assert_array_almost_equal,
                                 assert_array_almost_equal_nulp, assert_,
                                 assert_allclose, assert_array_equal)
@@ -1644,7 +1644,7 @@ class TestCompareWithStats:
         return [1000, 100, 10, 5]
 
     def generate_xy_sample(self, n):
-        # This routine generates rsnumpy arrays and corresponding masked arrays
+        # This routine generates rsarray arrays and corresponding masked arrays
         # with the same data, but additional masked values
         rng = np.random.RandomState(1234567)
         x = rng.randn(n)

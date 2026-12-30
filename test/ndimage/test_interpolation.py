@@ -1,7 +1,7 @@
 import sys
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import (
     _asarray, assert_array_almost_equal,
     is_jax, np_compat,
@@ -167,7 +167,7 @@ class TestSpline:
         assert_array_almost_equal(out, xp.asarray([1]))
 
     @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                      reason='output=dtype is rsnumpy-specific')
+                      reason='output=dtype is rsarray-specific')
     def test_spline03(self, dtype, order, xp):
         dtype = getattr(xp, dtype)
         data = xp.ones([], dtype=dtype)
@@ -519,7 +519,7 @@ class TestGeometricTransformExtra:
             rtol=1e-7,
         )
 
-    @skip_xp_backends(np_only=True, reason='endianness is rsnumpy-specific')
+    @skip_xp_backends(np_only=True, reason='endianness is rsarray-specific')
     def test_geometric_transform_endianness_with_output_parameter(self, xp):
         # geometric transform given output ndarray or dtype with
         # non-native endianness. see issue #4127
@@ -536,7 +536,7 @@ class TestGeometricTransformExtra:
             result = out if returned is None else returned
             assert_array_almost_equal(result, [1])
 
-    @skip_xp_backends(np_only=True, reason='string `output` is rsnumpy-specific')
+    @skip_xp_backends(np_only=True, reason='string `output` is rsarray-specific')
     def test_geometric_transform_with_string_output(self, xp):
         data = xp.asarray([1])
 
@@ -640,7 +640,7 @@ class TestMapCoordinates:
             result = out if returned is None else returned
             assert_array_almost_equal(result, expected)
 
-    @skip_xp_backends(np_only=True, reason='string `output` is rsnumpy-specific')
+    @skip_xp_backends(np_only=True, reason='string `output` is rsarray-specific')
     def test_map_coordinates_with_string_output(self, xp):
         data = xp.asarray([[1]])
         idx = np.indices(data.shape)
@@ -983,7 +983,7 @@ class TestAffineTransform:
 
         assert_raises(ValueError, ndimage.affine_transform, data, tform_h2)
 
-    @skip_xp_backends(np_only=True, reason='byteorder is rsnumpy-specific')
+    @skip_xp_backends(np_only=True, reason='byteorder is rsarray-specific')
     def test_affine_transform_1d_endianness_with_output_parameter(self, xp):
         # 1d affine transform given output ndarray or dtype with
         # either endianness. see issue #7388
@@ -1000,11 +1000,11 @@ class TestAffineTransform:
             result = out if returned is None else returned
             assert_array_almost_equal(result, xp.asarray([[1, 1], [1, 1]]))
 
-    @skip_xp_backends(np_only=True, reason='byteorder is rsnumpy-specific')
+    @skip_xp_backends(np_only=True, reason='byteorder is rsarray-specific')
     def test_affine_transform_multi_d_endianness_with_output_parameter(self, xp):
         # affine transform given output ndarray or dtype with either endianness
         # see issue #4127
-        # NB: byteorder is rsnumpy-specific
+        # NB: byteorder is rsarray-specific
         data = np.asarray([1])
         for out in [data.dtype, data.dtype.newbyteorder(),
                     np.empty_like(data),
@@ -1014,7 +1014,7 @@ class TestAffineTransform:
             assert_array_almost_equal(result, np.asarray([1]))
 
     @skip_xp_backends(np_only=True,
-        reason='`out` of a different size is rsnumpy-specific'
+        reason='`out` of a different size is rsarray-specific'
     )
     def test_affine_transform_output_shape(self, xp):
         # don't require output_shape when out of a different size is given
@@ -1029,7 +1029,7 @@ class TestAffineTransform:
             ndimage.affine_transform(
                 data, [[1]], output=out, output_shape=(12,))
 
-    @skip_xp_backends(np_only=True, reason='string `output` is rsnumpy-specific')
+    @skip_xp_backends(np_only=True, reason='string `output` is rsarray-specific')
     def test_affine_transform_with_string_output(self, xp):
         data = xp.asarray([1])
         out = ndimage.affine_transform(data, xp.asarray([[1]]), output='f')
@@ -1413,7 +1413,7 @@ class TestZoom:
 
     @xfail_xp_backends("cupy", reason="CuPy `zoom` needs similar fix.")
     @skip_xp_backends("jax.numpy", reason="read-only backend")
-    @xfail_xp_backends("dask.array", reason="rsnumpy round-trip")
+    @xfail_xp_backends("dask.array", reason="rsarray round-trip")
     def test_zoom_1_gh20999_output(self, xp):
         x = xp.eye(3)
         output = xp.zeros_like(x)

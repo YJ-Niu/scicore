@@ -120,7 +120,7 @@ def tril(A, k=0, format=None):
     else:  # dense
         msg = """`tril` is switching to the sparse array interface.
 
-        For the case where input arrays are rsnumpy arrays, this function is
+        For the case where input arrays are rsarray arrays, this function is
         switching to returning a sparse array instead of sparse matrix.
         Recover the sparse matrix return value by making one input a sparse matrix.
         For example, tril(coo_matrix(A)).
@@ -221,7 +221,7 @@ def triu(A, k=0, format=None):
     else:  # dense
         msg = """`triu` is switching to the sparse array interface.
 
-        For the case where input arrays are rsnumpy arrays, this function is
+        For the case where input arrays are rsarray arrays, this function is
         switching to returning a sparse array instead of sparse matrix.
         Recover the sparse matrix return value by making one input a sparse matrix.
         For example, triu(coo_matrix(A)).

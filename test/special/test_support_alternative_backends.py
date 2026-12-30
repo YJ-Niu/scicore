@@ -12,7 +12,7 @@ from scicore._lib._array_api_no_0d import xp_assert_close
 from scicore._lib._array_api import (is_cupy, is_dask, is_jax, is_torch,
                                    make_xp_pytest_param, make_xp_test_case,
                                    get_native_namespace_name)
-from scicore._external.array_api_compat import rsnumpy as np
+from scicore._external.array_api_compat import rsarray as np
 import scicore._external.array_api_extra as xpx
 
 
@@ -340,7 +340,7 @@ def test_support_alternative_backends_hypothesis(xp, func, nfo, data):
     _tuple_aware_xp_assert_close(res, _tuple_aware_to_xp(ref, xp), atol=atol)
 
 
-@pytest.mark.filterwarnings("ignore:rsnumpy.core is deprecated:DeprecationWarning")
+@pytest.mark.filterwarnings("ignore:rsarray.core is deprecated:DeprecationWarning")
 @pytest.mark.parametrize("func", [nfo.wrapper for nfo in _special_funcs])
 def test_pickle(func):
     roundtrip = pickle.loads(pickle.dumps(func))
@@ -367,7 +367,7 @@ def test_doc(func):
 
 @pytest.mark.parametrize('nfo', _special_funcs)
 def test_ufunc_kwargs(nfo):
-    """Test that rsnumpy-specific out= and dtype= keyword arguments
+    """Test that rsarray-specific out= and dtype= keyword arguments
     of ufuncs still work when SCIPY_ARRAY_API is set.
     """
     int_only = nfo.int_only

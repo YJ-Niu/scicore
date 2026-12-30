@@ -1,7 +1,7 @@
 import sys
 
-import rsnumpy as np
-from rsnumpy import inf
+import rsarray as np
+from rsarray import inf
 
 from scicore._external import array_api_extra as xpx
 from scicore import special

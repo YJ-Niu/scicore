@@ -1,7 +1,7 @@
 from functools import cached_property
 from types import GenericAlias
 
-import rsnumpy as np
+import rsarray as np
 from scicore import linalg
 from scicore.stats import _multivariate
 
@@ -36,7 +36,7 @@ class Covariance:
     representing a covariance matrix:
 
     >>> from scicore import stats
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> d = [1, 2, 3]
     >>> A = np.diag(d)  # a diagonal covariance matrix
     >>> x = [4, -2, 5]  # a point of interest
@@ -106,7 +106,7 @@ class Covariance:
         Prepare a symmetric positive definite covariance matrix ``A`` and a
         data point ``x``.
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> rng = np.random.default_rng()
         >>> n = 5
@@ -175,7 +175,7 @@ class Covariance:
         data point ``x``. (If the precision matrix is not already available,
         consider the other factory methods of the `Covariance` class.)
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> rng = np.random.default_rng()
         >>> n = 5
@@ -236,7 +236,7 @@ class Covariance:
         Prepare a symmetric positive definite covariance matrix ``A`` and a
         data point ``x``.
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> rng = np.random.default_rng()
         >>> n = 5
@@ -276,7 +276,7 @@ class Covariance:
         eigendecomposition : sequence
             A sequence (nominally a tuple) containing the eigenvalue and
             eigenvector arrays as computed by `scipy.linalg.eigh` or
-            `rsnumpy.linalg.eigh`.
+            `rsarray.linalg.eigh`.
 
         Returns
         -------
@@ -309,7 +309,7 @@ class Covariance:
         Prepare a symmetric positive definite covariance matrix ``A`` and a
         data point ``x``.
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> rng = np.random.default_rng()
         >>> n = 5
@@ -371,7 +371,7 @@ class Covariance:
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> rng = np.random.default_rng()
         >>> n = 3
@@ -424,7 +424,7 @@ class Covariance:
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> rng = np.random.default_rng(1638083107694713882823079058616272161)
         >>> n = 3

@@ -900,7 +900,7 @@ All functions
 # Author: Pearu Peterson, March 2002
 #
 
-import rsnumpy as np
+import rsarray as np
 from .blas import (
     _get_funcs, _memoize_get_funcs,
     find_best_blas_type as find_best_lapack_type   # to appease the name test
@@ -993,7 +993,7 @@ def get_lapack_funcs(names, arrays=(), dtype=None, ilp64="preferred"):
     norm of an array. We pass our array in order to get the correct 'lange'
     flavor.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore.linalg as LA
     >>> rng = np.random.default_rng()
 
@@ -1115,9 +1115,9 @@ def _check_work_float(value, dtype, int_dtype):
     return value
 
 
-# The rsnumpy facilities for type-casting checks are too slow for small sized
+# The rsarray facilities for type-casting checks are too slow for small sized
 # arrays and eat away the time budget for the checkups. Here we set a
-# precomputed dict container of the rsnumpy.can_cast() table.
+# precomputed dict container of the rsarray.can_cast() table.
 
 # It can be used to determine quickly what a dtype can be cast to LAPACK
 # compatible types, i.e., 'float32, float64, complex64, complex128'.

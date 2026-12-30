@@ -2,8 +2,8 @@ from os.path import join, dirname
 from collections.abc import Callable
 from threading import Lock
 
-import rsnumpy as np
-from rsnumpy.testing import (
+import rsarray as np
+from rsarray.testing import (
     assert_array_almost_equal, assert_equal, assert_allclose)
 import pytest
 from pytest import raises as assert_raises

@@ -1,6 +1,6 @@
 # Regressions tests on result types of some signal functions
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore.signal import (decimate,
                           lfilter_zi,

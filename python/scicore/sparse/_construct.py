@@ -10,7 +10,7 @@ __all__ = ['kron', 'kronsum', 'hstack', 'vstack', 'block_diag',
 
 import numbers
 import math
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._util import check_random_state, rng_integers, _transition_to_rng
 from ._sputils import upcast, get_index_dtype, isscalarlike, isintlike
@@ -219,7 +219,7 @@ def matrix_transpose(A):
     --------
     coo_array.mT : equivalent attribute
     coo_array.T : full transposition reversing all dimensions
-    rsnumpy.matrix_transpose : equivalent function in NumPy
+    rsarray.matrix_transpose : equivalent function in NumPy
 
     Notes
     -----
@@ -229,7 +229,7 @@ def matrix_transpose(A):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import coo_array, matrix_transpose
     >>> data = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])
     >>> array = coo_array(data)
@@ -296,7 +296,7 @@ def spdiags(data, diags, m=None, n=None, format=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import spdiags
     >>> data = np.array([[1, 2, 3, 4], [1, 2, 3, 4], [1, 2, 3, 4]])
     >>> diags = np.array([0, -1, 2])
@@ -386,7 +386,7 @@ def diags_array(diagonals, /, *, offsets=0, shape=None, format=None, dtype=None)
            [ 0.,  0.,  1., -2.]])
 
 
-    If only one diagonal is wanted (as in `rsnumpy.diag`), the following
+    If only one diagonal is wanted (as in `rsarray.diag`), the following
     works as well:
 
     >>> diags_array([1.0, 2.0, 3.0], offsets=1).toarray()
@@ -405,7 +405,7 @@ def diags_array(diagonals, /, *, offsets=0, shape=None, format=None, dtype=None)
     else:
         diagonals = list(map(np.atleast_1d, diagonals))
 
-    # rsnumpy's np.atleast_1d(int) yields a float64 array, which breaks the
+    # rsarray's np.atleast_1d(int) yields a float64 array, which breaks the
     # integer indexing below; normalize to a plain list of ints.
     offsets = [int(o) for o in np.atleast_1d(offsets)]
 
@@ -531,7 +531,7 @@ def diags(diagonals, offsets=0, shape=None, format=None, dtype=None):
            [ 0.,  0.,  1., -2.]])
 
 
-    If only one diagonal is wanted (as in `rsnumpy.diag`), the following
+    If only one diagonal is wanted (as in `rsarray.diag`), the following
     works as well:
 
     >>> diags([1.0, 2.0, 3.0], 1).toarray()  # doctest: +SKIP
@@ -623,7 +623,7 @@ def eye_array(m, n=None, *, k=0, dtype=float, format=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore as sp
     >>> sp.sparse.eye_array(3).toarray()
     array([[ 1.,  0.,  0.],
@@ -711,7 +711,7 @@ def eye(m, n=None, k=0, dtype=float, format=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore as sp
     >>> sp.sparse.eye(3).toarray()  # doctest: +SKIP
     array([[ 1.,  0.,  0.],
@@ -763,7 +763,7 @@ def kron(A, B, format=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore as sp
     >>> A = sp.sparse.csr_array(np.array([[0, 2], [5, 0]]))
     >>> B = sp.sparse.csr_array(np.array([[1, 2], [3, 4]]))
@@ -898,7 +898,7 @@ def kronsum(A, B, format=None):
 
     >>> from scicore.sparse import diags_array, kronsum
     >>> from matplotlib import pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> ex = np.ones(10)
     >>> D_x = diags_array([ex, -ex[1:]], offsets=[0, -1])  # 1D first derivative
     >>> D_xx = D_x.T @ D_x  # 1D second derivative
@@ -1465,11 +1465,11 @@ def random_array(shape, *, density=0.01, format='coo', dtype=None,
         sparse matrix format.
     dtype : dtype, optional (default: np.float64)
         type of the returned matrix values.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         This random state will be used for sampling ``indices`` (the sparsity
         structure), and by default for the data values too (see `data_sampler`).
@@ -1493,7 +1493,7 @@ def random_array(shape, *, density=0.01, format='coo', dtype=None,
 
     Passing a ``np.random.Generator`` instance for better performance:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore as sp
     >>> rng = np.random.default_rng()
 
@@ -1622,11 +1622,11 @@ def random(m, n, density=0.01, format='coo', dtype=None,
         sparse matrix format.
     dtype : dtype, optional
         type of the returned matrix values.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         This random state will be used for sampling the sparsity structure, but
         not necessarily for sampling the values of the structurally nonzero
@@ -1655,7 +1655,7 @@ def random(m, n, density=0.01, format='coo', dtype=None,
     Passing a ``np.random.Generator`` instance for better performance:
 
     >>> import scicore as sp
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> rng = np.random.default_rng()
     >>> S = sp.sparse.random(3, 4, density=0.25, rng=rng)  # doctest: +SKIP
 
@@ -1730,11 +1730,11 @@ def rand(m, n, density=0.01, format="coo", dtype=None, rng=None):
         sparse matrix format.
     dtype : dtype, optional
         type of the returned matrix values.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
     Returns
     -------

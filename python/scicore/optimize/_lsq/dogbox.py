@@ -21,7 +21,7 @@ won't make any progress. At this state such variables satisfy first-order
 optimality conditions and they are excluded before computing a next dogleg
 step.
 
-Gauss-Newton step can be computed exactly by `rsnumpy.linalg.lstsq` (for dense
+Gauss-Newton step can be computed exactly by `rsarray.linalg.lstsq` (for dense
 Jacobian matrices) or by iterative procedure `scipy.sparse.linalg.lsmr` (for
 dense and sparse matrices, or Jacobian being LinearOperator). The second
 option allows to solve very large problems (up to couple of millions of
@@ -40,8 +40,8 @@ References
             Mathematics, Corfu, Greece, 2004.
 .. [NumOpt] J. Nocedal and S. J. Wright, "Numerical optimization, 2nd edition".
 """
-import rsnumpy as np
-from rsnumpy.linalg import lstsq, norm
+import rsarray as np
+from rsarray.linalg import lstsq, norm
 
 from scicore.sparse.linalg import LinearOperator, aslinearoperator, lsmr
 from scicore.optimize._optimize import OptimizeResult

@@ -1,7 +1,7 @@
 # Docstrings for generated ufuncs
 #
 # The syntax is designed to look like the function add_newdoc is being
-# called from rsnumpy.lib, but in this file add_newdoc puts the
+# called from rsarray.lib, but in this file add_newdoc puts the
 # docstrings in a dictionary. This dictionary is used in
 # _generate_pyx.py to generate the docstrings for the ufuncs in
 # scipy.special at the C level when the ufuncs are created at compile
@@ -86,7 +86,7 @@ add_newdoc("bdtr",
 
     The following plot shows the graph of ``bdtr(k, 16, 0.525)``:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
 
     >>> n = 16
@@ -167,7 +167,7 @@ add_newdoc("bdtrc",
 
     The following plot shows the graph ``bdtrc(k, 16, 0.525)``:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
 
     >>> n = 16
@@ -302,7 +302,7 @@ add_newdoc("eval_gegenbauer",
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import eval_gegenbauer
     >>> import matplotlib.pyplot as plt
 
@@ -369,7 +369,7 @@ add_newdoc("eval_chebyt",
     chebyu : Chebychev polynomial object
     eval_chebyu : evaluate Chebyshev polynomials of the second kind
     hyp2f1 : Gauss hypergeometric function
-    rsnumpy.polynomial.chebyshev.Chebyshev : Chebyshev series
+    rsarray.polynomial.chebyshev.Chebyshev : Chebyshev series
 
     Notes
     -----
@@ -386,7 +386,7 @@ add_newdoc("eval_chebyt",
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import eval_chebyt
     >>> import matplotlib.pyplot as plt
 
@@ -460,7 +460,7 @@ add_newdoc("eval_chebyu",
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import eval_chebyu
     >>> import matplotlib.pyplot as plt
 
@@ -532,7 +532,7 @@ add_newdoc("eval_chebys",
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import eval_chebys, eval_chebyu
     >>> import matplotlib.pyplot as plt
 
@@ -601,7 +601,7 @@ add_newdoc("eval_chebyc",
     roots_chebyc : roots and quadrature weights of Chebyshev
                    polynomials of the first kind on [-2, 2]
     chebyc : Chebyshev polynomial object
-    rsnumpy.polynomial.chebyshev.Chebyshev : Chebyshev series
+    rsarray.polynomial.chebyshev.Chebyshev : Chebyshev series
     eval_chebyt : evaluate Chebycshev polynomials of the first kind
 
     References
@@ -614,7 +614,7 @@ add_newdoc("eval_chebyc",
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import eval_chebyc, eval_chebyt
     >>> import matplotlib.pyplot as plt
 
@@ -684,7 +684,7 @@ add_newdoc("eval_sh_chebyt",
                       Chebyshev polynomials of the first kind
     sh_chebyt : shifted Chebyshev polynomial object
     eval_chebyt : evaluate Chebyshev polynomials of the first kind
-    rsnumpy.polynomial.chebyshev.Chebyshev : Chebyshev series
+    rsarray.polynomial.chebyshev.Chebyshev : Chebyshev series
 
     References
     ----------
@@ -696,7 +696,7 @@ add_newdoc("eval_sh_chebyt",
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import eval_sh_chebyt
     >>> import matplotlib.pyplot as plt
 
@@ -768,7 +768,7 @@ add_newdoc("eval_sh_chebyu",
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import eval_sh_chebyu
     >>> import matplotlib.pyplot as plt
 
@@ -830,7 +830,7 @@ add_newdoc("eval_legendre",
                      polynomials
     legendre : Legendre polynomial object
     hyp2f1 : Gauss hypergeometric function
-    rsnumpy.polynomial.legendre.Legendre : Legendre series
+    rsarray.polynomial.legendre.Legendre : Legendre series
 
     References
     ----------
@@ -842,7 +842,7 @@ add_newdoc("eval_legendre",
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import eval_legendre
     >>> import matplotlib.pyplot as plt
 
@@ -913,7 +913,7 @@ add_newdoc("eval_sh_legendre",
                         Legendre polynomials
     sh_legendre : shifted Legendre polynomial object
     eval_legendre : evaluate Legendre polynomials
-    rsnumpy.polynomial.legendre.Legendre : Legendre series
+    rsarray.polynomial.legendre.Legendre : Legendre series
 
     References
     ----------
@@ -925,7 +925,7 @@ add_newdoc("eval_sh_legendre",
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import eval_sh_legendre
     >>> import matplotlib.pyplot as plt
 
@@ -988,7 +988,7 @@ add_newdoc("expn",
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore.special as sc
 
     Its domain is nonnegative n and x.
@@ -1156,7 +1156,7 @@ add_newdoc("kn",
     --------
     Plot the function of several orders for real input:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import kn
     >>> import matplotlib.pyplot as plt
     >>> x = np.linspace(0, 5, 1000)
@@ -1239,7 +1239,7 @@ add_newdoc("nbdtr",
     --------
     Compute the function for ``k=10`` and ``n=5`` at ``p=0.5``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import nbdtr
     >>> nbdtr(10, 5, 0.5)
     0.940765380859375
@@ -1365,7 +1365,7 @@ add_newdoc("nbdtrc",
     --------
     Compute the function for ``k=10`` and ``n=5`` at ``p=0.5``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import nbdtrc
     >>> nbdtrc(10, 5, 0.5)
     0.059234619140624986
@@ -1479,7 +1479,7 @@ add_newdoc(
     Up to floating point errors the following holds:
     ``nbdtri(k, n, nbdtr(k, n, p))=p``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import nbdtri, nbdtr
     >>> k, n, p = 5, 10, 0.2
     >>> cdf_val = nbdtr(k, n, p)
@@ -1751,7 +1751,7 @@ add_newdoc("smirnov",
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import smirnov
     >>> from scicore.stats import norm
 
@@ -2004,7 +2004,7 @@ add_newdoc("yn",
     Evaluate the function at several points for order 0 by providing an
     array for `z`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> points = np.array([0.5, 3., 8.])
     >>> yn(0, points)
     array([-0.44451873,  0.37685001,  0.22352149])

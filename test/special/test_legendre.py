@@ -1,10 +1,10 @@
 import math
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 
 import pytest
-from rsnumpy.testing import assert_equal, assert_allclose
+from rsarray.testing import assert_equal, assert_allclose
 
 from scicore import special
 from scicore.special import (legendre_p, legendre_p_all, assoc_legendre_p,

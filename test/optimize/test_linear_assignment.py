@@ -1,10 +1,10 @@
 # Author: Brian M. Clapper, G. Varoquaux, Lars Buitinck
 # License: BSD
 
-from rsnumpy.testing import assert_array_equal
+from rsarray.testing import assert_array_equal
 import pytest
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore.optimize import linear_sum_assignment
 from scicore.sparse import random_array

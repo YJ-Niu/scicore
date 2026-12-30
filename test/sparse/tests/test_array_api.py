@@ -1,6 +1,6 @@
 import pytest
-import rsnumpy as np
-import rsnumpy.testing as npt
+import rsarray as np
+import rsarray.testing as npt
 
 from scicore._lib._testutils import IS_WASM
 import scicore.sparse

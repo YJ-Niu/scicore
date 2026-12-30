@@ -1,8 +1,8 @@
-"""Pure-rsnumpy reimplementation of the deleted C ``_nd_image`` extension.
+"""Pure-rsarray reimplementation of the deleted C ``_nd_image`` extension.
 
 The functions below are faithful ports of the scipy.ndimage C core
 (``ni_filters.c``, ``ni_interpolation.c``, ``ni_morphology.c``,
-``ni_splines.c``, ``ni_support.c``) onto :mod:`rsnumpy`.  They provide
+``ni_splines.c``, ``ni_support.c``) onto :mod:`rsarray`.  They provide
 the n-dimensional image processing routines used by
 :mod:`scicore.ndimage`.
 
@@ -18,7 +18,7 @@ import heapq
 import math
 from itertools import product
 
-import rsnumpy as np
+import rsarray as np
 
 try:
     from scicore._scicore_rs import ndimage as _rust_ndimage
@@ -49,7 +49,7 @@ def _to_float_list(arr):
 
 
 def _get_elem(arr, idx):
-    # Direct tuple indexing: rsnumpy chained getitem (arr[r][c]) returns a
+    # Direct tuple indexing: rsarray chained getitem (arr[r][c]) returns a
     # copy, so chained *setitem* on the "row" would be a silent no-op.
     return arr[idx]
 
@@ -169,7 +169,7 @@ def correlate1d(input, weights, axis, output, mode, cval, origin=0):
     if _rust_f64_1d_ok(input, output):
         try:
             # Zero-copy write-back directly into ``output`` (writable-buffer
-            # rsnumpy); fall through to the pure-Python path on any failure.
+            # rsarray); fall through to the pure-Python path on any failure.
             _rust_ndimage._correlate1d_into(
                 input, output, list(input.shape), _to_float_list(weights),
                 axis, int(mode), float(cval), int(origin))
@@ -197,7 +197,7 @@ def uniform_filter1d(input, size, axis, output, mode, cval, origin=0):
     if _rust_f64_1d_ok(input, output):
         try:
             # Zero-copy write-back directly into ``output`` (writable-buffer
-            # rsnumpy); fall through to the pure-Python path on any failure.
+            # rsarray); fall through to the pure-Python path on any failure.
             _rust_ndimage._uniform_filter1d_into(
                 input, output, list(input.shape), int(size), axis,
                 int(mode), float(cval), int(origin))
@@ -225,7 +225,7 @@ def min_or_max_filter1d(input, size, axis, output, mode, cval, origin=0,
     if _rust_f64_1d_ok(input, output):
         try:
             # Zero-copy write-back directly into ``output`` (writable-buffer
-            # rsnumpy); fall through to the pure-Python path on any failure.
+            # rsarray); fall through to the pure-Python path on any failure.
             _rust_ndimage._min_or_max_filter1d_into(
                 input, output, list(input.shape), int(size), axis,
                 int(mode), float(cval), int(origin), bool(minimum))
@@ -1214,7 +1214,7 @@ def watershed_ift(input, markers, structure, output):
         for h in range(ndim - 1, -1, -1):
             idx[h] = f % shape[h]
             f //= shape[h]
-        # tuple key = element index in rsnumpy; a list key is fancy
+        # tuple key = element index in rsarray; a list key is fancy
         # row indexing and would broadcast the value over whole rows
         return tuple(idx)
 

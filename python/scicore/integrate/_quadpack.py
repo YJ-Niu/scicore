@@ -246,7 +246,7 @@ def _qagie(func, bound, infbounds, args, full_output, epsabs, epsrel, limit):
 
 
 def np_points(points):
-    """Flatten ``points`` (rsnumpy array or sequence) to a list of floats."""
+    """Flatten ``points`` (rsarray array or sequence) to a list of floats."""
     try:
         return points.tolist()
     except AttributeError:

@@ -5,8 +5,8 @@ import re
 import sys
 import copy
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose, assert_array_equal
+import rsarray as np
+from rsarray.testing import assert_allclose, assert_array_equal
 import pytest
 
 from .test_linprog import magic_square
@@ -404,7 +404,7 @@ def test_large_numbers_gh20116():
 
 def test_presolve_gh18907():
     from scicore.optimize import milp
-    import rsnumpy as np
+    import rsarray as np
     inf = np.inf
 
     # set up problem

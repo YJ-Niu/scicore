@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 import scipy.sparse
 from scipy.spatial.distance import cdist
 

@@ -36,7 +36,7 @@
 """Some more special functions which may be useful for multivariate statistical
 analysis."""
 
-import rsnumpy as np
+import rsarray as np
 
 import scicore.special._gufuncs as _gufuncs
 from scicore.special._ufuncs import gammaln as loggam
@@ -89,7 +89,7 @@ def multigammaln(a, d):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import multigammaln, gammaln
     >>> a = 23.5
     >>> d = 10
@@ -191,7 +191,7 @@ _poisson_binom_cdf_doc = (
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import poisson_binom_cdf
 
     A batch of two Poisson binomial distributions involving three trials

@@ -2,7 +2,7 @@ import itertools
 import threading
 import time
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 import scicore.interpolate
 

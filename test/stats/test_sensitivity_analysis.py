@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose, assert_array_less
+import rsarray as np
+from rsarray.testing import assert_allclose, assert_array_less
 import pytest
 
 from scicore import stats

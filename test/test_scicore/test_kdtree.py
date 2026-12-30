@@ -4,7 +4,7 @@ Covers the Rust-backed ``cKDTree``/``KDTree`` query methods: ``query``,
 ``query_ball_point``, ``query_ball_tree``, ``query_pairs``, ``count_neighbors``
 and ``sparse_distance_matrix``. Deterministic (fixed seed) so it runs in CI.
 """
-import rsnumpy as np
+import rsarray as np
 
 from scicore.spatial import KDTree, cKDTree
 

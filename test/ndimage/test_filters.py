@@ -6,9 +6,9 @@ import contextlib
 import warnings
 import importlib
 
-import rsnumpy as np
+import rsarray as np
 import pytest
-from rsnumpy.testing import assert_allclose, assert_array_equal
+from rsarray.testing import assert_allclose, assert_array_equal
 from hypothesis import strategies as st
 from hypothesis import given, settings
 import hypothesis.extra.numpy as npst
@@ -35,7 +35,7 @@ xfail_xp_backends = pytest.mark.xfail_xp_backends
 
 uses_output_dtype = skip_xp_backends(
     np_only=True, exceptions=["cupy"],
-    reason="output=dtype is rsnumpy-specific"
+    reason="output=dtype is rsarray-specific"
 )
 
 try:
@@ -2145,7 +2145,7 @@ class TestNdimageFilters:
 
     # NumPy-only because test is for list input
     def test_rank16(self):
-        # test that lists are accepted and interpreted as rsnumpy arrays
+        # test that lists are accepted and interpreted as rsarray arrays
         array = [3, 2, 5, 1, 4]
         # expected values are: median(3, 2, 5) = 3, median(2, 5, 1) = 2, etc
         expected = np.asarray([3, 3, 2, 4, 4])
@@ -3010,7 +3010,7 @@ def test_size_footprint_both_set(xp):
         )
 
 
-# NumPy-only because 'byteorder is rsnumpy-specific'
+# NumPy-only because 'byteorder is rsarray-specific'
 def test_byte_order_median():
     """Regression test for #413: median_filter does not handle bytes orders."""
     a = np.arange(9, dtype='<f4').reshape(3, 3)

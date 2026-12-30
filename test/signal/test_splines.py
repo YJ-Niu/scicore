@@ -1,6 +1,6 @@
 # pylint: disable=missing-docstring
 import math
-import rsnumpy as np
+import rsarray as np
 import pytest
 from scicore._lib._array_api import is_cupy, xp_assert_close, concat_1d
 import scicore._external.array_api_extra as xpx
@@ -28,7 +28,7 @@ def _compute_symiirorder2_bwd_hs(k, cs, rsq, omega):
 @pytest.mark.uses_xp_capabilities(False, reason="private")
 class TestSymIIR:
 
-    @skip_xp_backends(np_only=True, reason="_ic functions are private and rsnumpy-only")
+    @skip_xp_backends(np_only=True, reason="_ic functions are private and rsarray-only")
     @pytest.mark.parametrize(
         'dtype', ['float32', 'float64', 'complex64', 'complex128'])
     @pytest.mark.parametrize('precision', [-1.0, 0.7, 0.5, 0.25, 0.0075])
@@ -79,7 +79,7 @@ class TestSymIIR:
         xp_assert_close(symiirorder1_ic(x, b, precision), expected,
                         atol=2e-6, rtol=2e-7)
 
-    @skip_xp_backends(np_only=True, reason="_ic functions are private and rsnumpy-only")
+    @skip_xp_backends(np_only=True, reason="_ic functions are private and rsarray-only")
     def test_symiir1_ic_fails(self, xp):
         # Test that symiirorder1_ic fails whenever \sum_{n = 1}^{n} b^n > eps
         b = 0.85
@@ -95,7 +95,7 @@ class TestSymIIR:
         pytest.raises(ValueError, symiirorder1_ic, x, 2.0, -1)
 
     @skip_xp_backends(
-        cpu_only=True, exceptions=["cupy"], reason="internals are rsnumpy-only"
+        cpu_only=True, exceptions=["cupy"], reason="internals are rsarray-only"
     )
     @xfail_xp_backends("cupy", reason="sum did not converge")
     @pytest.mark.parametrize(
@@ -173,7 +173,7 @@ class TestSymIIR:
 
     @xfail_xp_backends("cupy", reason="sum did not converge")
     @skip_xp_backends(
-        cpu_only=True, exceptions=["cupy"], reason="internals are rsnumpy-only"
+        cpu_only=True, exceptions=["cupy"], reason="internals are rsarray-only"
     )
     @pytest.mark.parametrize('dtype', ['float32', 'float64'])
     def test_symiir1_values(self, dtype, xp):
@@ -201,7 +201,7 @@ class TestSymIIR:
         xp_assert_close(res, I1 * exp_res, atol=atol)
 
     @skip_xp_backends(np_only=True,
-                      reason="_initial_fwd functions are private and rsnumpy-only")
+                      reason="_initial_fwd functions are private and rsarray-only")
     @pytest.mark.parametrize(
         'dtype', ['float32', 'float64'])
     @pytest.mark.parametrize('precision', [-1.0, 0.7, 0.5, 0.25, 0.0075])
@@ -270,7 +270,7 @@ class TestSymIIR:
         xp_assert_close(out, expected, atol=4e-6, rtol=6e-7)
 
     @skip_xp_backends(np_only=True,
-                      reason="_initial_bwd functions are private and rsnumpy-only")
+                      reason="_initial_bwd functions are private and rsarray-only")
     @pytest.mark.parametrize(
         'dtype', ['float32', 'float64'])
     @pytest.mark.parametrize('precision', [-1.0, 0.7, 0.5, 0.25, 0.0075])
@@ -322,7 +322,7 @@ class TestSymIIR:
         out_ic = symiirorder2_ic_bwd(out, r, omega, precision)[0]
         xp_assert_close(out_ic, ic2, atol=4e-6, rtol=6e-7)
 
-    @skip_xp_backends(cpu_only=True, reason="internals are rsnumpy-only")
+    @skip_xp_backends(cpu_only=True, reason="internals are rsarray-only")
     @pytest.mark.parametrize(
         'dtype', ['float32', 'float64'])
     @pytest.mark.parametrize('precision', [-1.0, 0.7, 0.5, 0.25, 0.0075])

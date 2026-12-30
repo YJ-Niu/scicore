@@ -1,6 +1,6 @@
-from rsnumpy.testing import assert_, assert_allclose, assert_equal
+from rsarray.testing import assert_, assert_allclose, assert_equal
 from pytest import raises as assert_raises
-import rsnumpy as np
+import rsarray as np
 
 from scicore.optimize._lsq.common import (
     step_size_to_bound, find_active_constraints, make_strictly_feasible,

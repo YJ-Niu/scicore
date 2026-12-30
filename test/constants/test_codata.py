@@ -1,5 +1,5 @@
 from scicore.constants import find, value, c, speed_of_light, precision
-from rsnumpy.testing import assert_equal, assert_, assert_almost_equal
+from rsarray.testing import assert_equal, assert_, assert_almost_equal
 import scicore.constants._codata as _cd
 from scicore import constants
 

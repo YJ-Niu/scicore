@@ -1,10 +1,10 @@
 """
 Unit test for SLSQP optimization.
 """
-from rsnumpy.testing import (assert_, assert_array_almost_equal,
+from rsarray.testing import (assert_, assert_array_almost_equal,
                            assert_allclose, assert_equal)
 from pytest import raises as assert_raises
-import rsnumpy as np
+import rsarray as np
 
 from scicore.optimize import (fmin_slsqp, minimize, Bounds, NonlinearConstraint,
                             OptimizeResult)

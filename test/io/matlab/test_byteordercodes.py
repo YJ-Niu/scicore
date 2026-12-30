@@ -2,7 +2,7 @@
 
 import sys
 
-from rsnumpy.testing import assert_
+from rsarray.testing import assert_
 from pytest import raises as assert_raises
 
 import scicore.io.matlab._byteordercodes as sibc

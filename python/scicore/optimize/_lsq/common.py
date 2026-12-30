@@ -1,8 +1,8 @@
 """Functions used by least-squares algorithms."""
 from math import copysign
 
-import rsnumpy as np
-from rsnumpy.linalg import norm
+import rsarray as np
+from rsarray.linalg import norm
 
 from scicore.linalg import cho_factor, cho_solve, LinAlgError
 from scicore.sparse.linalg import LinearOperator, aslinearoperator
@@ -172,7 +172,7 @@ def solve_trust_region_2d(B, g, Delta):
     """Solve a general trust-region problem in 2 dimensions.
 
     The problem is reformulated as a 4th order algebraic equation,
-    the solution of which is found by rsnumpy.roots.
+    the solution of which is found by rsarray.roots.
 
     Parameters
     ----------

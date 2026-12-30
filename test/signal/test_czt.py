@@ -7,7 +7,7 @@ import pytest
 from scicore._lib._array_api import xp_assert_close
 from scicore.fft import fft
 from scicore.signal import (czt, zoom_fft, czt_points, CZT, ZoomFFT)
-import rsnumpy as np
+import rsarray as np
 
 
 def check_czt(x):

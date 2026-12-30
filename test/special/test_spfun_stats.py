@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy.testing import (assert_array_equal, assert_array_almost_equal_nulp,
+import rsarray as np
+from rsarray.testing import (assert_array_equal, assert_array_almost_equal_nulp,
                            assert_allclose)
 from pytest import raises as assert_raises
 

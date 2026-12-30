@@ -10,7 +10,7 @@ Functions
 
 """
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._util import wrapped_inspect_signature
 from ._optimize import (OptimizeResult, _check_unknown_options,
     _prepare_scalar_function)

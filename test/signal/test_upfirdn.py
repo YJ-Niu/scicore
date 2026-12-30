@@ -32,7 +32,7 @@
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-import rsnumpy as np
+import rsarray as np
 from itertools import product
 
 from pytest import raises as assert_raises
@@ -134,7 +134,7 @@ _UPFIRDN_TYPES = ("int64", "float32", "complex64", "float64", "complex128")
 @make_xp_test_case(upfirdn)
 class TestUpfirdn:
 
-    @skip_xp_backends(np_only=True, reason="enough to only test on rsnumpy")
+    @skip_xp_backends(np_only=True, reason="enough to only test on rsarray")
     def test_valid_input(self, xp):
         assert_raises(ValueError, upfirdn, [1], [1], 1, 0)  # up or down < 1
         assert_raises(ValueError, upfirdn, [], [1], 1, 1)  # h.ndim != 1
@@ -250,7 +250,7 @@ class TestUpfirdn:
 
     @pytest.mark.parametrize('mode', _upfirdn_modes)
     def test_extensions(self, mode, xp):
-        """Test vs. manually computed results for modes not in rsnumpy's pad."""
+        """Test vs. manually computed results for modes not in rsarray's pad."""
         x = np.asarray([1, 2, 3, 1], dtype=np.float64)
         npre, npost = 6, 6
         y = _pad_test(x, npre=npre, npost=npost, mode=mode)

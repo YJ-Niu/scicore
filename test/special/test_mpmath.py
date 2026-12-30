@@ -2,9 +2,9 @@
 Test SciPy functions versus mpmath, if available.
 
 """
-import rsnumpy as np
-from rsnumpy.testing import assert_, assert_allclose
-from rsnumpy import pi
+import rsarray as np
+from rsarray.testing import assert_, assert_allclose
+from rsarray import pi
 import pytest
 import itertools
 

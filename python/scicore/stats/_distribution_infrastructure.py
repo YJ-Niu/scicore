@@ -5,8 +5,8 @@ from types import GenericAlias
 import inspect
 import math
 
-import rsnumpy as np
-from rsnumpy import inf
+import rsarray as np
+from rsarray import inf
 
 from scicore._lib._array_api import xp_capabilities, xp_promote
 from scicore._lib._util import _rng_spawn
@@ -1278,7 +1278,7 @@ def _combine_docs(dist_family, *, include_examples=True):
                 doc[field] = [_generate_example(dist_family)]
             except Exception:
                 # Building the example evaluates live distribution methods
-                # (mean, moments, ...). Under rsnumpy some of these hit
+                # (mean, moments, ...). Under rsarray some of these hit
                 # shape/ufunc limitations; degrade gracefully so that importing
                 # the module (which builds every docstring) never fails.
                 doc[field] = ['(Examples unavailable in this build.)']
@@ -1346,7 +1346,7 @@ def _generate_example(dist_family):
     To use the distribution class, it must be instantiated using keyword
     parameters corresponding with one of the accepted parameterizations.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore import stats
     >>> from scicore.stats import {name}
@@ -3491,7 +3491,7 @@ class UnivariateDistribution(_ProbabilityDistribution):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> import matplotlib.pyplot as plt
         >>> from scicore import stats
         >>> X = stats.Normal(mu=1., sigma=2.)
@@ -4279,7 +4279,7 @@ def make_distribution(dist):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore import stats, special
 
@@ -4959,7 +4959,7 @@ def truncate(X, lb=-np.inf, ub=np.inf):
     Compare against `scipy.stats.truncnorm`, which truncates a standard normal,
     *then* shifts and scales it.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore import stats
     >>> loc, scale, lb, ub = 1, 2, -2, 2
@@ -5268,7 +5268,7 @@ class OrderStatisticDistribution(TransformedDistribution):
     from the standard normal distribution. Plot the PDF of the fourth
     order statistic and compare with a normalized histogram from simulation.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore import stats
     >>> from scicore.stats._distribution_infrastructure import OrderStatisticDistribution
@@ -5415,7 +5415,7 @@ def order_statistic(X, /, *, r, n):
     from the standard normal distribution. Plot the PDF of each
     order statistic and compare with a normalized histogram from simulation.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore import stats
     >>>
@@ -5535,7 +5535,7 @@ class Mixture(_ProbabilityDistribution):
     --------
     A mixture of normal distributions:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> import matplotlib.pyplot as plt
     >>> X1 = stats.Normal(mu=-2, sigma=1)
@@ -6092,7 +6092,7 @@ def abs(X, /):
     --------
     Suppose we have a normally distributed random variable :math:`X`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> X = stats.Normal()
 
@@ -6135,7 +6135,7 @@ def exp(X, /):
     --------
     Suppose we have a normally distributed random variable :math:`X`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> X = stats.Normal()
 
@@ -6182,7 +6182,7 @@ def log(X, /):
     --------
     Suppose we have a gamma distributed random variable :math:`X`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> Gamma = stats.make_distribution(stats.gamma)
     >>> X = Gamma(a=1.0)

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 from collections.abc import Callable
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore.stats._common import ConfidenceInterval
 from scicore.stats._qmc import check_random_state
@@ -14,7 +14,7 @@ from scicore._lib._util import _transition_to_rng
 
 
 if TYPE_CHECKING:
-    import rsnumpy.typing as npt
+    import rsarray.typing as npt
     from scicore._lib._util import DecimalNumber, IntNumber
 
 
@@ -304,17 +304,17 @@ def sobol_indices(
         The output is a tuple of the first and total indices with
         shape ``(s, d)``.
         This is an advanced feature and misuse can lead to wrong analysis.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         .. versionchanged:: 1.15.0
 
             As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-            transition from use of `rsnumpy.random.RandomState` to
-            `rsnumpy.random.Generator`, this keyword was changed from `random_state` to
+            transition from use of `rsarray.random.RandomState` to
+            `rsarray.random.Generator`, this keyword was changed from `random_state` to
             `rng`. For an interim period, both keywords will continue to work, although
             only one may be specified at a time. After the interim period, function
             calls using the `random_state` keyword will emit warnings. Following a
@@ -452,7 +452,7 @@ def sobol_indices(
     Remember, Sobol' indices assumes that samples are independently
     distributed. In this case we use a uniform distribution on each marginals.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import sobol_indices, uniform
     >>> rng = np.random.default_rng()
     >>> def f_ishigami(x):

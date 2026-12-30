@@ -2,10 +2,10 @@ import sys
 import threading
 import warnings
 
-import rsnumpy as np
-from rsnumpy import array, finfo, arange, eye, all, unique, ones, dot
-from rsnumpy.exceptions import ComplexWarning
-from rsnumpy.testing import (
+import rsarray as np
+from rsarray import array, finfo, arange, eye, all, unique, ones, dot
+from rsarray.exceptions import ComplexWarning
+from rsarray.testing import (
         assert_array_almost_equal, assert_almost_equal,
         assert_equal, assert_array_equal, assert_, assert_allclose)
 import pytest

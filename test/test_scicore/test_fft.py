@@ -1,6 +1,6 @@
 """scicore.fft / scicore.fftpack — functional tests against analytical refs."""
 import pytest
-import rsnumpy as np
+import rsarray as np
 
 import scicore.fft as sfft
 

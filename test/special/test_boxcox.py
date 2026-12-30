@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_allclose
+import rsarray as np
+from rsarray.testing import assert_equal, assert_allclose
 from scicore.special import boxcox, boxcox1p, inv_boxcox, inv_boxcox1p
 import pytest
 

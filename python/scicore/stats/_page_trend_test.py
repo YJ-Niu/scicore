@@ -3,7 +3,7 @@ from itertools import permutations
 import math
 import threading
 
-import rsnumpy as np
+import rsarray as np
 
 from ._continuous_distns import norm
 from scicore._lib._array_api import xp_capabilities
@@ -249,7 +249,7 @@ def page_trend_test(data, ranked=False, predicted_ranks=None, method='auto'):
     We add the ranks within each column, multiply the sums by the
     predicted ranks, and sum the products.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> m, n = ranks.shape
     >>> predicted_ranks = np.arange(1, n+1)
     >>> L = (predicted_ranks * np.sum(ranks, axis=0)).sum()

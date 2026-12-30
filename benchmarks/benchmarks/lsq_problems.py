@@ -2,8 +2,8 @@
 
 import inspect
 import sys
-import rsnumpy as np
-from rsnumpy.polynomial.chebyshev import Chebyshev
+import rsarray as np
+from rsarray.polynomial.chebyshev import Chebyshev
 from scipy.integrate import odeint
 
 

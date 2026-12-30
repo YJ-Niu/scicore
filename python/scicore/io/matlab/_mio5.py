@@ -80,7 +80,7 @@ from io import BytesIO
 
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 
 import scicore.sparse
 
@@ -111,7 +111,7 @@ def _has_struct(elem):
 
 
 def _inspect_cell_array(ndarray):
-    """Construct lists from cell arrays (loaded as rsnumpy ndarrays), recursing
+    """Construct lists from cell arrays (loaded as rsarray ndarrays), recursing
     into items if they contain mat_struct objects."""
     elem_list = []
     for sub_elem in ndarray:
@@ -219,7 +219,7 @@ class MatFile5Reader(MatFileReader):
         ''' Read in mat 5 file header '''
         hdict = {}
         # 128-byte header: S116 description + i8 subsystem_offset + u2
-        # version + S2 endian test. Parsed with struct — rsnumpy cannot
+        # version + S2 endian test. Parsed with struct — rsarray cannot
         # index structured (void) arrays by field name.
         raw = self.mat_stream.read(128)
         if len(raw) != 128:
@@ -410,7 +410,7 @@ def varmats_from_mat(file_obj):
     Examples
     --------
     >>> import scicore.io
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from io import BytesIO
     >>> from scicore.io.matlab._mio5 import varmats_from_mat
     >>> mat_fileobj = BytesIO()
@@ -521,7 +521,7 @@ NDT_ARRAY_FLAGS = MDTYPES[native_code]['dtypes']['array_flags']
 class VarWriter5:
     ''' Generic matlab matrix writing class '''
     # miMATRIX full tag: 8 bytes (u4 mdtype + u4 byte_count; byte_count is
-    # filled in by update_matrix_tag). rsnumpy's tobytes cannot encode
+    # filled in by update_matrix_tag). rsarray's tobytes cannot encode
     # void/structured dtypes, so the tag bytes are built directly.
     mat_tag = struct.pack(native_code + 'II', miMATRIX, 0)
 
@@ -610,7 +610,7 @@ class VarWriter5:
             native_code + 'IIII', miUINT32, dims_bytes,
             mclass | flags << 8, nzmax))
         # shape (dims element): full tag (miUINT32, 4*ndim) + dims as uint32,
-        # padded to 8 bytes. Written directly with struct — rsnumpy's
+        # padded to 8 bytes. Written directly with struct — rsarray's
         # np.array(tuple, dtype='i4') mis-types small integer tuples.
         if shape is not None:
             ndim = len(shape)
@@ -899,7 +899,7 @@ class MatFile5Writer:
         self._matrix_writer = None
 
     def write_file_header(self):
-        # Build the 128-byte MAT v5 file header in pure Python: rsnumpy's
+        # Build the 128-byte MAT v5 file header in pure Python: rsarray's
         # ndarray.tobytes() does not support void/structured dtypes.
         # Layout (native byte order): description S116, subsystem_offset i8,
         # version u2, endian_test S2.

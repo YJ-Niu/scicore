@@ -1,6 +1,6 @@
 """FFT-based convolution helpers backed by Rust packed-spectrum kernels."""
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import fftpack as _rust_fftpack
 from scicore.fft._duccfft.pyduccfft import r2r_fftpack

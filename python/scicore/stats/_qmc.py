@@ -14,13 +14,13 @@ from typing import (
 )
 from collections.abc import Callable
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import xp_capabilities
 from scicore._lib._util import _RNG, DecimalNumber, IntNumber, SeedType
 
 if TYPE_CHECKING:
-    import rsnumpy.typing as npt
+    import rsarray.typing as npt
 
 from scicore.stats._continuous_distns import norm
 from scicore._lib._util import rng_integers, _rng_spawn, _transition_to_rng
@@ -57,19 +57,19 @@ def check_random_state(seed: IntNumber | None = None) -> np.random.Generator: ..
 # This is going to be removed at the end of the SPEC 7 transition,
 # so I'll just leave the argument name `seed` alone
 def check_random_state(seed=None):
-    """Turn `seed` into a `rsnumpy.random.Generator` instance.
+    """Turn `seed` into a `rsarray.random.Generator` instance.
 
     Parameters
     ----------
-    seed : {None, int, `rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}, optional
-        If `seed` is an int or None, a new `rsnumpy.random.Generator` is
+    seed : {None, int, `rsarray.random.Generator`, `rsarray.random.RandomState`}, optional
+        If `seed` is an int or None, a new `rsarray.random.Generator` is
         created using ``np.random.default_rng(seed)``.
         If `seed` is already a ``Generator`` or ``RandomState`` instance, then
         the provided instance is used.
 
     Returns
     -------
-    seed : {`rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}
+    seed : {`rsarray.random.Generator`, `rsarray.random.RandomState`}
         Random number generator.
 
     """
@@ -79,7 +79,7 @@ def check_random_state(seed=None):
         return seed
     else:
         raise ValueError(f'{seed!r} cannot be used to seed a'
-                         ' rsnumpy.random.Generator instance')
+                         ' rsarray.random.Generator instance')
 
 
 @xp_capabilities(np_only=True)
@@ -291,7 +291,7 @@ def discrepancy(
     --------
     Calculate the quality of the sample using the discrepancy:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import qmc
     >>> space = np.array([[1, 3], [2, 6], [3, 2], [4, 5], [5, 1], [6, 4]])
     >>> l_bounds = [0.5, 0.5]
@@ -395,7 +395,7 @@ def geometric_discrepancy(
     Calculate the quality of the sample using the minimum euclidean distance
     (the defaults):
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import qmc
     >>> rng = np.random.default_rng(191468432622931918890291693003068437394)
     >>> sample = qmc.LatinHypercube(d=2, rng=rng).random(50)
@@ -488,7 +488,7 @@ def update_discrepancy(
     We can also compute iteratively the discrepancy by using
     ``iterative=True``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import qmc
     >>> space = np.array([[1, 3], [2, 6], [3, 2], [4, 5], [5, 1], [6, 4]])
     >>> l_bounds = [0.5, 0.5]
@@ -694,17 +694,17 @@ def _van_der_corput_permutations(
     ----------
     base : int
         Base of the sequence.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         .. versionchanged:: 1.15.0
 
             As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-            transition from use of `rsnumpy.random.RandomState` to
-            `rsnumpy.random.Generator`, this keyword was changed from `seed` to
+            transition from use of `rsarray.random.RandomState` to
+            `rsarray.random.Generator`, this keyword was changed from `seed` to
             `rng`. During the transition, the behavior documented above is not
             accurate; see `check_random_state` for actual behavior. After the
             transition, this admonition can be removed.
@@ -762,11 +762,11 @@ def van_der_corput(
         Default is True.
     permutations : array_like, optional
         Permutations used for scrambling.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
     workers : int, optional
         Number of workers to use for parallel processing. If -1 is
         given all CPU threads are used. Default is 1.
@@ -828,17 +828,17 @@ class QMCEngine(ABC):
 
         .. versionadded:: 1.10.0
 
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         .. versionchanged:: 1.15.0
 
             As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-            transition from use of `rsnumpy.random.RandomState` to
-            `rsnumpy.random.Generator`, this keyword was changed from `seed` to
+            transition from use of `rsarray.random.RandomState` to
+            `rsarray.random.Generator`, this keyword was changed from `seed` to
             `rng`. For an interim period, both keywords will continue to work, although
             only one may be specified at a time. After the interim period, function
             calls using the `seed` keyword will emit warnings. Following a
@@ -1151,17 +1151,17 @@ class Halton(QMCEngine):
 
         .. versionadded:: 1.10.0
 
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         .. versionchanged:: 1.15.0
 
             As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-            transition from use of `rsnumpy.random.RandomState` to
-            `rsnumpy.random.Generator`, this keyword was changed from `seed` to
+            transition from use of `rsarray.random.RandomState` to
+            `rsarray.random.Generator`, this keyword was changed from `seed` to
             `rng`. For an interim period, both keywords will continue to work, although
             only one may be specified at a time. After the interim period, function
             calls using the `seed` keyword will emit warnings. Following a
@@ -1339,17 +1339,17 @@ class LatinHypercube(QMCEngine):
 
         .. versionadded:: 1.8.0
 
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         .. versionchanged:: 1.15.0
 
             As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-            transition from use of `rsnumpy.random.RandomState` to
-            `rsnumpy.random.Generator`, this keyword was changed from `seed` to
+            transition from use of `rsarray.random.RandomState` to
+            `rsarray.random.Generator`, this keyword was changed from `seed` to
             `rng`. For an interim period, both keywords will continue to work, although
             only one may be specified at a time. After the interim period, function
             calls using the `seed` keyword will emit warnings. Following a
@@ -1653,17 +1653,17 @@ class Sobol(QMCEngine):
 
         .. versionadded:: 1.10.0
 
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         .. versionchanged:: 1.15.0
 
             As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-            transition from use of `rsnumpy.random.RandomState` to
-            `rsnumpy.random.Generator`, this keyword was changed from `seed` to
+            transition from use of `rsarray.random.RandomState` to
+            `rsarray.random.Generator`, this keyword was changed from `seed` to
             `rng`. For an interim period, both keywords will continue to work, although
             only one may be specified at a time. After the interim period, function
             calls using the `seed` keyword will emit warnings. Following a
@@ -1995,17 +1995,17 @@ class PoissonDisk(QMCEngine):
 
         .. versionadded:: 1.10.0
 
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         .. versionchanged:: 1.15.0
 
             As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-            transition from use of `rsnumpy.random.RandomState` to
-            `rsnumpy.random.Generator`, this keyword was changed from `seed` to
+            transition from use of `rsarray.random.RandomState` to
+            `rsarray.random.Generator`, this keyword was changed from `seed` to
             `rng`. For an interim period, both keywords will continue to work, although
             only one may be specified at a time. After the interim period, function
             calls using the `seed` keyword will emit warnings. Following a
@@ -2051,7 +2051,7 @@ class PoissonDisk(QMCEngine):
     --------
     Generate a 2D sample using a `radius` of 0.2.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from matplotlib.collections import PatchCollection
     >>> from scicore.stats import qmc
@@ -2328,17 +2328,17 @@ class MultivariateNormalQMC:
         If True, use inverse transform instead of Box-Muller. Default is True.
     engine : QMCEngine, optional
         Quasi-Monte Carlo engine sampler. If None, `Sobol` is used.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         .. versionchanged:: 1.15.0
 
             As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-            transition from use of `rsnumpy.random.RandomState` to
-            `rsnumpy.random.Generator`, this keyword was changed from `seed` to
+            transition from use of `rsarray.random.RandomState` to
+            `rsarray.random.Generator`, this keyword was changed from `seed` to
             `rng`. For an interim period, both keywords will continue to work, although
             only one may be specified at a time. After the interim period, function
             calls using the `seed` keyword will emit warnings. Following a
@@ -2498,17 +2498,17 @@ class MultinomialQMC:
         Number of trials.
     engine : QMCEngine, optional
         Quasi-Monte Carlo engine sampler. If None, `Sobol` is used.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         .. versionchanged:: 1.15.0
 
             As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-            transition from use of `rsnumpy.random.RandomState` to
-            `rsnumpy.random.Generator`, this keyword was changed from `seed` to
+            transition from use of `rsarray.random.RandomState` to
+            `rsarray.random.Generator`, this keyword was changed from `seed` to
             `rng`. For an interim period, both keywords will continue to work, although
             only one may be specified at a time. After the interim period, function
             calls using the `seed` keyword will emit warnings. Following a
@@ -2823,7 +2823,7 @@ def _lloyd_centroidal_voronoi_tessellation(
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.spatial import distance
     >>> from scicore.stats._qmc import _lloyd_centroidal_voronoi_tessellation
     >>> rng = np.random.default_rng()

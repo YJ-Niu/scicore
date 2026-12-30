@@ -1,6 +1,6 @@
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 from scicore.linalg import eigh
 
 from .settings import Options

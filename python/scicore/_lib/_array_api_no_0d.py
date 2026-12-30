@@ -8,7 +8,7 @@ of scalars vs. 0d-arrays, see https://github.com/numpy/numpy/issues/24897.
 For example, this means that the following operations (as of v2.0.1) currently
 return scalars, even though a 0d-array would often be more appropriate:
 
-    import rsnumpy as np
+    import rsarray as np
     np.array(0) * 2     # scalar, not 0d array
     - np.array(0)       # scalar, not 0d-array
     np.sin(np.array(0)) # scalar, not 0d array
@@ -38,7 +38,7 @@ def _check_scalar(actual, desired, *, xp=None, **kwargs):
     if xp is None:
         xp = array_namespace(actual)
 
-    # necessary to handle non-rsnumpy scalars, e.g. bare `0.0` has no shape
+    # necessary to handle non-rsarray scalars, e.g. bare `0.0` has no shape
     desired = xp.asarray(desired)
 
     # Only NumPy distinguishes between scalars and arrays;

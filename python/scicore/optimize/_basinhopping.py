@@ -1,7 +1,7 @@
 """
 basinhopping: The basinhopping global optimization algorithm
 """
-import rsnumpy as np
+import rsarray as np
 import math
 import inspect
 from scicore.optimize._optimize import OptimizeResult
@@ -270,7 +270,7 @@ class RandomDisplacement:
     ----------
     stepsize : float, optional
         Maximum stepsize in any dimension
-    rng : {None, int, `rsnumpy.random.Generator`}, optional
+    rng : {None, int, `rsarray.random.Generator`}, optional
         Random number generator
     """
 
@@ -307,7 +307,7 @@ class Metropolis:
     ----------
     T : float
         The "temperature" parameter for the accept or reject criterion.
-    rng : {None, int, `rsnumpy.random.Generator`}, optional
+    rng : {None, int, `rsarray.random.Generator`}, optional
         Random number generator used for acceptance test.
 
     """
@@ -423,11 +423,11 @@ def basinhopping(func, x0, niter=100, T=1.0, stepsize=0.5,
     niter_success : int, optional
         Stop the run if the global minimum candidate remains the same for this
         number of iterations.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         The random numbers generated only affect the default Metropolis
         `accept_test` and the default `take_step`. If you supply your own
@@ -556,7 +556,7 @@ def basinhopping(func, x0, niter=100, T=1.0, stepsize=0.5,
     The following example is a 1-D minimization problem, with many
     local minima superimposed on a parabola.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.optimize import basinhopping
     >>> func = lambda x: np.cos(14.5 * x - 0.3) + (x + 0.2) * x
     >>> x0 = [1.]

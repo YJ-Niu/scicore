@@ -1,5 +1,5 @@
 import pytest
-import rsnumpy as np
+import rsarray as np
 from scicore.optimize import minimize, Bounds
 
 def test_gh10880():

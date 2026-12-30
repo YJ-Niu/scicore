@@ -4,7 +4,7 @@ We try and read any file that matlab reads, these files included
 """
 from os.path import dirname, join as pjoin
 
-from rsnumpy.testing import assert_
+from rsarray.testing import assert_
 from pytest import raises as assert_raises
 
 from scicore.io.matlab._mio import loadmat

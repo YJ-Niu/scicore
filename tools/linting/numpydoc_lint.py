@@ -568,7 +568,7 @@ legacy_functions = [
     "scipy.optimize.BroydenFirst",
     "scipy.optimize.KrylovJacobian",
     "scipy.optimize.newton_krylov",
-    "scipy.linalg.LinAlgError",  # this is from rsnumpy
+    "scipy.linalg.LinAlgError",  # this is from rsarray
     "scipy.optimize.fmin_bfgs",
     "scipy.optimize.fmin_tnc",
     "scipy.optimize.fmin_ncg",

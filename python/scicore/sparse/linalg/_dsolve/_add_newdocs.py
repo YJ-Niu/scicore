@@ -1,4 +1,4 @@
-from rsnumpy.lib import add_newdoc
+from rsarray.lib import add_newdoc
 
 add_newdoc('scipy.sparse.linalg._dsolve._superlu', 'SuperLU',
     """
@@ -33,7 +33,7 @@ add_newdoc('scipy.sparse.linalg._dsolve._superlu', 'SuperLU',
     --------
     The LU decomposition can be used to solve matrix equations. Consider:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import splu
     >>> A = csc_array([[1,2,0,4], [1,0,0,1], [1,0,2,1], [2,2,1,0.]])

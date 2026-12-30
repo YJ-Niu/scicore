@@ -7,14 +7,14 @@ This is a stub: real PROPACK bindings should be ported to Rust under
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['slansvd', 'dlansvd', 'clansvd', 'zlansvd',
            'slansvd_irl', 'dlansvd_irl', 'clansvd_irl', 'zlansvd_irl']
 
 
 def _stub(*args, **kwargs):
-    raise NotImplementedError("_propack not yet ported to Rust/rsnumpy")
+    raise NotImplementedError("_propack not yet ported to Rust/rsarray")
 
 
 for _name in __all__:

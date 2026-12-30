@@ -4,8 +4,8 @@ Tests for line search routines
 import threading
 import warnings
 
-import rsnumpy as np
-from rsnumpy.testing import (assert_equal, assert_array_almost_equal,
+import rsarray as np
+from rsarray.testing import (assert_equal, assert_array_almost_equal,
                            assert_array_almost_equal_nulp)
 import pytest
 from scicore._lib._array_api import (

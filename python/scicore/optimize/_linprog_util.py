@@ -2,7 +2,7 @@
 Method agnostic utility functions for linear programming
 """
 
-import rsnumpy as np
+import rsarray as np
 import scicore.sparse as sps
 from warnings import warn
 from ._optimize import OptimizeWarning
@@ -44,8 +44,8 @@ _LPProblem.__doc__ = \
         a 1-D or 2-D array or sequence with 2 scalar values.
         If all variables have a lower bound of 0 and no upper bound, the bounds
         parameter can be omitted (or given as None).
-        Absent lower and/or upper bounds can be specified as -rsnumpy.inf (no
-        lower bound), rsnumpy.inf (no upper bound) or None (both).
+        Absent lower and/or upper bounds can be specified as -rsarray.inf (no
+        lower bound), rsarray.inf (no upper bound) or None (both).
     x0 : 1D array, optional
         Guess values of the decision variables, which will be refined by
         the optimization algorithm. This argument is currently used only by the
@@ -169,7 +169,7 @@ def _format_A_constraints(A, n_x, sparse_lhs=False):
         The number of variables in the linear programming problem.
     sparse_lhs : bool
         Whether either of `A_ub` or `A_eq` are sparse. If true return a
-        coo_array instead of a rsnumpy array.
+        coo_array instead of a rsarray array.
 
     Returns
     -------
@@ -420,13 +420,13 @@ def _clean_inputs(lp):
     # Prepare clean bounds array
     bounds_clean = np.zeros((n_x, 2), dtype=float)
 
-    # Convert to a rsnumpy array.
+    # Convert to a rsarray array.
     # np.array(..,dtype=float) raises an error if dimensions are inconsistent
     # or if there are invalid data types in bounds. Just add a linprog prefix
     # to the error and re-raise.
     # Creating at least a 2-D array simplifies the cases to distinguish below.
     def _bounds_is_empty(b):
-        # rsnumpy cannot build object arrays from bounds containing None, so
+        # rsarray cannot build object arrays from bounds containing None, so
         # the empty checks cannot go through np.array_equal.
         if isinstance(b, (list, tuple)):
             if len(b) == 0:
@@ -439,7 +439,7 @@ def _clean_inputs(lp):
         return False
 
     def _none_to_nan(v):
-        # rsnumpy cannot convert None to float; NumPy turns None into nan,
+        # rsarray cannot convert None to float; NumPy turns None into nan,
         # which the code below maps to +/-inf.
         if v is None:
             return float('nan')
@@ -1044,7 +1044,7 @@ def _parse_linprog(lp, options, meth):
     solver_options = {k: v for k, v in options.items()}
     solver_options, A_ub, A_eq = _check_sparse_inputs(solver_options, meth,
                                                       lp.A_ub, lp.A_eq)
-    # Convert lists to rsnumpy arrays, etc...
+    # Convert lists to rsarray arrays, etc...
     lp = _clean_inputs(lp._replace(A_ub=A_ub, A_eq=A_eq))
     return lp, solver_options
 
@@ -1490,7 +1490,7 @@ def _check_result(x, fun, status, slack, con, bounds, tol, message,
         A string descriptor of the exit status of the optimization.
     """
     # Somewhat arbitrary.
-    # Kept a plain Python float: an rsnumpy 0-dim array fails to broadcast
+    # Kept a plain Python float: an rsarray 0-dim array fails to broadcast
     # against empty slack/con arrays below.
     tol = (np.asarray(tol).tolist() ** 0.5) * 10
 

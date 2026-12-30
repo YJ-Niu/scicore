@@ -1,6 +1,6 @@
 from ._ufuncs import _lambertw
 
-import rsnumpy as np
+import rsarray as np
 
 
 def lambertw(z, k=0, tol=1e-8):
@@ -73,7 +73,7 @@ def lambertw(z, k=0, tol=1e-8):
     --------
     The Lambert W function is the inverse of ``w exp(w)``:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import lambertw
     >>> w = lambertw(1)
     >>> w

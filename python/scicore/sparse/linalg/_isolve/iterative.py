@@ -1,5 +1,5 @@
 import warnings
-import rsnumpy as np
+import rsarray as np
 from scicore.sparse.linalg._interface import LinearOperator
 from .utils import make_system
 from scicore.linalg import get_lapack_funcs
@@ -78,7 +78,7 @@ def bicg(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None, callback=No
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import bicg
     >>> A = csc_array([[3, 2, 0], [1, -1, 0], [0, 5, 1.]])
@@ -214,7 +214,7 @@ def bicgstab(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import bicgstab
     >>> R = np.array([[4, 2, 0, 1],
@@ -365,7 +365,7 @@ def cg(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None, callback=None
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import cg
     >>> P = np.array([[4, 0, 1, 0],
@@ -486,7 +486,7 @@ def cgs(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None, callback=Non
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import cgs
     >>> R = np.array([[4, 2, 0, 1],
@@ -668,7 +668,7 @@ def gmres(A, b, x0=None, *, rtol=1e-5, atol=0., restart=None, maxiter=None, M=No
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import gmres
     >>> A = csc_array([[3, 2, 0], [1, -1, 0], [0, 5, 1]], dtype=float)
@@ -902,7 +902,7 @@ def qmr(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M1=None, M2=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import qmr
     >>> A = csc_array([[3., 2., 0.], [1., -1., 0.], [0., 5., 1.]])

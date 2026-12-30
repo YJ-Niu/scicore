@@ -3,7 +3,7 @@
 import warnings
 from functools import partial
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore import optimize
 from scicore import integrate

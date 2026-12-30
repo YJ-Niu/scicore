@@ -5,8 +5,8 @@ import math
 import functools
 from fractions import Fraction
 
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_
+import rsarray as np
+from rsarray.testing import assert_equal, assert_
 import pytest
 from pytest import raises as assert_raises
 from scicore.conftest import skip_xp_invalid_arg
@@ -390,7 +390,7 @@ class TestContainsNaN:
         elif nan_policy == 'propagate':
             assert _contains_nan(x, nan_policy)
 
-    @pytest.mark.skip_xp_backends("rsnumpy", reason="lazy backends only")
+    @pytest.mark.skip_xp_backends("rsarray", reason="lazy backends only")
     @pytest.mark.skip_xp_backends("cupy", reason="lazy backends only")
     @pytest.mark.skip_xp_backends("array_api_strict", reason="lazy backends only")
     @pytest.mark.skip_xp_backends("torch", reason="lazy backends only")

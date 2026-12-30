@@ -1,6 +1,6 @@
 """Apply Givens rotations to eliminate a diagonal block."""
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import linalg as _rust_linalg
 

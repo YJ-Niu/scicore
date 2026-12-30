@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy import abs, asarray
+import rsarray as np
+from rsarray import abs, asarray
 
 from ..common import safe_import  # noqa:F401
 

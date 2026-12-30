@@ -6,8 +6,8 @@ Unit test for Linear Programming via Simplex Algorithm.
 # https://github.com/scipy/scipy/issues/5400
 # https://github.com/scipy/scipy/issues/6690
 
-import rsnumpy as np
-from rsnumpy.testing import (
+import rsarray as np
+from rsarray.testing import (
     assert_,
     assert_allclose,
     assert_equal)

@@ -1,7 +1,7 @@
 """Compute the action of the matrix exponential."""
 from warnings import warn
 
-import rsnumpy as np
+import rsarray as np
 
 import scicore.linalg
 from scicore.linalg._decomp_qr import qr
@@ -55,7 +55,7 @@ def traceest(A, m3, seed=None):
         Number of matrix-vector products divided by 3 used to estimate the
         trace.
     seed : optional
-        Seed for `rsnumpy.random.default_rng`.
+        Seed for `rsarray.random.default_rng`.
         Can be provided to obtain deterministic results.
 
     Returns
@@ -150,7 +150,7 @@ def expm_multiply(A, B, start=None, stop=None, num=None,
     Notes
     -----
     The optional arguments defining the sequence of evenly spaced time points
-    are compatible with the arguments of `rsnumpy.linspace`.
+    are compatible with the arguments of `rsarray.linspace`.
 
     The output ndarray shape is somewhat complicated so I explain it here.
     The ndim of the output could be either 1, 2, or 3.
@@ -182,7 +182,7 @@ def expm_multiply(A, B, start=None, stop=None, num=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import expm, expm_multiply
     >>> A = csc_array([[1, 0], [0, 1]])

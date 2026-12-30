@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Iterator, Sequence
 from types import EllipsisType, GenericAlias, ModuleType
 
-import rsnumpy as np
+import rsarray as np
 
 import scicore.spatial.transform._rotation_cy as cython_backend
 import scicore.spatial.transform._rotation_xp as xp_backend
@@ -27,9 +27,9 @@ backend_registry = {array_namespace(np.empty(0)): cython_backend}
 def select_backend(xp: ModuleType, cython_compatible: bool):
     """Select the backend for the given array library.
 
-    We need this selection function because the Cython backend for rsnumpy does not
+    We need this selection function because the Cython backend for rsarray does not
     support quaternions of arbitrary dimensions. We therefore only use the Array API
-    backend for rsnumpy if we are dealing with rotations of more than one leading
+    backend for rsarray if we are dealing with rotations of more than one leading
     dimension.
     """
     if is_numpy(xp) and not cython_compatible:
@@ -43,7 +43,7 @@ def select_backend(xp: ModuleType, cython_compatible: bool):
 
 
 def _promote(*args: ArrayLike, xp: ModuleType) -> Array:
-    """Promote arrays to float64 for rsnumpy, else according to the Array API spec.
+    """Promote arrays to float64 for rsarray, else according to the Array API spec.
 
     The return array dtype follows the following rules:
     - If quat is an ArrayLike or NumPy array, we always promote to float64
@@ -197,7 +197,7 @@ class Rotation:
     Examples
     --------
     >>> from scicore.spatial.transform import Rotation as R
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     A `Rotation` instance can be initialized in any of the above formats and
     converted to any of the others. The underlying object is independent of the
@@ -307,7 +307,7 @@ class Rotation:
     array([[0.        , 0.38268343, 0.        , 0.92387953],
            [0.39190384, 0.36042341, 0.43967974, 0.72331741]])
 
-    In fact it can be converted to rsnumpy.array:
+    In fact it can be converted to rsarray.array:
 
     >>> r_array = np.asarray(r)
     >>> r_array.shape
@@ -581,7 +581,7 @@ class Rotation:
         Examples
         --------
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Initialize a single rotation:
 
@@ -690,7 +690,7 @@ class Rotation:
         Examples
         --------
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Initialize a single rotation:
 
@@ -971,7 +971,7 @@ class Rotation:
         Examples
         --------
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Initialize a single rotation:
 
@@ -1047,7 +1047,7 @@ class Rotation:
 
         Returns
         -------
-        quat : `rsnumpy.ndarray`, shape (..., 4)
+        quat : `rsarray.ndarray`, shape (..., 4)
             Shape depends on shape of inputs used for initialization.
 
         References
@@ -1057,7 +1057,7 @@ class Rotation:
         Examples
         --------
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         A rotation can be represented as a quaternion with either scalar-last
         (default) or scalar-first component order.
@@ -1118,7 +1118,7 @@ class Rotation:
         Examples
         --------
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Represent a single rotation:
 
@@ -1185,7 +1185,7 @@ class Rotation:
         Examples
         --------
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Represent a single rotation:
 
@@ -1285,7 +1285,7 @@ class Rotation:
         Examples
         --------
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Represent a single rotation:
 
@@ -1408,7 +1408,7 @@ class Rotation:
         Examples
         --------
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Davenport angles are a generalization of Euler angles, when we use the
         canonical basis axes:
@@ -1487,7 +1487,7 @@ class Rotation:
         Examples
         --------
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Represent a single rotation:
 
@@ -1602,7 +1602,7 @@ class Rotation:
         ----------
         vectors : array_like, shape (..., 3)
             Each `vectors[..., :]` represents a vector in 3D space. The shape of
-            rotations and shape of vectors given must follow standard rsnumpy
+            rotations and shape of vectors given must follow standard rsarray
             broadcasting rules: either one of them equals unity or they both
             equal each other.
         inverse : bool, optional
@@ -1613,13 +1613,13 @@ class Rotation:
         -------
         rotated_vectors : ndarray, shape (..., 3)
             Result of applying rotation on input vectors.
-            Shape is determined according to rsnumpy broadcasting rules. I.e., the result
+            Shape is determined according to rsarray broadcasting rules. I.e., the result
             will have the shape `np.broadcast_shapes(r.shape, v.shape[:-1]) + (3,)`
 
         Examples
         --------
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Single rotation applied on a single vector:
 
@@ -1740,7 +1740,7 @@ class Rotation:
         -------
         composition : `Rotation` instance
             This function supports composition of multiple rotations at a time.
-            Composition follows standard rsnumpy broadcasting rules. The resulting
+            Composition follows standard rsarray broadcasting rules. The resulting
             `Rotation` object will have the shape
             `np.broadcast_shapes(p.shape, q.shape)`. In dimensions with size > 1,
             rotations are composed with matching indices. In dimensions with only
@@ -1750,7 +1750,7 @@ class Rotation:
         Examples
         --------
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Composition of two single rotations:
 
@@ -1900,7 +1900,7 @@ class Rotation:
         Examples
         --------
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Inverting a single rotation:
 
@@ -1936,7 +1936,7 @@ class Rotation:
         Examples
         --------
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> r = R.from_quat(np.eye(4))
         >>> r.as_quat()
         array([[ 1., 0., 0., 0.],
@@ -1953,10 +1953,10 @@ class Rotation:
         """
         magnitude = self._backend.magnitude(self._quat)
         if self._single:
-            # Special handling for rsnumpy and single rotations. self._single is only set
-            # if xp is rsnumpy. We therefore know that magnitude is a rsnumpy array and
+            # Special handling for rsarray and single rotations. self._single is only set
+            # if xp is rsarray. We therefore know that magnitude is a rsarray array and
             # that it contains a single element. Previously this code returned a Python
-            # float in that case. Here we return a rsnumpy float64 scalar. All other
+            # float in that case. Here we return a rsarray float64 scalar. All other
             # Array API libraries return 0d arrays instead.
             # See https://github.com/scipy/scipy/pull/23198#issuecomment-3003757848
             return magnitude[0]
@@ -1984,15 +1984,15 @@ class Rotation:
 
         Returns
         -------
-        approx_equal : Array or `rsnumpy.bool`
-            Whether the rotations are approximately equal, `rsnumpy.bool` if object
-            contains a single rsnumpy rotation and Array if object contains multiple
+        approx_equal : Array or `rsarray.bool`
+            Whether the rotations are approximately equal, `rsarray.bool` if object
+            contains a single rsarray rotation and Array if object contains multiple
             rotations or is from another library.
 
         Examples
         --------
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> p = R.from_quat([0, 0, 0, 1])
         >>> q = R.from_quat(np.eye(4))
         >>> p.approx_equal(q)
@@ -2316,11 +2316,11 @@ class Rotation:
         num : int or None, optional
             Number of random rotations to generate. If None (default), then a
             single rotation is generated.
-        rng : `rsnumpy.random.Generator`, optional
+        rng : `rsarray.random.Generator`, optional
             Pseudorandom number generator state. When `rng` is None, a new
-            `rsnumpy.random.Generator` is created using entropy from the
-            operating system. Types other than `rsnumpy.random.Generator` are
-            passed to `rsnumpy.random.default_rng` to instantiate a `Generator`.
+            `rsarray.random.Generator` is created using entropy from the
+            operating system. Types other than `rsarray.random.Generator` are
+            passed to `rsarray.random.default_rng` to instantiate a `Generator`.
         shape : tuple of ints, optional
             Shape of random rotations to generate. If specified, `num` must be None.
 
@@ -2494,7 +2494,7 @@ class Rotation:
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.spatial.transform import Rotation as R
 
         Here we run the baseline Kabsch algorithm to best align two sets of

@@ -1,6 +1,6 @@
-import rsnumpy as np
-from rsnumpy import pi, log, sqrt
-from rsnumpy.testing import assert_, assert_allclose, assert_equal
+import rsarray as np
+from rsarray import pi, log, sqrt
+from rsarray.testing import assert_, assert_allclose, assert_equal
 
 from scicore.special._testutils import FuncData
 import scicore.special as sc

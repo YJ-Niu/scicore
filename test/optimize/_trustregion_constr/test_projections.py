@@ -1,9 +1,9 @@
-import rsnumpy as np
+import rsarray as np
 import scicore.linalg
 from scicore.sparse import csc_array
 from scicore.optimize._trustregion_constr.projections \
     import projections, orthogonality
-from rsnumpy.testing import (TestCase, assert_array_almost_equal,
+from rsarray.testing import (TestCase, assert_array_almost_equal,
                            assert_equal, assert_allclose)
 
 try:

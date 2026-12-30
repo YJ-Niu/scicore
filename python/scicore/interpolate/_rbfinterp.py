@@ -2,7 +2,7 @@
 import warnings
 from types import GenericAlias
 
-import rsnumpy as np
+import rsarray as np
 from scicore.spatial import KDTree
 
 from . import _rbfinterp_np
@@ -209,7 +209,7 @@ class RBFInterpolator:
     --------
     Demonstrate interpolating scattered data to a grid in 2-D.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.interpolate import RBFInterpolator
     >>> from scicore.stats.qmc import Halton
@@ -258,7 +258,7 @@ class RBFInterpolator:
         if neighbors is not None:
             if not is_numpy(xp):
                 raise NotImplementedError(
-                    "neighbors not None is rsnumpy-only because it relies on KDTree"
+                    "neighbors not None is rsarray-only because it relies on KDTree"
                 )
 
         y = _asarray(y, dtype=xp.float64, order="C", xp=xp)
@@ -521,7 +521,7 @@ class RBFInterpolator:
                 self._coeffs,
                 memory_budget=memory_budget)
         else:
-            # XXX: this relies on KDTree, hence is rsnumpy-only until KDTree is converted
+            # XXX: this relies on KDTree, hence is rsarray-only until KDTree is converted
             _build_and_solve_system = _get_backend(np)._build_and_solve_system
 
             # Get the indices of the k nearest observation points to each

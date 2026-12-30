@@ -8,12 +8,12 @@ Provides the FITPACK spline routines used by ``_fitpack_impl`` /
   fitter (``_regrid._regrid``).
 * Evaluation: ``splev`` / ``splder`` / ``bispev`` / ``parder`` /
   ``bispeu`` / ``pardeu`` are hand-rolled de Boor evaluators in pure Python
-  (no rsnumpy arithmetic, so no backend quirks).
+  (no rsarray arithmetic, so no backend quirks).
 """
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['splev', 'splder', 'bispev', 'bispeu', 'parder', 'pardeu',
            'curfit', 'regrid']

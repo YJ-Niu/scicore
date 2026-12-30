@@ -13,16 +13,16 @@ Calling conventions mirror the wrappers they replace:
 `piv` is **0-based** (SciPy's convention) even though LAPACK itself is 1-based;
 the conversion happens in Rust.
 
-Argument conversion lives in Python because it needs rsnumpy; the arithmetic
+Argument conversion lives in Python because it needs rsarray; the arithmetic
 runs in Rust via the unified extension.
 
-Only the double-precision real routines are offered.  rsnumpy stores every
+Only the double-precision real routines are offered.  rsarray stores every
 array as float64 and rejects complex arrays outright, so ``s-``, ``c-`` and
 ``z-`` variants have no data they could operate on -- see the note in
 ``scipy.linalg._fblas``.
 """
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import linalg as _rust_linalg
 getrf_f64 = _rust_linalg.getrf_f64

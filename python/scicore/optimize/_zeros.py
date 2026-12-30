@@ -12,7 +12,7 @@ warning message is printed (matching the C extension's behaviour).
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 
 def _report(failure_msg):

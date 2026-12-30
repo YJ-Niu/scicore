@@ -1,7 +1,7 @@
 //! Dense double-precision LAPACK kernels for `scipy.linalg._flapack`.
 //!
 //! SciPy's wrappers force every input to Fortran order before handing it to
-//! LAPACK.  rsnumpy is row-major, so each kernel transposes its input into
+//! LAPACK.  rsarray is row-major, so each kernel transposes its input into
 //! column-major on the way in and back on the way out.  That costs `O(n^2)`
 //! against LAPACK's `O(n^3)`, which is negligible and keeps the index
 //! arithmetic obvious.

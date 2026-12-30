@@ -18,7 +18,7 @@ from __future__ import annotations
 import math
 import sys
 
-import rsnumpy as np
+import rsarray as np
 
 
 __all__ = ['odeint', 'ODEintWarning', 'lsoda', 'zvode', 'dvode']
@@ -112,12 +112,12 @@ def odeint(func, y0, t, args=(), Dfun=None, col_deriv=0, ml=None, mu=None,
 
 def zvode(*args, **kwargs):
     """Stub for zvode."""
-    raise NotImplementedError("zvode not yet ported to Rust/rsnumpy")
+    raise NotImplementedError("zvode not yet ported to Rust/rsarray")
 
 
 def dvode(*args, **kwargs):
     """Stub for dvode."""
-    raise NotImplementedError("dvode not yet ported to Rust/rsnumpy")
+    raise NotImplementedError("dvode not yet ported to Rust/rsarray")
 
 
 # ============================================================================
@@ -224,7 +224,7 @@ class _LsodaCallbacks:
 
         ``y`` is passed through as a plain Python list (not an array) so the
         user function's arithmetic stays on native floats; this mirrors the
-        ``odeint`` convention and avoids per-element rsnumpy scalar overhead.
+        ``odeint`` convention and avoids per-element rsarray scalar overhead.
         """
         try:
             if self.tfirst:

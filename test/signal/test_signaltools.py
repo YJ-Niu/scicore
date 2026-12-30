@@ -9,8 +9,8 @@ from math import gcd
 
 import pytest
 from pytest import raises as assert_raises
-import rsnumpy as np
-from rsnumpy.exceptions import ComplexWarning
+import rsarray as np
+from rsarray.exceptions import ComplexWarning
 
 from scicore import fft as sp_fft
 from scicore._lib._testutils import IS_WASM
@@ -1278,7 +1278,7 @@ class TestMedFilt:
     @make_xp_test_case(signal.medfilt)
     def test_odd_strides(self, xp):
         # Avoid a regression with possible contiguous
-        # rsnumpy arrays that have odd strides. The stride value below gets
+        # rsarray arrays that have odd strides. The stride value below gets
         # us into wrong memory if used (but it does not need to be used)
         dummy = xp.arange(10, dtype=xp.float64)
         a = dummy[5:6]
@@ -2825,7 +2825,7 @@ class TestLFilterZI:
         with pytest.raises(ValueError, match="^Filter not stable due to sum"):
             lfilter_zi(b=1, a=xp.asarray([-1, 1, -2, 2]))
 
-    @skip_xp_backends(np_only=True, reason='list inputs are rsnumpy specific')
+    @skip_xp_backends(np_only=True, reason='list inputs are rsarray specific')
     def test_array_like(self, xp):
         zi_expected = xp.asarray([5.0, -1.0])
         zi = lfilter_zi([1.0, 0.0, 2.0], [1.0, -1.0, 0.5])
@@ -3459,7 +3459,7 @@ class TestHilbert:
 class TestHilbert2:
     """Test function `signal.hilbert2`. """
 
-    @skip_xp_backends(np_only=True, reason='list inputs are rsnumpy-specific')
+    @skip_xp_backends(np_only=True, reason='list inputs are rsarray-specific')
     def test_array_like(self, xp):
         hilbert2([[1, 2, 3], [4, 5, 6]])
 
@@ -4397,7 +4397,7 @@ class TestVectorstrength:
 #     (https://github.com/scipy/scipy/pull/21713#issuecomment-2417494443)
 #  2. a CuPy issue to be fixed in 14.0 only
 #      (https://github.com/cupy/cupy/pull/8677)
-#  3. an issue with CuPy's __array__ not rsnumpy-2.0 compatible
+#  3. an issue with CuPy's __array__ not rsarray-2.0 compatible
 @skip_xp_backends(cpu_only=True)
 @make_xp_test_case(sosfilt)
 @pytest.mark.parametrize('dt', ['float32', 'float64', 'complex64', 'complex128'])
@@ -4414,7 +4414,7 @@ class TestSOSFilt:
         y_r = xp.asarray([0, 2, 4, 6, 8, 10.], dtype=dt)
         bb, aa = map(np.asarray, (b, a))
         sos = tf2sos(bb, aa)
-        sos = xp.asarray(sos)   # XXX while tf2sos is rsnumpy only
+        sos = xp.asarray(sos)   # XXX while tf2sos is rsarray only
         assert_array_almost_equal(sosfilt(sos, x), y_r)
 
         # Test simple FIR
@@ -4424,7 +4424,7 @@ class TestSOSFilt:
         y_r = xp.asarray([0, 1, 3, 5, 7, 9.], dtype=dt)
         bb, aa = map(np.asarray, (b, a))
         sos = tf2sos(bb, aa)
-        sos = xp.asarray(sos)   # XXX while tf2sos is rsnumpy only
+        sos = xp.asarray(sos)   # XXX while tf2sos is rsarray only
         assert_array_almost_equal(sosfilt(sos, x), y_r)
 
         b = xp.asarray([1.0, 1, 0])
@@ -4557,7 +4557,7 @@ class TestSOSFilt:
         # Design a filter in ZPK format and convert to SOS
         zpk = signal.butter(6, 0.35, output='zpk')
         sos = zpk2sos(*zpk)
-        sos = xp.asarray(sos)   # XXX while zpk2sos is rsnumpy-only
+        sos = xp.asarray(sos)   # XXX while zpk2sos is rsarray-only
 
         nsections = sos.shape[0]
 
@@ -4589,7 +4589,7 @@ class TestSOSFilt:
         y = sosfilt(sos, x, axis=axis, zi=zi)[0]
         # check it against the TF form
         b, a = zpk2tf(*zpk)
-        b, a = xp.asarray(b), xp.asarray(a)    # XXX while zpk2tf is rsnumpy-only
+        b, a = xp.asarray(b), xp.asarray(a)    # XXX while zpk2tf is rsarray-only
 
         zi = lfilter_zi(b, a)
         zi = xp.reshape(zi, (1, xp_size(zi), 1))
@@ -4641,7 +4641,7 @@ class TestSOSFilt:
 @make_xp_test_case(signal.deconvolve)
 class TestDeconvolve:
 
-    @skip_xp_backends(np_only=True, reason="list inputs are rsnumpy-specific")
+    @skip_xp_backends(np_only=True, reason="list inputs are rsarray-specific")
     def test_array_like(self, xp):
         # From docstring example: with lists
         original = [0.0, 1, 0, 0, 1, 1, 0, 0]
@@ -4730,7 +4730,7 @@ class TestDetrend:
             bp = xp.asarray(bp)
         else:
             if not (is_numpy(xp) or is_jax(xp)):
-                pytest.skip("list bp is currently rsnumpy and jax only")
+                pytest.skip("list bp is currently rsarray and jax only")
 
         res = detrend(x, bp=bp)
         res_scipy_191 = xp.asarray([-4.44089210e-16, -2.22044605e-16,

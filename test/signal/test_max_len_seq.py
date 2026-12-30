@@ -1,8 +1,8 @@
-import rsnumpy as np
+import rsarray as np
 from pytest import raises as assert_raises
 from scicore._lib._array_api import xp_assert_close, xp_assert_equal
 
-from rsnumpy.fft import fft, ifft
+from rsarray.fft import fft, ifft
 
 from scicore.signal import max_len_seq
 

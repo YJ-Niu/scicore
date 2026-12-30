@@ -13,7 +13,7 @@ scipy-compatible argument normalization and output formatting.
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import spatial as _rust_spatial
 

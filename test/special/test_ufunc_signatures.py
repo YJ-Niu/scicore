@@ -8,13 +8,13 @@ float32 preserving signatures must now be tested since it is no
 longer guaranteed.
 """
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 import scicore.special._ufuncs
 import scicore.special._gufuncs
 import scicore.special as special
 
-from rsnumpy.testing import assert_equal
+from rsarray.testing import assert_equal
 
 
 # Single precision is not implemented for these ufuncs;
@@ -104,7 +104,7 @@ def test_nep50(ufunc):
         # since we only care about dtypes and not values here, just use an appropriately
         # typed nan for each argument.
         args = [_get_nan_val(typecode) for typecode in input_types]
-        # swap out a random one of the nans with an appropriately typed rsnumpy scalar.
+        # swap out a random one of the nans with an appropriately typed rsarray scalar.
         idx = rng.choice(len(args))
         args[idx] = float("nan") if np.isrealobj(args[idx]) else complex("nan")
         result = ufunc(*args)

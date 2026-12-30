@@ -1,5 +1,5 @@
 """benchmarks for the scipy.sparse.csgraph module"""
-import rsnumpy as np
+import rsarray as np
 import scipy.sparse
 
 from .common import Benchmark, require_memory, safe_import

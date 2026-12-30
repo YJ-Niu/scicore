@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 
 from functools import cached_property
@@ -22,7 +22,7 @@ class GaussLegendreQuadrature(FixedRule):
     Evaluate a 1D integral. Note in this example that ``f`` returns an array, so the
     estimates will also be arrays.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.integrate import cubature
     >>> from scicore.integrate._rules import GaussLegendreQuadrature
     >>> def f(x):

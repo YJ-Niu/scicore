@@ -1,7 +1,7 @@
 import pytest
-import rsnumpy as np
-from rsnumpy.random import default_rng
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.random import default_rng
+from rsarray.testing import assert_allclose
 
 from scicore import linalg
 from scicore.__config__ import CONFIG

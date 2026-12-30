@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 from .common import Benchmark
 

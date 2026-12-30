@@ -1,7 +1,7 @@
 """Tests for _sketches.py."""
 
-import rsnumpy as np
-from rsnumpy.testing import assert_, assert_equal
+import rsarray as np
+from rsarray.testing import assert_, assert_equal
 
 from scicore.linalg import clarkson_woodruff_transform
 from scicore.linalg._sketches import _cwt_matrix

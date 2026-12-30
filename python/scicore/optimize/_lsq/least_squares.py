@@ -1,8 +1,8 @@
 """Generic interface for least-squares minimization."""
 from warnings import warn
 
-import rsnumpy as np
-from rsnumpy.linalg import norm
+import rsarray as np
+from rsarray.linalg import norm
 
 from scicore.sparse.linalg import LinearOperator
 from scicore.optimize import _minpack
@@ -673,7 +673,7 @@ def least_squares(
     In this example we find a minimum of the Rosenbrock function without bounds
     on independent variables.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> def fun_rosenbrock(x):
     ...     return np.array([10 * (x[1] - x[0]**2), (1 - x[0])])
 
@@ -757,7 +757,7 @@ def least_squares(
     First, define the function which generates the data with noise and
     outliers, define the model parameters, and generate data:
 
-    >>> from rsnumpy.random import default_rng
+    >>> from rsarray.random import default_rng
     >>> rng = default_rng()
     >>> def gen_data(t, a, b, c, noise=0., n_outliers=0, seed=None):
     ...     rng = default_rng(seed)

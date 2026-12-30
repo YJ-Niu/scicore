@@ -1,7 +1,7 @@
 from typing import (overload, Any, SupportsFloat, Literal, Protocol, SupportsIndex)
 
-import rsnumpy as np
-from rsnumpy.typing import ArrayLike, NDArray
+import rsarray as np
+from rsarray.typing import ArrayLike, NDArray
 
 # Anything that can be parsed by `np.float64.__init__` and is thus
 # compatible with `ndarray.__setitem__` (for a float64 array)

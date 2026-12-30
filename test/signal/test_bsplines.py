@@ -1,6 +1,6 @@
 # pylint: disable=missing-docstring
 import math
-import rsnumpy as np
+import rsarray as np
 
 from scicore._external import array_api_extra as xpx
 from scicore._lib._array_api import (

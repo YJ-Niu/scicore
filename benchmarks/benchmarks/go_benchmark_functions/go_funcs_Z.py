@@ -1,4 +1,4 @@
-from rsnumpy import abs, sum, sign, arange
+from rsarray import abs, sum, sign, arange
 from .go_benchmark import Benchmark
 
 

@@ -2,11 +2,11 @@
 """
 Tests for numerical integration.
 """
-import rsnumpy as np
-from rsnumpy import (arange, zeros, array, dot, sqrt, cos, sin, eye, pi, exp,
+import rsarray as np
+from rsarray import (arange, zeros, array, dot, sqrt, cos, sin, eye, pi, exp,
                    allclose)
 
-from rsnumpy.testing import (
+from rsarray.testing import (
     assert_, assert_array_almost_equal,
     assert_allclose, assert_array_equal, assert_equal)
 import pytest

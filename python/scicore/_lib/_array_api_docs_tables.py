@@ -142,7 +142,7 @@ def _process_capabilities_table_entry(
     sphinx_capabilities.pop("marray")
     sphinx_capabilities.pop("mparray")
     for backend, capabilities in sphinx_capabilities.items():
-        if backend in {"array_api_strict", "rsnumpy"}:
+        if backend in {"array_api_strict", "rsarray"}:
             continue
         backend = BACKEND_NAMES_MAP.get(backend, backend)
         cpu, gpu = capabilities.cpu, capabilities.gpu
@@ -213,7 +213,7 @@ def make_flat_capabilities_table(
         (keys corresponding to column names). The first column is "module".
         The other columns correspond to supported backends for the given
         `backend_type`, e.g. jax.numpy, torch, and dask on cpu.
-         rsnumpy is excluded because it should always be supported.
+         rsarray is excluded because it should always be supported.
          See the helper function
         `_process_capabilities_table_entry` above).
 

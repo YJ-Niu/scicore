@@ -21,8 +21,8 @@ __all__ = [
 
 import warnings
 
-from rsnumpy import zeros, concatenate, ravel, diff, array
-import rsnumpy as np
+from rsarray import zeros, concatenate, ravel, diff, array
+import rsarray as np
 
 from . import _fitpack_impl
 from . import _fitpack  # type:ignore[attr-defined]
@@ -508,7 +508,7 @@ class UnivariateSpline:
     with ``nan``. A workaround is to use zero weights for not-a-number
     data points:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.interpolate import UnivariateSpline
     >>> x, y = np.array([1, 2, 3, 4]), np.array([1, np.nan, 3, 4])
     >>> w = np.isnan(y)
@@ -535,7 +535,7 @@ class UnivariateSpline:
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.interpolate import UnivariateSpline
     >>> rng = np.random.default_rng()
@@ -574,7 +574,7 @@ class UnivariateSpline:
     @staticmethod
     def validate_input(x, y, w, bbox, k, s, ext, check_finite):
         x, y = np.asarray(x), np.asarray(y)
-        # rsnumpy can't construct arrays from None entries; keep bbox as a
+        # rsarray can't construct arrays from None entries; keep bbox as a
         # list so None bounds reach `_curfit` (inferred from the data range).
         bbox = list(bbox)
         if w is not None:
@@ -801,7 +801,7 @@ class UnivariateSpline:
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.interpolate import UnivariateSpline
         >>> x = np.linspace(0, 3, 11)
         >>> y = x**2
@@ -838,7 +838,7 @@ class UnivariateSpline:
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.interpolate import UnivariateSpline
         >>> x = np.linspace(0, 3, 11)
         >>> y = x**2
@@ -927,7 +927,7 @@ class UnivariateSpline:
         --------
         This can be used for finding maxima of a curve:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.interpolate import UnivariateSpline
         >>> x = np.linspace(0, 10, 70)
         >>> y = np.sin(x)
@@ -975,7 +975,7 @@ class UnivariateSpline:
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.interpolate import UnivariateSpline
         >>> x = np.linspace(0, np.pi/2, 70)
         >>> y = 1 / np.sqrt(1 - 0.8*np.sin(x)**2)
@@ -1079,7 +1079,7 @@ class InterpolatedUnivariateSpline(UnivariateSpline):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.interpolate import InterpolatedUnivariateSpline
     >>> rng = np.random.default_rng()
@@ -1211,7 +1211,7 @@ class LSQUnivariateSpline(UnivariateSpline):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.interpolate import LSQUnivariateSpline, UnivariateSpline
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
@@ -1381,7 +1381,7 @@ class _BivariateSplineBase:
         Suppose that we want to bilinearly interpolate an exponentially decaying
         function in 2 dimensions.
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.interpolate import RectBivariateSpline
 
         We sample the function on a coarse grid. Note that the default indexing="xy"
@@ -1631,7 +1631,7 @@ class BivariateSpline(_BivariateSplineBase):
         Suppose that we want to bilinearly interpolate an exponentially decaying
         function in 2 dimensions.
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.interpolate import RectBivariateSpline
         >>> def f(x, y):
         ...     return np.exp(-np.sqrt((x / 2) ** 2 + y**2))
@@ -1997,7 +1997,7 @@ class RectBivariateSpline(BivariateSpline):
 
     def __init__(self, x, y, z, bbox=[None] * 4, kx=3, ky=3, s=0, maxit=20):
         x, y = ravel(x), ravel(y)
-        # rsnumpy can't construct arrays from None entries; keep bbox as a
+        # rsarray can't construct arrays from None entries; keep bbox as a
         # list so None bounds reach `_regrid_smth` (inferred from the data).
         bbox = list(bbox)
         z = np.asarray(z)
@@ -2116,7 +2116,7 @@ class SphereBivariateSpline(_BivariateSplineBase):
         sphere. The value of the function is known on a grid of longitudes and
         colatitudes.
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.interpolate import RectSphereBivariateSpline
         >>> def f(theta, phi):
         ...     return np.sin(theta) * np.cos(phi)
@@ -2192,7 +2192,7 @@ class SphereBivariateSpline(_BivariateSplineBase):
         sphere. The value of the function is known on a grid of longitudes and
         colatitudes.
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.interpolate import RectSphereBivariateSpline
         >>> def f(theta, phi):
         ...     return np.sin(theta) * np.cos(phi)
@@ -2285,7 +2285,7 @@ class SmoothSphereBivariateSpline(SphereBivariateSpline):
     Suppose we have global data on a coarse grid (the input data does not
     have to be on a grid):
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> theta = np.linspace(0., np.pi, 7)
     >>> phi = np.linspace(0., 2*np.pi, 9)
     >>> data = np.empty((theta.shape[0], phi.shape[0]))
@@ -2428,7 +2428,7 @@ class LSQSphereBivariateSpline(SphereBivariateSpline):
     have to be on a grid):
 
     >>> from scicore.interpolate import LSQSphereBivariateSpline
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
 
     >>> theta = np.linspace(0, np.pi, num=7)
@@ -2632,7 +2632,7 @@ class RectSphereBivariateSpline(SphereBivariateSpline):
     --------
     Suppose we have global data on a coarse grid
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> lats = np.linspace(10, 170, 9) * np.pi / 180.
     >>> lons = np.linspace(0, 350, 18) * np.pi / 180.
     >>> data = np.dot(np.atleast_2d(90. - np.linspace(-80., 80., 18)).T,

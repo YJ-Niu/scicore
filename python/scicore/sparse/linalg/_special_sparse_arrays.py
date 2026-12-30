@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from scicore.sparse.linalg._interface import LinearOperator
 from scicore.sparse import kron, eye_array, dia_array
 
@@ -67,7 +67,7 @@ of_the_second_derivative
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse.linalg import LaplacianNd
     >>> from scicore.sparse import diags_array, csgraph
     >>> from scicore.linalg import eigvalsh
@@ -569,7 +569,7 @@ class Sakurai(LinearOperator):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse.linalg._special_sparse_arrays import Sakurai
     >>> from scicore.linalg import eig_banded
     >>> n = 6
@@ -888,7 +888,7 @@ class MikotaPair:
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse.linalg._special_sparse_arrays import MikotaPair
     >>> n = 6
     >>> mik = MikotaPair(n)

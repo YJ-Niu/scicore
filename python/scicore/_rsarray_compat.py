@@ -1,23 +1,23 @@
-"""Compatibility layer between :mod:`rsnumpy` and the NumPy surface SciPy uses.
+"""Compatibility layer between :mod:`rsarray` and the NumPy surface SciPy uses.
 
-The SciPy source tree has been ported from ``numpy`` to ``rsnumpy``.  rsnumpy
+The SciPy source tree has been ported from ``numpy`` to ``rsarray``.  rsarray
 1.2.4 covers the vast majority of the NumPy 2.x Python API, but not everything
 that SciPy relies on.  This module fills the remaining gaps and registers the
-results on the :mod:`rsnumpy` package so that plain
+results on the :mod:`rsarray` package so that plain
 
-    from rsnumpy.testing import assert_allclose
-    import rsnumpy.testing as npt
+    from rsarray.testing import assert_allclose
+    import rsarray.testing as npt
 
 work exactly like they did with NumPy.
 
 Gaps handled here
 -----------------
-* ``rsnumpy.testing`` -- not shipped by rsnumpy at all, yet imported by ~800
+* ``rsarray.testing`` -- not shipped by rsarray at all, yet imported by ~800
   SciPy modules (``assert_allclose``, ``assert_equal``, ``assert_``, ...).
-* ``rsnumpy.ufunc`` / ``rsnumpy.fromfile`` / ``rsnumpy.memmap`` /
-  ``rsnumpy.float128`` / ``rsnumpy.float96`` / ``rsnumpy.matrix_power``.
+* ``rsarray.ufunc`` / ``rsarray.fromfile`` / ``rsarray.memmap`` /
+  ``rsarray.float128`` / ``rsarray.float96`` / ``rsarray.matrix_power``.
 * Arrays produced by NumPy-based C extensions are not instances of
-  ``rsnumpy.ndarray``; the ``asarray`` family below converts them instead of
+  ``rsarray.ndarray``; the ``asarray`` family below converts them instead of
   raising ``TypeError``.
 
 This module must be imported before any other SciPy module; ``scipy/__init__``
@@ -29,7 +29,7 @@ import types
 import unittest
 import warnings
 
-import rsnumpy
+import rsarray
 
 __all__ = ['install']
 
@@ -76,18 +76,18 @@ _FLAG_ALIASES = {
 
 # the pristine constructor - `install()` must not wrap it, otherwise `_adopt`
 # would recurse through the wrapper.
-_RS_ARRAY = rsnumpy.array
+_RS_ARRAY = rsarray.array
 
 
 def _is_foreign_array(obj):
-    """True for array-likes that rsnumpy refuses to adopt (e.g. NumPy arrays)."""
-    if isinstance(obj, rsnumpy.ndarray):
+    """True for array-likes that rsarray refuses to adopt (e.g. NumPy arrays)."""
+    if isinstance(obj, rsarray.ndarray):
         return False
     return hasattr(obj, '__array_interface__') or hasattr(obj, 'tolist')
 
 
 def _adopt(obj):
-    """Convert a foreign array-like into an ``rsnumpy.ndarray``."""
+    """Convert a foreign array-like into an ``rsarray.ndarray``."""
     try:
         return _RS_ARRAY(obj)
     except Exception:
@@ -104,12 +104,12 @@ def _to_rs(x):
 
 
 def _as(x):
-    """``rsnumpy.asarray`` that also accepts foreign (NumPy) arrays."""
-    return _to_rs(rsnumpy.asarray(_to_rs(x)))
+    """``rsarray.asarray`` that also accepts foreign (NumPy) arrays."""
+    return _to_rs(rsarray.asarray(_to_rs(x)))
 
 
 # ---------------------------------------------------------------------------
-# rsnumpy.testing
+# rsarray.testing
 # ---------------------------------------------------------------------------
 
 def _shape_msg(actual, desired, header):
@@ -119,17 +119,17 @@ def _shape_msg(actual, desired, header):
 
 def _mismatch_msg(actual, desired, mask, err_msg, header):
     try:
-        n_bad = int(rsnumpy.count_nonzero(mask))
-        n_tot = int(rsnumpy.size(mask))
+        n_bad = int(rsarray.count_nonzero(mask))
+        n_tot = int(rsarray.size(mask))
         pct = 100.0 * n_bad / n_tot if n_tot else 0.0
-        with rsnumpy.errstate(all='ignore'):
-            absdiff = rsnumpy.abs(_diff(actual, desired))
-        max_abs = float(rsnumpy.nanmax(absdiff)) if absdiff.size else 0.0
-        with rsnumpy.errstate(all='ignore'):
-            denom = rsnumpy.abs(desired)
-            denom = rsnumpy.where(denom == 0, 1, denom)
+        with rsarray.errstate(all='ignore'):
+            absdiff = rsarray.abs(_diff(actual, desired))
+        max_abs = float(rsarray.nanmax(absdiff)) if absdiff.size else 0.0
+        with rsarray.errstate(all='ignore'):
+            denom = rsarray.abs(desired)
+            denom = rsarray.where(denom == 0, 1, denom)
             reldiff = absdiff / denom
-        max_rel = float(rsnumpy.nanmax(reldiff)) if reldiff.size else 0.0
+        max_rel = float(rsarray.nanmax(reldiff)) if reldiff.size else 0.0
         extra = (f"\nMismatch: {pct:.1f}%"
                  f"\nMax absolute difference: {max_abs:g}"
                  f"\nMax relative difference: {max_rel:g}")
@@ -144,15 +144,15 @@ def _diff(a, b):
     try:
         return a - b
     except Exception:
-        return rsnumpy.asarray(a, dtype=rsnumpy.float64) - \
-            rsnumpy.asarray(b, dtype=rsnumpy.float64)
+        return rsarray.asarray(a, dtype=rsarray.float64) - \
+            rsarray.asarray(b, dtype=rsarray.float64)
 
 
 def _nan_safe_isnan(x):
     try:
-        return rsnumpy.isnan(x)
+        return rsarray.isnan(x)
     except Exception:
-        return rsnumpy.zeros(x.shape, dtype=bool)
+        return rsarray.zeros(x.shape, dtype=bool)
 
 
 def _broadcast_pair(actual, desired):
@@ -164,7 +164,7 @@ def _broadcast_pair(actual, desired):
     if actual.shape == desired.shape:
         return actual, desired
     try:
-        return rsnumpy.broadcast_arrays(actual, desired)
+        return rsarray.broadcast_arrays(actual, desired)
     except Exception:
         return None
 
@@ -182,13 +182,13 @@ def assert_allclose(actual, desired, rtol=1e-07, atol=0,
         actual, desired = broadcast
     if actual.size == 0:
         return
-    with rsnumpy.errstate(invalid='ignore', divide='ignore'):
-        diff = rsnumpy.abs(_diff(actual, desired))
-        tol = atol + rtol * rsnumpy.abs(desired)
+    with rsarray.errstate(invalid='ignore', divide='ignore'):
+        diff = rsarray.abs(_diff(actual, desired))
+        tol = atol + rtol * rsarray.abs(desired)
         close = diff <= tol
         if equal_nan:
             close = close | (_nan_safe_isnan(actual) & _nan_safe_isnan(desired))
-    if not bool(rsnumpy.all(close)):
+    if not bool(rsarray.all(close)):
         raise AssertionError(
             _mismatch_msg(actual, desired, ~close, err_msg, header))
 
@@ -203,14 +203,14 @@ def assert_array_equal(actual, desired, err_msg='', verbose=True, strict=False):
         if broadcast is None:
             raise AssertionError(_shape_msg(actual, desired, header))
         actual, desired = broadcast
-    with rsnumpy.errstate(invalid='ignore'):
+    with rsarray.errstate(invalid='ignore'):
         eq = actual == desired
     if not strict:
         try:
             eq = eq | (_nan_safe_isnan(actual) & _nan_safe_isnan(desired))
         except Exception:
             pass
-    if not bool(rsnumpy.all(eq)):
+    if not bool(rsarray.all(eq)):
         raise AssertionError(
             _mismatch_msg(actual, desired, ~eq, err_msg, header))
 
@@ -252,10 +252,10 @@ def _assert_equal_rec(actual, desired, err_msg, path=''):
         if a.shape != d.shape:
             raise AssertionError(
                 f"{err_msg}\nShapes differ at {path}: {a.shape} != {d.shape}")
-        with rsnumpy.errstate(invalid='ignore'):
+        with rsarray.errstate(invalid='ignore'):
             eq = a == d
         eq = eq | (_nan_safe_isnan(a) & _nan_safe_isnan(d))
-        ok = bool(rsnumpy.all(eq))
+        ok = bool(rsarray.all(eq))
     except AssertionError:
         raise
     except Exception:
@@ -283,9 +283,9 @@ def assert_array_almost_equal(actual, desired, decimal=6, err_msg='',
         raise AssertionError(_shape_msg(actual, desired, header))
     if actual.size == 0:
         return
-    with rsnumpy.errstate(invalid='ignore'):
-        close = rsnumpy.abs(_diff(actual, desired)) < 1.5 * 10.0 ** (-decimal)
-    if not bool(rsnumpy.all(close)):
+    with rsarray.errstate(invalid='ignore'):
+        close = rsarray.abs(_diff(actual, desired)) < 1.5 * 10.0 ** (-decimal)
+    if not bool(rsarray.all(close)):
         raise AssertionError(
             _mismatch_msg(actual, desired, ~close, err_msg, header))
 
@@ -316,9 +316,9 @@ def assert_array_less(x, y, err_msg='', verbose=True, strict=False):
         raise AssertionError(_shape_msg(x, y, header))
     if x.size == 0:
         return
-    with rsnumpy.errstate(invalid='ignore'):
+    with rsarray.errstate(invalid='ignore'):
         ok = x < y
-    if not bool(rsnumpy.all(ok)):
+    if not bool(rsarray.all(ok)):
         raise AssertionError(_mismatch_msg(x, y, ~ok, err_msg, header))
 
 
@@ -330,27 +330,27 @@ def assert_array_almost_equal_nulp(x, y, nulp=1):
         raise AssertionError(f"Shapes differ: {x.shape} != {y.shape}")
     if x.size == 0:
         return
-    with rsnumpy.errstate(invalid='ignore'):
-        spacing = rsnumpy.spacing(rsnumpy.maximum(rsnumpy.abs(x),
-                                                  rsnumpy.abs(y)))
-        ok = rsnumpy.abs(x - y) <= nulp * spacing
+    with rsarray.errstate(invalid='ignore'):
+        spacing = rsarray.spacing(rsarray.maximum(rsarray.abs(x),
+                                                  rsarray.abs(y)))
+        ok = rsarray.abs(x - y) <= nulp * spacing
         ok = ok | ((x == y) & _nan_safe_isnan(x))
-    if not bool(rsnumpy.all(ok)):
+    if not bool(rsarray.all(ok)):
         raise AssertionError(
             f"\nArrays are not equal to {nulp} ULP\n ACTUAL: {x}\n DESIRED: {y}")
 
 
 def assert_array_max_ulp(a, b, maxulp=1, dtype=None):
     """Like :func:`numpy.testing.assert_array_max_ulp`."""
-    a = _as(a if dtype is None else rsnumpy.asarray(a, dtype=dtype))
-    b = _as(b if dtype is None else rsnumpy.asarray(b, dtype=dtype))
+    a = _as(a if dtype is None else rsarray.asarray(a, dtype=dtype))
+    b = _as(b if dtype is None else rsarray.asarray(b, dtype=dtype))
     if a.shape != b.shape:
         raise AssertionError(f"Shapes differ: {a.shape} != {b.shape}")
-    with rsnumpy.errstate(invalid='ignore'):
-        spacing = rsnumpy.spacing(rsnumpy.maximum(rsnumpy.abs(a),
-                                                  rsnumpy.abs(b)))
-        diff = rsnumpy.abs(a - b) / spacing
-    maxdiff = float(rsnumpy.nanmax(diff)) if diff.size else 0.0
+    with rsarray.errstate(invalid='ignore'):
+        spacing = rsarray.spacing(rsarray.maximum(rsarray.abs(a),
+                                                  rsarray.abs(b)))
+        diff = rsarray.abs(a - b) / spacing
+    maxdiff = float(rsarray.nanmax(diff)) if diff.size else 0.0
     if maxdiff > maxulp:
         raise AssertionError(
             f"\nMax ULP difference {maxdiff:g} > allowed {maxulp:g}")
@@ -433,8 +433,8 @@ def assert_warns(warning_class, func=None, *args, **kwargs):
 
 
 def _make_testing_module():
-    mod = types.ModuleType('rsnumpy.testing')
-    mod.__doc__ = "NumPy-compatible testing helpers, implemented on rsnumpy."
+    mod = types.ModuleType('rsarray.testing')
+    mod.__doc__ = "NumPy-compatible testing helpers, implemented on rsarray."
     names = [
         'assert_', 'assert_allclose', 'assert_almost_equal', 'assert_approx_equal',
         'assert_array_almost_equal', 'assert_array_almost_equal_nulp',
@@ -452,7 +452,7 @@ def _make_testing_module():
 
 
 # ---------------------------------------------------------------------------
-# top-level attributes rsnumpy does not define
+# top-level attributes rsarray does not define
 # ---------------------------------------------------------------------------
 
 class ufunc:  # noqa: N801 - mirrors numpy.ufunc
@@ -468,7 +468,7 @@ class ufunc:  # noqa: N801 - mirrors numpy.ufunc
     def resolve_dtypes(self, dtypes=None, *args, **kwargs):
         """Find the dtypes that the ufunc would use for the given inputs."""
         raise NotImplementedError(
-            "rsnumpy does not expose a NumPy ufunc C-API object")
+            "rsarray does not expose a NumPy ufunc C-API object")
 
 
 def fromfile(file, dtype=float, count=-1, sep='', offset=0, *, like=None):
@@ -483,10 +483,10 @@ def fromfile(file, dtype=float, count=-1, sep='', offset=0, *, like=None):
         raise TypeError(f"Unsupported file object: {type(file).__name__}")
     data = data[offset:]
     if sep == '':
-        values = rsnumpy.frombuffer(bytearray(data), dtype=dtype, count=count)
+        values = rsarray.frombuffer(bytearray(data), dtype=dtype, count=count)
     else:
         text = data.decode('latin-1').split(sep)
-        values = rsnumpy.array([float(t) for t in text], dtype=dtype)
+        values = rsarray.array([float(t) for t in text], dtype=dtype)
         if count >= 0:
             values = values[:count]
     return values
@@ -494,7 +494,7 @@ def fromfile(file, dtype=float, count=-1, sep='', offset=0, *, like=None):
 
 def matrix_power(a, n):
     """Like :func:`numpy.linalg.matrix_power`."""
-    return rsnumpy.linalg.matrix_power(a, n)
+    return rsarray.linalg.matrix_power(a, n)
 
 
 # ---------------------------------------------------------------------------
@@ -502,86 +502,86 @@ def matrix_power(a, n):
 # ---------------------------------------------------------------------------
 
 def install():
-    """Register the compatibility objects on the :mod:`rsnumpy` package."""
-    if getattr(rsnumpy, '_scipy_compat_installed', False):
-        return rsnumpy
+    """Register the compatibility objects on the :mod:`rsarray` package."""
+    if getattr(rsarray, '_scipy_compat_installed', False):
+        return rsarray
 
     testing = _make_testing_module()
-    sys.modules.setdefault('rsnumpy.testing', testing)
-    rsnumpy.testing = testing
+    sys.modules.setdefault('rsarray.testing', testing)
+    rsarray.testing = testing
 
     for name, obj in [('ufunc', ufunc), ('fromfile', fromfile),
-                      ('memmap', getattr(rsnumpy, 'memmap', None)),
+                      ('memmap', getattr(rsarray, 'memmap', None)),
                       ('matrix_power', matrix_power)]:
-        if obj is not None and not hasattr(rsnumpy, name):
-            setattr(rsnumpy, name, obj)
+        if obj is not None and not hasattr(rsarray, name):
+            setattr(rsarray, name, obj)
 
-    # 128-bit float aliases (rsnumpy uses `longdouble` internally)
-    ld = getattr(rsnumpy, 'longdouble', rsnumpy.float64)
+    # 128-bit float aliases (rsarray uses `longdouble` internally)
+    ld = getattr(rsarray, 'longdouble', rsarray.float64)
     for name in ('float96', 'float128'):
-        if not hasattr(rsnumpy, name):
-            setattr(rsnumpy, name, ld)
+        if not hasattr(rsarray, name):
+            setattr(rsarray, name, ld)
     for name in ('complex192', 'complex256'):
-        if not hasattr(rsnumpy, name):
-            setattr(rsnumpy, name, getattr(rsnumpy, 'clongdouble', None) or
-                    rsnumpy.complex128)
+        if not hasattr(rsarray, name):
+            setattr(rsarray, name, getattr(rsarray, 'clongdouble', None) or
+                    rsarray.complex128)
 
     # make `asarray`-family accept arrays produced by NumPy-based extensions
     for name in ('asarray', 'asanyarray', 'ascontiguousarray',
                  'asfortranarray', 'asarray_chkfinite', 'atleast_1d',
                  'atleast_2d', 'atleast_3d', 'copyto', 'broadcast_to'):
-        original = getattr(rsnumpy, name, None)
+        original = getattr(rsarray, name, None)
         if original is None or getattr(original, '_scipy_compat', False):
             continue
-        setattr(rsnumpy, name, _make_adopting(original))
+        setattr(rsarray, name, _make_adopting(original))
 
-    # Incomplete object APIs that SciPy leans on but rsnumpy never shipped.
+    # Incomplete object APIs that SciPy leans on but rsarray never shipped.
     _patch_dtype_and_flags()
 
-    # rsnumpy 1.2.4 bugs that SciPy hits everywhere
-    rsnumpy.allclose = _fixed_allclose()
-    rsnumpy.where = _fixed_where(rsnumpy.where)
+    # rsarray 1.2.4 bugs that SciPy hits everywhere
+    rsarray.allclose = _fixed_allclose()
+    rsarray.where = _fixed_where(rsarray.where)
 
-    # rsnumpy's 2-D+ boolean-mask getitem crashes with "0 is not a valid
+    # rsarray's 2-D+ boolean-mask getitem crashes with "0 is not a valid
     # dimension size" (internal reshape of the empty selection) when the mask
     # selects zero rows; return a correctly-shaped empty array instead.
     _patch_empty_bool_getitem()
 
-    # rsnumpy's `pad` is broken (it misreads `pad_width` tuples, inserting
+    # rsarray's `pad` is broken (it misreads `pad_width` tuples, inserting
     # them as values or silently dropping entries); replace it with a
     # correct pure-Python implementation.
-    rsnumpy.pad = _fixed_pad()
+    rsarray.pad = _fixed_pad()
 
-    # rsnumpy ships no lib.stride_tricks.sliding_window_view (no stride
+    # rsarray ships no lib.stride_tricks.sliding_window_view (no stride
     # tricks at all); SciPy's spectral and ndimage helpers rely on it.
-    _stride = getattr(getattr(rsnumpy, 'lib', None), 'stride_tricks', None)
+    _stride = getattr(getattr(rsarray, 'lib', None), 'stride_tricks', None)
     if _stride is not None and not hasattr(_stride, 'sliding_window_view'):
         _stride.sliding_window_view = _sliding_window_view
 
-    # Make rsnumpy.ndarray hashable (needed for use as dict keys).
-    # rsnumpy defines __eq__ which sets __hash__ = None; override it.
-    if rsnumpy.ndarray.__hash__ is None:
+    # Make rsarray.ndarray hashable (needed for use as dict keys).
+    # rsarray defines __eq__ which sets __hash__ = None; override it.
+    if rsarray.ndarray.__hash__ is None:
         def _ndarray_hash(self):
             try:
                 flat = tuple(self.tolist())
             except TypeError:
                 flat = (float(self),)
             return hash((self.shape, flat))
-        rsnumpy.ndarray.__hash__ = _ndarray_hash
+        rsarray.ndarray.__hash__ = _ndarray_hash
 
-    rsnumpy._scipy_compat_installed = True
-    return rsnumpy
+    rsarray._scipy_compat_installed = True
+    return rsarray
 
 
 def _sliding_window_view(x, window_shape, axis=None, writeable=None):
-    """Pure rsnumpy replacement for ``lib.stride_tricks.sliding_window_view``.
+    """Pure rsarray replacement for ``lib.stride_tricks.sliding_window_view``.
 
-    rsnumpy has no stride tricks, so the windowed array is built with basic
+    rsarray has no stride tricks, so the windowed array is built with basic
     slicing only: 1-D inputs are assembled through a list of lists (which
     ``asarray`` handles), higher-dimensional inputs through a zeros
     allocation filled row by row.
     """
-    x = rsnumpy.asarray(x)
+    x = rsarray.asarray(x)
     if axis is None:
         axis = x.ndim - 1
     axis = axis % x.ndim
@@ -591,9 +591,9 @@ def _sliding_window_view(x, window_shape, axis=None, writeable=None):
         raise ValueError(f"window shape {w} exceeds dimension size {n}")
     m = n - w + 1
     if x.ndim == 1:
-        return rsnumpy.array([x[i:i + w].tolist() for i in range(m)])
+        return rsarray.array([x[i:i + w].tolist() for i in range(m)])
     out_shape = x.shape[:axis] + (m, w) + x.shape[axis + 1:]
-    out = rsnumpy.zeros(out_shape)
+    out = rsarray.zeros(out_shape)
     for i in range(m):
         in_idx = [slice(None)] * x.ndim
         in_idx[axis] = slice(i, i + w)
@@ -604,15 +604,15 @@ def _sliding_window_view(x, window_shape, axis=None, writeable=None):
 
 
 def _fixed_pad():
-    """Replace rsnumpy's broken `pad` with a correct pure-Python version.
+    """Replace rsarray's broken `pad` with a correct pure-Python version.
 
-    rsnumpy's implementation misreads the `pad_width` tuples (it inserts
+    rsarray's implementation misreads the `pad_width` tuples (it inserts
     the tuples as values and silently drops 2-tuple entries).  SciPy's
     signal code pads only the last axis, which this covers: leading pad
     widths must be (0, 0).  Negative widths crop, as in NumPy.
     """
     def pad(array, pad_width, mode='constant', **kwargs):
-        a = rsnumpy.asarray(array)
+        a = rsarray.asarray(array)
         if (a.ndim == 1 and len(pad_width) == 2
                 and all(isinstance(v, (int,)) for v in pad_width)):
             widths = [tuple(pad_width)]
@@ -705,7 +705,7 @@ def _fixed_pad():
                 core = r[crop_l:len(r) - crop_r if crop_r else len(r)]
                 out.append(pad_left(core, len(core)) + core
                            + pad_right(core, len(core)))
-        return rsnumpy.asarray(out)
+        return rsarray.asarray(out)
 
     return pad
 
@@ -713,12 +713,12 @@ def _fixed_pad():
 def _patch_empty_bool_getitem():
     """Fix `arr[bool_mask]` for masks that select zero rows on 2-D+ arrays.
 
-    rsnumpy's boolean-mask getitem computes an internal reshape of the
+    rsarray's boolean-mask getitem computes an internal reshape of the
     selected rows and raises `ValueError: 0 is not a valid dimension size`
     when the selection is empty.  The selected data is empty, so a
     correctly-shaped zero array is an exact answer.
     """
-    cls = type(rsnumpy.asarray([0.0]))
+    cls = type(rsarray.asarray([0.0]))
     orig_getitem = cls.__getitem__
 
     def getitem(self, key):
@@ -728,8 +728,8 @@ def _patch_empty_bool_getitem():
             if "0 is not a valid dimension size" not in str(e):
                 raise
             if (isinstance(key, cls) and key.ndim == 1
-                    and not bool(rsnumpy.any(key))):
-                return rsnumpy.zeros((0,) + tuple(self.shape[1:]),
+                    and not bool(rsarray.any(key))):
+                return rsarray.zeros((0,) + tuple(self.shape[1:]),
                                      dtype=self.dtype)
             raise
 
@@ -737,14 +737,14 @@ def _patch_empty_bool_getitem():
 
 
 def _patch_dtype_and_flags():
-    """Teach `rsnumpy` the two attributes `scipy.linalg` cannot do without.
+    """Teach `rsarray` the two attributes `scipy.linalg` cannot do without.
 
     * ``dtype.char`` - the ``?bBhHiIlLqQefdgFDGO`` type character NumPy exposes
       and `scipy.linalg.blas.get_blas_funcs` uses for its cache key.
     * ``flags.fortran`` - NumPy's alias of ``F_CONTIGUOUS``, used by the same
       cache lookup.
     """
-    sample = rsnumpy.asarray([0.0])
+    sample = rsarray.asarray([0.0])
 
     dtype_cls = type(sample.dtype)
     if not hasattr(dtype_cls, 'char'):
@@ -754,7 +754,7 @@ def _patch_dtype_and_flags():
     if not hasattr(flags_cls, 'fortran'):
         flags_cls.fortran = property(lambda self: self.F_CONTIGUOUS)
 
-    # NumPy's `a.flags` is dict-like; rsnumpy only exposes attributes.
+    # NumPy's `a.flags` is dict-like; rsarray only exposes attributes.
     if not hasattr(flags_cls, '__getitem__'):
         flags_cls.__getitem__ = lambda self, key: _FLAG_ALIASES[key.upper()](self)
 
@@ -763,26 +763,26 @@ def _patch_dtype_and_flags():
     # array -- a LAPACK pivot vector, say -- then gets floats it cannot index
     # with, so restore the integer here.
     array_cls = type(sample)
-    # `np.dtype(None)` means float64 in NumPy; rsnumpy raises instead.
-    original_dtype = rsnumpy.dtype
+    # `np.dtype(None)` means float64 in NumPy; rsarray raises instead.
+    original_dtype = rsarray.dtype
 
     def dtype(obj=None, *args, **kwargs):
         if obj is None:
-            obj = rsnumpy.float64
+            obj = rsarray.float64
         return original_dtype(obj, *args, **kwargs)
 
     dtype.__name__ = 'dtype'
-    rsnumpy.dtype = dtype
+    rsarray.dtype = dtype
 
-    # `np.finfo('d')` -- NumPy accepts a type character here, rsnumpy demands a
+    # `np.finfo('d')` -- NumPy accepts a type character here, rsarray demands a
     # real dtype object.  `scipy.linalg._matfuncs` uses this spelling for eps.
-    original_finfo = rsnumpy.finfo
+    original_finfo = rsarray.finfo
 
     def finfo(dtype):
         return original_finfo(_resolve_type_char(dtype))
 
     finfo.__name__ = 'finfo'
-    rsnumpy.finfo = finfo
+    rsarray.finfo = finfo
 
     array_cls = type(sample)
     original_tolist = array_cls.tolist
@@ -811,66 +811,66 @@ def _resolve_type_char(obj):
     if isinstance(obj, str) and len(obj) == 1:
         name = _TYPE_NAME.get(obj)
         if name is not None:
-            resolved = getattr(rsnumpy, name, None)
+            resolved = getattr(rsarray, name, None)
             if resolved is not None:
                 return resolved
     return obj
 
 
 def _fixed_allclose():
-    """rsnumpy 1.2.4 returns ``False`` whenever ``b`` is a scalar/0-d array."""
+    """rsarray 1.2.4 returns ``False`` whenever ``b`` is a scalar/0-d array."""
 
     def allclose(a, b, rtol=1e-05, atol=1e-08, equal_nan=False):
         a = _as(a)
         b = _as(b)
-        with rsnumpy.errstate(invalid='ignore'):
-            close = rsnumpy.isclose(a, b, rtol=rtol, atol=atol)
+        with rsarray.errstate(invalid='ignore'):
+            close = rsarray.isclose(a, b, rtol=rtol, atol=atol)
         if equal_nan:
             close = close | (_nan_safe_isnan(a) & _nan_safe_isnan(b))
-        return bool(rsnumpy.all(close))
+        return bool(rsarray.all(close))
 
     allclose.__name__ = 'allclose'
-    allclose.__doc__ = "NumPy-compatible ``allclose`` (rsnumpy bug workaround)."
+    allclose.__doc__ = "NumPy-compatible ``allclose`` (rsarray bug workaround)."
     allclose._scipy_compat = True
     return allclose
 
 
 def _fixed_where(original):
-    """rsnumpy 1.2.4 rejects scalar branches in ``where(cond, x, y)``."""
+    """rsarray 1.2.4 rejects scalar branches in ``where(cond, x, y)``."""
 
     def where(condition, *args):
         condition = _as(condition)
         if len(args) == 0:
             return original(condition)
         x, y = args
-        shape = rsnumpy.shape(condition)
+        shape = rsarray.shape(condition)
         if _RS_ARRAY(x).ndim == 0:
-            x = rsnumpy.broadcast_to(_RS_ARRAY(x), shape)
+            x = rsarray.broadcast_to(_RS_ARRAY(x), shape)
         else:
             x = _to_rs(x)
         if _RS_ARRAY(y).ndim == 0:
-            y = rsnumpy.broadcast_to(_RS_ARRAY(y), shape)
+            y = rsarray.broadcast_to(_RS_ARRAY(y), shape)
         else:
             y = _to_rs(y)
         return original(condition, x, y)
 
     where.__name__ = 'where'
-    where.__doc__ = "NumPy-compatible ``where`` (rsnumpy bug workaround)."
+    where.__doc__ = "NumPy-compatible ``where`` (rsarray bug workaround)."
     where._scipy_compat = True
     return where
 
 
 def _make_adopting(original):
     def wrapper(*args, **kwargs):
-        # rsnumpy.asarray doesn't accept 'copy' or 'device'; strip them out
+        # rsarray.asarray doesn't accept 'copy' or 'device'; strip them out
         kwargs.pop('copy', None)
         kwargs.pop('device', None)
         args = tuple(_to_rs(a) for a in args)
-        # Convert dtype objects to rsnumpy-compatible form
+        # Convert dtype objects to rsarray-compatible form
         dt = kwargs.get('dtype')
         if dt is not None:
-            # Convert any dtype-like object (rsnumpy DType, numpy dtype, etc.)
-            # to a plain string that rsnumpy understands.
+            # Convert any dtype-like object (rsarray DType, numpy dtype, etc.)
+            # to a plain string that rsarray understands.
             if hasattr(dt, 'name'):
                 dt = str(dt.name)
             elif hasattr(dt, '__name__'):
@@ -878,11 +878,11 @@ def _make_adopting(original):
             else:
                 dt = str(dt)
             kwargs['dtype'] = dt
-        # rsnumpy bug: asarray(list_of_arrays, dtype=...) flattens the result
+        # rsarray bug: asarray(list_of_arrays, dtype=...) flattens the result
         # (e.g. [(2,8), (2,8)] -> (2,) instead of (2,2,8)); build without the
         # dtype and convert afterwards (astype preserves shape).
         if (args and isinstance(args[0], (list, tuple)) and dt is not None
-                and any(isinstance(e, rsnumpy.ndarray) for e in args[0])):
+                and any(isinstance(e, rsarray.ndarray) for e in args[0])):
             out = original(*args, **{k: v for k, v in kwargs.items()
                                      if k != 'dtype'})
             return out.astype(dt)

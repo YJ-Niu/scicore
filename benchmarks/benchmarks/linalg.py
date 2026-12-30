@@ -1,10 +1,10 @@
 import math
 
-import rsnumpy.linalg as nl
+import rsarray.linalg as nl
 
-import rsnumpy as np
-from rsnumpy.testing import assert_
-from rsnumpy.random import rand
+import rsarray as np
+from rsarray.testing import assert_
+from rsarray.random import rand
 
 from .common import Benchmark, safe_import
 
@@ -20,7 +20,7 @@ class Bench(Benchmark):
     params = [
         [20, 100, 500, 1000],
         ['contig', 'nocont', 'fcontig'],
-        ['rsnumpy', 'scipy']
+        ['rsarray', 'scipy']
     ]
     param_names = ['size', 'contiguous', 'module']
 
@@ -29,8 +29,8 @@ class Bench(Benchmark):
         self.time_svd.__func__.params = [[20, 100, 500]] + self.params[1:]
 
     def setup(self, size, contig, module):
-        if module == 'rsnumpy' and size >= 200:
-            # skip: slow, and not useful to benchmark rsnumpy
+        if module == 'rsarray' and size >= 200:
+            # skip: slow, and not useful to benchmark rsarray
             raise NotImplementedError()
 
         a = random([size, size])
@@ -50,7 +50,7 @@ class Bench(Benchmark):
         self.a_pos = a @ a.T + size * np.eye(size)
 
     def time_solve(self, size, contig, module):
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             nl.solve(self.a, self.b)
         else:
             sl.solve(self.a, self.b)
@@ -58,43 +58,43 @@ class Bench(Benchmark):
     def time_solve_triangular(self, size, contig, module):
         # treats self.a as a lower-triangular matrix by ignoring the strictly
         # upper-triangular part
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             pass
         else:
             sl.solve_triangular(self.a, self.b, lower=True)
 
     def time_inv(self, size, contig, module):
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             nl.inv(self.a)
         else:
             sl.inv(self.a)
 
     def time_det(self, size, contig, module):
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             nl.det(self.a)
         else:
             sl.det(self.a)
 
     def time_eigvals(self, size, contig, module):
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             nl.eigvals(self.a)
         else:
             sl.eigvals(self.a)
 
     def time_geneig(self, size, contig, module):
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             pass
         else:
             sl.eig(self.a, self.a, check_finite=True)
 
     def time_svd(self, size, contig, module):
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             nl.svd(self.a)
         else:
             sl.svd(self.a)
 
     def time_cholesky(self, size, contig, module):
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             nl.cholesky(self.a_pos)
         else:
             sl.cholesky(self.a_pos)
@@ -105,7 +105,7 @@ class BatchedSolveBench(Benchmark):
     params = [
         [(100, 10, 10), (100, 20, 20), (100, 100)],
         ["gen", "pos", "sym", "diagonal", "tridiagonal", "banded"],
-        ["scipy/detect", "scipy/assume", "rsnumpy"]
+        ["scipy/detect", "scipy/assume", "rsarray"]
     ]
     param_names = ["shape", "structure" ,"module"]
 
@@ -144,7 +144,7 @@ class BatchedSolveBench(Benchmark):
             self.kwd = {"assume_a": structure}
 
     def time_solve(self, shape, structure, module):
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             nl.solve(self.a, self.b)
         else:
             sl.solve(self.a, self.b, check_finite=False, **self.kwd)
@@ -153,7 +153,7 @@ class BatchedSolveBench(Benchmark):
 class BatchedSVDBench(Benchmark):
     params = [
         [(10, 10, 10, 2), (100, 10, 10), (100, 20, 20), (100, 100, 100)],
-        ["scipy", "rsnumpy"]
+        ["scipy", "rsarray"]
     ]
     param_names = ['shape',  'module']
 
@@ -161,7 +161,7 @@ class BatchedSVDBench(Benchmark):
         self.a = random(shape)
 
     def time_svd(self, shape, module):
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             nl.svd(self.a)
         else:
             sl.svd(self.a)
@@ -170,7 +170,7 @@ class BatchedSVDBench(Benchmark):
 class BatchedPinvBench(Benchmark):
     params = [
         [(10, 10, 10, 2), (100, 10, 10), (100, 20, 20), (100, 100, 100)],
-        ["scipy", "rsnumpy"]
+        ["scipy", "rsarray"]
     ]
     param_names = ['shape',  'module']
 
@@ -178,7 +178,7 @@ class BatchedPinvBench(Benchmark):
         self.a = random(shape)
 
     def time_pinv(self, shape, module):
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             nl.pinv(self.a)
         else:
             sl.pinv(self.a)
@@ -201,7 +201,7 @@ class BatchedLstsqBench(Benchmark):
 class BatchedEigBench(Benchmark):
     params = [
         [(10, 10, 3, 3), (100, 10, 10), (100, 20, 20), (100, 100, 100)],
-        ["scipy", "rsnumpy"]
+        ["scipy", "rsarray"]
     ]
     param_names = ['shape',  'module']
 
@@ -209,7 +209,7 @@ class BatchedEigBench(Benchmark):
         self.a = random(shape)
 
     def time_eig(self, shape, module):
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             nl.eig(self.a)
         else:
             sl.eig(self.a)
@@ -218,7 +218,7 @@ class BatchedEigBench(Benchmark):
 class BatchedEighBench(Benchmark):
     params = [
         [(10, 10, 3, 3), (100, 10, 10), (100, 20, 20), (100, 100, 100), (100, 100)],
-        ["scipy", "rsnumpy"]
+        ["scipy", "rsarray"]
     ]
     param_names = ["shape", "module"]
 
@@ -227,7 +227,7 @@ class BatchedEighBench(Benchmark):
         self.a = a_sqrt @ a_sqrt.swapaxes(-2, -1)
 
     def time_eigh(self, shape, module):
-        if module == "rsnumpy":
+        if module == "rsarray":
             nl.eigh(self.a)
         else:
             sl.eigh(self.a)
@@ -236,7 +236,7 @@ class BatchedEighBench(Benchmark):
 class BatchedCholeskyBench(Benchmark):
     params = [
         [(100, 3, 3), (100, 10, 10), (100, 20, 20), (100, 100, 100), (100, 100)],
-        ["scipy", "rsnumpy"]
+        ["scipy", "rsarray"]
     ]
     param_names  = ["shape", "module"]
 
@@ -245,7 +245,7 @@ class BatchedCholeskyBench(Benchmark):
         self.a = x @ np.swapaxes(x, axis1=-2, axis2=-1)
 
     def time_cholesky(self, shape, module):
-        if module == "rsnumpy":
+        if module == "rsarray":
             nl.cholesky(self.a)
         else:
             sl.cholesky(self.a)
@@ -255,7 +255,7 @@ class BatchedQRBench(Benchmark):
     params = [
         [(100, 10, 10), (100, 20, 20), (100, 100)],
         ["full/complete", "economic/reduced", "r/r", "raw/raw"],
-        ["scipy", "rsnumpy"]
+        ["scipy", "rsarray"]
     ]
     param_names = ["shape", "mode", "module"]
 
@@ -264,11 +264,11 @@ class BatchedQRBench(Benchmark):
 
         if module == "scipy":
             self.kwd = {"mode": mode.split("/")[0]}
-        elif module == "rsnumpy":
+        elif module == "rsarray":
             self.kwd = {"mode": mode.split("/")[1]}
 
     def time_solve(self, shape, mode, module):
-        if module == "rsnumpy":
+        if module == "rsarray":
             nl.qr(self.a, **self.kwd)
         else:
             sl.qr(self.a, **self.kwd)
@@ -278,7 +278,7 @@ class Norm(Benchmark):
     params = [
         [(20, 20), (100, 100), (1000, 1000), (20, 1000), (1000, 20)],
         ['contig', 'nocont'],
-        ['rsnumpy', 'scipy']
+        ['rsarray', 'scipy']
     ]
     param_names = ['shape', 'contiguous', 'module']
 
@@ -290,19 +290,19 @@ class Norm(Benchmark):
         self.a = a
 
     def time_1_norm(self, size, contig, module):
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             nl.norm(self.a, ord=1)
         else:
             sl.norm(self.a, ord=1)
 
     def time_inf_norm(self, size, contig, module):
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             nl.norm(self.a, ord=np.inf)
         else:
             sl.norm(self.a, ord=np.inf)
 
     def time_frobenius_norm(self, size, contig, module):
-        if module == 'rsnumpy':
+        if module == 'rsarray':
             nl.norm(self.a)
         else:
             sl.norm(self.a)
@@ -322,12 +322,12 @@ class Lstsq(Benchmark):
     params = [
         [np.float64, np.complex128],
         [10, 100, 1000],
-        ['gelss', 'gelsy', 'gelsd', 'rsnumpy'],
+        ['gelss', 'gelsy', 'gelsd', 'rsarray'],
     ]
 
     def setup(self, dtype, size, lapack_driver):
-        if lapack_driver == 'rsnumpy' and size >= 200:
-            # skip: slow, and not useful to benchmark rsnumpy
+        if lapack_driver == 'rsarray' and size >= 200:
+            # skip: slow, and not useful to benchmark rsarray
             raise NotImplementedError()
 
         rng = np.random.default_rng(1234)
@@ -351,7 +351,7 @@ class Lstsq(Benchmark):
         self.b = b
 
     def time_lstsq(self, dtype, size, lapack_driver):
-        if lapack_driver == 'rsnumpy':
+        if lapack_driver == 'rsarray':
             np.linalg.lstsq(self.A, self.b,
                             rcond=np.finfo(self.A.dtype).eps * 100)
         else:

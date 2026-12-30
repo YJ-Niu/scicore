@@ -1,5 +1,5 @@
 from collections.abc import Iterable
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._util import _asarray_validated, _apply_over_batch
 from scicore.linalg._special_matrices import block_diag
@@ -93,7 +93,7 @@ def cossin(X, p=None, q=None, separate=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import cossin
     >>> from scicore.stats import unitary_group
     >>> x = unitary_group.rvs(4)

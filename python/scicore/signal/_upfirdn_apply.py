@@ -1,6 +1,6 @@
 """Python adapter for the Rust polyphase upfirdn kernel."""
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import signal as _rust_signal
 

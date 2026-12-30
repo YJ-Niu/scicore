@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 import scicore.fft
 import threading
 
@@ -55,7 +55,7 @@ fht = _MockFunction(np.random.random(10))
 ifht = _MockFunction(np.random.random(10))
 
 
-__ua_domain__ = "rsnumpy.scipy.fft"
+__ua_domain__ = "rsarray.scipy.fft"
 
 
 _implements = {

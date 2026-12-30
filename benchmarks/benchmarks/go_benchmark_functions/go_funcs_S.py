@@ -1,6 +1,6 @@
-from rsnumpy import (abs, asarray, cos, floor, arange, pi, prod, roll, sin,
+from rsarray import (abs, asarray, cos, floor, arange, pi, prod, roll, sin,
                    sqrt, sum, repeat, atleast_2d, tril)
-from rsnumpy.random import uniform
+from rsarray.random import uniform
 from .go_benchmark import Benchmark
 
 

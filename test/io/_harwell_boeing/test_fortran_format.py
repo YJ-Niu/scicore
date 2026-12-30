@@ -1,6 +1,6 @@
-import rsnumpy as np
+import rsarray as np
 
-from rsnumpy.testing import assert_equal
+from rsarray.testing import assert_equal
 from pytest import raises as assert_raises
 
 from scicore.io._harwell_boeing._fortran_format_parser import (

@@ -1,5 +1,5 @@
 import math
-import rsnumpy as np
+import rsarray as np
 import pytest
 from pytest import raises as assert_raises
 

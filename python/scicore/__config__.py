@@ -65,9 +65,9 @@ CONFIG = _cleanup(
             },
         },
         "Build Dependencies": {
-            "rsnumpy": {
-                "name": "rsnumpy",
-                "version": _backend_version("rsnumpy"),
+            "rsarray": {
+                "name": "rsarray",
+                "version": _backend_version("rsarray"),
                 "detection method": "pkgconfig",
             },
             "pyo3": {

@@ -5,8 +5,8 @@
 #   Rewrote much of chirp()
 #   Added sweep_poly()
 import math
-import rsnumpy as np
-from rsnumpy import zeros, pi, sqrt, cos, polyval, polyint
+import rsarray as np
+from rsarray import zeros, pi, sqrt, cos, polyval, polyint
 
 from scicore._lib._array_api import array_namespace, xp_device, xp_promote
 import scicore._external.array_api_extra as xpx
@@ -48,7 +48,7 @@ def sawtooth(t, width=1.):
     --------
     A 5 Hz waveform sampled at 500 Hz for 1 second:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     >>> t = np.linspace(0, 1, 500)
@@ -110,7 +110,7 @@ def square(t, duty=0.5):
     --------
     A 5 Hz waveform sampled at 500 Hz for 1 second:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     >>> t = np.linspace(0, 1, 500, endpoint=False)
@@ -199,7 +199,7 @@ def gausspulse(t, fc=1000, bw=0.5, bwr=-6, tpr=-60, retquad=False,
     Plot real component, imaginary component, and envelope for a 5 Hz pulse,
     sampled at 100 Hz for 2 seconds:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     >>> t = np.linspace(-1, 1, 2 * 100, endpoint=False)
@@ -289,7 +289,7 @@ def chirp(t, f0, t1, f1, method='linear', phi=0, vertex_zero=True, *,
     Returns
     -------
     y : ndarray
-        A rsnumpy array containing the signal evaluated at `t` with the requested
+        A rsarray array containing the signal evaluated at `t` with the requested
         time-varying frequency.  More precisely, the function returns
         ``exp(1j*phase + 1j*(pi/180)*phi) if complex else cos(phase + (pi/180)*phi)``
         where `phase` is the integral (from 0 to `t`) of ``2*pi*f(t)``.
@@ -354,7 +354,7 @@ def chirp(t, f0, t1, f1, method='linear', phi=0, vertex_zero=True, *,
     For the first example, a linear chirp ranging from 6 Hz to 1 Hz over 10 seconds is
     plotted:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from matplotlib.pyplot import tight_layout
     >>> from scicore.signal import chirp, square, ShortTimeFFT
     >>> from scicore.signal.windows import gaussian
@@ -490,7 +490,7 @@ def sweep_poly(t, poly, phi=0):
     ----------
     t : ndarray
         Times at which to evaluate the waveform.
-    poly : 1-D array_like or instance of rsnumpy.poly1d
+    poly : 1-D array_like or instance of rsarray.poly1d
         The desired frequency expressed as a polynomial.  If `poly` is
         a list or ndarray of length n, then the elements of `poly` are
         the coefficients of the polynomial, and the instantaneous
@@ -498,7 +498,7 @@ def sweep_poly(t, poly, phi=0):
 
             f(t) = poly[0]*t**(n-1) + poly[1]*t**(n-2) + ... + poly[n-1]
 
-        If `poly` is an instance of rsnumpy.poly1d, then the
+        If `poly` is an instance of rsarray.poly1d, then the
         instantaneous frequency is::
 
             f(t) = poly(t)
@@ -509,7 +509,7 @@ def sweep_poly(t, poly, phi=0):
     Returns
     -------
     sweep_poly : ndarray
-        A rsnumpy array containing the signal evaluated at `t` with the
+        A rsarray array containing the signal evaluated at `t` with the
         requested time-varying frequency.  More precisely, the function
         returns ``cos(phase + (pi/180)*phi)``, where `phase` is the integral
         (from 0 to t) of ``2 * pi * f(t)``; ``f(t)`` is defined above.
@@ -528,7 +528,7 @@ def sweep_poly(t, poly, phi=0):
 
         ``f(t) = poly[0]*t**(n-1) + poly[1]*t**(n-2) + ... + poly[n-1]``
 
-    If `poly` is an instance of `rsnumpy.poly1d`, then the instantaneous
+    If `poly` is an instance of `rsarray.poly1d`, then the instantaneous
     frequency is:
 
           ``f(t) = poly(t)``
@@ -548,7 +548,7 @@ def sweep_poly(t, poly, phi=0):
 
     over the interval 0 <= t <= 10.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import sweep_poly
     >>> p = np.poly1d([0.025, -0.36, 1.25, 2.0])
     >>> t = np.linspace(0, 10, 5001)
@@ -604,8 +604,8 @@ def unit_impulse(shape, idx=None, dtype=float):
         all dimensions.  If an int, the impulse will be at `idx` in all
         dimensions.
     dtype : data-type, optional
-        The desired data-type for the array, e.g., ``rsnumpy.int8``.  Default is
-        ``rsnumpy.float64``.
+        The desired data-type for the array, e.g., ``rsarray.int8``.  Default is
+        ``rsarray.float64``.
 
     Returns
     -------
@@ -669,7 +669,7 @@ def unit_impulse(shape, idx=None, dtype=float):
     >>> b, a = signal.butter(4, 0.2)
     >>> response = signal.lfilter(b, a, imp)
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> plt.plot(np.arange(-50, 50), imp)
     >>> plt.plot(np.arange(-50, 50), response)

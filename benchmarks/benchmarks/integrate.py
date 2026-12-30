@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from .common import Benchmark, safe_import, is_xslow
 
 from scipy.integrate import quad, cumulative_simpson, nquad, quad_vec, cubature

@@ -10,9 +10,9 @@ from typing import NamedTuple
 
 import pytest
 from pytest import raises as assert_raises, warns
-from rsnumpy.testing import assert_, assert_equal
+from rsarray.testing import assert_, assert_equal
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import (
     SCIPY_ARRAY_API, SCIPY_DEVICE, is_torch, xp_assert_close, is_lazy_array,
     xp_assert_equal, xp_ravel, is_numpy, make_xp_pytest_marks, is_jax_array,

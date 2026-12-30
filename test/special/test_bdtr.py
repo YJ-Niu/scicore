@@ -1,9 +1,9 @@
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 import scicore.special as sc
 import pytest
-from rsnumpy.testing import assert_allclose, assert_array_equal
+from rsarray.testing import assert_allclose, assert_array_equal
 
 
 class TestBdtr:

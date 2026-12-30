@@ -1,11 +1,11 @@
-"""Verification suite for the ``numpy`` -> ``rsnumpy`` migration of SciPy.
+"""Verification suite for the ``numpy`` -> ``rsarray`` migration of SciPy.
 
 Run it with::
 
-    python -m pytest tools/test_rsnumpy_migration.py -v
+    python -m pytest tools/test_rsarray_migration.py -v
 
 It is deliberately self-contained: it loads
-``python/scicore/_rsnumpy_compat.py`` by path so it can also be executed before
+``python/scicore/_rsarray_compat.py`` by path so it can also be executed before
 the compiled extension modules are built.
 """
 
@@ -27,11 +27,11 @@ RESIDUAL_NUMPY = re.compile(r'(?<![\w./])numpy(?![\w/])')
 
 @pytest.fixture(scope='module')
 def compat():
-    """Import (and thereby install) the rsnumpy compatibility layer."""
-    path = ROOT / 'python' / 'scicore' / '_rsnumpy_compat.py'
-    spec = importlib.util.spec_from_file_location('_rsnumpy_compat', path)
+    """Import (and thereby install) the rsarray compatibility layer."""
+    path = ROOT / 'python' / 'scicore' / '_rsarray_compat.py'
+    spec = importlib.util.spec_from_file_location('_rsarray_compat', path)
     module = importlib.util.module_from_spec(spec)
-    sys.modules['_rsnumpy_compat'] = module
+    sys.modules['_rsarray_compat'] = module
     spec.loader.exec_module(module)
     return module
 
@@ -39,16 +39,16 @@ def compat():
 def _iter_python_files():
     """All ported sources.
 
-    ``python/scicore/_rsnumpy_compat.py`` is excluded on purpose: it documents
+    ``python/scicore/_rsarray_compat.py`` is excluded on purpose: it documents
     the NumPy functions it re-implements, so ``numpy`` legitimately appears in
     its docstrings.  This verification file is excluded for the same reason.
     """
-    # `_rsnumpy_compat.py` and ports like `_cythonized_array_utils.py` describe
+    # `_rsarray_compat.py` and ports like `_cythonized_array_utils.py` describe
     # their NumPy-equivalent behaviour in docstrings, so `numpy` legitimately
     # appears there as prose (never as working code).
     excluded = {
         pathlib.Path(__file__).name,
-        '_rsnumpy_compat.py',
+        '_rsarray_compat.py',
         '_cythonized_array_utils.py',
     }
     for name in SOURCE_DIRS:
@@ -86,7 +86,7 @@ def test_no_numpy_references_left_in_python_sources():
 
 
 def test_no_numpy_import_statements():
-    # `[\w.]*numpy\b` must not match the `numpy` inside `rsnumpy`
+    # `[\w.]*numpy\b` must not match the `numpy` inside `rsarray`
     pattern = re.compile(r'^\s*(?:from|import|cimport)\s+([\w.]+)', re.M)
     offenders = []
     for path in _iter_python_files():
@@ -107,13 +107,13 @@ def test_all_python_sources_compile():
 
 
 # --------------------------------------------------------------------------
-# 2. the rsnumpy compatibility layer
+# 2. the rsarray compatibility layer
 # --------------------------------------------------------------------------
 
-def test_rsnumpy_testing_module_registered(compat):
-    import rsnumpy
-    assert hasattr(rsnumpy, 'testing')
-    from rsnumpy.testing import (  # noqa: F401
+def test_rsarray_testing_module_registered(compat):
+    import rsarray
+    assert hasattr(rsarray, 'testing')
+    from rsarray.testing import (  # noqa: F401
         assert_, assert_allclose, assert_almost_equal, assert_approx_equal,
         assert_array_almost_equal, assert_array_almost_equal_nulp,
         assert_array_equal, assert_array_less, assert_array_max_ulp,
@@ -123,8 +123,8 @@ def test_rsnumpy_testing_module_registered(compat):
 
 
 def test_assertion_helpers_behave_like_numpy(compat):
-    import rsnumpy as np
-    from rsnumpy.testing import (
+    import rsarray as np
+    from rsarray.testing import (
         assert_allclose, assert_almost_equal, assert_approx_equal,
         assert_array_almost_equal, assert_array_equal, assert_array_less,
         assert_equal, assert_,
@@ -143,8 +143,8 @@ def test_assertion_helpers_behave_like_numpy(compat):
 
 
 def test_assertion_helpers_raise_on_mismatch(compat):
-    import rsnumpy as np
-    from rsnumpy.testing import (
+    import rsarray as np
+    from rsarray.testing import (
         assert_allclose, assert_array_equal, assert_array_less, assert_equal,
     )
     with pytest.raises(AssertionError):
@@ -159,9 +159,9 @@ def test_assertion_helpers_raise_on_mismatch(compat):
         assert_allclose(np.zeros(3), np.zeros(4))
 
 
-def test_rsnumpy_bug_workarounds(compat):
-    """rsnumpy 1.2.4 ships two bugs that break SciPy; both are patched here."""
-    import rsnumpy as np
+def test_rsarray_bug_workarounds(compat):
+    """rsarray 1.2.4 ships two bugs that break SciPy; both are patched here."""
+    import rsarray as np
 
     a = np.array([1.0, 1.0, 1.0])
     # bug 1: allclose(array, scalar) returned False
@@ -180,17 +180,17 @@ def test_rsnumpy_bug_workarounds(compat):
 
 
 def test_missing_top_level_aliases(compat):
-    import rsnumpy as np
+    import rsarray as np
     for name in ('ufunc', 'fromfile', 'matrix_power', 'float128', 'float96'):
-        assert hasattr(np, name), f'rsnumpy.{name} is still missing'
+        assert hasattr(np, name), f'rsarray.{name} is still missing'
 
 
 def test_foreign_array_adoption(compat):
     """Arrays returned by NumPy-based C extensions must be usable."""
-    import rsnumpy as np
+    import rsarray as np
 
     class FakeForeignArray:
-        """Mimics a numpy.ndarray as seen from rsnumpy."""
+        """Mimics a numpy.ndarray as seen from rsarray."""
 
         def __init__(self, data):
             self._data = data
@@ -212,11 +212,11 @@ def test_foreign_array_adoption(compat):
 # 3. numerical smoke test of the array API SciPy depends on
 # --------------------------------------------------------------------------
 
-def test_rsnumpy_numerical_smoke(compat):
-    import rsnumpy as np
+def test_rsarray_numerical_smoke(compat):
+    import rsarray as np
 
     a = np.array([[3.0, 1.0], [1.0, 2.0]])
-    # `rsnumpy.linalg` hands back a low level Rust array, not `rsnumpy.ndarray`
+    # `rsarray.linalg` hands back a low level Rust array, not `rsarray.ndarray`
     inv_a = np.asarray(np.linalg.inv(a))
     assert np.allclose(inv_a @ a, np.eye(2))
     assert np.isclose(float(np.linalg.det(a)), 5.0)
@@ -240,8 +240,8 @@ def test_rsnumpy_numerical_smoke(compat):
     assert 0.4 < float(np.mean(r)) < 0.6
 
 
-def test_rsnumpy_dtype_and_error_semantics(compat):
-    import rsnumpy as np
+def test_rsarray_dtype_and_error_semantics(compat):
+    import rsarray as np
 
     assert np.asarray([1, 2, 3]).dtype == np.int64
     assert np.asarray([1.0]).dtype == np.float64

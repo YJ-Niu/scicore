@@ -10,7 +10,7 @@ from scicore._lib.uarray import Dispatchable
 from ._fftlog_backend import fhtoffset
 from scicore._lib._array_api import xp_capabilities
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['fht', 'ifht', 'fhtoffset']
 
@@ -113,7 +113,7 @@ def fht(a, dln, mu, offset=0.0, bias=0.0):
     --------
     **Identify Bessel component in signal data**
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore import fft
     >>> from scicore.special import jv
@@ -158,7 +158,7 @@ def fht(a, dln, mu, offset=0.0, bias=0.0):
         \int^\infty_0 r^{\mu+1} \exp(-r^2/2) J_\mu(kr) k dr
         = k^{\mu+1} \exp(-k^2/2) .
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import fft
     >>> import matplotlib.pyplot as plt
 
@@ -264,7 +264,7 @@ def ifht(A, dln, mu, offset=0.0, bias=0.0):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore import fft
     >>> from scicore.special import jv

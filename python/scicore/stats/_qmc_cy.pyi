@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from scipy._lib._util import DecimalNumber, IntNumber
 
 

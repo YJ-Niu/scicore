@@ -6,7 +6,7 @@ import time
 import timeit
 import pickle
 
-import rsnumpy as np
+import rsarray as np
 
 from .common import Benchmark, require_memory, safe_import
 

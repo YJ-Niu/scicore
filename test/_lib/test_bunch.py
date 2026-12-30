@@ -1,6 +1,6 @@
 import pytest
 import pickle
-from rsnumpy.testing import assert_equal
+from rsarray.testing import assert_equal
 from scicore._lib._bunch import _make_tuple_bunch
 
 

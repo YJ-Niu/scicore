@@ -4,7 +4,7 @@ from collections.abc import Callable
 
 import pytest
 from itertools import product
-from rsnumpy.testing import assert_allclose
+from rsarray.testing import assert_allclose
 from scicore import special
 from scicore.special import cython_special
 

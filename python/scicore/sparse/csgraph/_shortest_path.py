@@ -7,7 +7,7 @@ This is a stub: real graph algorithms should be ported to Rust under
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['shortest_path', 'floyd_warshall', 'dijkstra', 'bellman_ford',
            'johnson', 'yen', 'NegativeCycleError']

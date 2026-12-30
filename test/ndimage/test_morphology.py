@@ -1,5 +1,5 @@
 import warnings
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import (
     is_cupy, is_numpy,
     xp_assert_close, xp_assert_equal, assert_array_almost_equal,
@@ -171,7 +171,7 @@ class TestNdimageMorphology:
 
 
     @skip_xp_backends(
-        np_only=True, reason='inplace distances= arrays are rsnumpy-specific'
+        np_only=True, reason='inplace distances= arrays are rsarray-specific'
     )
     @make_xp_test_case(ndimage.distance_transform_bf)
     @pytest.mark.parametrize('dtype', types)
@@ -424,7 +424,7 @@ class TestNdimageMorphology:
         assert_array_almost_equal(ft, expected)
 
     @skip_xp_backends(
-        np_only=True, reason='inplace indices= arrays are rsnumpy-specific'
+        np_only=True, reason='inplace indices= arrays are rsarray-specific'
     )
     @make_xp_test_case(ndimage.distance_transform_cdt)
     @pytest.mark.parametrize('dtype', types)
@@ -478,7 +478,7 @@ class TestNdimageMorphology:
             assert_array_almost_equal(tft, ft)
 
     @skip_xp_backends(
-        np_only=True, reason='XXX: does not raise unless indices is a rsnumpy array'
+        np_only=True, reason='XXX: does not raise unless indices is a rsarray array'
     )
     @make_xp_test_case(ndimage.distance_transform_cdt)
     def test_distance_transform_cdt04(self, xp):
@@ -554,7 +554,7 @@ class TestNdimageMorphology:
         assert_array_almost_equal(bf, dt)
 
     @skip_xp_backends(
-        np_only=True, reason='inplace distances= are rsnumpy-specific'
+        np_only=True, reason='inplace distances= are rsarray-specific'
     )
     @make_xp_test_case(ndimage.distance_transform_edt,
                        ndimage.distance_transform_bf)
@@ -667,7 +667,7 @@ class TestNdimageMorphology:
         assert_array_almost_equal(out, xp.asarray([0.]))
 
     @xfail_xp_backends(
-        np_only=True, reason='XXX: does not raise unless indices is a rsnumpy array'
+        np_only=True, reason='XXX: does not raise unless indices is a rsarray array'
     )
     @make_xp_test_case(ndimage.distance_transform_edt)
     def test_distance_transform_edt6(self, xp):
@@ -1120,7 +1120,7 @@ class TestNdimageMorphology:
         assert_array_almost_equal(out, expected)
 
     @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                      reason='inplace out= arguments are rsnumpy-specific')
+                      reason='inplace out= arguments are rsarray-specific')
     @xfail_xp_backends("cupy",
                        reason="NotImplementedError: only brute_force iteration")
     @make_xp_test_case(ndimage.binary_erosion)
@@ -1182,7 +1182,7 @@ class TestNdimageMorphology:
         assert_array_almost_equal(out, expected)
 
     @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                      reason='inplace out= arguments are rsnumpy-specific')
+                      reason='inplace out= arguments are rsarray-specific')
     @xfail_xp_backends("cupy",
                        reason="NotImplementedError: only brute_force iteration")
     @make_xp_test_case(ndimage.binary_erosion)
@@ -1220,7 +1220,7 @@ class TestNdimageMorphology:
         assert_array_almost_equal(data, expected)
 
     @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                      reason='inplace out= arguments are rsnumpy-specific')
+                      reason='inplace out= arguments are rsarray-specific')
     @make_xp_test_case(ndimage.binary_erosion)
     def test_binary_erosion31(self, xp):
         struct = [[0, 1, 0],
@@ -1349,7 +1349,7 @@ class TestNdimageMorphology:
         assert_array_almost_equal(out, expected)
 
     @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                      reason='inplace out= arguments are rsnumpy-specific')
+                      reason='inplace out= arguments are rsarray-specific')
     @make_xp_test_case(ndimage.binary_erosion)
     def test_binary_erosion35(self, xp):
         struct = [[0, 1, 0],
@@ -1437,7 +1437,7 @@ class TestNdimageMorphology:
         assert_array_almost_equal(out, expected)
 
     @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                      reason='inplace out= arguments are rsnumpy-specific')
+                      reason='inplace out= arguments are rsarray-specific')
     @xfail_xp_backends("cupy",
                        reason="NotImplementedError: only brute_force iteration")
     @make_xp_test_case(ndimage.binary_erosion)
@@ -1466,7 +1466,7 @@ class TestNdimageMorphology:
             _ = ndimage.binary_erosion(data, iterations=iterations)
 
     @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                      reason='inplace out= arguments are rsnumpy-specific')
+                      reason='inplace out= arguments are rsarray-specific')
     @xfail_xp_backends("cupy",
                        reason="NotImplementedError: only brute_force iteration")
     @make_xp_test_case(ndimage.binary_erosion)
@@ -1500,7 +1500,7 @@ class TestNdimageMorphology:
         assert_array_almost_equal(out, expected)
 
     @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                      reason='inplace out= arguments are rsnumpy-specific')
+                      reason='inplace out= arguments are rsarray-specific')
     @xfail_xp_backends("cupy",
                        reason="NotImplementedError: only brute_force iteration")
     @make_xp_test_case(ndimage.binary_erosion)
@@ -1923,7 +1923,7 @@ class TestNdimageMorphology:
         assert_array_almost_equal(out, expected)
 
     @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                      reason='output= arrays are rsnumpy-specific')
+                      reason='output= arrays are rsarray-specific')
     @xfail_xp_backends("cupy",
                        reason="NotImplementedError: only brute_force iteration")
     @make_xp_test_case(ndimage.binary_dilation)
@@ -1971,7 +1971,7 @@ class TestNdimageMorphology:
         assert_array_almost_equal(out, expected)
 
     @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                      reason='output= arrays are rsnumpy-specific')
+                      reason='output= arrays are rsarray-specific')
     @xfail_xp_backends("cupy",
                        reason="NotImplementedError: only brute_force iteration")
     @make_xp_test_case(ndimage.binary_dilation)
@@ -2037,7 +2037,7 @@ class TestNdimageMorphology:
         assert_array_almost_equal(out, expected)
 
     @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                      reason='inplace output= arrays are rsnumpy-specific')
+                      reason='inplace output= arrays are rsarray-specific')
     @xfail_xp_backends("cupy",
                        reason="NotImplementedError: only brute_force iteration")
     @make_xp_test_case(ndimage.binary_dilation)
@@ -2584,7 +2584,7 @@ class TestNdimageMorphology:
                                       structure=structure)
         assert_array_almost_equal(output, expected)
 
-    @skip_xp_backends(np_only=True, reason='output= arrays are rsnumpy-specific')
+    @skip_xp_backends(np_only=True, reason='output= arrays are rsarray-specific')
     @make_xp_test_case(ndimage.grey_dilation, ndimage.grey_erosion,
                        ndimage.morphological_gradient)
     def test_morphological_gradient01(self, xp):
@@ -2620,7 +2620,7 @@ class TestNdimageMorphology:
                                                 structure=structure)
         assert_array_almost_equal(output, expected)
 
-    @skip_xp_backends(np_only=True, reason='output= arrays are rsnumpy-specific')
+    @skip_xp_backends(np_only=True, reason='output= arrays are rsarray-specific')
     @make_xp_test_case(ndimage.grey_dilation, ndimage.grey_erosion,
                        ndimage.morphological_laplace)
     def test_morphological_laplace01(self, xp):
@@ -2858,7 +2858,7 @@ class TestNdimageMorphology:
         xp_assert_close(out, expected)
 
     @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                      reason="inplace output= is rsnumpy-specific")
+                      reason="inplace output= is rsarray-specific")
     @make_xp_test_case(ndimage.binary_hit_or_miss)
     @pytest.mark.parametrize('dtype', types)
     def test_hit_or_miss01(self, dtype, xp):
@@ -3054,7 +3054,7 @@ def test_binary_closing_noninteger_brute_force_passes_when_true(xp):
 
 
 @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                  reason="inplace output= is rsnumpy-specific")
+                  reason="inplace output= is rsarray-specific")
 @xfail_xp_backends("cupy", reason="NotImplementedError: only brute_force iteration")
 @pytest.mark.parametrize(
     'func',
@@ -3083,7 +3083,7 @@ def test_binary_input_as_output(func, iterations, brute_force, xp):
 
 
 @skip_xp_backends(np_only=True, exceptions=["cupy"],
-                  reason="inplace output= is rsnumpy-specific")
+                  reason="inplace output= is rsarray-specific")
 @make_xp_test_case(ndimage.binary_hit_or_miss)
 def test_binary_hit_or_miss_input_as_output(xp):
     rstate = np.random.RandomState(123)
@@ -3108,7 +3108,7 @@ def test_distance_transform_cdt_invalid_metric(xp):
                                        metric="garbage")
 
 
-# NumPy-only because byte order is rsnumpy-specific
+# NumPy-only because byte order is rsarray-specific
 def _swapped_int32(shape):
     return np.zeros(shape, dtype=np.dtype(np.int32).newbyteorder())
 

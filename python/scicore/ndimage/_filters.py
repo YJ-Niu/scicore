@@ -31,7 +31,7 @@
 from collections.abc import Iterable
 import numbers
 import warnings
-import rsnumpy as np
+import rsarray as np
 import operator
 import math
 
@@ -314,8 +314,8 @@ def vectorized_filter(input, function, *, size=None, footprint=None, output=None
 
     However, this brute-force approach may perform considerable redundant work.
     Use a specialized filter (e.g. `minimum_filter` instead of this function with
-    `rsnumpy.min` as the callable; `uniform_filter` instead of this function with
-    `rsnumpy.mean` as the callable) when possible, as it may use a more efficient
+    `rsarray.min` as the callable; `uniform_filter` instead of this function with
+    `rsarray.mean` as the callable) when possible, as it may use a more efficient
     algorithm.
 
     When a specialized filter is not available, this function is ideal when `function`
@@ -347,7 +347,7 @@ def vectorized_filter(input, function, *, size=None, footprint=None, output=None
     data array of any shape as the first positional argument, and tuple of axes as
     keyword argument ``axis``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import datasets, ndimage
     >>> from scicore.ndimage import vectorized_filter
     >>> import matplotlib.pyplot as plt
@@ -736,7 +736,7 @@ def gaussian_filter1d(input, sigma, axis=-1, order=0, output=None,
     Examples
     --------
     >>> from scicore.ndimage import gaussian_filter1d
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> gaussian_filter1d([1.0, 2.0, 3.0, 4.0, 5.0], 1)
     array([ 1.42704095,  2.06782203,  3.        ,  3.93217797,  4.57295905])
     >>> gaussian_filter1d([1.0, 2.0, 3.0, 4.0, 5.0], 4)
@@ -825,7 +825,7 @@ def gaussian_filter(input, sigma, order=0, output=None,
     Examples
     --------
     >>> from scicore.ndimage import gaussian_filter
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.arange(50, step=2).reshape((5,5))
     >>> a
     array([[ 0,  2,  4,  6,  8],
@@ -905,7 +905,7 @@ def prewitt(input, axis=-1, output=None, mode="reflect", cval=0.0):
     --------
     >>> from scicore import ndimage, datasets
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> ascent = datasets.ascent()
     >>> prewitt_h = ndimage.prewitt(ascent, axis=0)
     >>> prewitt_v = ndimage.prewitt(ascent, axis=1)
@@ -963,7 +963,7 @@ def sobel(input, axis=-1, output=None, mode="reflect", cval=0.0):
     --------
     >>> from scicore import ndimage, datasets
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> ascent = datasets.ascent().astype('int32')
     >>> sobel_h = ndimage.sobel(ascent, 0)  # horizontal gradient
     >>> sobel_v = ndimage.sobel(ascent, 1)  # vertical gradient
@@ -1361,7 +1361,7 @@ def correlate(input, weights, output=None, mode='reflect', cval=0.0,
     as kernel over the image and computing the sum of products at each location.
 
     >>> from scicore.ndimage import correlate
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> input_img = np.arange(25).reshape(5,5)
     >>> print(input_img)
     [[ 0  1  2  3  4]
@@ -1448,7 +1448,7 @@ def convolve(input, weights, output=None, mode='reflect', cval=0.0,
     because in this case borders (i.e., where the `weights` kernel, centered
     on any one value, extends beyond an edge of `input`) are treated as zeros.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array([[1, 2, 0, 0],
     ...               [5, 3, 0, 4],
     ...               [0, 0, 0, 7],
@@ -2271,12 +2271,12 @@ def generic_filter1d(input, function, filter_size, axis=-1,
     --------
     This example defines and applies a custom callback function that computes
     the range (maximum minus minimum) within a sliding window of size 3.
-    It utilizes `rsnumpy.lib.stride_tricks.sliding_window_view` and demonstrates the
+    It utilizes `rsarray.lib.stride_tricks.sliding_window_view` and demonstrates the
     required in-place modification of the ``output_line`` array.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.ndimage import generic_filter1d
-    >>> from rsnumpy.lib.stride_tricks import sliding_window_view
+    >>> from rsarray.lib.stride_tricks import sliding_window_view
 
     >>> def local_range(input_line, output_line):
     ...     # input_line includes padded values according to `filter_size` and `mode`
@@ -2384,7 +2384,7 @@ def generic_filter(input, function, size=None, footprint=None,
     Import the necessary modules and load the example image used for
     filtering.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import datasets
     >>> from scicore.ndimage import zoom, generic_filter
     >>> import matplotlib.pyplot as plt

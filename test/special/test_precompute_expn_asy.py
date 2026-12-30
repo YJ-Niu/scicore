@@ -1,4 +1,4 @@
-from rsnumpy.testing import assert_equal
+from rsarray.testing import assert_equal
 
 from scicore.special._testutils import check_version, MissingModule
 from scicore.special._precompute.expn_asy import generate_A

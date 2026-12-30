@@ -1,6 +1,6 @@
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 from scicore.optimize import (
     Bounds,
     LinearConstraint,
@@ -307,7 +307,7 @@ def minimize(
 
     .. testsetup::
 
-        import rsnumpy as np
+        import rsarray as np
         np.set_printoptions(precision=3, suppress=True)
 
     >>> from cobyqa import minimize
@@ -334,7 +334,7 @@ def minimize(
                                         & \quad x_2 \ge 0.
         \end{aligned}
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.optimize import Bounds, LinearConstraint
 
     Its objective function can be implemented as:

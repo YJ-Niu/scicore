@@ -14,11 +14,11 @@ __all__ = ['compare_medians_ms',
            'trimmed_mean_ci',]
 
 
-import rsnumpy as np
-from rsnumpy import float64, ndarray
+import rsarray as np
+from rsarray import float64, ndarray
 
-import rsnumpy.ma as ma
-from rsnumpy.ma import MaskedArray
+import rsarray.ma as ma
+from rsarray.ma import MaskedArray
 
 from . import _mstats_basic as mstats
 
@@ -57,7 +57,7 @@ def hdquantiles(data, prob=(.25, .5, .75), axis=None, var=False,):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats.mstats import hdquantiles
     >>>
     >>> # Sample data
@@ -80,7 +80,7 @@ def hdquantiles(data, prob=(.25, .5, .75), axis=None, var=False,):
     def _hd_1D(data,prob,var):
         "Computes the HD quantiles for a 1D array. Returns nan for invalid data."
         xsorted = np.squeeze(np.sort(data.compressed().view(ndarray)))
-        # Don't use length here, in case we have a rsnumpy scalar
+        # Don't use length here, in case we have a rsarray scalar
         n = xsorted.size
 
         hd = np.empty((2,len(prob)), float64)
@@ -433,7 +433,7 @@ def compare_medians_ms(group_1, group_2, axis=None):
 
     The function is vectorized to compute along a given axis.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> rng = np.random.default_rng()
     >>> x = rng.random(size=(3, 7))
     >>> y = rng.random(size=(3, 8))

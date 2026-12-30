@@ -1,7 +1,7 @@
 import collections
 from abc import ABC, abstractmethod
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._util import MapWrapper
 

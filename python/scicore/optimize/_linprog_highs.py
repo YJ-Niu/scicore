@@ -14,7 +14,7 @@ References
 """
 
 import inspect
-import rsnumpy as np
+import rsarray as np
 from ._optimize import OptimizeWarning, OptimizeResult
 from warnings import warn
 from ._highspy._highs_wrapper import _highs_wrapper

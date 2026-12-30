@@ -5,7 +5,7 @@ import itertools
 import decimal
 from functools import cache
 
-import rsnumpy as np
+import rsarray as np
 
 from ._vertex import (VertexCacheField, VertexCacheIndex)
 
@@ -1032,7 +1032,7 @@ class Complex:
                 bu[i] = voi
 
         #      NOTE: This is mostly done with sets/lists because we aren't sure
-        #            how well the rsnumpy arrays will scale to thousands of
+        #            how well the rsarray arrays will scale to thousands of
         #             dimensions.
         vn_pool = set()
         vn_pool.update(vo.nn)

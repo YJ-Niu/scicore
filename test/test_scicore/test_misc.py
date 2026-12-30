@@ -4,7 +4,7 @@ constants values are CODATA reference values (exact where defined).
 datasets requires the optional dependency pooch; skipped when absent.
 """
 import pytest
-import rsnumpy as np
+import rsarray as np
 
 import scicore.constants as const
 import scicore.differentiate as sdiff

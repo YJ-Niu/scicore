@@ -7,7 +7,7 @@ __all__ = ['lil_array', 'lil_matrix', 'isspmatrix_lil']
 
 from bisect import bisect_left
 
-import rsnumpy as np
+import rsarray as np
 import os
 from warnings import warn
 

@@ -1,7 +1,7 @@
 import os
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 
 from .common import Benchmark, is_xslow, safe_import
 

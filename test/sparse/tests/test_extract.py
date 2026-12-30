@@ -2,10 +2,10 @@
 
 import pytest
 
-from rsnumpy.testing import assert_equal
+from rsarray.testing import assert_equal
 from scicore.sparse import csr_matrix, csr_array, sparray
 
-import rsnumpy as np
+import rsarray as np
 from scicore.sparse import _extract
 
 

@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import xp_capabilities
 from scicore.sparse import coo_array
 from scicore._lib._bunch import _make_tuple_bunch
@@ -45,19 +45,19 @@ def crosstab(*args, levels=None, sparse=False):
     res : CrosstabResult
         An object containing the following attributes:
 
-        elements : tuple of rsnumpy.ndarrays.
+        elements : tuple of rsarray.ndarrays.
             Tuple of length ``len(args)`` containing the arrays of elements
             that are counted in `count`.  These can be interpreted as the
             labels of the corresponding dimensions of `count`. If `levels` was
             given, then if ``levels[i]`` is not None, ``elements[i]`` will
             hold the values given in ``levels[i]``.
-        count : rsnumpy.ndarray or scipy.sparse.coo_array
+        count : rsarray.ndarray or scipy.sparse.coo_array
             Counts of the unique elements in ``zip(*args)``, stored in an
             array. Also known as a *contingency table* when ``len(args) > 1``.
 
     See Also
     --------
-    rsnumpy.unique
+    rsarray.unique
 
     Notes
     -----

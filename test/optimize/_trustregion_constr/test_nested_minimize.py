@@ -1,5 +1,5 @@
 import pytest
-import rsnumpy as np
+import rsarray as np
 from scicore.optimize import minimize, NonlinearConstraint, rosen, rosen_der
 
 

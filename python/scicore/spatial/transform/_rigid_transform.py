@@ -4,7 +4,7 @@ from collections.abc import Iterable, Iterator
 from types import EllipsisType, GenericAlias, ModuleType
 from collections.abc import Callable
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import (
     array_namespace,
@@ -31,9 +31,9 @@ backend_registry = {array_namespace(np.empty(0)): cython_backend}
 def select_backend(xp: ModuleType, cython_compatible: bool):
     """Select the backend for the given array library.
 
-    We need this selection function because the Cython backend for rsnumpy does not
+    We need this selection function because the Cython backend for rsarray does not
     support quaternions of arbitrary dimensions. We therefore only use the Array API
-    backend for rsnumpy if we are dealing with rotations of more than one leading
+    backend for rsarray if we are dealing with rotations of more than one leading
     dimension.
     """
     if is_numpy(xp) and not cython_compatible:
@@ -258,7 +258,7 @@ class RigidTransform:
 
     >>> from scicore.spatial.transform import RigidTransform as Tf
     >>> from scicore.spatial.transform import Rotation as R
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     The following function can be used to plot transforms with Matplotlib
     by showing how they transform the standard x, y, z coordinate axes:
@@ -507,7 +507,7 @@ class RigidTransform:
         Examples
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Creating a transform from a single matrix:
 
@@ -569,7 +569,7 @@ class RigidTransform:
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Creating a transform from a single rotation:
 
@@ -616,7 +616,7 @@ class RigidTransform:
 
     @staticmethod
     def from_translation(translation: ArrayLike) -> RigidTransform:
-        """Initialize from a translation rsnumpy array, without a rotation.
+        """Initialize from a translation rsarray array, without a rotation.
 
         When applying this transform to a vector ``v``, the result is the same
         as if the translation and vector were added together. If ``t`` is the
@@ -638,7 +638,7 @@ class RigidTransform:
         Examples
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Creating a transform from a single translation vector:
 
@@ -720,7 +720,7 @@ class RigidTransform:
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Creating from a single rotation and translation:
 
@@ -791,7 +791,7 @@ class RigidTransform:
         Examples
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Creating from a single 6d vector of exponential coordinates:
 
@@ -880,7 +880,7 @@ class RigidTransform:
         Examples
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Creating from a single unit dual quaternion:
 
@@ -928,7 +928,7 @@ class RigidTransform:
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Creating a single identity transform:
 
@@ -1077,7 +1077,7 @@ class RigidTransform:
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.spatial.transform import RigidTransform as Tf
         >>> from scicore.spatial.transform import Rotation as R
         >>> rng = np.random.default_rng(seed=123)
@@ -1118,14 +1118,14 @@ class RigidTransform:
 
         Returns
         -------
-        matrix : rsnumpy.ndarray, shape (..., 4, 4)
+        matrix : rsarray.ndarray, shape (..., 4, 4)
             Transformation matrices with the same leading dimensions as the transform.
 
         Examples
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         A transformation matrix is a 4x4 matrix formed from a 3x3 rotation
         matrix and a 3x1 translation vector:
@@ -1179,7 +1179,7 @@ class RigidTransform:
 
         Returns
         -------
-        translation : rsnumpy.ndarray, shape (..., 3)
+        translation : rsarray.ndarray, shape (..., 3)
             The translation of the transform.
         rotation : `Rotation` instance
             The rotation of the transform.
@@ -1188,7 +1188,7 @@ class RigidTransform:
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Recover the rotation and translation from a transform:
 
@@ -1226,7 +1226,7 @@ class RigidTransform:
 
         Returns
         -------
-        exp_coords : rsnumpy.ndarray, shape (..., 6)
+        exp_coords : rsarray.ndarray, shape (..., 6)
             Exponential coordinate vectors with the same leading dimensions as the
             transform. The first three components define the rotation and the last
             three components define the translation.
@@ -1234,7 +1234,7 @@ class RigidTransform:
         Examples
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Get exponential coordinates of the identity matrix:
 
@@ -1262,7 +1262,7 @@ class RigidTransform:
 
         Returns
         -------
-        dual_quat : rsnumpy.ndarray, shape (..., 8)
+        dual_quat : rsarray.ndarray, shape (..., 8)
             Unit dual quaternion vectors with the same leading dimensions as the
             transform. The real part is stored in the first four components and the
             dual part in the last four components.
@@ -1270,7 +1270,7 @@ class RigidTransform:
         Examples
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Get identity dual quaternion (we use scalar-last by default):
 
@@ -1307,7 +1307,7 @@ class RigidTransform:
         Examples
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> tf = Tf.identity(3)
         >>> len(tf)
         3
@@ -1485,7 +1485,7 @@ class RigidTransform:
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Compose two transforms:
 
@@ -1619,7 +1619,7 @@ class RigidTransform:
         Examples
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         A power of 2 returns the transform composed with itself:
 
@@ -1695,7 +1695,7 @@ class RigidTransform:
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         A transform composed with its inverse results in an identity transform:
 
@@ -1769,7 +1769,7 @@ class RigidTransform:
 
         Returns
         -------
-        transformed_vector : rsnumpy.ndarray, shape (..., 3)
+        transformed_vector : rsarray.ndarray, shape (..., 3)
             The transformed vector(s) with shape determined by broadcasting
             the transform and vector shapes together.
 
@@ -1777,7 +1777,7 @@ class RigidTransform:
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         Apply a single transform to a vector. Here the transform is just a
         translation, so the result is the vector added to the translation
@@ -1862,7 +1862,7 @@ class RigidTransform:
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         The rotation component is extracted from the transform:
 
@@ -1886,14 +1886,14 @@ class RigidTransform:
 
         Returns
         -------
-        translation : rsnumpy.ndarray, shape (..., 3)
+        translation : rsarray.ndarray, shape (..., 3)
             Translation vectors with the same leading dimensions as the transform.
 
         Examples
         --------
         >>> from scicore.spatial.transform import RigidTransform as Tf
         >>> from scicore.spatial.transform import Rotation as R
-        >>> import rsnumpy as np
+        >>> import rsarray as np
 
         The translation component is extracted from the transform:
 

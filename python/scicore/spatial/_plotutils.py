@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import xp_capabilities
 
@@ -48,7 +48,7 @@ def delaunay_plot_2d(tri, ax=None):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.spatial import Delaunay, delaunay_plot_2d
 
@@ -107,7 +107,7 @@ def convex_hull_plot_2d(hull, ax=None):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.spatial import ConvexHull, convex_hull_plot_2d
 
@@ -185,7 +185,7 @@ def voronoi_plot_2d(vor, ax=None, **kw):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.spatial import Voronoi, voronoi_plot_2d
 

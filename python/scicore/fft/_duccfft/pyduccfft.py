@@ -13,7 +13,7 @@ import cmath
 import itertools
 import math
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['c2c', 'r2c', 'c2r', 'r2r_fftpack',
            'good_size', 'next_fast_len', 'prev_good_size']
@@ -326,7 +326,7 @@ next_fast_len = good_size
 # Legacy names kept for interface compatibility; the public functions live
 # in _duccfft.basic / _duccfft.realtransforms.
 def _stub(*args, **kwargs):
-    raise NotImplementedError("pyduccfft not yet ported to Rust/rsnumpy")
+    raise NotImplementedError("pyduccfft not yet ported to Rust/rsarray")
 
 
 for _name in ('fft', 'ifft', 'fft2', 'ifft2', 'fftn', 'ifftn',

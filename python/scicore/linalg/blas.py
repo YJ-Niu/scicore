@@ -234,7 +234,7 @@ BLAS Level 3 functions
 
 __all__ = ['get_blas_funcs', 'find_best_blas_type']
 
-import rsnumpy as np
+import rsarray as np
 import functools
 from scicore.__config__ import CONFIG
 
@@ -315,7 +315,7 @@ def find_best_blas_type(arrays=(), dtype=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore.linalg.blas as bla
     >>> rng = np.random.default_rng()
     >>> a = rng.random((10,15))
@@ -357,7 +357,7 @@ def find_best_blas_type(arrays=(), dtype=None):
     return prefix, dtype, prefer_fortran
 
 
-# Level-1 BLAS functions with pure-rsnumpy fallbacks, used when the native
+# Level-1 BLAS functions with pure-rsarray fallbacks, used when the native
 # fblas module has not yet ported them (called array-first, e.g. nrm2(a)).
 def _py_nrm2(x, *args):
     a = np.asarray(x)
@@ -555,13 +555,13 @@ def _get_funcs(
         func_name = alias.get(func_name, func_name)
         func = getattr(fmodule, func_name, None)
         if func is None:
-            # Pure-rsnumpy fallback for level-1 functions not yet ported
+            # Pure-rsarray fallback for level-1 functions not yet ported
             func = _blas_py_fallbacks.get(name)
         if func is None:
-            # Stub for BLAS functions not yet ported to Rust/rsnumpy
+            # Stub for BLAS functions not yet ported to Rust/rsarray
             def _blas_stub(*args, **kwargs):
                 raise NotImplementedError(
-                    f"BLAS function {func_name} not yet ported to Rust/rsnumpy")
+                    f"BLAS function {func_name} not yet ported to Rust/rsarray")
             _blas_stub.__name__ = func_name
             func = _blas_stub
         func.module_name, func.typecode, func.dtype = fmodule_name, prefix, dtype
@@ -662,7 +662,7 @@ def get_blas_funcs(names, arrays=(), dtype=None, ilp64="preferred"):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import scicore.linalg as LA
     >>> rng = np.random.default_rng()
     >>> a = rng.random((3, 2))
@@ -725,7 +725,7 @@ def get_blas_funcs(names, arrays=(), dtype=None, ilp64="preferred"):
 def _make_blas_stub(name):
     def stub(*args, **kwargs):
         raise NotImplementedError(
-            f"BLAS function {name} not yet ported to Rust/rsnumpy")
+            f"BLAS function {name} not yet ported to Rust/rsarray")
     stub.__name__ = name
     return stub
 

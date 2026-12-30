@@ -1,7 +1,7 @@
 """Tools for spectral analysis.
 """
-import rsnumpy as np
-import rsnumpy.typing as npt
+import rsarray as np
+import rsarray.typing as npt
 from scicore import fft as sp_fft
 from scicore._lib._array_api import xp_result_device, array_namespace
 from . import _signaltools
@@ -139,7 +139,7 @@ def lombscargle(
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> rng = np.random.default_rng()
 
     First define some input parameters for the signal:
@@ -411,7 +411,7 @@ def periodogram(x, fs=1.0, window='boxcar', nfft=None, detrend='constant',
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
@@ -594,7 +594,7 @@ def welch(x, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None, nfft=N
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
@@ -806,7 +806,7 @@ def csd(x, y, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None, nfft=
     The following example plots the cross power spectral density of two signals with
     some common features:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
@@ -1064,7 +1064,7 @@ def spectrogram(x, fs=1.0, window=('tukey_periodic', .25), nperseg=None, noverla
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fftshift
     >>> import matplotlib.pyplot as plt
@@ -1152,7 +1152,7 @@ def check_COLA(window, nperseg, noverlap, tol=1e-10):
         `closest_STFT_dual_window` generalizes this function, as the following
         example shows:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.signal import check_COLA, closest_STFT_dual_window, windows
         ...
         >>> w, w_rect, hop = windows.hann(12, sym=False), np.ones(12), 6
@@ -1348,7 +1348,7 @@ def check_NOLA(window, nperseg, noverlap, tol=1e-10):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
 
     Confirm NOLA condition for rectangular window of 75% (3/4) overlap:
@@ -1547,7 +1547,7 @@ def stft(x, fs=1.0, window='hann_periodic', nperseg=256, noverlap=None, nfft=Non
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
@@ -1658,7 +1658,7 @@ def istft(Zxx, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None, nfft
     input_onesided : bool, optional
         If `True`, interpret the input array as one-sided FFTs, such
         as is returned by `stft` with ``return_onesided=True`` and
-        `rsnumpy.fft.rfft`. If `False`, interpret the input as a
+        `rsarray.fft.rfft`. If `False`, interpret the input as a
         two-sided FFT. Defaults to `True`.
     boundary : bool, optional
         Specifies whether the input signal was extended at its
@@ -1727,7 +1727,7 @@ def istft(Zxx, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None, nfft
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
@@ -1988,7 +1988,7 @@ def coherence(x, y, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
@@ -2231,7 +2231,7 @@ def _spectral_helper(x, y, fs=1.0, window='hann', nperseg=None, noverlap=None,
         # Pad to integer number of windowed segments
         # I.e. make x.shape[-1] = nperseg + (nseg-1)*nstep, with integer nseg
         nadd = (-(x.shape[-1]-nperseg) % nstep) % nperseg
-        # rsnumpy's concatenate rejects negative axes
+        # rsarray's concatenate rejects negative axes
         x_last = len(x.shape) - 1
         zeros_shape = list(x.shape[:-1]) + [nadd]
         x = np.concatenate((x, np.zeros(zeros_shape)), axis=x_last)

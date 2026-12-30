@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from .._lib._bunch import _make_tuple_bunch
 
 

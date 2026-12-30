@@ -5,7 +5,7 @@ Added by Andrew Nelson 2014
 from functools import partial
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore.optimize._optimize import OptimizeResult
 from scicore.optimize._minimize import minimize
@@ -128,11 +128,11 @@ def differential_evolution(func, bounds, args=(), strategy='best1bin',
         denoted by CR. Increasing this value allows a larger number of mutants
         to progress into the next generation, but at the risk of population
         stability.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
     disp : bool, optional
         Prints the evaluated `func` at every iteration.
     callback : callable, optional
@@ -411,7 +411,7 @@ def differential_evolution(func, bounds, args=(), strategy='best1bin',
     Let us consider the problem of minimizing the Rosenbrock function. This
     function is implemented in `rosen` in `scipy.optimize`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.optimize import rosen, differential_evolution
     >>> bounds = [(0,2), (0, 2), (0, 2), (0, 2), (0, 2)]
     >>> result = differential_evolution(rosen, bounds)
@@ -626,25 +626,25 @@ class DifferentialEvolutionSolver:
         to progress into the next generation, but at the risk of population
         stability.
 
-    rng : {None, int, `rsnumpy.random.Generator`}, optional
+    rng : {None, int, `rsarray.random.Generator`}, optional
 
         ..versionchanged:: 1.15.0
             As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-            transition from use of `rsnumpy.random.RandomState` to
-            `rsnumpy.random.Generator` this keyword was changed from `seed` to `rng`.
+            transition from use of `rsarray.random.RandomState` to
+            `rsarray.random.Generator` this keyword was changed from `seed` to `rng`.
             For an interim period both keywords will continue to work (only specify
             one of them). After the interim period using the `seed` keyword will emit
             warnings. The behavior of the `seed` and `rng` keywords is outlined below.
 
-        If `rng` is passed by keyword, types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a `Generator`.
+        If `rng` is passed by keyword, types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a `Generator`.
         If `rng` is already a `Generator` instance, then the provided instance is
         used.
 
         If this argument is passed by position or `seed` is passed by keyword, the
         behavior is:
 
-        - If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+        - If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
           singleton is used.
         - If `seed` is an int, a new `RandomState` instance is used,
           seeded with `seed`.

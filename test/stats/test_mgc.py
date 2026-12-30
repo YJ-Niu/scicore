@@ -1,8 +1,8 @@
 import pytest
 from pytest import raises as assert_raises, warns as assert_warns
 
-import rsnumpy as np
-from rsnumpy.testing import assert_approx_equal, assert_allclose, assert_equal
+import rsarray as np
+from rsarray.testing import assert_approx_equal, assert_allclose, assert_equal
 
 from scicore.spatial.distance import cdist
 from scicore import stats

@@ -11,7 +11,7 @@ import warnings
 from types import EllipsisType
 from typing import cast
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import (
     array_namespace,
     Array,
@@ -177,7 +177,7 @@ def from_rotvec(rotvec: Array, degrees: bool = False) -> Array:
     # is the identity regardless.
     div_angle = angle + xp.astype(angle == 0, angle.dtype)
     scale = xp.sin(half_angle) / div_angle
-    # rsnumpy's xp.concat crashes on this input; assemble the quaternion via
+    # rsarray's xp.concat crashes on this input; assemble the quaternion via
     # zeros + column assignment (verified working) instead.
     vec = rotvec * scale
     w = xp.cos(half_angle)
@@ -194,7 +194,7 @@ def from_mrp(mrp: Array) -> Array:
     if mrp.shape[-1] != 3:
         raise ValueError(f"Expected `mrp` to have shape (..., 3), got {mrp.shape}")
     mrp2_plus_1 = xp.linalg.vecdot(mrp, mrp, axis=-1)[..., None] + 1
-    # rsnumpy's xp.concat crashes on this input; assemble via zeros + column
+    # rsarray's xp.concat crashes on this input; assemble via zeros + column
     # assignment (verified working) instead.
     q_no_norm = xp.zeros(mrp.shape[:-1] + (4,), dtype=mrp.dtype)
     q_no_norm[..., 0] = 2 * mrp[..., 0]
@@ -467,7 +467,7 @@ def as_davenport(
 
 def inv(quat: Array) -> Array:
     xp = array_namespace(quat)
-    # rsnumpy's xpx.at(quat)[..., :3].multiply(-1, copy=True) corrupts the
+    # rsarray's xpx.at(quat)[..., :3].multiply(-1, copy=True) corrupts the
     # input in place; plain broadcasting returns a new array instead.
     return quat * xp.asarray([-1.0, -1.0, -1.0, 1.0], dtype=quat.dtype)
 
@@ -650,7 +650,7 @@ def reduce(
 def _cross(a: Array, b: Array) -> Array:
     """Cross product of (..., 3) vectors.
 
-    Prefers ``xp.linalg.cross`` (NumPy 2.1+); rsnumpy only exposes the
+    Prefers ``xp.linalg.cross`` (NumPy 2.1+); rsarray only exposes the
     legacy top-level ``np.cross``.
     """
     xp = array_namespace(a)
@@ -1001,7 +1001,7 @@ def _pow_scaled(quat: Array, n: float | Array) -> Array:
     div_norm = ax_norm + xp.astype(ax_norm == 0, ax_norm.dtype)  # avoid division by 0
     axis = quat[..., :3] / div_norm
     scaled = n * half_angle
-    # rsnumpy's xp.concat crashes on this input; assemble the quaternion via
+    # rsarray's xp.concat crashes on this input; assemble the quaternion via
     # zeros + column assignment (verified working) instead.
     vec = axis * xp.sin(scaled)
     w = xp.cos(scaled)
@@ -1033,7 +1033,7 @@ def _quat_canonical(quat: Array) -> Array:
     mask = mask | (zero_wx & (quat[..., 1] < 0))
     zero_wxy = zero_wx & (quat[..., 1] == 0)
     mask = mask | (zero_wxy & (quat[..., 2] < 0))
-    # rsnumpy's xp.where collapses to the condition's shape when the branches
+    # rsarray's xp.where collapses to the condition's shape when the branches
     # need broadcasting; use scalar branches plus an explicit (..., 1) factor.
     sign = xp.where(mask, -1.0, 1.0).reshape(mask.shape + (1,))
     return quat * sign
@@ -1180,7 +1180,7 @@ def compose_quat(p: Array, q: Array) -> Array:
     qy_out = pw * qy - px * qz + py * qw + pz * qx
     qz_out = pw * qz + px * qy - py * qx + pz * qw
     qw_out = pw * qw - px * qx - py * qy - pz * qz
-    # rsnumpy's np.stack raises OverflowError on this input; build the
+    # rsarray's np.stack raises OverflowError on this input; build the
     # quaternion via column assignment instead (verified working).
     quat = xp.zeros((*qx_out.shape, 4), dtype=qx_out.dtype)
     quat[..., 0] = qx_out

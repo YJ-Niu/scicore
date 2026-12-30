@@ -1,8 +1,8 @@
 import os
 import warnings
 
-import rsnumpy as np
-from rsnumpy import asarray_chkfinite
+import rsarray as np
+from rsarray import asarray_chkfinite
 from scicore._lib._util import _apply_over_batch
 from scicore._lib.deprecation import _NoValue
 
@@ -252,7 +252,7 @@ def qz(A, B, output='real', lwork=_NoValue, sort=None, overwrite_a=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import qz
 
     >>> A = np.array([[1, 2, -1], [5, 5, 5], [2, 4, -8]])
@@ -422,7 +422,7 @@ def ordqz(A, B, sort='lhp', output='real', overwrite_a=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import ordqz
     >>> A = np.array([[2, 5, 8, 7], [5, 2, 2, 8], [7, 5, 6, 6], [5, 4, 4, 8]])
     >>> B = np.array([[0, 6, 0, 0], [5, 0, 2, 1], [5, 2, 6, 6], [4, 7, 7, 7]])

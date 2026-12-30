@@ -402,7 +402,7 @@ STUBS = """\
 
 from typing import Any
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = [
     'geterr',

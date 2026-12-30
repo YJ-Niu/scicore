@@ -2,7 +2,7 @@
 import math
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 import scicore.linalg
 from ._optimize import (_check_unknown_options, _status_message,
                         OptimizeResult, _prepare_scalar_function,

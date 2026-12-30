@@ -4,7 +4,7 @@ __docformat__ = "restructuredtext en"
 __all__ = ['csc_array', 'csc_matrix', 'isspmatrix_csc']
 
 
-import rsnumpy as np
+import rsarray as np
 import os
 from warnings import warn
 
@@ -276,7 +276,7 @@ class csc_array(_csc_base, sparray):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> csc_array((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],
@@ -389,7 +389,7 @@ class csc_matrix(spmatrix, _csc_base):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_matrix
     >>> csc_matrix((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],

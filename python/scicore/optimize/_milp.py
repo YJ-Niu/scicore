@@ -1,7 +1,7 @@
 import warnings
 
-import rsnumpy as np
-from rsnumpy.exceptions import VisibleDeprecationWarning
+import rsarray as np
+from rsarray.exceptions import VisibleDeprecationWarning
 
 from scicore.sparse import csc_array, vstack, issparse
 from ._highspy._highs_wrapper import _highs_wrapper
@@ -315,7 +315,7 @@ def milp(c, *, integrality=None, bounds=None, constraints=None, options=None):
     that the problem be expressed as a minimization problem, the objective
     function coefficients on the decision variables are:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> c = -np.array([0, 1])
 
     Note the negative sign: we maximize the original objective function

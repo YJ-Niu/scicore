@@ -1,9 +1,9 @@
 import itertools
 
 import pytest
-import rsnumpy as np
+import rsarray as np
 
-from rsnumpy.exceptions import ComplexWarning
+from rsarray.exceptions import ComplexWarning
 
 from scicore._lib._array_api import (
     xp_assert_equal, xp_assert_close, assert_array_almost_equal,
@@ -509,7 +509,7 @@ class TestRegularGridInterpolator:
         x[i] = np.nan
         with np.errstate(invalid='ignore'):
             # out-of-bounds comparisons, `out_of_bounds += x < grid[0]`,
-            # generate rsnumpy warnings if `x` contains nans.
+            # generate rsarray warnings if `x` contains nans.
             # These warnings should propagate to user (since `x` is user
             # input) and we simply filter them out.
             res = f(x)
@@ -555,7 +555,7 @@ class TestRegularGridInterpolator:
         z = np.array([x, y]).T
         with np.errstate(invalid='ignore'):
             # out-of-bounds comparisons, `out_of_bounds += x < grid[0]`,
-            # generate rsnumpy warnings if `x` contains nans.
+            # generate rsarray warnings if `x` contains nans.
             # These warnings should propagate to user (since `x` is user
             # input) and we simply filter them out.
             res = interp(z)

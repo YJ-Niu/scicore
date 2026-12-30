@@ -1,9 +1,9 @@
-import rsnumpy as np
+import rsarray as np
 from scicore.linalg import bandwidth, issymmetric, ishermitian
 from scicore.conftest import skip_xp_invalid_arg
 import pytest
 from pytest import raises
-from rsnumpy.testing import assert_equal
+from rsarray.testing import assert_equal
 
 BANDWIDTH_DTYPES = (
     np.bool,

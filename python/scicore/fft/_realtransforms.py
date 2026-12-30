@@ -1,7 +1,7 @@
 from ._basic import _dispatch
 from scicore._lib.uarray import Dispatchable
 from scicore._lib._array_api import xp_capabilities
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['dct', 'idct', 'dst', 'idst', 'dctn', 'idctn', 'dstn', 'idstn']
 
@@ -22,7 +22,7 @@ def dctn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     s : int or array_like of ints or None, optional
         The shape of the result. If both `s` and `axes` (see below) are None,
         `s` is ``x.shape``; if `s` is None but `axes` is not None, then `s` is
-        ``rsnumpy.take(x.shape, axes, axis=0)``.
+        ``rsarray.take(x.shape, axes, axis=0)``.
         If ``s[i] > x.shape[i]``, the ith dimension of the input is padded with zeros.
         If ``s[i] < x.shape[i]``, the ith dimension of the input is truncated to length
         ``s[i]``.
@@ -61,7 +61,7 @@ def dctn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.fft import dctn, idctn
     >>> rng = np.random.default_rng()
     >>> y = rng.standard_normal((16, 16))
@@ -88,7 +88,7 @@ def idctn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     s : int or array_like of ints or None, optional
         The shape of the result.  If both `s` and `axes` (see below) are
         None, `s` is ``x.shape``; if `s` is None but `axes` is
-        not None, then `s` is ``rsnumpy.take(x.shape, axes, axis=0)``.
+        not None, then `s` is ``rsarray.take(x.shape, axes, axis=0)``.
         If ``s[i] > x.shape[i]``, the ith dimension of the input is padded with zeros.
         If ``s[i] < x.shape[i]``, the ith dimension of the input is truncated to length
         ``s[i]``.
@@ -127,7 +127,7 @@ def idctn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.fft import dctn, idctn
     >>> rng = np.random.default_rng()
     >>> y = rng.standard_normal((16, 16))
@@ -154,7 +154,7 @@ def dstn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     s : int or array_like of ints or None, optional
         The shape of the result.  If both `s` and `axes` (see below) are None,
         `s` is ``x.shape``; if `s` is None but `axes` is not None, then `s` is
-        ``rsnumpy.take(x.shape, axes, axis=0)``.
+        ``rsarray.take(x.shape, axes, axis=0)``.
         If ``s[i] > x.shape[i]``, the ith dimension of the input is padded with zeros.
         If ``s[i] < x.shape[i]``, the ith dimension of the input is truncated to length
         ``s[i]``.
@@ -193,7 +193,7 @@ def dstn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.fft import dstn, idstn
     >>> rng = np.random.default_rng()
     >>> y = rng.standard_normal((16, 16))
@@ -220,7 +220,7 @@ def idstn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     s : int or array_like of ints or None, optional
         The shape of the result.  If both `s` and `axes` (see below) are None,
         `s` is ``x.shape``; if `s` is None but `axes` is not None, then `s` is
-        ``rsnumpy.take(x.shape, axes, axis=0)``.
+        ``rsarray.take(x.shape, axes, axis=0)``.
         If ``s[i] > x.shape[i]``, the ith dimension of the input is padded with zeros.
         If ``s[i] < x.shape[i]``, the ith dimension of the input is truncated to length
         ``s[i]``.
@@ -259,7 +259,7 @@ def idstn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.fft import dstn, idstn
     >>> rng = np.random.default_rng()
     >>> y = rng.standard_normal((16, 16))
@@ -412,7 +412,7 @@ def dct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False, workers=None,
     Half of the FFT input is used to generate half of the FFT output:
 
     >>> from scicore.fft import fft, dct
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> fft(np.array([4., 3., 5., 10., 5., 3.])).real
     array([ 30.,  -8.,   6.,  -2.,   6.,  -8.])
     >>> dct(np.array([4., 3., 5., 10.]), 1)
@@ -493,7 +493,7 @@ def idct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False,
     input is used to generate half of the IFFT output:
 
     >>> from scicore.fft import ifft, idct
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> ifft(np.array([ 30.,  -8.,   6.,  -2.,   6.,  -8.])).real
     array([  4.,   3.,   5.,  10.,   5.,   3.])
     >>> idct(np.array([ 30.,  -8.,   6.,  -2.]), 1)
@@ -635,7 +635,7 @@ def dst(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False, workers=None,
     --------
     Compute the DST of a simple 1D array:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.fft import dst
     >>> x = np.array([1, -1, 1, -1])
     >>> dst(x, type=2)
@@ -721,7 +721,7 @@ def idst(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False,
     The following example calculates the signal from a spectrum `X` where only the first
     bin has a non-zero value. The signal for all four DST types is plotted:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.fft import idst
     ...

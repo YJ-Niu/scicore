@@ -23,7 +23,7 @@ for func in funcs:
   array-like and array arguments
 
 """
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import array_namespace
 from scicore.ndimage._ni_support import _skip_if_dtype
 
@@ -139,7 +139,7 @@ gaussian_laplace_signature = gaussian_gradient_magnitude_signature
 
 
 def generate_binary_structure_signature(rank, connectivity):
-    # XXX: no input arrays; always return rsnumpy
+    # XXX: no input arrays; always return rsarray
     return np
 
 

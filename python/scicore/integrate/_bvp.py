@@ -1,8 +1,8 @@
 """Boundary value problem solver."""
 from warnings import warn
 
-import rsnumpy as np
-from rsnumpy.linalg import pinv
+import rsarray as np
+from rsarray.linalg import pinv
 
 from scicore.sparse import csc_array
 from scicore.sparse.linalg import splu
@@ -904,7 +904,7 @@ def solve_bvp(fun, bc, x, y, p=None, S=None, fun_jac=None, bc_jac=None,
         y1' = y2
         y2' = -exp(y1)
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> def fun(x, y):
     ...     return np.vstack((y[1], -np.exp(y[0])))
 

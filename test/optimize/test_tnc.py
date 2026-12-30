@@ -2,9 +2,9 @@
 Unit tests for TNC optimization routine from tnc.py
 """
 import pytest
-from rsnumpy.testing import assert_allclose, assert_equal
+from rsarray.testing import assert_allclose, assert_equal
 
-import rsnumpy as np
+import rsarray as np
 from math import pow
 
 from scicore import optimize

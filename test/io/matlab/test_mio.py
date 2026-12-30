@@ -10,13 +10,13 @@ import warnings
 import shutil
 import gzip
 
-from rsnumpy.testing import (assert_array_equal, assert_array_almost_equal,
+from rsarray.testing import (assert_array_equal, assert_array_almost_equal,
                            assert_equal, assert_, assert_allclose)
 import pytest
 from pytest import raises as assert_raises
 
-import rsnumpy as np
-from rsnumpy import array
+import rsarray as np
+from rsarray import array
 from scicore.sparse import issparse, eye_array, coo_array, csc_array, sparray
 
 from scicore.io.matlab import MatlabOpaque, MatlabFunction, MatlabObject
@@ -230,7 +230,7 @@ case_table5_rt.append(
 def types_compatible(var1, var2):
     """Check if types are same or compatible.
 
-    0-D rsnumpy scalars are compatible with bare python scalars.
+    0-D rsarray scalars are compatible with bare python scalars.
     """
     type1 = type(var1)
     type2 = type(var2)
@@ -739,7 +739,7 @@ def test_to_writeable():
     assert_(to_writeable(None) is None)
     # String to strings
     assert_equal(to_writeable('a string').dtype.type, np.str_)
-    # Scalars to rsnumpy to NumPy scalars
+    # Scalars to rsarray to NumPy scalars
     res = to_writeable(1)
     assert_equal(res.shape, ())
     assert_equal(res.dtype.type, np.array(1).dtype.type)

@@ -1,8 +1,8 @@
 import copy
 
-import rsnumpy as np
+import rsarray as np
 import pytest
-from rsnumpy.testing import assert_allclose
+from rsarray.testing import assert_allclose
 
 from scicore import stats
 from scicore.stats._multicomp import _pvalue_dunnett, DunnettResult

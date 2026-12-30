@@ -1,5 +1,5 @@
 from types import GenericAlias
-import rsnumpy as np
+import rsarray as np
 
 
 def _validate_1d(a, name, allow_inf=False):
@@ -125,7 +125,7 @@ class CensoredData:
     of 0, one is a right-censored observation of 10 and one is
     interval-censored in the interval [2, 3].
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import CensoredData
     >>> data = CensoredData(uncensored=[1, 1.5], left=[0], right=[10],
     ...                     interval=[[2, 3]])
@@ -417,7 +417,7 @@ class CensoredData:
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.stats import CensoredData
 
         ``a`` and ``b`` are the low and high ends of a collection of

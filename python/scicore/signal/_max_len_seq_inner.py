@@ -1,6 +1,6 @@
 """Python adapter for the Rust maximum-length-sequence kernel."""
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import signal as _rust_signal
 _max_len_seq_inner_rust = _rust_signal._max_len_seq_inner

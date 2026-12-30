@@ -39,7 +39,7 @@ from ._constraints import old_bound_to_new
 from scicore._lib._array_api import array_namespace
 from scicore._external import array_api_extra as xpx
 
-from rsnumpy import inf, array, zeros
+from rsarray import inf, array, zeros
 
 __all__ = ['fmin_tnc']
 

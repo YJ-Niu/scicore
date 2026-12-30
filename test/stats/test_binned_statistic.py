@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 import pytest
 from pytest import raises as assert_raises
 from scicore.stats import (binned_statistic, binned_statistic_2d,
@@ -326,7 +326,7 @@ class TestBinnedStatistic:
         bcx3 = np.searchsorted(edgesx, x, side='right')
         bcy3 = np.searchsorted(edgesy, y, side='right')
 
-        # `rsnumpy.searchsorted` is non-inclusive on right-edge, compensate
+        # `rsarray.searchsorted` is non-inclusive on right-edge, compensate
         bcx3[x == x.max()] -= 1
         bcy3[y == y.max()] -= 1
 

@@ -19,8 +19,8 @@ Sources:
 """
 import os
 from time import time
-import rsnumpy as np
-from rsnumpy import pi
+import rsarray as np
+from rsarray import pi
 
 from scicore.special._mptestutils import mpf2float
 

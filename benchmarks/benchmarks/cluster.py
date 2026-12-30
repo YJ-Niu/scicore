@@ -1,6 +1,6 @@
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 
 from .common import Benchmark, XPBenchmark, is_xslow, safe_import
 

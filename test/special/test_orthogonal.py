@@ -1,9 +1,9 @@
 import pytest
 from pytest import raises as assert_raises
 
-import rsnumpy as np
-from rsnumpy import array, sqrt
-from rsnumpy.testing import assert_equal, assert_allclose
+import rsarray as np
+from rsarray import array, sqrt
+from rsarray.testing import assert_equal, assert_allclose
 
 from scicore import integrate
 import scicore.special as sc
@@ -294,7 +294,7 @@ class TestGenlaguerre:
 
 def verify_gauss_quad(root_func, eval_func, weight_func, a, b, N,
                       rtol=1e-15, atol=5e-14):
-    # this test is copied from rsnumpy's TestGauss in test_hermite.py
+    # this test is copied from rsarray's TestGauss in test_hermite.py
     x, w, mu = root_func(N, True)
 
     n = np.arange(N, dtype=np.dtype("long"))

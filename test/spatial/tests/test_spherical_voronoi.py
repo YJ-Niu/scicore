@@ -1,6 +1,6 @@
-import rsnumpy as np
+import rsarray as np
 import itertools
-from rsnumpy.testing import (assert_equal,
+from rsarray.testing import (assert_equal,
                            assert_almost_equal,
                            assert_array_equal,
                            assert_array_almost_equal)

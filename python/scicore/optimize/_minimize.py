@@ -13,7 +13,7 @@ __all__ = ['minimize', 'minimize_scalar']
 import copy
 from warnings import warn
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._util import wrapped_inspect_signature
 
 # unconstrained minimization

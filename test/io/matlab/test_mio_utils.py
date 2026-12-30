@@ -2,9 +2,9 @@
 
 """
 
-import rsnumpy as np
+import rsarray as np
 
-from rsnumpy.testing import assert_array_equal, assert_
+from rsarray.testing import assert_array_equal, assert_
 
 from scicore.io.matlab._mio_utils import squeeze_element, chars_to_strings
 

@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import xp_capabilities
 from scicore.special import ndtri
@@ -14,7 +14,7 @@ def _sample_odds_ratio(table):
     Return nan if the numerator and denominator are 0.
     Return inf if just the denominator is 0.
     """
-    # table must be a 2x2 rsnumpy array.
+    # table must be a 2x2 rsarray array.
     if table[1, 0] > 0 and table[0, 1] > 0:
         oddsratio = table[0, 0] * table[1, 1] / (table[1, 0] * table[0, 1])
     elif table[0, 0] == 0 or table[1, 1] == 0:

@@ -3,8 +3,8 @@ ltisys -- a collection of functions to convert linear time invariant systems
 from one representation to another.
 """
 
-import rsnumpy as np
-from rsnumpy import (r_, eye, atleast_2d, poly, dot,
+import rsarray as np
+from rsarray import (r_, eye, atleast_2d, poly, dot,
                    asarray, zeros, array, outer)
 from scicore import linalg
 
@@ -455,7 +455,7 @@ def cont2discrete(system, dt, method="zoh", alpha=None):
     --------
     We can transform a continuous state-space system to a discrete one:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.signal import cont2discrete, lti, dlti, dstep
 

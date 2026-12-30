@@ -1,8 +1,8 @@
 import warnings
 
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_equal
+import rsarray as np
+from rsarray.testing import assert_equal
 import scicore as sp
 from scicore.sparse import dok_array, dok_matrix
 

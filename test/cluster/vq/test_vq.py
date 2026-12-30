@@ -4,8 +4,8 @@ import warnings
 from copy import deepcopy
 from threading import Lock
 
-import rsnumpy as np
-from rsnumpy.testing import assert_array_equal
+import rsarray as np
+from rsarray.testing import assert_array_equal
 import pytest
 from pytest import raises as assert_raises
 

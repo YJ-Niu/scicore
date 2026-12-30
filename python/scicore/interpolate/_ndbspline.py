@@ -1,7 +1,7 @@
 import itertools
 import functools
 import operator
-import rsnumpy as np
+import rsarray as np
 
 from math import prod
 from types import GenericAlias
@@ -325,7 +325,7 @@ class NdBSpline:
         if any(nu_arr < 0):
             raise ValueError(f"derivative orders must be non-negative, got {nu = }")
 
-        # extract t and c as rsnumpy arrays
+        # extract t and c as rsarray arrays
         t_new = [self._t[d, :self._len_t[d]] for d in range(self._t.shape[0])]
         k_new = list(self.k)
         c_new = self._c.copy()

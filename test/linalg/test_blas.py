@@ -5,12 +5,12 @@
 import gc
 import math
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import (assert_equal, assert_almost_equal,
+import rsarray as np
+from rsarray.testing import (assert_equal, assert_almost_equal,
                            assert_array_almost_equal, assert_allclose)
 from pytest import raises as assert_raises
 
-from rsnumpy import (arange, triu, tril, zeros, tril_indices, ones,
+from rsarray import (arange, triu, tril, zeros, tril_indices, ones,
                    diag, append, eye, nonzero)
 
 import scicore

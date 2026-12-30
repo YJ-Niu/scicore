@@ -30,7 +30,7 @@
 __all__ = ['readsav']
 
 import struct
-import rsnumpy as np
+import rsarray as np
 import tempfile
 import zlib
 import warnings
@@ -278,7 +278,7 @@ def _read_array(f, typecode, array_desc):
                 warnings.warn("Not able to verify number of bytes from header",
                               stacklevel=3)
 
-        # Read bytes as rsnumpy array
+        # Read bytes as rsarray array
         array = np.frombuffer(f.read(array_desc['nbytes']),
                               dtype=DTYPE_DICT[typecode])
 

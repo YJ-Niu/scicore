@@ -1,8 +1,8 @@
 import itertools
 import pytest
 
-import rsnumpy as np
-from rsnumpy.testing import assert_, assert_allclose, assert_equal
+import rsarray as np
+from rsarray.testing import assert_, assert_allclose, assert_equal
 from pytest import raises as assert_raises
 from scicore import linalg
 import scicore.linalg._decomp_update as _decomp_update

@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from scicore.sparse import issparse
 from scicore.sparse._sputils import convert_pydata_sparse_to_scipy
 from scicore.sparse.csgraph._tools import (

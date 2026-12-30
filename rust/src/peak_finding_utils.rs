@@ -7,9 +7,9 @@
 //! * `_peak_prominences` — prominence of each peak
 //! * `_peak_widths` — width of each peak at a relative height
 //!
-//! The functions operate on raw slices obtained from the rsnumpy buffer
+//! The functions operate on raw slices obtained from the rsarray buffer
 //! protocol and return plain Python lists; the Python-side wrapper converts
-//! them to rsnumpy arrays.
+//! them to rsarray arrays.
 
 use pyo3::buffer::PyBuffer;
 use pyo3::exceptions::{PyTypeError, PyValueError};
@@ -33,17 +33,17 @@ type PeakWidthsOutput<'py> = (
 /// dtype raises TypeError, non-array-like raises TypeError, None raises
 /// TypeError.
 /// Extract a 1-D f64 slice from any object that supports the buffer
-/// protocol (rsnumpy float64 arrays expose one) or, as a fallback, can be
+/// protocol (rsarray float64 arrays expose one) or, as a fallback, can be
 /// converted to a Python list via `tolist()`.
 ///
-/// Returns the data as a `Vec<f64>` (owned) because rsnumpy only exposes a
+/// Returns the data as a `Vec<f64>` (owned) because rsarray only exposes a
 /// zero-copy buffer for float64 arrays.
 fn extract_f64_slice<'py>(_py: Python<'py>, obj: &Bound<'py, PyAny>) -> PyResult<Vec<f64>> {
     if obj.is_none() {
         return Err(PyTypeError::new_err("'x' must not be None"));
     }
 
-    // Fast path: zero-copy buffer (only available for float64 in rsnumpy).
+    // Fast path: zero-copy buffer (only available for float64 in rsarray).
     if let Ok(buf) = PyBuffer::<f64>::get(obj) {
         if buf.dimensions() != 1 {
             return Err(PyValueError::new_err(
@@ -69,17 +69,17 @@ fn extract_f64_slice<'py>(_py: Python<'py>, obj: &Bound<'py, PyAny>) -> PyResult
 }
 
 /// Extract a 1-D integer slice from any object that supports the buffer
-/// protocol (float64 arrays expose one via rsnumpy) or, as a fallback, can be
+/// protocol (float64 arrays expose one via rsarray) or, as a fallback, can be
 /// converted to a Python list via `tolist()`.
 ///
-/// Returns the data as a `Vec<isize>` (owned) because rsnumpy only exposes a
+/// Returns the data as a `Vec<isize>` (owned) because rsarray only exposes a
 /// zero-copy buffer for float64 arrays, not for integer dtypes.
 fn extract_intp_slice<'py>(_py: Python<'py>, obj: &Bound<'py, PyAny>) -> PyResult<Vec<isize>> {
     if obj.is_none() {
         return Err(PyTypeError::new_err("'x' must not be None"));
     }
 
-    // Fast path: zero-copy buffer (only available for float64 in rsnumpy).
+    // Fast path: zero-copy buffer (only available for float64 in rsarray).
     if let Ok(buf) = PyBuffer::<isize>::get(obj) {
         if buf.dimensions() != 1 {
             return Err(PyValueError::new_err(

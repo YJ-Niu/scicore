@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import math
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = [
     'mst_single_linkage', 'nn_chain', 'fast_linkage',

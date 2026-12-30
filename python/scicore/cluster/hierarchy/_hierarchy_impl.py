@@ -39,7 +39,7 @@ import warnings
 import bisect
 from collections import deque
 
-import rsnumpy as np
+import rsarray as np
 from . import _hierarchy, _optimal_leaf_ordering  # type:ignore[attr-defined]
 import scicore.spatial.distance as distance
 from scicore._lib._array_api import (_asarray, array_namespace, is_dask,
@@ -1240,8 +1240,8 @@ def cut_tree(Z, n_clusters=None, height=None):
     Examples
     --------
     >>> from scicore import cluster
-    >>> import rsnumpy as np
-    >>> from rsnumpy.random import default_rng
+    >>> import rsarray as np
+    >>> from rsarray.random import default_rng
     >>> rng = default_rng()
     >>> X = rng.random((50, 4))
     >>> Z = cluster.hierarchy.ward(X)
@@ -1348,7 +1348,7 @@ def to_tree(Z, rd=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.cluster import hierarchy
     >>> rng = np.random.default_rng()
     >>> x = rng.random((5, 2))
@@ -1434,7 +1434,7 @@ def optimal_leaf_ordering(Z, y, metric='euclidean'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.cluster import hierarchy
     >>> rng = np.random.default_rng()
     >>> X = rng.standard_normal((10, 10))
@@ -1737,7 +1737,7 @@ def from_mlab_linkage(Z):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.cluster.hierarchy import ward, from_mlab_linkage
 
     Given a linkage matrix in MATLAB format ``mZ``, we can use
@@ -2294,7 +2294,7 @@ def _lazy_valid_checks(*args, throw=False, warning=False, materialize=False, xp)
 
     Returns
     -------
-    If xp is an eager backend (e.g. rsnumpy) and all conditions are False, return True.
+    If xp is an eager backend (e.g. rsarray) and all conditions are False, return True.
     If throw is True, raise. Otherwise, return False.
 
     If xp is a lazy backend (e.g. Dask or JAX), return a 0-dimensional bool Array.
@@ -2587,7 +2587,7 @@ def fcluster(Z, t, criterion='inconsistent', depth=2, R=None, monocrit=None):
         monocrit = np.asarray(monocrit, order='C', dtype=np.float64)
 
     Z = np.asarray(Z)
-    # rsnumpy cannot build an array from None (scipy/numpy return a 0-d
+    # rsarray cannot build an array from None (scipy/numpy return a 0-d
     # object array, which the C path accepted).
     monocrit = None if monocrit is None else np.asarray(monocrit)
     if criterion == 'inconsistent':
@@ -2999,7 +2999,7 @@ def set_link_color_palette(palette):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.cluster import hierarchy
     >>> ytdist = np.array([662., 877., 255., 412., 996., 295., 468., 268.,
     ...                    400., 754., 564., 138., 219., 869., 669.])
@@ -3275,7 +3275,7 @@ def dendrogram(Z, p=30, truncate_mode=None, color_threshold=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.cluster import hierarchy
     >>> import matplotlib.pyplot as plt
 
@@ -3823,7 +3823,7 @@ def maxdists(Z):
     Returns
     -------
     maxdists : ndarray
-        A ``(n-1)`` sized rsnumpy array of doubles; ``MD[i]`` represents
+        A ``(n-1)`` sized rsarray array of doubles; ``MD[i]`` represents
         the maximum distance between any cluster (including
         singletons) below and including the node with index i. More
         specifically, ``MD[i] = Z[Q(i)-n, 2].max()`` where ``Q(i)`` is the
@@ -3916,7 +3916,7 @@ def maxinconsts(Z, R):
     Returns
     -------
     MI : ndarray
-        A monotonic ``(n-1)``-sized rsnumpy array of doubles.
+        A monotonic ``(n-1)``-sized rsarray array of doubles.
 
     See Also
     --------

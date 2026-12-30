@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 import pytest
 import scicore.special as sc
 

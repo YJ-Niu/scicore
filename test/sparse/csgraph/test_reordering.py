@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy.testing import assert_equal
+import rsarray as np
+from rsarray.testing import assert_equal
 from scicore.sparse.csgraph import reverse_cuthill_mckee, structural_rank
 from scicore.sparse import csc_array, csr_array, coo_array
 

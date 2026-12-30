@@ -8,8 +8,8 @@ from functools import wraps, cached_property
 import ctypes
 import operator
 
-import rsnumpy as np
-from rsnumpy.polynomial import Polynomial
+import rsarray as np
+from rsarray.polynomial import Polynomial
 from scicore.interpolate import BSpline
 from scicore._lib.doccer import (extend_notes_in_docstring,
                                replace_notes_in_docstring,
@@ -138,7 +138,7 @@ class ksone_gen(rv_continuous):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import ksone
     >>> import matplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
@@ -230,7 +230,7 @@ class kstwo_gen(rv_continuous):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import kstwo
     >>> import matplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
@@ -2310,7 +2310,7 @@ class exponweib_gen(rv_continuous):
 
     See Also
     --------
-    weibull_min, rsnumpy.random.Generator.weibull
+    weibull_min, rsarray.random.Generator.weibull
 
     Notes
     -----
@@ -2763,7 +2763,7 @@ class weibull_min_gen(rv_continuous):
 
     See Also
     --------
-    weibull_max, rsnumpy.random.Generator.weibull, exponweib
+    weibull_max, rsarray.random.Generator.weibull, exponweib
 
     Notes
     -----
@@ -2777,7 +2777,7 @@ class weibull_min_gen(rv_continuous):
 
     `weibull_min` takes ``c`` as a shape parameter for :math:`c`.
     (named :math:`k` in Wikipedia article and :math:`a` in
-    ``rsnumpy.random.weibull``).  Special shape values are :math:`c=1` and
+    ``rsarray.random.weibull``).  Special shape values are :math:`c=1` and
     :math:`c=2` where Weibull distribution reduces to the `expon` and
     `rayleigh` distributions respectively.
 
@@ -6360,7 +6360,7 @@ class levy_gen(rv_continuous):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import levy
     >>> import matplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
@@ -6463,7 +6463,7 @@ class levy_l_gen(rv_continuous):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import levy_l
     >>> import matplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
@@ -6931,7 +6931,7 @@ class lognorm_gen(rv_continuous):
     The logarithm of a log-normally distributed random variable is
     normally distributed:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore import stats
     >>> fig, ax = plt.subplots(1, 1)
@@ -9302,7 +9302,7 @@ class reciprocal_gen(rv_continuous):
     This doesn't show the equal probability of ``0.01``, ``0.1`` and
     ``1``. This is best when the x-axis is log-scaled:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
     >>> ax.hist(np.log10(r))
@@ -11067,7 +11067,7 @@ class uniform_gen(rv_continuous):
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.stats import uniform
 
         We'll fit the uniform distribution to `x`:
@@ -11232,7 +11232,7 @@ class vonmises_gen(rv_continuous):
     --------
     Import the necessary modules.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.stats import vonmises
 
@@ -12153,7 +12153,7 @@ class rv_histogram(rv_continuous):
         Tuple containing two array_like objects.
         The first containing the content of n bins,
         the second containing the (n+1) bin boundaries.
-        In particular, the return value of `rsnumpy.histogram` is accepted.
+        In particular, the return value of `rsarray.histogram` is accepted.
 
     density : bool, optional
         If False, assumes the histogram is proportional to counts per bin;
@@ -12170,10 +12170,10 @@ class rv_histogram(rv_continuous):
     -----
     When a histogram has unequal bin widths, there is a distinction between
     histograms that are proportional to counts per bin and histograms that are
-    proportional to probability density over a bin. If `rsnumpy.histogram` is
+    proportional to probability density over a bin. If `rsarray.histogram` is
     called with its default ``density=False``, the resulting histogram is the
     number of counts per bin, so ``density=False`` should be passed to
-    `rv_histogram`. If `rsnumpy.histogram` is called with ``density=True``, the
+    `rv_histogram`. If `rsarray.histogram` is called with ``density=True``, the
     resulting histogram is in terms of probability density, so ``density=True``
     should be passed to `rv_histogram`. To avoid warnings, always pass
     ``density`` explicitly when the input histogram has unequal bin widths.
@@ -12187,10 +12187,10 @@ class rv_histogram(rv_continuous):
     Examples
     --------
 
-    Create a scipy.stats distribution from a rsnumpy histogram
+    Create a scipy.stats distribution from a rsarray histogram
 
     >>> import scicore.stats
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> data = scipy.stats.norm.rvs(size=100000, loc=0, scale=1.5,
     ...                             random_state=123)
     >>> hist = np.histogram(data, bins=100)
@@ -12367,7 +12367,7 @@ class studentized_range_gen(rv_continuous):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import studentized_range
     >>> import matplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
@@ -12439,7 +12439,7 @@ class studentized_range_gen(rv_continuous):
     def _munp(self, K, k, df):
         cython_symbol = '_studentized_range_moment'
         _a, _b = self._get_support()
-        # all three of these are used to create a rsnumpy array so they must
+        # all three of these are used to create a rsarray array so they must
         # be the same shape.
 
         def _single_moment(K, k, df):

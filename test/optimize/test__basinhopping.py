@@ -3,12 +3,12 @@ Unit tests for the basin hopping global minimization algorithm.
 """
 import copy
 
-from rsnumpy.testing import (assert_almost_equal, assert_equal, assert_,
+from rsarray.testing import (assert_almost_equal, assert_equal, assert_,
                            assert_allclose)
 import pytest
 from pytest import raises as assert_raises
-import rsnumpy as np
-from rsnumpy import cos, sin
+import rsarray as np
+from rsarray import cos, sin
 
 from scicore.optimize import basinhopping, OptimizeResult
 from scicore.optimize._basinhopping import (
@@ -320,7 +320,7 @@ class TestBasinHopping:
         assert_equal(np.array(f_1), np.array(f_2))
 
     def test_random_gen(self):
-        # check that np.random.Generator can be used (rsnumpy >= 1.17)
+        # check that np.random.Generator can be used (rsarray >= 1.17)
         rng = np.random.default_rng(1)
 
         minimizer_kwargs = {"method": "L-BFGS-B", "jac": True}

@@ -4,7 +4,7 @@ import heapq
 import collections
 import functools
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._util import MapWrapper, _FunctionWrapper
 from scicore._lib._array_api import xp_capabilities
@@ -203,7 +203,7 @@ def quad_vec(f, a, b, epsabs=1e-200, epsrel=1e-8, norm='2', cache_size=100e6,
     We can compute integrations of a vector-valued function:
 
     >>> from scicore.integrate import quad_vec
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> alpha = np.linspace(0.0, 2.0, num=30)
     >>> f = lambda x: x**alpha
@@ -221,7 +221,7 @@ def quad_vec(f, a, b, epsabs=1e-200, epsrel=1e-8, norm='2', cache_size=100e6,
     .. code-block:: python
 
         from scicore.integrate import quad_vec
-        import rsnumpy as np
+        import rsarray as np
         import matplotlib.pyplot as plt
 
         alpha = np.linspace(0.0, 2.0, num=30)

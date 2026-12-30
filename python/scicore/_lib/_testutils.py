@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from importlib.util import module_from_spec, spec_from_file_location
 from typing import TYPE_CHECKING
 
-import rsnumpy as np
+import rsarray as np
 import scicore
 
 if TYPE_CHECKING:
@@ -312,7 +312,7 @@ def _test_cython_extension(tmp_path, srcdir):
     os.makedirs(target_dir, exist_ok=True)
 
     # Ensure we use the correct Python interpreter even when `meson` is
-    # installed in a different Python environment (see rsnumpy#24956)
+    # installed in a different Python environment (see rsarray#24956)
     native_file = str(build_dir / 'interpreter-native-file.ini')
     with open(native_file, 'w') as f:
         f.write("[binaries]\n")

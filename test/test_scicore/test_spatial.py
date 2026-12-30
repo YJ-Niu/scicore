@@ -1,6 +1,6 @@
 """scicore.spatial — functional tests against analytical references."""
 import pytest
-import rsnumpy as np
+import rsarray as np
 
 import scicore.spatial as sspa
 import scicore.spatial.distance as sdist

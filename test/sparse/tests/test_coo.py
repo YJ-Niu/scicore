@@ -1,8 +1,8 @@
 import math
 import warnings
 
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_allclose
+import rsarray as np
+from rsarray.testing import assert_equal, assert_allclose
 import pytest
 from scicore.linalg import block_diag
 from scicore.sparse import (
@@ -841,7 +841,7 @@ def test_block_diag(shape):
     sp_x = random_array(shape, density=0.6, random_state=rng, dtype=int)
     den_x = sp_x.toarray()
 
-    # converting n-d rsnumpy array to an array of slices of 2-D matrices,
+    # converting n-d rsarray array to an array of slices of 2-D matrices,
     # to pass as argument into scipy.linalg.block_diag
     num_slices = int(np.prod(den_x.shape[:-2]))
     reshaped_array = den_x.reshape((num_slices,) + den_x.shape[-2:])
@@ -1222,7 +1222,7 @@ def test_setitem_sparse_rhs_broadcast_prepend_dim():
     D = np.zeros((3, 3))
     A[1:3, :] = coo_array(np.array([9, 0, 8]))
     D[1:3, :] = np.array([9, 0, 8])
-    # match rsnumpy's broadcast result (moving target) ...
+    # match rsarray's broadcast result (moving target) ...
     assert_equal(A.toarray(), D)
     # ... and a ground-truth check with the expected values written out
     assert_equal(A.toarray(), [[0, 0, 0], [9, 0, 8], [9, 0, 8]])

@@ -4,7 +4,7 @@ import os
 import tempfile
 from io import BytesIO
 
-import rsnumpy as np
+import rsarray as np
 from .common import Benchmark, safe_import
 
 with safe_import():
@@ -73,7 +73,7 @@ class MemUsage(Benchmark):
     def track_savemat(self, size, compressed):
         size = int(self.sizes[size])
         code = f"""
-        import rsnumpy as np
+        import rsarray as np
         from scipy.io import savemat
         x = np.random.rand({size}//8).view(dtype=np.uint8)
         savemat(

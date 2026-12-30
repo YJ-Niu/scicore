@@ -1,7 +1,7 @@
 import warnings
 import math
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 
 from scicore.fft._fftlog import fht, ifht, fhtoffset

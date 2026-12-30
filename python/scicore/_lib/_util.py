@@ -13,7 +13,7 @@ import textwrap
 from types import ModuleType
 from typing import Literal
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import (Array, array_namespace, is_lazy_array, is_numpy,
                                    is_marray, xp_size, xp_result_device, xp_result_type,
                                    xp_capabilities, xp_isscalar, xp_device)
@@ -21,10 +21,10 @@ from scicore._lib._docscrape import FunctionDoc, Parameter
 from scicore._lib._sparse import issparse
 from scicore.__config__ import CONFIG
 
-from rsnumpy.exceptions import AxisError
+from rsarray.exceptions import AxisError
 
 # The upstream code asked *NumPy* about the BLAS backend it was built against.
-# rsnumpy has no such notion, and the backend choice now belongs to the Rust
+# rsarray has no such notion, and the backend choice now belongs to the Rust
 # build reported by `scipy.__config__`, so scicore reads its own config here.
 _config = CONFIG
 USING_ACCELERATE = _config['Build Dependencies']['blas']['name'].lower() == 'accelerate'
@@ -75,7 +75,7 @@ def _lazyselect(condlist, choicelist, arrays, default=0):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.arange(6)
     >>> np.select([x <3, x > 3], [x**2, x**3], default=0)
     array([  0,   1,   4,   0,  64, 125])
@@ -121,15 +121,15 @@ def float_factorial(n: int) -> float:
 
 
 _rng_desc = (
-    r"""If `rng` is passed by keyword, types other than `rsnumpy.random.Generator` are
-    passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+    r"""If `rng` is passed by keyword, types other than `rsarray.random.Generator` are
+    passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
     If `rng` is already a ``Generator`` instance, then the provided instance is
     used. Specify `rng` for repeatable function behavior.
 
     If this argument is passed by position or `{old_name}` is passed by keyword,
     legacy behavior for the argument `{old_name}` applies:
 
-    - If `{old_name}` is None (or `rsnumpy.random`), the `rsnumpy.random.RandomState`
+    - If `{old_name}` is None (or `rsarray.random`), the `rsarray.random.RandomState`
       singleton is used.
     - If `{old_name}` is an int, a new ``RandomState`` instance is used,
       seeded with `{old_name}`.
@@ -138,8 +138,8 @@ _rng_desc = (
 
     .. versionchanged:: 1.15.0
         As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-        transition from use of `rsnumpy.random.RandomState` to
-        `rsnumpy.random.Generator`, this keyword was changed from `{old_name}` to `rng`.
+        transition from use of `rsarray.random.RandomState` to
+        `rsarray.random.Generator`, this keyword was changed from `{old_name}` to `rng`.
         For an interim period, both keywords will continue to work, although only one
         may be specified at a time. After the interim period, function calls using the
         `{old_name}` keyword will emit warnings. The behavior of both `{old_name}` and
@@ -170,11 +170,11 @@ def _transition_to_rng(old_name, *, position_num=None, end_version=None,
       is specified, the decorator will emit a `FutureWarning` about the changing
       interpretation of the argument.
     - If `rng` is provided as a keyword argument, the decorator validates `rng` using
-      `rsnumpy.random.default_rng` before passing it to the function.
+      `rsarray.random.default_rng` before passing it to the function.
     - If `end_version` is specified and neither `random_state` nor `rng` is provided
       by the user, the decorator checks whether `np.random.seed` has been used to set
       the global seed. If so, it emits a `FutureWarning`, noting that usage of
-      `rsnumpy.random.seed` will eventually have no effect. Either way, the decorator
+      `rsarray.random.seed` will eventually have no effect. Either way, the decorator
       calls the function without explicitly passing the `rng` argument.
 
     If `end_version` is specified, a user must pass `rng` as a keyword to avoid
@@ -326,7 +326,7 @@ def _transition_to_rng(old_name, *, position_num=None, end_version=None,
             doc = FunctionDoc(wrapper)
             parameter_names = [param.name for param in doc['Parameters']]
             if 'rng' in parameter_names:
-                _type = "{None, int, `rsnumpy.random.Generator`}, optional"
+                _type = "{None, int, `rsarray.random.Generator`}, optional"
                 _desc = _rng_desc.replace("{old_name}", old_name)
                 old_doc = doc['Parameters'][parameter_names.index('rng')].desc
                 old_doc_keep = old_doc[old_doc.index("") + 1:] if "" in old_doc else []
@@ -346,8 +346,8 @@ def check_random_state(seed):
 
     Parameters
     ----------
-    seed : {None, int, `rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}, optional
-        If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+    seed : {None, int, `rsarray.random.Generator`, `rsarray.random.RandomState`}, optional
+        If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
         singleton is used.
         If `seed` is an int, a new ``RandomState`` instance is used,
         seeded with `seed`.
@@ -356,7 +356,7 @@ def check_random_state(seed):
 
     Returns
     -------
-    seed : {`rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}
+    seed : {`rsarray.random.Generator`, `rsarray.random.RandomState`}
         Random number generator.
 
     """
@@ -367,7 +367,7 @@ def check_random_state(seed):
     if isinstance(seed, np.random.RandomState | np.random.Generator):
         return seed
 
-    raise ValueError(f"'{seed}' cannot be used to seed a rsnumpy.random.RandomState"
+    raise ValueError(f"'{seed}' cannot be used to seed a rsarray.random.RandomState"
                      " instance")
 
 

@@ -12,7 +12,7 @@ skips the storage of zeros, but not ones. By contrast, a LinearOperator is
 able to represent such matrices efficiently. First, we need a compact way to
 represent an all-ones matrix::
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse.linalg._interface import LinearOperator
     >>> class Ones(LinearOperator):
     ...     def __init__(self, shape):
@@ -46,7 +46,7 @@ import os
 import types
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore import sparse
 from scicore._external import array_api_extra as xpx
@@ -122,7 +122,7 @@ class LinearOperator:
         Data type of the matrix or matrices.
     xp : array_namespace, optional
         A namespace compatible with the array API standard for use in array operations.
-        Default: ``rsnumpy``.
+        Default: ``rsarray``.
 
     Attributes
     ----------
@@ -187,7 +187,7 @@ class LinearOperator:
         ``super().__init__`` should be provided with a ``shape`` argument,
         a ``dtype`` argument (optionally ``None`` for automatic selection),
         and, optionally, an ``xp`` argument for the array namespace
-        (defaults to ``rsnumpy``).
+        (defaults to ``rsarray``).
 
     More details regarding how to subclass a `LinearOperator` and several
     examples of concrete `LinearOperator` instances can be found in the
@@ -195,7 +195,7 @@ class LinearOperator:
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse.linalg import LinearOperator
     >>> def mv(v):
     ...     return np.array([2*v[0], 3*v[1]])
@@ -212,7 +212,7 @@ class LinearOperator:
 
     """  # numpydoc ignore=PR01,PR02
 
-    # Necessary for right matmul with rsnumpy arrays.
+    # Necessary for right matmul with rsarray arrays.
     __array_ufunc__ = None
 
     # generic type compatibility with scipy-stubs
@@ -652,7 +652,7 @@ class LinearOperator:
             return _ScaledLinearOperator(self, x, xp=self._xp)
         else:
             if not issparse(x) and not is_pydata_spmatrix(x):
-                # scipy.sparse arrays shouldn't be converted to rsnumpy arrays
+                # scipy.sparse arrays shouldn't be converted to rsarray arrays
                 # pydata_sparse arrays do not require conversion
                 # (and should avoid hitting https://github.com/pydata/sparse/pull/918)
                 x = self._xp.asarray(x)
@@ -756,7 +756,7 @@ class LinearOperator:
             return _ScaledLinearOperator(self, x, xp=self._xp)
         else:
             if not issparse(x) and not is_pydata_spmatrix(x):
-                # scipy.sparse arrays shouldn't be converted to rsnumpy arrays
+                # scipy.sparse arrays shouldn't be converted to rsarray arrays
                 # pydata_sparse arrays do not require conversion
                 # (and should avoid hitting https://github.com/pydata/sparse/pull/918)
                 x = self._xp.asarray(x)
@@ -1210,8 +1210,8 @@ def aslinearoperator(A):
     A : object
         Object to convert to a `LinearOperator`. May be any one of the following types:
 
-        - `rsnumpy.ndarray`
-        - `rsnumpy.matrix`
+        - `rsarray.ndarray`
+        - `rsarray.matrix`
         - `scipy.sparse` array
           (e.g. `~scipy.sparse.csr_array`, `~scipy.sparse.lil_array`, etc.)
         - `LinearOperator`
@@ -1230,7 +1230,7 @@ def aslinearoperator(A):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse.linalg import aslinearoperator
     >>> M = np.array([[1,2,3],[4,5,6]], dtype=np.int32)
     >>> aslinearoperator(M)

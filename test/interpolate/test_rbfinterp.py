@@ -1,7 +1,7 @@
 import pickle
 import pytest
-import rsnumpy as np
-from rsnumpy.linalg import LinAlgError
+import rsarray as np
+from rsarray.linalg import LinAlgError
 from scicore.__config__ import CONFIG
 
 from scicore import LowLevelCallable
@@ -507,7 +507,7 @@ class _TestRBFInterpolator:
         CONFIG['Compilers']['pythran'] == {},
         reason = "LLC kernels are not supported in the no-pythran build"
     )
-    @skip_xp_backends('rsnumpy', reason="error should only raise on non-rsnumpy backends")
+    @skip_xp_backends('rsarray', reason="error should only raise on non-rsarray backends")
     def test_custom_kernel_raises_error_with_alt_backends(self, xp):
         # patch_lazy_xp_functions returns a JIT-wrapped verion of RBFInterpolator which
         # tries to serialise the arguments via pickle which raises a different error
@@ -581,7 +581,7 @@ class _TestRBFInterpolator:
         CONFIG['Compilers']['pythran'] == {},
         reason = "LLC kernels are not supported in the no-pythran build"
     )
-    @skip_xp_backends('rsnumpy', reason="error should only raise on non-rsnumpy backends")
+    @skip_xp_backends('rsarray', reason="error should only raise on non-rsarray backends")
     def test_degree_validation_llc(self, xp):
         # patch_lazy_xp_functions returns a JIT-wrapped verion of RBFInterpolator which
         # tries to serialise the arguments via pickle which raises a different error

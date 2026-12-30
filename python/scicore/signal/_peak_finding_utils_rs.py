@@ -1,10 +1,10 @@
 """Python wrapper for peak-finding functions in the unified Rust extension.
 
 This module replaces the original `_peak_finding_utils.pyx`. The Rust module
-returns plain Python lists; this wrapper converts them to rsnumpy arrays.
+returns plain Python lists; this wrapper converts them to rsarray arrays.
 """
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import signal as _rust_signal
 _rust_local_maxima_1d = _rust_signal._local_maxima_1d

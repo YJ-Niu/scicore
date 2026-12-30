@@ -5,9 +5,9 @@ import sys
 
 from io import BytesIO
 
-import rsnumpy as np
+import rsarray as np
 
-from rsnumpy.testing import assert_array_equal, assert_equal, assert_
+from rsarray.testing import assert_array_equal, assert_equal, assert_
 from pytest import raises as assert_raises
 
 import scicore.io.matlab._byteordercodes as boc

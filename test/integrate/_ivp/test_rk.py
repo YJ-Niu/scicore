@@ -1,6 +1,6 @@
 import pytest
-from rsnumpy.testing import assert_allclose, assert_
-import rsnumpy as np
+from rsarray.testing import assert_allclose, assert_
+import rsarray as np
 from scicore.integrate import ode, RK23, RK45, DOP853
 from scicore.integrate._ivp import dop853_coefficients
 

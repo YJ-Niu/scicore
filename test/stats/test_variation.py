@@ -1,6 +1,6 @@
 import math
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 
 from scicore._lib._util import AxisError

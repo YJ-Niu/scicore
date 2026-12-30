@@ -7,10 +7,10 @@
 #     http://code.google.com/p/mpmath/source/browse/trunk/mpmath/tests/test_functions2.py?spec=svn994&r=992
 
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_, assert_equal, assert_allclose
+import rsarray as np
+from rsarray.testing import assert_, assert_equal, assert_allclose
 from scicore.special import lambertw
-from rsnumpy import nan, inf, pi, e, isnan, log, r_, array, complex128
+from rsarray import nan, inf, pi, e, isnan, log, r_, array, complex128
 
 from scicore.special._testutils import FuncData
 

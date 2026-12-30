@@ -3,8 +3,8 @@ Unit tests for trust-region optimization routines.
 
 """
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_, assert_equal, assert_allclose
+import rsarray as np
+from rsarray.testing import assert_, assert_equal, assert_allclose
 from scicore.optimize import (minimize, rosen, rosen_der, rosen_hess,
                             rosen_hess_prod)
 

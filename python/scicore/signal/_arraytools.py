@@ -1,7 +1,7 @@
 """
 Functions for acting on a axis of an array.
 """
-import rsnumpy as np
+import rsarray as np
 
 
 def axis_slice(a, start=None, stop=None, step=None, axis=-1):
@@ -9,7 +9,7 @@ def axis_slice(a, start=None, stop=None, step=None, axis=-1):
 
     Parameters
     ----------
-    a : rsnumpy.ndarray
+    a : rsarray.ndarray
         The array to be sliced.
     start, stop, step : int or None
         The slice parameters.
@@ -18,7 +18,7 @@ def axis_slice(a, start=None, stop=None, step=None, axis=-1):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal._arraytools import axis_slice
     >>> a = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
     >>> axis_slice(a, start=0, stop=1, axis=1)
@@ -37,7 +37,7 @@ def axis_slice(a, start=None, stop=None, step=None, axis=-1):
     a single index k, for example, use
         axis_slice(a, start=k, stop=k+1)
     In this case, the length of the axis 'axis' in the result will
-    be 1; the trivial dimension is not removed. (Use rsnumpy.squeeze()
+    be 1; the trivial dimension is not removed. (Use rsarray.squeeze()
     to remove trivial axes.)
     """
     a_slice = [slice(None)] * a.ndim
@@ -71,7 +71,7 @@ def odd_ext(x, n, axis=-1):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal._arraytools import odd_ext
     >>> a = np.array([[1, 2, 3, 4, 5], [0, 1, 4, 9, 16]])
     >>> odd_ext(a, 2)
@@ -124,7 +124,7 @@ def even_ext(x, n, axis=-1):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal._arraytools import even_ext
     >>> a = np.array([[1, 2, 3, 4, 5], [0, 1, 4, 9, 16]])
     >>> even_ext(a, 2)
@@ -177,7 +177,7 @@ def const_ext(x, n, axis=-1):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal._arraytools import const_ext
     >>> a = np.array([[1, 2, 3, 4, 5], [0, 1, 4, 9, 16]])
     >>> const_ext(a, 2)
@@ -231,7 +231,7 @@ def zero_ext(x, n, axis=-1):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal._arraytools import zero_ext
     >>> a = np.array([[1, 2, 3, 4, 5], [0, 1, 4, 9, 16]])
     >>> zero_ext(a, 2)
@@ -240,7 +240,7 @@ def zero_ext(x, n, axis=-1):
     """
     if n < 1:
         return x
-    # rsnumpy's concatenate rejects negative axes
+    # rsarray's concatenate rejects negative axes
     if axis < 0:
         axis += len(x.shape)
     zeros_shape = list(x.shape)

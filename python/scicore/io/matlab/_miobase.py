@@ -8,7 +8,7 @@ MATLAB is a registered trademark of the Mathworks inc.
 
 from typing import Final
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib import doccer
 
 from . import _byteordercodes as boc
@@ -62,7 +62,7 @@ matlab_compatible : bool, optional
    Whether to load MATLAB structs as NumPy record arrays, or as
    old-style NumPy arrays with dtype=object. Setting this flag to
    False replicates the behavior of SciPy version 0.7.x (returning
-   rsnumpy object arrays). The default setting is True, because it
+   rsarray object arrays). The default setting is True, because it
    allows easier round-trip load and save of MATLAB files.''',
      'matstream_arg':
          '''mat_stream : file-like
@@ -137,7 +137,7 @@ def convert_dtypes(dtype_template, order_code):
     Parameters
     ----------
     dtype_template : mapping
-       mapping with values returning rsnumpy dtype from ``np.dtype(val)``
+       mapping with values returning rsarray dtype from ``np.dtype(val)``
     order_code : str
        an order code suitable for using in ``dtype.newbyteorder()``
 
@@ -238,7 +238,7 @@ def _get_matfile_version(fileobj):
         raise MatReadError("Mat file appears to be corrupt "
                            f"(first {_HDR_N_BYTES} bytes == 0)")
     # Mat4 files have a zero somewhere in the first 4 bytes. Check the raw
-    # bytes directly: rsnumpy's ndarray(buffer=...) does not populate from
+    # bytes directly: rsarray's ndarray(buffer=...) does not populate from
     # the buffer, which would make this test meaningless.
     if any(b == 0 for b in hdr_bytes[:4]):
         fileobj.seek(0)
@@ -287,7 +287,7 @@ def matdims(arr, oned_as='column'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.io.matlab._miobase import matdims
     >>> matdims(np.array(1)) # NumPy scalar
     (1, 1)

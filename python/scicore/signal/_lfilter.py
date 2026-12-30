@@ -2,7 +2,7 @@
 
 from math import prod
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import signal as _rust_signal
 _linear_filter = _rust_signal._linear_filter

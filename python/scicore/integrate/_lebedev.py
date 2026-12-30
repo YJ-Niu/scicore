@@ -26,8 +26,8 @@
 #
 # Brainlessly translated to Python
 
-import rsnumpy as np
-from rsnumpy import pi, zeros, sqrt
+import rsarray as np
+from rsarray import pi, zeros, sqrt
 
 from scicore._lib._array_api import xp_capabilities
 
@@ -5413,7 +5413,7 @@ def lebedev_rule(n):
     Show the convergence to the expected result as the order increases:
 
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.integrate import lebedev_rule
     >>>
     >>> def f(x):

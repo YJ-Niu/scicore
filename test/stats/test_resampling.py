@@ -2,8 +2,8 @@ import warnings
 
 import pytest
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose, assert_equal
+import rsarray as np
+from rsarray.testing import assert_allclose, assert_equal
 
 from scicore._external import array_api_extra as xpx
 from scicore._lib._util import rng_integers
@@ -24,7 +24,7 @@ lazy_xp_modules = [stats]
 
 @make_xp_test_case(bootstrap)
 class TestBootstrap:
-    @skip_xp_backends('rsnumpy', reason='NumPy does not raise')
+    @skip_xp_backends('rsarray', reason='NumPy does not raise')
     def test_bootstrap_iv_other(self, xp):
         message = f"When using array library {xp.__name__}"
         with pytest.raises(TypeError, match=message):
@@ -1307,7 +1307,7 @@ class TestPower:
         rng = np.random.default_rng(254952548345528)
 
         # Reference values computed with statmodels
-        # import rsnumpy as np
+        # import rsarray as np
         # from statsmodels.stats.power import tt_solve_power
         # tt_solve_power = np.vectorize(tt_solve_power)
         # tt_solve_power([0.1, 0.5, 0.9], [[10], [20]], [[[0.01]], [[0.05]]])

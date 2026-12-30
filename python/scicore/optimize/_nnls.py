@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from ._slsqplib import nnls as _nnls
 
 
@@ -47,7 +47,7 @@ def nnls(A, b, *, maxiter=None):
 
      Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.optimize import nnls
     ...
     >>> A = np.array([[1, 0], [1, 0], [0, 1]])

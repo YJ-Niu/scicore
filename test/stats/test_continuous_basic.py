@@ -2,8 +2,8 @@ import sys
 import warnings
 import platform
 
-import rsnumpy as np
-import rsnumpy.testing as npt
+import rsarray as np
+import rsarray.testing as npt
 import pytest
 from pytest import raises as assert_raises
 from scicore.integrate import IntegrationWarning
@@ -401,7 +401,7 @@ def test_rvs_broadcast(dist, shape_args):
     # distribution uses more than one random number to generate a random
     # variate.  That means the result of using rvs with broadcasting or
     # with a nontrivial size will not necessarily be the same as using the
-    # rsnumpy.vectorize'd version of rvs(), so we can only compare the shapes
+    # rsarray.vectorize'd version of rvs(), so we can only compare the shapes
     # of the results, not the values.
     # Whether or not a distribution is in the following list is an
     # implementation detail of the distribution, not a requirement.  If

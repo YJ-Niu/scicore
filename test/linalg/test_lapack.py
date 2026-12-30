@@ -8,14 +8,14 @@ import importlib.util
 import sysconfig
 import weakref
 
-from rsnumpy.testing import (assert_equal, assert_array_almost_equal, assert_,
+from rsarray.testing import (assert_equal, assert_array_almost_equal, assert_,
                            assert_allclose, assert_almost_equal,
                            assert_array_equal)
 import pytest
 from pytest import raises as assert_raises
 
-import rsnumpy as np
-from rsnumpy import (eye, ones, zeros, zeros_like, triu, tril, tril_indices,
+import rsarray as np
+from rsarray import (eye, ones, zeros, zeros_like, triu, tril, tril_indices,
                    triu_indices)
 
 from scicore.linalg import (

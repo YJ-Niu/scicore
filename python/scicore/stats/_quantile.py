@@ -1,5 +1,5 @@
 import math
-import rsnumpy as np
+import rsarray as np
 from scicore.special import betainc
 from scicore._lib._array_api import (
     xp_capabilities,
@@ -170,7 +170,7 @@ def quantile(x, p, *, method='linear', axis=0, nan_policy='propagate', keepdims=
     p : array_like of float
         Probability or sequence of probabilities of the quantiles to compute.
         Values must be between 0 and 1 (inclusive).
-        While `rsnumpy.quantile` can only compute quantiles according to the Cartesian
+        While `rsarray.quantile` can only compute quantiles according to the Cartesian
         product of the first two arguments, this function enables calculation of
         quantiles at different probabilities for each axis slice by following
         broadcasting rules like those of `scipy.stats` reducing functions.
@@ -249,7 +249,7 @@ def quantile(x, p, *, method='linear', axis=0, nan_policy='propagate', keepdims=
 
     See Also
     --------
-    rsnumpy.quantile
+    rsarray.quantile
     estimated_cdf
     :ref:`outliers`
 
@@ -342,7 +342,7 @@ def quantile(x, p, *, method='linear', axis=0, nan_policy='propagate', keepdims=
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> x = np.asarray([[10, 8, 7, 5, 4],
     ...                 [0, 1, 2, 3, 5]])
@@ -693,7 +693,7 @@ def estimated_cdf(x, y, *, method='linear',
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> x = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 

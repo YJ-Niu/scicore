@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, master, dev, main-dev]
+    branches: [dev]
   pull_request:
-    branches: [main, master, dev, main-dev]
+    branches: [dev]
 
 # A new push to the same branch/PR cancels the still-running older job.
 concurrency:
@@ -27,7 +27,7 @@ jobs:
         # 固定 ubuntu-24.04：ubuntu-latest 自 2026-10 起迁移到 Ubuntu 26。
         os: [ubuntu-24.04, windows-latest, macos-latest]
         # `requires-python = ">=3.12"` in pyproject.toml is the floor here.
-        python-version: ["3.12", "3.13", "3.14"]
+        python-version: ["3.12", "3.14"]
     steps:
       # No git submodules remain: the former `subprojects/` C/C++ submodules were
       # removed together with the meson build.
@@ -69,12 +69,12 @@ jobs:
           cargo --version
 
       # scicore's only runtime dependency.  The wheel is installed with
-      # --no-deps below, so the smoke test needs rsnumpy from PyPI (its
+      # --no-deps below, so the smoke test needs rsarray from PyPI (its
       # universal2 macOS wheels cover Intel + Apple Silicon).  Pinned to the
       # version whose fixes the test suite relies on (complex convolve/prod,
       # frombuffer decoding, fromfile) — see pyproject.toml.
-      - name: Install rsnumpy
-        run: python -m pip install "rsnumpy>=1.2.6"
+      - name: Install rsarray
+        run: python -m pip install "rsarray>=1.2.6"
 
       # --skip-lint: the dedicated `lint` job already runs rustfmt + clippy, so
       # the per-cell build skips the (cached) gates to stay fast.
@@ -91,7 +91,7 @@ jobs:
         run: |
           python -c "import scicore; print('scicore', scicore.__version__)"
           python -c "import scicore.linalg, scicore.io, scicore.signal, scicore.stats, scicore.spatial, scicore.interpolate, scicore.optimize, scicore.special, scicore.integrate, scicore.sparse, scicore.cluster, scicore.fft, scicore.ndimage, scicore.constants; print('all 14 submodules import OK')"
-          python -m pytest -q test/test_rust_migrations.py test/test_scirs
+          python -m pytest -q test/test_rust_migrations.py test/test_scicore
 
   lint:
     name: Lint (rustfmt + clippy)

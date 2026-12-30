@@ -1,7 +1,7 @@
 """Tests for spline filtering."""
 import pytest
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import (
     assert_almost_equal, xp_assert_close, make_xp_test_case,
 )
@@ -26,7 +26,7 @@ def make_spline_knot_matrix(xp, n, order, mode='mirror'):
     """Matrix to invert to find the spline coefficients."""
     knot_values = get_spline_knot_values(order)
 
-    # NB: do computations with rsnumpy, convert to xp as the last step only
+    # NB: do computations with rsarray, convert to xp as the last step only
 
     matrix = np.zeros((n, n))
     for diag, knot_value in enumerate(knot_values):

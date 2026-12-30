@@ -31,7 +31,7 @@
 import warnings
 import operator
 
-import rsnumpy as np
+import rsarray as np
 from . import _ni_support
 from . import _nd_image
 from . import _filters
@@ -154,12 +154,12 @@ def generate_binary_structure(rank, connectivity):
     dimensions equal to 3, i.e., minimal dimensions. For larger structuring
     elements, that are useful e.g., for eroding large objects, one may either
     use `iterate_structure`, or create directly custom arrays with
-    rsnumpy functions such as `rsnumpy.ones`.
+    rsarray functions such as `rsarray.ones`.
 
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> struct = ndimage.generate_binary_structure(2, 1)
     >>> struct
     array([[False,  True, False],
@@ -370,7 +370,7 @@ def binary_erosion(input, structure=None, iterations=1, mask=None, output=None,
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.zeros((7,7), dtype=int)
     >>> a[1:6, 2:5] = 1
     >>> a
@@ -471,7 +471,7 @@ def binary_dilation(input, structure=None, iterations=1, mask=None,
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.zeros((5, 5))
     >>> a[2, 2] = 1
     >>> a
@@ -623,7 +623,7 @@ def binary_opening(input, structure=None, iterations=1, output=None,
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.zeros((5,5), dtype=int)
     >>> a[1:4, 1:4] = 1; a[4, 4] = 1
     >>> a
@@ -753,7 +753,7 @@ def binary_closing(input, structure=None, iterations=1, output=None,
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.zeros((5,5), dtype=int)
     >>> a[1:-1, 1:-1] = 1; a[2,2] = 0
     >>> a
@@ -878,7 +878,7 @@ def binary_hit_or_miss(input, structure1=None, structure2=None,
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.zeros((7,7), dtype=int)
     >>> a[1, 1] = 1; a[2:4, 2:4] = 1; a[4:6, 4:6] = 1
     >>> a
@@ -999,7 +999,7 @@ def binary_propagation(input, structure=None, mask=None,
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> input = np.zeros((8, 8), dtype=int)
     >>> input[2, 2] = 1
     >>> mask = np.zeros((8, 8), dtype=int)
@@ -1132,7 +1132,7 @@ def binary_fill_holes(input, structure=None, output=None, origin=0, *,
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.zeros((5, 5), dtype=int)
     >>> a[1:4, 1:4] = 1
     >>> a[2,2] = 0
@@ -1245,7 +1245,7 @@ def grey_erosion(input, size=None, footprint=None, structure=None,
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.zeros((7,7), dtype=int)
     >>> a[1:6, 1:6] = 3
     >>> a[4,4] = 2; a[2,3] = 1
@@ -1363,7 +1363,7 @@ def grey_dilation(input, size=None, footprint=None, structure=None,
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.zeros((7,7), dtype=int)
     >>> a[2:5, 2:5] = 1
     >>> a[4,4] = 2; a[2,3] = 3
@@ -1509,7 +1509,7 @@ def grey_opening(input, size=None, footprint=None, structure=None,
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.arange(36).reshape((6,6))
     >>> a[3, 3] = 50
     >>> a
@@ -1601,7 +1601,7 @@ def grey_closing(input, size=None, footprint=None, structure=None,
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.arange(36).reshape((6,6))
     >>> a[3,3] = 0
     >>> a
@@ -1697,7 +1697,7 @@ def morphological_gradient(input, size=None, footprint=None, structure=None,
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.zeros((7,7), dtype=int)
     >>> a[2:5, 2:5] = 1
     >>> ndimage.morphological_gradient(a, size=(3,3))
@@ -1865,7 +1865,7 @@ def white_tophat(input, size=None, footprint=None, structure=None,
     Subtract gray background from a bright peak.
 
     >>> from scicore.ndimage import generate_binary_structure, white_tophat
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> square = generate_binary_structure(rank=2, connectivity=3)
     >>> bright_on_gray = np.array([[2, 3, 3, 3, 2],
     ...                            [3, 4, 5, 4, 3],
@@ -1950,7 +1950,7 @@ def black_tophat(input, size=None, footprint=None, structure=None, output=None,
     Change dark peak to bright peak and subtract background.
 
     >>> from scicore.ndimage import generate_binary_structure, black_tophat
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> square = generate_binary_structure(rank=2, connectivity=3)
     >>> dark_on_gray = np.array([[7, 6, 6, 6, 7],
     ...                          [6, 5, 4, 5, 6],
@@ -2064,7 +2064,7 @@ def distance_transform_bf(input, metric="euclidean", sampling=None,
     --------
     Import the necessary modules.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.ndimage import distance_transform_bf
     >>> import matplotlib.pyplot as plt
     >>> from mpl_toolkits.axes_grid1 import ImageGrid
@@ -2293,7 +2293,7 @@ def distance_transform_cdt(input, metric='chessboard', return_distances=True,
     --------
     Import the necessary modules.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.ndimage import distance_transform_cdt
     >>> import matplotlib.pyplot as plt
     >>> from mpl_toolkits.axes_grid1 import ImageGrid
@@ -2502,7 +2502,7 @@ def distance_transform_edt(input, sampling=None, return_distances=True,
     Examples
     --------
     >>> from scicore import ndimage
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> a = np.array(([0,1,1,1,1],
     ...               [0,0,1,1,1],
     ...               [0,1,1,1,1],

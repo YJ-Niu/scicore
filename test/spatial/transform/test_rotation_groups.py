@@ -1,7 +1,7 @@
 import pytest
 
-import rsnumpy as np
-from rsnumpy.testing import assert_array_almost_equal
+import rsarray as np
+from rsarray.testing import assert_array_almost_equal
 from scicore.spatial.transform import Rotation
 from scicore.optimize import linear_sum_assignment
 from scicore.spatial.distance import cdist

@@ -145,7 +145,7 @@ Raw function pointers (Fortran-style pointer arguments):
 cdef extern from "fortran_defs.h":
     pass
 
-from rsnumpy cimport npy_complex64, npy_complex128
+from rsarray cimport npy_complex64, npy_complex128
 
 '''
 
@@ -242,7 +242,7 @@ Raw function pointers (Fortran-style pointer arguments):
 cdef extern from "fortran_defs.h":
     pass
 
-from rsnumpy cimport npy_complex64, npy_complex128
+from rsarray cimport npy_complex64, npy_complex128
 
 cdef extern from "_lapack_subroutines.h":
     # Function pointer type declarations for

@@ -1,6 +1,6 @@
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose, assert_equal
+import rsarray as np
+from rsarray.testing import assert_allclose, assert_equal
 import scicore.special as sc
 
 
@@ -60,7 +60,7 @@ class TestHyperu:
         # Reference values computed with mpmath using the script:
         #
         # import itertools as it
-        # import rsnumpy as np
+        # import rsarray as np
         #
         # from mpmath import mp
         #

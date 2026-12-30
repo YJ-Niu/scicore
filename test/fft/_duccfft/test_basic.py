@@ -1,6 +1,6 @@
 # Created by Pearu Peterson, September 2002
 
-from rsnumpy.testing import (assert_, assert_equal, assert_array_almost_equal,
+from rsarray.testing import (assert_, assert_equal, assert_array_almost_equal,
                            assert_array_almost_equal_nulp, assert_array_less,
                            assert_allclose)
 import pytest
@@ -9,11 +9,11 @@ from scicore.fft._duccfft import (ifft, fft, fftn, ifftn,
                                 rfft, irfft, rfftn, irfftn,
                                 hfft, ihfft, hfftn, ihfftn)
 
-from rsnumpy import (arange, array, asarray, zeros, dot, exp, pi,
+from rsarray import (arange, array, asarray, zeros, dot, exp, pi,
                    swapaxes, cdouble)
-import rsnumpy as np
-import rsnumpy.fft
-from rsnumpy.random import rand
+import rsarray as np
+import rsarray.fft
+from rsarray.random import rand
 
 # "large" composite numbers supported by FFT._PYDUCCFFT
 LARGE_COMPOSITE_SIZES = [
@@ -145,7 +145,7 @@ class _TestFFTBase:
             n = 2**i
             x = np.arange(n)
             y = fft(x.astype(complex))
-            y2 = rsnumpy.fft.fft(x)
+            y2 = rsarray.fft.fft(x)
             assert_array_almost_equal(y,y2)
             y = fft(x)
             assert_array_almost_equal(y,y2)
@@ -222,7 +222,7 @@ class _TestIFFTBase:
             n = 2**i
             x = np.arange(n)
             y = ifft(x.astype(self.cdt))
-            y2 = rsnumpy.fft.ifft(x.astype(self.cdt))
+            y2 = rsarray.fft.ifft(x.astype(self.cdt))
             assert_allclose(y,y2, rtol=self.rtol, atol=self.atol)
             y = ifft(x)
             assert_allclose(y,y2, rtol=self.rtol, atol=self.atol)
@@ -702,20 +702,20 @@ class TestFftn:
 
     def test_shape_axes_argument2(self):
         # Change shape of the last axis
-        x = rsnumpy.random.random((10, 5, 3, 7))
+        x = rsarray.random.random((10, 5, 3, 7))
         y = fftn(x, axes=(-1,), s=(8,))
         assert_array_almost_equal(y, fft(x, axis=-1, n=8))
 
         # Change shape of an arbitrary axis which is not the last one
-        x = rsnumpy.random.random((10, 5, 3, 7))
+        x = rsarray.random.random((10, 5, 3, 7))
         y = fftn(x, axes=(-2,), s=(8,))
         assert_array_almost_equal(y, fft(x, axis=-2, n=8))
 
         # Change shape of axes: cf #244, where shape and axes were mixed up
-        x = rsnumpy.random.random((4, 4, 2))
+        x = rsarray.random.random((4, 4, 2))
         y = fftn(x, axes=(-3, -2), s=(8, 8))
         assert_array_almost_equal(y,
-                                  rsnumpy.fft.fftn(x, axes=(-3, -2), s=(8, 8)))
+                                  rsarray.fft.fftn(x, axes=(-3, -2), s=(8, 8)))
 
     def test_shape_argument_more(self):
         x = zeros((4, 4, 2))
@@ -735,15 +735,15 @@ class TestFftn:
             fftn([[1, 1], [2, 2]], (4, -3))
 
     def test_no_axes(self):
-        x = rsnumpy.random.random((2,2,2))
+        x = rsarray.random.random((2,2,2))
         assert_allclose(fftn(x, axes=[]), x, atol=1e-7)
 
     def test_regression_244(self):
         """FFT returns wrong result with axes parameter."""
         # fftn (and hence fft2) used to break when both axes and shape were used
-        x = rsnumpy.ones((4, 4, 2))
+        x = rsarray.ones((4, 4, 2))
         y = fftn(x, s=(8, 8), axes=(-3, -2))
-        y_r = rsnumpy.fft.fftn(x, s=(8, 8), axes=(-3, -2))
+        y_r = rsarray.fft.fftn(x, s=(8, 8), axes=(-3, -2))
         assert_allclose(y, y_r)
 
 
@@ -792,7 +792,7 @@ class TestIfftn:
             ifftn([[1, 1], [2, 2]], (4, -3))
 
     def test_no_axes(self):
-        x = rsnumpy.random.random((2,2,2))
+        x = rsarray.random.random((2,2,2))
         assert_allclose(ifftn(x, axes=[]), x, atol=1e-7)
 
 class TestRfftn:

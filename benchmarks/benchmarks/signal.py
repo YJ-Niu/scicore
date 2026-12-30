@@ -1,6 +1,6 @@
 from itertools import product
 
-import rsnumpy as np
+import rsarray as np
 
 from .common import Benchmark, safe_import
 

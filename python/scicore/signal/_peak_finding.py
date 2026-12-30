@@ -2,7 +2,7 @@
 Functions for identifying peaks in signals.
 """
 import math
-import rsnumpy as np
+import rsarray as np
 
 from scicore.signal._wavelets import _cwt, _ricker
 from scicore.stats import scoreatpercentile
@@ -41,7 +41,7 @@ def _boolrelextrema(data, comparator, axis=0, order=1, mode='clip'):
     mode : str, optional
         How the edges of the vector are treated. 'wrap' (wrap around) or
         'clip' (treat overflow as the same as the last (or first) element).
-        Default 'clip'. See rsnumpy.take.
+        Default 'clip'. See rsarray.take.
 
     Returns
     -------
@@ -55,7 +55,7 @@ def _boolrelextrema(data, comparator, axis=0, order=1, mode='clip'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal._peak_finding import _boolrelextrema
     >>> testdata = np.array([1,2,3,2,1])
     >>> _boolrelextrema(testdata, np.greater, axis=0)
@@ -97,7 +97,7 @@ def argrelmin(data, axis=0, order=1, mode='clip'):
         How the edges of the vector are treated.
         Available options are 'wrap' (wrap around) or 'clip' (treat overflow
         as the same as the last (or first) element).
-        Default 'clip'. See rsnumpy.take.
+        Default 'clip'. See rsarray.take.
 
     Returns
     -------
@@ -122,7 +122,7 @@ def argrelmin(data, axis=0, order=1, mode='clip'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import argrelmin
     >>> x = np.array([2, 1, 2, 3, 2, 0, 1, 0])
     >>> argrelmin(x)
@@ -155,7 +155,7 @@ def argrelmax(data, axis=0, order=1, mode='clip'):
         How the edges of the vector are treated.
         Available options are 'wrap' (wrap around) or 'clip' (treat overflow
         as the same as the last (or first) element).
-        Default 'clip'. See `rsnumpy.take`.
+        Default 'clip'. See `rsarray.take`.
 
     Returns
     -------
@@ -180,7 +180,7 @@ def argrelmax(data, axis=0, order=1, mode='clip'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import argrelmax
     >>> x = np.array([2, 1, 2, 3, 2, 0, 1, 0])
     >>> argrelmax(x)
@@ -214,7 +214,7 @@ def argrelextrema(data, comparator, axis=0, order=1, mode='clip'):
     mode : str, optional
         How the edges of the vector are treated. 'wrap' (wrap around) or
         'clip' (treat overflow as the same as the last (or first) element).
-        Default is 'clip'. See `rsnumpy.take`.
+        Default is 'clip'. See `rsarray.take`.
 
     Returns
     -------
@@ -234,7 +234,7 @@ def argrelextrema(data, comparator, axis=0, order=1, mode='clip'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import argrelextrema
     >>> x = np.array([2, 1, 2, 3, 2, 0, 1, 0])
     >>> argrelextrema(x, np.greater)
@@ -408,7 +408,7 @@ def peak_prominences(x, peaks, wlen=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import find_peaks, peak_prominences
     >>> import matplotlib.pyplot as plt
 
@@ -553,7 +553,7 @@ def peak_widths(x, peaks, rel_height=0.5, prominence_data=None, wlen=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import chirp, find_peaks, peak_widths
     >>> import matplotlib.pyplot as plt
 
@@ -872,7 +872,7 @@ def find_peaks(x, height=None, threshold=None, distance=None,
     SciPy (see `scipy.datasets.electrocardiogram`). Let's find all peaks (local
     maxima) in `x` whose amplitude lies above 0.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.datasets import electrocardiogram
     >>> from scicore.signal import find_peaks
@@ -1046,7 +1046,7 @@ def _identify_ridge_lines(matr, max_distances, gap_thresh):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal._peak_finding import _identify_ridge_lines
     >>> rng = np.random.default_rng()
     >>> data = rng.random((5,5))
@@ -1278,7 +1278,7 @@ def find_peaks_cwt(vector, widths, wavelet=None, max_distances=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> xs = np.arange(0, np.pi, 0.05)
     >>> data = np.sin(xs)

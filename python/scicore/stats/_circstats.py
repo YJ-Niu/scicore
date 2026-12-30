@@ -60,7 +60,7 @@ def _circmeandev(sample, alpha, *, high=2*math.pi, low=0):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats._circstats import _circmeandev
     >>> import matplotlib.pyplot as plt
     >>> sample = np.array([20, 30, 330])
@@ -191,7 +191,7 @@ def circmedian(sample, *, convention='arc-distance', high=2*math.pi, low=0, axis
     --------
     Consider Example 1 from [3]_, expressed in degrees for readability.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> sample = np.array([101.25, 101.25, 0, -101.25, -101.25])
 
@@ -366,7 +366,7 @@ def circmean(samples, high=2*pi, low=0, axis=None, nan_policy='propagate'):
     --------
     For readability, all angles are printed out in degrees.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import circmean
     >>> import matplotlib.pyplot as plt
     >>> angles = np.deg2rad(np.array([20, 30, 330]))
@@ -464,7 +464,7 @@ def circvar(samples, high=2*pi, low=0, axis=None, nan_policy='propagate'):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import circvar
     >>> import matplotlib.pyplot as plt
     >>> samples_1 = np.array([0.072, -0.158, 0.077, 0.108, 0.286,
@@ -584,7 +584,7 @@ def circstd(samples, high=2*pi, low=0, axis=None, nan_policy='propagate', *,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import circstd
     >>> import matplotlib.pyplot as plt
     >>> samples_1 = np.array([0.072, -0.158, 0.077, 0.108, 0.286,
@@ -716,7 +716,7 @@ def directional_stats(samples, *, axis=0, normalize=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import directional_stats
     >>> data = np.array([[3, 4],    # first observation, 2D vector space
     ...                  [6, -8]])  # second observation

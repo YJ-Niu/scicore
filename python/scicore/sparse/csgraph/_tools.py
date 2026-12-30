@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['construct_dist_matrix', 'reconstruct_path', 'csgraph_from_dense',
            'csgraph_to_dense', 'csgraph_masked_from_dense', 'csgraph_from_masked',

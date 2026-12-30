@@ -1,4 +1,4 @@
-from rsnumpy.typing import NDArray
+from rsarray.typing import NDArray
 from typing import Any
 
 def issymmetric(

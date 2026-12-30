@@ -10,11 +10,11 @@ class _ScipyBackend:
 
     Notes
     -----
-    We use the domain ``rsnumpy.scipy`` rather than ``scipy`` because ``uarray``
+    We use the domain ``rsarray.scipy`` rather than ``scipy`` because ``uarray``
     treats the domain as a hierarchy. This means the user can install a single
-    backend for ``rsnumpy`` and have it implement ``rsnumpy.scipy.fft`` as well.
+    backend for ``rsarray`` and have it implement ``rsarray.scipy.fft`` as well.
     """
-    __ua_domain__ = "rsnumpy.scipy.fft"
+    __ua_domain__ = "rsarray.scipy.fft"
 
     @staticmethod
     def __ua_function__(method, args, kwargs):
@@ -43,8 +43,8 @@ def _backend_from_arg(backend):
         except KeyError as e:
             raise ValueError(f'Unknown backend {backend}') from e
 
-    if backend.__ua_domain__ != 'rsnumpy.scipy.fft':
-        raise ValueError('Backend does not implement "rsnumpy.scipy.fft"')
+    if backend.__ua_domain__ != 'rsarray.scipy.fft':
+        raise ValueError('Backend does not implement "rsarray.scipy.fft"')
 
     return backend
 
@@ -74,7 +74,7 @@ def set_global_backend(backend, coerce=False, only=False, try_last=False):
 
     Raises
     ------
-    ValueError: If the backend does not implement ``rsnumpy.scipy.fft``.
+    ValueError: If the backend does not implement ``rsarray.scipy.fft``.
 
     Notes
     -----
@@ -111,7 +111,7 @@ def register_backend(backend):
 
     Raises
     ------
-    ValueError: If the backend does not implement ``rsnumpy.scipy.fft``.
+    ValueError: If the backend does not implement ``rsarray.scipy.fft``.
 
     Examples
     --------
@@ -119,7 +119,7 @@ def register_backend(backend):
 
     >>> from scicore.fft import fft, register_backend, set_global_backend
     >>> class NoopBackend:  # Define an invalid Backend
-    ...     __ua_domain__ = "rsnumpy.scipy.fft"
+    ...     __ua_domain__ = "rsarray.scipy.fft"
     ...     def __ua_function__(self, func, args, kwargs):
     ...          return NotImplemented
     >>> set_global_backend(NoopBackend())  # Set the invalid backend as global

@@ -89,7 +89,7 @@ def procrustes(data1, data2):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.spatial import procrustes
 
     The matrix ``b`` is a rotated, shifted, scaled and mirrored version of

@@ -57,7 +57,7 @@ _mathieu_cem_doc = (
     --------
     Plot even Mathieu functions of orders ``2`` and ``4``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import special
     >>> import matplotlib.pyplot as plt
     >>> m = np.asarray([2, 4])
@@ -140,7 +140,7 @@ _mathieu_sem_doc = (
     --------
     Plot odd Mathieu functions of orders ``2`` and ``4``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import special
     >>> import matplotlib.pyplot as plt
     >>> m = np.asarray([2, 4])

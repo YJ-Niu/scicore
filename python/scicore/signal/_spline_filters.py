@@ -1,9 +1,9 @@
 import math
 
-from rsnumpy import (zeros_like, array, tan, arange, floor,
+from rsarray import (zeros_like, array, tan, arange, floor,
                    r_, atleast_1d, greater, cos, add, sin,
                    moveaxis, abs, complex64, float32)
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import (xp_result_device, array_namespace,
                                    xp_promote)
@@ -46,7 +46,7 @@ def spline_filter(Iin, lmbda=5.0):
     We can filter an multi dimensional signal (ex: 2D image) using cubic
     B-spline filter:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import spline_filter
     >>> import matplotlib.pyplot as plt
     >>> orig_img = np.eye(20)  # create an image
@@ -121,7 +121,7 @@ def gauss_spline(x, n):
     We can calculate B-Spline basis functions approximated by a Gaussian
     distribution:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import gauss_spline
     >>> knots = np.array([-1.0, 0.0, -1.0])
     >>> gauss_spline(knots, 3)
@@ -333,7 +333,7 @@ def cspline1d(signal, lamb=0.0):
     We can filter a signal to reduce and smooth out high-frequency noise with
     a cubic spline:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.signal import cspline1d, cspline1d_eval
     >>> rng = np.random.default_rng()
@@ -388,7 +388,7 @@ def qspline1d(signal, lamb=0.0):
     We can filter a signal to reduce and smooth out high-frequency noise with
     a quadratic spline:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.signal import qspline1d, qspline1d_eval
     >>> rng = np.random.default_rng()
@@ -562,7 +562,7 @@ def cspline1d_eval(cj, newx, dx=1.0, x0=0):
     We can filter a signal to reduce and smooth out high-frequency noise with
     a cubic spline:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.signal import cspline1d, cspline1d_eval
     >>> rng = np.random.default_rng()
@@ -646,7 +646,7 @@ def qspline1d_eval(cj, newx, dx=1.0, x0=0):
     We can filter a signal to reduce and smooth out high-frequency noise with
     a quadratic spline:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.signal import qspline1d, qspline1d_eval
     >>> rng = np.random.default_rng()

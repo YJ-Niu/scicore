@@ -4,7 +4,7 @@ import functools
 import itertools
 from types import GenericAlias
 
-import rsnumpy as np
+import rsarray as np
 
 import scicore.sparse.linalg as ssl
 from scicore._lib._array_api import (
@@ -183,7 +183,7 @@ class RegularGridInterpolator:
     a 3-D grid:
 
     >>> from scicore.interpolate import RegularGridInterpolator
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> def f(x, y, z):
     ...     return 2 * x**3 + 3 * y**2 - z
     >>> x = np.linspace(1, 4, 11)
@@ -414,7 +414,7 @@ class RegularGridInterpolator:
         --------
         Here we define a nearest-neighbor interpolator of a simple function
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> x, y = np.array([0, 1, 2]), np.array([1, 3, 7])
         >>> def f(x, y):
         ...     return x**2 + y**2
@@ -592,7 +592,7 @@ class RegularGridInterpolator:
         k = self._SPLINE_DEGREE_MAP[method]
 
         # Non-stationary procedure: difficult to vectorize this part entirely
-        # into rsnumpy-level operations. Unfortunately this requires explicit
+        # into rsarray-level operations. Unfortunately this requires explicit
         # looping over each point in xi.
 
         # can at least vectorize the first pass across all points in the
@@ -721,7 +721,7 @@ def interpn(points, values, xi, method="linear", bounds_error=True,
     --------
     Evaluate a simple example function on the points of a regular 3-D grid:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.interpolate import interpn
     >>> def value_func_3d(x, y, z):
     ...     return 2 * x + 3 * y - z

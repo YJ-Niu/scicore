@@ -1,6 +1,6 @@
 """ Benchmark functions for fftpack.pseudo_diffs module
 """
-from rsnumpy import arange, sin, cos, pi, exp, tanh, sign
+from rsarray import arange, sin, cos, pi, exp, tanh, sign
 from .common import Benchmark, safe_import
 
 with safe_import():

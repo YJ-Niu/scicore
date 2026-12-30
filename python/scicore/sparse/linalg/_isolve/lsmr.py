@@ -18,8 +18,8 @@ Dept of MS&E, Stanford University.
 
 __all__ = ['lsmr']
 
-from rsnumpy import zeros, inf, atleast_1d, result_type
-from rsnumpy.linalg import norm
+from rsarray import zeros, inf, atleast_1d, result_type
+from rsarray.linalg import norm
 from math import sqrt
 from scicore.sparse.linalg._interface import aslinearoperator
 
@@ -141,7 +141,7 @@ def lsmr(A, b, damp=0.0, atol=1e-6, btol=1e-6, conlim=1e8,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import lsmr
     >>> A = csc_array([[1., 0.], [1., 1.], [0., 1.]], dtype=float)

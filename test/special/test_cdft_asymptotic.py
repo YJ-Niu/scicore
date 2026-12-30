@@ -1,8 +1,8 @@
 # gh-14777 regression tests
 # Test stdtr and stdtrit with infinite df and large values of df
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose, assert_equal
+import rsarray as np
+from rsarray.testing import assert_allclose, assert_equal
 from scicore.special import stdtr, stdtrit, ndtr, ndtri
 
 

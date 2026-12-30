@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 import pytest
 from scicore.optimize import Bounds, LinearConstraint, NonlinearConstraint
 from scicore.optimize._minimize import standardize_constraints

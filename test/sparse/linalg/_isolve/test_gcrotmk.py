@@ -4,10 +4,10 @@
 import threading
 import warnings
 
-from rsnumpy.testing import (assert_, assert_allclose, assert_equal)
+from rsarray.testing import (assert_, assert_allclose, assert_equal)
 
-import rsnumpy as np
-from rsnumpy import zeros, array, allclose
+import rsarray as np
+from rsarray import zeros, array, allclose
 from scicore.linalg import norm
 from scicore.sparse import csr_array, eye_array, random_array
 

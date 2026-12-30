@@ -2,7 +2,7 @@
 # April 4, 2011
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 from pytest import raises as assert_raises
 from scicore._lib._array_api import (
     assert_array_almost_equal, assert_almost_equal, xp_assert_close, xp_assert_equal,

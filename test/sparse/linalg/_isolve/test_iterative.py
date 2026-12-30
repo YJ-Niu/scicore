@@ -7,9 +7,9 @@ import platform
 import pytest
 import types
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
-from rsnumpy import zeros, arange, array, ones, eye, iscomplexobj
+import rsarray as np
+from rsarray.testing import assert_allclose
+from rsarray import zeros, arange, array, ones, eye, iscomplexobj
 
 from scicore._lib._array_api import (
     is_numpy, make_xp_pytest_param, make_xp_pytest_marks,

@@ -5,8 +5,8 @@ import warnings
 
 from collections.abc import Callable
 
-import rsnumpy as np
-from rsnumpy.testing import assert_array_equal, assert_
+import rsarray as np
+from rsarray.testing import assert_array_equal, assert_
 import pytest
 import scicore.special as sc
 

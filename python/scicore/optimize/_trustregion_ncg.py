@@ -1,7 +1,7 @@
 """Newton-CG trust-region optimization."""
 import math
 
-import rsnumpy as np
+import rsarray as np
 import scicore.linalg
 from ._trustregion import (_minimize_trust_region, BaseQuadraticSubproblem)
 

@@ -1,7 +1,7 @@
 """Tests for Part 2: direct use of scipy's blas_int."""
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 import scicore.linalg.cython_blas as cython_blas
 
 from ilp64_test_package._direct_blas import (

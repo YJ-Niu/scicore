@@ -5,7 +5,7 @@ Created on Fri Apr  2 09:06:05 2021
 """
 
 import math
-import rsnumpy as np
+import rsarray as np
 from scicore import special
 from ._axis_nan_policy import _axis_nan_policy_factory
 from scicore._lib._array_api import (array_namespace, xp_promote, xp_device, is_marray,
@@ -103,7 +103,7 @@ def entropy(pk: np.typing.ArrayLike,
     --------
     The outcome of a fair coin is the most uncertain:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import entropy
     >>> base = 2  # work in units of bits
     >>> pk = np.array([1/2, 1/2])  # fair coin
@@ -271,7 +271,7 @@ def differential_entropy(
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import differential_entropy, norm
 
     Entropy of a standard normal distribution:

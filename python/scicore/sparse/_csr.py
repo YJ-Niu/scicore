@@ -4,7 +4,7 @@ __docformat__ = "restructuredtext en"
 
 __all__ = ['csr_array', 'csr_matrix', 'isspmatrix_csr']
 
-import rsnumpy as np
+import rsarray as np
 import os
 from warnings import warn
 
@@ -417,7 +417,7 @@ class csr_array(_csr_base, sparray):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csr_array
     >>> csr_array((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],
@@ -558,7 +558,7 @@ class csr_matrix(spmatrix, _csr_base):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csr_matrix
     >>> csr_matrix((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],

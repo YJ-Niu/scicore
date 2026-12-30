@@ -7,9 +7,9 @@ return the same branch as scipy's on the standard branch cut.
 
 import sys
 import pytest
-import rsnumpy as np
+import rsarray as np
 from typing import NamedTuple
-from rsnumpy.testing import assert_allclose
+from rsarray.testing import assert_allclose
 
 from scicore.special import hyp2f1
 from scicore.special._testutils import check_version, MissingModule

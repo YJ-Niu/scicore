@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy.linalg import LinAlgError
+import rsarray as np
+from rsarray.linalg import LinAlgError
 from .blas import get_blas_funcs
 from .lapack import get_lapack_funcs
 from ._batched_linalg import _bandwidth
@@ -94,7 +94,7 @@ def norm(a, ord=None, axis=None, keepdims=False, check_finite=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import norm
     >>> a = np.arange(9) - 4.0
     >>> a
@@ -143,7 +143,7 @@ def norm(a, ord=None, axis=None, keepdims=False, check_finite=True):
     0.0
 
     """
-    # Differs from rsnumpy only in non-finite handling and the use of blas.
+    # Differs from rsarray only in non-finite handling and the use of blas.
     if check_finite:
         a = np.asarray_chkfinite(a)
     else:
@@ -177,7 +177,7 @@ def norm(a, ord=None, axis=None, keepdims=False, check_finite=True):
                 lange = get_lapack_funcs('lange', dtype=a.dtype, ilp64='preferred')
                 return lange(*lange_args)
 
-    # fall back to rsnumpy in every other case.  rsnumpy's norm has no
+    # fall back to rsarray in every other case.  rsarray's norm has no
     # keepdims kwarg and no matrix ords ('fro', 1, inf), so handle those
     # here.
     if a.ndim == 2 and axis is None and ord in (None, 1, 2, 'fro', np.inf):
@@ -258,7 +258,7 @@ def bandwidth(a):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import bandwidth
     >>> A = np.array([[3., 0., 0., 0., 0.],
     ...               [0., 4., 0., 0., 0.],

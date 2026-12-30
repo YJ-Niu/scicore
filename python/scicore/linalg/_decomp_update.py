@@ -14,14 +14,14 @@ the update is still exact to working precision because every function here
 returns a *valid* factorisation of the modified matrix -- which is precisely
 what callers can check.
 
-Everything is double-precision only: rsnumpy has no complex64/float32 storage.
+Everything is double-precision only: rsarray has no complex64/float32 storage.
 """
 
 from scicore._lib._util import _apply_over_batch
 
 from ._misc import LinAlgError
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['qr_update', 'qr_insert', 'qr_delete']
 

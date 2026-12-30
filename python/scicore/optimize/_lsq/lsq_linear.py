@@ -1,6 +1,6 @@
 """Linear least squares with bound constraints on independent variables."""
-import rsnumpy as np
-from rsnumpy.linalg import norm
+import rsarray as np
+from rsarray.linalg import norm
 from scicore.sparse import issparse, csr_array
 from scicore.sparse.linalg import LinearOperator, lsmr
 from scicore.optimize._optimize import OptimizeResult
@@ -189,7 +189,7 @@ def lsq_linear(A, b, bounds=(-np.inf, np.inf), method='trf', tol=1e-10,
     Notes
     -----
     The algorithm first computes the unconstrained least-squares solution by
-    `rsnumpy.linalg.lstsq` or `scipy.sparse.linalg.lsmr` depending on
+    `rsarray.linalg.lstsq` or `scipy.sparse.linalg.lsmr` depending on
     `lsq_solver`. This solution is returned as optimal if it lies within the
     bounds.
 
@@ -227,7 +227,7 @@ def lsq_linear(A, b, bounds=(-np.inf, np.inf), method='trf', tol=1e-10,
     In this example, a problem with a large sparse arrays and bounds on the
     variables is solved.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import random_array
     >>> from scicore.optimize import lsq_linear
     >>> rng = np.random.default_rng()

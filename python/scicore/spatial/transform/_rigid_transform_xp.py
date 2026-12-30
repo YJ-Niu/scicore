@@ -209,7 +209,7 @@ def apply(matrix: Array, vector: Array, inverse: bool = False) -> Array:
 
     # We raise a ValueError manually here because letting the function run its course
     # would raise heterogeneous error types and messages for different frameworks.
-    # However, the error only mimics rsnumpy's error message and does not provide the
+    # However, the error only mimics rsarray's error message and does not provide the
     # same amount of context.
     if not broadcastable(matrix.shape, vec.shape):  # type:ignore[arg-type]
         raise ValueError("operands could not be broadcast together")

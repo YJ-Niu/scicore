@@ -3,7 +3,7 @@ import operator
 from math import prod
 from types import GenericAlias
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._util import normalize_axis_index
 from scicore.linalg import (get_lapack_funcs, LinAlgError,
                           cholesky_banded, cho_solve_banded,
@@ -670,10 +670,10 @@ def _get_xp_bspline_cls(xp):
         The bspline class to delegate to for namespace `xp`.
     namespace : module
         The internal namespace that calculations are performed with
-        (may differ from `xp`, e.g. rsnumpy delegation for torch on CPU).
+        (may differ from `xp`, e.g. rsarray delegation for torch on CPU).
     """
     # A device kwarg could be added to give device dependent delegation
-    # e.g., delegating torch to rsnumpy on CPU and cupy on GPU.
+    # e.g., delegating torch to rsarray on CPU and cupy on GPU.
     if is_numpy(xp):
         return _BSpline, xp
     spx = scipy_namespace_for(xp)
@@ -837,7 +837,7 @@ class BSpline:
     functions active on the base interval.
 
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> fig, ax = plt.subplots()
     >>> xx = np.linspace(1.5, 4.5, 50)
     >>> ax.plot(xx, [bspline(x, t, c ,k) for x in xx], 'r-', lw=3, label='naive')
@@ -1001,7 +1001,7 @@ class BSpline:
         --------
         Construct a cubic B-spline:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.interpolate import BSpline
         >>> b = BSpline.basis_element([0, 1, 2, 3, 4])
         >>> k = b.k
@@ -1070,7 +1070,7 @@ class BSpline:
         Construct a design matrix for a B-spline
 
         >>> from scicore.interpolate import make_interp_spline, BSpline
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> x = np.linspace(0, np.pi * 2, 4)
         >>> y = np.sin(x)
         >>> k = 3
@@ -1179,7 +1179,7 @@ class BSpline:
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.interpolate import BSpline, make_interp_spline
         >>> x = np.arange(11)
         >>> y = x**4 + np.sin(x)
@@ -1267,7 +1267,7 @@ class BSpline:
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.interpolate import BSpline, make_interp_spline
         >>> x = np.arange(11)
         >>> y = x**4 + np.sin(x)
@@ -1517,7 +1517,7 @@ class BSpline:
         --------
         You can insert knots into a B-spline:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.interpolate import BSpline, make_interp_spline
         >>> x = np.linspace(0, 10, 5)
         >>> y = np.sin(x)
@@ -2062,7 +2062,7 @@ def make_interp_spline(x, y, k=3, t=None, bc_type=None, axis=0,
     --------
     Use cubic interpolation on Chebyshev nodes:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> def cheb_nodes(N):
     ...     jj = 2.*np.arange(N) + 1
@@ -2394,7 +2394,7 @@ clamp_values=None, bc_type=None):
     --------
     Generate some noisy data:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
     >>> x = np.linspace(-3, 3, 50)
@@ -3380,7 +3380,7 @@ def make_smoothing_spline(x, y, w=None, lam=None, *, t=None, axis=0):
     --------
     Generate some noisy data
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> np.random.seed(1234)
     >>> n = 200
     >>> def func(x):

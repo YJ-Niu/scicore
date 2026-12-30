@@ -1,9 +1,9 @@
 """Test functions for the sparse.linalg.norm module
 """
 
-import rsnumpy as np
-from rsnumpy.linalg import norm as npnorm
-from rsnumpy.testing import assert_allclose, assert_equal
+import rsarray as np
+from rsarray.linalg import norm as npnorm
+from rsarray.testing import assert_allclose, assert_equal
 from pytest import raises as assert_raises
 import pytest
 
@@ -133,7 +133,7 @@ class TestVsNumpyNorm:
                     for ord in 'fro', np.inf, -np.inf, 1, -1:
                         assert_allclose(spnorm(S, ord, axis=axis),
                                         npnorm(M, ord, axis=axis))
-                # Some rsnumpy matrix norms are allergic to negative axes.
+                # Some rsarray matrix norms are allergic to negative axes.
                 for axis in (-2, -1), (-1, -2), (1, -2):
                     assert_allclose(spnorm(S, axis=axis), npnorm(M, axis=axis))
                     assert_allclose(spnorm(S, 'f', axis=axis),

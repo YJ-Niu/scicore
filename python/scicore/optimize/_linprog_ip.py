@@ -18,7 +18,7 @@ References
 """
 # Author: Matt Haberland
 
-import rsnumpy as np
+import rsarray as np
 import scicore as sp
 import scicore.sparse as sps
 from warnings import warn

@@ -204,7 +204,7 @@ def find_root(f, init, /, *, args=(), kwargs=None,
     this value and the true root cannot be much smaller within values
     that are representable in double precision arithmetic.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> xl, xr = res_root.bracket
     >>> (xr - xl) / np.spacing(xl)
     2.0
@@ -449,7 +449,7 @@ def find_minimum(f, init, /, *, args=(), kwargs=None,
     the minimizer cannot be determined much more precisely by evaluating
     the function alone (i.e. we would need its derivative to do better).
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> fl, fm, fr = res_minimum.f_bracket
     >>> (fl - fm) / np.spacing(fm), (fr - fm) / np.spacing(fm)
     (0.0, 2.0)
@@ -673,7 +673,7 @@ def bracket_root(f, xl0, xr0=None, *, xmin=None, xmax=None, factor=None,
     For instance, to find the root for a few values of the parameter ``c``
     at once:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> c = np.asarray([3, 4, 5])
     >>> res_bracket = elementwise.bracket_root(f, 0, args=(c,))
     >>> res_bracket.bracket
@@ -872,7 +872,7 @@ def bracket_minimum(f, xm0, *, xl0=None, xr0=None, xmin=None, xmax=None,
     For instance, to find the minimizers and minima for a few values of the
     parameter ``c`` at once:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> c = np.asarray([1, 1.5, 2])
     >>> res_bracket = elementwise.bracket_minimum(f, 0, args=(c,))
     >>> res_bracket.bracket

@@ -1,6 +1,6 @@
 from itertools import product
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 import pytest
 from scicore.spatial.transform import Rotation, RotationSpline
 from scicore.spatial.transform._rotation_spline import (
@@ -176,7 +176,7 @@ def test_error_handling():
         RotationSpline(t, r)  # More than 2 dimensions
 
 
-@pytest.mark.skip_xp_backends("rsnumpy")
+@pytest.mark.skip_xp_backends("rsarray")
 def test_xp_errors(xp):
     times = xp.asarray([0, 10])
     r = Rotation.random(2)

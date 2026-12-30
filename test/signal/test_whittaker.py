@@ -1,6 +1,6 @@
-import rsnumpy as np
+import rsarray as np
 import pytest
-from rsnumpy.testing import assert_allclose
+from rsarray.testing import assert_allclose
 from scicore.signal import whittaker_henderson
 from scicore.signal._whittaker import (
     _logdet_difference_matrix, _polynomial_fit, _reml, _solveh_banded, _solve_WH_banded,
@@ -186,7 +186,7 @@ def test_whittaker_small_data():
     y = np.arange(3)
     wh = whittaker_henderson(y, order=2, lamb=la)
     # Analytical solution for order=2 and n=3:
-    # import rsnumpy as np
+    # import rsarray as np
     # from sympy import eye, Symbol
     # n, order = 3, 2
     # la = Symbol("la")

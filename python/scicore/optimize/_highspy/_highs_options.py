@@ -6,7 +6,7 @@ This is a stub.
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = []
 

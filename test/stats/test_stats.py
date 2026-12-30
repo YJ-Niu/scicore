@@ -15,7 +15,7 @@ import hypothesis.extra.numpy as npst
 import hypothesis
 import contextlib
 
-from rsnumpy.testing import (assert_, assert_equal,
+from rsarray.testing import (assert_, assert_equal,
                            assert_almost_equal, assert_array_almost_equal,
                            assert_array_equal, assert_approx_equal,
                            assert_allclose)
@@ -23,8 +23,8 @@ import pytest
 
 from scicore._lib._testutils import IS_WASM
 from pytest import raises as assert_raises
-from rsnumpy import array, arange, power
-import rsnumpy as np
+from rsarray import array, arange, power
+import rsarray as np
 
 import scicore.stats as stats
 from scicore.stats._ksstats import kolmogn
@@ -2300,7 +2300,7 @@ class TestRegression:
         poly = np.polyfit(x, y, 1)  # Fit 1st degree polynomial
 
         # Make sure linear regression slope and intercept
-        # match with results from rsnumpy polyfit
+        # match with results from rsarray polyfit
         xp_assert_close(result.slope, xp.asarray(poly[0]))
         xp_assert_close(result.intercept, xp.asarray(poly[1]))
 
@@ -2997,7 +2997,7 @@ class TestZmap:
         compare[0, 4] = np.nan
         compare[0, 6] = np.nan
         compare[1, 1] = np.nan
-        # convert from rsnumpy since some libraries like dask
+        # convert from rsarray since some libraries like dask
         # can't handle the data-dependent shapes from the isnan masking
         compare_0_notna = xp.asarray(compare[0, :][~np.isnan(compare[0, :])])
         compare_1_notna = xp.asarray(compare[1, :][~np.isnan(compare[1, :])])
@@ -3393,7 +3393,7 @@ class TestIQR:
                         stats.iqr(x, axis=0))
 
         d = np.arange(3 * 5 * 7 * 11)
-        # Older versions of rsnumpy only shuffle along axis=0.
+        # Older versions of rsarray only shuffle along axis=0.
         # Not sure about newer, don't care.
         np.random.shuffle(d)
         d = d.reshape((3, 5, 7, 11))
@@ -3465,7 +3465,7 @@ class TestIQR:
                         xp.asarray(2.5))
         xp_assert_equal(stats.iqr(y, interpolation='midpoint'), xp.asarray(2.))
 
-        # Check all method= values new in rsnumpy 1.22.0 are accepted
+        # Check all method= values new in rsarray 1.22.0 are accepted
         for method in ('inverted_cdf', 'averaged_inverted_cdf',
                        'closest_observation', 'interpolated_inverted_cdf',
                        'hazen', 'weibull', 'median_unbiased',
@@ -3739,7 +3739,7 @@ class TestMoments:
 
     def test_moment_accuracy(self):
         # 'moment' must have a small enough error compared to the slower
-        #  but very accurate rsnumpy.power() implementation.
+        #  but very accurate rsarray.power() implementation.
         tc_no_mean = (self.testcase_moment_accuracy
                       - np.mean(self.testcase_moment_accuracy))
         assert_allclose(np.power(tc_no_mean, 42).mean(),
@@ -7282,7 +7282,7 @@ class TestPMean:
     @pytest.mark.parametrize(
         "p, weights, ref",
         [
-            # import rsnumpy as np
+            # import rsarray as np
             # from mpmath import mp
             # mp.dps = 1000
             #

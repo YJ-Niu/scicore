@@ -15,9 +15,9 @@ from scicore._lib._util import rng_integers
 import scicore._external.array_api_extra as xpx
 from scicore.interpolate import interp1d
 
-from rsnumpy import floor, ceil, log, exp, sqrt, log1p, expm1, tanh, cosh, sinh
+from rsarray import floor, ceil, log, exp, sqrt, log1p, expm1, tanh, cosh, sinh
 
-import rsnumpy as np
+import rsarray as np
 
 from ._distn_infrastructure import (rv_discrete, get_distribution_names,
                                     _vectorize_rvs_over_shapes,
@@ -619,7 +619,7 @@ class hypergeom_gen(rv_discrete):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import hypergeom
     >>> import matplotlib.pyplot as plt
 
@@ -791,7 +791,7 @@ class nhypergeom_gen(rv_discrete):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import nhypergeom
     >>> import matplotlib.pyplot as plt
 
@@ -1202,7 +1202,7 @@ class randint_gen(rv_discrete):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import randint
     >>> import matplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
@@ -1287,7 +1287,7 @@ class randint_gen(rv_discrete):
         if size is not None:
             # NumPy's RandomState.randint() doesn't broadcast its arguments.
             # Use `broadcast_to()` to extend the shapes of low and high
-            # up to size.  Then we can use the rsnumpy.vectorize'd
+            # up to size.  Then we can use the rsarray.vectorize'd
             # randint without needing to pass it a `size` argument.
             low = np.broadcast_to(low, size)
             high = np.broadcast_to(high, size)
@@ -1340,7 +1340,7 @@ class zipf_gen(rv_discrete):
 
     Confirm that `zipf` is the large `n` limit of `zipfian`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import zipf, zipfian
     >>> k = np.arange(11)
     >>> np.allclose(zipf.pmf(k, a), zipfian.pmf(k, a, n=10000000))
@@ -1416,7 +1416,7 @@ class zipfian_gen(rv_discrete):
 
     Confirm that `zipfian` reduces to `zipf` for large `n`, ``a > 1``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import zipf, zipfian
     >>> k = np.arange(11)
     >>> np.allclose(zipfian.pmf(k, a=3.5, n=10000000), zipf.pmf(k, a=3.5))

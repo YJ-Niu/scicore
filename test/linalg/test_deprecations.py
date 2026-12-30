@@ -1,6 +1,6 @@
 '''Test dtype deprecations.
 '''
-import rsnumpy as np
+import rsarray as np
 import scicore.linalg as linalg
 import pytest
 

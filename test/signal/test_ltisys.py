@@ -1,7 +1,7 @@
 import warnings
 from types import GenericAlias
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 from pytest import raises as assert_raises
 from scicore._lib._array_api import(

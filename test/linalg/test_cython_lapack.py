@@ -1,4 +1,4 @@
-from rsnumpy.testing import assert_allclose
+from rsarray.testing import assert_allclose
 from scicore.linalg import cython_lapack as cython_lapack
 from scicore.linalg import lapack
 

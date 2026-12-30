@@ -13,7 +13,7 @@ selection by residual maximization (the pivoting decisions of a
 column-pivoted QR), with the projection computed as
 ``pinv(U) A = (U^H U)^(-1) U^H A``.  The small k x k solve uses
 Gaussian elimination with partial pivoting in pure Python, because
-rsnumpy's ``solve`` does not raise on singular input.  Randomized
+rsarray's ``solve`` does not raise on singular input.  Randomized
 variants pick each pivot uniformly among the columns whose residual
 energy is within 90% of the current maximum.  LinearOperator inputs
 are densified with n matvecs (``A @ I``), adequate for the sizes this
@@ -24,7 +24,7 @@ from __future__ import annotations
 
 import math
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = [
     'iddp_id', 'iddp_aid', 'iddr_id', 'iddr_aid',

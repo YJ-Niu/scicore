@@ -6,7 +6,7 @@
 
 import math
 import warnings
-import rsnumpy as np
+import rsarray as np
 from functools import wraps
 from scicore._lib._array_api import xp_ravel
 from scicore._lib._docscrape import FunctionDoc, Parameter
@@ -67,7 +67,7 @@ def _broadcast_shapes(shapes, axis=None):
     if not shapes:
         return shapes
 
-    # input validation.  rsnumpy's ``atleast_1d``/``astype`` turn integer
+    # input validation.  rsarray's ``atleast_1d``/``astype`` turn integer
     # axes into float arrays (which later break ``np.insert`` and the
     # slice-assignments below), so work in pure Python ints from here on.
     if axis is not None:
@@ -156,7 +156,7 @@ def _broadcast_array_shapes_remove_axis(arrays, axis=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats._axis_nan_policy import _broadcast_array_shapes_remove_axis
     >>> a = np.zeros((5, 2, 1))
     >>> b = np.zeros((9, 3))

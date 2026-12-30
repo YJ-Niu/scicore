@@ -1,6 +1,6 @@
 """Python adapter for the Rust spline and IIR boundary kernels."""
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import signal as _rust_signal
 

@@ -1,7 +1,7 @@
 from warnings import warn, catch_warnings, simplefilter
 
-import rsnumpy as np
-from rsnumpy import asarray
+import rsarray as np
+from rsarray import asarray
 from scicore.sparse import (issparse, SparseEfficiencyWarning,
                           csr_array, csc_array, eye_array, diags_array)
 from scicore.sparse._sputils import (is_pydata_spmatrix, convert_pydata_sparse_to_scipy,
@@ -82,7 +82,7 @@ def use_solver(**kwargs):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse.linalg import use_solver, spsolve
     >>> from scicore.sparse import csc_array
     >>> R = np.random.randn(5, 5)
@@ -207,7 +207,7 @@ def spsolve(A, b, permc_spec=None, use_umfpack=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import spsolve
     >>> A = csc_array([[3, 2, 0], [1, -1, 0], [0, 5, 1]], dtype=float)
@@ -395,7 +395,7 @@ def splu(A, permc_spec=None, diag_pivot_thresh=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import splu
     >>> A = csc_array([[1., 0., 0.], [5., 0., 2.], [0., -1., 0.]], dtype=float)
@@ -531,7 +531,7 @@ def spilu(A, drop_tol=None, fill_factor=None, drop_rule=None, permc_spec=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import spilu
     >>> A = csc_array([[1., 0., 0.], [5., 0., 2.], [0., -1., 0.]], dtype=float)
@@ -602,7 +602,7 @@ def factorized(A):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse.linalg import factorized
     >>> from scicore.sparse import csc_array
     >>> A = np.array([[ 3. ,  2. , -1. ],
@@ -699,7 +699,7 @@ def spsolve_triangular(A, b, lower=True, overwrite_A=False, overwrite_b=False,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array
     >>> from scicore.sparse.linalg import spsolve_triangular
     >>> A = csc_array([[3, 0, 0], [1, -1, 0], [2, 0, 1]], dtype=float)
@@ -826,7 +826,7 @@ def is_sptriangular(A):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csc_array, eye_array
     >>> from scicore.sparse.linalg import is_sptriangular
     >>> A = csc_array([[3, 0, 0], [1, -1, 0], [2, 0, 1]], dtype=float)
@@ -901,7 +901,7 @@ def spbandwidth(A):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse.linalg import spbandwidth
     >>> from scicore.sparse import csc_array, eye_array
     >>> A = csc_array([[3, 0, 0], [1, -1, 0], [2, 0, 1]], dtype=float)

@@ -14,7 +14,7 @@ from pathlib import Path
 import re
 import tokenize
 import pytest
-from rsnumpy.testing import assert_
+from rsarray.testing import assert_
 import scicore
 
 class TestFFTPackImport:

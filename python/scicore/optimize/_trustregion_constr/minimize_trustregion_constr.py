@@ -1,5 +1,5 @@
 import time
-import rsnumpy as np
+import rsarray as np
 from scicore.sparse.linalg import LinearOperator
 from .._differentiable_functions import VectorFunction
 from .._constraints import (

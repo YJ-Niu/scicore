@@ -8,9 +8,9 @@ import functools
 import pytest
 import warnings
 
-import rsnumpy as np
-from rsnumpy import array, identity, sqrt
-from rsnumpy.testing import (assert_array_almost_equal, assert_allclose, assert_,
+import rsarray as np
+from rsarray import array, identity, sqrt
+from rsarray.testing import (assert_array_almost_equal, assert_allclose, assert_,
                            assert_array_less, assert_array_equal)
 
 from scicore._lib._array_api import make_xp_test_case, xp_assert_close, xp_assert_equal

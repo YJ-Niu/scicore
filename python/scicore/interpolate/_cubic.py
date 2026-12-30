@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore.linalg import solve, solve_banded
 from scicore._lib._array_api import (
@@ -12,7 +12,7 @@ from scicore._lib._array_api import (
 try:
     from scicore._external.array_api_compat import numpy as np_compat
 except Exception:  # numpy (and the vendored array-api compat) unavailable
-    # rsnumpy is the only eager backend in this build.
+    # rsarray is the only eager backend in this build.
     np_compat = np
 import scicore._external.array_api_extra as xpx
 
@@ -26,7 +26,7 @@ __all__ = ["CubicHermiteSpline", "PchipInterpolator", "pchip_interpolate",
 def prepare_input(x, y, axis, dydx=None, xp=None):
     """Prepare input for cubic spline interpolators.
 
-    All data are converted to rsnumpy arrays and checked for correctness.
+    All data are converted to rsarray arrays and checked for correctness.
     Axes equal to `axis` of arrays `y` and `dydx` are moved to be the 0th
     axis. The value of `axis` is converted to lie in
     [0, number of dimensions of `y`).
@@ -335,7 +335,7 @@ class PchipInterpolator(CubicHermiteSpline):
             whmean = (w1/mk[:-1, ...] + w2/mk[1:, ...]) / (w1 + w2)
 
             dk = xp.zeros_like(y)
-            # rsnumpy's slice+ellipsis setitem is broken; use integer row
+            # rsarray's slice+ellipsis setitem is broken; use integer row
             # indices (verified working) for the interior rows instead.
             inner = xp.arange(1, y.shape[0] - 1)
             dk = xpx.at(dk)[inner].set(
@@ -397,7 +397,7 @@ def pchip_interpolate(xi, yi, x, der=0, axis=0):
     --------
     We can interpolate 2D observed data using pchip interpolation:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.interpolate import pchip_interpolate
     >>> x_observed = np.linspace(0.0, 10.0, 11)
@@ -514,7 +514,7 @@ class Akima1DInterpolator(CubicHermiteSpline):
     --------
     Comparison of ``method="akima"`` and ``method="makima"``:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.interpolate import Akima1DInterpolator
     >>> import matplotlib.pyplot as plt
     >>> x = np.linspace(1, 7, 7)
@@ -761,7 +761,7 @@ class CubicSpline(CubicHermiteSpline):
     You can see that the spline continuity property holds for the first and
     second derivatives and violates only for the third derivative.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.interpolate import CubicSpline
     >>> import matplotlib.pyplot as plt
     >>> x = np.arange(10)

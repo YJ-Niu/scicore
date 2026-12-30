@@ -1,6 +1,6 @@
 """scicore.cluster — functional tests against analytical references."""
 import pytest
-import rsnumpy as np
+import rsarray as np
 
 import scicore.cluster.hierarchy as shier
 import scicore.cluster.vq as svq

@@ -1,8 +1,8 @@
 # This file contains unit tests for iv_ratio() and related functions.
 
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_allclose
+import rsarray as np
+from rsarray.testing import assert_equal, assert_allclose
 from scicore.special._ufuncs import (
     _iv_ratio as iv_ratio,
     _iv_ratio_c as iv_ratio_c,

@@ -1,22 +1,22 @@
 SciCore
 =======
 
-.. image:: https://img.shields.io/badge/powered%20by-rsnumpy-blue.svg
-  :target: https://github.com/YJ-Niu/rsnumpy
-.. image:: https://img.shields.io/pypi/v/scirs
-  :target: https://pypi.org/project/scirs/
+.. image:: https://img.shields.io/badge/powered%20by-rsarray-blue.svg
+  :target: https://github.com/YJ-Niu/rsarray
+.. image:: https://img.shields.io/pypi/v/scicore
+  :target: https://pypi.org/project/scicore/
 .. image:: https://img.shields.io/badge/python-3.12%2B-blue
 .. image:: https://img.shields.io/badge/built%20with-Rust-orange
   :target: https://www.rust-lang.org/
 
 **SciCore** is a port of `SciPy <https://github.com/scipy/scipy>`__ onto
-`rsnumpy <https://github.com/YJ-Niu/rsnumpy>`__ — a Rust-backed, NumPy-compatible
+`rsarray <https://github.com/YJ-Niu/rsarray>`__ — a Rust-backed, NumPy-compatible
 array library. It keeps SciPy's algorithms and API, migrates compiled kernels to
-Rust incrementally, and swaps the array backend from NumPy to rsnumpy.
+Rust incrementally, and swaps the array backend from NumPy to rsarray.
 
-The import name stays ``scicore``, so it is a drop-in replacement::
+The import name is ``scicore``::
 
-    pip install scirs
+    pip install scicore
     python -c "import scicore.linalg"
 
 Quick Start
@@ -24,7 +24,7 @@ Quick Start
 
 Install from PyPI::
 
-    pip install scirs
+    pip install scicore
 
 Use any SciCore module the same way you would use its SciPy counterpart::
 
@@ -60,11 +60,11 @@ Why
 
 SciCore's compiled kernels are C, C++, Cython and Fortran. SciCore keeps the
 algorithms, migrates compiled kernels to Rust incrementally, and swaps the array
-backend from NumPy to rsnumpy. Until that migration is complete, some native
+backend from NumPy to rsarray. Until that migration is complete, some native
 extensions still use the upstream implementations. Two consequences worth
 knowing up front:
 
-- **No Python NumPy dependency at runtime.** Arrays are rsnumpy arrays. NumPy
+- **No Python NumPy dependency at runtime.** Arrays are rsarray arrays. NumPy
   remains a build-time dependency for the C/Cython extensions that have not yet
   been ported.
 - **Native-kernel migration is ongoing.** A growing list of kernels now run in
@@ -137,7 +137,7 @@ Run the Rust unit tests from the workspace root::
 The repository's SciCore-owned Python tests live in ``test/`` and
 ``tools/``. ``pytest.ini`` limits ``python -m pytest`` to those tests so the
 vendored upstream SciCore test corpus is not run as if it were a SciCore suite.
-The Python tests cover the rsnumpy migration and Rust-backed Python adapters;
+The Python tests cover the rsarray migration and Rust-backed Python adapters;
 the Rust workspace tests cover each migrated kernel.
 
 Links
@@ -145,7 +145,7 @@ Links
 
 - **Source code:** https://github.com/YJ-Niu/scicore
 - **Bug reports:** https://github.com/YJ-Niu/scicore/issues
-- **rsnumpy (array backend):** https://github.com/YJ-Niu/rsnumpy
+- **rsarray (array backend):** https://github.com/YJ-Niu/rsarray
 - **Upstream SciCore:** https://github.com/scicore-dev/scicore
 
 License

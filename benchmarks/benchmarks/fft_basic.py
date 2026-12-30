@@ -1,13 +1,13 @@
 """ Test functions for fftpack.basic module
 """
-from rsnumpy import arange, asarray, zeros, dot, exp, pi, double, cdouble
-from rsnumpy.random import rand
-import rsnumpy as np
+from rsarray import arange, asarray, zeros, dot, exp, pi, double, cdouble
+from rsarray.random import rand
+import rsarray as np
 from concurrent import futures
 import os
 
 import scipy.fftpack
-import rsnumpy.fft
+import rsarray.fft
 from .common import Benchmark, safe_import
 
 with safe_import() as exc:
@@ -29,7 +29,7 @@ if exc.error:
 
 class PyfftwBackend:
     """Backend for pyfftw"""
-    __ua_domain__ = 'rsnumpy.scipy.fft'
+    __ua_domain__ = 'rsarray.scipy.fft'
 
     @staticmethod
     def __ua_function__(method, args, kwargs):
@@ -68,7 +68,7 @@ def get_module(mod_name):
     module_map = {
         'scipy.fftpack': scipy.fftpack,
         'scipy.fft': scipy_fft,
-        'rsnumpy.fft': rsnumpy.fft
+        'rsarray.fft': rsarray.fft
     }
 
     if not has_scipy_fft and mod_name == 'scipy.fft':
@@ -81,7 +81,7 @@ class Fft(Benchmark):
     params = [
         [100, 256, 313, 512, 1000, 1024, 2048, 2048*2, 2048*4],
         ['real', 'cmplx'],
-        ['scipy.fftpack', 'scipy.fft', 'rsnumpy.fft']
+        ['scipy.fftpack', 'scipy.fft', 'rsarray.fft']
     ]
     param_names = ['size', 'type', 'module']
 
@@ -127,7 +127,7 @@ class NextFastLen(Benchmark):
 class RFft(Benchmark):
     params = [
         [100, 256, 313, 512, 1000, 1024, 2048, 2048*2, 2048*4],
-        ['scipy.fftpack', 'scipy.fft', 'rsnumpy.fft']
+        ['scipy.fftpack', 'scipy.fft', 'rsarray.fft']
     ]
     param_names = ['size', 'module']
 
@@ -184,7 +184,7 @@ class Fftn(Benchmark):
     params = [
         ["100x100", "313x100", "1000x100", "256x256", "512x512"],
         ['real', 'cmplx'],
-        ['scipy.fftpack', 'scipy.fft', 'rsnumpy.fft']
+        ['scipy.fftpack', 'scipy.fft', 'rsarray.fft']
     ]
     param_names = ['size', 'type', 'module']
 
@@ -238,7 +238,7 @@ class FftBackends(Benchmark):
     params = [
         [100, 256, 313, 512, 1000, 1024, 2048, 2048*2, 2048*4],
         ['real', 'cmplx'],
-        ['duccfft', 'pyfftw', 'rsnumpy', 'direct']
+        ['duccfft', 'pyfftw', 'rsarray', 'direct']
     ]
     param_names = ['size', 'type', 'backend']
 
@@ -258,7 +258,7 @@ class FftBackends(Benchmark):
             if not has_pyfftw:
                 raise NotImplementedError
             scipy.fft.set_global_backend(PyfftwBackend)
-        elif backend == 'rsnumpy':
+        elif backend == 'rsarray':
             from scipy.fft._debug_backends import NumPyBackend
             scipy.fft.set_global_backend(NumPyBackend)
         elif backend == 'direct':
@@ -277,7 +277,7 @@ class FftnBackends(Benchmark):
     params = [
         ["100x100", "313x100", "1000x100", "256x256", "512x512"],
         ['real', 'cmplx'],
-        ['duccfft', 'pyfftw', 'rsnumpy', 'direct']
+        ['duccfft', 'pyfftw', 'rsarray', 'direct']
     ]
     param_names = ['size', 'type', 'backend']
 
@@ -299,7 +299,7 @@ class FftnBackends(Benchmark):
             if not has_pyfftw:
                 raise NotImplementedError
             scipy.fft.set_global_backend(PyfftwBackend)
-        elif backend == 'rsnumpy':
+        elif backend == 'rsarray':
             from scipy.fft._debug_backends import NumPyBackend
             scipy.fft.set_global_backend(NumPyBackend)
         elif backend == 'direct':

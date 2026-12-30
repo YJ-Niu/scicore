@@ -14,7 +14,7 @@ They raise `NotImplementedError` here rather than silently going missing, so a
 caller either yields to a pure-Python fallback upstream or fails loudly.
 """
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['_bandwidth']
 
@@ -64,13 +64,13 @@ _FULL, _R, _RAW, _ECONOMIC = 1, 11, 21, 31
 def _qr(a1, overwrite_a, modeFlag, pivoting):
     """QR factorisation backing `scipy.linalg.qr`.
 
-    Delegates to `rsnumpy.linalg.qr`, which factors with Householder
+    Delegates to `rsarray.linalg.qr`, which factors with Householder
     reflections.  That keeps this free of another LAPACK binding, at the cost of
     not exposing the elementary reflectors that `mode='raw'` needs.
 
     Parameters
     ----------
-    a1 : rsnumpy.ndarray
+    a1 : rsarray.ndarray
         The `(M, N)` matrix, already normalised and possibly copied upstream.
     overwrite_a : bool
         Accepted for signature compatibility; the factorisation reads `a1` but
@@ -102,7 +102,7 @@ def _qr(a1, overwrite_a, modeFlag, pivoting):
     if modeFlag == _RAW:
         raise NotImplementedError(
             'scipy.linalg.qr(mode="raw") needs the packed reflectors (tau), '
-            'which the Householder-based rsnumpy factorisation does not expose.')
+            'which the Householder-based rsarray factorisation does not expose.')
 
     if modeFlag not in (_FULL, _R, _ECONOMIC):
         raise ValueError('unknown qr mode flag %r' % (modeFlag,))
@@ -114,7 +114,7 @@ def _qr(a1, overwrite_a, modeFlag, pivoting):
     try:
         q, r = np.linalg.qr(arr, mode=mode)
     except Exception as exc:  # factorisation of an empty/degenerate input
-        # rsnumpy raises ahead of `qr` for empty input; let that through as-is.
+        # rsarray raises ahead of `qr` for empty input; let that through as-is.
         raise exc
 
     return np.asarray(q), np.asarray(r), None, None, []
@@ -153,7 +153,7 @@ from scicore.linalg.blas import _py_jacobi_eigh  # noqa: E402
 
 def _eigh(a1, overwrite_a, eigvals_only, vals_range, lower, vl, vu, il, iu,
           driver_index, b1=None, overwrite_b=False, type=1):
-    """Pure-rsnumpy standard symmetric eigenproblem (cyclic Jacobi).
+    """Pure-rsarray standard symmetric eigenproblem (cyclic Jacobi).
 
     Stacked (..., N, N) input and the generalized problem (b1 is not None)
     remain unimplemented, matching the pending _flapack port.
@@ -183,7 +183,7 @@ def _eigh(a1, overwrite_a, eigvals_only, vals_range, lower, vl, vu, il, iu,
 
 
 def _solve(a1, b1, structure, lower, transposed, overwrite_a, overwrite_b):
-    """Pure-rsnumpy general linear solve (delegates to rsnumpy.linalg.solve).
+    """Pure-rsarray general linear solve (delegates to rsarray.linalg.solve).
 
     Stacked (..., M, M) input and structured matrices (any ``structure``
     other than general) remain unimplemented, matching the pending
@@ -204,7 +204,7 @@ def _solve(a1, b1, structure, lower, transposed, overwrite_a, overwrite_b):
 
 
 def _inv(a1, structure, overwrite_a, lower):
-    """Pure-rsnumpy matrix inverse (delegates to rsnumpy.linalg.inv).
+    """Pure-rsarray matrix inverse (delegates to rsarray.linalg.inv).
 
     Stacked input and structured matrices remain unimplemented.
     """
@@ -219,9 +219,9 @@ def _inv(a1, structure, overwrite_a, lower):
 
 
 def _det(a1, overwrite_a):
-    """Pure-rsnumpy determinant (delegates to rsnumpy.linalg.det).
+    """Pure-rsarray determinant (delegates to rsarray.linalg.det).
 
-    rsnumpy returns a Python scalar for 2-D input, so the result is wrapped
+    rsarray returns a Python scalar for 2-D input, so the result is wrapped
     in an ndarray for the upstream dtype/ndim handling.
     """
     a1 = np.asarray(a1, dtype=np.float64)
@@ -276,7 +276,7 @@ def _lu(a1, permute_l, overwrite_a):
 def _eig(a1, left, right, overwrite_a, flag, b1=None):
     """Pure-Python general eigenvalue problem (QR iteration backend).
 
-    The rsnumpy core ``eig`` only supports 2x2/3x3 and does not return
+    The rsarray core ``eig`` only supports 2x2/3x3 and does not return
     eigenvectors, so all sizes go through ``_eig_qr``: explicit QR
     iteration with Wilkinson shifts for the eigenvalues, SVD null-space
     for the eigenvectors.  Left eigenvectors are the right eigenvectors
@@ -322,9 +322,9 @@ def _eig(a1, left, right, overwrite_a, flag, b1=None):
 def _as_svd_singular_values(s):
     """Return the singular values as a 1-D float64 array.
 
-    rsnumpy's svd fast path (2x2 input) returns them as a diagonal matrix;
+    rsarray's svd fast path (2x2 input) returns them as a diagonal matrix;
     the general path returns them 1-D.  ``np.diag`` on the 2-D form is not
-    reliable in rsnumpy, so the diagonal is extracted by hand.
+    reliable in rsarray, so the diagonal is extracted by hand.
     """
     s = np.asarray(s, dtype=np.float64)
     if s.ndim == 2:
@@ -335,7 +335,7 @@ def _as_svd_singular_values(s):
 
 
 def _svd(a1, lapack_driver, compute_uv, full_matrices, overwrite_a):
-    """Pure-rsnumpy SVD (delegates to rsnumpy.linalg.svd, which already
+    """Pure-rsarray SVD (delegates to rsarray.linalg.svd, which already
     returns ``Vh`` like numpy; only the singular-value shape is normalised
     to 1-D).  Stacked input remains unimplemented.
     """
@@ -351,7 +351,7 @@ def _svd(a1, lapack_driver, compute_uv, full_matrices, overwrite_a):
 
 
 def _cholesky(a1, lower, overwrite_a, clean):
-    """Pure-rsnumpy Cholesky (delegates to rsnumpy.linalg.cholesky, which
+    """Pure-rsarray Cholesky (delegates to rsarray.linalg.cholesky, which
     returns the lower factor; the upper triangle is its transpose).
     Stacked input remains unimplemented.
     """
@@ -366,7 +366,7 @@ def _cholesky(a1, lower, overwrite_a, clean):
 
 
 def _lstsq(a1, b1, cond, driver, overwrite_a, overwrite_b):
-    """Pure-rsnumpy least squares (delegates to rsnumpy.linalg.lstsq).
+    """Pure-rsarray least squares (delegates to rsarray.linalg.lstsq).
 
     The extra residual rows that LAPACK's gelsd appends for over-determined
     problems are recomputed as ``b - a @ x``.  Stacked input remains
@@ -385,7 +385,7 @@ def _lstsq(a1, b1, cond, driver, overwrite_a, overwrite_b):
     s = _as_svd_singular_values(s)
     rank = int(rank)
     if rank < min(m, n):
-        # rsnumpy's lstsq reports rank/s correctly but does not return the
+        # rsarray's lstsq reports rank/s correctly but does not return the
         # minimum-norm solution for rank-deficient systems; fall back to
         # the SVD pseudo-inverse (zeroing singular values below rcond*s_max).
         u, s2, vh = np.linalg.svd(a1, full_matrices=True)
@@ -402,8 +402,8 @@ def _lstsq(a1, b1, cond, driver, overwrite_a, overwrite_b):
         x = np.asarray(vh.T @ np.array(coef, dtype=np.float64))
     if m > n:
         # Append the residual rows b - a@x, recomputed in plain Python:
-        # rsnumpy broadcasts (m,1) - (m,) to (m,m), so the mixed shapes
-        # must not be combined through rsnumpy arithmetic.
+        # rsarray broadcasts (m,1) - (m,) to (m,m), so the mixed shapes
+        # must not be combined through rsarray arithmetic.
         x_l = x.tolist()
         if not (x_l and isinstance(x_l[0], list)):
             x_l = [[float(v)] for v in x_l]

@@ -1,6 +1,6 @@
 """Indexing mixin for sparse array/matrix classes.
 """
-import rsnumpy as np
+import rsarray as np
 from ._sputils import isintlike
 from ._base import sparray, issparse
 

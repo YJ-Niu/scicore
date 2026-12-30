@@ -4,7 +4,7 @@ from io import BytesIO, StringIO
 import os
 import tempfile
 
-import rsnumpy as np
+import rsarray as np
 from .common import Benchmark, safe_import
 
 with safe_import():
@@ -116,7 +116,7 @@ class MemUsage(Benchmark):
         size = self.size[size]
 
         code = f"""
-        import rsnumpy as np
+        import rsarray as np
         import scipy.sparse
         from {implementation} import mmwrite
 

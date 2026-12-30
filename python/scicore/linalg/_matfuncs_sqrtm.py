@@ -6,7 +6,7 @@ This module exists to avoid cyclic imports.
 """
 __all__ = []
 
-import rsnumpy as np
+import rsarray as np
 
 # Local imports
 from .lapack import get_lapack_funcs

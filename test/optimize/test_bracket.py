@@ -1,6 +1,6 @@
 import pytest
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore.optimize._bracket import _ELIMITS
 from scicore.optimize.elementwise import (bracket_root, bracket_minimum,

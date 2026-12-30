@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from ._ufuncs import (_spherical_jn, _spherical_yn, _spherical_in,
                       _spherical_kn, _spherical_jn_d, _spherical_yn_d,
                       _spherical_in_d, _spherical_kn_d)
@@ -64,12 +64,12 @@ def spherical_jn(n, z, derivative=False):
     >>> spherical_jn(0, 3+5j)
     (-9.878987731663194-8.021894345786002j)
     >>> type(spherical_jn(0, 3+5j))
-    <class 'rsnumpy.complex128'>
+    <class 'rsarray.complex128'>
 
     We can verify the relation for the derivative from the Notes
     for :math:`n=3` in the interval :math:`[1, 2]`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.arange(1.0, 2.0, 0.01)
     >>> np.allclose(spherical_jn(3, x, True),
     ...             spherical_jn(2, x) - 4/x * spherical_jn(3, x))
@@ -154,12 +154,12 @@ def spherical_yn(n, z, derivative=False):
     >>> spherical_yn(0, 3+5j)
     (8.022343088587197-9.880052589376795j)
     >>> type(spherical_yn(0, 3+5j))
-    <class 'rsnumpy.complex128'>
+    <class 'rsarray.complex128'>
 
     We can verify the relation for the derivative from the Notes
     for :math:`n=3` in the interval :math:`[1, 2]`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.arange(1.0, 2.0, 0.01)
     >>> np.allclose(spherical_yn(3, x, True),
     ...             spherical_yn(2, x) - 4/x * spherical_yn(3, x))
@@ -243,12 +243,12 @@ def spherical_in(n, z, derivative=False):
     >>> spherical_in(0, 3+5j)
     (-1.1689867793369182-1.2697305267234222j)
     >>> type(spherical_in(0, 3+5j))
-    <class 'rsnumpy.complex128'>
+    <class 'rsarray.complex128'>
 
     We can verify the relation for the derivative from the Notes
     for :math:`n=3` in the interval :math:`[1, 2]`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.arange(1.0, 2.0, 0.01)
     >>> np.allclose(spherical_in(3, x, True),
     ...             spherical_in(2, x) - 4/x * spherical_in(3, x))
@@ -332,12 +332,12 @@ def spherical_kn(n, z, derivative=False):
     >>> spherical_kn(0, 3+5j)
     (0.012985785614001561+0.003354691603137546j)
     >>> type(spherical_kn(0, 3+5j))
-    <class 'rsnumpy.complex128'>
+    <class 'rsarray.complex128'>
 
     We can verify the relation for the derivative from the Notes
     for :math:`n=3` in the interval :math:`[1, 2]`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> x = np.arange(1.0, 2.0, 0.01)
     >>> np.allclose(spherical_kn(3, x, True),
     ...             - 4/x * spherical_kn(3, x) - spherical_kn(2, x))

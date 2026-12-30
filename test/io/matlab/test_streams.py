@@ -14,9 +14,9 @@ from io import BytesIO
 from tempfile import mkstemp
 from contextlib import contextmanager
 
-import rsnumpy as np
+import rsarray as np
 
-from rsnumpy.testing import assert_, assert_equal
+from rsarray.testing import assert_, assert_equal
 from pytest import raises as assert_raises
 import pytest
 

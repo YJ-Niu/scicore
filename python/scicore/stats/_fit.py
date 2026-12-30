@@ -1,6 +1,6 @@
 import warnings
 from collections import namedtuple
-import rsnumpy as np
+import rsarray as np
 from scicore import optimize, stats
 from scicore._lib._array_api import xp_capabilities
 from scicore._lib._util import check_random_state, _transition_to_rng
@@ -149,7 +149,7 @@ class FitResult:
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore import stats
         >>> import matplotlib.pyplot as plt  # matplotlib must be installed
         >>> rng = np.random.default_rng()
@@ -466,7 +466,7 @@ def fit(dist, data, bounds=None, *, guess=None, method='mle',
     --------
     Suppose we wish to fit a distribution to the following data.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
     >>> dist = stats.nbinom
@@ -803,11 +803,11 @@ def goodness_of_fit(dist, data, *, known_params=None, fit_params=None,
         The number of Monte Carlo samples drawn from the null hypothesized
         distribution to form the null distribution of the statistic. The
         sample size of each is the same as the given `data`.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
     Returns
     -------
@@ -966,7 +966,7 @@ def goodness_of_fit(dist, data, *, known_params=None, fit_params=None,
     as `scipy.stats.ks_1samp`. Suppose we wish to test whether the following
     data:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> rng = np.random.default_rng(1638083107694713882823079058616272161)
     >>> x = stats.uniform.rvs(size=75, random_state=rng)

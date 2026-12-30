@@ -14,7 +14,7 @@ from itertools import product
 from types import GenericAlias
 from typing import cast, get_args, Literal
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
 from scicore.fft import fftshift

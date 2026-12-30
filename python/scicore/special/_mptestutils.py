@@ -3,8 +3,8 @@ import sys
 import time
 from itertools import zip_longest
 
-import rsnumpy as np
-from rsnumpy.testing import assert_
+import rsarray as np
+from rsarray.testing import assert_
 import pytest
 
 from scicore.special._testutils import assert_func_equal

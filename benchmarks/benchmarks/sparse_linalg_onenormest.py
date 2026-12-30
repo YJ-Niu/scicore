@@ -1,6 +1,6 @@
 """Compare the speed of exact one-norm calculation vs. its estimation.
 """
-import rsnumpy as np
+import rsarray as np
 
 from .common import Benchmark, safe_import
 

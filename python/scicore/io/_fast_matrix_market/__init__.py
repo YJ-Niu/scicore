@@ -14,7 +14,7 @@ import os
 
 from warnings import warn
 
-import rsnumpy as np
+import rsarray as np
 from scicore.sparse import coo_array, issparse, coo_matrix
 from scicore.io import _mmio
 from scicore._lib.deprecation import _NoValue
@@ -43,7 +43,7 @@ _field_to_dtype = {
     "pattern": "float64",
 }
 
-# Reverse mapping: infer the Matrix Market field from an rsnumpy dtype string
+# Reverse mapping: infer the Matrix Market field from an rsarray dtype string
 # when the caller does not specify one explicitly.
 _dtype_to_field = {
     "float64": "real",
@@ -463,7 +463,7 @@ def mmwrite(target, a, comment=None, field=None, precision=None, symmetry="AUTO"
     Examples
     --------
     >>> from io import BytesIO
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import coo_array
     >>> from scicore.io import mmwrite
 
@@ -572,7 +572,7 @@ def mmwrite(target, a, comment=None, field=None, precision=None, symmetry="AUTO"
                                precision=precision, symmetry=symmetry)
 
     if isinstance(a, np.ndarray):
-        # Write dense rsnumpy arrays
+        # Write dense rsarray arrays
         a = _apply_field(a, field, no_pattern=True)
         wfield = _resolve_field(field, a)
         _fmm_core.write_body_array(cursor, wfield, a.shape, a.flatten().tolist())

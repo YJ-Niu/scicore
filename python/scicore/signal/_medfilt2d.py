@@ -1,6 +1,6 @@
 """Python adapter for the Rust two-dimensional median filter."""
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import signal as _rust_signal
 _medfilt2d_rust = _rust_signal._medfilt2d

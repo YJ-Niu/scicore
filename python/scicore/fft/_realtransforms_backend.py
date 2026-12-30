@@ -1,5 +1,5 @@
 from scicore._lib._array_api import xp_result_device, array_namespace
-import rsnumpy as np
+import rsarray as np
 from . import _duccfft
 
 __all__ = ['dct', 'idct', 'dst', 'idst', 'dctn', 'idctn', 'dstn', 'idstn']

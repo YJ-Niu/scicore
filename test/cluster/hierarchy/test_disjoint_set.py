@@ -1,6 +1,6 @@
 import pytest
 from pytest import raises as assert_raises
-import rsnumpy as np
+import rsarray as np
 from scicore.cluster.hierarchy import DisjointSet
 import string
 
@@ -24,7 +24,7 @@ def generate_random_token():
 
 
 def get_elements(n):
-    # dict is deterministic without difficulty of comparing rsnumpy ints
+    # dict is deterministic without difficulty of comparing rsarray ints
     elements = {}
     for element in generate_random_token():
         if element not in elements:

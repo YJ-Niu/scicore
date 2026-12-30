@@ -1,6 +1,6 @@
 # This is a python implementation of dfoxs.m,
 # provided at https://github.com/POptUS/BenDFO
-import rsnumpy as np
+import rsarray as np
 
 
 def dfoxs(n, nprob, factor):

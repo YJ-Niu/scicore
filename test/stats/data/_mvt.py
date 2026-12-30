@@ -1,5 +1,5 @@
 import math
-import rsnumpy as np
+import rsarray as np
 from scicore import special
 from scicore.stats._qmc import primes_from_2_to
 

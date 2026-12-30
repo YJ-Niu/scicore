@@ -6,7 +6,7 @@ Build a npz containing all data files in the directory.
 """
 
 import os
-import rsnumpy as np
+import rsarray as np
 import argparse
 from stat import ST_MTIME
 

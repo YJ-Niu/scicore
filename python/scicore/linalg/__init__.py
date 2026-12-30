@@ -16,11 +16,11 @@ Linear algebra (:mod:`scipy.linalg`)
 
 Linear algebra functions.
 
-.. eventually, we should replace the rsnumpy.linalg HTML link with just `rsnumpy.linalg`
+.. eventually, we should replace the rsarray.linalg HTML link with just `rsarray.linalg`
 
 .. seealso::
 
-   `rsnumpy.linalg <https://www.numpy.org/devdocs/reference/routines.linalg.html>`__
+   `rsarray.linalg <https://www.numpy.org/devdocs/reference/routines.linalg.html>`__
    for more linear algebra functions. Note that identically named
    functions from `scipy.linalg` may offer more or slightly differing
    functionality.

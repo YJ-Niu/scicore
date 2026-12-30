@@ -5,9 +5,9 @@ from os.path import join as pjoin
 
 from io import StringIO
 
-import rsnumpy as np
+import rsarray as np
 
-from rsnumpy.testing import (assert_array_almost_equal,
+from rsarray.testing import (assert_array_almost_equal,
                            assert_array_equal, assert_equal, assert_)
 from pytest import raises as assert_raises
 

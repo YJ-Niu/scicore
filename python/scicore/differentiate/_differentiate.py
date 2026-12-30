@@ -1,5 +1,5 @@
 import warnings
-import rsnumpy as np
+import rsarray as np
 import scicore._lib._elementwise_iterative_method as eim
 from scicore._lib._util import _RichResult
 from scicore._lib._array_api import (xp_result_device, array_namespace,
@@ -250,7 +250,7 @@ def derivative(f, x, n=1, *, args=(), kwargs=None, tolerances=None, maxiter=10,
     --------
     Evaluate the derivative of ``np.exp`` at several points ``x``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.differentiate import derivative
     >>> f = np.exp
     >>> df = np.exp  # true derivative
@@ -396,7 +396,7 @@ def derivative(f, x, n=1, *, args=(), kwargs=None, tolerances=None, maxiter=10,
         # function of the outer first-derivative computation.  `_f` is bound
         # eagerly to avoid a late-binding recursion into this wrapper.
         def _nderivative(xx, *a, _f=f, **kw):
-            # rsnumpy breaks elementwise arithmetic on 0-d arrays (e.g. x**3 on
+            # rsarray breaks elementwise arithmetic on 0-d arrays (e.g. x**3 on
             # a 0-d array returns (1,)); promote scalar abscissae to (1,) for
             # the nested call and restore the scalar result afterwards.
             scalar_in = np.shape(xx) == ()
@@ -506,7 +506,7 @@ def derivative(f, x, n=1, *, args=(), kwargs=None, tolerances=None, maxiter=10,
         d = c**0.5  # square root of step reduction factor (one-sided stencil)
         # Note - no need to be careful about dtypes until we allocate `x_eval`
 
-        # rsnumpy's concat/flip reject a negative axis; h and friends are
+        # rsarray's concat/flip reject a negative axis; h and friends are
         # always 2-D here (n_elements, 1), so use the positive equivalent.
         if work.nit == 0:
             hc = h / c**xp.arange(n, dtype=work.dtype, device=xp_device(work.x))
@@ -523,7 +523,7 @@ def derivative(f, x, n=1, *, args=(), kwargs=None, tolerances=None, maxiter=10,
         x_eval = xp.zeros((work.hdir.shape[0], n_new), dtype=work.dtype,
                           device=xp_device(work.x))
         il, ic, ir = work.il, work.ic, work.ir
-        # rsnumpy cannot build `x[mask][:, None]` when the mask selects no
+        # rsarray cannot build `x[mask][:, None]` when the mask selects no
         # rows; skip empty masks (there are simply no rows to fill).
         if xp.any(ir):
             x_eval = xpx.at(x_eval)[ir].set(work.x[ir][:, xp.newaxis] + hr[ir])
@@ -564,7 +564,7 @@ def derivative(f, x, n=1, *, args=(), kwargs=None, tolerances=None, maxiter=10,
         # Central difference
         # `work_fc` is *all* the points at which the function has been evaluated
         # `fc` is the points we're using *this iteration* to produce the estimate
-        # rsnumpy's concat rejects a negative axis; all inputs here are 2-D
+        # rsarray's concat rejects a negative axis; all inputs here are 2-D
         # (n_elements, k), so the last axis is axis 1.
         work_fc = (f[ic][:, :n_new], work.fs[ic], f[ic][:, -n_new:])
         work_fc = xp.concat(work_fc, axis=1)
@@ -583,7 +583,7 @@ def derivative(f, x, n=1, *, args=(), kwargs=None, tolerances=None, maxiter=10,
 
         work.fs = xp.zeros((ic.shape[0], work.fs.shape[-1] + 2*n_new),
                            dtype=work.dtype, device=xp_device(work.x))
-        # rsnumpy crashes on empty boolean masks; skip empty selections
+        # rsarray crashes on empty boolean masks; skip empty selections
         # (there are simply no rows to fill).
         if xp.any(ic):
             work.fs = xpx.at(work.fs)[ic].set(work_fc)
@@ -593,7 +593,7 @@ def derivative(f, x, n=1, *, args=(), kwargs=None, tolerances=None, maxiter=10,
         wc, wo = _derivative_weights(work, n, xp)
 
         def _per_element(est):
-            # rsnumpy broadcasts (k,1)/(k,) to (k,k); squeeze the estimate to
+            # rsarray broadcasts (k,1)/(k,) to (k,k); squeeze the estimate to
             # the per-element (k,) shape that work.df expects.
             return est[:, 0] if est.ndim > 1 else est
 
@@ -624,7 +624,7 @@ def derivative(f, x, n=1, *, args=(), kwargs=None, tolerances=None, maxiter=10,
 
         # Nothing can terminate before the first iteration (df and error are
         # all NaN); the early return is exactly the NumPy result and avoids
-        # rsnumpy's unreliable scalar-vs-array NaN comparison.
+        # rsarray's unreliable scalar-vs-array NaN comparison.
         if work.nit == 0:
             return stop
 
@@ -935,7 +935,7 @@ def jacobian(f, x, *, tolerances=None, maxiter=10, order=8, initial_step=0.5,
     to evaluate the Jacobian (AKA the gradient because the function returns a scalar)
     at ``[0.5, 0.5, 0.5]``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.differentiate import jacobian
     >>> from scicore.optimize import rosen, rosen_der
     >>> m = 3
@@ -1002,7 +1002,7 @@ def jacobian(f, x, *, tolerances=None, maxiter=10, order=8, initial_step=0.5,
         if x.ndim != x0.ndim:
             xph = xp.expand_dims(xph, axis=-1)
         xph = xp_copy(xp.broadcast_to(xph, new_shape), xp=xp)
-        # rsnumpy's fancy-indexed setitem (at()[i, i].set(x)) fails with a
+        # rsarray's fancy-indexed setitem (at()[i, i].set(x)) fails with a
         # broadcast error; set the diagonal element-wise instead.
         for k in range(m):
             xph[k, k] = x[k]
@@ -1145,7 +1145,7 @@ def hessian(f, x, *, tolerances=None, maxiter=10,
     array of shape ``(m, ...)`` and return an array of shape ``...``. Suppose we
     wish to evaluate the Hessian at ``[0.5, 0.5, 0.5]``.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.differentiate import hessian
     >>> from scicore.optimize import rosen, rosen_hess
     >>> m = 3

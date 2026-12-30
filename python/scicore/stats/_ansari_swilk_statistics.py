@@ -7,7 +7,7 @@ This is a stub: real implementations should be ported to Rust under
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['ansari_swilk_statistic', 'gscale']
 

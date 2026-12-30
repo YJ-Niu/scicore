@@ -8,13 +8,13 @@ This is a stub: real ARPACK bindings should be ported to Rust under
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = []
 
 
 def _stub(*args, **kwargs):
-    raise NotImplementedError("_arpacklib not yet ported to Rust/rsnumpy")
+    raise NotImplementedError("_arpacklib not yet ported to Rust/rsarray")
 
 
 # ARPACK wrapper function names used by arpack.py

@@ -4,10 +4,10 @@ import os
 import pickle
 from copy import deepcopy
 
-import rsnumpy as np
-from rsnumpy import inf
+import rsarray as np
+from rsarray import inf
 import pytest
-from rsnumpy.testing import assert_allclose, assert_equal
+from rsarray.testing import assert_allclose, assert_equal
 from hypothesis import strategies, given
 import hypothesis.extra.numpy as npst
 
@@ -2478,8 +2478,8 @@ class TestReprs:
     def test_executable(self, dist):
         # Test that reprs actually evaluate to proper distribution
         # provided relevant imports are made.
-        from rsnumpy import array  # noqa: F401
-        from rsnumpy import float32  # noqa: F401
+        from rsarray import array  # noqa: F401
+        from rsarray import float32  # noqa: F401
         from scicore.stats import abs, exp, log, order_statistic, truncate # noqa: F401
         from scicore.stats import Mixture, Normal # noqa: F401
         from scicore.stats._new_distributions import Uniform # noqa: F401

@@ -4,15 +4,15 @@ Replaces ``_solve_toeplitz.pyx``.  That module was a single fused-type Cython
 function doing no floating point beyond plain arithmetic, so there is nothing
 here that benefits from Rust: the recursion is inherently sequential
 (``O(n^2)`` scalar updates with a dependency on the previous iteration) and a
-loop in Python straight off rsnumpy scalars is both faithful to the reference
+loop in Python straight off rsarray scalars is both faithful to the reference
 implementation and simpler than marshalling the workspace vectors back and
 forth across FFI.
 
 The algorithm is adapted from ``toeplitz.f90`` by Alan Miller (public domain).
 """
 
-import rsnumpy as np
-from rsnumpy.linalg import LinAlgError
+import rsarray as np
+from rsarray.linalg import LinAlgError
 
 __all__ = ['levinson']
 

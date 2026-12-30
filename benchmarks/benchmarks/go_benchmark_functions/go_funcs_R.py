@@ -1,4 +1,4 @@
-from rsnumpy import abs, sum, sin, cos, asarray, arange, pi, exp, log, sqrt
+from rsarray import abs, sum, sin, cos, asarray, arange, pi, exp, log, sqrt
 from scipy.optimize import rosen
 from .go_benchmark import Benchmark
 

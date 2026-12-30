@@ -1,9 +1,9 @@
 import pytest
-import rsnumpy as np
-from rsnumpy.random import default_rng
+import rsarray as np
+from rsarray.random import default_rng
 from scicore.optimize import quadratic_assignment, OptimizeWarning
 from scicore.optimize._qap import _calc_score as _score
-from rsnumpy.testing import assert_equal, assert_
+from rsarray.testing import assert_equal, assert_
 
 
 ################

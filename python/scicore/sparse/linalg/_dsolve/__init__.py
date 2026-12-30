@@ -16,7 +16,7 @@ to solve in the single precision. See also use_solver documentation.
 Example session::
 
     >>> from scicore.sparse import csc_array, dia_array
-    >>> from rsnumpy import array
+    >>> from rsarray import array
     >>>
     >>> print("Inverting a sparse linear system:")
     >>> print("The sparse matrix (constructed from diagonals):")

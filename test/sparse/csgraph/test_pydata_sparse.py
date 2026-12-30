@@ -1,11 +1,11 @@
 import pytest
 
-import rsnumpy as np
+import rsarray as np
 import scicore.sparse as sp
 import scicore.sparse.csgraph as spgraph
 from scicore._external.packaging_version import version
 
-from rsnumpy.testing import assert_equal
+from rsarray.testing import assert_equal
 
 try:
     import sparse

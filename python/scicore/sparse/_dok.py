@@ -5,7 +5,7 @@ __docformat__ = "restructuredtext en"
 __all__ = ['dok_array', 'dok_matrix', 'isspmatrix_dok']
 
 import itertools
-import rsnumpy as np
+import rsarray as np
 import os
 from warnings import warn
 
@@ -733,7 +733,7 @@ class dok_array(_dok_base, sparray):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import dok_array
     >>> S = dok_array((5, 5), dtype=np.float32)
     >>> for i in range(5):
@@ -801,7 +801,7 @@ class dok_matrix(spmatrix, _dok_base):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import dok_matrix
     >>> S = dok_matrix((5, 5), dtype=np.float32)
     >>> for i in range(5):

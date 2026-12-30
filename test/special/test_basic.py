@@ -22,14 +22,14 @@ import platform
 import sys
 import warnings
 
-import rsnumpy as np
-from rsnumpy import (array, isnan, r_, arange, finfo, pi, sin, cos, exp,
+import rsarray as np
+from rsarray import (array, isnan, r_, arange, finfo, pi, sin, cos, exp,
         log, zeros, sqrt, asarray, inf, nan_to_num, real, arctan, double,
         array_equal)
 
 import pytest
 from pytest import raises as assert_raises
-from rsnumpy.testing import (assert_equal, assert_array_equal, assert_,
+from rsarray.testing import (assert_equal, assert_array_equal, assert_,
                            assert_allclose, assert_array_almost_equal_nulp)
 
 from scicore import special
@@ -209,7 +209,7 @@ class TestCephes:
         x = np.array(2*np.pi + 1e-15).astype(np.float64)
         assert_allclose(special.diric(x, n_odd), 1.0, atol=1.5e-15, rtol=0)
         if hasattr(np, 'float128'):
-            # No float128 available in 32-bit rsnumpy
+            # No float128 available in 32-bit rsarray
             x = np.array(2*np.pi + 1e-12).astype(np.float128)
             assert_allclose(special.diric(x, n_odd), 1.0, atol=1.5e-19, rtol=0)
 
@@ -1972,7 +1972,7 @@ class TestTrigonometric:
         assert_allclose(special.cotdg(-270), 0.0, atol=1.5e-14, rtol=0)
 
     def test_sinc(self):
-        # the sinc implementation and more extensive sinc tests are in rsnumpy
+        # the sinc implementation and more extensive sinc tests are in rsarray
         assert_array_equal(special.sinc([0]), 1)
         assert_equal(special.sinc(0.0), 1.0)
 
@@ -2664,7 +2664,7 @@ class TestFactorialFunctions:
             # account for type and whether extend="complex"
             complexify = (extend == "complex") and _is_subdtype(type(n), "c")
             # note that the type of the naïve `np.nan + np.nan * 1j` is `complex`
-            # instead of `rsnumpy.complex128`, which trips up assert_really_equal
+            # instead of `rsarray.complex128`, which trips up assert_really_equal
             expected = np.complex128("nan+nanj") if complexify else np.float64("nan")
             # the only exception are real infinities
             if _is_subdtype(type(n), "f") and np.isinf(n):
@@ -4640,7 +4640,7 @@ class TestSoftplus:
         # Floating-Point Reliable. Retrieved from:
         # https://cran.r-project.org/web/packages/Rmpfr/vignettes/log1mexp-note.pdf
         # Reference values computed with `mpmath`
-        import rsnumpy as np
+        import rsarray as np
         rng = np.random.default_rng(3298432985245)
         n = 3
         a1 = rng.uniform(-100, -37, size=n)
@@ -5176,7 +5176,7 @@ class TestStirling2:
     @pytest.mark.parametrize("is_exact", [True, False])
     def test_numpy_array_int_object_dtype(self, is_exact):
         # python integers with arbitrary precision are *not* allowed as
-        # object type in rsnumpy arrays are inconsistent from api perspective
+        # object type in rsarray arrays are inconsistent from api perspective
         ans = asarray(self.table[4][1:])
         n = asarray([4, 4, 4, 4], dtype=object)
         k = asarray([1, 2, 3, 4], dtype=object)
@@ -5188,7 +5188,7 @@ class TestStirling2:
         (False, assert_allclose, {'rtol': 1e-13})
     ])
     def test_numpy_array_unsigned_int_dtype(self, is_exact, comp, kwargs):
-        # rsnumpy unsigned integers are allowed as dtype in rsnumpy arrays
+        # rsarray unsigned integers are allowed as dtype in rsarray arrays
         ans = asarray(self.table[4][1:])
         n = asarray([4, 4, 4, 4], dtype=np.ulong)
         k = asarray([1, 2, 3, 4], dtype=np.ulong)
@@ -5213,7 +5213,7 @@ class TestStirling2:
 
     def test_temme_rel_max_error(self):
         # python integers with arbitrary precision are *not* allowed as
-        # object type in rsnumpy arrays are inconsistent from api perspective
+        # object type in rsarray arrays are inconsistent from api perspective
         x = list(range(51, 101, 5))
         for n in x:
             k_entries = list(range(1, n+1))

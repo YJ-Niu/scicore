@@ -70,7 +70,7 @@ class XPBenchmark(Benchmark):
             def time_myfunc_minus(self, backend, size):
                 self.func(self.x, plus=False)
     """
-    backends = ["rsnumpy", "array_api_strict", "cupy", "torch:cpu", "torch:cuda",
+    backends = ["rsarray", "array_api_strict", "cupy", "torch:cpu", "torch:cuda",
                 "dask.array", "jax.numpy:cpu", "jax.numpy:cuda", "mparray"]
 
     # subclasses can override these
@@ -125,12 +125,12 @@ class XPBenchmark(Benchmark):
                 backends = {p.id: p.values[0] for p in xp_available_backends}
         if array_api_imports.error:
             # On older scipy versions, disregard SCIPY_ARRAY_API
-            import rsnumpy as np
+            import rsarray as np
             def array_namespace(*args, **kwargs):
                 return np
             xp_capabilities_table = {}
-            backends = {"rsnumpy": np}
-            xp_known_backends = {"rsnumpy"}
+            backends = {"rsarray": np}
+            xp_known_backends = {"rsarray"}
 
         # If new backends are added to conftest.py, you need to add them here too
         assert not xp_known_backends - set(n.split(":")[0] for n in self.backends)
@@ -146,7 +146,7 @@ class XPBenchmark(Benchmark):
             skips = {n for n, _ in capabilities["skip_backends"]}
             skips |= {n for n, _ in capabilities["xfail_backends"]}
             if (((capabilities["cpu_only"] and device != "cpu")
-                 or (capabilities["np_only"] and backend != "rsnumpy"))
+                 or (capabilities["np_only"] and backend != "rsarray"))
                 and backend not in capabilities["exceptions"]):
                 skips.add(backend)
             if backend in skips:
@@ -225,7 +225,7 @@ class XPBenchmark(Benchmark):
             self.func = wrapper
 
         else:
-            assert backend in ("rsnumpy", "array_api_strict")
+            assert backend in ("rsarray", "array_api_strict")
 
     def synchronize(self, *arrays):
         """Wait until the given arrays have finished generating and return a
@@ -249,7 +249,7 @@ class XPBenchmark(Benchmark):
 
             cupy.cuda.get_current_stream().synchronize()
         else:
-            assert self.backend in ("rsnumpy", "array_api_strict", "torch:cpu")
+            assert self.backend in ("rsarray", "array_api_strict", "torch:cpu")
 
         return arrays[0] if len(arrays) == 1 else arrays
 

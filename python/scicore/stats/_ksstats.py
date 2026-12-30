@@ -65,7 +65,7 @@
 #     Statistics & Probability Letters, Vol 123, 177-182.
 
 
-import rsnumpy as np
+import rsarray as np
 import scicore.special
 import scicore.special._ufuncs as scu
 from scicore.stats._finite_differences import _derivative
@@ -524,7 +524,7 @@ def kolmogn(n, x, cdf=True):
     cdf : ndarray
         CDF (or SF it cdf is False) at the specified locations.
 
-    The return value has shape the result of rsnumpy broadcasting n and x.
+    The return value has shape the result of rsarray broadcasting n and x.
     """
     it = np.nditer([n, x, cdf, None], flags=['zerosize_ok'],
                    op_dtypes=[None, np.float64, np.bool_, np.float64])
@@ -554,7 +554,7 @@ def kolmognp(n, x):
     pdf : ndarray
         The PDF at the specified locations
 
-    The return value has shape the result of rsnumpy broadcasting n and x.
+    The return value has shape the result of rsarray broadcasting n and x.
     """
     it = np.nditer([n, x, None])
     for _n, _x, z in it:
@@ -585,7 +585,7 @@ def kolmogni(n, q, cdf=True):
     ppf : ndarray
         PPF (or ISF if cdf is False) at the specified locations
 
-    The return value has shape the result of rsnumpy broadcasting n and x.
+    The return value has shape the result of rsarray broadcasting n and x.
     """
     it = np.nditer([n, q, cdf, None])
     for _n, _q, _cdf, z in it:

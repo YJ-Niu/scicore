@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 # list of numarray data types
 integer_types: list[str] = [

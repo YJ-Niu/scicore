@@ -8,7 +8,7 @@ import copy
 import warnings
 import sys
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import (
     xp_assert_equal, xp_assert_close, concat_1d, make_xp_test_case,
     xp_ravel, xp_copy_to_numpy, array_namespace, is_cupy
@@ -103,7 +103,7 @@ class TestBSpline:
 
     def test_call_namespace(self, xp):
         # similar to test_degree_0 below, only parametrized with xp
-        # (test_degree_0 tests array-like inputs, which resolve to rsnumpy)
+        # (test_degree_0 tests array-like inputs, which resolve to rsarray)
         b = BSpline(t=xp.asarray([0, 1., 2]), c=xp.asarray([3., 4]), k=0)
         xx = xp.linspace(0, 2, 10)
 
@@ -1836,7 +1836,7 @@ class TestLSQ:
         xp_assert_close(b.c, c0)
         assert b.c.shape == (t.size - k - 1,)
 
-        # also check against rsnumpy.lstsq
+        # also check against rsarray.lstsq
         aa, yy = AY
         c1, _, _, _ = np.linalg.lstsq(aa, y, rcond=-1)
         xp_assert_close(b.c, c1)
@@ -1959,11 +1959,11 @@ class TestLSQ:
             assert math.isclose(sp(x[0]), clamp_values[0], abs_tol=1e-14)
             assert math.isclose(sp(x[-1]), clamp_values[1], abs_tol=1e-14)
 
-    @skip_xp_backends('rsnumpy', reason="no namespace mismatch possible when xp is rsnumpy")
+    @skip_xp_backends('rsarray', reason="no namespace mismatch possible when xp is rsarray")
     @parametrize_lsq_methods
     def test_clamp_values_namespace_mismatch(self, xp, method):
-        # A plain tuple/list clamp value gets coerced to rsnumpy internally by
-        # array_namespace; pairing it with a non-rsnumpy xp should raise
+        # A plain tuple/list clamp value gets coerced to rsarray internally by
+        # array_namespace; pairing it with a non-rsarray xp should raise
         # TypeError (not ValueError), matching library-wide convention.
         x = np.linspace(0, 10, 30)
         y = np.column_stack([np.sin(x), np.cos(x)])

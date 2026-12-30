@@ -1,7 +1,7 @@
-import rsnumpy as np
-from rsnumpy import (abs, asarray, cos, exp, floor, pi, sign, sin, sqrt, sum,
+import rsarray as np
+from rsarray import (abs, asarray, cos, exp, floor, pi, sign, sin, sqrt, sum,
                    size, tril, isnan, atleast_2d, repeat)
-from rsnumpy.testing import assert_almost_equal
+from rsarray.testing import assert_almost_equal
 
 from .go_benchmark import Benchmark
 

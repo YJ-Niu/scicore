@@ -1,7 +1,7 @@
 """Tests for Part 1: sklearn-like wrappers with internal .pxd and int->blas_int."""
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 import scicore.linalg.cython_blas as cython_blas
 
 from ilp64_test_package._consumer import (

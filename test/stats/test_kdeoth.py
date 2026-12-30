@@ -1,6 +1,6 @@
 from scicore import stats, linalg, integrate
-import rsnumpy as np
-from rsnumpy.testing import (assert_almost_equal, assert_, assert_equal,
+import rsarray as np
+from rsarray.testing import (assert_almost_equal, assert_, assert_equal,
                            assert_array_almost_equal,
                            assert_array_almost_equal_nulp, assert_allclose)
 import pytest

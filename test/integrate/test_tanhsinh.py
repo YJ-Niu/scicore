@@ -2,8 +2,8 @@ import os
 import pytest
 import math
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 
 from scicore._external import array_api_extra as xpx
 import scicore._lib._elementwise_iterative_method as eim

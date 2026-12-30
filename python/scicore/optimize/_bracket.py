@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 import scicore._lib._elementwise_iterative_method as eim
 from scicore._lib._util import _RichResult
 from scicore._lib._array_api import array_namespace, xp_device, xp_ravel, xp_promote

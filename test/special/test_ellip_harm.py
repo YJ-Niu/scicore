@@ -4,12 +4,12 @@
 #
 import warnings
 
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_allclose, assert_
+import rsarray as np
+from rsarray.testing import assert_equal, assert_allclose, assert_
 from scicore.special._testutils import assert_func_equal
 from scicore.special import ellip_harm, ellip_harm_2, ellip_normal
 from scicore.integrate import IntegrationWarning
-from rsnumpy import sqrt, pi
+from rsarray import sqrt, pi
 
 
 def test_ellip_potential():

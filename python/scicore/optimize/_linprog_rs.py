@@ -17,8 +17,8 @@ References
 """
 # Author: Matt Haberland
 
-import rsnumpy as np
-from rsnumpy.linalg import LinAlgError
+import rsarray as np
+from rsarray.linalg import LinAlgError
 
 from scicore.linalg import solve
 from ._optimize import _check_unknown_options

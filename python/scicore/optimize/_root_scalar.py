@@ -6,7 +6,7 @@ Functions
 ---------
 - root : find a root of a scalar function.
 """
-import rsnumpy as np
+import rsarray as np
 
 from . import _zeros_py as optzeros
 from ._numdiff import approx_derivative

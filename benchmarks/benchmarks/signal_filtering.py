@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 import timeit
 from concurrent.futures import ThreadPoolExecutor, wait
 

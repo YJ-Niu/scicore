@@ -9,7 +9,7 @@ A Dual Annealing global optimization algorithm
 
 import math
 
-import rsnumpy as np
+import rsarray as np
 from scicore.optimize._optimize import OptimizeResult
 from scicore.optimize._minimize import minimize
 from scicore.optimize._constraints import Bounds
@@ -41,9 +41,9 @@ class VisitingDistribution:
         makes the algorithm jump to a more distant region.
         The value range is (1, 3]. Its value is fixed for the life of the
         object.
-    rng_gen : {`~rsnumpy.random.Generator`}
-        A `~rsnumpy.random.Generator` object for generating new locations.
-        (can be a `~rsnumpy.random.RandomState` object until SPEC007 transition
+    rng_gen : {`~rsarray.random.Generator`}
+        A `~rsarray.random.Generator` object for generating new locations.
+        (can be a `~rsarray.random.RandomState` object until SPEC007 transition
          is fully complete).
 
     """
@@ -84,7 +84,7 @@ class VisitingDistribution:
             # Changing all coordinates with a new visiting value
             visits = self.visit_fn(temperature, dim)
             upper_sample, lower_sample = self.rng_gen.uniform(size=2)
-            # rsnumpy has no boolean-mask assignment; use np.where instead.
+            # rsarray has no boolean-mask assignment; use np.where instead.
             visits = np.where(
                 visits > self.TAIL_LIMIT,
                 self.TAIL_LIMIT * upper_sample, visits)
@@ -236,10 +236,10 @@ class StrategyChain:
         Instance of `ObjectiveFunWrapper` class.
     minimizer_wrapper: LocalSearchWrapper
         Instance of `LocalSearchWrapper` class.
-    rand_gen : {None, int, `rsnumpy.random.Generator`,
-                `rsnumpy.random.RandomState`}, optional
+    rand_gen : {None, int, `rsarray.random.Generator`,
+                `rsarray.random.RandomState`}, optional
 
-        If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+        If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
         singleton is used.
         If `seed` is an int, a new ``RandomState`` instance is used,
         seeded with `seed`.
@@ -272,7 +272,7 @@ class StrategyChain:
         self.K = 100 * len(energy_state.current_location)
 
     def accept_reject(self, j, e, x_visit):
-        # rsnumpy Generator scalars are 0-d arrays (and float() on them is
+        # rsarray Generator scalars are 0-d arrays (and float() on them is
         # broken); extract Python scalars with .tolist().
         r = self._rand_gen.uniform().tolist()
         pqv_temp = 1.0 - ((1.0 - self.acceptance_param) *
@@ -280,7 +280,7 @@ class StrategyChain:
         if pqv_temp <= 0.:
             pqv = 0.
         else:
-            # plain math: rsnumpy scalar exp/log return (1,) arrays
+            # plain math: rsarray scalar exp/log return (1,) arrays
             pqv = math.exp(math.log(pqv_temp) / (
                 1. - self.acceptance_param))
 
@@ -390,7 +390,7 @@ class ObjectiveFunWrapper:
 
     def fun(self, x):
         self.nfev += 1
-        # rsnumpy scalar arithmetic on 0-d / (1,) arrays can return arrays;
+        # rsarray scalar arithmetic on 0-d / (1,) arrays can return arrays;
         # normalize to a Python float so downstream comparisons and
         # arithmetic stay in plain floats.
         val = np.asarray(self.func(x, *self.args))
@@ -529,11 +529,11 @@ def dual_annealing(func, bounds, args=(), maxiter=1000,
         algorithm is in the middle of a local search, this number will be
         exceeded, the algorithm will stop just after the local search is
         done. Default value is 1e7.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a `Generator`.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a `Generator`.
 
         Specify `rng` for repeatable minimizations. The random numbers
         generated only affect the visiting distribution function
@@ -643,7 +643,7 @@ def dual_annealing(func, bounds, args=(), maxiter=1000,
     The function involved is called Rastrigin
     (https://en.wikipedia.org/wiki/Rastrigin_function)
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.optimize import dual_annealing
     >>> func = lambda x: np.sum(x*x - 10*np.cos(2*np.pi*x)) + 10*np.size(x)
     >>> lw = [-5.12] * 10

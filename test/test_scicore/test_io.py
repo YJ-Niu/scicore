@@ -8,7 +8,7 @@ import os
 import tempfile
 
 import pytest
-import rsnumpy as np
+import rsarray as np
 
 import scicore.io as sio
 

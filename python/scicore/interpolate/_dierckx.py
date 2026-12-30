@@ -18,12 +18,12 @@ from __future__ import annotations
 
 import math
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['qr_reduce', 'fpback', 'data_matrix']
 
 # Dense reduced systems handed between qr_reduce and the matching fpback
-# call.  The packed banded storage cannot hold QR fill-in, and rsnumpy
+# call.  The packed banded storage cannot hold QR fill-in, and rsarray
 # 2-D in-place setitem is unreliable, so the reduced state is carried in
 # this LIFO (call sequence is strictly qr_reduce / fpback alternating).
 _PENDING = []
@@ -146,7 +146,7 @@ def qr_reduce(A, offset, nc, B):
                 Bd[j + ii][cc] -= 2.0 * v[ii] * d
 
     # Hand the reduced system to the matching fpback call (no write-back
-    # into the packed array: rsnumpy 2-D setitem is unreliable and the
+    # into the packed array: rsarray 2-D setitem is unreliable and the
     # callers consume only fpback's returned solution).
     _PENDING.append((Ad, Bd))
 

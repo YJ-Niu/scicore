@@ -1,7 +1,7 @@
 import os
-import rsnumpy as np
+import rsarray as np
 
-from rsnumpy.testing import assert_array_almost_equal, assert_allclose
+from rsarray.testing import assert_array_almost_equal, assert_allclose
 import pytest
 from pytest import raises as assert_raises
 

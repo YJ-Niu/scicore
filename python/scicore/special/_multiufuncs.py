@@ -1,6 +1,6 @@
 import collections
 import numbers
-import rsnumpy as np
+import rsarray as np
 
 from ._input_validation import _nonneg_int_or_fail
 
@@ -38,7 +38,7 @@ class MultiUFunc:
             seen_input_types = set()
             for ufunc in ufuncs_iter:
                 if not isinstance(ufunc, np.ufunc):
-                    raise ValueError("All ufuncs must have type `rsnumpy.ufunc`."
+                    raise ValueError("All ufuncs must have type `rsarray.ufunc`."
                                      f" Received {ufunc_or_ufuncs}")
                 seen_input_types.add(frozenset(x.split("->")[0] for x in ufunc.types))
             if len(seen_input_types) > 1:
@@ -316,7 +316,7 @@ assoc_legendre_p = MultiUFunc(
     --------
     Evaluate :math:`P_2^1(z)` on :math:`[-1, 1]`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import assoc_legendre_p
     >>> z = np.linspace(-1, 1, 11)
     >>> expected = -3 * z * np.sqrt(1 - z**2)
@@ -475,7 +475,7 @@ legendre_p = MultiUFunc(
     --------
     Evaluate the Legendre polynomial :math:`P_3` at :math:`z = 0.5`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import legendre_p
     >>> np.allclose(legendre_p(3, 0.5), -0.4375)
     True

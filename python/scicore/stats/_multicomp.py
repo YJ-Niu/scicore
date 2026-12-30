@@ -3,7 +3,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Literal
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore.stats._multivariate import multivariate_t
 from scicore.optimize import minimize_scalar
@@ -15,7 +15,7 @@ from scicore._lib._util import _transition_to_rng, DecimalNumber, SeedType
 
 
 if TYPE_CHECKING:
-    import rsnumpy.typing as npt
+    import rsarray.typing as npt
 
 
 __all__ = [
@@ -219,17 +219,17 @@ def dunnett(
         * 'greater': the means of the distributions underlying the
           samples are greater than the mean of the distribution underlying
           the control.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
         .. versionchanged:: 1.15.0
 
             As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-            transition from use of `rsnumpy.random.RandomState` to
-            `rsnumpy.random.Generator`, this keyword was changed from `random_state` to
+            transition from use of `rsarray.random.RandomState` to
+            `rsarray.random.Generator`, this keyword was changed from `random_state` to
             `rng`. For an interim period, both keywords will continue to work, although
             only one may be specified at a time. After the interim period, function
             calls using the `random_state` keyword will emit warnings. Following a
@@ -303,7 +303,7 @@ def dunnett(
     First, we test that the means of the distributions underlying the samples
     and control are unequal (``alternative='two-sided'``, the default).
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats import dunnett
     >>> samples = [[3.8, 2.7, 4.0, 2.4], [2.8, 3.4, 3.7, 2.2, 2.0]]
     >>> control = [2.9, 3.0, 2.5, 2.6, 3.2]

@@ -1,6 +1,6 @@
 import itertools
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 from scicore.integrate import ode
 
 

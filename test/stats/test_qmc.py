@@ -5,8 +5,8 @@ from itertools import combinations, product
 import pytest
 
 from scicore._lib._testutils import IS_WASM
-import rsnumpy as np
-from rsnumpy.testing import (assert_allclose, assert_equal, assert_array_equal,
+import rsarray as np
+from rsarray.testing import (assert_allclose, assert_equal, assert_array_equal,
     assert_array_less)
 
 from scicore.spatial import distance

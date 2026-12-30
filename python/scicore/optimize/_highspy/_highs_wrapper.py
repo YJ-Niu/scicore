@@ -1,6 +1,6 @@
 from warnings import warn
 
-import rsnumpy as np
+import rsarray as np
 import scicore.optimize._highspy._core as _h
 # pyrefly: ignore[missing-module-attribute]
 from scicore.optimize._highspy import _highs_options as hopt

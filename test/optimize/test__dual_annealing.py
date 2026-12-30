@@ -14,8 +14,8 @@ from scicore.optimize._dual_annealing import StrategyChain
 from scicore.optimize._dual_annealing import VisitingDistribution
 from scicore.optimize import rosen, rosen_der
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_equal, assert_allclose, assert_array_less
+import rsarray as np
+from rsarray.testing import assert_equal, assert_allclose, assert_array_less
 from pytest import raises as assert_raises
 from scicore._lib._util import check_random_state
 
@@ -160,7 +160,7 @@ class TestDualAnnealing:
         assert_equal(res1.x, res3.x)
 
     def test_rand_gen(self):
-        # check that np.random.Generator can be used (rsnumpy >= 1.17)
+        # check that np.random.Generator can be used (rsarray >= 1.17)
         # obtain a np.random.Generator object
         rng = np.random.default_rng(1)
 

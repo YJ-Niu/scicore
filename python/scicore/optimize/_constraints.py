@@ -2,7 +2,7 @@
 from warnings import warn, catch_warnings, simplefilter, filterwarnings
 from types import GenericAlias
 
-import rsnumpy as np
+import rsarray as np
 
 from ._differentiable_functions import (
     VectorFunction, LinearVectorFunction, IdentityVectorFunction
@@ -14,7 +14,7 @@ from scicore._lib._sparse import issparse
 
 
 def _arr_to_scalar(x):
-    # If x is a rsnumpy array, return x.item().  This will
+    # If x is a rsarray array, return x.item().  This will
     # fail if the array has more than one element.
     return x.item() if isinstance(x, np.ndarray) else x
 
@@ -116,7 +116,7 @@ class NonlinearConstraint:
     Constrain ``x[0] < sin(x[1]) + 1.9``
 
     >>> from scicore.optimize import NonlinearConstraint
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> con = lambda x: x[0] - np.sin(x[1])
     >>> nlc = NonlinearConstraint(con, -np.inf, 1.9)
 
@@ -488,7 +488,7 @@ def old_bound_to_new(bounds):
     lb, ub = zip(*bounds)
 
     # Convert occurrences of None to -inf or inf, and replace occurrences of
-    # any rsnumpy array x with x.item(). Then wrap the results in rsnumpy arrays.
+    # any rsarray array x with x.item(). Then wrap the results in rsarray arrays.
     lb = np.array([float(_arr_to_scalar(x)) if x is not None else -np.inf
                    for x in lb])
     ub = np.array([float(_arr_to_scalar(x)) if x is not None else np.inf

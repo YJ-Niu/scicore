@@ -2,7 +2,7 @@ from scicore._lib._array_api import (
     array_namespace, is_numpy, xp_unsupported_param_msg, is_complex, xp_float_to_complex
 )
 from . import _duccfft
-import rsnumpy as np
+import rsarray as np
 
 
 def _validate_fft_args(workers, plan, norm):

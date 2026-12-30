@@ -1,9 +1,9 @@
 import pytest
 from pytest import raises as assert_raises
 
-import rsnumpy as np
+import rsarray as np
 from scicore.linalg import lu, lu_factor, lu_solve, get_lapack_funcs, solve
-from rsnumpy.testing import assert_allclose, assert_array_equal, assert_equal
+from rsarray.testing import assert_allclose, assert_array_equal, assert_equal
 from scicore._lib._util import HAS_ILP64
 
 

@@ -4,7 +4,7 @@ scicore-Rust vs scicore-pure-Python vs scipy, on realistic workloads.
 import statistics
 import time
 
-import rsnumpy as np
+import rsarray as np
 import numpy as npr
 import scipy.ndimage as sni
 import scicore.ndimage as snd

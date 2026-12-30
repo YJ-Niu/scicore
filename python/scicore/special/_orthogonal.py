@@ -75,8 +75,8 @@ References
 # Updated Sep. 2003 (fixed bugs --- tested to be accurate)
 
 # SciPy imports.
-import rsnumpy as np
-from rsnumpy import (exp, inf, pi, sqrt, floor, sin, cos, around,
+import rsarray as np
+from rsarray import (exp, inf, pi, sqrt, floor, sin, cos, around,
                    hstack, arccos, arange)
 
 # Local imports.
@@ -399,7 +399,7 @@ def jacobi(n, alpha, beta, monic=False):
     This can be verified, for example, for :math:`\alpha = \beta = 2`
     and :math:`n = 1` over the interval :math:`[-1, 1]`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import jacobi
     >>> x = np.arange(-1.0, 1.0, 0.01)
     >>> np.allclose(jacobi(0, 2, 2)(x),
@@ -554,7 +554,7 @@ def roots_sh_jacobi(n, p1, q1, mu=False):
     In general, Gauss-Chebyshev quadrature will only yield an approximate value of the
     integral. Consider the integral from 0 to 1 of :math:`\cos(x)(1-x)^{p-q}x^{q-1}`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> weights @ np.cos(roots)
     np.float64(1.1421634723142564)
     >>> from scicore.integrate import quad
@@ -628,7 +628,7 @@ def sh_jacobi(n, p, q, monic=False):
     Evaluate the shifted Jacobi polynomial :math:`G_3^{(2, 1)}` at
     :math:`x = 0.5`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import binom, jacobi, sh_jacobi
     >>> np.isclose(sh_jacobi(3, 2, 1)(0.5), -3/280)
     True
@@ -772,14 +772,14 @@ def roots_genlaguerre(n, alpha, mu=False):
     value of the integral. Consider the integral from 0 to :math:`\infty`
     of :math:`\cos(x)x^{1.5}\exp(-x)`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> weights @ np.cos(roots)
     np.float64(-0.20056731778593656)
 
     Because of the small number of nodes, this result is rather imprecise.
 
     >>> from scicore.integrate import quad
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> quad(lambda x: np.cos(x) * x**1.5 * np.exp(-x), 0, np.inf)
     (-0.2138889584997946, 1.480038372176226e-08)
 
@@ -879,7 +879,7 @@ def genlaguerre(n, alpha, monic=False):
     This can be verified, for example,  for :math:`n = \alpha = 3` over the
     interval :math:`[-1, 1]`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import binom, genlaguerre, hyp1f1
     >>> x = np.arange(-1.0, 1.0, 0.01)
     >>> np.allclose(genlaguerre(3, 3)(x), binom(6, 3) * hyp1f1(-3, 4, x))
@@ -951,7 +951,7 @@ def roots_laguerre(n, mu=False):
     See Also
     --------
     scipy.integrate.fixed_quad
-    rsnumpy.polynomial.laguerre.laggauss
+    rsarray.polynomial.laguerre.laggauss
 
     References
     ----------
@@ -1007,7 +1007,7 @@ def roots_laguerre(n, mu=False):
     integral. Consider the integral from 0 to :math:`\infty` of :math:`\cos(x)\exp(-x)`
     which evaluates to 1/2.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> weights @ np.cos(roots)
     np.float64(0.5005384852176379)
 
@@ -1061,7 +1061,7 @@ def laguerre(n, monic=False):
     :math:`L_n^{(\alpha)}`.
     Let's verify it on the interval :math:`[-1, 1]`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import genlaguerre
     >>> from scicore.special import laguerre
     >>> x = np.arange(-1.0, 1.0, 0.01)
@@ -1142,7 +1142,7 @@ def roots_hermite(n, mu=False):
     See Also
     --------
     scipy.integrate.fixed_quad
-    rsnumpy.polynomial.hermite.hermgauss
+    rsarray.polynomial.hermite.hermgauss
     roots_hermitenorm
 
     Notes
@@ -1228,7 +1228,7 @@ def roots_hermite(n, mu=False):
     the integral. Consider the integral from :math:`-\infty` to :math:`\infty` of
     :math:`\cos(x)\exp(-x^2)` which evaluates to :math:`\sqrt{\pi}\exp(-1/4)`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> weights @ np.cos(roots)
     np.float64(1.3803900759356564)
     >>> sqrt(pi) * exp(-0.25)
@@ -1674,7 +1674,7 @@ def hermite(n, monic=False):
     --------
     >>> from scicore import special
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> p_monic = special.hermite(3, monic=True)
     >>> p_monic
@@ -1741,7 +1741,7 @@ def roots_hermitenorm(n, mu=False):
     See Also
     --------
     scipy.integrate.fixed_quad
-    rsnumpy.polynomial.hermite_e.hermegauss
+    rsarray.polynomial.hermite_e.hermegauss
 
     Notes
     -----
@@ -1815,7 +1815,7 @@ def roots_hermitenorm(n, mu=False):
     the integral. Consider the integral from :math:`-\infty` to :math:`\infty` of
     :math:`\cos(x)\exp(-x^2/2)` which evaluates to :math:`\sqrt{2\pi}\exp(-1/2)`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> weights @ np.cos(roots)
     np.float64(1.520412469197972)
     >>> sqrt(2*pi) * exp(-0.5)
@@ -1886,7 +1886,7 @@ def hermitenorm(n, monic=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.special import hermitenorm
 
@@ -2034,7 +2034,7 @@ def roots_gegenbauer(n, alpha, mu=False):
     :math:`2^\alpha\sqrt{\pi}\Gamma(\alpha+1/2)J_\alpha(1)` where :math:`J_\alpha`
     is the Bessel function of first kind and order :math:`\alpha`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> weights @ np.cos(roots)
     np.float64(1.5395778712347201)
     >>> from scicore.special import jv
@@ -2118,7 +2118,7 @@ def gegenbauer(n, alpha, monic=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import special
     >>> import matplotlib.pyplot as plt
 
@@ -2195,7 +2195,7 @@ def roots_chebyt(n, mu=False):
     See Also
     --------
     scipy.integrate.fixed_quad
-    rsnumpy.polynomial.chebyshev.chebgauss
+    rsarray.polynomial.chebyshev.chebgauss
 
     References
     ----------
@@ -2255,7 +2255,7 @@ def roots_chebyt(n, mu=False):
     which evaluates to :math:`\pi J_0(1)`, where :math:`J_0` is the Bessel function
     of first kind and order 0.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> weights @ np.cos(roots)
     np.float64(2.4039394322872774)
     >>> from scicore.special import jv
@@ -2321,7 +2321,7 @@ def chebyt(n, monic=False):
     the determinant of the following :math:`3 \times 3` matrix
     lay exactly on :math:`T_3`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.linalg import det
     >>> from scicore.special import chebyt
@@ -2474,7 +2474,7 @@ def roots_chebyu(n, mu=False):
     which evaluates to :math:`\pi J_1(1)`, where :math:`J_1` is the Bessel function
     of first kind and order 1.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> weights @ np.cos(roots)
     np.float64(1.3824596877989561)
     >>> from scicore.special import jv
@@ -2541,7 +2541,7 @@ def chebyu(n, monic=False):
     the determinant of the following :math:`3 \times 3` matrix
     lay exactly on :math:`U_3`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.linalg import det
     >>> from scicore.special import chebyu
@@ -2682,7 +2682,7 @@ def roots_chebyc(n, mu=False):
     which evaluates to :math:`2\pi J_0(2)`, where :math:`J_0` is the Bessel function
     of first kind and order 0.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> weights @ np.cos(roots)
     np.float64(1.4067504148408285)
     >>> from scicore.special import jv
@@ -2737,7 +2737,7 @@ def chebyc(n, monic=False):
     --------
     Evaluate the Chebyshev polynomial :math:`C_3` at :math:`x = 1`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import chebyc, chebyt
     >>> np.isclose(chebyc(3)(1), -2.0)
     True
@@ -2871,7 +2871,7 @@ def roots_chebys(n, mu=False):
     In general, Gauss-Chebyshev quadrature will only yield an approximate value of the
     integral. Consider the integral from -2 to 2 of :math:`\cos(x)\sqrt{1-(x/2)^2}`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> weights @ np.cos(roots)
     np.float64(1.8118352216010754)
 
@@ -2935,7 +2935,7 @@ def chebys(n, monic=False):
     --------
     Evaluate the Chebyshev polynomial of the second kind :math:`S_3` at :math:`x = 1`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import chebys, chebyu
     >>> np.isclose(chebys(3)(1), -1.0)
     True
@@ -3075,7 +3075,7 @@ def roots_sh_chebyt(n, mu=False):
     which evaluates to :math:`\pi\cos(1/2) J_0(1/2)`, where :math:`J_0` is the Bessel
     function of first kind and order 0.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> weights @ np.cos(roots)
     np.float64(2.5873677615532227)
     >>> from scicore.special import jv
@@ -3116,7 +3116,7 @@ def sh_chebyt(n, monic=False):
     Evaluate the shifted Chebyshev polynomial of the first kind :math:`T^*_3` at
     :math:`x = 0.75`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import chebyt, sh_chebyt
     >>> np.isclose(sh_chebyt(3)(0.75), -1.0)
     True
@@ -3245,7 +3245,7 @@ def roots_sh_chebyu(n, mu=False):
     In general, Gauss-Chebyshev quadrature will only yield an approximate value of the
     integral. Consider the integral from 0 to 1 of :math:`\cos(x)\sqrt{x-x^2}`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> weights @ np.cos(roots)
     np.float64(0.33396790828677264)
     >>> from scicore.integrate import quad
@@ -3295,7 +3295,7 @@ def sh_chebyu(n, monic=False):
     Evaluate the shifted Chebyshev polynomial of the second kind :math:`U^*_3` at
     :math:`x = 0.75`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import chebyu, sh_chebyu
     >>> np.isclose(sh_chebyu(3)(0.75), -1.0)
     True
@@ -3359,7 +3359,7 @@ def roots_legendre(n, mu=False):
     See Also
     --------
     scipy.integrate.fixed_quad
-    rsnumpy.polynomial.legendre.leggauss
+    rsarray.polynomial.legendre.leggauss
 
     References
     ----------
@@ -3371,7 +3371,7 @@ def roots_legendre(n, mu=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import roots_legendre, eval_legendre
     >>> roots, weights = roots_legendre(9)
 
@@ -3621,7 +3621,7 @@ def sh_legendre(n, monic=False):
     :math:`P_n^*(x) = P_n(2x - 1)`. We can verify this on the
     interval :math:`[0, 1]`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import sh_legendre, legendre
     >>> from scicore.integrate import trapezoid
     >>> x = np.arange(0.0, 1.0, 0.01)

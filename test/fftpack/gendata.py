@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from scicore.io import loadmat
 
 m = loadmat('test.mat', squeeze_me=True, struct_as_record=True,

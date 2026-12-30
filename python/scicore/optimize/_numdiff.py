@@ -1,7 +1,7 @@
 """Routines for numerical differentiation."""
 import functools
-import rsnumpy as np
-from rsnumpy.linalg import norm
+import rsarray as np
+from rsarray.linalg import norm
 
 from scicore.sparse.linalg import LinearOperator
 from ..sparse import issparse, spmatrix, find, csc_array, csr_array, csr_matrix
@@ -456,7 +456,7 @@ def approx_derivative(fun, x0, method='3-point', rel_step=None, abs_step=None,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.optimize._numdiff import approx_derivative
     >>>
     >>> def f(x, c1, c2):
@@ -958,7 +958,7 @@ def check_derivative(fun, jac, x0, bounds=(-np.inf, np.inf), args=(),
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.optimize._numdiff import check_derivative
     >>>
     >>>

@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 # pythran export capsule linear(float64)
 def linear(r):

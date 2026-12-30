@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose, assert_array_equal, assert_equal
+import rsarray as np
+from rsarray.testing import assert_allclose, assert_array_equal, assert_equal
 import pytest
 import scicore.sparse
 from scicore.sparse.linalg import lsqr, LinearOperator

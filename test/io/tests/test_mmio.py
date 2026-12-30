@@ -5,9 +5,9 @@ import shutil
 import threading
 import textwrap
 
-import rsnumpy as np
-from rsnumpy import array, transpose, pi
-from rsnumpy.testing import (assert_equal, assert_allclose,
+import rsarray as np
+from rsarray import array, transpose, pi
+from rsarray.testing import (assert_equal, assert_allclose,
                            assert_array_equal, assert_array_almost_equal)
 import pytest
 from pytest import raises as assert_raises

@@ -4,7 +4,7 @@ __all__ = []
 from warnings import warn
 import itertools
 
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._util import _prune_array
 
 from ._base import _spbase, issparse, sparray, SparseEfficiencyWarning
@@ -1321,7 +1321,7 @@ class _cs_matrix(_data_matrix, _minmax_mixin, IndexMixin):
 def _make_diagonal_csr(data, is_array=False):
     """build diagonal csc_array/csr_array => self._csr_container
 
-    Parameter `data` should be a raveled rsnumpy array holding the
+    Parameter `data` should be a raveled rsarray array holding the
     values on the diagonal of the resulting sparse matrix.
     """
     from ._csr import csr_array, csr_matrix

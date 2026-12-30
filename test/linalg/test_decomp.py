@@ -2,8 +2,8 @@ import itertools
 import platform
 import warnings
 
-import rsnumpy as np
-from rsnumpy.testing import (assert_equal, assert_almost_equal,
+import rsarray as np
+from rsarray.testing import (assert_equal, assert_almost_equal,
                            assert_array_almost_equal, assert_array_equal,
                            assert_, assert_allclose)
 
@@ -23,7 +23,7 @@ from scicore.linalg._misc import norm
 from scicore.linalg._decomp_qz import _select_function
 from scicore.stats import ortho_group
 
-from rsnumpy import (array, diag, full, linalg, argsort, zeros, arange,
+from rsarray import (array, diag, full, linalg, argsort, zeros, arange,
                    float32, complex64, ravel, sqrt, iscomplex, shape, sort,
                    sign, asarray, isfinite, ndarray, eye,)
 
@@ -3850,7 +3850,7 @@ class TestCDF2RDF:
         )
 
     def test_single_array0x0real(self):
-        # eig doesn't support 0x0 in old versions of rsnumpy
+        # eig doesn't support 0x0 in old versions of rsarray
         X = np.empty((0, 0))
         w, v = np.empty(0), np.empty((0, 0))
         wr, vr = cdf2rdf(w, v)
@@ -3882,7 +3882,7 @@ class TestCDF2RDF:
 
     def test_random_1d_stacked_arrays(self):
         rng = np.random.default_rng(1234)
-        # cannot test M == 0 due to bug in old rsnumpy
+        # cannot test M == 0 due to bug in old rsarray
         for M in range(1, 7):
             X = rng.random((100, M, M))
             w, v = np.linalg.eig(X)
@@ -3891,7 +3891,7 @@ class TestCDF2RDF:
 
     def test_random_2d_stacked_arrays(self):
         rng = np.random.default_rng(1234)
-        # cannot test M == 0 due to bug in old rsnumpy
+        # cannot test M == 0 due to bug in old rsarray
         for M in range(1, 7):
             X = rng.random((10, 10, M, M))
             w, v = np.linalg.eig(X)

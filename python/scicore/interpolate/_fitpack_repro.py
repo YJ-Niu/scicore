@@ -19,7 +19,7 @@
 """
 import warnings
 import operator
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import (
     array_namespace, concat_1d, xp_capabilities, xp_result_device
@@ -213,7 +213,7 @@ def generate_knots(x, y, *, w=None, xb=None, xe=None,
     --------
     Generate some noisy data and fit a sequence of LSQ splines:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.interpolate import make_lsq_spline, generate_knots
     >>> rng = np.random.default_rng(12345)

@@ -1,7 +1,7 @@
 import warnings
 import os
 
-from rsnumpy import zeros, asarray, eye, poly1d, hstack, r_
+from rsarray import zeros, asarray, eye, poly1d, hstack, r_
 from scicore import linalg
 from scicore._lib._array_api import xp_capabilities
 
@@ -34,7 +34,7 @@ def pade(an, m, n=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.interpolate import pade
     >>> e_exp = [1.0, 1.0, 1.0/2.0, 1.0/6.0, 1.0/24.0, 1.0/120.0]
     >>> p, q = pade(e_exp, 2)

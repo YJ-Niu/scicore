@@ -3,11 +3,11 @@
 Replaces the C extension built from ``scipy/linalg/_matfuncsmodule.c`` together
 with ``src/_matfuncs_expm.c`` and ``src/_matfuncs_sqrtm.c``.
 
-Both kernels are implemented against rsnumpy primitives.  Neither is a natural
+Both kernels are implemented against rsarray primitives.  Neither is a natural
 fit for Rust: the exponential is a short nest of matrix products plus one linear
 solve, and the square root is a fixed-point iteration of the same two
 operations.  Shipping the matrices across FFI to call BLAS would cost more than
-the arithmetic it saves, since rsnumpy's matmul/inv already do that internally.
+the arithmetic it saves, since rsarray's matmul/inv already do that internally.
 
 Entry points, matching the C they replace::
 
@@ -17,7 +17,7 @@ Entry points, matching the C they replace::
 
 import math
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['matrix_exponential', 'recursive_schur_sqrtm']
 
@@ -136,7 +136,7 @@ def matrix_exponential(A):
     numerator = _matrix_polynomial(scaled, coeffs, ident)
     denominator = _matrix_polynomial(-scaled, coeffs, ident)
 
-    # rsnumpy's linalg helpers hand back a foreign array type whose `@` is not
+    # rsarray's linalg helpers hand back a foreign array type whose `@` is not
     # wired up, so everything crossing that boundary goes through np.matmul.
     try:
         result = np.asarray(np.linalg.solve(denominator, numerator))
@@ -164,7 +164,7 @@ def recursive_schur_sqrtm(A):
 
     which needs only matrix product and inverse.  It converges whenever `A` has
     no eigenvalues on the closed negative real axis -- a strictly larger class
-    than `rsnumpy.linalg.eig` can even feed, since that routine rejects complex
+    than `rsarray.linalg.eig` can even feed, since that routine rejects complex
     eigenvalues outright.  Convergence is verified against the residual
     ``X @ X == A`` before returning, so a bad input fails loudly instead of
     quietly returning garbage.  Once `dgees` lands, swap the body for Schur +

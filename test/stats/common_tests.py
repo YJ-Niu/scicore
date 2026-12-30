@@ -1,11 +1,11 @@
 import pickle
 
-import rsnumpy as np
-import rsnumpy.testing as npt
-from rsnumpy.testing import assert_allclose, assert_equal
+import rsarray as np
+import rsarray.testing as npt
+from rsarray.testing import assert_allclose, assert_equal
 from pytest import raises as assert_raises
 
-import rsnumpy.ma.testutils as ma_npt
+import rsarray.ma.testutils as ma_npt
 
 from scicore._lib._util import getfullargspec_no_self as _getfullargspec
 from scicore._lib._array_api_no_0d import xp_assert_equal

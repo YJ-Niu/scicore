@@ -1,5 +1,5 @@
 import math
-import rsnumpy as np
+import rsarray as np
 from .arpack.arpack import eigsh
 
 from scicore._lib._util import _transition_to_rng, check_random_state
@@ -159,11 +159,11 @@ def svds(A, k=6, ncv=None, tol=0, which='LM', v0=None,
             :ref:`'lobpcg' <sparse.linalg.svds-lobpcg>`, and
             :ref:`'propack' <sparse.linalg.svds-propack>` are supported.
             Default: `'arpack'`.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
     options : dict, optional
         A dictionary of solver-specific options. No solver-specific options
         are currently supported; this parameter is reserved for future use.
@@ -195,7 +195,7 @@ def svds(A, k=6, ncv=None, tol=0, which='LM', v0=None,
     --------
     Construct a matrix `A` from singular values and vectors.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import sparse, linalg, stats
     >>> from scicore.sparse.linalg import svds, aslinearoperator, LinearOperator
 
@@ -303,7 +303,7 @@ def svds(A, k=6, ncv=None, tol=0, which='LM', v0=None,
     The most memory efficient scenario is where neither
     the original matrix, nor its transpose, is explicitly constructed.
     Our example computes the smallest singular values and vectors
-    of 'LinearOperator' constructed from the rsnumpy function 'np.diff' used
+    of 'LinearOperator' constructed from the rsarray function 'np.diff' used
     column-wise to be consistent with 'LinearOperator' operating on columns.
 
     >>> diff0 = lambda a: np.diff(a, axis=0)
@@ -440,7 +440,7 @@ def svds(A, k=6, ncv=None, tol=0, which='LM', v0=None,
         u, s, vh = svd(Ad, full_matrices=False, overwrite_a=False)
         m, n = Ad.shape
         s_all = [float(x) for x in np.asarray(s).tolist()]
-        # rsnumpy pads a rectangular input to a square before the SVD, so the
+        # rsarray pads a rectangular input to a square before the SVD, so the
         # true singular values are the first min(m, n) (descending); the left
         # vectors are the first m rows of u, the right vectors the first n
         # columns of vh.

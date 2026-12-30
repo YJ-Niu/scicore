@@ -7,7 +7,7 @@
 """
 
 import math
-import rsnumpy as np
+import rsarray as np
 
 from ._base import _spbase, sparray, _ufuncs_with_fixed_point_at_zero
 from ._sputils import isscalarlike, validateaxis
@@ -104,7 +104,7 @@ class _data_matrix(_spbase):
         ----------
         n : scalar
             n is a non-zero scalar (nonzero avoids dense ones creation)
-            If zero power is desired, special case it to use `rsnumpy.ones`
+            If zero power is desired, special case it to use `rsarray.ones`
 
         dtype : dtype, optional
             If dtype is not specified, the current dtype will be preserved.
@@ -141,7 +141,7 @@ class _data_matrix(_spbase):
         return self._with_data(self.data * other)
 
 
-# Add the rsnumpy unary ufuncs for which func(0) = 0 to _data_matrix.
+# Add the rsarray unary ufuncs for which func(0) = 0 to _data_matrix.
 for npfunc in _ufuncs_with_fixed_point_at_zero:
     name = npfunc.__name__
 
@@ -152,12 +152,12 @@ for npfunc in _ufuncs_with_fixed_point_at_zero:
 
         method.__doc__ = (
             f"""Element-wise {name}.
-                See `rsnumpy.{name}` for more information.
+                See `rsarray.{name}` for more information.
 
                 Returns
                 -------
                 {name} : sparse array / matrix
-                    Result of applying `rsnumpy.{name}` to the data of this sparse matrix.
+                    Result of applying `rsarray.{name}` to the data of this sparse matrix.
             """
         )
         method.__name__ = name
@@ -381,7 +381,7 @@ class _minmax_mixin:
         See Also
         --------
         min : The minimum value of a sparse array/matrix along a given axis.
-        rsnumpy.max : NumPy's implementation of 'max'
+        rsarray.max : NumPy's implementation of 'max'
 
         """
         return self._min_or_max(axis, out, np.maximum, explicit)
@@ -421,7 +421,7 @@ class _minmax_mixin:
         See Also
         --------
         max : The maximum value of a sparse array/matrix along a given axis.
-        rsnumpy.min : NumPy's implementation of 'min'
+        rsarray.min : NumPy's implementation of 'min'
 
         """
         return self._min_or_max(axis, out, np.minimum, explicit)
@@ -467,7 +467,7 @@ class _minmax_mixin:
                  ignoring NaNs.
         max : The maximum value of a sparse array/matrix along a given axis,
               propagating NaNs.
-        rsnumpy.nanmax : NumPy's implementation of 'nanmax'.
+        rsarray.nanmax : NumPy's implementation of 'nanmax'.
 
         """
         return self._min_or_max(axis, out, np.fmax, explicit)
@@ -513,7 +513,7 @@ class _minmax_mixin:
                  ignoring NaNs.
         min : The minimum value of a sparse array/matrix along a given axis,
               propagating NaNs.
-        rsnumpy.nanmin : NumPy's implementation of 'nanmin'.
+        rsarray.nanmin : NumPy's implementation of 'nanmin'.
 
         """
         return self._min_or_max(axis, out, np.fmin, explicit)
@@ -545,7 +545,7 @@ class _minmax_mixin:
 
         Returns
         -------
-        ind : rsnumpy.matrix or int
+        ind : rsarray.matrix or int
             Indices of maximum elements. If matrix, its size along `axis` is 1.
         """
         return self._argminmax(axis, out, np.argmax, np.greater, explicit)
@@ -577,7 +577,7 @@ class _minmax_mixin:
 
         Returns
         -------
-         ind : rsnumpy.matrix or int
+         ind : rsarray.matrix or int
             Indices of minimum elements. If matrix, its size along `axis` is 1.
         """
         return self._argminmax(axis, out, np.argmin, np.less, explicit)

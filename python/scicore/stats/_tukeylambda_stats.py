@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy import poly1d
+import rsarray as np
+from rsarray import poly1d
 from scicore.special import beta
 
 
@@ -34,7 +34,7 @@ _tukeylambda_var_pc = [3.289868133696453, 0.7306125098871127,
 _tukeylambda_var_qc = [1.0, 3.683605511659861, 4.184152498888124,
                        1.7660926747377275, 0.2643989311168465]
 
-# rsnumpy.poly1d instances for the numerator and denominator of the
+# rsarray.poly1d instances for the numerator and denominator of the
 # Pade approximation to the Tukey Lambda variance.
 _tukeylambda_var_p = poly1d(_tukeylambda_var_pc[::-1])
 _tukeylambda_var_q = poly1d(_tukeylambda_var_qc[::-1])
@@ -138,7 +138,7 @@ _tukeylambda_kurt_pc = [1.2, -5.853465139719495, -22.653447381131077,
 _tukeylambda_kurt_qc = [1.0, 7.171149192233599, 12.96663094361842,
                         0.43075235247853005, -2.789746758009912]
 
-# rsnumpy.poly1d instances for the numerator and denominator of the
+# rsarray.poly1d instances for the numerator and denominator of the
 # Pade approximation to the Tukey Lambda kurtosis.
 _tukeylambda_kurt_p = poly1d(_tukeylambda_kurt_pc[::-1])
 _tukeylambda_kurt_q = poly1d(_tukeylambda_kurt_qc[::-1])
@@ -193,7 +193,7 @@ def tukeylambda_kurtosis(lam):
         denom = 2 * (1.0/(2 * reg + 1) - beta(reg + 1, reg + 1))**2
         k[reg_mask] = numer / denom - 3
 
-    # The return value will be a rsnumpy array; resetting the shape ensures that
+    # The return value will be a rsarray array; resetting the shape ensures that
     # if `lam` was a scalar, the return value is a 0-d array.
     k = k.reshape(shp)
     return k

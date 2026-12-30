@@ -1,7 +1,7 @@
 import itertools
 
-import rsnumpy as np
-from rsnumpy.testing import assert_
+import rsarray as np
+from rsarray.testing import assert_
 from scicore.special._testutils import FuncData
 
 from scicore.special import kolmogorov, kolmogi, smirnov, smirnovi

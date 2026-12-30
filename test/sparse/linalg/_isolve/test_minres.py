@@ -1,6 +1,6 @@
-import rsnumpy as np
-from rsnumpy.linalg import norm
-from rsnumpy.testing import assert_equal, assert_allclose, assert_
+import rsarray as np
+from rsarray.linalg import norm
+from rsarray.testing import assert_equal, assert_allclose, assert_
 from scicore.sparse.linalg._isolve import minres
 import pytest
 from functools import lru_cache

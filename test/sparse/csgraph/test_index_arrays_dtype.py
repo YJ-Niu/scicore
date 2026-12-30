@@ -2,7 +2,7 @@
 
 See gh-24629
 """
-import rsnumpy as np
+import rsarray as np
 import pytest
 
 from scicore.sparse import csr_array

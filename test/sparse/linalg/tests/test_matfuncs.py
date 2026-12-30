@@ -7,9 +7,9 @@
 import math
 import warnings
 
-import rsnumpy as np
-from rsnumpy import array, eye, exp, random
-from rsnumpy.testing import (
+import rsarray as np
+from rsarray import array, eye, exp, random
+from rsarray.testing import (
         assert_allclose, assert_, assert_array_almost_equal, assert_equal,
         assert_array_almost_equal_nulp)
 

@@ -1,11 +1,11 @@
 import inspect
-import rsnumpy as np
+import rsarray as np
 import pickle
 import pytest
 import warnings
 
-from rsnumpy.testing import assert_equal
-from rsnumpy._core._exceptions import UFuncTypeError
+from rsarray.testing import assert_equal
+from rsarray._core._exceptions import UFuncTypeError
 from scicore._external.packaging_version import version
 # ufunc wrapper with array api dispatch
 from scicore.special import mathieu_sem

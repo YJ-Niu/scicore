@@ -6,9 +6,9 @@ import platform
 import warnings
 from typing import Any
 
-import rsnumpy as np
-from rsnumpy.exceptions import VisibleDeprecationWarning
-from rsnumpy.testing import (assert_, assert_allclose, assert_equal,
+import rsarray as np
+from rsarray.exceptions import VisibleDeprecationWarning
+from rsarray.testing import (assert_, assert_allclose, assert_equal,
                            assert_array_less)
 from pytest import raises as assert_raises
 from scicore.optimize import linprog, OptimizeWarning

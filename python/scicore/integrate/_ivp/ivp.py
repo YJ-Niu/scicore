@@ -1,5 +1,5 @@
 import inspect
-import rsnumpy as np
+import rsarray as np
 from .bdf import BDF
 from .radau import Radau
 from .rk import RK23, RK45, DOP853
@@ -442,7 +442,7 @@ def solve_ivp(fun, t_span, y0, method='RK45', t_eval=None, dense_output=False,
     --------
     Basic exponential decay showing automatically chosen time points.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.integrate import solve_ivp
     >>> def exponential_decay(t, y): return -0.5 * y
     >>> sol = solve_ivp(exponential_decay, [0, 10], [2, 4, 8])

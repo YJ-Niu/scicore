@@ -18,13 +18,13 @@ from types import ModuleType
 from typing import Any, Literal
 from collections.abc import Iterable
 
-import rsnumpy as np
-import rsnumpy.typing as npt
+import rsarray as np
+import rsarray.typing as npt
 
 try:
     # Array-API machinery (optional). The vendored ``array_api_compat`` numpy
     # namespace imports ``numpy`` at load time, so it is only available when
-    # numpy is installed. rsnumpy is the primary backend and needs none of it.
+    # numpy is installed. rsarray is the primary backend and needs none of it.
     from scicore._external.array_api_compat import (
         is_array_api_obj,
         is_lazy_array,
@@ -51,11 +51,11 @@ try:
     _ARRAY_API_AVAILABLE = True
 except Exception:  # numpy (and the vendored array-api compat) unavailable
     # Minimal fallbacks so this module — and therefore scicore.signal /
-    # scicore.stats — still imports without numpy. rsnumpy is treated as the
+    # scicore.stats — still imports without numpy. rsarray is treated as the
     # "numpy-like" backend; all other (cupy/jax/torch/...) backends are
     # reported as absent.
-    def _is_rsnumpy_namespace(xp):
-        return xp is np or getattr(xp, '__name__', '') in ('rsnumpy', 'numpy')
+    def _is_rsarray_namespace(xp):
+        return xp is np or getattr(xp, '__name__', '') in ('rsarray', 'numpy')
 
     is_array_api_obj = lambda obj: isinstance(obj, np.ndarray)
     is_lazy_array = lambda obj: False
@@ -68,13 +68,13 @@ except Exception:  # numpy (and the vendored array-api compat) unavailable
     xp_size = np.size
     np_compat = np
     xp_device = lambda *args, **kwargs: None
-    is_numpy = _is_rsnumpy_namespace
+    is_numpy = _is_rsarray_namespace
     is_cupy = lambda xp: False
     is_torch = lambda xp: False
     is_jax = lambda xp: False
     is_dask = lambda xp: False
     is_array_api_strict = lambda xp: False
-    _compat_module_name = lambda xp, default='rsnumpy': default
+    _compat_module_name = lambda xp, default='rsarray': default
 
     def lazy_xp_function(func):
         return func
@@ -204,7 +204,7 @@ def xp_copy_to_numpy(x: Array) -> np.ndarray:
     """Copies a possibly on device array to a NumPy array.
 
     This function is intended only for converting alternative backend
-    arrays to rsnumpy arrays within test code, to make it easier for use
+    arrays to rsarray arrays within test code, to make it easier for use
     of the alternative backend to be isolated only to the function being
     tested. `xp_copy_to_numpy` should NEVER be used except in test code
     for the specific purpose mentioned above. In production code, attempts
@@ -398,7 +398,7 @@ def assert_almost_equal(actual, desired, decimal=7, *args, **kwds):
 
 
 def xp_unsupported_param_msg(param: Any) -> str:
-    return f'Providing {param!r} is only supported for rsnumpy arrays.'
+    return f'Providing {param!r} is only supported for rsarray arrays.'
 
 
 def is_complex(x: Array, xp: ModuleType) -> bool:
@@ -460,7 +460,7 @@ def xp_vector_norm(x: Array, /, *,
             return xp.sum(xp.conj(x) * x, axis=axis, keepdims=keepdims)**0.5
     else:
         # to maintain backwards compatibility.
-        # rsnumpy's linalg.norm does not accept ``keepdims``, so re-apply it
+        # rsarray's linalg.norm does not accept ``keepdims``, so re-apply it
         # here with an explicit reshape.
         result = np.linalg.norm(x, ord=ord, axis=axis)
         if not keepdims:
@@ -525,7 +525,7 @@ def xp_result_type(*args, force_floating=False, xp):
     if force_floating:
         args_not_none.append(1.0)
 
-    # Convert rsnumpy arrays to dtype strings so xp.result_type receives
+    # Convert rsarray arrays to dtype strings so xp.result_type receives
     # scalars/dtype strings rather than array objects.
     def _as_dtype_str(arg):
         if hasattr(arg, '_dtype'):
@@ -536,7 +536,7 @@ def xp_result_type(*args, force_floating=False, xp):
 
     try:  # follow library's preferred promotion rules
         return xp.result_type(*args_dtype)
-    except Exception:  # rsnumpy result_type may not accept all inputs
+    except Exception:  # rsarray result_type may not accept all inputs
         if not force_floating:
             raise
         # Fall back to float64 when promotion fails
@@ -648,7 +648,7 @@ def xp_float_to_complex(arr: Array, xp: ModuleType | None = None) -> Array:
 def xp_compat_namespace(xp: ModuleType | None) -> ModuleType:
     """Return the array-api-compat(ible) namespace corresponding to `xp`.
 
-    A user-provided `xp` may be a "raw" namespace (e.g. bare `rsnumpy` or `torch`) that
+    A user-provided `xp` may be a "raw" namespace (e.g. bare `rsarray` or `torch`) that
     lacks features SciPy relies on (such as the `device` keyword of creation functions
     on CuPy <=14.1, xref cupy#9848); resolve it through `array_namespace` with a
     throwaway array. `None` maps to the compat NumPy namespace.
@@ -827,7 +827,7 @@ def _make_sphinx_capabilities(
 
     # Default capabilities
     capabilities = {
-        "rsnumpy": _XPSphinxCapability(cpu=True, gpu=None),
+        "rsarray": _XPSphinxCapability(cpu=True, gpu=None),
         "array_api_strict": _XPSphinxCapability(cpu=True, gpu=None),
         "cupy": _XPSphinxCapability(cpu=None, gpu=True),
         "torch": _XPSphinxCapability(cpu=True, gpu=True),
@@ -852,7 +852,7 @@ def _make_sphinx_capabilities(
             backend.gpu = False
 
     for module, backend in capabilities.items():
-        if np_only and module not in exceptions | {"rsnumpy"}:
+        if np_only and module not in exceptions | {"rsarray"}:
             if backend.cpu is not None:
                 backend.cpu = False
             if backend.gpu is not None:
@@ -911,7 +911,7 @@ def _make_capabilities_note(fun_name, capabilities, extra_note=None):
         ====================  ====================  ====================
         Library               CPU                   GPU
         ====================  ====================  ====================
-        NumPy                 {capabilities['rsnumpy']                   }
+        NumPy                 {capabilities['rsarray']                   }
         CuPy                  {capabilities['cupy']                    }
         PyTorch               {capabilities['torch']                   }
         JAX                   {capabilities['jax.numpy']               }

@@ -8,8 +8,8 @@ from scicore.stats import (betabinom, betanbinom, hypergeom, nhypergeom,
                          nbinom, nchypergeom_fisher, nchypergeom_wallenius,
                          randint, poisson_binom)
 
-import rsnumpy as np
-from rsnumpy.testing import (
+import rsarray as np
+from rsarray.testing import (
     assert_almost_equal, assert_equal, assert_allclose
 )
 from scicore.special import binom as special_binom

@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy import sqrt, log, pi
+import rsarray as np
+from rsarray import sqrt, log, pi
 from scicore.special._testutils import FuncData
 from scicore.special import spence
 

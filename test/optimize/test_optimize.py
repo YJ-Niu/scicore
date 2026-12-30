@@ -14,8 +14,8 @@ import threading
 import warnings
 import multiprocessing
 
-import rsnumpy as np
-from rsnumpy.testing import (assert_allclose, assert_equal,
+import rsarray as np
+from rsarray.testing import (assert_allclose, assert_equal,
                            assert_almost_equal,
                            assert_no_warnings,
                            assert_array_less)

@@ -3,7 +3,7 @@ from collections import namedtuple
 import operator
 from . import _zeros
 from ._optimize import OptimizeResult
-import rsnumpy as np
+import rsarray as np
 
 
 _iter = 100
@@ -238,7 +238,7 @@ def newton(func, x0, fprime=None, args=(), tol=1.48e-8, maxiter=50,
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore import optimize
 
@@ -307,7 +307,7 @@ def newton(func, x0, fprime=None, args=(), tol=1.48e-8, maxiter=50,
                              full_output)
 
     # Convert to float (don't use float(x0); this works also for complex x0)
-    # Use np.asarray because we want x0 to be a rsnumpy object, not a Python
+    # Use np.asarray because we want x0 to be a rsarray object, not a Python
     # object. e.g. np.complex(1+1j) > 0 is possible, but (1 + 1j) > 0 raises
     # a TypeError
     x0 = np.asarray(x0)[()] * 1.0

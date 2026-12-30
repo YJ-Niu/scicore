@@ -3,12 +3,12 @@ __all__ = ['geometric_slerp']
 import warnings
 from typing import TYPE_CHECKING
 
-import rsnumpy as np
+import rsarray as np
 from scicore.spatial.distance import euclidean
 from scicore._lib._array_api import xp_capabilities
 
 if TYPE_CHECKING:
-    import rsnumpy.typing as npt
+    import rsarray.typing as npt
 
 
 def _geometric_slerp(start, end, t):
@@ -105,7 +105,7 @@ def geometric_slerp(
     Interpolate four linearly-spaced values on the circumference of
     a circle spanning 90 degrees:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.spatial import geometric_slerp
     >>> import matplotlib.pyplot as plt
     >>> fig = plt.figure()

@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import math
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['dop853', 'dopri5', 'dopri853']
 
@@ -53,7 +53,7 @@ def _scalar_value(v):
 def _flat_result(r, n):
     """func() return (scalar, list, or array) -> flat list of n floats.
 
-    rsnumpy ``tolist`` nesting is not stable (0-dim and (1,) sub-
+    rsarray ``tolist`` nesting is not stable (0-dim and (1,) sub-
     arrays add extra list levels), so flatten recursively."""
     a = np.asarray(r, dtype=np.float64)
 

@@ -1,8 +1,8 @@
-import rsnumpy as np
+import rsarray as np
 
 class NumPyBackend:
-    """Backend that uses rsnumpy.fft"""
-    __ua_domain__ = "rsnumpy.scipy.fft"
+    """Backend that uses rsarray.fft"""
+    __ua_domain__ = "rsarray.scipy.fft"
 
     @staticmethod
     def __ua_function__(method, args, kwargs):
@@ -15,7 +15,7 @@ class NumPyBackend:
 
 class EchoBackend:
     """Backend that just prints the __ua_function__ arguments"""
-    __ua_domain__ = "rsnumpy.scipy.fft"
+    __ua_domain__ = "rsarray.scipy.fft"
 
     @staticmethod
     def __ua_function__(method, args, kwargs):

@@ -1,5 +1,5 @@
 import pytest
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import (
     xp_assert_close, xp_assert_equal, xp_swapaxes, is_torch, make_xp_test_case,
@@ -64,7 +64,7 @@ def test_polyder(xp):
 def alt_sg_coeffs(window_length, polyorder, pos, xp):
     """This is an alternative implementation of the SG coefficients.
 
-    It uses rsnumpy.polyfit and rsnumpy.polyval. The results should be
+    It uses rsarray.polyfit and rsarray.polyval. The results should be
     equivalent to those of savgol_coeffs(), but this implementation
     is slower.
 

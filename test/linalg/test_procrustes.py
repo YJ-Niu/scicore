@@ -1,8 +1,8 @@
 from itertools import product, permutations
 
-import rsnumpy as np
+import rsarray as np
 import pytest
-from rsnumpy.testing import assert_allclose
+from rsarray.testing import assert_allclose
 from pytest import raises as assert_raises
 
 from scicore.linalg import orthogonal_procrustes

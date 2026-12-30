@@ -554,12 +554,12 @@ orthogonal polynomials:
    roots_sh_jacobi   -- Gauss-Jacobi (shifted) quadrature.
 
 The functions below, in turn, return the polynomial coefficients in
-``orthopoly1d`` objects, which function similarly as `rsnumpy.poly1d`.
+``orthopoly1d`` objects, which function similarly as `rsarray.poly1d`.
 The ``orthopoly1d`` class also has an attribute ``weights``, which returns
 the roots, weights, and total weights for the appropriate form of Gaussian
 quadrature. These are returned in an ``n x 3`` array with roots in the first
 column, weights in the second column, and total weights in the final column.
-Note that ``orthopoly1d`` objects are converted to `~rsnumpy.poly1d` when doing
+Note that ``orthopoly1d`` objects are converted to `~rsarray.poly1d` when doing
 arithmetic, and lose information of the original orthogonal polynomial.
 
 .. autosummary::

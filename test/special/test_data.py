@@ -1,7 +1,7 @@
 import importlib.resources
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 
 from scicore.special import (

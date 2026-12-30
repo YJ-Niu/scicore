@@ -4,7 +4,7 @@ Many ufuncs currently return NaN (ufunc wiring incomplete) or raise;
 they are xfail-marked with the observed symptom as reason.
 """
 import pytest
-import rsnumpy as np
+import rsarray as np
 
 import scicore.special as sp
 

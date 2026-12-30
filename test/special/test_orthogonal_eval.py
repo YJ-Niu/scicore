@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy.testing import assert_, assert_allclose
+import rsarray as np
+from rsarray.testing import assert_, assert_allclose
 import pytest
 
 from scicore.special import _ufuncs, gammasgn

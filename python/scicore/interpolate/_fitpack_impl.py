@@ -25,9 +25,9 @@ __all__ = ['splrep', 'splprep', 'splev', 'splint', 'sproot', 'spalde',
            'bisplrep', 'bisplev', 'insert', 'splder', 'splantider']
 
 import warnings
-import rsnumpy as np
+import rsarray as np
 from . import _fitpack
-from rsnumpy import (atleast_1d, array, ones, zeros, sqrt, ravel, empty, iinfo, asarray)
+from rsarray import (atleast_1d, array, ones, zeros, sqrt, ravel, empty, iinfo, asarray)
 
 from scicore._lib._array_api import (
     array_namespace, concat_1d, xp_capabilities, xp_device
@@ -306,7 +306,7 @@ def splrep(x, y, w=None, xb=None, xe=None, k=3, task=0, s=None, t=None,
 def splev(x, tck, der=0, ext=0):
     # see the docstring of `_fitpack_py/splev`
     t, c, k = tck
-    # rsnumpy 0-dim __getitem__ does not raise, so the classic c[0][0]
+    # rsarray 0-dim __getitem__ does not raise, so the classic c[0][0]
     # probe misfires; use the dimension directly instead.
     parametric = np.ndim(c) >= 2
     if parametric:
@@ -339,7 +339,7 @@ def splev(x, tck, der=0, ext=0):
 def splint(a, b, tck, full_output=0):
     # see the docstring of `_fitpack_py/splint`
     t, c, k = tck
-    # rsnumpy 0-dim __getitem__ does not raise, so the classic c[0][0]
+    # rsarray 0-dim __getitem__ does not raise, so the classic c[0][0]
     # probe misfires; use the dimension directly instead.
     parametric = np.ndim(c) >= 2
     if parametric:
@@ -358,7 +358,7 @@ def sproot(tck, mest=10):
     t, c, k = tck
     if k != 3:
         raise ValueError("sproot works only for cubic (k=3) splines")
-    # rsnumpy 0-dim __getitem__ does not raise, so the classic c[0][0]
+    # rsarray 0-dim __getitem__ does not raise, so the classic c[0][0]
     # probe misfires; use the dimension directly instead.
     parametric = np.ndim(c) >= 2
     if parametric:
@@ -383,7 +383,7 @@ def sproot(tck, mest=10):
 def spalde(x, tck):
     # see the docstring of `_fitpack_py/spalde`
     t, c, k = tck
-    # rsnumpy 0-dim __getitem__ does not raise, so the classic c[0][0]
+    # rsarray 0-dim __getitem__ does not raise, so the classic c[0][0]
     # probe misfires; use the dimension directly instead.
     parametric = np.ndim(c) >= 2
     if parametric:
@@ -727,7 +727,7 @@ def dblint(xa, xb, ya, yb, tck):
 def insert(x, tck, m=1, per=0):
     # see the docstring of `_fitpack_py/insert`
     t, c, k = tck
-    # rsnumpy 0-dim __getitem__ does not raise, so the classic c[0][0]
+    # rsarray 0-dim __getitem__ does not raise, so the classic c[0][0]
     # probe misfires; use the dimension directly instead.
     parametric = np.ndim(c) >= 2
     if parametric:

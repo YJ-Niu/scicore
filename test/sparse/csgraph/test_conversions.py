@@ -1,6 +1,6 @@
-import rsnumpy as np
+import rsarray as np
 import pytest
-from rsnumpy.testing import assert_array_almost_equal
+from rsarray.testing import assert_array_almost_equal
 from scicore.sparse import csr_array
 from scicore.sparse.csgraph import csgraph_from_dense, csgraph_to_dense, reconstruct_path
 

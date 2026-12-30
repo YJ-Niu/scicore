@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 
 import scicore.special as sc
 from scicore.special._testutils import FuncData

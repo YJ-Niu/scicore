@@ -1,5 +1,5 @@
 """
-Show which shared libraries are loaded by rsnumpy and scipy imports.
+Show which shared libraries are loaded by rsarray and scipy imports.
 
 Reads /proc/self/maps before and after each import to determine which .so
 files were pulled in. Libraries are categorized into:
@@ -25,7 +25,7 @@ Usage::
 
 Positional arguments (direct invocation only)::
 
-    IMPORT  Dotted import names to check (default: rsnumpy). Each import is
+    IMPORT  Dotted import names to check (default: rsarray). Each import is
             performed in order; new shared libraries are reported per import.
 
 Options (direct invocation only)::
@@ -42,15 +42,15 @@ Examples::
     # Or use the pixi task shorthand:
     pixi run check-mkl-lp64-sharedlibs
 
-    # Direct invocation for rsnumpy then scipy.linalg:
-    spin python -- tools/verify_loaded_sharedlibs.py rsnumpy scipy.linalg
+    # Direct invocation for rsarray then scipy.linalg:
+    spin python -- tools/verify_loaded_sharedlibs.py rsarray scipy.linalg
 
     # Single scipy submodule:
     spin python -- tools/verify_loaded_sharedlibs.py scipy.sparse
 
-Sample output from ``pixi run check-mkl-lp64-sharedlibs rsnumpy scipy.linalg``::
+Sample output from ``pixi run check-mkl-lp64-sharedlibs rsarray scipy.linalg``::
 
-    rsnumpy pulled in:
+    rsarray pulled in:
       .pixi/envs/mkl-lp64/lib/libffi.so.8.2.0
       .pixi/envs/mkl-lp64/lib/libgcc_s.so.1
       .pixi/envs/mkl-lp64/lib/libmkl_avx512.so.2
@@ -141,7 +141,7 @@ def print_section(name, libs, args):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Show shared libraries loaded by rsnumpy and scipy imports."
+        description="Show shared libraries loaded by rsarray and scipy imports."
     )
     parser.add_argument(
         '-s', '--show-stdlib', action='store_true',
@@ -152,8 +152,8 @@ def main():
         help="Show numpy/scipy extension modules"
     )
     parser.add_argument(
-        'imports', nargs='*', default=['rsnumpy'], metavar='IMPORT',
-        help="Dotted import names to check (default: rsnumpy)"
+        'imports', nargs='*', default=['rsarray'], metavar='IMPORT',
+        help="Dotted import names to check (default: rsarray)"
     )
     args = parser.parse_args()
 

@@ -1,6 +1,6 @@
 __all__ = ['_svdp']
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore.sparse.linalg._interface import aslinearoperator
 from scicore.linalg import LinAlgError
@@ -128,11 +128,11 @@ def _svdp(A, k, which='LM', irl_mode=True, kmax=None,
     maxiter : int, optional
         Maximum number of restarts in IRL mode.  Default is ``1000``.
         Accessed only if ``irl_mode=True``.
-    rng : `rsnumpy.random.Generator`, optional
+    rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
-        `rsnumpy.random.Generator` is created using entropy from the
-        operating system. Types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        `rsarray.random.Generator` is created using entropy from the
+        operating system. Types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
 
     Returns
     -------
@@ -152,7 +152,7 @@ def _svdp(A, k, which='LM', irl_mode=True, kmax=None,
 
     """
     if rng is None:
-        raise ValueError("`rng` must be a normalized rsnumpy.random.Generator instance")
+        raise ValueError("`rng` must be a normalized rsarray.random.Generator instance")
 
     which = which.upper()
     if which not in {'LM', 'SM'}:
@@ -203,7 +203,7 @@ def _svdp(A, k, which='LM', irl_mode=True, kmax=None,
 
     # Specify the starting vector.  if v0 is all zero, PROPACK will generate
     # a random starting vector: the random seed cannot be controlled in that
-    # case, so we'll instead use rsnumpy to generate a random vector
+    # case, so we'll instead use rsarray to generate a random vector
     if v0 is None:
         u[:, 0] = rng.uniform(size=m)
         if np.iscomplexobj(np.empty(0, dtype=typ)):  # complex type

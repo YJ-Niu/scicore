@@ -13,8 +13,8 @@
 import os
 from warnings import warn
 
-import rsnumpy as np
-from rsnumpy import (asarray, real, imag, conj, zeros, ndarray, concatenate,
+import rsarray as np
+from rsarray import (asarray, real, imag, conj, zeros, ndarray, concatenate,
                    ones, can_cast)
 
 from scicore.sparse import coo_array, issparse, coo_matrix
@@ -170,7 +170,7 @@ def mmwrite(target, a, comment='', field=None, precision=None, symmetry=None):
     Examples
     --------
     >>> from io import BytesIO
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import coo_array
     >>> from scicore.io import mmwrite
 
@@ -989,7 +989,7 @@ class MMFile:
 
 def _is_fromfile_compatible(stream):
     """
-    Check whether `stream` is compatible with rsnumpy.fromfile.
+    Check whether `stream` is compatible with rsarray.fromfile.
 
     Passing a gzipped file object to ``fromfile/fromstring`` doesn't work with
     Python 3.

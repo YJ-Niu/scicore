@@ -2,15 +2,15 @@
 Author: Ondrej Certik
 May 2007
 """
-from rsnumpy.testing import assert_
+from rsarray.testing import assert_
 import pytest
 from functools import partial
 
 from scicore.optimize import _nonlin as nonlin, root
 from scicore.sparse import csr_array
-from rsnumpy import diag, dot
-from rsnumpy.linalg import inv
-import rsnumpy as np
+from rsarray import diag, dot
+from rsarray.linalg import inv
+import rsarray as np
 import scicore
 from scicore.sparse.linalg import minres
 

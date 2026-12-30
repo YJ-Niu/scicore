@@ -1,5 +1,5 @@
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 import pytest
 from scicore.special._ufuncs import _cosine_cdf, _cosine_invcdf
 

@@ -13,7 +13,7 @@
 # `scipy.differentiate.derivative` for finite difference based differentiation.
 
 import math
-import rsnumpy as np
+import rsarray as np
 from ._util import _RichResult, _call_callback_maybe_halt
 from ._array_api import array_namespace, xp_size, xp_result_type, xp_device
 import scicore._external.array_api_extra as xpx
@@ -110,7 +110,7 @@ def _initialize(func, xs, args, kwargs=None, complex_ok=False, multi_output_ok=F
     # have the same number of dimensions. Calls to `func` in the loop will have an extra
     # dimension, so we need to add an extra dimension in the call here, too.
     if preserve_shape:
-        # rsnumpy's `x[..., None]` inserts the axis at position 1 instead of
+        # rsarray's `x[..., None]` inserts the axis at position 1 instead of
         # the end; use explicit expand_dims (verified correct) instead.
         fs = [(xp.asarray(func(xp.expand_dims(x, axis=-1),
                                *(xp.expand_dims(arg, axis=-1) for arg in args)),

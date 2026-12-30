@@ -18,7 +18,7 @@ References
 """
 
 import warnings
-import rsnumpy as np
+import rsarray as np
 from scicore.linalg import (inv, eigh, cho_factor, cho_solve,
                           cholesky, LinAlgError)
 from scicore.sparse.linalg._interface import LinearOperator
@@ -305,7 +305,7 @@ def lobpcg(
     a diagonal matrix by solving the non-generalized eigenvalue problem
     ``A x = lambda x`` without constraints or preconditioning.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import diags_array
     >>> from scicore.sparse.linalg import LinearOperator, aslinearoperator
     >>> from scicore.sparse.linalg import lobpcg

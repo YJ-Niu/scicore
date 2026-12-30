@@ -7,7 +7,7 @@ This is a stub: real interpolation routines should be ported to Rust under
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = ['_ndim_coords_from_arrays', 'LinearNDInterpolator',
            'NDInterpolatorBase', 'CloughTocher2DInterpolator']
@@ -25,7 +25,7 @@ class NDInterpolatorBase:
         pass
 
     def __call__(self, *args, **kwargs):
-        raise NotImplementedError("_interpnd not yet ported to Rust/rsnumpy")
+        raise NotImplementedError("_interpnd not yet ported to Rust/rsarray")
 
 
 class LinearNDInterpolator(NDInterpolatorBase):

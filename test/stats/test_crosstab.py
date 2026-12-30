@@ -1,6 +1,6 @@
 import pytest
-import rsnumpy as np
-from rsnumpy.testing import assert_array_equal, assert_equal
+import rsarray as np
+from rsarray.testing import assert_array_equal, assert_equal
 from scicore.stats.contingency import crosstab
 
 

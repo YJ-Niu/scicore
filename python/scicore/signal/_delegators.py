@@ -27,7 +27,7 @@ are arrays.
   array-like and array arguments
 
 """
-import rsnumpy as np
+import rsarray as np
 from scicore._lib._array_api import array_namespace, np_compat, is_jax
 
 

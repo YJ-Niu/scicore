@@ -4,7 +4,7 @@ Ensure that we can use pathlib.Path objects in all relevant IO functions.
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 
 import scicore.io

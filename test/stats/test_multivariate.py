@@ -5,7 +5,7 @@ Test functions for multivariate normal, t, and related distributions.
 import pickle
 from dataclasses import dataclass
 
-from rsnumpy.testing import (assert_allclose, assert_almost_equal,
+from rsarray.testing import (assert_allclose, assert_almost_equal,
                            assert_array_almost_equal, assert_equal,
                            assert_array_less, assert_)
 import pytest
@@ -13,7 +13,7 @@ from pytest import raises as assert_raises
 
 from .test_continuous_basic import check_distribution_rvs
 
-import rsnumpy as np
+import rsarray as np
 
 import scicore.linalg
 
@@ -4411,7 +4411,7 @@ def check_pickling(distfn, args):
     distfn.random_state = rndm
 
 
-@pytest.mark.thread_unsafe(reason="uses rsnumpy global random state and monkey-patching")
+@pytest.mark.thread_unsafe(reason="uses rsarray global random state and monkey-patching")
 def test_random_state_property():
     scale = np.eye(3)
     scale[0, 1] = 0.5
@@ -4508,7 +4508,7 @@ class TestVonMises_Fisher:
 
     # Expected values of the vonmises-fisher logPDF were computed via mpmath
     # from mpmath import mp
-    # import rsnumpy as np
+    # import rsarray as np
     # mp.dps = 50
     # def logpdf_mpmath(x, mu, kappa):
     #     dim = mu.size
@@ -4549,7 +4549,7 @@ class TestVonMises_Fisher:
 
     # Expected values of the vonmises-fisher logPDF were computed via mpmath
     # from mpmath import mp
-    # import rsnumpy as np
+    # import rsarray as np
     # mp.dps = 50
     # def logpdf_mpmath(x, mu, kappa):
     #     dim = mu.size
@@ -4591,7 +4591,7 @@ class TestVonMises_Fisher:
 
     # Expected values of the vonmises-fisher entropy were computed via mpmath
     # from mpmath import mp
-    # import rsnumpy as np
+    # import rsarray as np
     # mp.dps = 50
     # def entropy_mpmath(dim, kappa):
     #     mu = np.full((dim, ), 1/np.sqrt(dim))

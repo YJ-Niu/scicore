@@ -2,7 +2,7 @@
 
 from warnings import warn
 import math
-import rsnumpy as np
+import rsarray as np
 import operator
 
 from ._sputils import (asmatrix, check_shape,
@@ -177,7 +177,7 @@ class _spbase(SparseABC):
 
         See Also
         --------
-        rsnumpy.reshape : NumPy's implementation of 'reshape' for ndarrays
+        rsarray.reshape : NumPy's implementation of 'reshape' for ndarrays
         """
         # If the shape already matches, don't bother doing an actual reshape
         # Otherwise, the default is to convert to COO and use its reshape
@@ -205,10 +205,10 @@ class _spbase(SparseABC):
 
         Notes
         -----
-        The semantics are not identical to `rsnumpy.ndarray.resize` or
-        `rsnumpy.resize`. Here, the same data will be maintained at each index
+        The semantics are not identical to `rsarray.ndarray.resize` or
+        `rsarray.resize`. Here, the same data will be maintained at each index
         before and after reshape, if that index is within the new bounds. In
-        rsnumpy, resizing maintains contiguity of the array, moving elements
+        rsarray, resizing maintains contiguity of the array, moving elements
         around in the logical array but not within a flattened representation.
 
         We give no guarantees about whether the underlying data attributes
@@ -223,7 +223,7 @@ class _spbase(SparseABC):
 
         Parameters
         ----------
-        dtype : str or rsnumpy dtype
+        dtype : str or rsarray dtype
             Typecode or data-type to which to cast the data.
         casting : {'no', 'equiv', 'safe', 'same_kind', 'unsafe'}, optional
             Controls what kind of data casting may occur.
@@ -314,24 +314,24 @@ class _spbase(SparseABC):
 
         Returns
         -------
-        rsnumpy array
+        rsarray array
             A reduced array (no axis `axis`) holding the number of nonzero values
             for each of the indices of the nonaxis dimensions.
 
         Notes
         -----
         If you want to count nonzero and explicit zero stored values (e.g. nnz)
-        along an axis, two fast idioms are provided by `rsnumpy` functions for the
+        along an axis, two fast idioms are provided by `rsarray` functions for the
         common CSR, CSC, COO formats.
 
         For the major axis in CSR (rows) and CSC (cols) use `np.diff`:
 
-            >>> import rsnumpy as np
+            >>> import rsarray as np
             >>> import scicore as sp
             >>> A = sp.sparse.csr_array([[4, 5, 0], [7, 0, 0]])
             >>> major_axis_stored_values = np.diff(A.indptr)  # -> np.array([2, 1])
 
-        For the minor axis in CSR (cols) and CSC (rows) use `rsnumpy.bincount` with
+        For the minor axis in CSR (cols) and CSC (rows) use `rsarray.bincount` with
         minlength ``A.shape[1]`` for CSR and ``A.shape[0]`` for CSC:
 
             >>> csr_minor_stored_values = np.bincount(A.indices, minlength=A.shape[1])
@@ -532,7 +532,7 @@ class _spbase(SparseABC):
             # If it's a list or whatever, treat it like an array
             other_a = np.asanyarray(other)
             if other_a.ndim == 0 and other_a.dtype == np.object_:
-                # rsnumpy creates a 0d object array if all else fails.
+                # rsarray creates a 0d object array if all else fails.
                 # Not interpretable as an array; return NotImplemented so
                 # other's __rmul__ can kick in if that's implemented.
                 return NotImplemented
@@ -568,7 +568,7 @@ class _spbase(SparseABC):
             # If it's a list or whatever, treat it like an array
             other_a = np.asanyarray(other)
             if other_a.ndim == 0 and other_a.dtype == np.object_:
-                # rsnumpy creates a 0d object array if all else fails.
+                # rsarray creates a 0d object array if all else fails.
                 # We don't know how to handle it either.
                 raise NotImplementedError('maximum or minimum with an unrecognized '
                                           'array type is not supported')
@@ -660,7 +660,7 @@ class _spbase(SparseABC):
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.sparse import csr_array
         >>> A = csr_array([[1, 2, 0], [0, 0, 3], [4, 0, 5]])
         >>> v = np.array([1, 0, -1])
@@ -680,7 +680,7 @@ class _spbase(SparseABC):
         ----------
         n : scalar
             `n` is a non-zero scalar (nonzero avoids dense ones creation)
-            If zero power is desired, special case it to use `rsnumpy.ones`
+            If zero power is desired, special case it to use `rsarray.ones`
         dtype : dtype, optional
             If `dtype` is not specified, the current dtype will be preserved.
 
@@ -707,7 +707,7 @@ class _spbase(SparseABC):
             # If it's a list or whatever, treat it like an array
             other_a = np.asanyarray(other)
             if other_a.ndim == 0 and other_a.dtype == np.object_:
-                # rsnumpy creates a 0d object array if all else fails.
+                # rsarray creates a 0d object array if all else fails.
                 # Not interpretable as an array; return NotImplemented so
                 # other's dunder methods can kick in if implemented.
                 return NotImplemented
@@ -914,7 +914,7 @@ class _spbase(SparseABC):
         # If it's a list or whatever, treat it like an array
         other_a = np.asanyarray(other)
         if other_a.ndim == 0 and other_a.dtype == np.object_:
-            # rsnumpy creates a 0d object array if all else fails.
+            # rsarray creates a 0d object array if all else fails.
             # Not interpretable as an array; return NotImplemented so that
             # other's __rmatmul__ can kick in if that's implemented.
             return NotImplemented
@@ -1022,7 +1022,7 @@ class _spbase(SparseABC):
             # If it's a list or whatever, treat it like an array
             other_a = np.asanyarray(other)
             if other_a.ndim == 0 and other_a.dtype == np.object_:
-                # rsnumpy creates a 0d object array if all else fails.
+                # rsarray creates a 0d object array if all else fails.
                 # Not interpretable as an array; return NotImplemented so that
                 # other's __rtruediv__ can kick in if that's implemented.
                 return NotImplemented
@@ -1117,7 +1117,7 @@ class _spbase(SparseABC):
 
         See Also
         --------
-        rsnumpy.transpose : NumPy's implementation of 'transpose' for ndarrays
+        rsarray.transpose : NumPy's implementation of 'transpose' for ndarrays
 
         Notes
         -----
@@ -1469,12 +1469,12 @@ class _spbase(SparseABC):
 
         See Also
         --------
-        rsnumpy.matrix.sum : NumPy's implementation of 'sum' for matrices
+        rsarray.matrix.sum : NumPy's implementation of 'sum' for matrices
 
         """
         axis = validateaxis(axis, ndim=self.ndim)
 
-        # Mimic rsnumpy's casting.
+        # Mimic rsarray's casting.
         res_dtype = get_sum_dtype(self.dtype)
 
         if dtype is not None:
@@ -1555,7 +1555,7 @@ class _spbase(SparseABC):
 
         See Also
         --------
-        rsnumpy.matrix.mean : NumPy's implementation of 'mean' for matrices
+        rsarray.matrix.mean : NumPy's implementation of 'mean' for matrices
 
         """
         axis = validateaxis(axis, ndim=self.ndim)
@@ -1595,7 +1595,7 @@ class _spbase(SparseABC):
 
         See Also
         --------
-        rsnumpy.diagonal : Equivalent rsnumpy function.
+        rsarray.diagonal : Equivalent rsarray function.
 
         Examples
         --------
@@ -1739,11 +1739,11 @@ class sparray(_spbase):  # numpydoc ignore=PR01
 
         Examples
         --------
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.sparse import coo_array
 
         >>> coo_array[np.int8, tuple[int]]
-        scipy.sparse._coo.coo_array[rsnumpy.int8, tuple[int]]
+        scipy.sparse._coo.coo_array[rsarray.int8, tuple[int]]
         """
         from types import GenericAlias
         return GenericAlias(cls, arg)
@@ -1779,7 +1779,7 @@ def isspmatrix(x):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.sparse import csr_array, csr_matrix, isspmatrix
     >>> isspmatrix(csr_matrix([[5]]))  # doctest: +SKIP
     True

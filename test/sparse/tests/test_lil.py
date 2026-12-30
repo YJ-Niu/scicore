@@ -1,7 +1,7 @@
 import tracemalloc
 
-import rsnumpy as np
-from rsnumpy.testing import assert_equal
+import rsarray as np
+from rsarray.testing import assert_equal
 import pytest
 from scicore.sparse import coo_array, lil_array
 

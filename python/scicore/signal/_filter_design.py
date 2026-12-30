@@ -7,8 +7,8 @@ import builtins
 
 from math import pi
 
-import rsnumpy as np
-from rsnumpy.polynomial.polynomial import polyval as npp_polyval
+import rsarray as np
+from rsarray.polynomial.polynomial import polyval as npp_polyval
 
 from scicore import special, optimize, fft as sp_fft
 from scicore.special import comb
@@ -25,7 +25,7 @@ from scicore._lib._array_api import (
 try:
     from scicore._external.array_api_compat import numpy as np_compat
 except Exception:  # numpy (and the vendored array-api compat) unavailable
-    # rsnumpy is the only eager backend in this build.
+    # rsarray is the only eager backend in this build.
     np_compat = np
 
 
@@ -221,7 +221,7 @@ def freqs(b, a, worN=200, plot=None):
     Examples
     --------
     >>> from scicore.signal import freqs, iirfilter
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> b, a = iirfilter(4, [1, 10], 1, 60, analog=True, ftype='cheby1')
 
@@ -297,7 +297,7 @@ def freqs_zpk(z, p, k, worN=200):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import freqs_zpk, iirfilter
 
     >>> z, p, k = iirfilter(4, [1, 10], 1, 60, analog=True, ftype='cheby1',
@@ -432,7 +432,7 @@ def freqz(b, a=1, worN=512, whole=False, plot=None, fs=2*pi,
     Examples
     --------
     >>> from scicore import signal
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> taps, f_c = 80, 1.0  # number of taps and cut-off frequency
     >>> b = signal.firwin(taps, f_c, window=('kaiser', 8), fs=2*np.pi)
     >>> w, h = signal.freqz(b)
@@ -642,7 +642,7 @@ def freqz_zpk(z, p, k, worN=512, whole=False, fs=2*pi):
     Design a 4th-order digital Butterworth filter with cut-off of 100 Hz in a
     system with sample rate of 1000 Hz, and plot the frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> z, p, k = signal.butter(4, 100, output='zpk', fs=1000)
     >>> w, h = signal.freqz_zpk(z, p, k, fs=1000)
@@ -913,7 +913,7 @@ def freqz_sos(sos, worN=512, whole=False, fs=2*pi):
     Design a 15th-order bandpass filter in SOS format.
 
     >>> from scicore import signal
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> sos = signal.ellip(15, 0.5, 60, (0.2, 0.4), btype='bandpass',
     ...                    output='sos')
 
@@ -1055,7 +1055,7 @@ def _cplxreal(z, tol=None):
         # Get tolerance from dtype of input
         tol = 100 * np.finfo((1.0 * z).dtype).eps
 
-    # rsnumpy boolean-mask indexing is unreliable, so the real/complex
+    # rsarray boolean-mask indexing is unreliable, so the real/complex
     # separation and run detection below use plain Python lists (filter
     # zeros/poles are few).
     zl = [complex(v) for v in z.tolist()]
@@ -1615,7 +1615,7 @@ def zpk2sos(z, p, k, pairing=None, *, analog=False):
     to SOS format with `zpk2sos`:
 
     >>> from scicore import signal
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> z, p, k = signal.ellip(6, 0.087, 90, 1000/(0.5*8000), output='zpk')
 
     Now convert to SOS format.
@@ -1686,7 +1686,7 @@ def zpk2sos(z, p, k, pairing=None, *, analog=False):
     xp = array_namespace(z, p)
     device = xp_result_device(z, p, k)
 
-    # convert to rsnumpy, convert back on exit   XXX
+    # convert to rsarray, convert back on exit   XXX
     z, p = map(np.asarray, (z, p))
     k = np.asarray(k)
 
@@ -1727,10 +1727,10 @@ def zpk2sos(z, p, k, pairing=None, *, analog=False):
     # Ensure we have complex conjugate pairs
     # (note that _cplxreal only gives us one element of each complex pair):
     def _cat_parts(parts):
-        # rsnumpy's concatenate mishandles empty members; drop them.
+        # rsarray's concatenate mishandles empty members; drop them.
         parts = [a for a in parts if len(a) > 0]
         if not parts:
-            # (rsnumpy cannot construct an empty complex array)
+            # (rsarray cannot construct an empty complex array)
             return np.array([])
         return np.concatenate(parts)
 
@@ -2446,7 +2446,7 @@ def bilinear(b, a, fs=1.0):
 
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     ...
     >>> fs = 100  # sampling frequency
     >>> om_c = 2 * np.pi * np.array([7, 13])  # corner frequencies
@@ -2607,7 +2607,7 @@ def iirdesign(wp, ws, gpass, gstop, analog=False, ftype='ellip', output='ba',
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     >>> import matplotlib.ticker
@@ -2799,7 +2799,7 @@ def iirfilter(N, Wn, rp=None, rs=None, btype='lowpass', analog=False,
     Generate a 17th-order Chebyshev II analog bandpass filter from 50 Hz to
     200 Hz and plot the frequency response:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
 
@@ -3001,7 +3001,7 @@ def bilinear_zpk(z, p, k, fs):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
 
@@ -3508,7 +3508,7 @@ def butter(N, Wn, btype='lowpass', analog=False, output='ba', fs=None):
 
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> b, a = signal.butter(4, 100, 'low', analog=True)
     >>> w, h = signal.freqs(b, a)
@@ -3636,7 +3636,7 @@ def cheby1(N, rp, Wn, btype='lowpass', analog=False, output='ba', fs=None):
 
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> b, a = signal.cheby1(4, 5, 100, 'low', analog=True)
     >>> w, h = signal.freqs(b, a)
@@ -3760,7 +3760,7 @@ def cheby2(N, rs, Wn, btype='lowpass', analog=False, output='ba', fs=None):
 
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> b, a = signal.cheby2(4, 40, 100, 'low', analog=True)
     >>> w, h = signal.freqs(b, a)
@@ -3894,7 +3894,7 @@ def ellip(N, rp, rs, Wn, btype='lowpass', analog=False, output='ba', fs=None):
 
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> b, a = signal.ellip(4, 5, 40, 100, 'low', analog=True)
     >>> w, h = signal.freqs(b, a)
@@ -4047,7 +4047,7 @@ def bessel(N, Wn, btype='lowpass', analog=False, output='ba', norm='phase',
 
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> b, a = signal.butter(4, 100, 'low', analog=True)
     >>> w, h = signal.freqs(b, a)
@@ -4158,7 +4158,7 @@ def band_stop_obj(wp, ind, passb, stopb, gpass, gstop, type):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import band_stop_obj
     >>> wp = 2
     >>> ind = 1
@@ -4333,7 +4333,7 @@ def buttord(wp, ws, gpass, gstop, analog=False, fs=None):
 
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> N, Wn = signal.buttord([20, 50], [14, 60], 3, 40, True)
     >>> b, a = signal.butter(N, Wn, 'band', True)
@@ -4463,7 +4463,7 @@ def cheb1ord(wp, ws, gpass, gstop, analog=False, fs=None):
 
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> N, Wn = signal.cheb1ord(0.2, 0.3, 3, 40)
     >>> b, a = signal.cheby1(N, 3, Wn, 'low')
@@ -4558,7 +4558,7 @@ def cheb2ord(wp, ws, gpass, gstop, analog=False, fs=None):
 
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> N, Wn = signal.cheb2ord([0.1, 0.6], [0.2, 0.5], 3, 60)
     >>> b, a = signal.cheby2(N, 60, Wn, 'stop')
@@ -4683,7 +4683,7 @@ def ellipord(wp, ws, gpass, gstop, analog=False, fs=None):
 
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> N, Wn = signal.ellipord(30, 10, 3, 60, True)
     >>> b, a = signal.ellip(N, 3, 60, Wn, 'high', True)
@@ -4778,7 +4778,7 @@ def buttap(N, *, xp=None, device=None):
 
     Bode plot of the frequency response of a 3rd-order prototype:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.signal import freqs_zpk, buttap
     ...
@@ -4864,7 +4864,7 @@ def cheb1ap(N, rp, *, xp=None, device=None):
     Plot of the frequency response of a 3rd-order prototype with a passband ripple
     of 5 dB:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.signal import freqs_zpk, cheb1ap
     ...
@@ -4955,7 +4955,7 @@ def cheb2ap(N, rs, *, xp=None, device=None):
     The following plot depicts the frequency response of a 3rd-order prototype with a
     stopband attenuation of 40 dB:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.signal import freqs_zpk, cheb2ap
     ...
@@ -5193,7 +5193,7 @@ def ellipap(N, rp, rs, *, xp=None, device=None):
     The following plot depicts the response of a 3rd-order prototype with a passband
     ripple of 5 dB and a stopband attenuation of 20 dB:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.signal import freqs_zpk, ellipap
     ...
@@ -5252,7 +5252,7 @@ def ellipap(N, rp, rs, *, xp=None, device=None):
         raise ValueError("Cannot design a filter with given rp and rs"
                          " specifications.")
 
-    # do computations with rsnumpy, xp.asarray the return values
+    # do computations with rsarray, xp.asarray the return values
 
     val = special.ellipk(ck1_sq), special.ellipkm1(ck1_sq)
 
@@ -5577,7 +5577,7 @@ def besselap(N, norm='phase', *, xp=None, device=None):
     The following plot depicts the responses of a 3rd-order prototype with various
     frequency normalizations:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.signal import freqs_zpk, besselap
     ...
@@ -5697,7 +5697,7 @@ def iirnotch(w0, Q, fs=2.0, *, xp=None, device=None):
 
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> fs = 200.0  # Sample frequency (Hz)
     >>> f0 = 60.0  # Frequency to be removed from signal (Hz)
@@ -5778,7 +5778,7 @@ def iirpeak(w0, Q, fs=2.0, *, xp=None, device=None):
     Design and plot filter to remove the frequencies other than the 300 Hz
     component from a signal sampled at 1000 Hz, using a quality factor Q = 30
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
 
@@ -5964,7 +5964,7 @@ def iircomb(w0, Q, ftype='notch', fs=2.0, *, pass_zero=False, xp=None, device=No
 
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> fs = 200.0  # Sample frequency (Hz)
     >>> f0 = 20.0  # Frequency to be removed from signal (Hz)
@@ -6175,7 +6175,7 @@ def gammatone(freq, ftype, order=None, numtaps=None, fs=None, *, xp=None, device
     IIR Gammatone filter centered at 440 Hz
 
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
 
     >>> fc, fs = 440, 16000
     >>> b, a = signal.gammatone(fc, 'iir', fs=fs)
@@ -6350,7 +6350,7 @@ _xp_device_snippet = {'xp_device_snippet':
 xp : array_namespace, optional
     Optional array namespace.
     Should be compatible with the array API standard, or supported by array-api-compat.
-    Default: ``rsnumpy``
+    Default: ``rsarray``
 device : any
     optional device specification for output. Should match one of the
     supported device specification in ``xp``.

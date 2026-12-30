@@ -40,9 +40,9 @@ from operator import mul
 
 import mmap as mm
 
-import rsnumpy as np
-from rsnumpy import frombuffer, dtype, empty, array, asarray
-from rsnumpy import little_endian as LITTLE_ENDIAN
+import rsarray as np
+from rsarray import frombuffer, dtype, empty, array, asarray
+from rsarray import little_endian as LITTLE_ENDIAN
 from functools import reduce
 
 
@@ -180,7 +180,7 @@ class netcdf_file:
     To create a NetCDF file:
 
     >>> from scicore.io import netcdf_file
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> f = netcdf_file('simple.nc', 'w')
     >>> f.history = 'Created for a test'
     >>> f.createDimension('time', 10)
@@ -808,7 +808,7 @@ class netcdf_variable:
 
     `netcdf_variable` objects are constructed by calling the method
     `netcdf_file.createVariable` on the `netcdf_file` object. `netcdf_variable`
-    objects behave much like array objects defined in rsnumpy, except that their
+    objects behave much like array objects defined in rsarray, except that their
     data resides in a file. Data is read by indexing and written by assigning
     to an indexed subset; the entire array can be accessed by the index ``[:]``
     or (for scalars) by using the methods `getValue` and `assignValue`.
@@ -901,7 +901,7 @@ class netcdf_variable:
         """Returns the shape tuple of the data variable.
 
         This is a read-only attribute and can not be modified in the
-        same manner of other rsnumpy arrays.
+        same manner of other rsarray arrays.
         """
         return self.data.shape
 
@@ -1075,7 +1075,7 @@ class netcdf_variable:
         """
         Applies the given missing value to the data array.
 
-        Returns a rsnumpy.ma array, with any value equal to missing_value masked
+        Returns a rsarray.ma array, with any value equal to missing_value masked
         out (unless missing_value is None, in which case the original array is
         returned).
         """

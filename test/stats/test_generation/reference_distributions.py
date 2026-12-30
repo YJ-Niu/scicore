@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 import mpmath
 from mpmath import mp
 

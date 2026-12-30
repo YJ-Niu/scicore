@@ -1,8 +1,8 @@
 """Regression tests for optimize.
 
 """
-import rsnumpy as np
-from rsnumpy.testing import assert_almost_equal
+import rsarray as np
+from rsarray.testing import assert_almost_equal
 from pytest import raises as assert_raises
 
 import scicore.optimize

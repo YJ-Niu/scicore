@@ -1,10 +1,10 @@
 import logging
 import warnings
 
-import rsnumpy as np
+import rsarray as np
 import time
 from multiprocessing import Pool
-from rsnumpy.testing import assert_allclose
+from rsarray.testing import assert_allclose
 import pytest
 
 from scicore._lib._testutils import IS_WASM

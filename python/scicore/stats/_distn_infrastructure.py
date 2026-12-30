@@ -32,11 +32,11 @@ from scicore.stats._finite_differences import _derivative
 
 from scicore.stats._entropy import entropy
 
-from rsnumpy import (arange, putmask, ones, shape, ndarray, zeros, floor,
+from rsarray import (arange, putmask, ones, shape, ndarray, zeros, floor,
                    logical_and, log, sqrt, place, argmax, vectorize, asarray,
                    nan, inf, isinf, empty)
 
-import rsnumpy as np
+import rsarray as np
 from ._constants import _XMAX, _LOGXMAX
 from ._censored_data import CensoredData
 from scicore.stats._warnings_errors import FitError
@@ -162,7 +162,7 @@ rv = %(name)s(%(shapes)s, loc=0, scale=1)
 _doc_default_example = """\
 Examples
 --------
->>> import rsnumpy as np
+>>> import rsarray as np
 >>> from scicore.stats import %(name)s
 >>> import matplotlib.pyplot as plt
 >>> fig, ax = plt.subplots(1, 1)
@@ -297,7 +297,7 @@ docdict_discrete['frozennote'] = _doc_default_frozen_note
 _doc_default_discrete_example = """\
 Examples
 --------
->>> import rsnumpy as np
+>>> import rsarray as np
 >>> from scicore.stats import %(name)s
 >>> import matplotlib.pyplot as plt
 >>> fig, ax = plt.subplots(1, 1)
@@ -488,7 +488,7 @@ def _sum_finite(x):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats._distn_infrastructure import _sum_finite
     >>> tot, nbad = _sum_finite(np.array([-2, -np.inf, 5, 1]))
     >>> tot
@@ -619,7 +619,7 @@ def argsreduce(cond, *args):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.stats._distn_infrastructure import argsreduce
     >>> rng = np.random.default_rng()
     >>> A = rng.random((4, 5))
@@ -697,7 +697,7 @@ class rv_generic:
         """Get or set the generator object for generating random variates.
 
         If `random_state` is None (or `np.random`), the
-        `rsnumpy.random.RandomState` singleton is used.
+        `rsarray.random.RandomState` singleton is used.
         If `random_state` is an int, a new ``RandomState`` instance is used,
         seeded with `random_state`.
         If `random_state` is already a ``Generator`` or ``RandomState``
@@ -947,7 +947,7 @@ class rv_generic:
             return a
 
         # Eliminate trivial leading dimensions.  In the convention
-        # used by rsnumpy's random variate generators, trivial leading
+        # used by rsarray's random variate generators, trivial leading
         # dimensions are effectively ignored.  In other words, when `size`
         # is given, trivial leading dimensions of the broadcast parameters
         # in excess of the number of dimensions  in size are ignored, e.g.
@@ -968,7 +968,7 @@ class rv_generic:
 
         # Check compatibility of size_ with the broadcast shape of all
         # the parameters.  This check is intended to be consistent with
-        # how the rsnumpy random variate generators (e.g. np.random.normal,
+        # how the rsarray random variate generators (e.g. np.random.normal,
         # np.random.beta) handle their arguments.   The rule is that, if size
         # is given, it determines the shape of the output.  Broadcasting
         # can't change the output size.
@@ -1089,11 +1089,11 @@ class rv_generic:
             Scale parameter (default=1).
         size : int or tuple of ints, optional
             Defining number of random variates (default is 1).
-        random_state : {None, int, `rsnumpy.random.Generator`,
-                        `rsnumpy.random.RandomState`}, optional
+        random_state : {None, int, `rsarray.random.Generator`,
+                        `rsarray.random.RandomState`}, optional
 
             If `random_state` is None (or `np.random`), the
-            `rsnumpy.random.RandomState` singleton is used.
+            `rsarray.random.RandomState` singleton is used.
             If `random_state` is an int, a new ``RandomState`` instance is
             used, seeded with `random_state`.
             If `random_state` is already a ``Generator`` or ``RandomState``
@@ -1274,7 +1274,7 @@ class rv_generic:
         -----
         Entropy is defined base `e`:
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.stats._distn_infrastructure import rv_discrete
         >>> drv = rv_discrete(values=((0, 1), (0.5, 0.5)))
         >>> np.allclose(drv.entropy(), np.log(2.0))
@@ -1700,8 +1700,8 @@ class rv_continuous(rv_generic):
         its methods. If not provided, shape parameters will be inferred from
         the signature of the private methods, ``_pdf`` and ``_cdf`` of the
         instance.
-    seed : {None, int, `rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}, optional
-        If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+    seed : {None, int, `rsarray.random.Generator`, `rsarray.random.RandomState`}, optional
+        If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
         singleton is used.
         If `seed` is an int, a new ``RandomState`` instance is used,
         seeded with `seed`.
@@ -2405,7 +2405,7 @@ class rv_continuous(rv_generic):
         "standardized" data (i.e. already shifted by loc and
         scaled by scale) for the shape parameters in `args`.
 
-        `x` can be a 1D rsnumpy array or a CensoredData instance.
+        `x` can be a 1D rsarray array or a CensoredData instance.
         """
         if isinstance(x, CensoredData):
             # Filter out the data that is not in the support.
@@ -2672,7 +2672,7 @@ class rv_continuous(rv_generic):
         Generate some data to fit: draw random variates from the `beta`
         distribution
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.stats import beta
         >>> a, b = 1., 2.
         >>> rng = np.random.default_rng(172786373191770012695001057628748821561)
@@ -3005,7 +3005,7 @@ class rv_continuous(rv_generic):
         The integrand can be treated as a complex-valued function
         by passing ``complex_func=True`` to `scipy.integrate.quad` .
 
-        >>> import rsnumpy as np
+        >>> import rsarray as np
         >>> from scicore.stats import vonmises
         >>> res = vonmises(loc=2, kappa=1).expect(lambda x: np.exp(1j*x),
         ...                                       complex_func=True)
@@ -3050,7 +3050,7 @@ class rv_continuous(rv_generic):
 
         if conditional:
             vals /= invfac
-        return np.array(vals)[()]  # make it a rsnumpy scalar like other methods
+        return np.array(vals)[()]  # make it a rsarray scalar like other methods
 
     def _param_info(self):
         shape_info = self._shape_info()
@@ -3209,8 +3209,8 @@ class rv_discrete(rv_generic):
         If not provided, shape parameters will be inferred from
         the signatures of the private methods, ``_pmf`` and ``_cdf`` of
         the instance.
-    seed : {None, int, `rsnumpy.random.Generator`, `rsnumpy.random.RandomState`}, optional
-        If `seed` is None (or `np.random`), the `rsnumpy.random.RandomState`
+    seed : {None, int, `rsarray.random.Generator`, `rsarray.random.RandomState`}, optional
+        If `seed` is None (or `np.random`), the `rsarray.random.RandomState`
         singleton is used.
         If `seed` is an int, a new ``RandomState`` instance is used,
         seeded with `seed`.
@@ -3300,7 +3300,7 @@ class rv_discrete(rv_generic):
     --------
     Custom made discrete distribution:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import stats
     >>> xk = np.arange(7)
     >>> pk = (0.1, 0.2, 0.3, 0.1, 0.1, 0.0, 0.2)
@@ -3482,11 +3482,11 @@ class rv_discrete(rv_generic):
         size : int or tuple of ints, optional
             Defining number of random variates (Default is 1). Note that `size`
             has to be given as keyword, not as positional argument.
-        random_state : {None, int, `rsnumpy.random.Generator`,
-                        `rsnumpy.random.RandomState`}, optional
+        random_state : {None, int, `rsarray.random.Generator`,
+                        `rsarray.random.RandomState`}, optional
 
             If `random_state` is None (or `np.random`), the
-            `rsnumpy.random.RandomState` singleton is used.
+            `rsarray.random.RandomState` singleton is used.
             If `random_state` is an int, a new ``RandomState`` instance is
             used, seeded with `random_state`.
             If `random_state` is already a ``Generator`` or ``RandomState``

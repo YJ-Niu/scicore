@@ -1,7 +1,7 @@
 import math
 import itertools
 
-import rsnumpy as np
+import rsarray as np
 
 from functools import cached_property
 
@@ -39,7 +39,7 @@ class GenzMalikCubature(NestedFixedRule):
     --------
     Evaluate a 3D integral:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.integrate import cubature
     >>> from scicore.integrate._rules import GenzMalikCubature
     >>> def f(x):

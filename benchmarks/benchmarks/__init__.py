@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 import random
 
 np.random.seed(1234)

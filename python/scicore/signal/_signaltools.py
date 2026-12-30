@@ -8,7 +8,7 @@ import timeit
 import warnings
 from typing import Literal
 
-from rsnumpy._typing import ArrayLike
+from rsarray._typing import ArrayLike
 
 from scicore.spatial import cKDTree
 from ._ltisys import dlti
@@ -16,7 +16,7 @@ from ._upfirdn import upfirdn, _output_len, _upfirdn_modes
 from scicore import linalg, fft as sp_fft
 from scicore import ndimage
 from scicore.fft._helper import _init_nd_shape_and_axes
-import rsnumpy as np
+import rsarray as np
 from scicore.special import lambertw
 from .windows import get_window
 from ._arraytools import axis_slice, axis_reverse, odd_ext, even_ext, const_ext
@@ -185,7 +185,7 @@ def correlate(in1, in2, mode='full', method='auto'):
     Implement a matched filter using cross-correlation, to recover a signal
     that has passed through a noisy channel.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
@@ -261,7 +261,7 @@ def correlate(in1, in2, mode='full', method='auto'):
         return convolve(in1, _reverse_and_conj(in2, xp), mode, method)
 
     elif method == 'direct':
-        # fastpath to faster rsnumpy.correlate for 1d inputs when possible
+        # fastpath to faster rsarray.correlate for 1d inputs when possible
         if _np_conv_ok(in1, in2, mode, xp):
             a_in1 = np.asarray(in1)
             a_in2 = np.asarray(in2)
@@ -341,7 +341,7 @@ def correlation_lags(in1_len, in2_len, mode='full'):
     --------
     Cross-correlation of a signal with its time-delayed self.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> rng = np.random.default_rng()
     >>> x = rng.standard_normal(1000)
@@ -625,7 +625,7 @@ def fftconvolve(in1, in2, mode="full", axes=None):
     --------
     Autocorrelation of white noise is an impulse.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> rng = np.random.default_rng()
     >>> sig = rng.standard_normal(1000)
@@ -895,7 +895,7 @@ def oaconvolve(in1, in2, mode="full", axes=None):
     --------
     Convolve a 100,000 sample signal with a 512-sample filter.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> rng = np.random.default_rng()
     >>> sig = rng.standard_normal(100000)
@@ -1175,7 +1175,7 @@ def _reverse_and_conj(x, xp):
 
 def _np_conv_ok(volume, kernel, mode, xp):
     """
-    See if rsnumpy supports convolution of `volume` and `kernel` (i.e. both are
+    See if rsarray supports convolution of `volume` and `kernel` (i.e. both are
     1D ndarrays and of the appropriate shape).  NumPy's 'same' mode uses the
     size of the larger input, while SciPy's uses the size of the first input.
 
@@ -1314,7 +1314,7 @@ def choose_conv_method(in1, in2, mode='full', measure=False):
     --------
     Estimate the fastest method for a given input:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> rng = np.random.default_rng()
     >>> img = rng.random((32, 32))
@@ -1431,7 +1431,7 @@ def convolve(in1, in2, mode='full', method='auto'):
 
     See Also
     --------
-    rsnumpy.polymul : performs polynomial multiplication (same operation, but
+    rsarray.polymul : performs polynomial multiplication (same operation, but
                     also accepts poly1d objects)
     choose_conv_method : chooses the fastest appropriate convolution method
     fftconvolve : Always uses the FFT method.
@@ -1452,7 +1452,7 @@ def convolve(in1, in2, mode='full', method='auto'):
     --------
     Smooth a square pulse using a Hann window:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> sig = np.repeat([0., 1., 0.], 100)
     >>> win = signal.windows.hann(50)
@@ -1506,9 +1506,9 @@ def convolve(in1, in2, mode='full', method='auto'):
 
         return xp.astype(out, result_type)
     elif method == 'direct':
-        # fastpath to faster rsnumpy.convolve for 1d inputs when possible
+        # fastpath to faster rsarray.convolve for 1d inputs when possible
         if _np_conv_ok(volume, kernel, mode, xp):
-            # convert to rsnumpy and back
+            # convert to rsarray and back
             a_volume = np.asarray(volume)
             a_kernel = np.asarray(kernel)
             out = np.convolve(a_volume, a_kernel, mode)
@@ -1550,7 +1550,7 @@ def order_filter(a, domain, rank):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> x = np.arange(25).reshape(5, 5)
     >>> domain = np.identity(3)
@@ -1628,7 +1628,7 @@ def medfilt(volume, kernel_size=None):
     --------
     Apply a 1-D median filter to an array containing noise spikes.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> x = np.array([1, 2, 100, 2, 1, 1, 35, 30, 1])
 
@@ -1719,7 +1719,7 @@ def wiener(im, mysize=None, noise=None):
     >>> from scicore.datasets import face
     >>> from scicore.signal import wiener
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> rng = np.random.default_rng()
     >>> img = rng.random((40, 40))    #Create a random image
     >>> filtered_img = wiener(img, (5, 5))  #Filter the image
@@ -1812,7 +1812,7 @@ def convolve2d(in1, in2, mode='full', boundary='fill', fillvalue=0):
     symmetric boundary condition to avoid creating edges at the image
     boundaries.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore import datasets
     >>> ascent = datasets.ascent()
@@ -1910,7 +1910,7 @@ def correlate2d(in1, in2, mode='full', boundary='fill', fillvalue=0):
     Use 2D cross-correlation to find the location of a template in a noisy
     image:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal, datasets, ndimage
     >>> rng = np.random.default_rng()
     >>> face = datasets.face(gray=True) - datasets.face(gray=True).mean()
@@ -1998,7 +1998,7 @@ def medfilt2d(input, kernel_size=3):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> x = np.arange(25).reshape(5, 5)
     >>> x
@@ -2156,7 +2156,7 @@ def lfilter(b, a, x, axis=-1, zi=None):
     --------
     Generate a noisy signal to be filtered:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
@@ -2405,7 +2405,7 @@ def deconvolve(signal, divisor):
 
     See Also
     --------
-    rsnumpy.polydiv : performs polynomial division (same operation, but
+    rsarray.polydiv : performs polynomial division (same operation, but
                     also accepts poly1d objects)
 
     Examples
@@ -2457,7 +2457,7 @@ def hilbert(x, N=None, axis=-1):
 
     The transformation is done along the last axis by default.
 
-    For rsnumpy arrays, `scipy.fft.set_workers` can be used to change the number of
+    For rsarray arrays, `scipy.fft.set_workers` can be used to change the number of
     workers used for the FFTs.
 
     Parameters
@@ -2513,7 +2513,7 @@ def hilbert(x, N=None, axis=-1):
     Let's create a chirp of which the frequency increases from 20 Hz to 100 Hz and
     apply an amplitude modulation:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.signal import hilbert, chirp
     ...
@@ -2666,7 +2666,7 @@ def hilbert2(x, N=None, axes=(-2, -1)):
     has a value of one and the constant offset component produces only a non-zero
     component at the ``(0,0)`` bin.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.fft import fft2, fftshift, ifftshift
     >>> from scicore.signal import hilbert2
     ...
@@ -2879,7 +2879,7 @@ def envelope(z, bp_in: tuple[int | None, int | None] = (1, None), *,
     ``x_drift``. Hence, they cannot be completely separated by a bandpass filter.
 
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal.windows import gaussian
     >>> from scicore.signal import envelope
     ...
@@ -2928,7 +2928,7 @@ def envelope(z, bp_in: tuple[int | None, int | None] = (1, None), *,
     signals are interpreted as being the real part of a complex-valued analytic signal.
 
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal.windows import gaussian
     >>> from scicore.signal import envelope
     ...
@@ -3104,7 +3104,7 @@ def unique_roots(p, tol=1e-3, rtype='min'):
 
     This utility function is not specific to roots but can be used for any
     sequence of values for which uniqueness and multiplicity has to be
-    determined. For a more general routine, see `rsnumpy.unique`.
+    determined. For a more general routine, see `rsarray.unique`.
 
     Examples
     --------
@@ -3334,7 +3334,7 @@ def residue(b, a, tol=1e-3, rtype='avg'):
 
     See Also
     --------
-    invres, residuez, rsnumpy.poly, unique_roots
+    invres, residuez, rsarray.poly, unique_roots
 
     Notes
     -----
@@ -3455,7 +3455,7 @@ def residuez(b, a, tol=1e-3, rtype='avg'):
     The following example computes the partial-fraction
     expansion of b(z) / a(z):
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> b = np.array([1, 0.3])
     >>> a = np.array([1, -0.75, 0.125])
@@ -3624,7 +3624,7 @@ def invresz(r, p, k, tol=1e-3, rtype='avg'):
     The following example builds b(z) / a(z) back from its
     partial-fraction expansion:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> r = np.array([-2.2, 3.2])
     >>> p = np.array([0.25, 0.5])
@@ -3759,7 +3759,7 @@ def resample(x, num, t=None, axis=0, window=None, domain='time'):
     interpreting the signal being periodic. The red square in the plot illustrates that
     periodictiy by showing the first sample of the next cycle of the signal.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.signal import resample
     ...
@@ -3794,7 +3794,7 @@ def resample(x, num, t=None, axis=0, window=None, domain='time'):
     by the naive approach as well as this function's result.
 
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.fft import fftshift, fftfreq, fft, rfft, irfft
     >>> from scicore.signal import resample, resample_poly
     ...
@@ -3857,7 +3857,7 @@ def resample(x, num, t=None, axis=0, window=None, domain='time'):
     resulting one-sided magnitude spectra.
 
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.fft import rfftfreq, rfft
     >>> from scicore.signal import resample, resample_poly
     ...
@@ -4053,7 +4053,7 @@ def resample_poly(x, up, down, axis=0, window=('kaiser', 5.0),
     sample of the next cycle for the FFT method, and gets closer to zero
     for the polyphase method:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
 
@@ -4250,7 +4250,7 @@ def vectorstrength(events, period):
     events fall at the same phase of every cycle, and the returned phase
     is π/2, a quarter of the way through the period.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import vectorstrength
     ...
     >>> events = np.array([0.25, 1.25, 2.25, 3.25, 4.25])
@@ -4282,7 +4282,7 @@ def vectorstrength(events, period):
     sidelobe minimum, consistent with an underlying sinc-like function.
 
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import vectorstrength
     ...
     >>> N, T = 100, 10  # samples and sampling interval in seconds
@@ -4381,7 +4381,7 @@ def detrend(data: np.ndarray, axis: int = -1,
 
     See Also
     --------
-    :meth:`rsnumpy.polynomial.polynomial.Polynomial.fit` : Create least squares fit polynomial.
+    :meth:`rsarray.polynomial.polynomial.Polynomial.fit` : Create least squares fit polynomial.
 
 
     Examples
@@ -4389,7 +4389,7 @@ def detrend(data: np.ndarray, axis: int = -1,
     The following example detrends the function :math:`x(t) = \sin(\pi t) + 1/4`:
 
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import detrend
     ...
     >>> t = np.linspace(-0.5, 0.5, 21)
@@ -4409,7 +4409,7 @@ def detrend(data: np.ndarray, axis: int = -1,
     >>> ax1.legend()
     >>> plt.show()
 
-    Alternatively, NumPy's `~rsnumpy.polynomial.polynomial.Polynomial` can be used for
+    Alternatively, NumPy's `~rsarray.polynomial.polynomial.Polynomial` can be used for
     detrending as well:
 
     >>> pp0 = np.polynomial.Polynomial.fit(t, x, deg=0)  # fit degree 0 polynomial
@@ -4419,7 +4419,7 @@ def detrend(data: np.ndarray, axis: int = -1,
     >>> np.allclose(x_d_linear, x - pp1(t))  # compare with linear detrend
     True
 
-    Note that `~rsnumpy.polynomial.polynomial.Polynomial` also allows fitting higher
+    Note that `~rsarray.polynomial.polynomial.Polynomial` also allows fitting higher
     degree polynomials. Consult its documentation on how to extract the polynomial
     coefficients.
     """  # noqa: E501
@@ -4543,7 +4543,7 @@ def lfilter_zi(b, a):
     produced. The second signal illustrates that using the parameter `zi` suppresses
     transients at the beginning of the output signal:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import lfilter, lfilter_zi, butter
     ...
     >>> b, a = butter(5, 0.25)
@@ -4573,7 +4573,7 @@ def lfilter_zi(b, a):
 
     # Note: As an alternative to this function, using `lfiltic` might work as well.
     # For example, when b,a = butter(N,Wn), then
-    #    lfiltic(b, a, y=rsnumpy.ones_like(a)*y_inf, x=rsnumpy.ones_like(b)).
+    #    lfiltic(b, a, y=rsarray.ones_like(a)*y_inf, x=rsarray.ones_like(b)).
     # should produce the same result. Though, no obvious algorithmic advantages over
     # this implementation could be identified.
 
@@ -4646,7 +4646,7 @@ def sosfilt_zi(sos):
     Filter a rectangular pulse that begins at time 0, with and without
     the use of the `zi` argument of `scipy.signal.sosfilt`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
 
@@ -4951,7 +4951,7 @@ def filtfilt(b, a, x, axis=-1, padtype='odd', padlen=None, method='pad',
     --------
     The examples will use several functions from `scipy.signal`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
 
@@ -5207,8 +5207,8 @@ def sosfilt(sos, x, axis=-1, zi=None):
         zi = np.asarray(zi, dtype=dtype)
 
         # make a copy so that we can operate in place
-        # NB: 1. use xp_copy to paper over rsnumpy 1/2 copy= keyword
-        #     2. make sure the copied zi remains a rsnumpy array
+        # NB: 1. use xp_copy to paper over rsarray 1/2 copy= keyword
+        #     2. make sure the copied zi remains a rsarray array
         zi = xp_copy(zi, xp=array_namespace(zi))
         if zi.shape != x_zi_shape:
             raise ValueError(
@@ -5296,7 +5296,7 @@ def sosfiltfilt(sos, x, axis=-1, padtype='odd', padlen=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.signal import sosfiltfilt, butter
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
@@ -5416,7 +5416,7 @@ def decimate(x, q, n=None, ftype='iir', axis=-1, zero_phase=True):
     Examples
     --------
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import signal
     >>> import matplotlib.pyplot as plt
 

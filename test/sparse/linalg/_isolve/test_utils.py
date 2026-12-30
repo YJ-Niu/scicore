@@ -1,4 +1,4 @@
-import rsnumpy as np
+import rsarray as np
 from pytest import raises as assert_raises
 
 import scicore.sparse.linalg._isolve.utils as utils

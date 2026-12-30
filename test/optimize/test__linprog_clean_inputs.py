@@ -6,9 +6,9 @@ import warnings
 from copy import deepcopy
 from datetime import date
 
-import rsnumpy as np
-from rsnumpy.testing import assert_, assert_allclose, assert_equal
-from rsnumpy.exceptions import VisibleDeprecationWarning
+import rsarray as np
+from rsarray.testing import assert_, assert_allclose, assert_equal
+from rsarray.exceptions import VisibleDeprecationWarning
 from pytest import raises as assert_raises
 
 from scicore.optimize._linprog_util import _clean_inputs, _LPProblem

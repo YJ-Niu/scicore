@@ -2,12 +2,12 @@
 # Author:  Travis Oliphant, 2002
 #
 
-import rsnumpy as np
+import rsarray as np
 import math
 import warnings
 from collections import defaultdict
 from heapq import heapify, heappop
-from rsnumpy import (pi, asarray, floor, isscalar, sqrt, where,
+from rsarray import (pi, asarray, floor, isscalar, sqrt, where,
                    sin, place, issubdtype, extract, inexact, nan, zeros, sinc)
 
 from scicore._lib._array_api import array_namespace, xp_capabilities, xp_device
@@ -113,7 +113,7 @@ def diric(x, n):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore import special
     >>> import matplotlib.pyplot as plt
 
@@ -149,7 +149,7 @@ def diric(x, n):
 
     Now find the same values (up to sign) using `diric`. We multiply
     by `k` to account for the different scaling conventions of
-    `rsnumpy.fft.fft` and `diric`:
+    `rsarray.fft.fft` and `diric`:
 
     >>> theta = np.linspace(0, 2*np.pi, m, endpoint=False)
     >>> k * special.diric(theta, k)
@@ -282,7 +282,7 @@ def jnyn_zeros(n, nt):
 
     Plot :math:`J_1`, :math:`J_1'`, :math:`Y_1`, :math:`Y_1'` and their roots.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.special import jnyn_zeros, jvp, jn, yvp, yn
     >>> jn_roots, jnp_roots, yn_roots, ynp_roots = jnyn_zeros(1, 3)
@@ -361,7 +361,7 @@ def jn_zeros(n, nt):
     Plot :math:`J_3` and its first four positive roots. Note
     that the root located at 0 is not returned by `jn_zeros`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.special import jn, jn_zeros
     >>> j3_roots = jn_zeros(3, 4)
@@ -425,7 +425,7 @@ def jnp_zeros(n, nt):
     compute the locations of the peaks of :math:`J_n`. Plot
     :math:`J_2`, :math:`J_2'` and the locations of the roots of :math:`J_2'`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.special import jn, jnp_zeros, jvp
     >>> j2_roots = jnp_zeros(2, 4)
@@ -484,7 +484,7 @@ def yn_zeros(n, nt):
 
     Plot :math:`Y_2` and its first four roots.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.special import yn, yn_zeros
     >>> xmin = 2
@@ -545,7 +545,7 @@ def ynp_zeros(n, nt):
     Plot :math:`Y_0`, :math:`Y_0'` and confirm visually that the roots of
     :math:`Y_0'` are located at local extrema of :math:`Y_0`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.special import yn, ynp_zeros, yvp
     >>> zeros = ynp_zeros(0, 4)
@@ -603,7 +603,7 @@ def y0_zeros(nt, complex=False):
     Compute the first 4 real roots and the derivatives at the roots of
     :math:`Y_0`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import y0_zeros
     >>> zeros, grads = y0_zeros(4)
     >>> with np.printoptions(precision=5):
@@ -679,7 +679,7 @@ def y1_zeros(nt, complex=False):
     Compute the first 4 real roots and the derivatives at the roots of
     :math:`Y_1`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import y1_zeros
     >>> zeros, grads = y1_zeros(4)
     >>> with np.printoptions(precision=5):
@@ -761,7 +761,7 @@ def y1p_zeros(nt, complex=False):
     Compute the first four roots of :math:`Y_1'` and the values of
     :math:`Y_1` at these roots.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import y1p_zeros
     >>> y1grad_roots, y1_values = y1p_zeros(4)
     >>> with np.printoptions(precision=5):
@@ -868,7 +868,7 @@ def jvp(v, z, n=1):
     Compute the first derivative of the Bessel function of the first
     kind of order 0 at several points by providing an array for `z`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> points = np.array([0., 1.5, 3.])
     >>> jvp(0, points, 1)
     array([-0.        , -0.55793651, -0.33905896])
@@ -948,7 +948,7 @@ def yvp(v, z, n=1):
     Compute the first derivative of the Bessel function of the
     second kind of order 0 at several points by providing an array for `z`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> points = np.array([0.5, 1.5, 3.])
     >>> yvp(0, points, 1)
     array([ 1.47147239,  0.41230863, -0.32467442])
@@ -1030,7 +1030,7 @@ def kvp(v, z, n=1):
     Compute the first derivative of the modified Bessel function of the
     second kind of order 0 at several points by providing an array for `z`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> points = np.array([0.5, 1.5, 3.])
     >>> kvp(0, points, 1)
     array([-1.65644112, -0.2773878 , -0.04015643])
@@ -1112,7 +1112,7 @@ def ivp(v, z, n=1):
     Compute the first derivative of the modified Bessel function of the
     first kind of order 0 at several points by providing an array for `z`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> points = np.array([0., 1.5, 3.])
     >>> ivp(0, points, 1)
     array([0.        , 0.98166643, 3.95337022])
@@ -1193,7 +1193,7 @@ def h1vp(v, z, n=1):
     Compute the first derivative of the Hankel function of the first kind
     of order 0 at several points by providing an array for `z`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> points = np.array([0.5, 1.5, 3.])
     >>> h1vp(0, points, 1)
     array([-0.24226846+1.47147239j, -0.55793651+0.41230863j,
@@ -1262,7 +1262,7 @@ def h2vp(v, z, n=1):
     Compute the first derivative of the Hankel function of the second kind
     of order 0 at several points by providing an array for `z`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> points = np.array([0.5, 1.5, 3.])
     >>> h2vp(0, points, 1)
     array([-0.24226846-1.47147239j, -0.55793651-0.41230863j,
@@ -1612,7 +1612,7 @@ def assoc_laguerre(x, n, k=0.0):
     Evaluate the associated Laguerre polynomial :math:`L_3^{(2)}` at
     :math:`x = 1`:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import assoc_laguerre, eval_genlaguerre
     >>> np.isclose(assoc_laguerre(1, 3, 2), 7/3)
     True
@@ -1735,7 +1735,7 @@ def mathieu_even_coef(m, q):
     ``mathieu_cem(5, 14, x)``, the even Mathieu function of order `m = 5` and
     parameter `q = 14`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.special import mathieu_even_coef, mathieu_cem
     >>> m = 5
@@ -1845,7 +1845,7 @@ def mathieu_odd_coef(m, q):
     ``mathieu_sem(5, 11, x)``, the odd Mathieu function of order `m = 5` and
     parameter `q = 11`.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> from scicore.special import mathieu_odd_coef, mathieu_sem
     >>> m = 5
@@ -2125,7 +2125,7 @@ def bernoulli(n):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import bernoulli, zeta
     >>> bernoulli(4)
     array([ 1.        , -0.5       ,  0.16666667,  0.        , -0.03333333])
@@ -2189,7 +2189,7 @@ def euler(n):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import euler
     >>> euler(6)
     array([  1.,   0.,  -1.,   0.,   5.,   0., -61.])
@@ -2244,7 +2244,7 @@ def lqn(n, z):
     --------
     Compute :math:`Q_n(x)` and its derivatives on an interval.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import lqn
     >>> import matplotlib.pyplot as plt
 
@@ -2947,7 +2947,7 @@ def comb(N, k, *, exact=False, repetition=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import comb
     >>> k = np.array([3, 4])
     >>> n = np.array([10, 10])
@@ -3026,7 +3026,7 @@ def perm(N, k, exact=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import perm
     >>> k = np.array([3, 4])
     >>> n = np.array([10, 10])
@@ -3415,7 +3415,7 @@ def factorial(n, exact=False, extend="zero"):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import factorial
     >>> arr = np.array([3, 4, 5])
     >>> factorial(arr, exact=False)
@@ -3624,7 +3624,7 @@ def stirling2(N, K, *, exact=False):
     - If K > N, then 0 is returned.
 
     The output type will always be `int` or ndarray of `object`.
-    The input must contain either rsnumpy or python integers otherwise a
+    The input must contain either rsarray or python integers otherwise a
     TypeError is raised.
 
     References
@@ -3638,7 +3638,7 @@ def stirling2(N, K, *, exact=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import stirling2
     >>> k = np.array([3, -1, 3])
     >>> n = np.array([10, 10, 9])
@@ -3756,7 +3756,7 @@ def zeta(x, q=None, out=None):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.special import zeta, polygamma, factorial
 
     Some specific values:

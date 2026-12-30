@@ -4,7 +4,7 @@ Convenience interface to N-D interpolation
 .. versionadded:: 0.9
 
 """
-import rsnumpy as np
+import rsarray as np
 from ._interpnd import (LinearNDInterpolator, NDInterpolatorBase,
      CloughTocher2DInterpolator, _ndim_coords_from_arrays)
 from scicore.spatial import KDTree
@@ -66,7 +66,7 @@ class NearestNDInterpolator(NDInterpolatorBase):
     We can interpolate values on a 2D plane:
 
     >>> from scicore.interpolate import NearestNDInterpolator
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
     >>> x = rng.random(10) - 0.5
@@ -258,7 +258,7 @@ def griddata(points, values, xi, method='linear', fill_value=np.nan,
 
     Suppose we want to interpolate the 2-D function
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> def func(x, y):
     ...     return x*(1-x)*np.cos(4*np.pi*x) * np.sin(4*np.pi*y**2)**2
 

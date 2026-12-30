@@ -2,7 +2,7 @@ from contextlib import suppress
 from inspect import signature
 import copy
 
-import rsnumpy as np
+import rsarray as np
 from scicore.optimize import (
     Bounds,
     LinearConstraint,

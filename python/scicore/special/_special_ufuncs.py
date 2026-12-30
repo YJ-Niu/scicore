@@ -1,12 +1,12 @@
 """Stub replacement for the deleted Cython ``_special_ufuncs`` extension.
 
 Provides special functions used by ``scipy.special._multiufuncs`` and other
-modules, implemented on top of :mod:`rsnumpy`.  This is a stub.
+modules, implemented on top of :mod:`rsarray`.  This is a stub.
 """
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = []
 
@@ -35,7 +35,7 @@ class _gufunc(np.ufunc):
         return self.name
 
     def __repr__(self):
-        return f"<rsnumpy ufunc '{self.name}'>"
+        return f"<rsarray ufunc '{self.name}'>"
 
 
 # Functions imported by _multiufuncs.py

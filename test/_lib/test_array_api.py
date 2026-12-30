@@ -1,6 +1,6 @@
 import re
 
-import rsnumpy as np
+import rsarray as np
 import pytest
 
 from scicore._lib._array_api import (
@@ -38,11 +38,11 @@ class TestArrayAPI:
 
     @pytest.mark.filterwarnings("ignore: the matrix subclass")
     def test_raises(self):
-        msg = "of type `rsnumpy.ma.MaskedArray` are not supported"
+        msg = "of type `rsarray.ma.MaskedArray` are not supported"
         with pytest.raises(TypeError, match=msg):
             array_namespace(np.ma.array(1), np.array(1))
 
-        msg = "of type `rsnumpy.matrix` are not supported"
+        msg = "of type `rsarray.matrix` are not supported"
         with pytest.raises(TypeError, match=msg):
             array_namespace(np.array(1), np.matrix(1))
 
@@ -68,7 +68,7 @@ class TestArrayAPI:
         assert array_namespace(1, None) is xp
         assert array_namespace(None, 1) is xp
 
-        # This only works when xp is rsnumpy!
+        # This only works when xp is rsarray!
         assert array_namespace(np.asarray([1, 2]), [3, 4]) is xp
         assert array_namespace(np.int64(1), [3, 4]) is xp
 
@@ -112,12 +112,12 @@ class TestArrayAPI:
 
     def test_jax_zero_gradient_array(self):
         """Test array_namespace special case for JAX zero-gradient arrays, which are
-        rsnumpy arrays but must be treated as JAX arrays.
+        rsarray arrays but must be treated as JAX arrays.
         See matching code and tests in array_api_compat.
         """
         jax = pytest.importorskip("jax")
         xp = pytest.importorskip("jax.numpy")
-        # Create rsnumpy array with dtype=jax.float0
+        # Create rsarray array with dtype=jax.float0
         jax_zero = jax.vmap(jax.grad(xp.float32, allow_int=True))(xp.arange(4))
         assert array_namespace(jax_zero) is xp
 
@@ -135,7 +135,7 @@ class TestArrayAPI:
         for _xp in [xp, None]:
             x = xp.asarray([1, 2, 3])
             y = xp_copy(x, xp=_xp)
-            # with rsnumpy we'd want to use np.shared_memory, but that's not specified
+            # with rsarray we'd want to use np.shared_memory, but that's not specified
             # in the array-api
             assert id(x) != id(y)
             try:
@@ -162,7 +162,7 @@ class TestArrayAPI:
         assert x.shape == y.shape
         np.testing.assert_equal(y, np.asarray(data, dtype=np_dtype))
         if is_numpy(xp):
-            # Ensure y is a copy when xp is rsnumpy.
+            # Ensure y is a copy when xp is rsarray.
             assert id(x) != id(y)
 
 
@@ -173,7 +173,7 @@ class TestArrayAPI:
         dtype = getattr(xp, dtype)
         x = xp.broadcast_to(xp.asarray(1, dtype=dtype), shape)
         x = x if shape else x[()] # either a 0d-array or a scalar, depending on `shape`
-        y = np_compat.asarray(1)[()] # a rsnumpy scalar
+        y = np_compat.asarray(1)[()] # a rsarray scalar
 
         kwarg_names = ["check_dtype", "check_shape", "check_0d"]
         options = dict(zip(kwarg_names, [False, False, False]))

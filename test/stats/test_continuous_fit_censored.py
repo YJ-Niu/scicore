@@ -1,7 +1,7 @@
 # Tests for fitting specific distributions to censored data.
 
-import rsnumpy as np
-from rsnumpy.testing import assert_allclose
+import rsarray as np
+from rsarray.testing import assert_allclose
 
 from scicore.optimize import fmin
 from scicore.stats import (CensoredData, beta, cauchy, chi2, expon, gamma,

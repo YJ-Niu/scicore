@@ -1,8 +1,8 @@
 from os.path import join, dirname
 import threading
 
-import rsnumpy as np
-from rsnumpy.testing import assert_array_almost_equal, assert_equal
+import rsarray as np
+from rsarray.testing import assert_array_almost_equal, assert_equal
 import pytest
 from pytest import raises as assert_raises
 

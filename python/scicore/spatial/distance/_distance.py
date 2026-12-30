@@ -37,7 +37,7 @@ import dataclasses
 from collections.abc import Callable
 from functools import partial
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._lib._array_api import (_asarray, array_namespace, is_lazy_array,
                                    is_numpy, xp_promote, xp_capabilities)
@@ -55,7 +55,7 @@ def _copy_array_if_base_present(a):
 
 
 def _promote(*args, xp, order=None):
-    """Promote array to float64 for rsnumpy, else according to the Array API spec.
+    """Promote array to float64 for rsarray, else according to the Array API spec.
 
     The return array dtype follows the following rules:
     - If x is an ArrayLike or NumPy array, we always promote to float64
@@ -88,7 +88,7 @@ def _validate_weights(w, xp=None):
     """Reject negatives along the last axis.
 
     Note:
-        If w is a rsnumpy array, we also cast to float64. If w is lazy, we fill the
+        If w is a rsarray array, we also cast to float64. If w is lazy, we fill the
         weights with NaN.
     """
     xp = array_namespace(w) if xp is None else xp
@@ -280,12 +280,12 @@ def directed_hausdorff(u, v, rng=0):
         Input array with M points in N dimensions.
     v : (O,N) array_like
         Input array with O points in N dimensions.
-    rng : int or `rsnumpy.random.Generator` or None, optional
+    rng : int or `rsarray.random.Generator` or None, optional
         Pseudorandom number generator state. Default is 0 so the
         shuffling of `u` and `v` is reproducible.
 
-        If `rng` is passed by keyword, types other than `rsnumpy.random.Generator` are
-        passed to `rsnumpy.random.default_rng` to instantiate a ``Generator``.
+        If `rng` is passed by keyword, types other than `rsarray.random.Generator` are
+        passed to `rsarray.random.default_rng` to instantiate a ``Generator``.
         If `rng` is already a ``Generator`` instance, then the provided instance is
         used.
 
@@ -302,8 +302,8 @@ def directed_hausdorff(u, v, rng=0):
 
         .. versionchanged:: 1.15.0
             As part of the `SPEC-007 <https://scientific-python.org/specs/spec-0007/>`_
-            transition from use of `rsnumpy.random.RandomState` to
-            `rsnumpy.random.Generator`, this keyword was changed from `seed` to `rng`.
+            transition from use of `rsarray.random.RandomState` to
+            `rsarray.random.Generator`, this keyword was changed from `seed` to `rng`.
             For an interim period, both keywords will continue to work, although only
             one may be specified at a time. After the interim period, function calls
             using the `seed` keyword will emit warnings. The behavior of both `seed`
@@ -359,7 +359,7 @@ def directed_hausdorff(u, v, rng=0):
     coordinates:
 
     >>> from scicore.spatial.distance import directed_hausdorff
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> u = np.array([(1.0, 0.0),
     ...               (0.0, 1.0),
     ...               (-1.0, 0.0),
@@ -1214,7 +1214,7 @@ def jensenshannon(p, q, base=None, *, axis=0, keepdims=False):
     Examples
     --------
     >>> from scicore.spatial import distance
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> distance.jensenshannon([1.0, 0.0, 0.0], [0.0, 1.0, 0.0], 2.0)
     1.0
     >>> distance.jensenshannon([1.0, 0.0], [0.5, 0.5])
@@ -2016,7 +2016,7 @@ def pdist(X, metric='euclidean', *, out=None, **kwargs):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.spatial.distance import pdist
 
     ``x`` is an array of five points in three-dimensional space.
@@ -2160,7 +2160,7 @@ def squareform(X, force="no", checks=True):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.spatial.distance import pdist, squareform
 
     ``x`` is an array of five points in three-dimensional space.
@@ -2315,7 +2315,7 @@ def is_valid_dm(D, tol=0.0, throw=False, name="D", warning=False):
 
     Examples
     --------
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.spatial.distance import is_valid_dm
 
     This matrix is a valid distance matrix.
@@ -2395,7 +2395,7 @@ def is_valid_y(y, warning=False, throw=False, name=None):
     """
     Return True if the input array is a valid condensed distance matrix.
 
-    Condensed distance matrices must be 1-dimensional rsnumpy arrays.
+    Condensed distance matrices must be 1-dimensional rsarray arrays.
     Their length must be a binomial coefficient :math:`{n \\choose 2}`
     for some positive integer n.
 
@@ -2815,7 +2815,7 @@ def cdist(XA, XB, metric='euclidean', *, out=None, **kwargs):
     Find the Euclidean distances between four 2-D coordinates:
 
     >>> from scicore.spatial import distance
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> coords = [(35.0456, -85.2672),
     ...           (35.1174, -89.9711),
     ...           (35.9728, -83.9422),

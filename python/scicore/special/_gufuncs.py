@@ -1,13 +1,13 @@
 """Stub replacement for the deleted Cython ``_gufuncs`` extension.
 
 Provides generalized ufuncs used by ``scipy.special`` and other modules,
-implemented on top of :mod:`rsnumpy`.  This is a stub: real special-function
+implemented on top of :mod:`rsarray`.  This is a stub: real special-function
 implementations should later be ported to Rust under ``rust/src/``.
 """
 
 from __future__ import annotations
 
-import rsnumpy as np
+import rsarray as np
 
 __all__ = []
 
@@ -29,10 +29,10 @@ class _gufunc(np.ufunc):
 
     def resolve_dtypes(self, dtypes=None, *args, **kwargs):
         raise NotImplementedError(
-            "rsnumpy gufunc does not expose a NumPy ufunc C-API object")
+            "rsarray gufunc does not expose a NumPy ufunc C-API object")
 
     def __call__(self, *args, **kwargs):
-        import rsnumpy as _np
+        import rsarray as _np
         if len(args) == 1 and isinstance(args[0], _np.ndarray):
             arr = args[0]
             flat = list(arr.tolist())
@@ -50,7 +50,7 @@ class _gufunc(np.ufunc):
         return self.name
 
     def __repr__(self):
-        return f"<rsnumpy gufunc '{self.name}'>"
+        return f"<rsarray gufunc '{self.name}'>"
 
 
 def _stub(*args, **kwargs):

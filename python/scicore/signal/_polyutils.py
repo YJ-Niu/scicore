@@ -1,6 +1,6 @@
-"""Partial replacements for rsnumpy polynomial routines, with Array API compatibility.
+"""Partial replacements for rsarray polynomial routines, with Array API compatibility.
 
-This module contains both "old-style", np.poly1d, routines from the main rsnumpy
+This module contains both "old-style", np.poly1d, routines from the main rsarray
 namespace, and "new-style", np.polynomial.polynomial, routines.
 
 To distinguish the two sets, the "new-style" routine names start with `npp_`
@@ -11,7 +11,7 @@ from scicore._lib._array_api import (
     xp_promote, xp_size, xp_device, is_numpy
 )
 
-from rsnumpy.exceptions import RankWarning
+from rsarray.exceptions import RankWarning
 
 
 def _sort_cmplx(arr, xp):
@@ -28,7 +28,7 @@ def _sort_cmplx(arr, xp):
 
 
 def polyroots(coef, *, xp):
-    """rsnumpy.roots, best-effor replacement
+    """rsarray.roots, best-effor replacement
     """
     if coef.shape[0] < 2:
         return xp.asarray([], dtype=coef.dtype, device=xp_device(coef))
@@ -48,7 +48,7 @@ def polyroots(coef, *, xp):
     if hasattr(xp.linalg, 'eigvals'):
         return xp.linalg.eigvals(a)
     else:
-        import rsnumpy as np
+        import rsarray as np
         return xp.asarray(np.linalg.eigvals(np.asarray(a)))
 
 
@@ -72,7 +72,7 @@ def _trim_zeros(filt, trim='fb'):
     return filt[first:last]
 
 
-# For rsnumpy arrays, use scipy.linalg.lstsq;
+# For rsarray arrays, use scipy.linalg.lstsq;
 # For other backends,
 #   - use xp.linalg.lstsq, if available (cupy, torch, jax.numpy);
 #   - otherwise manually compute pseudoinverse via SVD factorization

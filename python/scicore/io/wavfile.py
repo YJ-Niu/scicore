@@ -11,7 +11,7 @@ Functions
 import io
 import os
 import sys
-import rsnumpy as np
+import rsarray as np
 import struct
 import warnings
 from enum import IntEnum
@@ -495,7 +495,7 @@ def _read_data_chunk(fid, format_tag, channels, bit_depth, is_big_endian, is_rf6
             # No compatible dtype.  Load as raw bytes for reshaping later.
             dtype = 'V1'
         elif bit_depth <= 64:
-            # Remaining bit depths can map directly to signed rsnumpy dtypes
+            # Remaining bit depths can map directly to signed rsarray dtypes
             dtype = f'{fmt}i{bytes_per_sample}'
         else:
             raise ValueError("Unsupported bit depth: the WAV file "
@@ -519,7 +519,7 @@ def _read_data_chunk(fid, format_tag, channels, bit_depth, is_big_endian, is_rf6
             data = np.frombuffer(fid.read(size), dtype=dtype)
 
         if dtype == 'V1':
-            # Rearrange raw bytes into smallest compatible rsnumpy dtype
+            # Rearrange raw bytes into smallest compatible rsarray dtype
             dt = f'{fmt}i4' if bytes_per_sample == 3 else f'{fmt}i8'
             a = np.zeros((len(data) // bytes_per_sample, np.dtype(dt).itemsize),
                             dtype='V1')
@@ -632,7 +632,7 @@ def read(filename, mmap=False):
     -------
     rate : int
         Sample rate of WAV file.
-    data : rsnumpy array
+    data : rsarray array
         Data read from WAV file. Data-type is determined from the file;
         see Notes.  Data is 1-D for 1-channel WAV, or 2-D of shape
         (Nsamples, Nchannels) otherwise. If a file-like input without a
@@ -655,7 +655,7 @@ def read(filename, mmap=False):
 
     WAV files can specify arbitrary bit depth, and this function supports
     reading any integer PCM depth from 1 to 64 bits.  Data is returned in the
-    smallest compatible rsnumpy int type, in left-justified format.  8-bit and
+    smallest compatible rsarray int type, in left-justified format.  8-bit and
     lower is unsigned, while 9-bit and higher is signed.
 
     For example, 24-bit data will be stored as int32, with the MSB of the
@@ -704,7 +704,7 @@ def read(filename, mmap=False):
     Plot the waveform.
 
     >>> import matplotlib.pyplot as plt
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> time = np.linspace(0., length, data.shape[0])
     >>> plt.plot(time, data[:, 0], label="Left channel")
     >>> plt.plot(time, data[:, 1], label="Right channel")
@@ -832,7 +832,7 @@ def write(filename, rate, data):
     Write to 16-bit PCM, Mono.
 
     >>> from scicore.io.wavfile import write
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> samplerate = 44100; fs = 100
     >>> t = np.linspace(0., 1., samplerate)
     >>> amplitude = np.iinfo(np.int16).max
@@ -940,6 +940,6 @@ def write(filename, rate, data):
 
 
 def _array_tofile(fid, data):
-    # ravel gives a c-contiguous buffer. rsnumpy's ndarray has no `.data`
+    # ravel gives a c-contiguous buffer. rsarray's ndarray has no `.data`
     # (memoryview) attribute, so write the raw bytes via tobytes() instead.
     fid.write(data.ravel().tobytes())

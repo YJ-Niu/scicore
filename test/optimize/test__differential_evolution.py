@@ -15,8 +15,8 @@ from scicore.optimize import rosen, minimize, rosen_der
 from scicore.sparse import csr_array
 from scicore import stats
 
-import rsnumpy as np
-from rsnumpy.testing import (assert_equal, assert_allclose, assert_almost_equal,
+import rsarray as np
+from rsarray.testing import (assert_equal, assert_allclose, assert_almost_equal,
                            assert_string_equal, assert_)
 from pytest import raises as assert_raises, warns
 import pytest
@@ -521,7 +521,7 @@ class TestDifferentialEvolutionSolver:
         assert_equal(result.nfev, result2.nfev)
 
     def test_random_generator(self):
-        # check that np.random.Generator can be used (rsnumpy >= 1.17)
+        # check that np.random.Generator can be used (rsarray >= 1.17)
         # obtain a np.random.Generator object
         rng = np.random.default_rng()
 

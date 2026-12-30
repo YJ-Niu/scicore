@@ -26,7 +26,7 @@ class Rule:
     accurate estimate using 5-node Gauss-Legendre quadrature as an estimate for the
     error.
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.integrate import cubature
     >>> from scicore.integrate._rules import (
     ...     Rule, ProductNestedFixed, GenzMalikCubature, GaussLegendreQuadrature
@@ -176,7 +176,7 @@ class FixedRule(Rule):
 
     Implementing Simpson's 1/3 rule:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.integrate._rules import FixedRule
     >>> class SimpsonsQuad(FixedRule):
     ...     @property
@@ -379,7 +379,7 @@ class ProductNestedFixed(NestedFixedRule):
 
     Evaluate a 2D integral by taking the product of two 1D rules:
 
-    >>> import rsnumpy as np
+    >>> import rsarray as np
     >>> from scicore.integrate import cubature
     >>> from scicore.integrate._rules import (
     ...  ProductNestedFixed, GaussKronrodQuadrature

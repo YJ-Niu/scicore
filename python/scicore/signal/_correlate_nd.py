@@ -1,6 +1,6 @@
 """Python adapter for the Rust N-dimensional direct correlation kernel."""
 
-import rsnumpy as np
+import rsarray as np
 
 from scicore._scicore_rs import signal as _rust_signal
 
