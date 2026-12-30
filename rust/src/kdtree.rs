@@ -241,6 +241,14 @@ fn extract_f64_flat(obj: &Bound<'_, PyAny>) -> PyResult<Vec<f64>> {
         let n = buf.item_count();
         return Ok(unsafe { std::slice::from_raw_parts(buf.buf_ptr() as *const f64, n) }.to_vec());
     }
+    // <3.12 上 rsarray 数组没有缓冲协议（CPython 纯 Python 类自 3.12 起
+    // 才支持 __buffer__）：先转嵌套列表再平铺，避免把整个数组当单个 f64 提取
+    if obj.hasattr("tolist")? {
+        let lst = obj.call_method0("tolist")?;
+        let mut out = Vec::new();
+        flatten_f64_into(&lst, &mut out)?;
+        return Ok(out);
+    }
     let mut out = Vec::new();
     flatten_f64_into(obj, &mut out)?;
     Ok(out)
