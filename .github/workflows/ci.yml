@@ -74,7 +74,7 @@ jobs:
       # version whose fixes the test suite relies on (complex convolve/prod,
       # frombuffer decoding, fromfile) — see pyproject.toml.
       - name: Install rsarray
-        run: python -m pip install "rsarray>=1.2.6"
+        run: python -m pip install "rsarray>=1.2.12"
 
       # --skip-lint: the dedicated `lint` job already runs rustfmt + clippy, so
       # the per-cell build skips the (cached) gates to stay fast.

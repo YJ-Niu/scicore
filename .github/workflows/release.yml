@@ -178,7 +178,7 @@ jobs:
       # pin as ci.yml's "Install rsarray" step (the suite relies on the 1.2.6
       # fixes; see pyproject.toml).
       - name: Install rsarray
-        run: pip install "rsarray>=1.2.6"
+        run: pip install "rsarray>=1.2.12"
 
       - name: Install built wheel + pytest
         run: |
