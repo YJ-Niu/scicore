@@ -5,8 +5,8 @@
 # `src/`. `rust/` is the crate root and the maturin build target (see
 # `[tool.maturin]` in pyproject.toml).
 [package]
-name = "scicore-rust"
-version = "2.0.0-dev"
+name = "scicore"
+version = "0.1.7"
 edition = "2024"
 license = "BSD-3-Clause"
 description = "Rust extension kernels for SciCore"

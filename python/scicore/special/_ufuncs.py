@@ -13,12 +13,13 @@ implementations.
 
 from __future__ import annotations
 
+import cmath
 import math
 from typing import Any, Callable
 
 import rsarray as np
 
-__all__ = [
+__all__ = [  # noqa: F822
     'geterr', 'seterr', 'errstate',
     'agm', 'airy', 'airye', 'bdtr', 'bdtrc', 'bdtri', 'bdtrik', 'bdtrin',
     'bei', 'beip', 'ber', 'berp', 'besselpoly', 'beta', 'betainc', 'betaincc',
@@ -109,9 +110,11 @@ class errstate:
     def __init__(self, **kwargs):
         self._old = dict(_errstate)
         self._new = kwargs
+
     def __enter__(self):
         _errstate.clear()
         _errstate.update(self._new)
+
     def __exit__(self, *exc):
         _errstate.clear()
         _errstate.update(self._old)
@@ -233,8 +236,34 @@ def _math2(func: Callable[[float, float], float]):
 # ``nan`` (callers can later be migrated to Rust).
 _SCALAR_FUNCS: dict[str, Any] = {}
 
+
 def _register(name: str, func: Any):
     _SCALAR_FUNCS[name] = func
+
+
+def _sinpi_scalar(x: float) -> float:
+    """sin(pi*x)：整点/半整点精确求值，避免 pi 截断误差（cephes sinpi 语义）。
+
+    整点 → ±0（奇函数符号）；半整点 → 精确 ±1；其余 → sin(pi*x)。
+    """
+    if isinstance(x, complex):
+        return complex(0.5j * (cmath.exp(-1j * math.pi * complex(x))
+                               - cmath.exp(1j * math.pi * complex(x))))
+    x = float(x)
+    if x != x or x == math.inf or x == -math.inf:
+        return float('nan')
+    # C round()：半数远离零
+    r = math.floor(x + 0.5) if x >= 0 else math.ceil(x - 0.5)
+    d = x - r
+    if d == 0.0:
+        return math.copysign(0.0, x)
+    if abs(d) == 0.5:
+        # sin(pi*(r ± 0.5)) = ±cos(pi*r)，|值| 精确为 1
+        return math.copysign(1.0, math.cos(math.pi * r)) * math.copysign(1.0, d)
+    return math.sin(math.pi * x)
+
+
+_register('_sinpi', _sinpi_scalar)
 
 # --- math module functions (single argument) ---
 _for_math1 = [
@@ -260,11 +289,13 @@ _register('sindg', _math1(lambda x: math.sin(math.radians(x))))
 _register('tandg', _math1(lambda x: math.tan(math.radians(x))))
 _register('cotdg', _math1(lambda x: 1.0 / math.tan(math.radians(x))))
 
+
 # scipy.special.xlogy: 0 if x == 0, else x * log(y) (two-argument).
 def _xlogy(x, y):
     if x == 0:
         return 0.0
     return x * math.log(y)
+
 
 _register('xlogy', _math2(_xlogy))
 
@@ -274,6 +305,7 @@ _register('ndtr', _math1(lambda x: 0.5 * math.erfc(-x / math.sqrt(2.0))))
 # scipy.special.entr: entr(x) = -x*log(x), 0 if x == 0.
 _register('entr', _math1(
     lambda x: 0.0 if x == 0 else -x * math.log(x)))
+
 
 # --- Regularized incomplete beta function + Student's t CDF (scipy names,
 # not in stdlib ``math``); needed by the beta and studentt distributions ---
@@ -340,6 +372,7 @@ def _stdtr(df, t):
 
 _register('stdtr', _math2(_stdtr))
 
+
 # --- Inverse error function (bisection on the monotone erf) ---
 def _erfinv(x):
     if x < -1.0 or x > 1.0:
@@ -396,6 +429,7 @@ def _digamma(z):
 _register('digamma', _math1(_digamma))
 _register('psi', _math1(_digamma))
 
+
 # --- Regularized incomplete gamma P(a, x) / Q(a, x) ---
 def _gser(a, x):
     """P(a, x) via the converging series (used for x < a + 1)."""
@@ -447,6 +481,7 @@ def _gammainc(a, x):
 
 _register('gammainc', _math2(_gammainc))
 _register('gammaincc', _math2(lambda a, x: 1.0 - _gammainc(a, x)))
+
 
 # --- Integer-order Bessel functions J_0, J_1, Y_0 ---
 def _j0(x):
@@ -523,6 +558,7 @@ _register('j0', _math1(_j0))
 _register('j1', _math1(_j1))
 _register('y0', _math1(_y0))
 
+
 # --- Spherical Bessel j_n (upward three-term recurrence) ---
 def _spherical_jn(n, x):
     n = int(n)
@@ -540,6 +576,7 @@ def _spherical_jn(n, x):
 
 
 _register('_spherical_jn', _math2(_spherical_jn))
+
 
 # --- Si(x) / Ci(x) via their entire power series ---
 def _sici(x):
@@ -573,35 +610,44 @@ for _n in _for_math2:
     if hasattr(math, _n):
         _register(_n, _math2(getattr(math, _n)))
 
+
 # --- multi-output special functions (return tuples) ---
 def _airy(x):
     # airy returns (Ai, Aip, Bi, Bip)
     return (float('nan'),) * 4
 
+
 def _airye(x):
     return (float('nan'),) * 4
+
 
 def _fresnel(x):
     return (float('nan'), float('nan'))
 
+
 def _ellipj(x):
     return (float('nan'),) * 4
+
 
 def _hankel1(x):
     return complex(float('nan'), float('nan'))
 
+
 def _hankel2(x):
     return complex(float('nan'), float('nan'))
 
+
 def _kelvin(x):
     return (float('nan'),) * 4
+
 
 def _binom(n, k):
     # Binomial coefficient C(n, k). Exact for integer n, k (the common case,
     # e.g. the moment transforms); Gamma-based for general real arguments.
     # NB: avoid the builtin ``round`` here — it is shadowed in this module's
     # namespace by rsarray's ``round`` ufunc, so use ``int`` + an exact check.
-    ni = int(n); ki = int(k)
+    ni = int(n)
+    ki = int(k)
     if n == ni and k == ki:
         if ni < 0 or ki < 0 or ki > ni:
             return 0.0
@@ -611,6 +657,7 @@ def _binom(n, k):
                         - math.lgamma(n - k + 1))
     except (ValueError, OverflowError):
         return float('nan')
+
 
 # --- orthogonal polynomial evaluations (3-term recurrences) ---
 def _eval_legendre(n, x):
@@ -824,7 +871,6 @@ _stub_funcs = {
     '_riemann_zeta': lambda *args: float('nan'),
     '_scaled_exp1': lambda *args: float('nan'),
     '_sf_error_test_function': lambda *args: float('nan'),
-    '_sinpi': lambda *args: float('nan'),
     '_skewnorm_cdf': lambda *args: float('nan'),
     '_skewnorm_isf': lambda *args: float('nan'),
     '_skewnorm_ppf': lambda *args: float('nan'),
@@ -852,8 +898,7 @@ for _n in _for_stub:
 for _name, _func in _SCALAR_FUNCS.items():
     if _name not in __all__:
         continue
-    nout = 4 if _name in ('airy', 'airye', 'ellipj', 'kelvin') else \
-           2 if _name in ('fresnel', 'sici') else 1
+    nout = 4 if _name in ('airy', 'airye', 'ellipj', 'kelvin') else 2 if _name in ('fresnel', 'sici') else 1
     globals()[_name] = _ufunc(_name, _func, nout=nout)
 
 # Alias names that start with underscore (internal ufuncs)
@@ -863,7 +908,7 @@ for _name in ('_cosine_cdf', '_cosine_invcdf', '_bivariate_normal_cdf',
               '_lambertw', '_lgam1p', '_log1mexp', '_log1pmx',
               '_mathieu_cem', '_mathieu_sem', '_normalized_gen_harmonic',
               '_scaled_exp1', '_sf_error_test_function',
-              '_sinpi', '_smirnovc', '_smirnovci', '_smirnovp',
+              '_smirnovc', '_smirnovci', '_smirnovp',
               '_spherical_in', '_spherical_in_d',
               '_spherical_jn_d', '_spherical_kn', '_spherical_kn_d',
               '_spherical_yn', '_spherical_yn_d', '_von_mises_cdf',

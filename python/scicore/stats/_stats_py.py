@@ -590,8 +590,9 @@ def mode(a, axis=0, nan_policy='propagate', keepdims=False):
         modes, counts = vals[xp.argmax(cnts)], xp.max(cnts)
         default_int = xpx.default_dtype(xp, "integral")
         counts = xp.astype(counts, default_int, copy=False)
-        modes = modes[()] if modes.ndim == 0 else modes
-        counts = counts[()] if counts.ndim == 0 else counts
+        # 历史行为（rsnumpy 时代）：保留长度 1 的轴，使 `res.mode[0]` 可下标
+        modes = xp.expand_dims(modes, axis=0) if modes.ndim == 0 else modes
+        counts = xp.expand_dims(counts, axis=0) if counts.ndim == 0 else counts
         return ModeResult(modes, counts)
 
     # `axis` is always -1 after the `_axis_nan_policy` decorator
