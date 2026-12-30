@@ -11,6 +11,7 @@ from typing import (
     Literal,
     overload,
     TYPE_CHECKING,
+    TypeVar,
 )
 from collections.abc import Callable
 
@@ -18,6 +19,9 @@ import rsarray as np
 
 from scicore._lib._array_api import xp_capabilities
 from scicore._lib._util import _RNG, DecimalNumber, IntNumber, SeedType
+
+# 3.10 兼容：PEP 695 泛型函数语法的 TypeVar 替代
+_GeneratorT = TypeVar("_GeneratorT", bound=_RNG)
 
 if TYPE_CHECKING:
     import rsarray.typing as npt
