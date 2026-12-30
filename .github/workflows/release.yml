@@ -94,8 +94,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 与 requires-python = ">=3.12" 对齐：cp39–cp311 wheel pip 装不上，不构建。
-        python-version: ["3.12", "3.13", "3.14", "3.15"]
+        # 与 requires-python = ">=3.10" 对齐：cp310–cp315 wheel pip 装不上，不构建。
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
     steps:
       - uses: actions/checkout@v7
 
