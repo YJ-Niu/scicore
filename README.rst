@@ -5,14 +5,15 @@ SciCore
   :target: https://github.com/YJ-Niu/rsarray
 .. image:: https://img.shields.io/pypi/v/scicore
   :target: https://pypi.org/project/scicore/
-.. image:: https://img.shields.io/badge/python-3.12%2B-blue
+.. image:: https://img.shields.io/badge/python-3.10%2B-blue
 .. image:: https://img.shields.io/badge/built%20with-Rust-orange
   :target: https://www.rust-lang.org/
 
-**SciCore** is a port of `SciCore <https://github.com/scicore/scicore>`__ onto
-`rsarray <https://github.com/YJ-Niu/rsarray>`__ — a Rust-backed, rsarray-compatible
-array library. It keeps SciCore's algorithms and API, migrates compiled kernels to
-Rust incrementally, and swaps the array backend from rsarray to rsarray.
+**SciCore** is a fundamental library for scientific computing in Python, built on
+`rsarray <https://github.com/YJ-Niu/rsarray>`__ — a Rust-backed array library.
+It provides the familiar module layout (linalg, optimize, signal, stats, …),
+migrates compiled kernels to Rust incrementally, and uses rsarray as its array
+backend throughout.
 
 The import name is ``scicore``::
 
@@ -26,7 +27,7 @@ Install from PyPI::
 
     pip install scicore
 
-Use any SciCore module the same way you would use its SciCore counterpart::
+Use any SciCore module directly::
 
     import scicore.linalg as la
     import scicore.optimize as opt
@@ -36,7 +37,7 @@ Use any SciCore module the same way you would use its SciCore counterpart::
 Modules
 -------
 
-SciCore mirrors SciCore's module structure:
+SciCore ships the following modules:
 
 - ``scicore.linalg`` — linear algebra (BLAS/LAPACK)
 - ``scicore.optimize`` — optimization and root finding
@@ -58,15 +59,14 @@ SciCore mirrors SciCore's module structure:
 Why
 ---
 
-SciCore's compiled kernels are C, C++, Cython and Fortran. SciCore keeps the
-algorithms, migrates compiled kernels to Rust incrementally, and swaps the array
-backend from rsarray to rsarray. Until that migration is complete, some native
-extensions still use the upstream implementations. Two consequences worth
-knowing up front:
+Classic scientific-computing stacks ship compiled kernels written in C, C++,
+Cython and Fortran. SciCore keeps the algorithms, migrates those kernels to
+Rust incrementally, and uses rsarray as its array backend. Two consequences
+worth knowing up front:
 
-- **No Python rsarray dependency at runtime.** Arrays are rsarray arrays. rsarray
-  remains a build-time dependency for the C/Cython extensions that have not yet
-  been ported.
+- **rsarray everywhere.** All arrays are rsarray arrays; rsarray is the only
+  runtime array dependency. Plotting helpers additionally use ``rsplotlib``
+  when available, and dataframe interop uses ``veloxframe``.
 - **Native-kernel migration is ongoing.** A growing list of kernels now run in
   Rust — signal filtering (``lfilter``, ``sosfilt``, ``upfirdn``, N-D
   ``correlate``, ``convolve2d``/``correlate2d``, ``remez`` FIR design, spline
@@ -76,9 +76,9 @@ knowing up front:
   distance search, Boyett/Patefield contingency-table sampling, and more.
   Other C, C++, Cython, and Fortran production extensions are still being
   replaced.
-- **Recomputation over incremental update.** Where upstream keeps a
+- **Recomputation over incremental update.** Where a classic stack keeps a
   factorisation up to date with Givens rotations (``scicore.linalg.qr_update``
-  and friends), this port recomputes the factorisation. The results match, but
+  and friends), SciCore recomputes the factorisation. The results match, but
   the complexity is ``O(m n²)`` rather than ``O(m n)``. Each affected function
   says so in its docstring.
 
@@ -117,7 +117,7 @@ To do it by hand::
 ``build_wheel.sh`` also runs ``cargo fmt --check`` and ``cargo clippy`` before
 building, so a failing lint stops the build rather than shipping a wheel.
 
-Requirements: a Rust toolchain, Python >= 3.12.
+Requirements: a Rust toolchain, Python >= 3.10.
 
 Development
 -----------
@@ -136,7 +136,7 @@ Run the Rust unit tests from the workspace root::
 
 The repository's SciCore-owned Python tests live in ``test/`` and
 ``tools/``. ``pytest.ini`` limits ``python -m pytest`` to those tests so the
-vendored upstream SciCore test corpus is not run as if it were a SciCore suite.
+vendored compatibility test corpus is not run as if it were a SciCore suite.
 The Python tests cover the rsarray migration and Rust-backed Python adapters;
 the Rust workspace tests cover each migrated kernel.
 
@@ -146,9 +146,8 @@ Links
 - **Source code:** https://github.com/YJ-Niu/scicore
 - **Bug reports:** https://github.com/YJ-Niu/scicore/issues
 - **rsarray (array backend):** https://github.com/YJ-Niu/rsarray
-- **Upstream SciCore:** https://github.com/scicore-dev/scicore
 
 License
 -------
 
-BSD 3-Clause, matching upstream SciCore. See ``LICENSE.txt``.
+BSD 3-Clause. See ``LICENSE.txt``.
