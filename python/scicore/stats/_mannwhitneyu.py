@@ -78,7 +78,7 @@ class _MWU:
 
     # build_sigma_array and build_u_freqs_array adapted from code
     # by @toobaz with permission. Thanks to @andreasloe for the suggestion.
-    # See https://github.com/scipy/scipy/pull/4933#issuecomment-1898082691
+    # See https://github.com/scicore/scicore/pull/4933#issuecomment-1898082691
     def build_sigma_array(self, a):
         n1, n2 = self.n1, self.n2
         if a + 1 <= self.s_array.size:
@@ -235,9 +235,9 @@ def mwu_result_object(statistic, pvalue, zstatistic=None):
 
 
 @xp_capabilities(
-    cpu_only=True,  # exact calculation only implemented in NumPy
+    cpu_only=True,  # exact calculation only implemented in rsarray
     skip_backends=[('dask.array', 'needs rankdata')],
-    jax_jit=False,  # the exact null distribution is NumPy-only
+    jax_jit=False,  # the exact null distribution is rsarray-only
     marray=True,
     extra_note=("Only ``method='asymptotic'`` is compatible with MArray input."
                 "``method='auto'`` is incompatible with JAX arrays."))
@@ -329,7 +329,7 @@ def mannwhitneyu(x, y, use_continuity=True, alternative="two-sided",
     ``R1 = U1 + x.shape[axis] * (x.shape[axis] + 1) / 2``.
 
     `mannwhitneyu` is for independent samples. For related / paired samples,
-    consider `scipy.stats.wilcoxon`.
+    consider `scicore.stats.wilcoxon`.
 
     `method` ``'exact'`` is recommended when there are no ties and when either
     sample size is less than 8 [1]_. The implementation follows the algorithm
@@ -342,11 +342,11 @@ def mannwhitneyu(x, y, use_continuity=True, alternative="two-sided",
 
     The Mann-Whitney U test is a non-parametric version of the t-test for
     independent samples. When the means of samples from the populations
-    are normally distributed, consider `scipy.stats.ttest_ind`.
+    are normally distributed, consider `scicore.stats.ttest_ind`.
 
     See Also
     --------
-    scipy.stats.wilcoxon, scipy.stats.ttest_ind
+    scicore.stats.wilcoxon, scicore.stats.ttest_ind
 
     References
     ----------
@@ -521,7 +521,7 @@ def mannwhitneyu(x, y, use_continuity=True, alternative="two-sided",
             _mwu_state.s = _MWU(0, 0)
         _mwu_state.s.set_shapes(n1, n2)
         p = xpx.lazy_apply(_mwu_state.s.sf, xp.astype(U, xp.int64),
-                           as_numpy=True, dtype=xp.float64)
+                           as_rsarray=True, dtype=xp.float64)
         p = xp.astype(p, x.dtype, copy=False) * f
     elif method == "asymptotic":
         z = _get_mwu_z(U1, n1, n2, t, continuity=use_continuity,

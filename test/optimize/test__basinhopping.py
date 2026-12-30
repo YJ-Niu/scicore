@@ -377,7 +377,7 @@ class Test_Storage:
         ret = storage.update(new_minres)
         minres = storage.get_lowest()
         assert (self.x0 != minres.x) == success  # can't use `is`
-        assert (self.f0 != minres.fun) == success  # left side is NumPy bool
+        assert (self.f0 != minres.fun) == success  # left side is rsarray bool
         assert ret is success
 
 

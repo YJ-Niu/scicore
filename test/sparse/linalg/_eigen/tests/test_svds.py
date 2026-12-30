@@ -5,7 +5,7 @@ import rsarray as np
 from rsarray.testing import assert_allclose, assert_equal, assert_array_equal
 import pytest
 
-from scicore._lib._array_api import SCIPY_ARRAY_API
+from scicore._lib._array_api import SCICORE_ARRAY_API
 from scicore.linalg import svd, null_space
 from scicore.sparse import csc_array, issparse, dia_array, random_array
 from scicore.sparse.linalg import LinearOperator, aslinearoperator
@@ -57,7 +57,7 @@ def _check_svds(A, k, u, s, vh, which="LM", check_usvh_A=False,
     assert_equal(vh_v.shape, (k, k))
     assert_allclose(vh_v, np.identity(k), atol=atol, rtol=rtol)
 
-    # Check that scipy.sparse.linalg.svds ~ scipy.linalg.svd
+    # Check that scicore.sparse.linalg.svds ~ scicore.linalg.svd
     if check_svd:
         u2, s2, vh2 = sorted_svd(A, k, which)
         assert_allclose(np.abs(u), np.abs(u2), atol=atol, rtol=rtol)
@@ -95,7 +95,7 @@ def _check_svds_n(A, k, u, s, vh, which="LM", check_res=True,
         assert_allclose(rus, 0.0, atol=atol, rtol=rtol)
         assert_allclose(rvhs, 0.0, atol=atol, rtol=rtol)
 
-    # Check that scipy.sparse.linalg.svds ~ scipy.linalg.svd
+    # Check that scicore.sparse.linalg.svds ~ scicore.linalg.svd
     if check_svd:
         u2, s2, vh2 = sorted_svd(A, k, which)
         assert_allclose(s, s2, atol=atol, rtol=rtol)
@@ -138,8 +138,8 @@ class SVDSCommonTests:
         (np.asarray([[]]), ValueError, _A_empty_msg),
         (
             np.array([['a', 'b'], ['c', 'd']], dtype='object'),
-            TypeError if SCIPY_ARRAY_API else ValueError,
-            "only boolean and numerical dtypes" if SCIPY_ARRAY_API else _A_dtype_msg
+            TypeError if SCICORE_ARRAY_API else ValueError,
+            "only boolean and numerical dtypes" if SCICORE_ARRAY_API else _A_dtype_msg
         ),
         ("hi", TypeError, _A_type_msg),
         (np.asarray([[[1., 2.], [3., 4.]]]), ValueError, _A_ndim_msg)]
@@ -229,7 +229,7 @@ class SVDSCommonTests:
     @pytest.mark.parametrize("which", ('LA', 'SA', 'ekki', 0))
     def test_svds_input_validation_which(self, which):
         # Regression test for a github issue.
-        # https://github.com/scipy/scipy/issues/4590
+        # https://github.com/scicore/scicore/issues/4590
         # Function was not checking for eigenvalue type and unintended
         # values could be returned.
         with pytest.raises(ValueError, match="`which` must be in"):
@@ -424,7 +424,7 @@ class SVDSCommonTests:
 
     def test_svd_random_state(self):
         # the legacy `random_state` argument should work for now,
-        # even with NumPy <2.2.
+        # even with rsarray <2.2.
         # Regression test for gh-25069
         rng = np.random.default_rng(0)
         A = rng.random((5, 5))
@@ -684,7 +684,7 @@ class SVDSCommonTests:
     @pytest.mark.parametrize("dtype", (np.float32, np.float64,
                                        np.complex64, np.complex128))
     def test_small_sigma_sparse(self, shape, dtype):
-        # https://github.com/scipy/scipy/pull/11829
+        # https://github.com/scicore/scicore/pull/11829
         solver = self.solver
         # 2do: PROPACK fails orthogonality of singular vectors
         # if dtype == complex and self.solver == 'propack':
@@ -733,7 +733,7 @@ class SVDSCommonTests:
     @pytest.mark.parametrize("dtype", (float, complex))
     def test_zero_matrix(self, shape, dtype):
         # Check that svds can deal with matrices containing only zeros;
-        # see https://github.com/scipy/scipy/issues/3452/
+        # see https://github.com/scicore/scicore/issues/3452/
         # shape = (4, 2) is included because it is the particular case
         # reported in the issue
         k = 1
@@ -842,7 +842,7 @@ class Test_SVDS_ARPACK(SVDSCommonTests):
         if ncv in {4, 5}:
             u, s, vh = svds(A, k=k, ncv=ncv, solver=self.solver, rng=0)
         # partial decomposition, so don't check that u@diag(s)@vh=A;
-        # do check that scipy.sparse.linalg.svds ~ scipy.linalg.svd
+        # do check that scicore.sparse.linalg.svds ~ scicore.linalg.svd
             _check_svds(A, k, u, s, vh)
         else:
             message = ("`ncv` must be an integer satisfying")

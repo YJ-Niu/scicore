@@ -49,7 +49,7 @@ class LaplacianNd(LinearOperator):
     callable option, but is currently limited to pure Dirichlet, Neumann or
     Periodic boundary conditions only.
 
-    The Laplacian matrix of a graph (`scipy.sparse.csgraph.laplacian`) of a
+    The Laplacian matrix of a graph (`scicore.sparse.csgraph.laplacian`) of a
     rectangular grid corresponds to the negative Laplacian with the Neumann
     conditions, i.e., ``boundary_conditions = 'neumann'``.
 
@@ -439,7 +439,7 @@ of_the_second_derivative
 
         Returns
         -------
-        L : scipy.sparse.sparray
+        L : scicore.sparse.sparray
             The shape is ``(N, N)`` where ``N = np.prod(grid_shape)``.
 
         """
@@ -600,7 +600,7 @@ class Sakurai(LinearOperator):
     >>> sak.eigenvalues(2)
     array([0.03922866, 0.56703972])
 
-    The banded form can be used in scipy functions for banded matrices, e.g.,
+    The banded form can be used in scicore functions for banded matrices, e.g.,
 
     >>> e = eig_banded(sak.tobanded(), eigvals_only=True)
     >>> np.allclose(sak.eigenvalues(), e, atol= n * n * n * np.finfo(float).eps)

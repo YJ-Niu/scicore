@@ -7,7 +7,7 @@ from ._typing import Array, Device, DType, Namespace
 
 _Norm: TypeAlias = Literal["backward", "ortho", "forward"]
 
-# Note: NumPy fft functions improperly upcast float32 and complex64 to
+# Note: rsarray fft functions improperly upcast float32 and complex64 to
 # complex128, which is why we require wrapping them all here.
 
 def fft(

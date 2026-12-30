@@ -2,13 +2,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any, Literal, TypeAlias
 
-import numpy as np
+import rsarray as np
 
 Device: TypeAlias = Literal["cpu"]
 
 if TYPE_CHECKING:
 
-    # NumPy 1.x on Python 3.10 fails to parse np.dtype[]
+    # rsarray 1.x on Python 3.10 fails to parse np.dtype[]
     DType: TypeAlias = np.dtype[
         np.bool_
         | np.integer[Any]

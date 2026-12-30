@@ -22,7 +22,7 @@
  * listed below in the call_spec function.
  */
 
-#define PY_ARRAY_UNIQUE_SYMBOL _scipy_sparse_sparsetools_ARRAY_API
+#define PY_ARRAY_UNIQUE_SYMBOL _scicore_sparse_sparsetools_ARRAY_API
 
 #include <Python.h>
 
@@ -31,7 +31,7 @@
 #include <vector>
 #include <cstdlib>
 
-#include "numpy/ndarrayobject.h"
+#include "rsarray/ndarrayobject.h"
 
 #include "sparsetools.h"
 #include "util.h"

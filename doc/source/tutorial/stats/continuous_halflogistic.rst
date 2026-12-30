@@ -38,4 +38,4 @@ where :math:`\psi_m` is the polygamma function :math:`\psi_m(z) = \frac{d^{m+1}}
 
     \begin{eqnarray*} h\left[X\right] & = & 2-\log\left(2\right)\\  & \approx & 1.3068528194400546906.\end{eqnarray*}
 
-Implementation: `scipy.stats.halflogistic`
+Implementation: `scicore.stats.halflogistic`

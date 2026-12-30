@@ -30,10 +30,10 @@ class VisitingDistribution:
     Parameters
     ----------
     lb : array_like
-        A 1-D NumPy ndarray containing lower bounds of the generated
+        A 1-D rsarray ndarray containing lower bounds of the generated
         components. Neither NaN or inf are allowed.
     ub : array_like
-        A 1-D NumPy ndarray containing upper bounds for the generated
+        A 1-D rsarray ndarray containing upper bounds for the generated
         components. Neither NaN or inf are allowed.
     visiting_param : float
         Parameter for visiting distribution. Default value is 2.62.
@@ -143,10 +143,10 @@ class EnergyState:
     Parameters
     ----------
     lower : array_like
-        A 1-D NumPy ndarray containing lower bounds for generating an initial
+        A 1-D rsarray ndarray containing lower bounds for generating an initial
         random components in the `reset` method.
     upper : array_like
-        A 1-D NumPy ndarray containing upper bounds for generating an initial
+        A 1-D rsarray ndarray containing upper bounds for generating an initial
         random components in the `reset` method
         components. Neither NaN or inf are allowed.
     callback : callable, ``callback(x, f, context)``, optional
@@ -272,7 +272,7 @@ class StrategyChain:
         self.K = 100 * len(energy_state.current_location)
 
     def accept_reject(self, j, e, x_visit):
-        # rsarray Generator.uniform() 无 size 参数时返回 Python float（numpy
+        # rsarray Generator.uniform() 无 size 参数时返回 Python float（rsarray
         # 返回 np.float64 标量）；两者都兼容地提取 Python 标量。
         _r = self._rand_gen.uniform()
         r = _r.tolist() if hasattr(_r, 'tolist') else float(_r)
@@ -405,7 +405,7 @@ class ObjectiveFunWrapper:
 class LocalSearchWrapper:
     """
     Class used to wrap around the minimizer used for local search
-    Default local minimizer is SciPy minimizer L-BFGS-B
+    Default local minimizer is SciCore minimizer L-BFGS-B
     """
 
     LS_MAXITER_RATIO = 6
@@ -424,7 +424,7 @@ class LocalSearchWrapper:
         self.lower = np.array(bounds_list[0])
         self.upper = np.array(bounds_list[1])
 
-        # If no minimizer specified, use SciPy minimize with 'L-BFGS-B' method
+        # If no minimizer specified, use SciCore minimize with 'L-BFGS-B' method
         if not self.kwargs:
             n = len(self.lower)
             ls_max_iter = min(max(n * self.LS_MAXITER_RATIO,

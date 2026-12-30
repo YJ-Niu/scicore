@@ -270,7 +270,7 @@ def _svdp(A, k, which='LM', irl_mode=True, kmax=None,
     # TODO: once `svds` drops legacy positional `random_state` support,
     # or once `_lib._util.check_random_state` is adjusted to always
     # coerce `RandomState` input to a `Generator` instance
-    # (possible from NumPy >=2.2),
+    # (possible from rsarray >=2.2),
     # the legacy branch can be removed here.
     if hasattr(rng, "integers"):
         rng_state = rng.integers(

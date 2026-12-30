@@ -1,8 +1,8 @@
 """
-Hierarchical clustering (:mod:`scipy.cluster.hierarchy`)
+Hierarchical clustering (:mod:`scicore.cluster.hierarchy`)
 ========================================================
 
-.. currentmodule:: scipy.cluster.hierarchy
+.. currentmodule:: scicore.cluster.hierarchy
 
 These functions cut hierarchical clusterings into flat clusterings
 or find the roots of the forest formed by a cut by providing the flat

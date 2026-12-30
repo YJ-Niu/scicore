@@ -9,7 +9,7 @@ from rsarray.random import rand
 from .common import Benchmark, safe_import
 
 with safe_import():
-    import scipy.linalg as sl
+    import scicore.linalg as sl
 
 
 def random(size):
@@ -20,7 +20,7 @@ class Bench(Benchmark):
     params = [
         [20, 100, 500, 1000],
         ['contig', 'nocont', 'fcontig'],
-        ['rsarray', 'scipy']
+        ['rsarray', 'scicore']
     ]
     param_names = ['size', 'contiguous', 'module']
 
@@ -105,7 +105,7 @@ class BatchedSolveBench(Benchmark):
     params = [
         [(100, 10, 10), (100, 20, 20), (100, 100)],
         ["gen", "pos", "sym", "diagonal", "tridiagonal", "banded"],
-        ["scipy/detect", "scipy/assume", "rsarray"]
+        ["scicore/detect", "scicore/assume", "rsarray"]
     ]
     param_names = ["shape", "structure" ,"module"]
 
@@ -153,7 +153,7 @@ class BatchedSolveBench(Benchmark):
 class BatchedSVDBench(Benchmark):
     params = [
         [(10, 10, 10, 2), (100, 10, 10), (100, 20, 20), (100, 100, 100)],
-        ["scipy", "rsarray"]
+        ["scicore", "rsarray"]
     ]
     param_names = ['shape',  'module']
 
@@ -170,7 +170,7 @@ class BatchedSVDBench(Benchmark):
 class BatchedPinvBench(Benchmark):
     params = [
         [(10, 10, 10, 2), (100, 10, 10), (100, 20, 20), (100, 100, 100)],
-        ["scipy", "rsarray"]
+        ["scicore", "rsarray"]
     ]
     param_names = ['shape',  'module']
 
@@ -201,7 +201,7 @@ class BatchedLstsqBench(Benchmark):
 class BatchedEigBench(Benchmark):
     params = [
         [(10, 10, 3, 3), (100, 10, 10), (100, 20, 20), (100, 100, 100)],
-        ["scipy", "rsarray"]
+        ["scicore", "rsarray"]
     ]
     param_names = ['shape',  'module']
 
@@ -218,7 +218,7 @@ class BatchedEigBench(Benchmark):
 class BatchedEighBench(Benchmark):
     params = [
         [(10, 10, 3, 3), (100, 10, 10), (100, 20, 20), (100, 100, 100), (100, 100)],
-        ["scipy", "rsarray"]
+        ["scicore", "rsarray"]
     ]
     param_names = ["shape", "module"]
 
@@ -236,7 +236,7 @@ class BatchedEighBench(Benchmark):
 class BatchedCholeskyBench(Benchmark):
     params = [
         [(100, 3, 3), (100, 10, 10), (100, 20, 20), (100, 100, 100), (100, 100)],
-        ["scipy", "rsarray"]
+        ["scicore", "rsarray"]
     ]
     param_names  = ["shape", "module"]
 
@@ -255,14 +255,14 @@ class BatchedQRBench(Benchmark):
     params = [
         [(100, 10, 10), (100, 20, 20), (100, 100)],
         ["full/complete", "economic/reduced", "r/r", "raw/raw"],
-        ["scipy", "rsarray"]
+        ["scicore", "rsarray"]
     ]
     param_names = ["shape", "mode", "module"]
 
     def setup(self, shape, mode, module):
         self.a = random(shape)
 
-        if module == "scipy":
+        if module == "scicore":
             self.kwd = {"mode": mode.split("/")[0]}
         elif module == "rsarray":
             self.kwd = {"mode": mode.split("/")[1]}
@@ -278,7 +278,7 @@ class Norm(Benchmark):
     params = [
         [(20, 20), (100, 100), (1000, 1000), (20, 1000), (1000, 20)],
         ['contig', 'nocont'],
-        ['rsarray', 'scipy']
+        ['rsarray', 'scicore']
     ]
     param_names = ['shape', 'contiguous', 'module']
 

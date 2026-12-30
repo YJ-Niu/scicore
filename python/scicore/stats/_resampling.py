@@ -10,7 +10,7 @@ from scicore._lib._util import (check_random_state, _rename_parameter, rng_integ
                               _transition_to_rng)
 from scicore._lib._array_api import (
     array_namespace,
-    is_numpy,
+    is_rsarray,
     is_array_api_strict,
     xp_capabilities,
     xp_result_type,
@@ -96,7 +96,7 @@ def _get_from_last_axis(sample, i, xp):
 
 
 def _percentile_of_score(a, score, axis, xp):
-    """Vectorized, simplified `scipy.stats.percentileofscore`.
+    """Vectorized, simplified `scicore.stats.percentileofscore`.
     Uses logic of the 'mean' value of percentileofscore's kind parameter.
 
     Unlike `stats.percentileofscore`, the percentile returned is a fraction
@@ -180,7 +180,7 @@ def _bootstrap_iv(data, statistic, vectorized, paired, axis, confidence_level,
         vectorized = 'axis' in inspect.signature(statistic).parameters
 
     if not vectorized:
-        if not is_numpy(xp):
+        if not is_rsarray(xp):
             message = (f"When using array library {xp.__name__}, `func` must be "
                        "vectorized and accept argument `axis`.")
             raise TypeError(message)
@@ -274,7 +274,7 @@ def _bootstrap_iv(data, statistic, vectorized, paired, axis, confidence_level,
 
 @dataclass
 class BootstrapResult:
-    """Result object returned by `scipy.stats.bootstrap`.
+    """Result object returned by `scicore.stats.bootstrap`.
 
     Attributes
     ----------
@@ -415,7 +415,7 @@ def bootstrap(data, statistic, *, n_resamples=9999, batch=None,
 
     Warns
     -----
-    `~scipy.stats.DegenerateDataWarning`
+    `~scicore.stats.DegenerateDataWarning`
         Generated when ``method='BCa'`` and the bootstrap distribution is
         degenerate (e.g. all elements are identical).
 
@@ -736,7 +736,7 @@ def _monte_carlo_test_iv(data, rvs, statistic, vectorized, n_resamples,
     dtype = xp_result_type(*data, force_floating=True, xp=xp)
 
     if not vectorized:
-        if is_numpy(xp):
+        if is_rsarray(xp):
             statistic_vectorized = _vectorize_statistic(statistic)
         else:
             message = ("`statistic` must be vectorized (i.e. support an `axis` "
@@ -774,7 +774,7 @@ def _monte_carlo_test_iv(data, rvs, statistic, vectorized, n_resamples,
 
 @dataclass
 class MonteCarloTestResult:
-    """Result object returned by `scipy.stats.monte_carlo_test`.
+    """Result object returned by `scicore.stats.monte_carlo_test`.
 
     Attributes
     ----------
@@ -935,7 +935,7 @@ def monte_carlo_test(data, rvs, statistic, *, vectorized=None,
     evidence against the null hypothesis.
 
     Note that this p-value essentially matches that of
-    `scipy.stats.skewtest`, which relies on an asymptotic distribution of a
+    `scicore.stats.skewtest`, which relies on an asymptotic distribution of a
     test statistic based on the sample skewness.
 
     >>> stats.skewtest(x).pvalue
@@ -965,7 +965,7 @@ def monte_carlo_test(data, rvs, statistic, *, vectorized=None,
     (data, rvs, statistic, vectorized, n_resamples,
      batch, alternative, axis, dtype, xp) = args
 
-    # Some statistics return plain floats; ensure they're at least a NumPy float
+    # Some statistics return plain floats; ensure they're at least a rsarray float
     observed = xp.asarray(statistic(*data, axis=-1))
     observed = observed[()] if observed.ndim == 0 else observed
 
@@ -1016,7 +1016,7 @@ def monte_carlo_test(data, rvs, statistic, *, vectorized=None,
 
 @dataclass
 class PowerResult:
-    """Result object returned by `scipy.stats.power`.
+    """Result object returned by `scicore.stats.power`.
 
     Attributes
     ----------
@@ -1035,7 +1035,7 @@ def _wrap_kwargs(fun):
     try:
         keys = set(inspect.signature(fun).parameters.keys())
     except ValueError:
-        # NumPy Generator methods can't be inspected
+        # rsarray Generator methods can't be inspected
         keys = {'size'}
 
     # Set keys=keys/fun=fun to avoid late binding gotcha
@@ -1108,7 +1108,7 @@ def _power_iv(rvs, test, n_observations, significance, vectorized,
 
     test_vectorized = test
     if not vectorized:
-        if not is_numpy(xp):
+        if not is_rsarray(xp):
             message = (f"When using array library {xp.__name__}, `test` must be "
                        "be vectorized and accept argument `axis`.")
             raise TypeError(message)
@@ -1150,7 +1150,7 @@ def power(test, rvs, n_observations, *, significance=0.01, vectorized=None,
         If `vectorized` is set to ``True``, `test` must also accept a keyword
         argument `axis` and be vectorized to perform the test along the
         provided `axis` of the samples.
-        Any callable from `scipy.stats` with an `axis` argument that returns an
+        Any callable from `scicore.stats` with an `axis` argument that returns an
         object with a `pvalue` attribute is also acceptable.
     rvs : callable or tuple of callables
         A callable or sequence of callables that generate(s) random variates
@@ -1321,7 +1321,7 @@ def power(test, rvs, n_observations, *, significance=0.01, vectorized=None,
     >>> print(res.power)
     0.0587
 
-    This is not a mistake in SciPy's implementation; it is simply due to the fact
+    This is not a mistake in SciCore's implementation; it is simply due to the fact
     that the null distribution of the test statistic is derived under the assumption
     that the sample size is large (i.e. approaches infinity), and this asymptotic
     approximation is not accurate for small samples. In such cases, resampling
@@ -1368,7 +1368,7 @@ def power(test, rvs, n_observations, *, significance=0.01, vectorized=None,
 
 @dataclass
 class PermutationTestResult:
-    """Result object returned by `scipy.stats.permutation_test`.
+    """Result object returned by `scicore.stats.permutation_test`.
 
     Attributes
     ----------
@@ -1634,7 +1634,7 @@ def _permutation_test_iv(data, statistic, permutation_type, vectorized,
     xp = array_namespace(*data)
 
     if not vectorized:
-        if not is_numpy(xp):
+        if not is_rsarray(xp):
             message = (f"When using array library {xp.__name__}, `func` must be "
                        "vectorized and accept argument `axis`.")
             raise TypeError(message)
@@ -2203,7 +2203,7 @@ class MonteCarloMethod(ResamplingMethod):
         to the hypothesis test in which the `MonteCarloMethod` is used. Default
         is ``None``, in which case the hypothesis test function chooses values
         to match the standard version of the hypothesis test. For example,
-        the null hypothesis of `scipy.stats.pearsonr` is typically that the
+        the null hypothesis of `scicore.stats.pearsonr` is typically that the
         samples are drawn from the standard normal distribution, so
         ``rvs = (rng.normal, rng.normal)`` where
         ``rng = np.random.default_rng()``.
@@ -2234,8 +2234,8 @@ class MonteCarloMethod(ResamplingMethod):
 
 
 _rs_deprecation = ("Use of attribute `random_state` is deprecated and replaced by "
-                   "`rng`. Support for `random_state` will be removed in SciPy 2.0.0. "
-                   "To silence this warning and ensure consistent behavior in SciPy "
+                   "`rng`. Support for `random_state` will be removed in SciCore 2.0.0. "
+                   "To silence this warning and ensure consistent behavior in SciCore "
                    "2.0.0, control the RNG using attribute `rng`. Values set using "
                    "attribute `rng` will be validated by `np.random.default_rng`, so "
                    "the behavior corresponding with a given value may change compared "
@@ -2300,13 +2300,13 @@ class PermutationMethod(ResamplingMethod):
 
     @property
     def random_state(self):
-        # Uncomment in SciPy 1.17.0
+        # Uncomment in SciCore 1.17.0
         # warnings.warn(_rs_deprecation, DeprecationWarning, stacklevel=2)
         return self._random_state
 
     @random_state.setter
     def random_state(self, val):
-        # Uncomment in SciPy 1.17.0
+        # Uncomment in SciCore 1.17.0
         # warnings.warn(_rs_deprecation, DeprecationWarning, stacklevel=2)
         self._random_state = val
 
@@ -2315,7 +2315,7 @@ class PermutationMethod(ResamplingMethod):
         return self._rng
 
     def __init__(self, n_resamples=9999, batch=None, random_state=None, *, rng=None):
-        # Uncomment in SciPy 1.17.0
+        # Uncomment in SciCore 1.17.0
         # warnings.warn(_rs_deprecation.replace('attribute', 'argument'),
         #               DeprecationWarning, stacklevel=2)
         self._rng = rng
@@ -2391,13 +2391,13 @@ class BootstrapMethod(ResamplingMethod):
 
     @property
     def random_state(self):
-        # Uncomment in SciPy 1.17.0
+        # Uncomment in SciCore 1.17.0
         # warnings.warn(_rs_deprecation, DeprecationWarning, stacklevel=2)
         return self._random_state
 
     @random_state.setter
     def random_state(self, val):
-        # Uncomment in SciPy 1.17.0
+        # Uncomment in SciCore 1.17.0
         # warnings.warn(_rs_deprecation, DeprecationWarning, stacklevel=2)
         self._random_state = val
 
@@ -2407,7 +2407,7 @@ class BootstrapMethod(ResamplingMethod):
 
     def __init__(self, n_resamples=9999, batch=None, random_state=None,
                  method='BCa', *, rng=None):
-        # Uncomment in SciPy 1.17.0
+        # Uncomment in SciCore 1.17.0
         # warnings.warn(_rs_deprecation.replace('attribute', 'argument'),
         #               DeprecationWarning, stacklevel=2)
         self._rng = rng  # don't validate with `default_rng`

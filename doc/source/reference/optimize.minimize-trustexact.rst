@@ -3,6 +3,6 @@
 minimize(method='trust-exact')
 -------------------------------------------
 
-.. scipy-optimize:function:: scipy.optimize.minimize
-   :impl: scipy.optimize._trustregion_exact._minimize_trustregion_exact
+.. scicore-optimize:function:: scicore.optimize.minimize
+   :impl: scicore.optimize._trustregion_exact._minimize_trustregion_exact
    :method: trust-exact

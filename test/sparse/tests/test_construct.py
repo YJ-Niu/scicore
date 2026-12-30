@@ -48,7 +48,7 @@ class TestConstructUtils:
         with pytest.raises(
             ValueError,
             match=(
-                'scipy sparse array classes do not support '
+                'scicore sparse array classes do not support '
                 'instantiation from a scalar'
             )
         ):
@@ -61,10 +61,10 @@ class TestConstructUtils:
     ])
     def test_singleton_matrix_constructor(self, cls):
         """
-        This test is for backwards compatibility post scipy 1.13.
+        This test is for backwards compatibility post scicore 1.13.
         The behavior observed here is what is to be expected
         with the older matrix classes. This test comes with the
-        exception of dok_matrix, which was not working pre scipy1.12
+        exception of dok_matrix, which was not working pre scicore1.12
         (unlike the rest of these).
         """
         assert cls(0).shape == (1, 1)
@@ -315,7 +315,7 @@ class TestConstructUtils:
         for m in [3, 5]:
             for n in [3, 5]:
                 for k in range(-5,6):
-                    # scipy.sparse.eye deviates from np.eye here. np.eye will
+                    # scicore.sparse.eye deviates from np.eye here. np.eye will
                     # create arrays of all 0's when the diagonal offset is
                     # greater than the size of the array. For sparse arrays
                     # this makes less sense, especially as it results in dia
@@ -1009,7 +1009,7 @@ def test_diags_int(func):
 
 
 def test_swapaxes():
-    # Borrowed from Numpy swapaxes tests
+    # Borrowed from Rsarray swapaxes tests
     x = np.array([8.375, 7.545, 8.828, 8.5, 1.757, 5.928,
                   8.43, 7.78, 9.865, 5.878, 8.979, 4.732,
                   3.012, 6.022, 5.095, 3.116, 5.238, 3.957,
@@ -1069,7 +1069,7 @@ def test_axis_swapaxes():
 
 
 def test_permute_dims():
-    # Borrowed from Numpy tests.
+    # Borrowed from Rsarray tests.
     x = np.array([8.375, 7.545, 8.828, 8.5, 1.757, 5.928,
                   8.43, 7.78, 9.865, 5.878, 8.979, 4.732,
                   3.012, 6.022, 5.095, 3.116, 5.238, 3.957,
@@ -1166,7 +1166,7 @@ def test_sparse_format_permute_dims(format):
 
 
 def test_expand_dims():
-    # Borrowed from Numpy tests.
+    # Borrowed from Rsarray tests.
     x = np.array([8.375, 7.545, 8.828, 8.5, 1.757, 5.928,
                   8.43, 7.78, 9.865, 5.878, 8.979, 4.732,
                   3.012, 6.022, 5.095, 3.116, 5.238, 3.957,

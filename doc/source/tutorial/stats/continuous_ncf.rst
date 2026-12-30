@@ -41,4 +41,4 @@ polynomial.
 If :math:`\lambda=0`, the distribution becomes equivalent to the Fisher
 distribution with :math:`\nu_{1}` and :math:`\nu_{2}` degrees of freedom.
 
-Implementation: `scipy.stats.ncf`
+Implementation: `scicore.stats.ncf`

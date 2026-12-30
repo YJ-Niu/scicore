@@ -22,7 +22,7 @@ C_TYPES = {'int': 'int',
            'zselect1': '_zselect1',
            'zselect2': '_zselect2'}
 
-# Used to convert complex types in signature files to Numpy complex types
+# Used to convert complex types in signature files to Rsarray complex types
 NPY_TYPES = {'c': 'npy_complex64', 'z': 'npy_complex128',
              'cselect1': '_cselect1', 'cselect2': '_cselect2',
              'dselect2': '_dselect2', 'dselect3': '_dselect3',
@@ -37,8 +37,8 @@ WRAPPED_FUNCS = ['cdotc', 'cdotu', 'zdotc', 'zdotu', 'cladiv', 'zladiv']
 USE_OLD_ACCELERATE = ['lsame', 'dcabs1']
 
 C_PREAMBLE = """
-#include "numpy/npy_math.h"  /* for npy_complex{64,128} only */
-#include "scipy_blas_defines.h"
+#include "rsarray/npy_math.h"  /* for npy_complex{64,128} only */
+#include "scicore_blas_defines.h"
 #include "fortran_defs.h"
 
 #include "_mkl_ilp64_fixes.h"

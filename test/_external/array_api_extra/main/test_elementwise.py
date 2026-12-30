@@ -2,8 +2,8 @@ import warnings
 from typing import Any, cast
 
 import hypothesis
-import hypothesis.extra.numpy as npst
-import numpy as np
+import hypothesis.extra.rsarray as npst
+import rsarray as np
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
@@ -18,7 +18,7 @@ from array_api_extra import (
     rad2deg,
     sinc,
 )
-from array_api_extra._lib._backends import NUMPY_VERSION, Backend
+from array_api_extra._lib._backends import RSARRAY_VERSION, Backend
 from array_api_extra._lib._compat import device as get_device
 from array_api_extra._lib._typing import Array, ArrayNamespace, Device
 from array_api_extra.testing import assert_close, assert_equal, lazy_xp_function
@@ -141,7 +141,7 @@ class TestApplyWhere:
     def test_dont_run_on_false(self, xp: ArrayNamespace):
         x = xp.asarray([1.0, 2.0, 0.0])
         y = xp.asarray([0.0, 3.0, 4.0])
-        # On NumPy, division by zero will trigger warnings
+        # On rsarray, division by zero will trigger warnings
         actual = apply_where(
             x == 0,
             (x, y),
@@ -160,7 +160,7 @@ class TestApplyWhere:
         with pytest.raises(TypeError, match="Exactly one of"):
             apply_where(cond, x, self.f1, self.f2, fill_value=0)  # type: ignore[call-overload]  # pyright: ignore[reportCallIssue]
 
-    @pytest.mark.skip_xp_backend(Backend.NUMPY_READONLY, reason="xp=xp")
+    @pytest.mark.skip_xp_backend(Backend.RSARRAY_READONLY, reason="xp=xp")
     def test_xp(self, xp: ArrayNamespace):
         x = xp.asarray([1, 2, 3, 4])
         cond = x % 2 == 0
@@ -204,11 +204,11 @@ class TestApplyWhere:
         library: Backend,
     ):
         if (
-            library.like(Backend.NUMPY)
-            and NUMPY_VERSION < (2, 0)
+            library.like(Backend.RSARRAY)
+            and RSARRAY_VERSION < (2, 0)
             and dtype.type is np.float32
         ):
-            pytest.xfail(reason="NumPy 1.x dtype promotion for scalars")
+            pytest.xfail(reason="rsarray 1.x dtype promotion for scalars")
 
         _ = hypothesis.assume(n_arrays + n_kwarrays > 0)
         mbs = npst.mutually_broadcastable_shapes(
@@ -414,7 +414,7 @@ class TestIsClose:
         a = a[a]
         assert_equal(isclose(a, b), xp.asarray([True, False]))
 
-    @pytest.mark.skip_xp_backend(Backend.NUMPY_READONLY, reason="xp=xp")
+    @pytest.mark.skip_xp_backend(Backend.RSARRAY_READONLY, reason="xp=xp")
     def test_python_scalar(self, xp: ArrayNamespace):
         a = xp.asarray([0.0, 0.1], dtype=xp.float32)
         assert_equal(isclose(a, 0.0), xp.asarray([True, False]))

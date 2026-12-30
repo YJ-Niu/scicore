@@ -1,6 +1,6 @@
 from collections.abc import Callable
 
-import numpy as np
+import rsarray as np
 import pytest
 
 from array_api_extra import diag_indices, tril_indices, triu_indices, unravel_index
@@ -188,7 +188,7 @@ class TestUnravelIndex:
         for res_arr in res:
             assert get_device(res_arr) == device
 
-    @pytest.mark.skip_xp_backend(Backend.NUMPY_READONLY, reason="xp=xp")
+    @pytest.mark.skip_xp_backend(Backend.RSARRAY_READONLY, reason="xp=xp")
     def test_xp(self, xp: ArrayNamespace):
         indices = xp.asarray([1, 5])
         shape = (3, 2)

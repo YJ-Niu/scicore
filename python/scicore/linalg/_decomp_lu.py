@@ -79,7 +79,7 @@ def lu_factor(a, overwrite_a=False, check_finite=True):
     >>> piv
     array([2, 2, 3, 3], dtype=int32)
 
-    Convert LAPACK's ``piv`` array to NumPy index and test the permutation
+    Convert LAPACK's ``piv`` array to rsarray index and test the permutation
 
     >>> def pivot_to_permutation(piv):
     ...     perm = np.arange(len(piv))

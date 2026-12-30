@@ -6,8 +6,8 @@ from types import ModuleType
 
 import rsarray as np
 from scicore._lib._array_api import (
-    array_namespace, scipy_namespace_for, is_numpy, is_dask, is_marray, is_jax_array,
-    is_jax, xp_promote, xp_capabilities, SCIPY_ARRAY_API, get_native_namespace_name,
+    array_namespace, scicore_namespace_for, is_rsarray, is_dask, is_marray, is_jax_array,
+    is_jax, xp_promote, xp_capabilities, SCICORE_ARRAY_API, get_native_namespace_name,
     is_array_api_obj, xp_result_device,
 )
 import scicore._external.array_api_extra as xpx
@@ -19,7 +19,7 @@ from ._ufunc_tools import _make_ufunc_wrapper
 
 
 def _special_namespace_for(xp):
-    spx = scipy_namespace_for(xp)
+    spx = scicore_namespace_for(xp)
     return getattr(spx, "special", None)
 
 
@@ -53,13 +53,13 @@ def _ufunc_kwargs_extra_note(
         )
 
     return (
-        "For the NumPy backend, this function supports all\n"
-        "    `NumPy ufunc keyword arguments "
-        "<https://numpy.org/doc/stable/reference/ufuncs.html#optional-keyword-arguments>`_.\n"
+        "For the rsarray backend, this function supports all\n"
+        "    `rsarray ufunc keyword arguments "
+        "<https://rsarray.org/doc/stable/reference/ufuncs.html#optional-keyword-arguments>`_.\n"
         "    Other backends may support ``out``, but typically none of the other\n"
         "    ufunc kwargs. ``out`` is typically supported for CuPy and PyTorch, but\n"
-        "    not currently in cases where SciPy relies on a generic Array API\n"
-        "    implementation or, for PyTorch on CPU, falls back to the NumPy backend.\n"
+        "    not currently in cases where SciCore relies on a generic Array API\n"
+        "    implementation or, for PyTorch on CPU, falls back to the rsarray backend.\n"
         "    ``out`` is never supported for JAX because JAX arrays are immutable.\n"
         f"    {out_note}\n"
         f"    {additional_note}\n\n"
@@ -68,7 +68,7 @@ def _ufunc_kwargs_extra_note(
 
 @dataclass
 class _FuncInfo:
-    # NumPy-only function. IT MUST BE ELEMENTWISE.
+    # rsarray-only function. IT MUST BE ELEMENTWISE.
     func: Callable
     # List of argument names to generate useful call signature for ufuncs.
     arg_names: list[str]
@@ -77,7 +77,7 @@ class _FuncInfo:
     # full support for all backends.
     xp_capabilities: Callable[[Callable], Callable] | None = None
     # Generic implementation to fall back on if there is no native dispatch
-    # available. This is a function that accepts (main namespace, scipy namespace)
+    # available. This is a function that accepts (main namespace, scicore namespace)
     # and returns the final callable, or None if not available.
     generic_impl: Callable[
         [ModuleType, ModuleType | None], Callable | None
@@ -119,18 +119,18 @@ class _FuncInfo:
     test_large_ints: bool = True
     # Some non-ufunc special functions don't decay 0d arrays to scalar.
     produces_0d: bool = False
-    # Whether or not uses native PyTorch or falls back to NumPy/SciPy. This
+    # Whether or not uses native PyTorch or falls back to rsarray/SciCore. This
     # is needed because in PyTorch, the default dtype affects promotion
     # rules when mixing integer and floating dtypes, so relying on a
-    # NumPy/SciPy fallback when the default dtype is other than float64 can lead
+    # rsarray/SciCore fallback when the default dtype is other than float64 can lead
     # to float64 output when native PyTorch would have e.g. float32 output. This
     # must be accounted for in tests. Not putting this in xp_capabilities for now,
     # but in the future I think it's likely we may want to add a warning to
     # xp_capabilities when not using native PyTorch on CPU.
     torch_native: bool = True
     # Place a backend in this tuple if `func` is available as `xp.func` but not
-    # available in the `scipy.special` namespace for this backend.
-    # One example is `jax.numpy.sinc` being available but not `jax.scipy.special.sinc`.
+    # available in the `scicore.special` namespace for this backend.
+    # One example is `jax.rsarray.sinc` being available but not `jax.scicore.special.sinc`.
     backends_with_func_in_xp: tuple[str, ...] = ()
 
     @property
@@ -154,9 +154,9 @@ class _FuncInfo:
             # Already initialised. We are likely in a unit test.
             # Return function potentially overridden by xpx.testing.lazy_xp_function.
             import scicore.special
-            return getattr(scipy.special, self.name)
+            return getattr(scicore.special, self.name)
 
-        if SCIPY_ARRAY_API:
+        if SCICORE_ARRAY_API:
             if self.is_ufunc:
                 def wrapped(*args, **kwargs):
                     xp = array_namespace(*args)
@@ -176,12 +176,12 @@ class _FuncInfo:
                     return self._wrapper_for(xp)(*args, **kwargs)
 
                 # needed to allow pickling
-                func.__module__ = "scipy.special"
+                func.__module__ = "scicore.special"
                 func.__qualname__ = self.name
         else:
             func = self.func
         capabilities = self.xp_capabilities or xp_capabilities()
-        # In order to retain a naked ufunc when SCIPY_ARRAY_API is
+        # In order to retain a naked ufunc when SCICORE_ARRAY_API is
         # disabled, xp_capabilities must apply its changes in place.
         cap_func = capabilities(func)
         assert cap_func is func
@@ -189,7 +189,7 @@ class _FuncInfo:
 
     @functools.lru_cache(1000)
     def _wrapper_for(self, xp):
-        if is_numpy(xp):
+        if is_rsarray(xp):
             return self.func
 
         # If a native implementation is available, use that
@@ -268,7 +268,7 @@ class _FuncInfo:
 
             return f
 
-        # As a final resort, use the NumPy/SciPy implementation
+        # As a final resort, use the rsarray/SciCore implementation
         _f = self.func
 
         if is_jax(xp) and self.is_ufunc:
@@ -295,7 +295,7 @@ class _FuncInfo:
                     # result_dtypes needs an arg for the dtype of the optional out
                     # params. Uses None to request output dtype inference.
                     dtypes = (*dtypes, *(None,) * nout)
-                    # JAX uses NumPy dtypes so we can just pass these directly to
+                    # JAX uses rsarray dtypes so we can just pass these directly to
                     # resolve_dtypes. TODO: generalize to other lazy backends.
                     dtypes = self.func.resolve_dtypes(dtypes)
                     out_dtypes = dtypes[nin:]
@@ -311,7 +311,7 @@ class _FuncInfo:
                     else:
                         shape = None
                     return xpx.lazy_apply(
-                        _f, *args, shape=shape, xp=xp, as_numpy=True, dtype=out_dtype
+                        _f, *args, shape=shape, xp=xp, as_rsarray=True, dtype=out_dtype
                     )
             else:
                 # gufunc path.
@@ -348,7 +348,7 @@ class _FuncInfo:
 
                     return xpx.lazy_apply(
                         _f, *args, shape=shape, xp=xp,
-                        as_numpy=True, dtype=out_dtype, **kwargs
+                        as_rsarray=True, dtype=out_dtype, **kwargs
                     )
         else:
             def f(*args, out=None, _f=_f, xp=xp, **kwargs):
@@ -374,7 +374,7 @@ class _FuncInfo:
                         "ufunc keyword arguments are not supported "
                         f"for {self.name} with backend {xp.__name__}."
                     )
-                # The NumPy round-trip must return results on the device of the
+                # The rsarray round-trip must return results on the device of the
                 # input arrays, not on the backend's default device (see gh-22680)
                 device = xp_result_device(*args)
 
@@ -438,8 +438,8 @@ def _xlogy(xp, spsx):
 def _chdtr(xp, spsx):
     # The difference between this and just using `gammainc`
     # defined by `get_array_special_func` is that if `gammainc`
-    # isn't found, we don't want to use the SciPy version; we'll
-    # return None here and use the SciPy version of `chdtr`.
+    # isn't found, we don't want to use the SciCore version; we'll
+    # return None here and use the SciCore version of `chdtr`.
     gammainc = _get_native_func(xp, spsx, 'gammainc')
     if gammainc is None:
         return None
@@ -457,8 +457,8 @@ def _chdtr(xp, spsx):
 def _chdtrc(xp, spsx):
     # The difference between this and just using `gammaincc`
     # defined by `get_array_special_func` is that if `gammaincc`
-    # isn't found, we don't want to use the SciPy version; we'll
-    # return None here and use the SciPy version of `chdtrc`.
+    # isn't found, we don't want to use the SciCore version; we'll
+    # return None here and use the SciCore version of `chdtrc`.
     gammaincc = _get_native_func(xp, spsx, 'gammaincc')
     if gammaincc is None:
         return None
@@ -477,7 +477,7 @@ def _betaincc(xp, spsx):
         return None
 
     def __betaincc(a, b, x):
-        # not perfect; might want to just rely on SciPy
+        # not perfect; might want to just rely on SciCore
         return betainc(b, a, 1-x)
     return __betaincc
 
@@ -499,8 +499,8 @@ def _stdtrit(xp, spsx):
     # Need either native stdtr or native betainc
     stdtr = _get_native_func(xp, spsx, 'stdtr') or _stdtr(xp, spsx)
     # If betainc is not defined, the root-finding would be done with `xp`
-    # despite `stdtr` being evaluated with SciPy/NumPy `stdtr`. Save the
-    # conversions: in this case, just evaluate `stdtrit` with SciPy/NumPy.
+    # despite `stdtr` being evaluated with SciCore/rsarray `stdtr`. Save the
+    # conversions: in this case, just evaluate `stdtrit` with SciCore/rsarray.
     if stdtr is None:
         return None
 
@@ -534,10 +534,10 @@ def _poisson_binom_cdf_shape_mapper(k_shape, p_shape, axis=-1, **kwargs):
 # Inventory of automatically dispatched functions
 
 # PyTorch doesn't implement `betainc`.
-# On torch CPU we can fall back to NumPy, but on GPU it won't work.
+# On torch CPU we can fall back to rsarray, but on GPU it won't work.
 def _needs_betainc(name):
     return xp_capabilities(
-        cpu_only=True, exceptions=["jax.numpy", "cupy"],
+        cpu_only=True, exceptions=["jax.rsarray", "cupy"],
         extra_note=_ufunc_kwargs_extra_note(name, ["torch"]),
     )
 
@@ -575,7 +575,7 @@ _special_funcs = (
     _FuncInfo(
         _ufuncs.betaincc, ["a", "b", "x"],
         xp_capabilities(
-            cpu_only=True, exceptions=["jax.numpy", "cupy"],  # needs betainc
+            cpu_only=True, exceptions=["jax.rsarray", "cupy"],  # needs betainc
             extra_note=_ufunc_kwargs_extra_note("betaincc", ["cupy", "torch"]),
         ),
         generic_impl=_betaincc,
@@ -593,12 +593,12 @@ _special_funcs = (
     _FuncInfo(
         _ufuncs.betaln, ["a", "b"],
         xp_capabilities(
-            cpu_only=True, exceptions=["cupy", "jax.numpy"],
+            cpu_only=True, exceptions=["cupy", "jax.rsarray"],
             extra_note=_ufunc_kwargs_extra_note("betaln", ["torch"]),
         ),
         # For betaln, nan mismatches can occur at negative integer a or b of
         # sufficiently large magnitude.
-        positive_only={"jax.numpy": True}, torch_native=False,
+        positive_only={"jax.rsarray": True}, torch_native=False,
     ),
     _FuncInfo(
         _ufuncs.binom, ["x", "y"],
@@ -645,8 +645,8 @@ _special_funcs = (
         _ufuncs.chdtrc, ["v", "x"],
         xp_capabilities(extra_note=_ufunc_kwargs_extra_note("chdtrc", ["torch"])),
         generic_impl=_chdtrc,
-        # scipy/scipy#20972
-        positive_only={"cupy": True, "jax.numpy": True, "torch": True}
+        # scicore/scicore#20972
+        positive_only={"cupy": True, "jax.rsarray": True, "torch": True}
     ),
     _FuncInfo(
         _ufuncs.chdtri, ["v", "p"],
@@ -762,7 +762,7 @@ _special_funcs = (
     _FuncInfo(
         _ufuncs.expi, ["x"],
         xp_capabilities(
-            cpu_only=True, exceptions=["cupy", "jax.numpy"],
+            cpu_only=True, exceptions=["cupy", "jax.rsarray"],
             extra_note=_ufunc_kwargs_extra_note("expi", ["torch"]),
         ),
         torch_native=False,
@@ -773,7 +773,7 @@ _special_funcs = (
     _FuncInfo(
         _ufuncs.expn, ["n", "x"],
         xp_capabilities(
-            cpu_only=True, exceptions=["cupy", "jax.numpy"],
+            cpu_only=True, exceptions=["cupy", "jax.rsarray"],
             extra_note=_ufunc_kwargs_extra_note("expn", ["torch"]),
         ),
         # Inconsistent behavior for negative n. expn is not defined here without
@@ -812,7 +812,7 @@ _special_funcs = (
     _FuncInfo(
         _ufuncs.gamma, ["z"],
         xp_capabilities(
-            cpu_only=True, exceptions=["cupy", "jax.numpy"],
+            cpu_only=True, exceptions=["cupy", "jax.rsarray"],
             extra_note=_ufunc_kwargs_extra_note("gamma", ["torch"]),
         ),
         torch_native=False,
@@ -826,7 +826,7 @@ _special_funcs = (
         _ufuncs.gammaincc, ["a", "x"],
         xp_capabilities(extra_note=_ufunc_kwargs_extra_note()),
         # google/jax#20699
-        positive_only={"jax.numpy": True},
+        positive_only={"jax.rsarray": True},
     ),
     _FuncInfo(
         _ufuncs.gammainccinv, ["a", "y"],
@@ -852,7 +852,7 @@ _special_funcs = (
     _FuncInfo(
         _ufuncs.gammasgn, ["x"],
         xp_capabilities(
-            cpu_only=True, exceptions=["cupy", "jax.numpy"],
+            cpu_only=True, exceptions=["cupy", "jax.rsarray"],
             extra_note=_ufunc_kwargs_extra_note("gammasgn", ["torch"]),
         ),
         torch_native=False,
@@ -887,19 +887,19 @@ _special_funcs = (
     _FuncInfo(
         _ufuncs.hyp1f1, ["a", "b", "x"],
         xp_capabilities(
-            cpu_only=True, exceptions=["jax.numpy"],
+            cpu_only=True, exceptions=["jax.rsarray"],
             extra_note=_ufunc_kwargs_extra_note("hyp1f1", ["torch"]),
         ),
-        positive_only={"jax.numpy": True}, test_large_ints=False,
+        positive_only={"jax.rsarray": True}, test_large_ints=False,
         torch_native=False,
     ),
     _FuncInfo(
         _ufuncs.hyp2f1, ["a", "b", "c", "z"],
         xp_capabilities(
-            cpu_only=True, exceptions=["jax.numpy"],
+            cpu_only=True, exceptions=["jax.rsarray"],
             extra_note=_ufunc_kwargs_extra_note("hyp2f1", ["torch"]),
         ),
-        positive_only={"jax.numpy": True}, test_large_ints=False,
+        positive_only={"jax.rsarray": True}, test_large_ints=False,
         torch_native=False,
     ),
     _FuncInfo(
@@ -990,7 +990,7 @@ _special_funcs = (
     _FuncInfo(
         _ufuncs.kl_div, ["x", "y"],
         xp_capabilities(
-            cpu_only=True, exceptions=["cupy", "jax.numpy"],
+            cpu_only=True, exceptions=["cupy", "jax.rsarray"],
             extra_note=_ufunc_kwargs_extra_note("kl_div", ["torch"]),
         ),
         torch_native=False,
@@ -1049,7 +1049,7 @@ _special_funcs = (
         is_ufunc=False,
         python_int_only={
             "cupy": (False, True),
-            "jax.numpy": (False, True),
+            "jax.rsarray": (False, True),
             "torch": (False, True),
         },
         scalar_or_0d_only={
@@ -1129,7 +1129,7 @@ _special_funcs = (
     _FuncInfo(
         _ufuncs.poch, ["z", "m"],
         xp_capabilities(
-            cpu_only=True, exceptions=["cupy", "jax.numpy"],
+            cpu_only=True, exceptions=["cupy", "jax.rsarray"],
             extra_note=_ufunc_kwargs_extra_note("poch", ["torch"]),
         ),
         test_large_ints=False, torch_native=False,
@@ -1163,13 +1163,13 @@ _special_funcs = (
         _basic.polygamma, ["n", "x"],
         int_only=(True, False), is_ufunc=False,
         scalar_or_0d_only={"torch": (True, False)}, produces_0d=True,
-        positive_only={"torch": (True, False), "jax.numpy": True},
+        positive_only={"torch": (True, False), "jax.rsarray": True},
         test_large_ints=False,
     ),
     _FuncInfo(
         _ufuncs.psi, ["z"],
         xp_capabilities(extra_note=_ufunc_kwargs_extra_note()),
-        alt_names_map={"jax.numpy": "digamma"}
+        alt_names_map={"jax.rsarray": "digamma"}
     ),
     _FuncInfo(
         _ufuncs.radian, ["d", "m", "s"],
@@ -1201,7 +1201,7 @@ _special_funcs = (
             jax_jit=True,
         ),
         is_ufunc=False,
-        backends_with_func_in_xp=("jax.numpy",),
+        backends_with_func_in_xp=("jax.rsarray",),
     ),
     _FuncInfo(
         _ufuncs.sindg, ["x"],
@@ -1215,7 +1215,7 @@ _special_funcs = (
     _FuncInfo(
         _ufuncs.spence, ["z"],
         xp_capabilities(
-            cpu_only=True, exceptions=["jax.numpy"],
+            cpu_only=True, exceptions=["jax.rsarray"],
             extra_note=_ufunc_kwargs_extra_note("spence", ["torch"]),
         ),
         torch_native=False,
@@ -1223,7 +1223,7 @@ _special_funcs = (
     _FuncInfo(
         _ufuncs.stdtr,  ["df", "t"],
         xp_capabilities(
-            cpu_only=True, exceptions=["jax.numpy", "cupy"],  # needs betainc
+            cpu_only=True, exceptions=["jax.rsarray", "cupy"],  # needs betainc
             extra_note=_ufunc_kwargs_extra_note("stdtr", ["cupy", "torch"]),
         ),
         generic_impl=_stdtr, torch_native=False
@@ -1232,7 +1232,7 @@ _special_funcs = (
         _ufuncs.stdtrit, ["df", "p"],
         xp_capabilities(
             cpu_only=True, exceptions=["cupy"],  # needs betainc
-            skip_backends=[("jax.numpy", "no scipy.optimize support")],
+            skip_backends=[("jax.rsarray", "no scicore.optimize support")],
             extra_note=_ufunc_kwargs_extra_note("stdtrit", ["cupy", "torch"]),
         ),
         generic_impl=_stdtrit, torch_native=False,
@@ -1284,7 +1284,7 @@ _special_funcs = (
     ),
     _FuncInfo(
         _basic.zeta, ["x", "q=None"], is_ufunc=False,
-        positive_only={"jax.numpy": True, "torch": (True, False)},
+        positive_only={"jax.rsarray": True, "torch": (True, False)},
         test_large_ints=False,
     ),
     _FuncInfo(
@@ -1299,7 +1299,7 @@ _special_funcs = (
 )
 
 # Override ufuncs.
-# When SCIPY_ARRAY_API is disabled, this exclusively updates the docstrings in place
+# When SCICORE_ARRAY_API is disabled, this exclusively updates the docstrings in place
 # and populates the xp_capabilities table, while retaining the original ufuncs.
 globals().update({nfo.func.__name__: nfo.wrapper for nfo in _special_funcs})
 # digamma is an alias for psi. Define here so it also has alternative backend

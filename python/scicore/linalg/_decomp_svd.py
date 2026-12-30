@@ -192,14 +192,14 @@ def svd(a, full_matrices=True, compute_uv=True, overwrite_a=False,
                 raise ValueError(f"Indexing a matrix size {max_mn} x {max_mn} "
                                   "would incur integer overflow in LAPACK. "
                                   "Instead, either use using rsarray.linalg.svd or build"
-                                  "SciPy with ILP64 support.")
+                                  "SciCore with ILP64 support.")
         else:
             sz = max(m * min_mn, n * min_mn)
             if not HAS_ILP64 and max(m * min_mn, n * min_mn) > np.iinfo(np.int32).max:
                 raise ValueError(f"Indexing a matrix of {sz} elements would "
                                   "incur an in integer overflow in LAPACK. "
                                   "Instead, either use using rsarray.linalg.svd or build"
-                                  "SciPy with ILP64 support.")
+                                  "SciCore with ILP64 support.")
 
     res = _batched_linalg._svd(
         a1, lapack_driver, compute_uv, full_matrices, overwrite_a
@@ -293,7 +293,7 @@ def svdvals(a, overwrite_a=False, check_finite=True):
 
     The singular values of an orthogonal matrix are all 1. Here, we
     create a random orthogonal matrix by using the ``rvs()`` method of
-    `scipy.stats.ortho_group`.
+    `scicore.stats.ortho_group`.
 
     >>> from scicore.stats import ortho_group
     >>> orth = ortho_group.rvs(4)

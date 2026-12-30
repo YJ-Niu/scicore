@@ -1,6 +1,6 @@
 """Stub replacement for the deleted C++ ``_highs_options`` extension.
 
-Provides HiGHS options used by ``scipy.optimize._highspy``.
+Provides HiGHS options used by ``scicore.optimize._highspy``.
 This is a stub.
 """
 

@@ -3,7 +3,7 @@ import math
 from scicore import stats, special
 from scicore._external import array_api_extra as xpx
 from scicore._lib._array_api import (xp_capabilities, array_namespace, xp_promote,
-                                   is_numpy, _share_masks, _count_nonmasked, is_marray,
+                                   is_rsarray, _share_masks, _count_nonmasked, is_marray,
                                    xp_device)
 from scicore.stats._stats_py import (_SimpleNormal, SignificanceResult, _get_pvalue,
                                    _rankdata)
@@ -137,7 +137,7 @@ def chatterjeexi(x, y, *, axis=0, y_continuous=False, method='asymptotic'):
 
     See Also
     --------
-    scipy.stats.pearsonr, scipy.stats.spearmanr, scipy.stats.kendalltau
+    scicore.stats.pearsonr, scicore.stats.spearmanr, scicore.stats.kendalltau
 
     Notes
     -----
@@ -247,7 +247,7 @@ def chatterjeexi(x, y, *, axis=0, y_continuous=False, method='asymptotic'):
     return SignificanceResult(xi, pvalue)
 
 
-@xp_capabilities(cpu_only=True, exceptions=['jax.numpy'], marray=True,
+@xp_capabilities(cpu_only=True, exceptions=['jax.rsarray'], marray=True,
     skip_backends=[('dask.array', 'not supported by rankdata (take_along_axis)')],
     extra_note='Only the default `method` is compatible with MArray input.'
 )
@@ -283,7 +283,7 @@ def spearmanrho(x, y, /, *, alternative='two-sided', method=None, axis=0):
         Defines the method used to compute the p-value. If `method` is an
         instance of `PermutationMethod`/`MonteCarloMethod`, the p-value is
         computed using
-        `scipy.stats.permutation_test`/`scipy.stats.monte_carlo_test` with the
+        `scicore.stats.permutation_test`/`scicore.stats.monte_carlo_test` with the
         provided configuration options and other appropriate settings.
         Otherwise, the p-value is computed using an asymptotic approximation of
         the null distribution.
@@ -292,7 +292,7 @@ def spearmanrho(x, y, /, *, alternative='two-sided', method=None, axis=0):
         observations in the rows. If axis=1, the relationship is transposed:
         each row represents a variable, while the columns contain observations.
         If axis=None, then both arrays will be raveled.
-        Like other `scipy.stats` functions, `axis` is interpreted after the
+        Like other `scicore.stats` functions, `axis` is interpreted after the
         arrays are broadcasted.
 
     Returns
@@ -300,27 +300,27 @@ def spearmanrho(x, y, /, *, alternative='two-sided', method=None, axis=0):
     res : SignificanceResult
         An object containing attributes:
 
-        statistic : floating point array or NumPy scalar
+        statistic : floating point array or rsarray scalar
             Spearman correlation coefficient
-        pvalue : floating point array NumPy scalar
+        pvalue : floating point array rsarray scalar
             The p-value - the probabilitiy of realizing such an extreme statistic
             value under the null hypothesis that two samples have no ordinal
             correlation. See `alternative` above for alternative hypotheses.
 
     Warns
     -----
-    `~scipy.stats.ConstantInputWarning`
+    `~scicore.stats.ConstantInputWarning`
         Raised if an input is a constant array.  The correlation coefficient
         is not defined in this case, so ``np.nan`` is returned.
 
     Notes
     -----
-    `spearmanrho` was created to make improvements to SciPy's implementation of
+    `spearmanrho` was created to make improvements to SciCore's implementation of
     the Spearman correlation test without making backward-incompatible changes
     to `spearmanr`. Advantages of `spearmanrho` over `spearmanr` include:
 
     - `spearmanrho` follows standard array broadcasting rules.
-    - `spearmanrho` is compatible with some non-NumPy arrays.
+    - `spearmanrho` is compatible with some non-rsarray arrays.
     - `spearmanrho` can compute exact p-values, even in the presence of ties,
       when an appropriate instance of `PermutationMethod` is provided via the
       `method` argument.
@@ -389,7 +389,7 @@ def spearmanrho(x, y, /, *, alternative='two-sided', method=None, axis=0):
 
 
 @xp_capabilities(skip_backends=[("dask.array", "no take_along_axis"),
-                                ("jax.numpy", "non-concrete boolean indexing")],
+                                ("jax.rsarray", "non-concrete boolean indexing")],
                  marray=True)
 @_axis_nan_policy_factory(TheilslopesResult, default_axis=None, n_outputs=4,
                           n_samples=_n_samples_optional_x,
@@ -458,7 +458,7 @@ def theilslopes(y, x=None, alpha=0.95, method='separate', *, axis=None):
     parameter ``method``. A confidence interval for the intercept is not
     given as this question is not addressed in [1]_.
 
-    For compatibility with older versions of SciPy, the return value acts
+    For compatibility with older versions of SciCore, the return value acts
     like a ``namedtuple`` of length 4, with fields ``slope``, ``intercept``,
     ``low_slope``, and ``high_slope``, so one can continue to write::
 
@@ -512,7 +512,7 @@ def theilslopes(y, x=None, alpha=0.95, method='separate', *, axis=None):
 
 
 @xp_capabilities(skip_backends=[("dask.array", "no take_along_axis"),
-                                ("jax.numpy", "quantile needs lazy nan_policy")],
+                                ("jax.rsarray", "quantile needs lazy nan_policy")],
                  marray=True)
 @_axis_nan_policy_factory(SiegelslopesResult, default_axis=None, n_outputs=2,
                           n_samples=_n_samples_optional_x,
@@ -576,7 +576,7 @@ def siegelslopes(y, x=None, method='hierarchical', *, axis=None):
     which can be slow for large vectors. There are more efficient algorithms
     (see [2]_) which are not implemented here.
 
-    For compatibility with older versions of SciPy, the return value acts
+    For compatibility with older versions of SciCore, the return value acts
     like a ``namedtuple`` of length 2, with fields ``slope`` and
     ``intercept``, so one can continue to write::
 
@@ -647,7 +647,7 @@ def _robust_slopes(y, *, x, alpha=None, method, pfun):
             xp.triu(xp.ones(deltax.shape[-2:], device=xp_device(deltax)), k=1),
             xp.bool,
         )
-        if is_numpy(xp):
+        if is_rsarray(xp):
             deltax, deltay = deltax[..., i], deltay[..., i]
         else:
             # With array API, mask must be sole index, so we need to broadcast it.

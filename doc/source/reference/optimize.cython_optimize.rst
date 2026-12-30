@@ -1,1 +1,1 @@
-.. automodule:: scipy.optimize.cython_optimize
+.. automodule:: scicore.optimize.cython_optimize

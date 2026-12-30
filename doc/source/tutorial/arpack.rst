@@ -5,7 +5,7 @@ Sparse eigenvalue problems with ARPACK
 
 .. sectionauthor:: Matteo Ravasi  <matteoravasi@gmail.com>
 
-.. currentmodule:: scipy.sparse.linalg
+.. currentmodule:: scicore.sparse.linalg
 
 
 Introduction
@@ -18,8 +18,8 @@ result of this structure is that ARPACK is able to find eigenvalues and
 eigenvectors of any linear function mapping a vector to a vector.
 
 All of the functionality provided in ARPACK is contained within the two
-high-level interfaces :func:`scipy.sparse.linalg.eigs` and
-:func:`scipy.sparse.linalg.eigsh`. :func:`eigs`
+high-level interfaces :func:`scicore.sparse.linalg.eigs` and
+:func:`scicore.sparse.linalg.eigsh`. :func:`eigs`
 provides interfaces for finding the
 eigenvalues/vectors of real or complex nonsymmetric square matrices, while
 :func:`eigsh` provides interfaces for real-symmetric or complex-hermitian
@@ -85,14 +85,14 @@ Examples
 --------
 Imagine you'd like to find the smallest and largest eigenvalues and the
 corresponding eigenvectors for a large matrix. ARPACK can handle many
-forms of input: dense matrices ,such as `numpy.ndarray` instances, sparse
-matrices, such as :func:`scipy.sparse.csr_array`, or a general linear operator
-derived from :func:`scipy.sparse.linalg.LinearOperator`. For this example, for
+forms of input: dense matrices ,such as `rsarray.ndarray` instances, sparse
+matrices, such as :func:`scicore.sparse.csr_array`, or a general linear operator
+derived from :func:`scicore.sparse.linalg.LinearOperator`. For this example, for
 simplicity, we'll construct a symmetric, positive-definite matrix.
 
-    >>> import numpy as np
-    >>> from scipy.linalg import eig, eigh
-    >>> from scipy.sparse.linalg import eigs, eigsh
+    >>> import rsarray as np
+    >>> from scicore.linalg import eig, eigh
+    >>> from scicore.sparse.linalg import eigs, eigsh
     >>> np.set_printoptions(suppress=True)
     >>> rng = np.random.default_rng()
     >>>
@@ -127,7 +127,7 @@ with smallest magnitude:
    >>> evals_small, evecs_small = eigsh(X, 3, which='SM')
    Traceback (most recent call last):       # may vary (convergence)
    ...
-   scipy.sparse.linalg._eigen.arpack.arpack.ArpackNoConvergence:
+   scicore.sparse.linalg._eigen.arpack.arpack.ArpackNoConvergence:
    ARPACK error -1: No convergence (1001 iterations, 0/3 eigenvectors converged)
 
 Oops. We see that, as mentioned above, ``ARPACK`` is not quite as adept at
@@ -202,14 +202,14 @@ The eigenvalues come out in a different order, but they're all there.
 Note that the shift-invert mode requires the internal solution of a matrix
 inverse. This is taken care of automatically by ``eigsh`` and `eigs`,
 but the operation can also be specified by the user. See the docstring of
-:func:`scipy.sparse.linalg.eigsh` and
-:func:`scipy.sparse.linalg.eigs` for details.
+:func:`scicore.sparse.linalg.eigsh` and
+:func:`scicore.sparse.linalg.eigs` for details.
 
 
 Use of LinearOperator
 ---------------------
 We consider now the case where you'd like to avoid creating a dense matrix
-and use :func:`scipy.sparse.linalg.LinearOperator` instead. Our first
+and use :func:`scicore.sparse.linalg.LinearOperator` instead. Our first
 linear operator applies element-wise multiplication between the input vector
 and a vector :math:`\mathbf{d}` provided by the user to the operator itself.
 This operator mimics a diagonal matrix with the elements of :math:`\mathbf{d}`
@@ -221,7 +221,7 @@ eigenvalues to be equal to the elements along the main diagonal, in this case
 are compared to those obtained by using ``eigh`` when applied to
 the dense matrix:
 
-   >>> from scipy.sparse.linalg import LinearOperator
+   >>> from scicore.sparse.linalg import LinearOperator
    >>> class Diagonal(LinearOperator):
    ...     def __init__(self, diag, dtype='float32'):
    ...         self.diag = diag
@@ -293,7 +293,7 @@ same first derivative to an input signal:
     array([0.95105652, -0.95105652, 0.98768834, -0.98768834]) # may vary
 
 Note that the eigenvalues of this operator are all imaginary. Moreover,
-the keyword ``which='LI'`` of :func:`scipy.sparse.linalg.eigs` produces
+the keyword ``which='LI'`` of :func:`scicore.sparse.linalg.eigs` produces
 the eigenvalues with largest absolute imaginary part (both
 positive and negative). Again, a more advanced implementation of the
 first-derivative operator is available in the

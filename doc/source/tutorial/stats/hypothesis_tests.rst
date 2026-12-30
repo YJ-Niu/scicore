@@ -2,7 +2,7 @@ Hypothesis tests
 ================
 
 Statistical hypothesis tests are used to decide whether data sufficiently
-support a particular hypothesis. SciPy defines a number of hypothesis tests,
+support a particular hypothesis. SciCore defines a number of hypothesis tests,
 listed in :ref:`hypotests`.
 
 You can find simple examples to each test in the corresponding docstring. For

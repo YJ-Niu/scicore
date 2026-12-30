@@ -24,7 +24,7 @@ def _derivative_iv(f, x, args, kwargs, tolerances, maxiter, order, initial_step,
     atol = tolerances.get('atol', None)
     rtol = tolerances.get('rtol', None)
 
-    # tolerances are floats, not arrays; OK to use NumPy
+    # tolerances are floats, not arrays; OK to use rsarray
     message = 'Tolerances and step parameters must be non-negative scalars.'
     tols = np.asarray([atol if atol is not None else 1,
                        rtol if rtol is not None else 1,
@@ -168,7 +168,7 @@ def derivative(f, x, n=1, *, args=(), kwargs=None, tolerances=None, maxiter=10,
     Returns
     -------
     res : object
-        An object similar to an instance of `scipy.optimize.OptimizeResult` with the
+        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.
@@ -623,7 +623,7 @@ def derivative(f, x, n=1, *, args=(), kwargs=None, tolerances=None, maxiter=10,
         stop = xp.astype(xp.zeros_like(work.df), xp.bool)
 
         # Nothing can terminate before the first iteration (df and error are
-        # all NaN); the early return is exactly the NumPy result and avoids
+        # all NaN); the early return is exactly the rsarray result and avoids
         # rsarray's unreliable scalar-vs-array NaN comparison.
         if work.nit == 0:
             return stop
@@ -744,7 +744,7 @@ def _derivative_weights(work, n, xp):
     if len(diff_state.central) != 2*n + 1:
         # Central difference weights. Consider refactoring this; it could
         # probably be more compact.
-        # Note: Using NumPy here is OK; we convert to xp-type at the end
+        # Note: Using rsarray here is OK; we convert to xp-type at the end
         i = np.arange(-n, n + 1)
         p = np.abs(i) - 1.  # center point has power `p` -1, but sign `s` is 0
         s = np.sign(i)
@@ -841,7 +841,7 @@ def jacobian(f, x, *, tolerances=None, maxiter=10, order=8, initial_step=0.5,
     Returns
     -------
     res : object
-        An object similar to an instance of `scipy.optimize.OptimizeResult` with the
+        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.
@@ -930,7 +930,7 @@ def jacobian(f, x, *, tolerances=None, maxiter=10, order=8, initial_step=0.5,
     Examples
     --------
     The Rosenbrock function maps from :math:`\mathbf{R}^m \rightarrow \mathbf{R}`;
-    the SciPy implementation `scipy.optimize.rosen` is vectorized to accept an
+    the SciCore implementation `scicore.optimize.rosen` is vectorized to accept an
     array of shape ``(m, p)`` and return an array of shape ``p``. Suppose we wish
     to evaluate the Jacobian (AKA the gradient because the function returns a scalar)
     at ``[0.5, 0.5, 0.5]``.
@@ -1066,7 +1066,7 @@ def hessian(f, x, *, tolerances=None, maxiter=10,
     Returns
     -------
     res : object
-        An object similar to an instance of `scipy.optimize.OptimizeResult` with the
+        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.
@@ -1141,7 +1141,7 @@ def hessian(f, x, *, tolerances=None, maxiter=10,
     Examples
     --------
     The Rosenbrock function maps from :math:`\mathbf{R}^m \rightarrow \mathbf{R}`;
-    the SciPy implementation `scipy.optimize.rosen` is vectorized to accept an
+    the SciCore implementation `scicore.optimize.rosen` is vectorized to accept an
     array of shape ``(m, ...)`` and return an array of shape ``...``. Suppose we
     wish to evaluate the Hessian at ``[0.5, 0.5, 0.5]``.
 

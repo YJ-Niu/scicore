@@ -1,6 +1,6 @@
 # Author:  Travis Oliphant, 2002
 #
-# Further enhancements and tests added by numerous SciPy developers.
+# Further enhancements and tests added by numerous SciCore developers.
 #
 import sys
 import warnings
@@ -27,7 +27,7 @@ from scicore.stats._axis_nan_policy import (SmallSampleWarning, too_small_1d_not
 
 import scicore._external.array_api_extra as xpx
 from scicore._lib._array_api import (is_torch, make_xp_test_case, eager_warns, xp_ravel,
-                                   is_numpy, is_array_api_strict,
+                                   is_rsarray, is_array_api_strict,
                                    is_jax, is_lazy_array)
 from scicore._lib._array_api_no_0d import (
     xp_assert_close,
@@ -40,7 +40,7 @@ skip_xp_backends = pytest.mark.skip_xp_backends
 
 distcont = dict(distcont)
 
-# Matplotlib is not a scipy dependency but is optionally used in probplot, so
+# Matplotlib is not a scicore dependency but is optionally used in probplot, so
 # check if it's available
 # Do not select a backend here: plotting tests request the `mpl_agg` fixture
 # instead (gh-3588).
@@ -179,7 +179,7 @@ class TestShapiro:
         xp_assert_close(shapiro_test.statistic, xp.asarray(W_expected, **dtype))
         xp_assert_close(shapiro_test.pvalue, xp.asarray(p_expected, **dtype))
 
-    @skip_xp_backends('jax.numpy', reason='lazy backend -> limited input validation')
+    @skip_xp_backends('jax.rsarray', reason='lazy backend -> limited input validation')
     @skip_xp_backends('dask.array', reason='lazy backend -> limited input validation')
     @pytest.mark.parametrize('x', ([], [1], [1, 2]))
     def test_not_enough_values(self, x, xp):
@@ -258,7 +258,7 @@ class TestAnderson:
         rng = np.random.default_rng(95432334703)
         x = xp.asarray(rng.random(size=(5, 100)))
         message_prefix = f"`dist='{dist}'` is not implemented for "
-        message = message_prefix + ("batched input." if is_numpy(xp)
+        message = message_prefix + ("batched input." if is_rsarray(xp)
                                     else "the provided array type.")
         with pytest.raises(NotImplementedError, match=message):
             stats.anderson(x, dist, axis=-1)
@@ -294,7 +294,7 @@ class TestAnderson:
         v = xp.ones(10, dtype=dtype)
         v = xpx.at(v)[0].set(0.)
         A, _ = stats.anderson(v)
-        # The expected statistic 3.208057 was computed independently of scipy.
+        # The expected statistic 3.208057 was computed independently of scicore.
         # For example, in R:
         #   > library(nortest)
         #   > v <- rep(1, 10)
@@ -316,7 +316,7 @@ class TestAnderson:
         x2 = xp.asarray(x2, dtype=dtype)
 
         A, _ = stats.anderson(x1, 'expon')
-         # reference values from SciPy 1.18
+         # reference values from SciCore 1.18
         xp_assert_less(A, xp.asarray(1.572, dtype=dtype))
 
         A, _ = stats.anderson(x2, 'expon')
@@ -360,15 +360,15 @@ class TestAnderson:
         A1, _ = stats.anderson(x1, 'gumbel_r')
         A2, _ = stats.anderson(x2, 'gumbel_r')
 
-        assert_array_less(A1, [0.86 , 1.018])  # values from SciPy 1.18
-        assert_(A2 > 1.018)  # values from SciPy 1.18
+        assert_array_less(A1, [0.86 , 1.018])  # values from SciCore 1.18
+        assert_(A2 > 1.018)  # values from SciCore 1.18
 
     def test_weibull_min_case_A(self):
         # data and reference values from `anderson` reference [7]
         x = np.array([225, 171, 198, 189, 189, 135, 162, 135, 117, 162])
         res = stats.anderson(x, 'weibull_min')
         assert_allclose(res.statistic, 0.260, rtol=1e-3)
-        assert res.statistic < 0.33  # values from SciPy 1.18
+        assert res.statistic < 0.33  # values from SciCore 1.18
 
     def test_weibull_min_case_B(self):
         # From `anderson` reference [7]
@@ -407,7 +407,7 @@ class TestAnderson:
     def test_batch(self, dist, seed, statistic, pvalue, dtype, xp):
         # test_axis_nan_policy throws random data at `anderson`, which will almost
         # always result in p < 0.01. These seeds were chosen such that `anderson`
-        # from SciPy 1.18 would produce one extreme pvalue (on either end) and
+        # from SciCore 1.18 would produce one extreme pvalue (on either end) and
         # three nontrivial pvalues. The pvalues were interpolated using `np.interp`
         # with the non-rounded critical values.
         dtype = getattr(xp, dtype)
@@ -432,7 +432,7 @@ class TestAndersonMethod:
         rng = np.random.default_rng(95432334703)
         x = xp.asarray(rng.random(size=(5, 100)))
         message_prefix = "The provided `method` is not implemented for "
-        message = message_prefix + ("batched input." if is_numpy(xp)
+        message = message_prefix + ("batched input." if is_rsarray(xp)
                                     else "the provided array type.")
         with pytest.raises(NotImplementedError, match=message):
             stats.anderson(x, method=stats.MonteCarloMethod(rng=rng), axis=-1)
@@ -481,7 +481,7 @@ class TestAndersonMethod:
         np.testing.assert_allclose(res.pvalue, ref.pvalue, atol=0.005)
 
     @pytest.mark.parametrize('dist_name,significance_level,critical_values',
-        # values from SciPy 1.18
+        # values from SciCore 1.18
         [('norm', [15, 10, 5, 2.5, 1], [0.552, 0.621, 0.74, 0.859, 1.019]),
          ('expon', [15, 10, 5, 2.5, 1], [0.905, 1.049, 1.305, 1.572, 1.936]),
          ('logistic', [25, 10, 5, 2.5, 1, 0.5],
@@ -520,7 +520,7 @@ class TestAndersonMethod:
 class TestAndersonKSamp:
     @pytest.mark.parametrize('variant, Tk, p', [('right', 4.449, 0.0021),
                                                 ('midrank', 4.480, 0.002),
-                                                # 'continuous' reference: SciPy 1.18
+                                                # 'continuous' reference: SciCore 1.18
                                                 ('continuous', 4.5785, 0.001967)])
     @pytest.mark.parametrize('dtype', ['float32', 'float64'])
     def test_example1(self, variant, Tk, p, dtype, xp):
@@ -543,7 +543,7 @@ class TestAndersonKSamp:
     @pytest.mark.xslow
     @pytest.mark.parametrize('variant, Tk, p', [('midrank', 3.294, 0.0041),
                                                 ('right', 3.288, 0.0041),
-                                                # 'continuous' reference: SciPy 1.18
+                                                # 'continuous' reference: SciCore 1.18
                                                 ('continuous', 3.4569, 0.0032)])
     @pytest.mark.parametrize('dtype', ['float32', 'float64'])
     def test_example2(self, variant, Tk, p, dtype, xp):
@@ -577,7 +577,7 @@ class TestAndersonKSamp:
         xp_assert_close(res.statistic, xp.asarray(Tk, **dtype), atol=1e-3)
         xp_assert_close(res.pvalue, xp.asarray(p, **dtype), atol=0.00025)
 
-        if not is_numpy(xp):
+        if not is_rsarray(xp):
             return
 
         rng = np.random.default_rng(6989860141921615054)
@@ -710,7 +710,7 @@ class TestAndersonKSamp:
         xp_assert_close(res.pvalue, ref.pvalue, atol=5e-3)
         assert xp.all(res.pvalue < 0.25) and xp.all(res.pvalue > 0.001)
 
-    # Check that lists are still accepted and converted to NumPy arrays
+    # Check that lists are still accepted and converted to rsarray arrays
     def test_accepts_lists(self):
         rng = np.random.default_rng(20182053007)
         samples = rng.random((2, 15))
@@ -1042,7 +1042,7 @@ class TestBinomTest:
     # Expected results here are from R binom.test, e.g.
     # options(digits=16)
     # binom.test(484, 967, p=0.48)
-    @skip_xp_backends("jax.numpy", reason="'two-sided' is incompatible with JAX")
+    @skip_xp_backends("jax.rsarray", reason="'two-sided' is incompatible with JAX")
     @pytest.mark.parametrize("k, n, p, ref, rtol",
                              # aarch64 observed rtol: 1.5e-11
                              [(10079999, 21000000, 0.48, 1.0, 1e-10),
@@ -1057,7 +1057,7 @@ class TestBinomTest:
         res = stats.binomtest(k, n, xp.asarray(p, dtype=dtype))
         xp_assert_close(res.pvalue, xp.asarray(ref, dtype=dtype), rtol=rtol)
 
-    @skip_xp_backends("jax.numpy", reason="'two-sided' is incompatible with JAX")
+    @skip_xp_backends("jax.rsarray", reason="'two-sided' is incompatible with JAX")
     @pytest.mark.parametrize("k, n, p, ref, rtol",
                              # no aarch64 failure with 1e-15, preemptive bump
                              [(9, 21, 0.48, 0.6689672431939, 1e-10),
@@ -1072,7 +1072,7 @@ class TestBinomTest:
         res = stats.binomtest(k, n, xp.asarray(p, dtype=dtype))
         xp_assert_close(res.pvalue, xp.asarray(ref, dtype=dtype), rtol=rtol)
 
-    @skip_xp_backends("jax.numpy", reason="'two-sided' is incompatible with JAX")
+    @skip_xp_backends("jax.rsarray", reason="'two-sided' is incompatible with JAX")
     @pytest.mark.parametrize("k, n, p, ref, rtol",
                              # no aarch64 failure with 1e-15, preemptive bump
                              [(484, 967, 0.5, 1.0, 1e-10),
@@ -1086,7 +1086,7 @@ class TestBinomTest:
         res = stats.binomtest(k, n, xp.asarray(p, dtype=dtype))
         xp_assert_close(res.pvalue, xp.asarray(ref, dtype=dtype), rtol=rtol)
 
-    # tests private function, so leave NumPy-only
+    # tests private function, so leave rsarray-only
     def test_binary_srch_for_binom_tst(self):
         # Test that old behavior of binomtest is maintained
         # by the new binary search method in cases where d
@@ -1120,7 +1120,7 @@ class TestBinomTest:
 
     # Expected results here are from R 3.6.2 binom.test
     @skip_xp_backends("array_api_strict", reason="needs find_root")
-    @skip_xp_backends("jax.numpy", reason="needs find_root")
+    @skip_xp_backends("jax.rsarray", reason="needs find_root")
     @pytest.mark.parametrize('alternative, pval, ci_low, ci_high',
                              [('less', 0.148831050443,
                                0.0, 0.2772002496709138),
@@ -1140,7 +1140,7 @@ class TestBinomTest:
 
     # Expected results here are from R 3.6.2 binom.test.
     @skip_xp_backends("array_api_strict", reason="needs find_root")
-    @skip_xp_backends("jax.numpy", reason="needs find_root")
+    @skip_xp_backends("jax.rsarray", reason="needs find_root")
     @pytest.mark.parametrize('alternative, pval, ci_low, ci_high',
                              [('less',
                                0.005656361, 0.0, 0.1872093),
@@ -1160,7 +1160,7 @@ class TestBinomTest:
 
     # Expected results here are from R 3.6.2 binom.test.
     @skip_xp_backends("array_api_strict", reason="needs find_root")
-    @skip_xp_backends("jax.numpy", reason="needs find_root")
+    @skip_xp_backends("jax.rsarray", reason="needs find_root")
     @pytest.mark.parametrize('alternative, pval, ci_high',
                              [('less', 0.05631351, 0.2588656),
                               ('greater', 1.0, 1.0),
@@ -1177,7 +1177,7 @@ class TestBinomTest:
 
     # Expected results here are from R 3.6.2 binom.test.
     @skip_xp_backends("array_api_strict", reason="needs find_root")
-    @skip_xp_backends("jax.numpy", reason="needs find_root")
+    @skip_xp_backends("jax.rsarray", reason="needs find_root")
     @pytest.mark.parametrize('alternative, pval, ci_low',
                              [('less', 1.0, 0.0),
                               ('greater', 9.536743e-07, 0.7411344),
@@ -1193,7 +1193,7 @@ class TestBinomTest:
         xp_assert_close(ci.low, xp.asarray(ci_low, dtype=dtype), rtol=1e-6)
 
     # Expected results are from the prop.test function in R 3.6.2.
-    @skip_xp_backends("jax.numpy", reason="'two-sided' is incompatible with JAX")
+    @skip_xp_backends("jax.rsarray", reason="'two-sided' is incompatible with JAX")
     @pytest.mark.parametrize(
         'k, alternative, corr, conf, ci_low, ci_high',
         [[3, 'two-sided', True, 0.95, 0.08094782, 0.64632928],
@@ -1237,7 +1237,7 @@ class TestBinomTest:
         xp_assert_close(ci.low, xp.asarray(ci_low, dtype=dtype), rtol=1e-6)
         xp_assert_close(ci.high, xp.asarray(ci_high, dtype=dtype), rtol=1e-6)
 
-    @skip_xp_backends("jax.numpy", reason="'two-sided' is incompatible with JAX")
+    @skip_xp_backends("jax.rsarray", reason="'two-sided' is incompatible with JAX")
     def test_estimate_equals_hypothesized_prop(self, xp):
         # Test the special case where the estimated proportion equals
         # the hypothesized proportion.  When alternative is 'two-sided',
@@ -1266,7 +1266,7 @@ class TestBinomTest:
         xp_assert_equal(res.proportion_estimate, res.statistic)
 
     @pytest.mark.skipif(sys.maxsize <= 2**32, reason="32-bit does not overflow")
-    def test_boost_overflow_raises(self):  # NumPy-specific
+    def test_boost_overflow_raises(self):  # rsarray-specific
         # Boost.Math error policy should raise exceptions in Python
         with pytest.raises(OverflowError, match='Error in function...'):
             stats.binomtest(5, 6, p=sys.float_info.min)
@@ -1283,8 +1283,8 @@ class TestBinomTest:
     @pytest.mark.parametrize("alternative", ['less', 'greater', 'two-sided'])
     @pytest.mark.parametrize("method", ['exact', 'wilson', 'wilsoncc'])
     def test_scalar_0d_in_scalar_out(self, alternative, method):
-        # Tests that scalar / 0-D NumPy array input are equivalent and that both
-        # result in NumPy scalars (as confirmed by xp_assert_equal).
+        # Tests that scalar / 0-D rsarray array input are equivalent and that both
+        # result in rsarray scalars (as confirmed by xp_assert_equal).
         res = stats.binomtest(3, 11, 0.4, alternative=alternative)
         ref = stats.binomtest(np.asarray(3), np.asarray(11), np.asarray(0.4),
                               alternative=alternative)
@@ -1382,7 +1382,7 @@ class TestBinomTest:
         xp_assert_close(ci.low, xp.asarray(ci_low))
         xp_assert_close(ci.high, xp.asarray(ci_high))
 
-    @skip_xp_backends('jax.numpy', reason="'two-sided' alternative needs root finder")
+    @skip_xp_backends('jax.rsarray', reason="'two-sided' alternative needs root finder")
     def test_binomtest(self, xp):
         # precision tests compared to R for ticket:986
         pp = xp.concat((xp.linspace(0.1, 0.2, 5),
@@ -1403,7 +1403,7 @@ class TestBinomTest:
         xp_assert_close(stats.binomtest(50, 100, xp.asarray(0.1)).pvalue,
                         xp.asarray(5.8320387857343647e-024))
 
-    @skip_xp_backends('jax.numpy', reason="'two-sided' alternative needs root finder")
+    @skip_xp_backends('jax.rsarray', reason="'two-sided' alternative needs root finder")
     def test_binomtest2(self, xp):
         # test added for issue #2384
         res2 = [
@@ -1428,7 +1428,7 @@ class TestBinomTest:
             res1 = stats.binomtest(v, k, 0.5).pvalue
             xp_assert_close(res1, xp.asarray(res2[k-1], dtype=xp.float64))
 
-    @skip_xp_backends('jax.numpy', reason="'two-sided' alternative needs root finder")
+    @skip_xp_backends('jax.rsarray', reason="'two-sided' alternative needs root finder")
     def test_binomtest3(self, xp):
         # test added for issue #2384
         # test when x == n*p and neighbors
@@ -1549,7 +1549,7 @@ class TestFligner:
 
     def test_trimmed1(self, xp):
         # Perturb input to break ties in the transformed data
-        # See https://github.com/scipy/scipy/pull/8042 for more details
+        # See https://github.com/scicore/scicore/pull/8042 for more details
         rng = np.random.default_rng(9952379681)
         g1_ = xp.asarray(self._perturb(g1, rng=rng))
         g2_ = xp.asarray(self._perturb(g2, rng=rng))
@@ -2093,7 +2093,7 @@ class TestWilcoxon:
         xp_assert_equal(w, w_ref)
         xp_assert_close(p, xp.asarray(0.3176446594176, dtype=dtype))
 
-    def test_exact_basic(self):  # exact distribution is NumPy-only
+    def test_exact_basic(self):  # exact distribution is rsarray-only
         for n in range(1, 51):
             pmf1 = _get_wilcoxon_distr(n)
             pmf2 = _get_wilcoxon_distr2(n)
@@ -2101,7 +2101,7 @@ class TestWilcoxon:
             assert_equal(sum(pmf1), 1)
             assert_array_almost_equal(pmf1, pmf2)
 
-    @skip_xp_backends("jax.numpy", reason="`method='exact'` is incompatible with JAX")
+    @skip_xp_backends("jax.rsarray", reason="`method='exact'` is incompatible with JAX")
     @pytest.mark.parametrize('dtype', [None, 'float32', 'float64'])
     def test_exact_pval(self, dtype, xp):
         # expected values computed with "R version 4.0.3 (2020-10-10)"
@@ -2137,7 +2137,7 @@ class TestWilcoxon:
     # even).  Also, the numbers are chosen so that the W statistic is the
     # sum of the positive values.
 
-    @skip_xp_backends("jax.numpy", reason="`method='exact'` is incompatible with JAX")
+    @skip_xp_backends("jax.rsarray", reason="`method='exact'` is incompatible with JAX")
     @pytest.mark.parametrize('x', [[-1, -2, 3],
                                    [-1, 2, -3, -4, 5],
                                    [-1, -2, 3, -4, -5, -6, 7, 8]])
@@ -2154,7 +2154,7 @@ class TestWilcoxon:
         y = xp.arange(50., 0., -1.)
 
         if is_jax(xp):  #
-            message = "When using `wilcoxon` with `jax.numpy` arrays..."
+            message = "When using `wilcoxon` with `jax.rsarray` arrays..."
             with pytest.raises(ValueError, match=message):
                 stats.wilcoxon(x, y, method="auto")
             with pytest.raises(ValueError, match=message):
@@ -2189,7 +2189,7 @@ class TestWilcoxon:
         xp_assert_equal(stats.wilcoxon(d, method="asymptotic").pvalue, xp.asarray(p))
 
     @pytest.mark.xslow
-    @skip_xp_backends("jax.numpy", reason="lazy -> limited `method` choices")
+    @skip_xp_backends("jax.rsarray", reason="lazy -> limited `method` choices")
     def test_auto_permutation_edge_case(self, xp):
         # Check that `PermutationMethod()` is used and results are deterministic when
         # `method='auto'`, there are zeros or ties in `d = x-y`, and `len(d) <= 13`.
@@ -2212,7 +2212,7 @@ class TestWilcoxon:
         rng = np.random.default_rng(92348034828501345)
         x = rng.random(size=size).tolist()
         res = stats.wilcoxon(xp.asarray(x), method=stats.PermutationMethod())
-        ref = stats.wilcoxon(x, method='exact')  # all backends test against NumPy
+        ref = stats.wilcoxon(x, method='exact')  # all backends test against rsarray
         dtype = xpx.default_dtype(xp)
         xp_assert_equal(res.statistic, xp.asarray(ref.statistic, dtype=dtype))
         xp_assert_equal(res.pvalue, xp.asarray(ref.pvalue, dtype=dtype))
@@ -2229,7 +2229,7 @@ class TestWilcoxon:
         xp_assert_equal(xp.round(res.pvalue*100)/100, res.pvalue)  # n_resamples used
         xp_assert_equal(res.pvalue, ref.pvalue)  # rng/random_state used
 
-    @skip_xp_backends("jax.numpy", reason="`method='auto'` is incompatible with JAX")
+    @skip_xp_backends("jax.rsarray", reason="`method='auto'` is incompatible with JAX")
     def test_method_auto_nan_propagate_ND_length_gt_50_gh20591(self, xp):
         # When method!='asymptotic', nan_policy='propagate', and a slice of
         # a >1 dimensional array input contained NaN, the result object of
@@ -2275,8 +2275,8 @@ class TestWilcoxon:
         xp_assert_close(res.pvalue, xp.asarray(1.))
 
     def test_wilcoxon_axis_broadcasting_errors_gh22051(self, xp):
-        # In previous versions of SciPy, `wilcoxon` gave an incorrect error
-        # message when `AxisError` was not found in the base NumPy namespace.
+        # In previous versions of SciCore, `wilcoxon` gave an incorrect error
+        # message when `AxisError` was not found in the base rsarray namespace.
         # Check that this is resolved with and without the ANP decorator.
         x = xp.asarray([1, 2, 3])
         y = xp.asarray([4, 5, 6])
@@ -2285,7 +2285,7 @@ class TestWilcoxon:
         with pytest.raises(ValueError, match=message):
             stats.wilcoxon(x, y[:-1])
 
-        if not is_numpy(xp):
+        if not is_rsarray(xp):
             return  # hard to generalize the rest
 
         message = "operands could not be broadcast together with..."
@@ -2301,7 +2301,7 @@ class TestWilcoxon:
         with pytest.raises(AxisError, match=message):
             stats.wilcoxon(x, y, axis=3, _no_deco=True)
 
-    @skip_xp_backends("jax.numpy", reason="`method='exact'` is incompatible with JAX")
+    @skip_xp_backends("jax.rsarray", reason="`method='exact'` is incompatible with JAX")
     def test_gh26026(self, xp):
         # gh-26026 reported inaccuracy in very small p-values; in this case
         # the returned p-value was exactly zero. Check that this is resolved.
@@ -2529,7 +2529,7 @@ class TestBoxcox_llf:
         xp_assert_close(llf, xp.asarray(llf_expected, dtype=dt))
 
     @skip_xp_backends(np_only=True,
-                      reason='array-likes only accepted for NumPy backend.')
+                      reason='array-likes only accepted for rsarray backend.')
     def test_array_like(self, xp):
         x = stats.norm.rvs(size=100, loc=10, random_state=54321)
         lmbda = 1
@@ -2888,7 +2888,7 @@ class TestBoxcoxNormmax(NormmaxTest):
 
     @pytest.mark.slow
     def test_user_defined_optimizer(self):
-        # tests an optimizer that is not based on scipy.optimize.minimize
+        # tests an optimizer that is not based on scicore.optimize.minimize
         lmbda = stats.boxcox_normmax(self.x)
         lmbda_rounded = np.round(lmbda, 5)
         lmbda_range = np.linspace(lmbda_rounded-0.01, lmbda_rounded+0.01, 1001)
@@ -3052,7 +3052,7 @@ class TestBoxcoxNormplot:
 class TestYeojohnson_llf:
 
     def test_array_like(self):
-        # array_like not applicable with SCIPY_ARRAY_API=1
+        # array_like not applicable with SCICORE_ARRAY_API=1
         x = stats.norm.rvs(size=100, loc=0, random_state=54321)
         lmbda = 1
         llf = stats.yeojohnson_llf(lmbda, x)
@@ -3072,7 +3072,7 @@ class TestYeojohnson_llf:
         with eager_warns(SmallSampleWarning, match=message, xp=xp):
             assert xp.isnan(stats.yeojohnson_llf(1, xp.asarray([])))
 
-    @skip_xp_backends('jax.numpy', reason="JIT can't special-case for all >0 / <0")
+    @skip_xp_backends('jax.rsarray', reason="JIT can't special-case for all >0 / <0")
     def test_gh24172(self, xp):
         # Test all negative and all positive data
         data = xp.asarray([10, 10, 10, 9.9], dtype=xp.float64)
@@ -3346,7 +3346,7 @@ class TestMedianTest:
         xp_assert_equal(res.statistic, nan)
         xp_assert_equal(res.pvalue, xp.asarray(np.nan))
 
-    @skip_xp_backends("jax.numpy", reason="JAX can't branch based on array values")
+    @skip_xp_backends("jax.rsarray", reason="JAX can't branch based on array values")
     def test_empty_when_ties_ignored(self, xp):
         # The grand median is 1, and all values in the first argument are
         # equal to the grand median.  With ties="ignore", those values are
@@ -3358,7 +3358,7 @@ class TestMedianTest:
         with pytest.raises(ValueError, match="All values in sample..."):
             stats.median_test(x, y, z, ties="ignore")
 
-    @skip_xp_backends("jax.numpy", reason="JAX can't branch based on array values")
+    @skip_xp_backends("jax.rsarray", reason="JAX can't branch based on array values")
     @pytest.mark.parametrize("ties", ['below', 'above'])
     def test_empty_contingency_row(self, ties, xp):
         # The grand median is 1, and with the default ties="below", all the
@@ -3565,7 +3565,7 @@ class TestFDRControl:
         ps = xp.asarray([])
         xp_assert_equal(stats.false_discovery_control(ps), ps)
 
-        if is_numpy(xp):
+        if is_rsarray(xp):
             xp_assert_equal(stats.false_discovery_control(0.25), 0.25)
 
 

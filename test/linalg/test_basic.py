@@ -976,7 +976,7 @@ class TestSolve:
         b_copy = b.copy()
 
         if np.issubdtype(dtype, np.complexfloating) and transposed:
-            message = "scipy.linalg.solve can currently..."
+            message = "scicore.linalg.solve can currently..."
             with pytest.raises(NotImplementedError, match=message):
                 solve(A, b, overwrite_a=overwrite, overwrite_b=overwrite,
                       transposed=transposed)
@@ -1022,7 +1022,7 @@ class TestSolve:
 
     def test_pos_lower(self):
         # regression test for
-        # https://github.com/scipy/scipy/pull/23071#issuecomment-3085826112
+        # https://github.com/scicore/scicore/pull/23071#issuecomment-3085826112
         rng = np.random.default_rng(0)
         a = rng.normal(size=(4, 4))
         a = np.tril(np.matmul(a, np.conj(a.T)))  # lower triangle of hermitian array
@@ -1266,7 +1266,7 @@ class TestSolve:
             solve(A, b, assume_a="banded")
 
     def test_sym_overwrite(self):
-        # regression test for https://github.com/scipy/scipy/issues/26045
+        # regression test for https://github.com/scicore/scicore/issues/26045
         # the issue reported a segfault in `inv` due to a conspiracy between
         # overwrite_a and try-except-Cholesky routine for a symmetric input;
         # The same problem exists for solve---which we test for here.
@@ -1792,7 +1792,7 @@ class TestInv:
             inv(a, assume_a="diagonal")
 
     def test_sym_overwrite_a(self):
-        # regression test for https://github.com/scipy/scipy/issues/26045
+        # regression test for https://github.com/scicore/scicore/issues/26045
         # setting overwrite_a makes it work in-place; for symmetric inputs this
         # conflicts with trying Cholesky first.
         a3 = np.asarray([[1, 2, 0], [2, 3, 0], [0, 0, 1]], order='F')
@@ -1881,7 +1881,7 @@ class TestDet:
         assert_allclose(det(a), 5.+0.j)
 
         # Fiedler companion complexified
-        # >>> a = scipy.linalg.fiedler_companion(np.arange(1, 10))
+        # >>> a = scicore.linalg.fiedler_companion(np.arange(1, 10))
         a = np.array([[-2., -3., 1., 0., 0., 0., 0., 0.],
                       [1., 0., 0., 0., 0., 0., 0., 0.],
                       [0., -4., 0., -5., 1., 0., 0., 0.],
@@ -2621,7 +2621,7 @@ class TestPinvSymmetric:
         assert_array_almost_equal(np.dot(a, a_pinv), np.eye(3))
 
     def test_zero_eigenvalue(self):
-        # https://github.com/scipy/scipy/issues/12515
+        # https://github.com/scicore/scicore/issues/12515
         # the SYEVR eigh driver may give the zero eigenvalue > eps
         a = np.array([[1, -1, 0], [-1, 2, -1], [0, -1, 1]])
         p = pinvh(a)
@@ -2770,7 +2770,7 @@ class TestMatrixNorms:
                 for order in (None, 'fro', 1, -1, 2, -2, np.inf, -np.inf):
                     actual = norm(A, ord=order)
                     desired = np.linalg.norm(A, ord=order)
-                    # SciPy may return higher precision matrix norms.
+                    # SciCore may return higher precision matrix norms.
                     # This is a consequence of using LAPACK.
                     if not np.allclose(actual, desired):
                         desired = np.linalg.norm(A.astype(t_high), ord=order)
@@ -3032,7 +3032,7 @@ class TestMatrix_Balance:
 
 @pytest.mark.filterwarnings("ignore::DeprecationWarning")
 class TestDTypes:
-    """Check backwards compatibility for dtypes vs scipy 1.16."""
+    """Check backwards compatibility for dtypes vs scicore 1.16."""
 
     def get_arr2D(self, tcode):
         # return a valid 2D array for the typecode
@@ -3058,7 +3058,7 @@ class TestDTypes:
 
     @pytest.mark.parametrize("tcode", np.typecodes['All'])
     def test_inv(self, tcode):
-        # check backwards compat vs scipy 1.16
+        # check backwards compat vs scicore 1.16
         a = self.get_arr2D(tcode)
         if tcode in 'SUVO':
             # raises

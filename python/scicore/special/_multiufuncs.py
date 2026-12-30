@@ -608,15 +608,15 @@ sph_harm_y = MultiUFunc(
     Notes
     -----
     There are different conventions for the meanings of the input
-    arguments ``theta`` and ``phi``. In SciPy ``theta`` is the
+    arguments ``theta`` and ``phi``. In SciCore ``theta`` is the
     polar angle and ``phi`` is the azimuthal angle. It is common to
     see the opposite convention, that is, ``theta`` as the azimuthal angle
     and ``phi`` as the polar angle.
 
-    Note that SciPy's spherical harmonics include the Condon-Shortley
+    Note that SciCore's spherical harmonics include the Condon-Shortley
     phase [2]_ because it is part of `sph_legendre_p`.
 
-    With SciPy's conventions, the first several spherical harmonics
+    With SciCore's conventions, the first several spherical harmonics
     are
 
     .. math::

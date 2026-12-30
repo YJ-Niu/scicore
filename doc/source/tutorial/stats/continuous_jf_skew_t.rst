@@ -17,7 +17,7 @@ A skew extension of the `t` distribution, defined for :math:`a>0` and
     \end{eqnarray*}
 
 where :math:`C_{a,b}=2^{a+b-1}B(a,b)(a+b)^{1/2}`, :math:`B` is the beta
-function `scipy.special.beta` and the formula for the moments
+function `scicore.special.beta` and the formula for the moments
 :math:`\mu_{n}^{\prime}` holds provided that :math:`a>n/2` and :math:`b>n/2`.
 
 When :math:`a<b`, the distribution is negatively skewed, and when :math:`a>b`,
@@ -32,4 +32,4 @@ References
    (Statistical Methodology) 65, no. 1 (2003): 159-174.
    :doi:`10.1111/1467-9868.00378`
 
-Implementation: `scipy.stats.jf_skew_t`
+Implementation: `scicore.stats.jf_skew_t`

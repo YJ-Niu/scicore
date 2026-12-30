@@ -2,7 +2,7 @@ import time
 
 import rsarray as np
 from rsarray import sin, cos, pi, exp, sqrt, abs
-from scipy.optimize import rosen
+from scicore.optimize import rosen
 
 
 class SimpleQuadratic:

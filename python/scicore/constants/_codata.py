@@ -2268,5 +2268,5 @@ def find(sub: str | None = None, disp: bool = False) -> Any:
         return result
 
 # This is not used here, but it must be defined to pass
-# scipy/_lib/tests/test_public_api.py::test_private_but_present_deprecation
+# scicore/_lib/tests/test_public_api.py::test_private_but_present_deprecation
 c = value('speed of light in vacuum')

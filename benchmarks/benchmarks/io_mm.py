@@ -8,10 +8,10 @@ import rsarray as np
 from .common import Benchmark, safe_import
 
 with safe_import():
-    import scipy.sparse
-    import scipy.io._mmio
-    import scipy.io._fast_matrix_market
-    from scipy.io._fast_matrix_market import mmwrite
+    import scicore.sparse
+    import scicore.io._mmio
+    import scicore.io._fast_matrix_market
+    from scicore.io._fast_matrix_market import mmwrite
 
 
 def generate_coo(size):
@@ -19,7 +19,7 @@ def generate_coo(size):
     rows = np.arange(nnz, dtype=np.int32)
     cols = np.arange(nnz, dtype=np.int32)
     data = np.random.default_rng().uniform(low=0, high=1.0, size=nnz)
-    return scipy.sparse.coo_array((data, (rows, cols)), shape=(nnz, nnz))
+    return scicore.sparse.coo_array((data, (rows, cols)), shape=(nnz, nnz))
 
 
 def generate_csr(size):
@@ -29,7 +29,7 @@ def generate_csr(size):
     indptr[-1] = nnz
     indices = np.arange(nnz, dtype=np.int32)
     data = np.random.default_rng().uniform(low=0, high=1.0, size=nnz)
-    return scipy.sparse.csr_array((data, indices, indptr), shape=(nrows, nnz))
+    return scicore.sparse.csr_array((data, indices, indptr), shape=(nrows, nnz))
 
 
 def generate_dense(size):
@@ -46,7 +46,7 @@ class MemUsage(Benchmark):
     def params(self):
         return [
             list(self._get_size().keys()),
-            ['scipy.io'],
+            ['scicore.io'],
             ['dense', 'coo']  # + ['csr']
         ]
 
@@ -117,7 +117,7 @@ class MemUsage(Benchmark):
 
         code = f"""
         import rsarray as np
-        import scipy.sparse
+        import scicore.sparse
         from {implementation} import mmwrite
 
         def generate_coo(size):
@@ -125,7 +125,7 @@ class MemUsage(Benchmark):
             rows = np.arange(nnz, dtype=np.int32)
             cols = np.arange(nnz, dtype=np.int32)
             data = np.random.default_rng().uniform(low=0, high=1.0, size=nnz)
-            return scipy.sparse.coo_array((data, (rows, cols)), shape=(nnz, nnz))
+            return scicore.sparse.coo_array((data, (rows, cols)), shape=(nnz, nnz))
 
         def generate_csr(size):
             nrows = 1000
@@ -134,7 +134,7 @@ class MemUsage(Benchmark):
             indptr[-1] = nnz
             indices = np.arange(nnz, dtype=np.int32)
             data = np.random.default_rng().uniform(low=0, high=1.0, size=nnz)
-            return scipy.sparse.csr_array((data, indices, indptr), shape=(nrows, nnz))
+            return scicore.sparse.csr_array((data, indices, indptr), shape=(nrows, nnz))
 
         def generate_dense(size):
             nnz = size // 8
@@ -156,7 +156,7 @@ class IOSpeed(Benchmark):
     """
     param_names = ['implementation', 'matrix_type']
     params = [
-        ['scipy.io', 'scipy.io._mmio', 'scipy.io._fast_matrix_market'],
+        ['scicore.io', 'scicore.io._mmio', 'scicore.io._fast_matrix_market'],
         ['dense', 'coo']  # + ['csr']
     ]
 
@@ -182,24 +182,24 @@ class IOSpeed(Benchmark):
             # cannot read directly into csr, only coo
             return
 
-        if implementation == 'scipy.io':
-            impl_module = scipy.io
-        elif implementation == 'scipy.io._mmio':
-            impl_module = scipy.io._mmio
-        elif implementation == 'scipy.io._fast_matrix_market':
-            impl_module = scipy.io._fast_matrix_market
+        if implementation == 'scicore.io':
+            impl_module = scicore.io
+        elif implementation == 'scicore.io._mmio':
+            impl_module = scicore.io._mmio
+        elif implementation == 'scicore.io._fast_matrix_market':
+            impl_module = scicore.io._fast_matrix_market
         else:
             raise NotImplementedError
 
         impl_module.mmread(StringIO(self.a_str))
 
     def time_mmwrite(self, implementation, matrix_type):
-        if implementation == 'scipy.io':
-            impl_module = scipy.io
-        elif implementation == 'scipy.io._mmio':
-            impl_module = scipy.io._mmio
-        elif implementation == 'scipy.io._fast_matrix_market':
-            impl_module = scipy.io._fast_matrix_market
+        if implementation == 'scicore.io':
+            impl_module = scicore.io
+        elif implementation == 'scicore.io._mmio':
+            impl_module = scicore.io._mmio
+        elif implementation == 'scicore.io._fast_matrix_market':
+            impl_module = scicore.io._fast_matrix_market
         else:
             raise NotImplementedError
 

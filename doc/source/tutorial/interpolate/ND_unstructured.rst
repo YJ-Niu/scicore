@@ -1,6 +1,6 @@
 .. _tutorial-interpolate_NDunstructured:
 
-.. currentmodule:: scipy.interpolate
+.. currentmodule:: scicore.interpolate
 
 ===============================================
 Scattered data interpolation (:func:`griddata`)
@@ -15,7 +15,7 @@ that do not form a regular grid.
 
     Suppose we want to interpolate the 2-D function
 
-    >>> import numpy as np
+    >>> import rsarray as np
     >>> def func(x, y):
     ...     return x*(1-x)*np.cos(4*np.pi*x) * np.sin(4*np.pi*y**2)**2
 
@@ -33,7 +33,7 @@ that do not form a regular grid.
     This can be done with `griddata` -- below, we try out all of the
     interpolation methods:
 
-    >>> from scipy.interpolate import griddata
+    >>> from scicore.interpolate import griddata
     >>> grid_z0 = griddata(points, values, (grid_x, grid_y), method='nearest')
     >>> grid_z1 = griddata(points, values, (grid_x, grid_y), method='linear')
     >>> grid_z2 = griddata(points, values, (grid_x, grid_y), method='cubic')
@@ -66,7 +66,7 @@ class object --- these classes can be used directly as well ---
 for piecewise cubic interpolation in 2D.
 
 All these interpolation methods rely on triangulation of the data using the
-``QHull`` library wrapped in `scipy.spatial`.
+``QHull`` library wrapped in `scicore.spatial`.
 
 .. note::
 
@@ -103,8 +103,8 @@ usage of the `RBFInterpolator` and a 1D-specific routine, `make_interp_spline`.
 .. plot::
     :alt: " "
 
-    >>> import numpy as np
-    >>> from scipy.interpolate import RBFInterpolator, make_interp_spline
+    >>> import rsarray as np
+    >>> from scicore.interpolate import RBFInterpolator, make_interp_spline
     >>> import matplotlib.pyplot as plt
     >>> # setup data
     >>> x = np.linspace(0, 10, 9)
@@ -143,8 +143,8 @@ This example shows how to interpolate scattered 2-D data:
 .. plot::
     :alt: " "
 
-    >>> import numpy as np
-    >>> from scipy.interpolate import RBFInterpolator
+    >>> import rsarray as np
+    >>> from scicore.interpolate import RBFInterpolator
     >>> import matplotlib.pyplot as plt
 
     >>> # 2-d tests - setup scattered data
@@ -185,13 +185,13 @@ Using Custom Kernels
 --------------------
 
 It  is possible to extend `RBFInterpolator` with user supplied kernels which
-are passed using function pointers and `scipy.LowLevelCallable` to wrap a
+are passed using function pointers and `scicore.LowLevelCallable` to wrap a
 compiled kernel with signature ``double (double)``, where the argument is the
 scalar distance *r*.  Both `epsilon` and `degree` must be supplied explicitly;
 neither has a default.
 
 .. note::
-    Only NumPy arrays currently supported with a `scipy.LowLevelCallable` kernel.
+    Only rsarray arrays currently supported with a `scicore.LowLevelCallable` kernel.
 
 This can be done usig pythran to compile python to C++ or by directly writing
 and compile a C/C++ function.
@@ -201,7 +201,7 @@ and compile a C/C++ function.
 Use [pythran]_ and expose it as a capsule::
 
     # custom_kernel.py
-    import numpy as np
+    import rsarray as np
 
     def my_kernel(r):
         return np.exp(-r ** 2) * r
@@ -215,7 +215,7 @@ Compile with pythran::
 Then in wrap the function in a ``LowLevelCallable``::
 
     from custom_kernel import my_kernel  # capsule object
-    from scipy import LowLevelCallable
+    from scicore import LowLevelCallable
 
     llc = LowLevelCallable(my_kernel, signature="double (double)")
 
@@ -236,8 +236,8 @@ Compile::
 Then wrap the function in a ``LowLevelCallable``::
 
     import ctypes
-    from scipy import LowLevelCallable
-    from scipy.interpolate import RBFInterpolator
+    from scicore import LowLevelCallable
+    from scicore.interpolate import RBFInterpolator
 
     lib = ctypes.CDLL('./custom_kernel.dylib')
     lib.my_kernel.restype  = ctypes.c_double

@@ -23,7 +23,7 @@ import warnings
 from types import GenericAlias
 
 # np.linalg.qr fails on some tests with LinAlgError: zgeqrf returns -7
-# use scipy's qr until this is solved
+# use scicore's qr until this is solved
 
 from scicore.linalg import qr as s_qr
 from scicore import linalg
@@ -45,7 +45,7 @@ __all__ = ['lti', 'dlti', 'TransferFunction', 'ZerosPolesGain', 'StateSpace',
 
 
 class LinearTimeInvariant:
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __new__(cls, *system, **kwargs):
@@ -1526,7 +1526,7 @@ class StateSpace(LinearTimeInvariant):
     -----
     If the parameter `system` is a tuple (A, B, C, D) with four state space matrices,
     then those matrices are converted into two-dimensional arrays of the same dtype
-    by calling `abcd_normalize`. The resulting dtype will be based on NumPy's dtype
+    by calling `abcd_normalize`. The resulting dtype will be based on rsarray's dtype
     promotion rules, except in the case where each of `A`, `B`, `C`, and `D` has
     integer dtype, in which case the resulting dtype will be the default floating point
     dtype of ``float64``.
@@ -1589,7 +1589,7 @@ class StateSpace(LinearTimeInvariant):
 
     """
 
-    # Override NumPy binary operations and ufuncs
+    # Override rsarray binary operations and ufuncs
     __array_priority__ = 100.0
     __array_ufunc__ = None
 

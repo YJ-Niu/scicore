@@ -42,7 +42,7 @@ DTYPES = REAL_DTYPES + COMPLEX_DTYPES
     ('_flapack_64', 'dgesv'),
 ])
 def test_wrapper_module_collected(module_name, routine):
-    spec = importlib.util.find_spec(f'scipy.linalg.{module_name}')
+    spec = importlib.util.find_spec(f'scicore.linalg.{module_name}')
     if spec is None:
         pytest.skip(f'{module_name} not available')
 
@@ -2441,7 +2441,7 @@ def test_pteqr(dtype, realtype, compute_z):
     '''
     Tests the ?pteqr lapack routine for all dtypes and compute_z parameters.
     It generates random SPD matrix diagonals d and e, and then confirms
-    correct eigenvalues with scipy.linalg.eig. With applicable compute_z=2 it
+    correct eigenvalues with scicore.linalg.eig. With applicable compute_z=2 it
     tests that z can reform A.
     '''
     atol = 1000*np.finfo(dtype).eps
@@ -2454,7 +2454,7 @@ def test_pteqr(dtype, realtype, compute_z):
     d_pteqr, e_pteqr, z_pteqr, info = pteqr(d=d, e=e, z=z, compute_z=compute_z)
     assert_equal(info, 0, f"info = {info}, should be 0.")
 
-    # compare the routine's eigenvalues with scipy.linalg.eig's.
+    # compare the routine's eigenvalues with scicore.linalg.eig's.
     assert_allclose(np.sort(eigh(A)[0]), np.sort(d_pteqr), atol=atol)
 
     if compute_z:
@@ -2589,7 +2589,7 @@ def test_geqrfp(dtype, matrix_size):
     assert_(info == 0)
 
     # test that this routine gives r diagonals that are positive for a
-    # matrix that returns negatives in the diagonal with scipy.linalg.rq
+    # matrix that returns negatives in the diagonal with scicore.linalg.rq
     A_negative = generate_random_dtype_array((n, m), dtype=dtype, rng=rng) * -1
     r_rq_neg, q_rq_neg = qr(A_negative)
     rq_A_neg, tau_neg, info_neg = geqrfp(A_negative)

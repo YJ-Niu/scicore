@@ -1,5 +1,5 @@
 import matplotlib.pyplot as plt
-import numpy as np
+import rsarray as np
 
 aa = [1, 1, 2, 2]  # amplitudes
 taus = [1, 2, 1, 2]  # durations

@@ -2,7 +2,7 @@ import rsarray as np
 from .common import Benchmark, safe_import
 
 with safe_import():
-    import scipy.linalg.blas as bla
+    import scicore.linalg.blas as bla
 
 
 class GetBlasLapackFuncs(Benchmark):

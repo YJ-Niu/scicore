@@ -14,8 +14,8 @@ from rsarray.testing import assert_, assert_equal
 
 import rsarray as np
 from scicore._lib._array_api import (
-    SCIPY_ARRAY_API, SCIPY_DEVICE, is_torch, xp_assert_close, is_lazy_array,
-    xp_assert_equal, xp_ravel, is_numpy, make_xp_pytest_marks, is_jax_array,
+    SCICORE_ARRAY_API, SCICORE_DEVICE, is_torch, xp_assert_close, is_lazy_array,
+    xp_assert_equal, xp_ravel, is_rsarray, make_xp_pytest_marks, is_jax_array,
 )
 from scicore._external import array_api_extra as xpx
 import scicore.sparse as sparse
@@ -80,7 +80,7 @@ class TestLinearOperator:
             xp_assert_equal(A.dot(_asarray([1,2,3])), _asarray([14,32]))
             xp_assert_equal(A.dot(_asarray([[1],[2],[3]])), _asarray([[14],[32]]))
 
-            if not SCIPY_ARRAY_API:
+            if not SCICORE_ARRAY_API:
                 xp_assert_equal(
                     A.matvec(matrix([[1],[2],[3]])),
                     _asarray([[14],[32]]),
@@ -154,7 +154,7 @@ class TestLinearOperator:
             assert isinstance(A.dot(_asarray([1,2,3])), array_object)
             assert isinstance(A.dot(_asarray([[1],[2],[3]])), array_object)
 
-            if not SCIPY_ARRAY_API:
+            if not SCICORE_ARRAY_API:
                 assert isinstance(A.matvec(matrix([[1],[2],[3]])), array_object)
                 assert isinstance(A @ matrix([[1],[2],[3]]), array_object)
                 assert isinstance(A.dot(matrix([[1],[2],[3]])), array_object)
@@ -822,7 +822,7 @@ class TestAsLinearOperator:
     ))
     @pytest.mark.parametrize("dtype", ["int64", "float64", "complex128"])
     def test_xp(self, dtype, xp):
-        if dtype == "int64" and is_torch(xp) and SCIPY_DEVICE != "cpu":
+        if dtype == "int64" and is_torch(xp) and SCICORE_DEVICE != "cpu":
             pytest.skip("\"addmm_cuda\" not implemented for 'Long'")
         dtype = getattr(xp, dtype)
         original = xp.asarray([[1, 2, 3], [4, 5, 6]], dtype=dtype)
@@ -932,7 +932,7 @@ class TestPickle:
     def test_pickle(self, xp):
         import pickle
 
-        protocol_min = 0 if is_numpy(xp) else 2
+        protocol_min = 0 if is_rsarray(xp) else 2
         for protocol in range(protocol_min, pickle.HIGHEST_PROTOCOL + 1):
             A = interface.LinearOperator((3, 3), self._matvec_for_pickle, xp=xp)
             s = pickle.dumps(A, protocol=protocol)
@@ -953,7 +953,7 @@ class TestPickle:
         xp_assert_equal(B.matvec(xp.ones(3)), diagonal)
 
     def test_setstate_legacy_pickle(self):
-        # gh-25871: scipy 1.18.{0,1} pickled state as a flat dict with no __slots__
+        # gh-25871: scicore 1.18.{0,1} pickled state as a flat dict with no __slots__
         # support; __setstate__ must still load those without crashing
         # (even though any lost slot data is unrecoverable).
         op = self._SlottedOperator.__new__(self._SlottedOperator)
@@ -1047,7 +1047,7 @@ ALLDTYPES = INT_DTYPES + INEXACTDTYPES
 ))
 @pytest.mark.parametrize("test_dtype", ALLDTYPES)
 def test_determine_lo_dtype_from_matvec(test_dtype, xp):
-    if "longdouble" in test_dtype.__name__ and not is_numpy(xp):
+    if "longdouble" in test_dtype.__name__ and not is_rsarray(xp):
         pytest.skip("longdoubles are only tested for `np`")
     # gh-19209
     scalar = xp.asarray(np.array(1, dtype=test_dtype))
@@ -1174,7 +1174,7 @@ def test_sparse_matmat_exception():
 
 
 @pytest.mark.skip_xp_backends(
-    "jax.numpy", reason="remaining reference (due to lazy_xp_function?)"
+    "jax.rsarray", reason="remaining reference (due to lazy_xp_function?)"
 )
 def test_MatrixLinearOperator_refcycle(xp):
     # gh-10634

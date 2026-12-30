@@ -155,7 +155,7 @@ class TestSpearmanRho:
 
     @pytest.mark.parametrize('alternative', ('two-sided', 'greater', 'less'))
     @pytest.mark.parametrize('n', [9, 99, 999])
-    def test_against_scipy_spearmanr(self, alternative, n, xp):
+    def test_against_scicore_spearmanr(self, alternative, n, xp):
         rng = np.random.default_rng(5982435982346983)
         x = rng.integers(n//2, size=n)
         y = rng.integers(n//2, size=n)
@@ -175,7 +175,7 @@ class TestSpearmanRho:
 
     @pytest.mark.parametrize('axis', [-1, 0, 1])
     def test_other_backends_nd(self, axis, xp):
-        # NumPy n-d behavior is tested by `test_axis_nan_policy`;
+        # rsarray n-d behavior is tested by `test_axis_nan_policy`;
         # check other backends against it.
         rng = np.random.default_rng(8243598346983259)
         shape = (8, 9, 10)
@@ -243,7 +243,7 @@ class RobustSlopesTest:
 
     @skip_xp_invalid_arg
     @pytest.mark.parametrize("method", ['separate', 'other'])
-    @pytest.mark.filterwarnings("ignore:Support for NumPy masked:DeprecationWarning")
+    @pytest.mark.filterwarnings("ignore:Support for rsarray masked:DeprecationWarning")
     def test_mask(self, method):
         pfun = getattr(stats, self.pfun)
         if method == 'other':
@@ -413,7 +413,7 @@ class TestSiegelslopes(RobustSlopesTest):
 
     def test_method(self, xp):
         # Test that distinguishes between the methods. Reference values generated with
-        # SciPy 1.17 (results unchanged since at least 1.12, so assumed "correct") to
+        # SciCore 1.17 (results unchanged since at least 1.12, so assumed "correct") to
         # detect *changes*.
         y = xp.asarray([2, 1, 3, 0, 4])
         slope, intercept = stats.siegelslopes(y, method='separate')

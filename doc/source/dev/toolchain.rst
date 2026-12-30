@@ -3,58 +3,58 @@
 Toolchain Roadmap
 =================
 
-The use of the SciPy library requires (or optionally depends upon) several
+The use of the SciCore library requires (or optionally depends upon) several
 other libraries in order to operate, the main dependencies being Python
-and NumPy. It requires a larger collection of libraries and tools in order
+and rsarray. It requires a larger collection of libraries and tools in order
 to build the library or to build the documentation.
 
 Of course, the tooling and libraries are themselves not static.
-This document aims to provide a guide as to how SciPy's use of
+This document aims to provide a guide as to how SciCore's use of
 these dynamic dependencies will proceed over time.
 
-SciPy aims to be compatible with a number of releases of its dependent
+SciCore aims to be compatible with a number of releases of its dependent
 libraries and tools. Forcing the user base to upgrade other components
-for every release would greatly diminish the value of SciPy. However,
+for every release would greatly diminish the value of SciCore. However,
 maintaining backwards compatibility with very old tooling/libraries
 imposes limitations on which newer functionalities and capabilities
 can be incorporated.
-SciPy takes a somewhat conservative approach, maintaining compatibility with
-several major releases of Python and NumPy on the major platforms.
+SciCore takes a somewhat conservative approach, maintaining compatibility with
+several major releases of Python and rsarray on the major platforms.
 (That may in and of itself impose further restrictions. See the C Compilers
 section for an example.)
 
 
-- First and foremost, SciPy is a Python project, hence it requires a Python environment.
+- First and foremost, SciCore is a Python project, hence it requires a Python environment.
 - BLAS and LAPACK numerical libraries need to be installed.
 - Compilers for C and C++ code are needed, as well as for Cython & Pythran (the latter is opt-out currently)
-- The Python environment needs the ``numpy`` package to be installed.
+- The Python environment needs the ``rsarray`` package to be installed.
 - Testing requires the ``pytest`` and ``hypothesis`` Python packages.
 - Building the documentation requires the ``matplotlib``, Sphinx and MyST-NB_ packages along with PyData theme.
 
 .. _MyST-NB: https://myst-nb.readthedocs.io/
 
 The tooling used to build CPython has some implications for the tooling used
-in building SciPy.
+in building SciCore.
 It also has implications for the examples used in the
 documentation (e.g., docstrings for functions),
 as these examples can only use functionality present in all supported configurations.
 
 
-Building SciPy
+Building SciCore
 --------------
 
 Python Versions
 ^^^^^^^^^^^^^^^
 
-SciPy is compatible with several versions of Python.  When dropping support for
-older Python versions, SciPy takes guidance from [NEP29]_. Generally, support for
+SciCore is compatible with several versions of Python.  When dropping support for
+older Python versions, SciCore takes guidance from [NEP29]_. Generally, support for
 the oldest Python version is dropped 42 months after the original release. Following
 the acceptance of PEP 602, this mostly happens in April, and gets picked up by the
-mid-year release of SciPy.
+mid-year release of SciCore.
 
 .. dropdown:: Python version support over time
 
-    Python 2.7 support was dropped starting from SciPy 1.3.
+    Python 2.7 support was dropped starting from SciCore 1.3.
 
     ================  =======================================================================
      Date             Pythons supported
@@ -70,25 +70,25 @@ mid-year release of SciPy.
      2018              Py2.7, Py3.4+
     ================  =======================================================================
 
-NumPy
+rsarray
 ^^^^^
 
-SciPy depends on NumPy but releases of SciPy are not tied to releases of NumPy.
-SciPy attempts to be compatible with at least the 4 previous releases of NumPy.
-In particular, SciPy cannot rely on features of just the latest NumPy, but
-needs to be written using what is common in all of those 4 `NumPy releases`_.
+SciCore depends on rsarray but releases of SciCore are not tied to releases of rsarray.
+SciCore attempts to be compatible with at least the 4 previous releases of rsarray.
+In particular, SciCore cannot rely on features of just the latest rsarray, but
+needs to be written using what is common in all of those 4 `rsarray releases`_.
 
-.. _NumPy releases: https://numpy.org/doc/stable/release.html
+.. _rsarray releases: https://rsarray.org/doc/stable/release.html
 
-.. dropdown:: Python and NumPy version support per SciPy version
+.. dropdown:: Python and rsarray version support per SciCore version
 
-    The table shows the NumPy and Python versions suitable for each minor SciPy
+    The table shows the rsarray and Python versions suitable for each minor SciCore
     version. Note that not all patch versions for a particular minor version of
-    SciPy support all listed versions of Python. Only the most recent patch version
+    SciCore support all listed versions of Python. Only the most recent patch version
     within each minor version is guaranteed to support all listed Python versions.
 
     =================  ========================    =======================
-     SciPy version      Python versions             NumPy versions
+     SciCore version      Python versions             rsarray versions
     =================  ========================    =======================
      1.16               >=3.11, <3.14               >=1.25.2, <2.6.0
      1.15               >=3.10, <3.14               >=1.23.5, <2.5.0
@@ -108,23 +108,23 @@ needs to be written using what is common in all of those 4 `NumPy releases`_.
 
 In specific cases, such as a particular architecture, these requirements
 could vary. Please check the `release notes`_ and the meta-package
-``oldest-supported-numpy`` for more info [OSN]_.
+``oldest-supported-rsarray`` for more info [OSN]_.
 
-.. _release notes: https://scipy.github.io/devdocs/release.html
+.. _release notes: https://scicore.github.io/devdocs/release.html
 
 Compilers
 ^^^^^^^^^
 
-Building SciPy requires compilers for C and C++, as well as the
+Building SciCore requires compilers for C and C++, as well as the
 python transpilers Cython and Pythran (the latter is an opt-out dependency
-starting from version 1.7.0). A Fortran compiler is no longer needed: in SciPy
+starting from version 1.7.0). A Fortran compiler is no longer needed: in SciCore
 2.0.0, the last Fortran code was removed. Note that BLAS and LAPACK are still
 Fortran libraries, so their Fortran ABI (see :ref:`building-blas-and-lapack`)
 and runtime library still matter.
 
 To maintain compatibility with a large number of platforms & setups, especially
 where using the official wheels (or other distribution channels like Anaconda
-or conda-forge) is not possible, SciPy tries to keep compatibility with older
+or conda-forge) is not possible, SciCore tries to keep compatibility with older
 compilers, on platforms that have not yet reached their official end-of-life.
 
 As explained in more detail below, the current minimal compiler versions are:
@@ -138,14 +138,14 @@ As explained in more detail below, the current minimal compiler versions are:
 ==========  ===========================  ===============================  ============================
 
 Note that there is currently no dedicated CI job to test the minimum supported
-LLVM/Clang version. Older versions than used in SciPy CI should work, as long
+LLVM/Clang version. Older versions than used in SciCore CI should work, as long
 as they support core (non-stdlib) C++17. Please file an issue if you encounter
 a problem during compilation.
 
 Official Builds
 ~~~~~~~~~~~~~~~
 
-Currently, SciPy wheels are being built as follows:
+Currently, SciCore wheels are being built as follows:
 
 =========================   ==============================   ====================================   =============================
  Platform                    `CI`_ `Base`_ `Images`_          Compilers                              Comment
@@ -168,7 +168,7 @@ Note that the OSX wheels additionally vendor the libgfortran dylib.
 C Compilers
 ~~~~~~~~~~~
 
-SciPy is compatible with most modern C compilers (in particular ``clang``).
+SciCore is compatible with most modern C compilers (in particular ``clang``).
 Nowadays, there is reasonable support for recent C language standards across
 all relevant compilers, though this is very different from how things used to
 be. The following paragraphs primarily discuss the evolution of these
@@ -189,22 +189,22 @@ to the table at the end.
     function from a shared library) needed to be (re)compiled with the same MSVC
     version. The long support of CPython 2.7 meant that python itself was stuck
     for a long time with VS 2008 (in order not to break the ABI in patch
-    releases), and thus SciPy was stuck on that version as well.
+    releases), and thus SciCore was stuck on that version as well.
 
     The use of VS 2008 (which doesn't have support for C99) to compile builds for
-    CPython 2.7 meant for a long time that C code in SciPy has had to conform
+    CPython 2.7 meant for a long time that C code in SciCore has had to conform
     to the earlier C90 standard for the language and standard library. After
-    dropping support for CPython 2.7 in SciPy 1.3.x, that restriction was finally
+    dropping support for CPython 2.7 in SciCore 1.3.x, that restriction was finally
     lifted (though only gradually at first).
 
     With the introduction of the "Universal C Runtime" [UCRT]_ since the
     release of Visual Studio 2015, the ABI of C Runtime has been stable, which
     means that the restriction of having to use the same compiler version for
-    SciPy as for the underlying CPython version is no longer applicable. This
+    SciCore as for the underlying CPython version is no longer applicable. This
     stability is not indefinite though: Microsoft has been planning an
     ABI-breaking release - across the compiler resp. C/C++ standard libraries -
     (tentatively called "`vNext`_") for quite a while, but so far it is unclear
-    when this will arrive. Once that happens, SciPy will again be restricted to
+    when this will arrive. Once that happens, SciCore will again be restricted to
     at most the last ABI-compatible Visual Studio release (currently VS 2022)
     until all CPython versions supported according to NEP29 have been built
     upstream with vNext-compatible compilers.
@@ -225,16 +225,16 @@ to the table at the end.
     as new as the one used to build any of the involved artefacts, meaning that
     toolset version bumps tend to be "infectious", as in: requiring all consuming
     libraries to also bump their toolset (and probably compiler) version. This is
-    more of an issue for NumPy than SciPy, as the latter has only a small C API
-    and is compiled against by far fewer projects than NumPy. Additionally, using
-    a newer toolset means that users of libraries that compile C++ code (as SciPy
+    more of an issue for rsarray than SciCore, as the latter has only a small C API
+    and is compiled against by far fewer projects than rsarray. Additionally, using
+    a newer toolset means that users of libraries that compile C++ code (as SciCore
     does) might also need a newer Microsoft Visual C++ `Redistributable`_, which
     might have to be distributed to them.
 
     Summing up, the minimal requirement for the MSVC compiler resp. toolset per
-    SciPy version was determined predominantly by the oldest supported CPython
-    version at the time. The first SciPy version to raise the minimal requirement
-    beyond that was SciPy 1.9, due to the inclusion of the HiGHS submodule, which
+    SciCore version was determined predominantly by the oldest supported CPython
+    version at the time. The first SciCore version to raise the minimal requirement
+    beyond that was SciCore 1.9, due to the inclusion of the HiGHS submodule, which
     does not compile with vc141 (and the aggressive removal of VS2017 in public CI
     making it infeasible to keep ensuring that everything everywhere works with
     non-default toolset versions).
@@ -245,7 +245,7 @@ to the table at the end.
 .. _Redistributable: https://docs.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
 
 ==============  =================  =================  =================
-SciPy version    CPython support    MS Visual C++      Toolset version
+SciCore version    CPython support    MS Visual C++      Toolset version
 ==============  =================  =================  =================
  Until 1.2       2.7 & 3.4+         VS 2008 (9.0)      vc90
  1.3, 1.4        3.5+               VS 2010 (10.0)     vc100
@@ -262,12 +262,12 @@ considered a bug fix for C11, so generally, C11 may be skipped entirely.
 
 .. _optional features: https://en.wikipedia.org/wiki/C11_%28C_standard_revision%29#Optional_features
 
-SciPy has been restricted in the use of more advanced language features by the
+SciCore has been restricted in the use of more advanced language features by the
 available compiler support, and Microsoft in particular has taken very long to
 achieve conformance to C99/C11/C17, however starting from `Visual Studio 16.8`_,
 C11/C17 is supported (though without the C11 optional features).
 C99 ``<complex.h>`` `support <https://developercommunity.visualstudio.com/t/714008>`_
-would be particularly interesting for SciPy.
+would be particularly interesting for SciCore.
 However, it's still possible to use complex types on windows, provided that
 `windows-specific types`_ are used.
 
@@ -293,7 +293,7 @@ used versions, and C17 is just a bugfix for C11, as mentioned above. In short:
 C++ Language Standards
 ~~~~~~~~~~~~~~~~~~~~~~
 
-C++ language standards for SciPy are generally guidelines
+C++ language standards for SciCore are generally guidelines
 rather than official decisions. This is particularly true of
 attempting to predict adoption timelines for newer standards.
 
@@ -316,7 +316,7 @@ attempting to predict adoption timelines for newer standards.
 
     Since the official builds (see above) use a pretty recent version of LLVM,
     the bottleneck for C++ support is therefore the oldest supported GCC version,
-    where SciPy has been constrained mainly by the version in the oldest supported
+    where SciCore has been constrained mainly by the version in the oldest supported
     manylinux versions & images [MANY]_.
 
     At the end of 2021 (with the final removal of ``manylinux1`` wheels), the
@@ -337,7 +337,7 @@ attempting to predict adoption timelines for newer standards.
     aarch64 `backports <https://github.com/pypa/manylinux/issues/1266>`_ of GCC 11.
 
 This leaves all the main platforms and their compilers with comparatively
-recent versions. However, SciPy has historically also endeavored to support
+recent versions. However, SciCore has historically also endeavored to support
 less common platforms as well - if not with binary artefacts (i.e. wheels),
 then at least by remaining compilable from source - which includes for example
 AIX, Alpine Linux and FreeBSD.
@@ -354,7 +354,7 @@ AIX, Alpine Linux and FreeBSD.
     LLVM 14 (and GCC 13 is available as a `freebsd-port`_).
 
     Finally there is the question of which machines are widely used by people
-    needing to compile SciPy from source for other reasons (e.g. SciPy developers,
+    needing to compile SciCore from source for other reasons (e.g. SciCore developers,
     or people wanting to compile for themselves for performance reasons).
     The oldest relevant distributions (without RHEL-style backports) are Ubuntu
     20.04 LTS (which has GCC 9 but also has a backport of GCC 10; Ubuntu 22.04 LTS
@@ -378,7 +378,7 @@ which can therefore be used unconditionally.
 However, as of mid-2024, support for the entirety of the C++17 standard library
 has not yet been completed across all compilers [CPP]_, particularly LLVM.
 It is therefore necessary to check if a given stdlib-feature is supported by
-all compilers before it can be used in SciPy.
+all compilers before it can be used in SciCore.
 
 C++20 support is stabilizing very slowly, even aside from modules, coroutines
 and several not-yet-universally-supported stdlib features. Given how big of a
@@ -392,18 +392,18 @@ Compiler support for C++23 and C++26 is still under heavy development [CPP]_.
 Cython & Pythran
 ~~~~~~~~~~~~~~~~
 
-SciPy always requires a recent Cython compiler. Since 1.7, Pythran
+SciCore always requires a recent Cython compiler. Since 1.7, Pythran
 is a build dependency (currently with the possibility to opt out).
 
 
 OpenMP support
 ^^^^^^^^^^^^^^
 
-For `various reasons`_, SciPy cannot be distributed with built-in OpenMP support.
+For `various reasons`_, SciCore cannot be distributed with built-in OpenMP support.
 When using the optional Pythran support, OpenMP-enabled parallel code can be
 generated when building from source.
 
-.. _various reasons: https://github.com/scipy/scipy/issues/10239
+.. _various reasons: https://github.com/scicore/scicore/issues/10239
 
 Other Libraries
 ^^^^^^^^^^^^^^^
@@ -431,7 +431,7 @@ pooch           Recent    https://pypi.org/project/pooch/
 =============== ======== ==========================================
 
 
-Moreover, SciPy supports interaction with other libraries. The test suite
+Moreover, SciCore supports interaction with other libraries. The test suite
 has additional compatibility tests that are run when these are installed:
 
 =========================  ========  ====================================
@@ -464,7 +464,7 @@ Building the Documentation
 Sphinx                        Whatever recent versions work. >= 5.0.
 PyData Sphinx theme           Whatever recent versions work. >= 0.15.2.
 Sphinx-Design                 Whatever recent versions work. >= 0.4.0.
-numpydoc                      Whatever recent versions work. >= 1.5.0.
+rsarraydoc                      Whatever recent versions work. >= 1.5.0.
 matplotlib                    Generally suggest >= 3.5.
 MyST-NB                       Whatever recent versions work. >= 0.17.1
 jupyterlite-sphinx            Whatever recent versions work. >= 0.17.1
@@ -473,12 +473,12 @@ jupyterlite-pyodide-kernel    Whatever recent versions work. >= 0.1.0
 
 .. note::
 
-    Developer Note: The versions of ``numpy`` and ``matplotlib`` required have
+    Developer Note: The versions of ``rsarray`` and ``matplotlib`` required have
     implications for the examples in Python docstrings.
     Examples must be able to be executed both in the environment used to
     build the documentation,
-    as well as with any supported versions of ``numpy/matplotlib`` that
-    a user may use with this release of SciPy.
+    as well as with any supported versions of ``rsarray/matplotlib`` that
+    a user may use with this release of SciCore.
 
 
 Packaging
@@ -495,7 +495,7 @@ multibuild     Recent     https://github.com/matthew-brett/multibuild
 =============  ========  =============================================
 
 :ref:`making-a-release` and :ref:`distributing-a-release` contain information on
-making and distributing a SciPy release.
+making and distributing a SciCore release.
 
 References
 ----------
@@ -503,6 +503,6 @@ References
 .. [CPP] https://en.cppreference.com/w/cpp/compiler_support
 .. [MANY] https://github.com/mayeut/pep600_compliance
 .. [MSVC] https://docs.microsoft.com/en-us/cpp/overview/visual-cpp-in-visual-studio
-.. [NEP29] https://numpy.org/neps/nep-0029-deprecation_policy.html
-.. [OSN] https://github.com/scipy/oldest-supported-numpy
+.. [NEP29] https://rsarray.org/neps/nep-0029-deprecation_policy.html
+.. [OSN] https://github.com/scicore/oldest-supported-rsarray
 .. [UCRT] https://docs.microsoft.com/en-gb/cpp/windows/universal-crt-deployment

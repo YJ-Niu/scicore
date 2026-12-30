@@ -87,13 +87,13 @@ class NdBSpline:
 
     """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, t, c, k, *, extrapolate=None):
         self._k, self._indices_k1d, (self._t, self._len_t) = _preprocess_inputs(k, t)
 
-        # the NumPy round-trip must return results on the inputs' device
+        # the rsarray round-trip must return results on the inputs' device
         device = xp_result_device(c, *t)
         self._asarray = functools.partial(
             array_namespace(c, *t).asarray, device=device)
@@ -426,7 +426,7 @@ def _iter_solve(a, b, solver=ssl.gcrotmk, **solver_args):
     # work around iterative solvers not accepting multiple r.h.s.
 
     # also work around a.dtype == float64 and b.dtype == complex128
-    # cf https://github.com/scipy/scipy/issues/19644
+    # cf https://github.com/scicore/scicore/issues/19644
     if np.issubdtype(b.dtype, np.complexfloating):
         real = _iter_solve(a, b.real, solver, **solver_args)
         imag = _iter_solve(a, b.imag, solver, **solver_args)
@@ -468,16 +468,16 @@ def _make_lsq_ndbspl(
     w : array_like, shape (npts,), optional
         Non-negative weights for weighted least squares.
     solver : callable, optional
-        Sparse least-squares solver. Default is `scipy.sparse.linalg.lsqr`.
+        Sparse least-squares solver. Default is `scicore.sparse.linalg.lsqr`.
         The solver is called as ``solver(A, b, **solver_args)``, where
         ``A`` is the sparse design matrix with shape ``(npts, ncoeffs)`` and
         ``b`` is a 1D right-hand side with shape ``(npts,)``. It must return
-        the same result format as `scipy.sparse.linalg.lsqr` and
-        `scipy.sparse.linalg.lsmr`: the fitted coefficients are read from
+        the same result format as `scicore.sparse.linalg.lsqr` and
+        `scicore.sparse.linalg.lsmr`: the fitted coefficients are read from
         ``result[0]`` and the convergence status from ``result[1]``.
         Status values ``0``, ``1``, and ``2`` are treated as successful
-        termination, following the conventions of `~scipy.sparse.linalg.lsqr`
-        and `~scipy.sparse.linalg.lsmr`.
+        termination, following the conventions of `~scicore.sparse.linalg.lsqr`
+        and `~scicore.sparse.linalg.lsmr`.
     **solver_args
         Additional keyword arguments passed to `solver`.
 
@@ -495,8 +495,8 @@ def _make_lsq_ndbspl(
     where ``A`` is the sparse tensor-product B-spline design matrix built by
     `NdBSpline.design_matrix` and ``W`` is a diagonal matrix of weights.
 
-    The default solver is `scipy.sparse.linalg.lsqr`. The related
-    `scipy.sparse.linalg.lsmr` solver has the same basic interface and can be
+    The default solver is `scicore.sparse.linalg.lsqr`. The related
+    `scicore.sparse.linalg.lsmr` solver has the same basic interface and can be
     useful as a comparison when convergence depends on the conditioning of the
     least-squares problem or on the selected tolerances. Solver tolerances are
     not modified by this helper; pass them explicitly through `solver_args` if
@@ -663,12 +663,12 @@ def make_ndbspl(points, values, k=3, *, solver=ssl.gcrotmk, **solver_args):
         The data on the regular grid in n dimensions.
     k : int, optional
         The spline degree. Must be odd. Default is cubic, k=3
-    solver : a `scipy.sparse.linalg` solver (iterative or direct), optional.
-        An iterative solver from `scipy.sparse.linalg` or a direct one,
+    solver : a `scicore.sparse.linalg` solver (iterative or direct), optional.
+        An iterative solver from `scicore.sparse.linalg` or a direct one,
         `sparse.sparse.linalg.spsolve`.
         Used to solve the sparse linear system
         ``design_matrix @ coefficients = rhs`` for the coefficients.
-        Default is `scipy.sparse.linalg.gcrotmk`
+        Default is `scicore.sparse.linalg.gcrotmk`
     solver_args : dict, optional
         Additional arguments for the solver. The call signature is
         ``solver(csr_array, rhs_vector, **solver_args)``

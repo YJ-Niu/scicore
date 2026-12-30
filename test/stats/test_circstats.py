@@ -22,7 +22,7 @@ class TestCircMedian:
         pytest.param('arc-distance'),
         pytest.param('bisecting'),
         # JAX is not compatible with `convention='geometric'`
-        pytest.param('geometric', marks=skip_xp_backends('jax.numpy'))
+        pytest.param('geometric', marks=skip_xp_backends('jax.rsarray'))
     ]
 
     # Example data from references; e.g. `example_3_2` is [3] Example #2
@@ -213,15 +213,15 @@ class TestCircFuncs:
         with pytest.raises(ValueError, match=message):
             circfun(x, low = 1.0, high=0.0)
 
-    @pytest.mark.parametrize("test_func, numpy_func",
+    @pytest.mark.parametrize("test_func, rsarray_func",
                              [(stats.circmean, np.mean),
                               (stats.circvar, np.var),
                               (stats.circstd, np.std)])
-    def test_circfuncs_close(self, test_func, numpy_func, xp):
+    def test_circfuncs_close(self, test_func, rsarray_func, xp):
         # circfuncs should handle very similar inputs (gh-12740)
         x = np.asarray([0.12675364631578953] * 10 + [0.12675365920187928] * 100)
         circstat = test_func(xp.asarray(x))
-        normal = xp.asarray(numpy_func(x))
+        normal = xp.asarray(rsarray_func(x))
         xp_assert_close(circstat, normal, atol=2e-8)
 
     @pytest.mark.parametrize('circfunc', [stats.circmean,

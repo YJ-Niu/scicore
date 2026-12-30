@@ -4,7 +4,7 @@
 Transformed Density Rejection (TDR)
 ===================================
 
-.. currentmodule:: scipy.stats.sampling
+.. currentmodule:: scicore.stats.sampling
 
 * Required: T-concave PDF, dPDF
 * Optional: mode, center
@@ -30,9 +30,9 @@ The variant that is implemented uses squeezes proportional to hat function ([1]_
 
 An example of using this method is shown below:
 
-    >>> import numpy as np
-    >>> from scipy.stats.sampling import TransformedDensityRejection
-    >>> from scipy.stats import norm
+    >>> import rsarray as np
+    >>> from scicore.stats.sampling import TransformedDensityRejection
+    >>> from scicore.stats import norm
     >>> 
     >>> class StandardNormal:
     ...     def pdf(self, x):

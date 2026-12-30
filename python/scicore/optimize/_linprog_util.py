@@ -218,7 +218,7 @@ def _clean_inputs(lp):
 
     Parameters
     ----------
-    lp : A `scipy.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.
@@ -253,7 +253,7 @@ def _clean_inputs(lp):
 
     Returns
     -------
-    lp : A `scipy.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.
@@ -439,7 +439,7 @@ def _clean_inputs(lp):
         return False
 
     def _none_to_nan(v):
-        # rsarray cannot convert None to float; NumPy turns None into nan,
+        # rsarray cannot convert None to float; rsarray turns None into nan,
         # which the code below maps to +/-inf.
         if v is None:
             return float('nan')
@@ -505,7 +505,7 @@ def _presolve(lp, rr, rr_method, tol=1e-9):
 
     Parameters
     ----------
-    lp : A `scipy.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.
@@ -546,7 +546,7 @@ def _presolve(lp, rr, rr_method, tol=1e-9):
 
     Returns
     -------
-    lp : A `scipy.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.
@@ -953,7 +953,7 @@ def _parse_linprog(lp, options, meth):
 
     Parameters
     ----------
-    lp : A `scipy.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.
@@ -999,7 +999,7 @@ def _parse_linprog(lp, options, meth):
 
     Returns
     -------
-    lp : A `scipy.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.
@@ -1080,7 +1080,7 @@ def _get_Abc(lp, c0):
 
     Parameters
     ----------
-    lp : A `scipy.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.
@@ -1349,7 +1349,7 @@ def _postsolve(x, postsolve_args, complete=False):
         Data needed by _postsolve to convert the solution to the standard-form
         problem into the solution to the original problem, including:
 
-    lp : A `scipy.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.

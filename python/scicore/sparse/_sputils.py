@@ -22,7 +22,7 @@ supported_dtypes = [np.bool_, np.byte, np.ubyte, np.short, np.ushort, np.intc,
 
 # Canonical names of the supported dtypes. rsarray's ``dtype.type`` returns a
 # builtin scalar type (``float``/``int``/``complex``) rather than the rsarray
-# scalar wrapper, so validating by ``dtype.type`` identity (as upstream NumPy
+# scalar wrapper, so validating by ``dtype.type`` identity (as upstream rsarray
 # does) always fails here. Comparing by canonical dtype name is robust.
 _supported_dtype_names = set()
 for _t in supported_dtypes:
@@ -107,9 +107,9 @@ def downcast_intp_index(arr):
 
 def to_native(A):
     """
-    Ensure that the data type of the NumPy array `A` has native byte order.
+    Ensure that the data type of the rsarray array `A` has native byte order.
 
-    `A` must be a NumPy array.  If the data type of `A` does not have native
+    `A` must be a rsarray array.  If the data type of `A` does not have native
     byte order, a copy of `A` with a native byte order is returned. Otherwise
     `A` is returned.
     """
@@ -148,7 +148,7 @@ def getdtype(dtype, a=None, default=None):
     # `dtype.type` returns a builtin rather than the rsarray scalar type.
     if newdtype.name not in _supported_dtype_names:
         supported_dtypes_fmt = ", ".join(t.__name__ for t in supported_dtypes)
-        raise ValueError(f"scipy.sparse does not support dtype {newdtype}. "
+        raise ValueError(f"scicore.sparse does not support dtype {newdtype}. "
                          f"The only supported types are: {supported_dtypes_fmt}.")
     return newdtype
 
@@ -186,7 +186,7 @@ def safely_cast_index_arrays(A, idx_dtype=np.int32, msg=""):
         The array for which index arrays should be downcast.
     idx_dtype : dtype
         Desired dtype. Should be an integer dtype (default: ``np.int32``).
-        Most of scipy.sparse uses either int64 or int32.
+        Most of scicore.sparse uses either int64 or int32.
     msg : str, optional
         A string to be added to the end of the ValueError message
         if the array shape is too big to fit in `idx_dtype`.
@@ -429,7 +429,7 @@ def validateaxis(axis, *, ndim=2) -> tuple[int, ...] | None:
 
     if not isinstance(axis, tuple):
         # If not a tuple, check that the provided axis is actually
-        # an integer and raise a TypeError similar to NumPy's
+        # an integer and raise a TypeError similar to rsarray's
         if not np.issubdtype(np.dtype(type(axis)), np.integer):
             raise TypeError(f'axis must be an integer/tuple of ints, not {type(axis)}')
         axis = (axis,)
@@ -522,7 +522,7 @@ def check_shape(args, current_shape=None, *, allow_nd=(2,)) -> tuple[int, ...]:
 def broadcast_shapes(*shapes):
     """Check if shapes can be broadcast and return resulting shape
 
-    This is similar to the NumPy ``broadcast_shapes`` function but
+    This is similar to the rsarray ``broadcast_shapes`` function but
     does not check memory consequences of the resulting dense matrix.
 
     Parameters
@@ -560,22 +560,22 @@ def is_pydata_spmatrix(m) -> bool:
     return base_cls is not None and isinstance(m, base_cls)
 
 
-def convert_pydata_sparse_to_scipy(
+def convert_pydata_sparse_to_scicore(
     arg: Any,
     target_format: None | Literal["csc", "csr"] = None,
     accept_fv: Any = None,
 ) -> "sp.spmatrix | Any":
     """
-    Convert a pydata/sparse array to scipy sparse matrix,
+    Convert a pydata/sparse array to scicore sparse matrix,
     pass through anything else.
     """
     if is_pydata_spmatrix(arg):
         # The `accept_fv` keyword is new in PyData Sparse 0.15.4 (May 2024),
         # remove the `except` once the minimum supported version is >=0.15.4
         try:
-            arg = arg.to_scipy_sparse(accept_fv=accept_fv)
+            arg = arg.to_scicore_sparse(accept_fv=accept_fv)
         except TypeError:
-            arg = arg.to_scipy_sparse()
+            arg = arg.to_scicore_sparse()
         if target_format is not None:
             arg = arg.asformat(target_format)
         elif arg.format not in ("csc", "csr"):
@@ -584,14 +584,14 @@ def convert_pydata_sparse_to_scipy(
 
 
 ###############################################################################
-# Wrappers for NumPy types that are deprecated
+# Wrappers for rsarray types that are deprecated
 
-# Numpy versions of these functions raise deprecation warnings, the
+# Rsarray versions of these functions raise deprecation warnings, the
 # ones below do not.
 
 def matrix(*args, **kwargs):
     # rsarray has no `np.matrix` subclass; plain 2-D arrays are sufficient
-    # for all callers (matrix semantics are deprecated in NumPy anyway).
+    # for all callers (matrix semantics are deprecated in rsarray anyway).
     return np.array(*args, **kwargs)
 
 

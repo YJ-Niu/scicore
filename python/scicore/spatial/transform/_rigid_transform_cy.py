@@ -1,6 +1,6 @@
 """Stub replacement for the deleted Cython ``_rigid_transform_cy`` extension.
 
-Provides rigid transform implementations used by ``scipy.spatial.transform``.
+Provides rigid transform implementations used by ``scicore.spatial.transform``.
 This is a stub: real transform math should be ported to Rust under
 ``rust/src/``.
 """

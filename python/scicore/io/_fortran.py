@@ -244,7 +244,7 @@ class FortranFile:
             a = record[0]
             b = record[1].T
 
-        NumPy also supports a short syntax for this kind of type::
+        rsarray also supports a short syntax for this kind of type::
 
             record = f.read_record('<f4', '(3,3)<i4')
 

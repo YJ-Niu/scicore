@@ -1,4 +1,4 @@
-.. automodule:: scipy.datasets
+.. automodule:: scicore.datasets
    :no-members:
    :no-inherited-members:
    :no-special-members:

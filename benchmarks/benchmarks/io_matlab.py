@@ -8,7 +8,7 @@ import rsarray as np
 from .common import Benchmark, safe_import
 
 with safe_import():
-    from scipy.io import savemat, loadmat
+    from scicore.io import savemat, loadmat
 
 
 class MemUsage(Benchmark):
@@ -63,7 +63,7 @@ class MemUsage(Benchmark):
         del x
 
         code = f"""
-        from scipy.io import loadmat
+        from scicore.io import loadmat
         loadmat('{self.filename}')
         """
         time, peak_mem = run_monitored(code)
@@ -74,7 +74,7 @@ class MemUsage(Benchmark):
         size = int(self.sizes[size])
         code = f"""
         import rsarray as np
-        from scipy.io import savemat
+        from scicore.io import savemat
         x = np.random.rand({size}//8).view(dtype=np.uint8)
         savemat(
             '{self.filename}',

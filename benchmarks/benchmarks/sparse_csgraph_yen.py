@@ -1,11 +1,11 @@
-"""benchmarks for the scipy.sparse.csgraph module"""
+"""benchmarks for the scicore.sparse.csgraph module"""
 import rsarray as np
-import scipy.sparse
+import scicore.sparse
 
 from .common import Benchmark, safe_import
 
 with safe_import():
-    from scipy.sparse.csgraph import yen
+    from scicore.sparse.csgraph import yen
 
 
 class Yen(Benchmark):
@@ -17,7 +17,7 @@ class Yen(Benchmark):
 
     def setup(self, n, K):
         # make a random connectivity matrix
-        data = scipy.sparse.rand(
+        data = scicore.sparse.rand(
             n, n, density=0.4, format='lil', random_state=42, dtype=np.bool_
         )
         data.setdiag(np.zeros(n, dtype=np.bool_))

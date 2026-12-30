@@ -3,6 +3,6 @@
 minimize(method='dogleg')
 ----------------------------------------
 
-.. scipy-optimize:function:: scipy.optimize.minimize
-   :impl: scipy.optimize._trustregion_dogleg._minimize_dogleg
+.. scicore-optimize:function:: scicore.optimize.minimize
+   :impl: scicore.optimize._trustregion_dogleg._minimize_dogleg
    :method: dogleg

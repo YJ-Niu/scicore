@@ -1,9 +1,9 @@
 """
 =========================================================
-Multidimensional image processing (:mod:`scipy.ndimage`)
+Multidimensional image processing (:mod:`scicore.ndimage`)
 =========================================================
 
-.. currentmodule:: scipy.ndimage
+.. currentmodule:: scicore.ndimage
 
 This package contains various functions for multidimensional image
 processing.

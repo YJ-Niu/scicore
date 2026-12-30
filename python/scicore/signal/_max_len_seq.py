@@ -122,7 +122,7 @@ def max_len_seq(nbits, state=None, length=None, taps=None):
         length = int(length)
         if length < 0:
             raise ValueError('length must be greater than or equal to 0')
-    # We use int8 instead of bool here because NumPy arrays of bools
+    # We use int8 instead of bool here because rsarray arrays of bools
     # don't seem to work nicely with Cython
     if state is None:
         state = np.ones(nbits, dtype=np.int8, order='c')

@@ -19,7 +19,7 @@ from rsarray.testing import (
 
 import scicore
 
-blas_config = scipy.show_config(mode='dicts')['Build Dependencies']['blas']
+blas_config = scicore.show_config(mode='dicts')['Build Dependencies']['blas']
 if blas_config['cython blas ilp64']:
     pytestmark = [pytest.skip(allow_module_level=True,
                              reason="LP64 _fblas wasn't built")]

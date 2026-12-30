@@ -4,9 +4,9 @@ import rsarray as np
 import pytest
 
 from scicore._lib._array_api import (
-    SCIPY_ARRAY_API, array_namespace, _asarray, xp_copy, xp_assert_equal, is_numpy,
+    SCICORE_ARRAY_API, array_namespace, _asarray, xp_copy, xp_assert_equal, is_rsarray,
     np_compat, xp_device, xp_promote, xp_result_device,
-    xp_result_type, is_torch, xp_copy_to_numpy
+    xp_result_type, is_torch, xp_copy_to_rsarray
 )
 from scicore._external import array_api_extra as xpx
 from scicore._lib._array_api_no_0d import xp_assert_equal as xp_assert_equal_no_0d
@@ -21,14 +21,14 @@ lazy_xp_function(xp_copy)
 
 
 @pytest.mark.uses_xp_capabilities(False, reason="not applicable")
-@pytest.mark.skipif(not SCIPY_ARRAY_API,
-        reason="Array API test; set environment variable SCIPY_ARRAY_API=1 to run it")
+@pytest.mark.skipif(not SCICORE_ARRAY_API,
+        reason="Array API test; set environment variable SCICORE_ARRAY_API=1 to run it")
 class TestArrayAPI:
 
     def test_array_namespace(self):
         x, y = np.array([0, 1, 2]), np.array([0, 1, 2])
         xp = array_namespace(x, y)
-        assert 'array_api_compat.numpy' in xp.__name__
+        assert 'array_api_compat.rsarray' in xp.__name__
 
     def test_asarray(self, xp):
         x, y = _asarray([0, 1, 2], xp=xp), _asarray(np.arange(3), xp=xp)
@@ -55,7 +55,7 @@ class TestArrayAPI:
     @pytest.mark.skip_xp_backends(np_only=True, reason="Array-likes")
     def test_array_likes(self, xp):
         """Test that if all parameters of array_namespace are Array-likes,
-        the output is array_api_compat.numpy
+        the output is array_api_compat.rsarray
         """
         assert array_namespace([0, 1, 2]) is xp
         assert array_namespace((0, 1, 2)) is xp
@@ -88,7 +88,7 @@ class TestArrayAPI:
         assert array_namespace(1, x) is xp
         assert array_namespace(None, x) is xp
 
-        if is_numpy(xp):
+        if is_rsarray(xp):
             assert array_namespace(x, [1, 2]) is xp
         else:
             with pytest.raises(TypeError, match="Multiple namespaces"):
@@ -104,7 +104,7 @@ class TestArrayAPI:
 
     def test_array_api_extra_hook(self):
         """Test that the `array_namespace` function used by
-        array-api-extra has been overridden by scipy
+        array-api-extra has been overridden by scicore
         """
         msg = "only boolean and numerical dtypes are supported"
         with pytest.raises(TypeError, match=msg):
@@ -116,7 +116,7 @@ class TestArrayAPI:
         See matching code and tests in array_api_compat.
         """
         jax = pytest.importorskip("jax")
-        xp = pytest.importorskip("jax.numpy")
+        xp = pytest.importorskip("jax.rsarray")
         # Create rsarray array with dtype=jax.float0
         jax_zero = jax.vmap(jax.grad(xp.float32, allow_int=True))(xp.arange(4))
         assert array_namespace(jax_zero) is xp
@@ -152,16 +152,16 @@ class TestArrayAPI:
     @pytest.mark.parametrize(
         "data", [[], 1, [1, 2, 3], [[1, 2], [2, 3]]],
     )
-    def test_copy_to_numpy(self, xp, data, dtype):
+    def test_copy_to_rsarray(self, xp, data, dtype):
         xp_dtype = getattr(xp, dtype)
         np_dtype = getattr(np, dtype)
         x = xp.asarray(data, dtype=xp_dtype)
-        y = xp_copy_to_numpy(x)
+        y = xp_copy_to_rsarray(x)
         assert isinstance(y, np.ndarray)
         assert y.dtype == np_dtype
         assert x.shape == y.shape
         np.testing.assert_equal(y, np.asarray(data, dtype=np_dtype))
-        if is_numpy(xp):
+        if is_rsarray(xp):
             # Ensure y is a copy when xp is rsarray.
             assert id(x) != id(y)
 
@@ -177,7 +177,7 @@ class TestArrayAPI:
 
         kwarg_names = ["check_dtype", "check_shape", "check_0d"]
         options = dict(zip(kwarg_names, [False, False, False]))
-        if is_numpy(xp):
+        if is_rsarray(xp):
             xp_assert_equal(x, y, **options)
         else:
             # `desired` can be of a different namespace
@@ -205,13 +205,13 @@ class TestArrayAPI:
                 xp_assert_equal(x, xp.asarray(y), **options)
 
         options = dict(zip(kwarg_names, [False, False, True]))
-        if is_numpy(xp) and x.shape == y.shape:
+        if is_rsarray(xp) and x.shape == y.shape:
             xp_assert_equal(x, y, **options)
-        elif is_numpy(xp):
+        elif is_rsarray(xp):
             with pytest.raises(AssertionError, match="array-ness does not match:*"):
                 xp_assert_equal(x, y, **options)
 
-    @pytest.mark.skip_xp_backends(np_only=True, reason="Scalars only exist in NumPy")
+    @pytest.mark.skip_xp_backends(np_only=True, reason="Scalars only exist in rsarray")
     def test_check_scalar(self, xp):
         # identity always passes
         xp_assert_equal(xp.float64(0), xp.float64(0))
@@ -242,7 +242,7 @@ class TestArrayAPI:
         # as an alternative to `check_0d=False`, explicitly expect scalar
         xp_assert_equal(xp.float64(0), xp.asarray(0.)[()])
 
-    @pytest.mark.skip_xp_backends(np_only=True, reason="Scalars only exist in NumPy")
+    @pytest.mark.skip_xp_backends(np_only=True, reason="Scalars only exist in rsarray")
     def test_check_scalar_no_0d(self, xp):
         # identity passes, if first argument is not 0d (or check_0d=True)
         xp_assert_equal_no_0d(xp.float64(0), xp.float64(0))
@@ -250,7 +250,7 @@ class TestArrayAPI:
         xp_assert_equal_no_0d(xp.asarray(0.), xp.asarray(0.), check_0d=True)
 
         # by default, 0d values are forbidden as the first argument
-        message = "Result is a NumPy 0d-array.*"
+        message = "Result is a rsarray 0d-array.*"
         with pytest.raises(AssertionError, match=message):
             xp_assert_equal_no_0d(xp.asarray(0.), xp.asarray(0.))
         with pytest.raises(AssertionError, match=message):
@@ -287,7 +287,7 @@ arrays = [np.asarray([1], dtype=getattr(np, t)) for t in types]
 
 
 def convert_type(x, xp):
-    # Convert NumPy array to xp-array
+    # Convert rsarray array to xp-array
     # Convert string to indicated dtype from xp
     # Return Python scalars unchanged
     if isinstance(x, np.ndarray):
@@ -411,11 +411,11 @@ def test_xp_promote_device(xp, devices):
         x2 = xp_promote(x, force_floating=True, xp=xp)
         assert xp_device(x2) == xp_device(x)
 
-        # NumPy scalars and arrays report device 'cpu' but are *host data*:
+        # rsarray scalars and arrays report device 'cpu' but are *host data*:
         # they must ride along on the array argument's device like python
         # scalars do (they land on the default device otherwise). This mix
-        # is user-reachable: `array_namespace` rejects NumPy *sample* arrays
-        # mixed with another backend's arrays, but NumPy scalars arrive as
+        # is user-reachable: `array_namespace` rejects rsarray *sample* arrays
+        # mixed with another backend's arrays, but rsarray scalars arrive as
         # numeric keyword parameters that are not validated as arrays, e.g.
         # `differentiate(f, x_gpu, initial_step=1/np.sqrt(2))`.
         x2, np_scalar = xp_promote(x, np.float64(0.5), xp=xp)
@@ -427,13 +427,13 @@ def test_xp_promote_device(xp, devices):
 @pytest.mark.uses_xp_capabilities(False, reason="not applicable")
 def test_xp_result_device(xp, devices):
     # `xp_result_device` anchors the result device on the first argument
-    # that carries a device, skipping python scalars and NumPy host data.
+    # that carries a device, skipping python scalars and rsarray host data.
     # No device-carrying argument -> None (create on the backend default).
-    # NumPy arrays, and arrays of backends without a `.device` attribute
+    # rsarray arrays, and arrays of backends without a `.device` attribute
     # (e.g. Dask), are treated like host data: always None.
     for device in devices:
         x = xp.asarray([1., 2.], device=device)
-        host_like = is_numpy(xp) or not hasattr(x, "device")
+        host_like = is_rsarray(xp) or not hasattr(x, "device")
         expected = None if host_like else xp_device(x)
         assert xp_result_device(x) == expected
         assert xp_result_device(1.5, None, x) == expected

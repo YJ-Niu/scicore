@@ -3,6 +3,6 @@
 minimize(method='TNC')
 ----------------------------------------
 
-.. scipy-optimize:function:: scipy.optimize.minimize
-   :impl: scipy.optimize._tnc._minimize_tnc
+.. scicore-optimize:function:: scicore.optimize.minimize
+   :impl: scicore.optimize._tnc._minimize_tnc
    :method: TNC

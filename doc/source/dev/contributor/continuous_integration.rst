@@ -5,7 +5,7 @@ Continuous Integration
 ======================
 
 Continuous integration (CI) is part of our development process and ensures that
-every piece of code or documentation which is contributed to SciPy is working
+every piece of code or documentation which is contributed to SciCore is working
 and does not have unforeseen effects.
 
 .. note:: Before submitting or updating your PR, please ensure that you tested
@@ -36,7 +36,7 @@ GitHub Actions
 * ``Windows Tests``: test suite runs for Windows
 * ``Linux Tests``: test suite runs for Linux
 * ``macOS Tests``: test suite runs for macOS (``x86_64``)
-* ``Wheels builder``: builds wheels for SciPy releases as well as *nightly* builds.
+* ``Wheels builder``: builds wheels for SciCore releases as well as *nightly* builds.
 * ``Check the rendered docs here!``: live preview of the documentation
 * ``prerelease_deps_coverage_64bit_blas``: use pre-released version of the
   dependencies and check coverage
@@ -45,14 +45,14 @@ GitHub Actions
 * ``Array API``: test Array API support
 
 The test suite runs on GitHub Actions and other platforms cover a range of
-test/environment conditions: Python and NumPy versions
+test/environment conditions: Python and rsarray versions
 (lowest-supported to nightly builds), 32-bit vs. 64-bit, different compilers,
 and more - for details, see the ``.yml`` configuration files.
 
 CircleCI
 --------
 * ``build_docs``: build the documentation
-* ``build_scipy``
+* ``build_scicore``
 * ``run_benchmarks``: verify how the changes impact performance
 * ``refguide_check``: doctests from examples and benchmarks
 
@@ -131,10 +131,10 @@ locally.
 Wheel builds
 ============
 
-Wheels for SciPy releases and
-`*nightly* <https://anaconda.org/scientific-python-nightly-wheels/scipy>`_ builds are built
+Wheels for SciCore releases and
+`*nightly* <https://anaconda.org/scientific-python-nightly-wheels/scicore>`_ builds are built
 using cibuildwheel in a
-`Github Action <https://github.com/scipy/scipy/blob/main/.github/workflows/wheels.yml>`_.
+`Github Action <https://github.com/scicore/scicore/blob/main/.github/workflows/wheels.yml>`_.
 The Action runs:
 
 * when the commit message contains the text ``[wheel build]``
@@ -142,14 +142,14 @@ The Action runs:
 * when it is started manually.
 * when there is a push to the repository with a GitHub reference starting with ``refs/tags/v`` (and not ending with ``dev0``)
 
-The action does not run on forks of the main SciPy repository. The wheels that
+The action does not run on forks of the main SciCore repository. The wheels that
 are created are available as artifacts associated with a successful run of the
 Action. When the Action runs on a schedule, or is manually started, the wheels
 are uploaded to the
-`*scientific-python-nightly-wheels* <https://anaconda.org/scientific-python-nightly-wheels/scipy>`_
+`*scientific-python-nightly-wheels* <https://anaconda.org/scientific-python-nightly-wheels/scicore>`_
 repository.
 
-It is not advised to use cibuildwheel to build scipy wheels on your own system
+It is not advised to use cibuildwheel to build scicore wheels on your own system
 as it will automatically install various
 dependencies. Instead, one could use an isolated Docker container to build
 Linux wheels.

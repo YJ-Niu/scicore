@@ -26,7 +26,7 @@ from scicore.special._testutils import FuncData
 
 # The npz files are generated, and hence may live in the build dir. We can only
 # access them through `importlib.resources`, not an explicit path from `__file__`
-_datadir = importlib.resources.files('scipy.special.tests.data')
+_datadir = importlib.resources.files('scicore.special.tests.data')
 
 _boost_npz = _datadir.joinpath('boost.npz')
 with importlib.resources.as_file(_boost_npz) as f:
@@ -490,7 +490,7 @@ BOOST_TESTS = [
         data(owens_t, 'owens_t_large_data_ipp-owens_t_large_data',
              (0, 1), 2, rtol=8e-12),
 
-        # -- test data exists in boost but is not used in scipy --
+        # -- test data exists in boost but is not used in scicore --
 
         # ibeta_derivative_data_ipp/ibeta_derivative_data.txt
         # ibeta_derivative_int_data_ipp/ibeta_derivative_int_data.txt

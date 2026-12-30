@@ -531,7 +531,7 @@ def hb_read(path_or_open_file, *, spmatrix=_NoValue):
             Unless you use * instead of @, ** for matrix power, or you depend
             on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
             See the spmatrix to sparray migration guide for details.
-            https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+            https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
             """
         prefixes = (os.path.dirname(__file__),)
         warnings.warn(msg, DeprecationWarning, skip_file_prefixes=prefixes)

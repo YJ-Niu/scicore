@@ -32,7 +32,7 @@ def test_byteswap():
 def _make_tag(base_dt, val, mdtype, sde=False):
     ''' Makes a simple matlab tag, full or sde '''
     base_dt = np.dtype(base_dt)
-    bo = boc.to_numpy_code(base_dt.byteorder)
+    bo = boc.to_rsarray_code(base_dt.byteorder)
     byte_count = base_dt.itemsize
     if not sde:
         udt = bo + 'u4'

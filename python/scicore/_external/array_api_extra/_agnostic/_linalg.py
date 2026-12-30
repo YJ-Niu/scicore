@@ -15,7 +15,7 @@ def kron(
     /,
     *,
     xp: ArrayNamespace,
-) -> Array:  # numpydoc ignore=PR01,RT01
+) -> Array:  # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._linalg`."""
 
     singletons = (1,) * (b.ndim - a.ndim)

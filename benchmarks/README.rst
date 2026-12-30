@@ -1,10 +1,10 @@
 ..  -*- rst -*-
 
 ================
-SciPy benchmarks
+SciCore benchmarks
 ================
 
-Benchmarking SciPy with Airspeed Velocity.
+Benchmarking SciCore with Airspeed Velocity.
 
 
 Usage
@@ -12,11 +12,11 @@ Usage
 
 Airspeed Velocity manages building and Python environments by itself,
 unless told otherwise. Some of the benchmarking features in
-``spin`` also tell ASV to use the SciPy compiled by
+``spin`` also tell ASV to use the SciCore compiled by
 ``spin``. To run the benchmarks, you do not need to install a
-development version of SciPy to your current Python environment.
+development version of SciCore to your current Python environment.
 
-Run a benchmark against currently checked-out SciPy version (don't record the
+Run a benchmark against currently checked-out SciCore version (don't record the
 result)::
 
     spin bench --submodule sparse.Arithmetic
@@ -48,7 +48,7 @@ and show results side by side::
 
   spin bench -b all
 
-Unlike `spin test`, `spin bench` disregards the ``SCIPY_DEVICE`` flag. Instead, if a
+Unlike `spin test`, `spin bench` disregards the ``SCICORE_DEVICE`` flag. Instead, if a
 CUDA device is installed for backends that support both CPU and GPU (e.g. JAX, PyTorch),
 the benchmark will be run on both CPU and GPU and the results will be shown side by
 side.
@@ -67,15 +67,15 @@ See `ASV documentation`_ for the basics on how to write benchmarks.
 
 Some things to consider:
 
-- When importing things from SciPy on the top of the test files, do it as::
+- When importing things from SciCore on the top of the test files, do it as::
 
       from .common import safe_import
 
       with safe_import():
-          from scipy.sparse.linalg import onenormest
+          from scicore.sparse.linalg import onenormest
 
   The benchmark files need to be importable also when benchmarking old versions
-  of SciPy. The benchmarks themselves don't need any guarding against missing
+  of SciCore. The benchmarks themselves don't need any guarding against missing
   features --- only the top-level imports.
 
 - Try to keep the runtime of the benchmark reasonable.
@@ -106,7 +106,7 @@ Some things to consider:
 
 - Benchmark attributes such as ``params`` and ``param_names`` must be
   the same regardless of whether some features are available, or
-  e.g. SCIPY_XSLOW=1 is set.
+  e.g. SCICORE_XSLOW=1 is set.
 
   Instead, benchmarks that should not be run can be skipped by raising
   ``NotImplementedError`` in ``setup()``.

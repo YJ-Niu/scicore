@@ -50,8 +50,8 @@ _mathieu_cem_doc = (
     ----------
     .. [1] 'Mathieu function'. *Wikipedia*.
            https://en.wikipedia.org/wiki/Mathieu_function
-    .. [2] Stuart Brorson, A New Implementation of the Mathieu Functions for SciPy.
-           https://github.com/brorson/ScipyMathieuPaper
+    .. [2] Stuart Brorson, A New Implementation of the Mathieu Functions for SciCore.
+           https://github.com/brorson/ScicoreMathieuPaper
 
     Examples
     --------
@@ -82,7 +82,7 @@ mathieu_cem = _with_cache_optimization(
     docstring=_mathieu_cem_doc,
     ufunc=_mathieu_cem,
     cache_arg_indices=[0, 1],
-    module="scipy.special._mathieu",
+    module="scicore.special._mathieu",
 )
 
 
@@ -133,8 +133,8 @@ _mathieu_sem_doc = (
     ----------
     .. [1] 'Mathieu function'. *Wikipedia*.
            https://en.wikipedia.org/wiki/Mathieu_function
-    .. [2] Stuart Brorson, A New Implementation of the Mathieu Functions for SciPy.
-           https://github.com/brorson/ScipyMathieuPaper
+    .. [2] Stuart Brorson, A New Implementation of the Mathieu Functions for SciCore.
+           https://github.com/brorson/ScicoreMathieuPaper
 
     Examples
     --------
@@ -164,5 +164,5 @@ mathieu_sem = _with_cache_optimization(
     docstring=_mathieu_sem_doc,
     ufunc=_mathieu_sem,
     cache_arg_indices=[0, 1],
-    module="scipy.special._mathieu",
+    module="scicore.special._mathieu",
 )

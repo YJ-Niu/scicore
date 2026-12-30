@@ -6,7 +6,7 @@ import rsarray as np
 from .common import Benchmark, safe_import
 
 with safe_import():
-    import scipy.linalg
+    import scicore.linalg
 
 
 class Sqrtm(Benchmark):
@@ -26,4 +26,4 @@ class Sqrtm(Benchmark):
         self.A = A
 
     def time_sqrtm(self, dtype, n):
-        scipy.linalg.sqrtm(self.A)
+        scicore.linalg.sqrtm(self.A)

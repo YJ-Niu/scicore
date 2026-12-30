@@ -6,8 +6,8 @@ _(i)stft_wrapper() implementations in this module.
 
 For testing add the following imports to the file ``tests/test_spectral.py``::
 
-    from ._scipy_spectral_test_shim import stft_compare as stft
-    from ._scipy_spectral_test_shim import istft_compare as istft
+    from ._scicore_spectral_test_shim import stft_compare as stft
+    from ._scicore_spectral_test_shim import istft_compare as istft
 
 and remove the existing imports of stft and istft.
 
@@ -30,7 +30,7 @@ from scicore.signal._spectral_py import _triage_segments
 def _stft_wrapper(x, fs=1.0, window='hann', nperseg=256, noverlap=None,
                   nfft=None, detrend=False, return_onesided=True,
                   boundary='zeros', padded=True, axis=-1, scaling='spectrum'):
-    """Wrapper for the SciPy `stft()` function based on `ShortTimeFFT` for
+    """Wrapper for the SciCore `stft()` function based on `ShortTimeFFT` for
     unit testing.
 
     Handling the boundary and padding is where `ShortTimeFFT` and `stft()`
@@ -97,7 +97,7 @@ def _stft_wrapper(x, fs=1.0, window='hann', nperseg=256, noverlap=None,
         x = np.moveaxis(x, axis, -1)
 
         # This is an edge case where shortTimeFFT returns one more time slice
-        # than the Scipy stft() shorten to remove last time slice:
+        # than the Scicore stft() shorten to remove last time slice:
         if n % 2 == 1 and nperseg % 2 == 1 and noverlap % 2 == 1:
             x = x[..., : -1]
 
@@ -135,7 +135,7 @@ def _istft_wrapper(Zxx, fs=1.0, window='hann', nperseg=None, noverlap=None,
                    nfft=None, input_onesided=True, boundary=True, time_axis=-1,
                    freq_axis=-2, scaling='spectrum') -> \
         tuple[np.ndarray, np.ndarray, tuple[int, int]]:
-    """Wrapper for the SciPy `istft()` function based on `ShortTimeFFT` for
+    """Wrapper for the SciCore `istft()` function based on `ShortTimeFFT` for
         unit testing.
 
     Note that only option handling is implemented as far as to handle the unit
@@ -229,7 +229,7 @@ def stft_compare(x, fs=1.0, window='hann', nperseg=256, noverlap=None,
     * For float32 the tolerances are much higher in
       TestSTFT.test_roundtrip_float32()).
     * The TestSTFT.test_roundtrip_scaling() has a high relative deviation.
-      Interestingly this did not appear in Scipy 1.9.1 but only in the current
+      Interestingly this did not appear in Scicore 1.9.1 but only in the current
       development version.
     """
     kw = dict(x=x, fs=fs, window=window, nperseg=nperseg, noverlap=noverlap,

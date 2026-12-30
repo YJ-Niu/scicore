@@ -13,9 +13,9 @@ if TYPE_CHECKING:
     from typing_extensions import TypeIs
 
 import dask.array as da
-import numpy as np
-from numpy import bool_ as bool
-from numpy import (
+import rsarray as np
+from rsarray import bool_ as bool
+from rsarray import (
     can_cast,
     complex64,
     complex128,
@@ -140,7 +140,7 @@ finfo = get_xp(np)(_aliases.finfo)
 iinfo = get_xp(np)(_aliases.iinfo)
 
 
-# asarray also adds the copy keyword, which is not present in numpy 1.0.
+# asarray also adds the copy keyword, which is not present in rsarray 1.0.
 def asarray(
     obj: Array | complex | NestedSequence[complex] | SupportsBufferProtocol,
     /,

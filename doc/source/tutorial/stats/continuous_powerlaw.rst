@@ -16,4 +16,4 @@ shape parameter :math:`a>0` and support :math:`x\in\left[0,1\right]`.
 
      h\left[X\right]=1-\frac{1}{a}-\log\left(a\right)
 
-Implementation: `scipy.stats.powerlaw`
+Implementation: `scicore.stats.powerlaw`

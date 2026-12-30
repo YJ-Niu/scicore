@@ -30,10 +30,10 @@ from scicore.signal._upfirdn import _upfirdn_modes
 from scicore._lib import _testutils
 import scicore._external.array_api_extra as xpx
 from scicore._lib._array_api import (
-    xp_assert_close, xp_assert_equal, is_numpy, is_torch, is_jax, is_cupy,
+    xp_assert_close, xp_assert_equal, is_rsarray, is_torch, is_jax, is_cupy,
     assert_array_almost_equal, assert_almost_equal,
     xp_copy, xp_size, array_namespace, make_xp_test_case,
-    make_xp_pytest_param, SCIPY_DEVICE, xp_copy_to_numpy, xp_device
+    make_xp_pytest_param, SCICORE_DEVICE, xp_copy_to_rsarray, xp_device
 )
 
 skip_xp_backends = pytest.mark.skip_xp_backends
@@ -50,24 +50,24 @@ except ImportError:
 @make_xp_test_case(convolve)
 class TestConvolve:
 
-    @skip_xp_backends("jax.numpy",
-        reason="jax returns floats; scipy returns ints; cf gh-6076")
+    @skip_xp_backends("jax.rsarray",
+        reason="jax returns floats; scicore returns ints; cf gh-6076")
     def test_basic(self, xp):
         a = xp.asarray([3, 4, 5, 6, 5, 4])
         b = xp.asarray([1, 2, 3])
         c = convolve(a, b)
         xp_assert_equal(c, xp.asarray([3, 10, 22, 28, 32, 32, 23, 12]))
 
-    @skip_xp_backends("jax.numpy",
-        reason="jax returns floats; scipy returns ints; cf gh-6076")
+    @skip_xp_backends("jax.rsarray",
+        reason="jax returns floats; scicore returns ints; cf gh-6076")
     def test_same(self, xp):
         a = xp.asarray([3, 4, 5])
         b = xp.asarray([1, 2, 3, 4])
         c = convolve(a, b, mode="same")
         xp_assert_equal(c, xp.asarray([10, 22, 34]))
 
-    @skip_xp_backends("jax.numpy",
-        reason="jax returns floats; scipy returns ints; cf gh-6076")
+    @skip_xp_backends("jax.rsarray",
+        reason="jax returns floats; scicore returns ints; cf gh-6076")
     def test_same_eq(self, xp):
         a = xp.asarray([3, 4, 5])
         b = xp.asarray([1, 2, 3])
@@ -80,7 +80,7 @@ class TestConvolve:
         z = convolve(x, y)
         xp_assert_equal(z, xp.asarray([2j, 2 + 6j, 5 + 8j, 5 + 5j]))
 
-    @xfail_xp_backends("jax.numpy", reason="wrong output dtype")
+    @xfail_xp_backends("jax.rsarray", reason="wrong output dtype")
     def test_zero_rank(self, xp):
         a = xp.asarray(1289)
         b = xp.asarray(4567)
@@ -94,7 +94,7 @@ class TestConvolve:
         c = convolve(a, b)
         assert c == a * b
 
-    @xfail_xp_backends("jax.numpy", reason="disagreement between methods")
+    @xfail_xp_backends("jax.rsarray", reason="disagreement between methods")
     def test_broadcastable(self, xp):
         a = xp.reshape(xp.arange(27), (3, 3, 3))
         b = xp.arange(3)
@@ -106,14 +106,14 @@ class TestConvolve:
             y = convolve(a, xp.reshape(b, tuple(b_shape)), method='fft')
             xp_assert_close(x, y, atol=1e-14)
 
-    @xfail_xp_backends("jax.numpy", reason="wrong output dtype")
+    @xfail_xp_backends("jax.rsarray", reason="wrong output dtype")
     def test_single_element(self, xp):
         a = xp.asarray([4967])
         b = xp.asarray([3920])
         c = convolve(a, b)
         xp_assert_equal(c, a * b)
 
-    @skip_xp_backends("jax.numpy",)
+    @skip_xp_backends("jax.rsarray",)
     @skip_xp_backends("cupy")
     def test_2d_arrays(self, xp):
         a = xp.asarray([[1, 2, 3], [3, 4, 5]])
@@ -172,7 +172,7 @@ class TestConvolve:
         assert_raises(ValueError, convolve, a, b, mode='full', method='bacon')
         assert_raises(ValueError, convolve, a, b, mode='same', method='bacon')
 
-    @skip_xp_backends("jax.numpy", reason="dtypes do not match")
+    @skip_xp_backends("jax.rsarray", reason="dtypes do not match")
     def test_valid_mode2(self, xp):
         # See gh-5897
         a = xp.asarray([1, 2, 3, 6, 5, 3])
@@ -195,7 +195,7 @@ class TestConvolve:
         out = convolve(b, a, 'valid')
         xp_assert_equal(out, expected)
 
-    @skip_xp_backends("jax.numpy", reason="dtypes do not match")
+    @skip_xp_backends("jax.rsarray", reason="dtypes do not match")
     def test_same_mode(self, xp):
         a = xp.asarray([1, 2, 3, 3, 1, 2])
         b = xp.asarray([1, 4, 3, 4, 5, 6, 7, 4, 3, 2, 1, 1, 3])
@@ -261,7 +261,7 @@ class TestConvolve:
 
             xp_assert_close(results['fft'], results['direct'], **kwargs)
 
-    @skip_xp_backends("jax.numpy", reason="dtypes do not match")
+    @skip_xp_backends("jax.rsarray", reason="dtypes do not match")
     def test_convolve_method_large_input(self, xp):
         # This is really a test that convolving two large integers goes to the
         # direct method even if they're in the fft method.
@@ -293,7 +293,7 @@ class TestConvolve:
 @make_xp_test_case(convolve2d)
 class TestConvolve2d:
 
-    @skip_xp_backends("jax.numpy", reason="dtypes do not match")
+    @skip_xp_backends("jax.rsarray", reason="dtypes do not match")
     def test_2d_arrays(self, xp):
         a = xp.asarray([[1, 2, 3], [3, 4, 5]])
         b = xp.asarray([[2, 3, 4], [4, 5, 6]])
@@ -303,7 +303,7 @@ class TestConvolve2d:
         e = convolve2d(a, b)
         xp_assert_equal(e, d)
 
-    @skip_xp_backends("jax.numpy", reason="dtypes do not match")
+    @skip_xp_backends("jax.rsarray", reason="dtypes do not match")
     def test_valid_mode(self, xp):
         e = xp.asarray([[2, 3, 4, 5, 6, 7, 8], [4, 5, 6, 7, 8, 9, 10]])
         f = xp.asarray([[1, 2, 3], [3, 4, 5]])
@@ -329,7 +329,7 @@ class TestConvolve2d:
         g = convolve2d(f, e, 'valid')
         xp_assert_equal(g, h)
 
-    @skip_xp_backends("jax.numpy", reason="jax only allows fillvalue=0")
+    @skip_xp_backends("jax.rsarray", reason="jax only allows fillvalue=0")
     def test_fillvalue(self, xp):
         a = xp.asarray([[1, 2, 3], [3, 4, 5]])
         b = xp.asarray([[2, 3, 4], [4, 5, 6]])
@@ -356,7 +356,7 @@ class TestConvolve2d:
         assert_raises(ValueError, convolve2d, [[1]], [[1, 2]],
                       fillvalue=[])
 
-    @skip_xp_backends("jax.numpy", reason="jax only supports boundary='fill'")
+    @skip_xp_backends("jax.rsarray", reason="jax only supports boundary='fill'")
     def test_wrap_boundary(self, xp):
         a = xp.asarray([[1, 2, 3], [3, 4, 5]])
         b = xp.asarray([[2, 3, 4], [4, 5, 6]])
@@ -366,7 +366,7 @@ class TestConvolve2d:
                    [80, 80, 74, 80, 80]])
         xp_assert_equal(c, d)
 
-    @skip_xp_backends("jax.numpy", reason="jax only supports boundary='fill'")
+    @skip_xp_backends("jax.rsarray", reason="jax only supports boundary='fill'")
     def test_sym_boundary(self, xp):
         a = xp.asarray([[1, 2, 3], [3, 4, 5]])
         b = xp.asarray([[2, 3, 4], [4, 5, 6]])
@@ -376,7 +376,7 @@ class TestConvolve2d:
                    [82, 78, 92, 110, 114]])
         xp_assert_equal(c, d)
 
-    @skip_xp_backends("jax.numpy", reason="jax only supports boundary='fill'")
+    @skip_xp_backends("jax.rsarray", reason="jax only supports boundary='fill'")
     @pytest.mark.parametrize('func', [convolve2d, correlate2d])
     @pytest.mark.parametrize('boundary, expected',
                              [('symm', [[37.0, 42.0, 44.0, 45.0]]),
@@ -394,7 +394,7 @@ class TestConvolve2d:
         # and correlate2d.
         xp_assert_equal(result, xp.asarray(expected))
 
-    @skip_xp_backends("jax.numpy", reason="jax only supports boundary='fill'")
+    @skip_xp_backends("jax.rsarray", reason="jax only supports boundary='fill'")
     def test_boundary_extension_same(self, xp):
         # Regression test for gh-12686.
         # Use ndimage.convolve with appropriate arguments to create the
@@ -405,7 +405,7 @@ class TestConvolve2d:
         c = convolve2d(a, b, mode='same', boundary='wrap')
         xp_assert_equal(c, ndi.convolve(a, b, mode='wrap', origin=(-1, -1)))
 
-    @skip_xp_backends("jax.numpy", reason="jax only supports boundary='fill'")
+    @skip_xp_backends("jax.rsarray", reason="jax only supports boundary='fill'")
     def test_boundary_extension_full(self, xp):
         # Regression test for gh-12686.
         # Use ndimage.convolve with appropriate arguments to create the
@@ -432,8 +432,8 @@ class TestConvolve2d:
         assert_raises(ValueError, convolve2d, *(a, b), **{'mode': 'valid'})
         assert_raises(ValueError, convolve2d, *(b, a), **{'mode': 'valid'})
 
-    @skip_xp_backends("jax.numpy",
-        reason="jax returns floats; scipy returns ints; cf gh-6076")
+    @skip_xp_backends("jax.rsarray",
+        reason="jax returns floats; scicore returns ints; cf gh-6076")
     def test_same_mode(self, xp):
         e = xp.asarray([[1, 2, 3], [3, 4, 5]])
         f = xp.asarray([[2, 3, 4, 5, 6, 7, 8], [4, 5, 6, 7, 8, 9, 10]])
@@ -442,8 +442,8 @@ class TestConvolve2d:
                    [80, 98, 116]])
         xp_assert_equal(g, h)
 
-    @skip_xp_backends("jax.numpy",
-        reason="jax returns floats; scipy returns ints; cf gh-6076")
+    @skip_xp_backends("jax.rsarray",
+        reason="jax returns floats; scicore returns ints; cf gh-6076")
     def test_valid_mode2(self, xp):
         # See gh-5897
         e = xp.asarray([[1, 2, 3], [3, 4, 5]])
@@ -474,8 +474,8 @@ class TestConvolve2d:
         # Compare np.convolve, signal.convolve, signal.convolve2d
         a = xp.arange(5)
         b = xp.asarray([3.2, 1.4, 3])
-        a_np = xp_copy_to_numpy(a)
-        b_np = xp_copy_to_numpy(b)
+        a_np = xp_copy_to_rsarray(a)
+        b_np = xp_copy_to_rsarray(b)
 
         for mode in ['full', 'valid', 'same']:
             xp_assert_close(
@@ -799,7 +799,7 @@ class TestFFTConvolve:
         out = fftconvolve(b, a, 'valid', axes=axes)
         xp_assert_close(out, expected, atol=1.5e-6)
 
-    @skip_xp_backends("jax.numpy", reason="mapped axes must have same shape")
+    @skip_xp_backends("jax.rsarray", reason="mapped axes must have same shape")
     def test_valid_mode_ignore_nonaxes(self, xp):
         # See gh-5897
         a = xp.asarray([3, 2, 1])
@@ -814,7 +814,7 @@ class TestFFTConvolve:
         xp_assert_close(out, expected, atol=1.5e-6)
 
     @xfail_xp_backends("cupy", reason="dtypes do not match")
-    @xfail_xp_backends("jax.numpy", reason="assorted error messages")
+    @xfail_xp_backends("jax.rsarray", reason="assorted error messages")
     @pytest.mark.parametrize("a,b", [([], []), ([5, 6], []), ([], [7])])
     def test_empty(self, a, b, xp):
         # Regression test for #1745: crashes with 0-length input.
@@ -823,7 +823,7 @@ class TestFFTConvolve:
             xp.asarray([]),
         )
 
-    @skip_xp_backends("jax.numpy", reason="jnp.pad: pad_width with nd=0")
+    @skip_xp_backends("jax.rsarray", reason="jnp.pad: pad_width with nd=0")
     def test_zero_rank(self, xp):
         a = xp.asarray(4967)
         b = xp.asarray(3920)
@@ -1274,7 +1274,7 @@ class TestMedFilt:
         with assert_raises((ValueError, TypeError)):
             signal.medfilt(None)
 
-    @skip_xp_backends(np_only=True, reason="strides are only writeable in NumPy")
+    @skip_xp_backends(np_only=True, reason="strides are only writeable in rsarray")
     @make_xp_test_case(signal.medfilt)
     def test_odd_strides(self, xp):
         # Avoid a regression with possible contiguous
@@ -1868,7 +1868,7 @@ class _TestLinearFilter:
                      else self.dtype)
             return xp.asarray(arr, dtype=dtype)
 
-    @skip_xp_backends('cupy', reason='XXX https://github.com/scipy/scipy/issues/23539')
+    @skip_xp_backends('cupy', reason='XXX https://github.com/scicore/scicore/issues/23539')
     def test_invalid_params(self, xp):
         """Verify all exceptions are raised. """
         b, a, x = xp.asarray([1]), xp.asarray([2]), xp.asarray([3, 4])
@@ -1972,7 +1972,7 @@ class _TestLinearFilter:
         x = self.generate((4, 3, 2), xp)
         b = self.convert_dtype([1, -1], xp)
         a = self.convert_dtype([0.5, 0.5], xp)
-        a_np, b_np, x_np = map(xp_copy_to_numpy, (a, b, x))
+        a_np, b_np, x_np = map(xp_copy_to_rsarray, (a, b, x))
         for axis in range(x.ndim):
             y = lfilter(b, a, x, axis)
             y_r = np.apply_along_axis(lambda w: lfilter(b_np, a_np, w), axis, x_np)
@@ -1990,13 +1990,13 @@ class _TestLinearFilter:
             zi = self.convert_dtype(xp.ones(zi_shape), xp)
             zi1 = self.convert_dtype([1], xp)
             y, zf = lfilter(b, a, x, axis, zi)
-            b_np, a_np, zi1_np = map(xp_copy_to_numpy, (b, a, zi1))
+            b_np, a_np, zi1_np = map(xp_copy_to_rsarray, (b, a, zi1))
             def lf0(w):
                 return lfilter(b_np, a_np, w, zi=zi1_np)[0]
             def lf1(w):
                 return lfilter(b_np, a_np, w, zi=zi1_np)[1]
-            y_r = np.apply_along_axis(lf0, axis, xp_copy_to_numpy(x))
-            zf_r = np.apply_along_axis(lf1, axis, xp_copy_to_numpy(x))
+            y_r = np.apply_along_axis(lf0, axis, xp_copy_to_rsarray(x))
+            zf_r = np.apply_along_axis(lf1, axis, xp_copy_to_rsarray(x))
             assert_array_almost_equal(y, xp.asarray(y_r))
             assert_array_almost_equal(zf, xp.asarray(zf_r))
 
@@ -2005,7 +2005,7 @@ class _TestLinearFilter:
         b = self.convert_dtype([1, 0, -1], xp)
         a = self.convert_dtype([1], xp)
 
-        a_np, b_np, x_np = map(xp_copy_to_numpy, (a, b, x))
+        a_np, b_np, x_np = map(xp_copy_to_rsarray, (a, b, x))
         for axis in range(x.ndim):
             y = lfilter(b, a, x, axis)
             y_r = np.apply_along_axis(lambda w: lfilter(b_np, a_np, w), axis, x_np)
@@ -2017,15 +2017,15 @@ class _TestLinearFilter:
         b = self.convert_dtype([1, 0, -1], xp)
         a = self.convert_dtype([1], xp)
 
-        x_np, b_np, a_np = map(xp_copy_to_numpy, (x, b, a))
+        x_np, b_np, a_np = map(xp_copy_to_rsarray, (x, b, a))
         for axis in range(x.ndim):
             zi_shape = list(x.shape)
             zi_shape[axis] = 2
             zi = self.convert_dtype(xp.ones(zi_shape), xp)
             zi1 = self.convert_dtype([1, 1], xp)
-            zi1_np = xp_copy_to_numpy(zi1)
+            zi1_np = xp_copy_to_rsarray(zi1)
             y, zf = lfilter(b, a, x, axis, zi)
-            b_np, a_np, zi1_np = map(xp_copy_to_numpy, (b, a, zi1))
+            b_np, a_np, zi1_np = map(xp_copy_to_rsarray, (b, a, zi1))
             def lf0(w):
                 return lfilter(b_np, a_np, w, zi=zi1_np)[0]
             def lf1(w):
@@ -2248,7 +2248,7 @@ class _TestLinearFilter:
     @skip_xp_backends(
         'array_api_strict', reason='int64 and float64 cannot be promoted together'
     )
-    @skip_xp_backends('jax.numpy', reason='jax dtype defaults differ')
+    @skip_xp_backends('jax.rsarray', reason='jax dtype defaults differ')
     @make_xp_test_case(lfiltic)
     def test_lfiltic_bad_zi(self, xp):
         # Regression test for #3699: bad initial conditions
@@ -2395,7 +2395,7 @@ def test_lfilter_empty_input(xp):
                                 "float32", "float64",
                                ])
 
-@xfail_xp_backends("jax.numpy", reason="fails all around")
+@xfail_xp_backends("jax.rsarray", reason="fails all around")
 @make_xp_test_case(correlate)
 class TestCorrelateReal:
     def _setup_rank1(self, dt, xp):
@@ -2574,8 +2574,8 @@ class TestCorrelate:
         assert_raises(ValueError, correlate, [3], 2)
 
     @skip_xp_backends(cpu_only=True, exceptions=['cupy'])
-    @skip_xp_backends("jax.numpy", reason="dtype differs")
-    def test_numpy_fastpath(self, xp):
+    @skip_xp_backends("jax.rsarray", reason="dtype differs")
+    def test_rsarray_fastpath(self, xp):
         a = xp.asarray([1, 2, 3])
         b = xp.asarray([4, 5])
         xp_assert_close(correlate(a, b, mode='same'), xp.asarray([5, 14, 23]))
@@ -2636,7 +2636,7 @@ class TestCorrelateComplex:
     # for longdouble than for double (see gh-9520).
 
     def decimal(self, dt, xp):
-        if is_numpy(xp) and dt == np.clongdouble:
+        if is_rsarray(xp) and dt == np.clongdouble:
             dt = np.cdouble
 
         # emulate np.finfo(dt).precision for complex64 and complex128
@@ -2704,7 +2704,7 @@ class TestCorrelateComplex:
 
     @skip_xp_backends("cupy", reason="notimplementederror")
     def test_rank3(self, dt_name, xp):
-        if is_jax(xp) and SCIPY_DEVICE != "cpu":
+        if is_jax(xp) and SCICORE_DEVICE != "cpu":
             pytest.xfail(reason="error tolerances exceeded with JAX on gpu")
         a = np.random.randn(10, 8, 6).astype(dt_name)
         a += 1j * np.random.randn(10, 8, 6).astype(dt_name)
@@ -2983,7 +2983,7 @@ class TestSOSFiltFilt(_TestFiltFilt):
             b, a = zpk2tf(*zpk)
             sos = zpk2sos(*zpk)
 
-            # copy: NumPy filtfilt output has negative strides, which torch
+            # copy: rsarray filtfilt output has negative strides, which torch
             # cannot convert (pytorch/pytorch#59786)
             y = filtfilt(b, a, x_np).copy()
             b, a, sos, y = map(xp.asarray, (b, a, sos, y))
@@ -2996,8 +2996,8 @@ def filtfilt_gust_opt(b, a, x):
     An alternative implementation of filtfilt with Gustafsson edges.
 
     This function computes the same result as
-    `scipy.signal._signaltools._filtfilt_gust`, but only 1-d arrays
-    are accepted.  The problem is solved using `fmin` from `scipy.optimize`.
+    `scicore.signal._signaltools._filtfilt_gust`, but only 1-d arrays
+    are accepted.  The problem is solved using `fmin` from `scicore.optimize`.
     `_filtfilt_gust` is significantly faster than this implementation.
     """
     def filtfilt_gust_opt_func(ics, b, a, x):
@@ -3163,25 +3163,25 @@ class TestDecimate:
         d1 = signal.decimate(z, 2, axis=1, zero_phase=False)
         assert d1.shape == (30, 15)
 
-    @skip_xp_backends(np_only=True, reason="test code is NumPy specific")
+    @skip_xp_backends(np_only=True, reason="test code is rsarray specific")
     def test_phaseshift_FIR(self, xp):
         with warnings.catch_warnings():
             warnings.filterwarnings(
                 "ignore", "Badly conditioned filter", BadCoefficients)
             self._test_phaseshift(method='fir', zero_phase=False)
 
-    @skip_xp_backends(np_only=True, reason="test code is NumPy specific")
+    @skip_xp_backends(np_only=True, reason="test code is rsarray specific")
     def test_zero_phase_FIR(self, xp):
         with warnings.catch_warnings():
             warnings.filterwarnings(
                 "ignore", "Badly conditioned filter", BadCoefficients)
             self._test_phaseshift(method='fir', zero_phase=True)
 
-    @skip_xp_backends(np_only=True, reason="test code is NumPy specific")
+    @skip_xp_backends(np_only=True, reason="test code is rsarray specific")
     def test_phaseshift_IIR(self, xp):
         self._test_phaseshift(method='iir', zero_phase=False)
 
-    @skip_xp_backends(np_only=True, reason="test code is NumPy specific")
+    @skip_xp_backends(np_only=True, reason="test code is rsarray specific")
     def test_zero_phase_IIR(self, xp):
         self._test_phaseshift(method='iir', zero_phase=True)
 
@@ -3840,7 +3840,7 @@ class TestPartialFractionExpansion:
         distance = xp.hypot(abs(p[:, None] - p_true),
                             abs(r[:, None] - r_true))
 
-        rows, cols = linear_sum_assignment(xp_copy_to_numpy(distance))
+        rows, cols = linear_sum_assignment(xp_copy_to_rsarray(distance))
         assert_almost_equal(p[rows], p_true[cols], decimal=decimal)
         assert_almost_equal(r[rows], r_true[cols], decimal=decimal)
 
@@ -3871,7 +3871,7 @@ class TestPartialFractionExpansion:
 
     @make_xp_test_case(residue)
     def test_residue_general(self, xp):
-        # Test are taken from issue #4464, note that poles in scipy are
+        # Test are taken from issue #4464, note that poles in scicore are
         # in increasing by absolute value order, opposite to MATLAB.
         r, p, k = residue(xp.asarray([5, 3, -2, 7]), xp.asarray([-4, 0, 8, 3]))
         assert_almost_equal(r, xp.asarray([1.3320, -0.6653, -1.4167]), decimal=4)
@@ -4394,7 +4394,7 @@ class TestVectorstrength:
 
 # XXX: restore testing on CuPy, where possible. Multiple issues in this test:
 #  1. _zi functions deliberately incompatible in cupy
-#     (https://github.com/scipy/scipy/pull/21713#issuecomment-2417494443)
+#     (https://github.com/scicore/scicore/pull/21713#issuecomment-2417494443)
 #  2. a CuPy issue to be fixed in 14.0 only
 #      (https://github.com/cupy/cupy/pull/8677)
 #  3. an issue with CuPy's __array__ not rsarray-2.0 compatible
@@ -4688,7 +4688,7 @@ class TestDetrend:
         detrended_exact = xp.asarray([0, 0, 0])
         assert_array_almost_equal(detrended, detrended_exact)
 
-    @skip_xp_backends("jax.numpy", reason="overwrite_data not implemented")
+    @skip_xp_backends("jax.rsarray", reason="overwrite_data not implemented")
     def test_copy(self, xp):
         x = xp.asarray([1, 1.2, 1.5, 1.6, 2.4])
         copy_array = detrend(x, overwrite_data=False)
@@ -4720,7 +4720,7 @@ class TestDetrend:
 
     @pytest.mark.parametrize('bp', [np.array([0, 2]), [0, 2]])
     def test_detrend_array_bp(self, bp, xp):
-        # regression test for https://github.com/scipy/scipy/issues/18675
+        # regression test for https://github.com/scicore/scicore/issues/18675
         rng = np.random.RandomState(12345)
         x = rng.rand(10)
         x = xp.asarray(x, dtype=xpx.default_dtype(xp))
@@ -4729,16 +4729,16 @@ class TestDetrend:
             # for JAX.
             bp = xp.asarray(bp)
         else:
-            if not (is_numpy(xp) or is_jax(xp)):
+            if not (is_rsarray(xp) or is_jax(xp)):
                 pytest.skip("list bp is currently rsarray and jax only")
 
         res = detrend(x, bp=bp)
-        res_scipy_191 = xp.asarray([-4.44089210e-16, -2.22044605e-16,
+        res_scicore_191 = xp.asarray([-4.44089210e-16, -2.22044605e-16,
             -1.11128506e-01, -1.69470553e-01,  1.14710683e-01,  6.35468419e-02,
             3.53533144e-01, -3.67877935e-02, -2.00417675e-02, -1.94362049e-01])
 
         atol = 3e-7 if xpx.default_dtype(xp) == xp.float32 else 1e-14
-        xp_assert_close(res, res_scipy_191, atol=atol)
+        xp_assert_close(res, res_scicore_191, atol=atol)
 
 
 @make_xp_test_case(unique_roots)

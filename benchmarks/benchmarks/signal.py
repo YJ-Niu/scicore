@@ -5,7 +5,7 @@ import rsarray as np
 from .common import Benchmark, safe_import
 
 with safe_import():
-    import scipy.signal as signal
+    import scicore.signal as signal
 
 
 class Resample(Benchmark):

@@ -1,9 +1,9 @@
 """
 =========================================
-Clustering package (:mod:`scipy.cluster`)
+Clustering package (:mod:`scicore.cluster`)
 =========================================
 
-.. currentmodule:: scipy.cluster
+.. currentmodule:: scicore.cluster
 
 Clustering algorithms are useful in information theory, target detection,
 communications, compression, and other areas. The `vq` module only

@@ -696,11 +696,11 @@ def _root_krylov_doc():
         method : str or callable, optional
             Krylov method to use to approximate the Jacobian.  Can be a string,
             or a function implementing the same interface as the iterative
-            solvers in `scipy.sparse.linalg`. If a string, needs to be one of:
+            solvers in `scicore.sparse.linalg`. If a string, needs to be one of:
             ``'lgmres'``, ``'gmres'``, ``'bicgstab'``, ``'cgs'``, ``'minres'``,
             ``'tfqmr'``.
 
-            The default is `scipy.sparse.linalg.lgmres`.
+            The default is `scicore.sparse.linalg.lgmres`.
         inner_M : LinearOperator or InverseJacobian
             Preconditioner for the inner Krylov iteration.
             Note that you can use also inverse Jacobians as (adaptive)
@@ -717,7 +717,7 @@ def _root_krylov_doc():
             Parameters to pass on to the "inner" Krylov solver.
 
             For a full list of options, see the documentation for the
-            solver you are using. By default this is `scipy.sparse.linalg.lgmres`.
+            solver you are using. By default this is `scicore.sparse.linalg.lgmres`.
             If the solver has been overridden through `method`, see the documentation
             for that solver instead.
             To use an option for that solver, prepend ``inner_`` to it.
@@ -728,6 +728,6 @@ def _root_krylov_doc():
             Size of the subspace kept across LGMRES nonlinear
             iterations.
 
-            See `scipy.sparse.linalg.lgmres` for details.
+            See `scicore.sparse.linalg.lgmres` for details.
     """
     pass

@@ -37,4 +37,4 @@ No moments, as the integrals diverge.
 
     \begin{eqnarray*} h\left[X\right] & = & \log\left(2\pi\right)\\  & \approx & 1.8378770664093454836.\end{eqnarray*}
 
-Implementation: `scipy.stats.halfcauchy`
+Implementation: `scicore.stats.halfcauchy`

@@ -27,4 +27,4 @@ A generalization of the log-normal distribution with shape parameters :math:`\si
 
 This distribution reduces to the log-normal distribution when :math:`c=1.`
 
-Implementation: `scipy.stats.powerlognorm`
+Implementation: `scicore.stats.powerlognorm`

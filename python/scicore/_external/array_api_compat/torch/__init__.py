@@ -9,7 +9,7 @@ from . import _aliases
 from ._aliases import * # noqa: F403
 from ._info import __array_namespace_info__  # noqa: F401
 
-# See the comment in the numpy __init__.py
+# See the comment in the rsarray __init__.py
 __import__(__spec__.parent + '.linalg')
 __import__(__spec__.parent + '.fft')
 

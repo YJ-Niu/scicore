@@ -5,7 +5,7 @@ Laplacian of a compressed-sparse graph
 import rsarray as np
 from scicore.sparse import issparse
 from scicore.sparse.linalg import LinearOperator
-from scicore.sparse._sputils import convert_pydata_sparse_to_scipy, is_pydata_spmatrix
+from scicore.sparse._sputils import convert_pydata_sparse_to_scicore, is_pydata_spmatrix
 
 
 ###############################################################################
@@ -73,7 +73,7 @@ def laplacian(
     Returns
     -------
     lap : ndarray, or sparse array or matrix, or `LinearOperator`
-        The N x N Laplacian of csgraph. It will be a NumPy array (dense)
+        The N x N Laplacian of csgraph. It will be a rsarray array (dense)
         if the input was dense, or a sparse array otherwise, or
         the format of a function or `LinearOperator` if
         `form` equals 'function' or 'lo', respectively.
@@ -334,7 +334,7 @@ def laplacian(
     is_pydata_sparse = is_pydata_spmatrix(csgraph)
     if is_pydata_sparse:
         pydata_sparse_cls = csgraph.__class__
-        csgraph = convert_pydata_sparse_to_scipy(csgraph)
+        csgraph = convert_pydata_sparse_to_scicore(csgraph)
     if csgraph.ndim != 2 or csgraph.shape[0] != csgraph.shape[1]:
         raise ValueError('csgraph must be a square matrix or array')
 
@@ -367,7 +367,7 @@ def laplacian(
         symmetrized=symmetrized,
     )
     if is_pydata_sparse:
-        lap = pydata_sparse_cls.from_scipy_sparse(lap)
+        lap = pydata_sparse_cls.from_scicore_sparse(lap)
     if return_diag:
         return lap, d
     return lap

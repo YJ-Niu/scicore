@@ -1,16 +1,16 @@
 """
 =====================================================
-Optimization and root finding (:mod:`scipy.optimize`)
+Optimization and root finding (:mod:`scicore.optimize`)
 =====================================================
 
-.. currentmodule:: scipy.optimize
+.. currentmodule:: scicore.optimize
 
 .. toctree::
    :hidden:
 
    optimize.cython_optimize
 
-SciPy ``optimize`` provides functions for minimizing (or maximizing)
+SciCore ``optimize`` provides functions for minimizing (or maximizing)
 objective functions, possibly subject to constraints. It includes
 solvers for nonlinear problems (with support for both local and global
 optimization algorithms), linear programming, constrained
@@ -210,7 +210,7 @@ functions defined on (a subset of) the complex plane.
 
 .. seealso::
 
-   `scipy.optimize.cython_optimize` -- Typed Cython versions of root finding functions
+   `scicore.optimize.cython_optimize` -- Typed Cython versions of root finding functions
 
 Fixed point finding:
 

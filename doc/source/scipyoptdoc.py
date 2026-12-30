@@ -1,14 +1,14 @@
 """
 ===========
-scipyoptdoc
+scicoreoptdoc
 ===========
 
-Proper docstrings for scipy.optimize.minimize et al.
+Proper docstrings for scicore.optimize.minimize et al.
 
 Usage::
 
-    .. scipy-optimize:function:: scipy.optimize.minimize
-       :impl: scipy.optimize._optimize._minimize_nelder_mead
+    .. scicore-optimize:function:: scicore.optimize.minimize
+       :impl: scicore.optimize._optimize._minimize_nelder_mead
        :method: Nelder-Mead
 
 Produces output similar to autodoc, except
@@ -29,14 +29,14 @@ import pydoc
 if sphinx.__version__ < '1.0.1':
     raise RuntimeError("Sphinx 1.0.1 or newer is required")
 
-from numpydoc.numpydoc import mangle_docstrings
+from rsarraydoc.rsarraydoc import mangle_docstrings
 from docutils.statemachine import StringList
 from sphinx.domains.python import PythonDomain
-from scipy._lib._util import getfullargspec_no_self
+from scicore._lib._util import getfullargspec_no_self
 
 
 def setup(app):
-    app.add_domain(ScipyOptimizeInterfaceDomain)
+    app.add_domain(ScicoreOptimizeInterfaceDomain)
     return {'parallel_read_safe': True}
 
 
@@ -54,8 +54,8 @@ def _import_object(name):
     return obj
 
 
-class ScipyOptimizeInterfaceDomain(PythonDomain):
-    name = 'scipy-optimize'
+class ScicoreOptimizeInterfaceDomain(PythonDomain):
+    name = 'scicore-optimize'
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)
@@ -127,10 +127,10 @@ def wrap_mangling_directive(base_directive):
             self.options['noindex'] = True
             self.arguments[0] = name + signature
             lines = textwrap.dedent(pydoc.getdoc(impl_obj)).splitlines()
-            # Change "Options" to "Other Parameters", run numpydoc, reset
+            # Change "Options" to "Other Parameters", run rsarraydoc, reset
             new_lines = []
             for line in lines:
-                # Remap Options to the "Other Parameters" numpydoc section
+                # Remap Options to the "Other Parameters" rsarraydoc section
                 # along with correct heading length
                 if line.strip() == 'Options':
                     line = "Other Parameters"

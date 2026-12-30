@@ -3,6 +3,6 @@
 root(method='broyden1')
 --------------------------------------
 
-.. scipy-optimize:function:: scipy.optimize.root
-   :impl: scipy.optimize._root._root_broyden1_doc
+.. scicore-optimize:function:: scicore.optimize.root
+   :impl: scicore.optimize._root._root_broyden1_doc
    :method: broyden1

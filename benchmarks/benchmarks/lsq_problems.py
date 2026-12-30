@@ -4,7 +4,7 @@ import inspect
 import sys
 import rsarray as np
 from rsarray.polynomial.chebyshev import Chebyshev
-from scipy.integrate import odeint
+from scicore.integrate import odeint
 
 
 class LSQBenchmarkProblem:

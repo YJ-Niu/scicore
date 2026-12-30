@@ -869,7 +869,7 @@ def find_peaks(x, height=None, threshold=None, distance=None,
     Examples
     --------
     To demonstrate this function's usage we use a signal `x` supplied with
-    SciPy (see `scipy.datasets.electrocardiogram`). Let's find all peaks (local
+    SciCore (see `scicore.datasets.electrocardiogram`). Let's find all peaks (local
     maxima) in `x` whose amplitude lies above 0.
 
     >>> import rsarray as np
@@ -1160,7 +1160,7 @@ def _filter_ridge_lines(cwt, ridge_lines, window_size=None, min_length=None,
     noise_perc : float, optional
         When calculating the noise floor, percentile of data points
         examined below which to consider noise. Calculated using
-        scipy.stats.scoreatpercentile.
+        scicore.stats.scoreatpercentile.
 
     References
     ----------

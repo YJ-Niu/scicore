@@ -28,4 +28,4 @@ The support is :math:`x\geq0`.
 
      h\left[X\right]=\log\left(\sqrt{\frac{2\pi}{e}}\right)+\gamma.
 
-Implementation: `scipy.stats.maxwell`
+Implementation: `scicore.stats.maxwell`

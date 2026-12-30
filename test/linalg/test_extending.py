@@ -13,7 +13,7 @@ import scicore.linalg.cython_blas as cython_blas
 
 @pytest.mark.parallel_threads_limit(4)  # 0.35 GiB per thread RAM usage
 @pytest.mark.fail_slow(120)
-# essential per https://github.com/scipy/scipy/pull/20487#discussion_r1567057247
+# essential per https://github.com/scicore/scicore/pull/20487#discussion_r1567057247
 @pytest.mark.skipif(IS_EDITABLE,
                     reason='Editable install cannot find .pxd headers.')
 @pytest.mark.skipif((platform.system() == 'Windows' and

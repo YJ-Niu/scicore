@@ -1,27 +1,27 @@
-"""Compatibility layer between :mod:`rsarray` and the NumPy surface SciPy uses.
+"""Compatibility layer between :mod:`rsarray` and the rsarray surface SciCore uses.
 
-The SciPy source tree has been ported from ``numpy`` to ``rsarray``.  rsarray
-1.2.4 covers the vast majority of the NumPy 2.x Python API, but not everything
-that SciPy relies on.  This module fills the remaining gaps and registers the
+The SciCore source tree has been ported from ``rsarray`` to ``rsarray``.  rsarray
+1.2.4 covers the vast majority of the rsarray 2.x Python API, but not everything
+that SciCore relies on.  This module fills the remaining gaps and registers the
 results on the :mod:`rsarray` package so that plain
 
     from rsarray.testing import assert_allclose
     import rsarray.testing as npt
 
-work exactly like they did with NumPy.
+work exactly like they did with rsarray.
 
 Gaps handled here
 -----------------
 * ``rsarray.testing`` -- not shipped by rsarray at all, yet imported by ~800
-  SciPy modules (``assert_allclose``, ``assert_equal``, ``assert_``, ...).
+  SciCore modules (``assert_allclose``, ``assert_equal``, ``assert_``, ...).
 * ``rsarray.ufunc`` / ``rsarray.fromfile`` / ``rsarray.memmap`` /
   ``rsarray.float128`` / ``rsarray.float96`` / ``rsarray.matrix_power``.
-* Arrays produced by NumPy-based C extensions are not instances of
+* Arrays produced by rsarray-based C extensions are not instances of
   ``rsarray.ndarray``; the ``asarray`` family below converts them instead of
   raising ``TypeError``.
 
-This module must be imported before any other SciPy module; ``scipy/__init__``
-and ``scipy/conftest.py`` both do so.
+This module must be imported before any other SciCore module; ``scicore/__init__``
+and ``scicore/conftest.py`` both do so.
 """
 
 import sys
@@ -38,7 +38,7 @@ __all__ = ['install']
 # helpers
 # ---------------------------------------------------------------------------
 
-# NumPy's `dtype.char` alphabet, see numpy.dtype.char
+# rsarray's `dtype.char` alphabet, see rsarray.dtype.char
 _TYPE_CHAR = {
     'bool': '?',
     'int8': 'b', 'uint8': 'B',
@@ -50,10 +50,10 @@ _TYPE_CHAR = {
     'complex64': 'F', 'complex128': 'D', 'complex256': 'G',
 }
 
-# Reverse of `_TYPE_CHAR`, for callers that pass a character to a NumPy API.
+# Reverse of `_TYPE_CHAR`, for callers that pass a character to a rsarray API.
 _TYPE_NAME = {char: name for name, char in _TYPE_CHAR.items()}
 
-# `a.flags[<key>]` lookup table, given NumPy's spelling.
+# `a.flags[<key>]` lookup table, given rsarray's spelling.
 _FLAG_ALIASES = {
     'C': lambda f: f.C_CONTIGUOUS,
     'C_CONTIGUOUS': lambda f: f.C_CONTIGUOUS,
@@ -80,7 +80,7 @@ _RS_ARRAY = rsarray.array
 
 
 def _is_foreign_array(obj):
-    """True for array-likes that rsarray refuses to adopt (e.g. NumPy arrays)."""
+    """True for array-likes that rsarray refuses to adopt (e.g. rsarray arrays)."""
     if isinstance(obj, rsarray.ndarray):
         return False
     return hasattr(obj, '__array_interface__') or hasattr(obj, 'tolist')
@@ -104,7 +104,7 @@ def _to_rs(x):
 
 
 def _as(x):
-    """``rsarray.asarray`` that also accepts foreign (NumPy) arrays."""
+    """``rsarray.asarray`` that also accepts foreign (rsarray) arrays."""
     return _to_rs(rsarray.asarray(_to_rs(x)))
 
 
@@ -156,9 +156,9 @@ def _nan_safe_isnan(x):
 
 
 def _broadcast_pair(actual, desired):
-    """按 NumPy 语义广播两组值；不可广播时返回 ``None``。
+    """按 rsarray 语义广播两组值；不可广播时返回 ``None``。
 
-    NumPy 的比较断言是先广播再逐元素比，因此
+    rsarray 的比较断言是先广播再逐元素比，因此
     ``assert_allclose(a[mask], 0.0)`` 这类“数组 vs 标量”的写法完全合法。
     """
     if actual.shape == desired.shape:
@@ -171,7 +171,7 @@ def _broadcast_pair(actual, desired):
 
 def assert_allclose(actual, desired, rtol=1e-07, atol=0,
                     equal_nan=True, err_msg='', verbose=True):
-    """Like :func:`numpy.testing.assert_allclose`."""
+    """Like :func:`rsarray.testing.assert_allclose`."""
     actual = _as(actual)
     desired = _as(desired)
     header = f"Not equal to tolerance rtol={rtol:g}, atol={atol:g}"
@@ -194,7 +194,7 @@ def assert_allclose(actual, desired, rtol=1e-07, atol=0,
 
 
 def assert_array_equal(actual, desired, err_msg='', verbose=True, strict=False):
-    """Like :func:`numpy.testing.assert_array_equal` (NaNs compare equal)."""
+    """Like :func:`rsarray.testing.assert_array_equal` (NaNs compare equal)."""
     actual = _as(actual)
     desired = _as(desired)
     header = "Arrays are not equal"
@@ -216,7 +216,7 @@ def assert_array_equal(actual, desired, err_msg='', verbose=True, strict=False):
 
 
 def assert_equal(actual, desired, err_msg='', verbose=True):
-    """Like :func:`numpy.testing.assert_equal`."""
+    """Like :func:`rsarray.testing.assert_equal`."""
     _assert_equal_rec(actual, desired, err_msg)
 
 
@@ -268,14 +268,14 @@ def _assert_equal_rec(actual, desired, err_msg, path=''):
 
 
 def assert_(val, msg=None):
-    """Like :func:`numpy.testing.assert_`."""
+    """Like :func:`rsarray.testing.assert_`."""
     if not val:
         raise AssertionError(msg or 'Condition is not true')
 
 
 def assert_array_almost_equal(actual, desired, decimal=6, err_msg='',
                               verbose=True):
-    """Like :func:`numpy.testing.assert_array_almost_equal`."""
+    """Like :func:`rsarray.testing.assert_array_almost_equal`."""
     actual = _as(actual)
     desired = _as(desired)
     header = f"Arrays are not almost equal to {decimal} decimals"
@@ -291,7 +291,7 @@ def assert_array_almost_equal(actual, desired, decimal=6, err_msg='',
 
 
 def assert_almost_equal(actual, desired, decimal=7, err_msg='', verbose=True):
-    """Like :func:`numpy.testing.assert_almost_equal`."""
+    """Like :func:`rsarray.testing.assert_almost_equal`."""
     header = f"Items are not almost equal to {decimal} decimals"
     try:
         a = float(actual)
@@ -308,7 +308,7 @@ def assert_almost_equal(actual, desired, decimal=7, err_msg='', verbose=True):
 
 
 def assert_array_less(x, y, err_msg='', verbose=True, strict=False):
-    """Like :func:`numpy.testing.assert_array_less`."""
+    """Like :func:`rsarray.testing.assert_array_less`."""
     x = _as(x)
     y = _as(y)
     header = "Arrays are not less-ordered"
@@ -323,7 +323,7 @@ def assert_array_less(x, y, err_msg='', verbose=True, strict=False):
 
 
 def assert_array_almost_equal_nulp(x, y, nulp=1):
-    """Like :func:`numpy.testing.assert_array_almost_equal_nulp`."""
+    """Like :func:`rsarray.testing.assert_array_almost_equal_nulp`."""
     x = _as(x)
     y = _as(y)
     if x.shape != y.shape:
@@ -341,7 +341,7 @@ def assert_array_almost_equal_nulp(x, y, nulp=1):
 
 
 def assert_array_max_ulp(a, b, maxulp=1, dtype=None):
-    """Like :func:`numpy.testing.assert_array_max_ulp`."""
+    """Like :func:`rsarray.testing.assert_array_max_ulp`."""
     a = _as(a if dtype is None else rsarray.asarray(a, dtype=dtype))
     b = _as(b if dtype is None else rsarray.asarray(b, dtype=dtype))
     if a.shape != b.shape:
@@ -359,7 +359,7 @@ def assert_array_max_ulp(a, b, maxulp=1, dtype=None):
 
 def assert_approx_equal(actual, desired, significant=7, err_msg='',
                         verbose=True):
-    """Like :func:`numpy.testing.assert_approx_equal`."""
+    """Like :func:`rsarray.testing.assert_approx_equal`."""
     actual = float(actual)
     desired = float(desired)
     if actual == desired:
@@ -374,7 +374,7 @@ def assert_approx_equal(actual, desired, significant=7, err_msg='',
 
 
 def assert_string_equal(actual, desired):
-    """Like :func:`numpy.testing.assert_string_equal`."""
+    """Like :func:`rsarray.testing.assert_string_equal`."""
     if not isinstance(actual, str):
         raise AssertionError(
             f"`actual` is not a string, but {type(actual).__name__}")
@@ -386,7 +386,7 @@ def assert_string_equal(actual, desired):
 
 
 def assert_no_warnings(func, *args, **kwargs):
-    """Like :func:`numpy.testing.assert_no_warnings`."""
+    """Like :func:`rsarray.testing.assert_no_warnings`."""
     with warnings.catch_warnings(record=True) as record:
         warnings.simplefilter('always')
         func(*args, **kwargs)
@@ -397,7 +397,7 @@ def assert_no_warnings(func, *args, **kwargs):
 
 
 def assert_raises(exception_class, callable_obj=None, *args, **kwargs):
-    """Like :func:`numpy.testing.assert_raises`."""
+    """Like :func:`rsarray.testing.assert_raises`."""
     if callable_obj is None:
         return _AssertRaisesContext(exception_class)
     try:
@@ -421,9 +421,9 @@ class _AssertRaisesContext:
 
 
 def assert_warns(warning_class, func=None, *args, **kwargs):
-    """Like :func:`numpy.testing.assert_warns`."""
+    """Like :func:`rsarray.testing.assert_warns`."""
     if func is None:
-        return warnings.catch_warnings(),  # placeholder, unused by SciPy
+        return warnings.catch_warnings(),  # placeholder, unused by SciCore
     with warnings.catch_warnings(record=True) as record:
         warnings.simplefilter('always')
         func(*args, **kwargs)
@@ -434,7 +434,7 @@ def assert_warns(warning_class, func=None, *args, **kwargs):
 
 def _make_testing_module():
     mod = types.ModuleType('rsarray.testing')
-    mod.__doc__ = "NumPy-compatible testing helpers, implemented on rsarray."
+    mod.__doc__ = "rsarray-compatible testing helpers, implemented on rsarray."
     names = [
         'assert_', 'assert_allclose', 'assert_almost_equal', 'assert_approx_equal',
         'assert_array_almost_equal', 'assert_array_almost_equal_nulp',
@@ -455,8 +455,8 @@ def _make_testing_module():
 # top-level attributes rsarray does not define
 # ---------------------------------------------------------------------------
 
-class ufunc:  # noqa: N801 - mirrors numpy.ufunc
-    """Placeholder mirroring :class:`numpy.ufunc`."""
+class ufunc:  # noqa: N801 - mirrors rsarray.ufunc
+    """Placeholder mirroring :class:`rsarray.ufunc`."""
 
     nin = 1
     nout = 1
@@ -468,11 +468,11 @@ class ufunc:  # noqa: N801 - mirrors numpy.ufunc
     def resolve_dtypes(self, dtypes=None, *args, **kwargs):
         """Find the dtypes that the ufunc would use for the given inputs."""
         raise NotImplementedError(
-            "rsarray does not expose a NumPy ufunc C-API object")
+            "rsarray does not expose a rsarray ufunc C-API object")
 
 
 def fromfile(file, dtype=float, count=-1, sep='', offset=0, *, like=None):
-    """Like :func:`numpy.fromfile`."""
+    """Like :func:`rsarray.fromfile`."""
     import io
     if isinstance(file, (str, bytes)) or hasattr(file, '__fspath__'):
         with open(file, 'rb') as fh:
@@ -493,7 +493,7 @@ def fromfile(file, dtype=float, count=-1, sep='', offset=0, *, like=None):
 
 
 def matrix_power(a, n):
-    """Like :func:`numpy.linalg.matrix_power`."""
+    """Like :func:`rsarray.linalg.matrix_power`."""
     return rsarray.linalg.matrix_power(a, n)
 
 
@@ -503,7 +503,7 @@ def matrix_power(a, n):
 
 def install():
     """Register the compatibility objects on the :mod:`rsarray` package."""
-    if getattr(rsarray, '_scipy_compat_installed', False):
+    if getattr(rsarray, '_scicore_compat_installed', False):
         return rsarray
 
     testing = _make_testing_module()
@@ -526,19 +526,19 @@ def install():
             setattr(rsarray, name, getattr(rsarray, 'clongdouble', None) or
                     rsarray.complex128)
 
-    # make `asarray`-family accept arrays produced by NumPy-based extensions
+    # make `asarray`-family accept arrays produced by rsarray-based extensions
     for name in ('asarray', 'asanyarray', 'ascontiguousarray',
                  'asfortranarray', 'asarray_chkfinite', 'atleast_1d',
                  'atleast_2d', 'atleast_3d', 'copyto', 'broadcast_to'):
         original = getattr(rsarray, name, None)
-        if original is None or getattr(original, '_scipy_compat', False):
+        if original is None or getattr(original, '_scicore_compat', False):
             continue
         setattr(rsarray, name, _make_adopting(original))
 
-    # Incomplete object APIs that SciPy leans on but rsarray never shipped.
+    # Incomplete object APIs that SciCore leans on but rsarray never shipped.
     _patch_dtype_and_flags()
 
-    # rsarray 1.2.4 bugs that SciPy hits everywhere
+    # rsarray 1.2.4 bugs that SciCore hits everywhere
     rsarray.allclose = _fixed_allclose()
     rsarray.where = _fixed_where(rsarray.where)
 
@@ -553,7 +553,7 @@ def install():
     rsarray.pad = _fixed_pad()
 
     # rsarray ships no lib.stride_tricks.sliding_window_view (no stride
-    # tricks at all); SciPy's spectral and ndimage helpers rely on it.
+    # tricks at all); SciCore's spectral and ndimage helpers rely on it.
     _stride = getattr(getattr(rsarray, 'lib', None), 'stride_tricks', None)
     if _stride is not None and not hasattr(_stride, 'sliding_window_view'):
         _stride.sliding_window_view = _sliding_window_view
@@ -569,7 +569,7 @@ def install():
             return hash((self.shape, flat))
         rsarray.ndarray.__hash__ = _ndarray_hash
 
-    rsarray._scipy_compat_installed = True
+    rsarray._scicore_compat_installed = True
     return rsarray
 
 
@@ -607,9 +607,9 @@ def _fixed_pad():
     """Replace rsarray's broken `pad` with a correct pure-Python version.
 
     rsarray's implementation misreads the `pad_width` tuples (it inserts
-    the tuples as values and silently drops 2-tuple entries).  SciPy's
+    the tuples as values and silently drops 2-tuple entries).  SciCore's
     signal code pads only the last axis, which this covers: leading pad
-    widths must be (0, 0).  Negative widths crop, as in NumPy.
+    widths must be (0, 0).  Negative widths crop, as in rsarray.
     """
     def pad(array, pad_width, mode='constant', **kwargs):
         a = rsarray.asarray(array)
@@ -737,11 +737,11 @@ def _patch_empty_bool_getitem():
 
 
 def _patch_dtype_and_flags():
-    """Teach `rsarray` the two attributes `scipy.linalg` cannot do without.
+    """Teach `rsarray` the two attributes `scicore.linalg` cannot do without.
 
-    * ``dtype.char`` - the ``?bBhHiIlLqQefdgFDGO`` type character NumPy exposes
-      and `scipy.linalg.blas.get_blas_funcs` uses for its cache key.
-    * ``flags.fortran`` - NumPy's alias of ``F_CONTIGUOUS``, used by the same
+    * ``dtype.char`` - the ``?bBhHiIlLqQefdgFDGO`` type character rsarray exposes
+      and `scicore.linalg.blas.get_blas_funcs` uses for its cache key.
+    * ``flags.fortran`` - rsarray's alias of ``F_CONTIGUOUS``, used by the same
       cache lookup.
     """
     sample = rsarray.asarray([0.0])
@@ -754,7 +754,7 @@ def _patch_dtype_and_flags():
     if not hasattr(flags_cls, 'fortran'):
         flags_cls.fortran = property(lambda self: self.F_CONTIGUOUS)
 
-    # NumPy's `a.flags` is dict-like; rsarray only exposes attributes.
+    # rsarray's `a.flags` is dict-like; rsarray only exposes attributes.
     if not hasattr(flags_cls, '__getitem__'):
         flags_cls.__getitem__ = lambda self, key: _FLAG_ALIASES[key.upper()](self)
 
@@ -763,7 +763,7 @@ def _patch_dtype_and_flags():
     # array -- a LAPACK pivot vector, say -- then gets floats it cannot index
     # with, so restore the integer here.
     array_cls = type(sample)
-    # `np.dtype(None)` means float64 in NumPy; rsarray raises instead.
+    # `np.dtype(None)` means float64 in rsarray; rsarray raises instead.
     original_dtype = rsarray.dtype
 
     def dtype(obj=None, *args, **kwargs):
@@ -774,8 +774,8 @@ def _patch_dtype_and_flags():
     dtype.__name__ = 'dtype'
     rsarray.dtype = dtype
 
-    # `np.finfo('d')` -- NumPy accepts a type character here, rsarray demands a
-    # real dtype object.  `scipy.linalg._matfuncs` uses this spelling for eps.
+    # `np.finfo('d')` -- rsarray accepts a type character here, rsarray demands a
+    # real dtype object.  `scicore.linalg._matfuncs` uses this spelling for eps.
     original_finfo = rsarray.finfo
 
     def finfo(dtype):
@@ -830,8 +830,8 @@ def _fixed_allclose():
         return bool(rsarray.all(close))
 
     allclose.__name__ = 'allclose'
-    allclose.__doc__ = "NumPy-compatible ``allclose`` (rsarray bug workaround)."
-    allclose._scipy_compat = True
+    allclose.__doc__ = "rsarray-compatible ``allclose`` (rsarray bug workaround)."
+    allclose._scicore_compat = True
     return allclose
 
 
@@ -855,8 +855,8 @@ def _fixed_where(original):
         return original(condition, x, y)
 
     where.__name__ = 'where'
-    where.__doc__ = "NumPy-compatible ``where`` (rsarray bug workaround)."
-    where._scipy_compat = True
+    where.__doc__ = "rsarray-compatible ``where`` (rsarray bug workaround)."
+    where._scicore_compat = True
     return where
 
 
@@ -869,7 +869,7 @@ def _make_adopting(original):
         # Convert dtype objects to rsarray-compatible form
         dt = kwargs.get('dtype')
         if dt is not None:
-            # Convert any dtype-like object (rsarray DType, numpy dtype, etc.)
+            # Convert any dtype-like object (rsarray DType, rsarray dtype, etc.)
             # to a plain string that rsarray understands.
             if hasattr(dt, 'name'):
                 dt = str(dt.name)
@@ -891,8 +891,8 @@ def _make_adopting(original):
 
     wrapper.__name__ = getattr(original, '__name__', 'wrapper')
     wrapper.__doc__ = getattr(original, '__doc__', None)
-    wrapper._scipy_compat = True
-    wrapper._scipy_compat_original = original
+    wrapper._scicore_compat = True
+    wrapper._scicore_compat_original = original
     return wrapper
 
 

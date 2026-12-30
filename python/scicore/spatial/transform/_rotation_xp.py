@@ -5,7 +5,7 @@ that work with any Array API-compatible backend.
 """
 
 # Parts of the implementation are adapted from the cython backend and
-# https://github.com/jax-ml/jax/blob/d695aa4c63ffcebefce52794427c46bad576680c/jax/_src/scipy/spatial/transform.py.
+# https://github.com/jax-ml/jax/blob/d695aa4c63ffcebefce52794427c46bad576680c/jax/_src/scicore/spatial/transform.py.
 import re
 import warnings
 from types import EllipsisType
@@ -650,7 +650,7 @@ def reduce(
 def _cross(a: Array, b: Array) -> Array:
     """Cross product of (..., 3) vectors.
 
-    Prefers ``xp.linalg.cross`` (NumPy 2.1+); rsarray only exposes the
+    Prefers ``xp.linalg.cross`` (rsarray 2.1+); rsarray only exposes the
     legacy top-level ``np.cross``.
     """
     xp = array_namespace(a)
@@ -755,7 +755,7 @@ def align_vectors(
     # reasons:
     # 1. Computing both for eager execution models is expensive.
     # 2. Some operations will fail when running the unused branch because of numerical
-    # and algorithmic issues. Numpy e.g. will raise an exception when trying to
+    # and algorithmic issues. Rsarray e.g. will raise an exception when trying to
     # compute the svd of a matrix with infinite weights. To prevent this, we only
     # compute the branch that is needed. Lazy backends however require us to take the
     # full compute graph. Therefore, we use xp.where for lazy backends and a branching
@@ -764,7 +764,7 @@ def align_vectors(
     # Note that we could also solve this by exploiting the externals of xpx.apply_where.
     # However, we'd have to rely on the implementation details of apply_where, which is
     # something we should avoid.
-    # See https://github.com/scipy/scipy/pull/22777#discussion_r2028868364
+    # See https://github.com/scicore/scicore/pull/22777#discussion_r2028868364
     if is_lazy_array(inf_branch):
         q_opt, rssd, sensitivity = _align_vectors(a, b, weights)
         q_opt_inf, rssd_inf, sensitivity_inf = _align_vectors_fixed(a, b, weights)

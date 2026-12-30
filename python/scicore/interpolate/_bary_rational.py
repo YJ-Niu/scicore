@@ -37,7 +37,7 @@ __all__ = ["AAA", "FloaterHormannInterpolator"]
 class _BarycentricRational:
     """Base class for barycentric representation of a rational function."""
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, x, y, axis=0, **kwargs):
@@ -158,7 +158,7 @@ class _BarycentricRational:
             E[1:, 0] = 1
             np.fill_diagonal(E[1:, 1:], self._support_points)
 
-            pol = scipy.linalg.eigvals(E, B)
+            pol = scicore.linalg.eigvals(E, B)
             self._poles = pol[np.isfinite(pol)]
         return self._poles
 
@@ -210,7 +210,7 @@ class _BarycentricRational:
             E[1:, 0] = 1
             np.fill_diagonal(E[1:, 1:], self._support_points)
 
-            zer = scipy.linalg.eigvals(E, B)
+            zer = scicore.linalg.eigvals(E, B)
             self._roots = zer[np.isfinite(zer)]
         return self._roots
 
@@ -503,7 +503,7 @@ class AAA(_BarycentricRational):
             if rows >= m + 1:
                 # The usual tall-skinny case
                 if not ill_conditioned:
-                    _, s, V = scipy.linalg.svd(
+                    _, s, V = scicore.linalg.svd(
                         A[mask, : m + 1], full_matrices=False, check_finite=False,
                     )
                     with np.errstate(invalid="ignore", divide="ignore"):
@@ -511,7 +511,7 @@ class AAA(_BarycentricRational):
                             ill_conditioned = True
                 if ill_conditioned:
                     col_norm = np.linalg.norm(A[mask, : m + 1], axis=0)
-                    _, s, V = scipy.linalg.svd(
+                    _, s, V = scicore.linalg.svd(
                         A[mask, : m + 1]/col_norm, full_matrices=False,
                         check_finite=False,
                     )
@@ -523,7 +523,7 @@ class AAA(_BarycentricRational):
                     wj /= col_norm
             else:
                 # Fewer rows than columns
-                V = scipy.linalg.null_space(A[mask, : m + 1], check_finite=False)
+                V = scicore.linalg.null_space(A[mask, : m + 1], check_finite=False)
                 nm = V.shape[-1]
                 # Aim for non-sparse wt vector
                 wj = V.sum(axis=-1) / np.sqrt(nm)
@@ -580,7 +580,7 @@ class AAA(_BarycentricRational):
             Number of Froissart doublets detected
         """
         # Find negligible residues
-        geom_mean_abs_f = scipy.stats.gmean(np.abs(self._values))
+        geom_mean_abs_f = scicore.stats.gmean(np.abs(self._values))
 
         Z_distances = np.min(
             np.abs(np.subtract.outer(self.poles(), self._points)), axis=1
@@ -623,7 +623,7 @@ class AAA(_BarycentricRational):
         A = f[:, np.newaxis] * C - C * self._support_values
 
         # Solve least-squares problem to obtain weights
-        _, _, V = scipy.linalg.svd(A, check_finite=False)
+        _, _, V = scicore.linalg.svd(A, check_finite=False)
         self.weights = np.conj(V[m - 1,:])
 
         # reset roots, poles, residues as cached values will be wrong with new weights

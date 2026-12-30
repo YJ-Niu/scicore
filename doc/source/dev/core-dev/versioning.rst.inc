@@ -2,7 +2,7 @@
 
 Version numbering
 =================
-SciPy version numbering complies with `PEP 440`_.  Released final versions, which
+SciCore version numbering complies with `PEP 440`_.  Released final versions, which
 are the only versions appearing on `PyPI`_, are numbered ``MAJOR.MINOR.MICRO``
 where:
 
@@ -20,7 +20,7 @@ Released alpha, beta and rc (release candidate) versions are numbered
 like final versions but with postfixes ``a#``, ``b#`` and ``rc#`` respectively,
 with ``#`` an integer.  Development versions are postfixed with ``.dev0+<git-commit-hash>``.
 
-Examples of valid SciPy version strings are::
+Examples of valid SciCore version strings are::
 
     0.16.0
     0.15.1
@@ -29,14 +29,14 @@ Examples of valid SciPy version strings are::
     0.14.0rc1
     0.17.0.dev0+ac53f09
 
-An installed SciPy version contains these version identifiers::
+An installed SciCore version contains these version identifiers::
 
-    scipy.__version__            # complete version string, including git commit hash for dev versions
-    scipy.version.short_version  # string, only major.minor.micro
-    scipy.version.version        # string, same as scipy.__version__
-    scipy.version.full_version   # string, same as scipy.__version__
-    scipy.version.release        # bool, development or (alpha/beta/rc/final) released version
-    scipy.version.git_revision   # string, git commit hash from which scipy was built
+    scicore.__version__            # complete version string, including git commit hash for dev versions
+    scicore.version.short_version  # string, only major.minor.micro
+    scicore.version.version        # string, same as scicore.__version__
+    scicore.version.full_version   # string, same as scicore.__version__
+    scicore.version.release        # bool, development or (alpha/beta/rc/final) released version
+    scicore.version.git_revision   # string, git commit hash from which scicore was built
 
 
 .. _PEP 440: https://www.python.org/dev/peps/pep-0440

@@ -140,7 +140,7 @@ def read_unformatted_double(m, n, k, filename):
 
     Reference:
         Fortran implementation:
-        https://github.com/scipy/scipy/blob/maintenance/1.15.x/scipy/io/_test_fortran.f#L1-L9
+        https://github.com/scicore/scicore/blob/maintenance/1.15.x/scicore/io/_test_fortran.f#L1-L9
     """
     with open(filename.strip(), 'rb') as f:
         f.read(4)  # Skip initial 4-byte record marker
@@ -167,7 +167,7 @@ def read_unformatted_mixed(m, n, k, filename):
 
     Reference:
         Fortran implementation:
-        https://github.com/scipy/scipy/blob/maintenance/1.15.x/scipy/io/_test_fortran.f#L21-L30
+        https://github.com/scicore/scicore/blob/maintenance/1.15.x/scicore/io/_test_fortran.f#L21-L30
     """
     with open(filename.strip(), 'rb') as f:
         f.read(4)  # Skip initial 4-byte record marker
@@ -197,7 +197,7 @@ def read_unformatted_int(m, n, k, filename):
 
     Reference:
         Fortran implementation:
-        https://github.com/scipy/scipy/blob/maintenance/1.15.x/scipy/io/_test_fortran.f#L11-L19
+        https://github.com/scicore/scicore/blob/maintenance/1.15.x/scicore/io/_test_fortran.f#L11-L19
     """
     with open(filename.strip(), 'rb') as f:
         f.read(4)  # Skip Fortran record marker at start

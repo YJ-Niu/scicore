@@ -1,7 +1,7 @@
 #
 # Created by: Pearu Peterson, March 2002
 #
-""" Test functions for scipy.linalg._matfuncs module
+""" Test functions for scicore.linalg._matfuncs module
 
 """
 import math
@@ -418,7 +418,7 @@ class TestExpM:
             [1, 4, 1],
             [1, 1, 4],
             ], dtype=float)
-        assert_allclose(sorted(scipy.linalg.eigvals(A)), (3, 3, 6))
+        assert_allclose(sorted(scicore.linalg.eigvals(A)), (3, 3, 6))
         desired = np.array([
             [147.8666224463699, 183.7651386463682, 71.79703239999647],
             [127.7810855231823, 183.7651386463682, 91.88256932318415],
@@ -435,7 +435,7 @@ class TestExpM:
             [0.7815750847907159, 25.72656945571064, 8.680737820540137],
             [-2.289519314033932, 8.680737820540137, 34.39400925519054],
             ], dtype=float)
-        assert_allclose(scipy.linalg.eigvalsh(A), (20, 30, 40))
+        assert_allclose(scicore.linalg.eigvalsh(A), (20, 30, 40))
         desired = np.array([
              [
                  5.496313853692378E+15,
@@ -462,7 +462,7 @@ class TestExpM:
             [-390, 56, 54],
             [-387, 57, 52],
             ], dtype=float)
-        assert_allclose(sorted(scipy.linalg.eigvals(A)), (-20, -2, -1))
+        assert_allclose(sorted(scicore.linalg.eigvals(A)), (-20, -2, -1))
         desired = np.array([
             [-1.509644158793135, 0.3678794391096522, 0.1353352811751005],
             [-5.632570799891469, 1.471517758499875, 0.4060058435250609],

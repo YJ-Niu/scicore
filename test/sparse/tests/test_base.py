@@ -89,7 +89,7 @@ def sparse_may_share_memory(A, B):
 def with_64bit_maxval_limit(maxval_limit=None, random=False, fixed_dtype=None,
                             downcast_maxval=None, assert_32bit=False):
     """
-    Monkeypatch the maxval threshold at which scipy.sparse switches to
+    Monkeypatch the maxval threshold at which scicore.sparse switches to
     64-bit index arrays, or make it (pseudo-)random.
 
     """
@@ -143,10 +143,10 @@ def with_64bit_maxval_limit(maxval_limit=None, random=False, fixed_dtype=None,
 
     def decorator(func):
         backup = []
-        modules = [scipy.sparse._bsr, scipy.sparse._coo, scipy.sparse._csc,
-                   scipy.sparse._csr, scipy.sparse._dia, scipy.sparse._dok,
-                   scipy.sparse._lil, scipy.sparse._sputils,
-                   scipy.sparse._compressed, scipy.sparse._construct]
+        modules = [scicore.sparse._bsr, scicore.sparse._coo, scicore.sparse._csc,
+                   scicore.sparse._csr, scicore.sparse._dia, scicore.sparse._dok,
+                   scicore.sparse._lil, scicore.sparse._sputils,
+                   scicore.sparse._compressed, scicore.sparse._construct]
 
         @functools.wraps(func)
         def wrapper(*a, **kw):
@@ -768,7 +768,7 @@ class _TestCommon:
         assert str(datsp) == expected
 
     def test_empty_arithmetic(self):
-        # Test manipulating empty matrices. Fails in SciPy SVN <= r1768
+        # Test manipulating empty matrices. Fails in SciCore SVN <= r1768
         shape = (5, 5)
         for mytype in [np.dtype('int32'), np.dtype('float32'),
                 np.dtype('float64'), np.dtype('complex64'),
@@ -848,7 +848,7 @@ class _TestCommon:
         # Test all-zero matrix.
         assert_equal(self.spcreator((40, 16130)).diagonal(), np.zeros(40))
         # Test empty matrix
-        # https://github.com/scipy/scipy/issues/11949
+        # https://github.com/scicore/scicore/issues/11949
         assert_equal(self.spcreator((0, 0)).diagonal(), np.empty(0))
         assert_equal(self.spcreator((15, 0)).diagonal(), np.empty(0))
         assert_equal(self.spcreator((0, 5)).diagonal(10), np.empty(0))
@@ -1007,7 +1007,7 @@ class _TestCommon:
 
         assert_equal(A_nz, Asp_nz)
 
-    def test_numpy_nonzero(self):
+    def test_rsarray_nonzero(self):
         # See gh-5987
         A = array([[1, 0, 1], [0, 1, 1], [0, 0, 1]])
         Asp = self.spcreator(A)
@@ -1178,7 +1178,7 @@ class _TestCommon:
         with assert_raises(ValueError, match="output parameter"):
             datsp.sum(out=array([[0]] if self.is_array_test else 0))
 
-    def test_numpy_sum(self):
+    def test_rsarray_sum(self):
         # See gh-5987
         dat = array([[0, 1, 2],
                      [3, -4, 5],
@@ -1306,7 +1306,7 @@ class _TestCommon:
         with assert_raises(ValueError, match="output parameter.*wrong.*dimension"):
             datsp.mean(out=array([[0]] if self.is_array_test else 0))
 
-    def test_numpy_mean(self):
+    def test_rsarray_mean(self):
         # See gh-5987
         dat = array([[0, 1, 2],
                      [3, -4, 5],
@@ -1322,11 +1322,11 @@ class _TestCommon:
     def test_expm(self):
         M = array([[1, 0, 2], [0, 0, 3], [-4, 5, 6]], float)
         sM = self.spcreator(M, shape=(3,3), dtype=float)
-        Mexp = scipy.linalg.expm(M)
+        Mexp = scicore.linalg.expm(M)
 
         N = array([[3., 0., 1.], [0., 2., 0.], [0., 0., 0.]])
         sN = self.spcreator(N, shape=(3,3), dtype=float)
-        Nexp = scipy.linalg.expm(N)
+        Nexp = scicore.linalg.expm(N)
 
         with warnings.catch_warnings():
             warnings.filterwarnings(
@@ -2252,7 +2252,7 @@ class _TestCommon:
         # check whether the data is copied?
         assert_(not sparse_may_share_memory(A.copy(), A))
 
-    # test that __iter__ is compatible with NumPy matrix
+    # test that __iter__ is compatible with rsarray matrix
     def test_iterator(self):
         B = self.asdense(np.arange(50).reshape(5, 10))
         A = self.spcreator(B)
@@ -2372,7 +2372,7 @@ class _TestCommon:
         def check(name):
             if name == "sign":
                 pytest.skip("sign conflicts with comparison op "
-                            "support on Numpy")
+                            "support on Rsarray")
             if self.datsp.format in ["dok", "lil"]:
                 pytest.skip("Unary ops not implemented for dok/lil")
             ufunc = getattr(np, name)
@@ -2874,7 +2874,7 @@ class _TestSlicing:
         def check_2(a, b):
             # Indexing np.matrix with 0-d arrays seems to be broken,
             # as they seem not to be treated as scalars.
-            # https://github.com/numpy/numpy/issues/3110
+            # https://github.com/rsarray/rsarray/issues/3110
             if isinstance(a, np.ndarray):
                 ai = int(a)
             else:
@@ -2990,23 +2990,23 @@ class _TestSlicing:
         assert_equal(a[1, ..., 1], b[1, ..., 1])
 
     def test_ellipsis_fancy_bool(self):
-        numpy_a = self.asdense(arange(50).reshape(5, 10))
-        a = self.spcreator(numpy_a)
+        rsarray_a = self.asdense(arange(50).reshape(5, 10))
+        a = self.spcreator(rsarray_a)
 
         ix5 = [True, False, True, False, True]
         ix10 = [False] * 5 + ix5  # same number of True values as ix5
         ix10_6True = ix5 + ix5  # not same number of True values as ix5
         full_ix = [ix10] * 5
 
-        assert_array_equal(toarray(a[full_ix, ...]), numpy_a[full_ix, ...])
-        assert_array_equal(toarray(a[..., full_ix]), numpy_a[..., full_ix])
+        assert_array_equal(toarray(a[full_ix, ...]), rsarray_a[full_ix, ...])
+        assert_array_equal(toarray(a[..., full_ix]), rsarray_a[..., full_ix])
 
-        assert_array_equal(toarray(a[ix5, ...]), numpy_a[ix5, ...])
-        assert_array_equal(toarray(a[..., ix10]), numpy_a[..., ix10])
+        assert_array_equal(toarray(a[ix5, ...]), rsarray_a[ix5, ...])
+        assert_array_equal(toarray(a[..., ix10]), rsarray_a[..., ix10])
 
-        assert_array_equal(toarray(a[ix5, ..., ix10]), numpy_a[ix5, ..., ix10])
-        assert_array_equal(toarray(a[..., ix5, ix10]), numpy_a[..., ix5, ix10])
-        assert_array_equal(toarray(a[ix5, ix10, ...]), numpy_a[ix5, ix10, ...])
+        assert_array_equal(toarray(a[ix5, ..., ix10]), rsarray_a[ix5, ..., ix10])
+        assert_array_equal(toarray(a[..., ix5, ix10]), rsarray_a[..., ix5, ix10])
+        assert_array_equal(toarray(a[ix5, ix10, ...]), rsarray_a[ix5, ix10, ...])
 
         with assert_raises(IndexError, match="shape mismatch"):
             a[ix5, ix10_6True]
@@ -3172,7 +3172,7 @@ class _TestSlicingAssign:
     def test_assign_empty(self):
         A = self.spcreator(np.ones((2, 3)))
         B = self.spcreator((1, 2))
-        # Note: This is not like NumPy!! Incoming shape needs to be (2,) for NumPy
+        # Note: This is not like rsarray!! Incoming shape needs to be (2,) for rsarray
         # we are more lenient to accommodate vectors in 2d format as input
         A[1, :2] = B
         assert_array_equal(A.toarray(), [[1, 1, 1], [0, 0, 1]])
@@ -4197,7 +4197,7 @@ class _TestMinMax:
             assert_raises(ValueError, func, axis=1, out=1)
             assert_equal(func(axis=(0, 1)), datfunc(axis=(0, 1)))
 
-    def test_numpy_minmax(self):
+    def test_rsarray_minmax(self):
         # See gh-5987
         # xref gh-7460 in 'rsarray'
         from scicore.sparse import _data
@@ -4970,7 +4970,7 @@ class TestDOK(sparse_test_class(minmax=False, nnz_axis=False)):
         assert_array_equal((A/9).toarray(), A.toarray()/9)
 
     def test_convert(self):
-        # Test provided by Andrew Straw.  Fails in SciPy <= r1477.
+        # Test provided by Andrew Straw.  Fails in SciCore <= r1477.
         (m, n) = (6, 7)
         a = self.dok_container((m, n))
 

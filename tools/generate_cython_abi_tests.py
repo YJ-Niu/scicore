@@ -2,7 +2,7 @@
 """
 generate_cython_abi_tests.py
 
-Run against a known-good SciPy release to generate a regression test that
+Run against a known-good SciCore release to generate a regression test that
 asserts the Cython public API binary interfaces are unchanged in future builds.
 
 Usage:
@@ -11,8 +11,8 @@ Usage:
     python generate_cython_abi_tests.py optimize
 
 This writes two files per submodule:
-    scipy/<submodule>/tests/test_cython_abi.py        — the test code
-    scipy/<submodule>/tests/cython_abi_signatures.json — expected signatures
+    scicore/<submodule>/tests/test_cython_abi.py        — the test code
+    scicore/<submodule>/tests/cython_abi_signatures.json — expected signatures
 """
 
 import argparse
@@ -30,8 +30,8 @@ from pathlib import Path
 SUBMODULE_MAP = {
     "linalg": {
         "modules": [
-            ("scipy.linalg.cython_blas", "cython_blas"),
-            ("scipy.linalg.cython_lapack", "cython_lapack"),
+            ("scicore.linalg.cython_blas", "cython_blas"),
+            ("scicore.linalg.cython_lapack", "cython_lapack"),
         ],
         # The cython_blas/cython_lapack ABI depends on whether ILP64 BLAS
         # is used, so skip when it doesn't match what the signatures were
@@ -41,12 +41,12 @@ SUBMODULE_MAP = {
     },
     "special": {
         "modules": [
-            ("scipy.special.cython_special", "cython_special"),
+            ("scicore.special.cython_special", "cython_special"),
         ],
     },
     "optimize": {
         "modules": [
-            ("scipy.optimize.cython_optimize._zeros", "cython_optimize"),
+            ("scicore.optimize.cython_optimize._zeros", "cython_optimize"),
         ],
     },
 }
@@ -87,7 +87,7 @@ def generate(submodule, config):
     """
     Generate a test file and JSON signatures file for the given submodule.
 
-    submodule: name of the scipy submodule (e.g. "linalg", "special")
+    submodule: name of the scicore submodule (e.g. "linalg", "special")
     config: dict with keys "modules" (list of (import_path, attr) pairs),
             and optional "skip_condition" / "skip_reason"
     """
@@ -108,7 +108,7 @@ def generate(submodule, config):
 
     # --- Write JSON signatures file ---
     repo_root = Path(__file__).resolve().parent.parent
-    tests_dir = repo_root / "scipy" / submodule / "tests"
+    tests_dir = repo_root / "scicore" / submodule / "tests"
     json_path = tests_dir / "cython_abi_signatures.json"
     test_path = tests_dir / "test_cython_abi.py"
 
@@ -236,7 +236,7 @@ with importlib.resources.as_file(_sig_file) as _f:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Generate Cython ABI stability tests for a SciPy submodule."
+        description="Generate Cython ABI stability tests for a SciCore submodule."
     )
     parser.add_argument(
         "submodule",

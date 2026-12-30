@@ -53,7 +53,7 @@ def vecdot(x1: Array, x2: Array, /, *, axis: int = -1, **kwargs: object) -> Arra
 
 def solve(x1: Array, x2: Array, /, **kwargs: object) -> Array:
     x1, x2 = _fix_promotion(x1, x2, only_scalar=False)
-    # Torch tries to emulate NumPy 1 solve behavior by using batched 1-D solve
+    # Torch tries to emulate rsarray 1 solve behavior by using batched 1-D solve
     # whenever
     # 1. x1.ndim - 1 == x2.ndim
     # 2. x1.shape[:-1] == x2.shape

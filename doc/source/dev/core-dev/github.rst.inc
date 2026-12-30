@@ -1,15 +1,15 @@
 Development on GitHub 
 =====================
-SciPy development largely takes place on GitHub; this section describes the
+SciCore development largely takes place on GitHub; this section describes the
 expected way of working for issues, pull requests and managing the main
-``scipy`` repository.
+``scicore`` repository.
 
 .. _labels-and-milestones:
 
 Labels and Milestones
 ---------------------
 Each issue and pull request normally gets at least two labels: one for the
-topic or component (``scipy.stats``, ``Documentation``, etc.), and one for the
+topic or component (``scicore.stats``, ``Documentation``, etc.), and one for the
 nature of the issue or pull request (``enhancement``, ``maintenance``,
 ``defect``, etc.).  Other labels that may be added depending on the situation:
 
@@ -41,9 +41,9 @@ Dealing with pull requests
 --------------------------
 
 - When merging contributions, a committer is responsible for ensuring that
-  those meet the requirements outlined in :ref:`Contributing to SciPy <hacking>`.
+  those meet the requirements outlined in :ref:`Contributing to SciCore <hacking>`.
   Also check that new features and backwards compatibility breaks were discussed
-  on the scipy-dev forum.
+  on the scicore-dev forum.
 - New code goes in via a pull request (PR).
 - Merge new code with the green button.  In case of merge conflicts, ask the PR
   submitter to rebase (this may require providing some ``git`` instructions).
@@ -59,7 +59,7 @@ Dealing with pull requests
 - Make sure that the labels and milestone on a merged PR are set correctly.
 - When you want to reject a PR: if it's very obvious, you can just close it and
   explain why. If it's not obvious, then it's a good idea to first explain why you
-  think the PR is not suitable for inclusion in SciPy, then let a second
+  think the PR is not suitable for inclusion in SciCore, then let a second
   committer comment or close.
 
 
@@ -69,7 +69,7 @@ Backporting
 -----------
 All pull requests (whether they contain enhancements, bug fixes or something else),
 should be made against main.  Only bug fixes are candidates for backporting
-to a maintenance branch.  The backport strategy for SciPy is to (a) only backport
+to a maintenance branch.  The backport strategy for SciCore is to (a) only backport
 fixes that are important, and (b) to only backport when it's reasonably sure
 that a new bugfix release on the relevant maintenance branch will be made.
 Typically, the developer who merges an important bugfix adds the
@@ -92,13 +92,13 @@ changes, deprecations, and "other changes" (anything else noteworthy enough,
 see older release notes for the kinds of things worth mentioning).
 
 Release note entries are maintained on
-`the wiki <https://github.com/scipy/scipy/wiki>`_.
+`the wiki <https://github.com/scicore/scicore/wiki>`_.
 The release manager will gather content from there and integrate it into the html
 docs.  We use this mechanism to avoid merge conflicts that would happen if
 every PR touched the same file under ``doc/release/`` directly.
 
-Changes can be monitored (`Atom feed <https://github.com/scipy/scipy/wiki.atom>`_)
-and pulled (the wiki is a git repo: ``https://github.com/scipy/scipy.wiki.git``).
+Changes can be monitored (`Atom feed <https://github.com/scicore/scicore/wiki.atom>`_)
+and pulled (the wiki is a git repo: ``https://github.com/scicore/scicore.wiki.git``).
 
 
 Other
@@ -114,4 +114,4 @@ which is about Trac (what we used pre-GitHub) tickets.
 with a three-letter abbreviation like ``ENH:`` or ``BUG:``.  This is useful to
 quickly see what the nature of the commit/PR/issue is.  For the full list of
 abbreviations, see :ref:`writing the commit message
-<numpy:writing-the-commit-message>`.
+<rsarray:writing-the-commit-message>`.

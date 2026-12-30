@@ -1,9 +1,9 @@
 """
 =============================================================
-Spatial algorithms and data structures (:mod:`scipy.spatial`)
+Spatial algorithms and data structures (:mod:`scicore.spatial`)
 =============================================================
 
-.. currentmodule:: scipy.spatial
+.. currentmodule:: scicore.spatial
 
 .. toctree::
    :hidden:
@@ -14,7 +14,7 @@ Spatial algorithms and data structures (:mod:`scipy.spatial`)
 Spatial transformations
 =======================
 
-These are contained in the `scipy.spatial.transform` submodule.
+These are contained in the `scicore.spatial.transform` submodule.
 
 Nearest-neighbor queries
 ========================
@@ -28,7 +28,7 @@ Nearest-neighbor queries
 Distance metrics
 ================
 
-Distance metrics are contained in the :mod:`scipy.spatial.distance` submodule.
+Distance metrics are contained in the :mod:`scicore.spatial.distance` submodule.
 
 Delaunay triangulation, convex hulls, and Voronoi diagrams
 ==========================================================
@@ -100,7 +100,7 @@ Miscellaneous Functions
    procrustes
    geometric_slerp
 
-Warnings / Errors used in :mod:`scipy.spatial`
+Warnings / Errors used in :mod:`scicore.spatial`
 ==============================================
 .. autosummary::
    :toctree: generated/

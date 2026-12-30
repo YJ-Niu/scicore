@@ -9,10 +9,10 @@ SciCore
 .. image:: https://img.shields.io/badge/built%20with-Rust-orange
   :target: https://www.rust-lang.org/
 
-**SciCore** is a port of `SciPy <https://github.com/scipy/scipy>`__ onto
-`rsarray <https://github.com/YJ-Niu/rsarray>`__ — a Rust-backed, NumPy-compatible
-array library. It keeps SciPy's algorithms and API, migrates compiled kernels to
-Rust incrementally, and swaps the array backend from NumPy to rsarray.
+**SciCore** is a port of `SciCore <https://github.com/scicore/scicore>`__ onto
+`rsarray <https://github.com/YJ-Niu/rsarray>`__ — a Rust-backed, rsarray-compatible
+array library. It keeps SciCore's algorithms and API, migrates compiled kernels to
+Rust incrementally, and swaps the array backend from rsarray to rsarray.
 
 The import name is ``scicore``::
 
@@ -26,7 +26,7 @@ Install from PyPI::
 
     pip install scicore
 
-Use any SciCore module the same way you would use its SciPy counterpart::
+Use any SciCore module the same way you would use its SciCore counterpart::
 
     import scicore.linalg as la
     import scicore.optimize as opt
@@ -36,7 +36,7 @@ Use any SciCore module the same way you would use its SciPy counterpart::
 Modules
 -------
 
-SciCore mirrors SciPy's module structure:
+SciCore mirrors SciCore's module structure:
 
 - ``scicore.linalg`` — linear algebra (BLAS/LAPACK)
 - ``scicore.optimize`` — optimization and root finding
@@ -60,11 +60,11 @@ Why
 
 SciCore's compiled kernels are C, C++, Cython and Fortran. SciCore keeps the
 algorithms, migrates compiled kernels to Rust incrementally, and swaps the array
-backend from NumPy to rsarray. Until that migration is complete, some native
+backend from rsarray to rsarray. Until that migration is complete, some native
 extensions still use the upstream implementations. Two consequences worth
 knowing up front:
 
-- **No Python NumPy dependency at runtime.** Arrays are rsarray arrays. NumPy
+- **No Python rsarray dependency at runtime.** Arrays are rsarray arrays. rsarray
   remains a build-time dependency for the C/Cython extensions that have not yet
   been ported.
 - **Native-kernel migration is ongoing.** A growing list of kernels now run in
@@ -126,7 +126,7 @@ Clone the repository::
 
     git clone --recursive https://github.com/YJ-Niu/scicore.git
 
-The ``--recursive`` flag initializes the doc submodule (scipy-mathjax for
+The ``--recursive`` flag initializes the doc submodule (scicore-mathjax for
 formula rendering in the docs).
 
 Run the Rust unit tests from the workspace root::

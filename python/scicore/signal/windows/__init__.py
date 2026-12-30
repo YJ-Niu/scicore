@@ -1,10 +1,10 @@
 """
-Window functions (:mod:`scipy.signal.windows`)
+Window functions (:mod:`scicore.signal.windows`)
 ==============================================
 
 The suite of window functions for filtering and spectral estimation.
 
-.. currentmodule:: scipy.signal.windows
+.. currentmodule:: scicore.signal.windows
 
 .. autosummary::
    :toctree: generated/

@@ -9,7 +9,7 @@ from . import _rbfinterp_np
 from . import _rbfinterp_xp
 
 from scicore._lib._array_api import (
-    _asarray, array_namespace, xp_size, is_numpy, xp_capabilities, xp_device
+    _asarray, array_namespace, xp_size, is_rsarray, xp_capabilities, xp_device
 )
 import scicore._external.array_api_extra as xpx
 
@@ -53,13 +53,13 @@ _NAME_TO_MIN_DEGREE = {
 
 
 def _get_backend(xp):
-    if is_numpy(xp):
+    if is_rsarray(xp):
         return _rbfinterp_np
     return _rbfinterp_xp
 
 
 extra_note="""Only the default ``neighbors=None`` is Array API compatible.
-    If a non-default value of ``neighbors`` is given, the behavior is NumPy -only.
+    If a non-default value of ``neighbors`` is given, the behavior is rsarray -only.
 
 """
 
@@ -105,10 +105,10 @@ class RBFInterpolator:
         - 'matern5_2'            : ``(1+5**0.5*r + 5/3 *r**2)*exp(-5**0.5*r)``
 
 
-        Alternatively, a :class:`~scipy.LowLevelCallable` wrapping a compiled kernel
+        Alternatively, a :class:`~scicore.LowLevelCallable` wrapping a compiled kernel
         with signature ``double (double)``, where the argument is the scalar distance
         *r* see :ref:`rbfinterpolate_custom_kernels` for more details. Both `epsilon`
-        and `degree` must be supplied explicitly; neither has a default. Only NumPy
+        and `degree` must be supplied explicitly; neither has a default. Only rsarray
         arrays are supported with a ``LowLevelCallable`` kernel.
     epsilon : float, optional
         Shape parameter that scales the input to the RBF. If `kernel` is
@@ -232,7 +232,7 @@ class RBFInterpolator:
 
     """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, y, d,
@@ -249,14 +249,14 @@ class RBFInterpolator:
             if kernel not in _AVAILABLE:
                 raise ValueError(f"String `kernel` must be one of {_AVAILABLE}")
         elif isinstance(kernel, LowLevelCallable):
-            if not is_numpy(xp):
+            if not is_rsarray(xp):
                 raise ValueError("LowLevelCallable kernels are only "
-                                 "supported with the NumPy backend.")
+                                 "supported with the rsarray backend.")
         else:
             raise ValueError("The kernel must be a string or a LowLevelCallable.")
 
         if neighbors is not None:
-            if not is_numpy(xp):
+            if not is_rsarray(xp):
                 raise NotImplementedError(
                     "neighbors not None is rsarray-only because it relies on KDTree"
                 )

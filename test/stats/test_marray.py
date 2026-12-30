@@ -5,17 +5,17 @@ from scicore import stats
 from scicore._external.packaging_version import version
 from scicore._lib._array_api import xp_assert_close, _count_nonmasked
 from scicore._lib._array_api import make_xp_pytest_param, make_xp_test_case
-from scicore._lib._array_api import SCIPY_ARRAY_API, is_torch
+from scicore._lib._array_api import SCICORE_ARRAY_API, is_torch
 from scicore.stats._stats_py import _xp_mean, _xp_var
 
 
 marray = pytest.importorskip('marray')
 pytestmark = [
     pytest.mark.skipif(
-        not SCIPY_ARRAY_API,
+        not SCICORE_ARRAY_API,
         reason=(
             "special function dispatch to marray required for these tests"
-            " is hidden behind SCIPY_ARRAY_API flag."
+            " is hidden behind SCICORE_ARRAY_API flag."
         ),
     ),
     pytest.mark.filterwarnings("ignore::RuntimeWarning")
@@ -58,7 +58,7 @@ def get_arrays(n_arrays, *, dtype='float64', xp=np, shape=(7, 8), all_unique=Tru
 
 def mxp_assert_close(res, ref, *args, **kwargs):
     xp = res._xp
-    ref_mask = xp.asarray(getattr(ref, 'mask', False))  # ref can be NumPy MaskedArray
+    ref_mask = xp.asarray(getattr(ref, 'mask', False))  # ref can be rsarray MaskedArray
     ref = xp.asarray(ref)
     nan = xp.isnan(ref) | ref_mask
     xp_assert_close(res[~nan].data, xp.asarray(ref[~nan]), *args, **kwargs)
@@ -66,7 +66,7 @@ def mxp_assert_close(res, ref, *args, **kwargs):
 
 
 @skip_backend('dask.array', reason='Trouble with boolean indexing in assertion')
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('fun, kwargs', [
     make_xp_pytest_param(stats.gmean, {}),
     make_xp_pytest_param(stats.hmean, {}),
@@ -90,7 +90,7 @@ def test_one_sample_weighted_reducing(fun, kwargs, weighted, axis, masked_slice,
 
 
 @skip_backend('dask.array', reason='Arrays need `device` attribute: dask/dask#11711')
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('fun, kwargs',
     [make_xp_pytest_param(stats.moment, {'order': 2}),
      make_xp_pytest_param(stats.moment, {'center': 0.5}),
@@ -164,7 +164,7 @@ def test_mode(dtype, shape, axis, masked_slice, xp):
 
 @make_xp_test_case(stats.describe)
 @skip_backend('dask.array', reason='Arrays need `device` attribute: dask/dask#11711')
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('axis', [0, 1, None])
 @pytest.mark.parametrize('kwargs', [{}, {'bias': False}])
 @pytest.mark.parametrize('masked_slice', [False, True])
@@ -184,7 +184,7 @@ def test_describe(axis, kwargs, masked_slice, xp):
 
 
 @skip_backend('dask.array', reason='shape (nan,) in _xp_var when ddof=1')
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('fun', [make_xp_pytest_param(stats.zscore),
                                  make_xp_pytest_param(stats.gzscore),
                                  make_xp_pytest_param(stats.zmap)])
@@ -202,7 +202,7 @@ def test_one_sample_non_reducing(fun, ddof, axis, masked_slice, xp):
 
 # TODO: fix trimmed t_test with MArray (w/ and w/out all-masked slice)
 @skip_backend('dask.array', reason='Arrays need `device` attribute: dask/dask#11711')
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('f, kwargs', [
     make_xp_pytest_param(stats.ttest_1samp, dict()),
     make_xp_pytest_param(stats.ttest_rel, dict()),
@@ -237,8 +237,8 @@ def test_ttests(f, kwargs, alternative, axis, masked_slice, xp):
 
 
 @skip_backend('dask.array', reason='Arrays need `device` attribute: dask/dask#11711')
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
-@pytest.mark.filterwarnings("ignore::scipy.stats._axis_nan_policy.SmallSampleWarning")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
+@pytest.mark.filterwarnings("ignore::scicore.stats._axis_nan_policy.SmallSampleWarning")
 @pytest.mark.parametrize('f, args', [
      make_xp_pytest_param(stats.skewtest, tuple()),
      make_xp_pytest_param(stats.kurtosistest, tuple()),
@@ -269,7 +269,7 @@ def test_goodness_of_fit(f, args, alternative, axis, masked_slice, xp):
 
 
 @skip_backend('dask.array', reason='Arrays need `device` attribute: dask/dask#11711')
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('f, lambda_', [
     make_xp_pytest_param(stats.chisquare, {}),
     make_xp_pytest_param(stats.power_divergence, {'lambda_': 'pearson'}),
@@ -315,7 +315,7 @@ def test_power_divergence_chisquare(f, lambda_, ddof, axis, masked_slice, xp):
 
 @make_xp_test_case(stats.combine_pvalues)
 @skip_backend('dask.array', reason='Trouble with boolean indexing in assertion')
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('method', ['fisher', 'pearson', 'mudholkar_george',
                                     'tippett', 'stouffer'])
 @pytest.mark.parametrize('axis', [0, 1, None])
@@ -345,7 +345,7 @@ def test_combine_pvalues(method, axis, masked_slice, xp):
 
 
 @make_xp_test_case(stats.ttest_ind_from_stats)
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize("alternative", ['less', 'greater', 'two-sided'])
 @pytest.mark.parametrize("equal_var", [False, True])
 def test_ttest_ind_from_stats(alternative, equal_var, xp):
@@ -390,7 +390,7 @@ def test_length_nonmasked_marray_iterable_axis_raises():
 
 # TODO: come back and add all-masked slice test
 @make_xp_test_case(stats.directional_stats)
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.filterwarnings("ignore::RuntimeWarning")  # mdhaber/marray#120
 @pytest.mark.parametrize('normalize', [False, True])
 @pytest.mark.parametrize('axis', [0, 1])
@@ -415,7 +415,7 @@ def test_directional_stats(normalize, axis, xp):
 
 
 @make_xp_test_case(stats.wilcoxon)
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('n_samples', [1, 2])
 @pytest.mark.parametrize('zero_method', ['zsplit'])  # TODO: add 'wilcox', 'pratt'
 @pytest.mark.parametrize('correction', [False, True])
@@ -437,7 +437,7 @@ def test_wilcoxon(n_samples, zero_method, correction,
 
 # TODO: should _count_nonmasked mask the return value when the count is zero?
 @make_xp_test_case(stats.mannwhitneyu)
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('use_continuity', [False, True])
 @pytest.mark.parametrize('alternative', ['less', 'greater', 'two-sided'])
 @pytest.mark.parametrize('method', ['asymptotic'])  # TODO: add 'exact', 'auto'
@@ -453,7 +453,7 @@ def test_mannwhitneyu(use_continuity, alternative, method, axis, masked_slice, x
     mxp_assert_close(res.pvalue, ref.pvalue)
 
 
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('fun', [make_xp_pytest_param(stats.ks_1samp),
                                  make_xp_pytest_param(stats.kstest)])
 @pytest.mark.parametrize('method', ['exact', 'approx', 'asymp'])  # auto == exact
@@ -473,7 +473,7 @@ def test_ks_1samp(fun, method, alternative, axis, masked_slice, xp):
     assert res.statistic_sign.dtype == mxp.int8
 
 
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('fun, kwargs', [
     make_xp_pytest_param(stats.brunnermunzel, {}),
     make_xp_pytest_param(stats.brunnermunzel, {'distribution': 'normal'}),
@@ -494,7 +494,7 @@ def test_two_sample_tests(fun, kwargs, axis, masked_slice, xp):
 
 
 @make_xp_test_case(stats.ks_2samp)
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('fun', [make_xp_pytest_param(stats.ks_2samp),
                                  make_xp_pytest_param(stats.kstest)])
 @pytest.mark.parametrize('method', ['exact', 'asymp', 'auto'])  # auto == exact
@@ -550,7 +550,7 @@ class TestKendallTau:
 
 
 @skip_backend('dask.array', reason='Arrays need `device` attribute: dask/dask#11711')
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('fun, kwargs', [
     make_xp_pytest_param(stats.bartlett, {}),
     make_xp_pytest_param(stats.alexandergovern, {}),
@@ -575,7 +575,7 @@ def test_k_sample_tests(fun, kwargs, axis, masked_slice, xp):
     mxp_assert_close(res.pvalue, ref.pvalue)
 
 
-@skip_backend('jax.numpy', reason="JAX currently incompatible with marray")
+@skip_backend('jax.rsarray', reason="JAX currently incompatible with marray")
 @pytest.mark.parametrize('fun, kwargs', [
     make_xp_pytest_param(stats.friedmanchisquare, {}),
 ])
@@ -591,7 +591,7 @@ def test_k_sample_paired_tests(fun, kwargs, axis, masked_slice, xp):
 
 
 @skip_backend('dask.array', reason='Arrays need `device` attribute: dask/dask#11711')
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('f', [
     make_xp_pytest_param(stats.pearsonr),
     make_xp_pytest_param(stats.pointbiserialr),
@@ -642,7 +642,7 @@ def test_correlation(f, alternative, axis, masked_slice, xp):
             mxp_assert_close(res_ci_high[i], ref_ci_high[()])
 
 
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @skip_backend('array_api_strict', reason="issue with clip.")
 @pytest.mark.parametrize('f, method', [
     make_xp_pytest_param(stats.siegelslopes, {'method':'hierarchical'}),
@@ -677,7 +677,7 @@ def test_slopes_intercepts(f, method, axis, masked_slice, xp):
 
 @make_xp_test_case(stats.entropy)
 @skip_backend('dask.array', reason="Dask doesn't like the /= when base is not None.")
-@skip_backend('jax.numpy', reason="JAX doesn't allow item assignment.")
+@skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
 @pytest.mark.parametrize('qk', [False, True])
 @pytest.mark.parametrize('base', [None, 2])
 @pytest.mark.parametrize('axis', [0, 1, None])
@@ -691,7 +691,7 @@ def test_entropy(qk, base, axis, masked_slice, xp):
 
 
 @make_xp_test_case(stats.rankdata)
-@skip_backend('jax.numpy', reason="JAX currently incompatible with marray")
+@skip_backend('jax.rsarray', reason="JAX currently incompatible with marray")
 @pytest.mark.parametrize('method', ['average', 'min', 'max', 'dense', 'ordinal'])
 @pytest.mark.parametrize('axis', [0, 1, None])
 @pytest.mark.parametrize('masked_slice', [False, True])
@@ -705,7 +705,7 @@ def test_rankdata(method, axis, masked_slice, xp):
 
 @make_xp_test_case(stats.obrientransform)
 @skip_backend('dask.array', reason='Trouble with boolean indexing in assertion')
-@skip_backend('jax.numpy', reason="JAX currently incompatible with marray")
+@skip_backend('jax.rsarray', reason="JAX currently incompatible with marray")
 @pytest.mark.parametrize('dtype', ['float32', 'float64'])
 @pytest.mark.parametrize('n_arrays', [1, 3])
 @pytest.mark.parametrize('masked_slice', [False, True])

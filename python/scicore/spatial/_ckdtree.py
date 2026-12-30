@@ -4,7 +4,7 @@ This is the fast (C++-equivalent) implementation of a kd-tree.
 ``scicore.spatial.KDTree`` (``_kdtree.py``) subclasses :class:`cKDTree` and
 delegates its query methods to it. The heavy computation (tree construction +
 nearest-neighbor / ball queries) lives in Rust; this module handles
-scipy-compatible argument normalization and output formatting.
+scicore-compatible argument normalization and output formatting.
 
 .. note::
    Periodic (``boxsize``) topology is accepted but distances are computed
@@ -205,7 +205,7 @@ class cKDTree:
                 d = d.reshape(leading)
                 i = i.reshape(leading)
             else:
-                # single query point + k=1 -> scalar (scipy returns np.float64/int)
+                # single query point + k=1 -> scalar (scicore returns np.float64/int)
                 d = float(d[0])
                 i = int(i[0])
         else:

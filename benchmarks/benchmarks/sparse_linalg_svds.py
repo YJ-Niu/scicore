@@ -5,8 +5,8 @@ from .common import Benchmark, safe_import
 from asv_runner.benchmarks.mark import SkipNotImplemented
 
 with safe_import():
-    from scipy.linalg import svd
-    from scipy.sparse.linalg import svds
+    from scicore.linalg import svd
+    from scicore.sparse.linalg import svds
 
 
 class BenchSVDS(Benchmark):

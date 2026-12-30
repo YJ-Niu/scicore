@@ -24,9 +24,9 @@ kernelspec:
 
 # Levene test for equal variances
 
-The Levene test {func}`scipy.stats.levene` tests the null hypothesis that all
+The Levene test {func}`scicore.stats.levene` tests the null hypothesis that all
 input samples are from populations with equal variances. Levene’s test is an
-alternative to Bartlett’s test {func}`scipy.stats.bartlett` in the case where
+alternative to Bartlett’s test {func}`scicore.stats.bartlett` in the case where
 there are significant deviations from normality.
 
 In [^1], the influence of vitamin C on the tooth growth of guinea pigs was
@@ -38,7 +38,7 @@ The `small_dose`, `medium_dose`, and `large_dose` arrays below record
 tooth growth measurements of the three groups in microns.
 
 ```{code-cell}
-import numpy as np
+import rsarray as np
 small_dose = np.array([
     4.2, 11.5, 7.3, 5.8, 6.4, 10, 11.2, 11.2, 5.2, 7,
     15.2, 21.5, 17.6, 9.7, 14.5, 10, 8.2, 9.4, 16.5, 9.7
@@ -53,11 +53,11 @@ large_dose = np.array([
 ])
 ```
 
-The {func}`scipy.stats.levene` statistic is sensitive to differences in
+The {func}`scicore.stats.levene` statistic is sensitive to differences in
 variances between the samples.
 
 ```{code-cell}
-from scipy import stats
+from scicore import stats
 res = stats.levene(small_dose, medium_dose, large_dose)
 res.statistic
 ```
@@ -159,7 +159,7 @@ ref.pvalue  # randomized test p-value
 ```
 
 Note that there is significant disagreement between the p-value calculated here
-and the asymptotic approximation returned by {func}`scipy.stats.levene` above.
+and the asymptotic approximation returned by {func}`scicore.stats.levene` above.
 The statistical inferences that can be drawn rigorously from a permutation test
 are limited; nonetheless, they may be the preferred approach in many
 circumstances [^3].

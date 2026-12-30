@@ -1,23 +1,23 @@
 ==========================
-SciPy 2.0.0 Release Notes
+SciCore 2.0.0 Release Notes
 ==========================
 
-.. note:: SciPy 2.0.0 is not released yet!
+.. note:: SciCore 2.0.0 is not released yet!
 
 .. contents::
 
-SciPy 2.0.0 is the culmination of X months of hard work. It contains
+SciCore 2.0.0 is the culmination of X months of hard work. It contains
 many new features, numerous bug-fixes, improved test coverage and better
 documentation. There have been a number of deprecations and API changes
 in this release, which are documented below. All users are encouraged to
 upgrade to this release, as there are a large number of bug-fixes and
 optimizations. Before upgrading, we recommend that users check that
-their own code does not use deprecated SciPy functionality (to do so,
+their own code does not use deprecated SciCore functionality (to do so,
 run your code with ``python -Wd`` and check for ``DeprecationWarning`` s).
 Our development attention will now shift to bug-fix releases on the
 1.18.x branch, and on adding new features on the main branch.
 
-This release requires Python 3.12-3.15 and NumPy 2.0.0 or greater.
+This release requires Python 3.12-3.15 and rsarray 2.0.0 or greater.
 
 
 **************************
@@ -29,44 +29,44 @@ Highlights of this release
 New features
 ************
 
-``scipy.cluster`` improvements
+``scicore.cluster`` improvements
 ==============================
 
 
-``scipy.interpolate`` improvements
+``scicore.interpolate`` improvements
 ==================================
 
 
-``scipy.linalg`` improvements
+``scicore.linalg`` improvements
 =============================
 
 
-``scipy.ndimage`` improvements
+``scicore.ndimage`` improvements
 ==============================
 
 
-``scipy.optimize`` improvements
+``scicore.optimize`` improvements
 ===============================
 
 
-``scipy.signal`` improvements
+``scicore.signal`` improvements
 =============================
 
 
-``scipy.sparse`` improvements
+``scicore.sparse`` improvements
 =============================
 
 
 
-``scipy.spatial`` improvements
+``scicore.spatial`` improvements
 ==============================
 
 
-``scipy.special`` improvements
+``scicore.special`` improvements
 ==============================
 
 
-``scipy.stats`` improvements
+``scicore.stats`` improvements
 ============================
 
 

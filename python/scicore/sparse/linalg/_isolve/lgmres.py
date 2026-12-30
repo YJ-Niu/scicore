@@ -1,5 +1,5 @@
 # Copyright (C) 2009, Pauli Virtanen <pav@iki.fi>
-# Distributed under the same license as SciPy.
+# Distributed under the same license as SciCore.
 
 import rsarray as np
 from rsarray.linalg import LinAlgError
@@ -30,7 +30,7 @@ def lgmres(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=1000, M=None, callback=
         The real or complex N-by-N matrix of the linear system.
         Alternatively, ``A`` can be a linear operator which can
         produce ``Ax`` using, e.g.,
-        ``scipy.sparse.linalg.LinearOperator``.
+        ``scicore.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
     x0 : ndarray

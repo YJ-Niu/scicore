@@ -3,7 +3,7 @@
 *	bound arrays that define ~100 Netlib LP Test Problems summarized below.
 *	Original SIF (MPS) files from:
 *	http://www.cuter.rl.ac.uk/Problems/netlib.shtml
-*	Converted to numpy arrays by Matt Haberland	according to format rules:
+*	Converted to rsarray arrays by Matt Haberland	according to format rules:
 *	http://lpsolve.sourceforge.net/5.5/mps-format.htm
 * 	Summary herein from http://www.netlib.org/lp/data/readme
 *	Note: B/R refers to whether the original problem contains BOUNDS/RANGES.

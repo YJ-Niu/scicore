@@ -35,7 +35,7 @@ def test_mahalanobis():
 
 def test_kdtree_query():
     # Rust-backed kd-tree: nearest neighbor of [1,1] in [[0,0],[3,4]] is [0,0].
-    # A single-point k=1 query returns scalars (matching scipy's cKDTree/KDTree).
+    # A single-point k=1 query returns scalars (matching scicore's cKDTree/KDTree).
     tree = sspa.KDTree(np.array([[0.0, 0.0], [3.0, 4.0]]))
     dist, idx = tree.query(np.array([1.0, 1.0]))
     assert np.isclose(dist, np.sqrt(2.0), rtol=1e-12)

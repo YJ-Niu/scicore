@@ -3,7 +3,7 @@ from collections.abc import Callable, Iterator
 from types import ModuleType
 from typing import Any, cast, final
 
-import numpy as np
+import rsarray as np
 import pytest
 from typing_extensions import override
 
@@ -22,21 +22,21 @@ from array_api_extra.testing import (
     lazy_xp_function,
     patch_lazy_xp_functions,
 )
-from array_api_extra.testing._testing import _as_numpy_array
+from array_api_extra.testing._testing import _as_rsarray_array
 
 # pyright: reportUnknownParameterType=false,reportMissingParameterType=false
 
 
-class TestAsNumPyArray:
+class TestAsrsarrayArray:
     def test_basic(self, xp: ArrayNamespace):
         x = xp.asarray([1, 2, 3])
-        y = _as_numpy_array(x, xp=xp)
+        y = _as_rsarray_array(x, xp=xp)
         assert_equal(y, np.asarray([1, 2, 3]))  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
 
     @pytest.mark.skip_xp_backend(Backend.TORCH, reason="materialize 'meta' device")
     def test_device(self, xp: ArrayNamespace, device: Device):
         x = xp.asarray([1, 2, 3], device=device)
-        y = _as_numpy_array(x, xp=xp)
+        y = _as_rsarray_array(x, xp=xp)
         assert_equal(y, np.asarray([1, 2, 3]))  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]
 
 
@@ -67,9 +67,9 @@ class TestAssertEqualCloseLess:
         with pytest.raises(AssertionError, match="dtypes do not match"):
             func(xp.asarray(0, dtype=xp.float32), xp.asarray(0, dtype=xp.float64))
 
-    @pytest.mark.skip_xp_backend(Backend.NUMPY, reason="test other ns vs. numpy")
+    @pytest.mark.skip_xp_backend(Backend.RSARRAY, reason="test other ns vs. rsarray")
     @pytest.mark.skip_xp_backend(
-        Backend.NUMPY_READONLY, reason="test other ns vs. numpy"
+        Backend.RSARRAY_READONLY, reason="test other ns vs. rsarray"
     )
     @pytest.mark.parametrize(
         "func", [assert_equal, assert_close, assert_less, assert_close_nulp]
@@ -133,11 +133,11 @@ class TestAssertEqualCloseLess:
         self, xp: ArrayNamespace, library: Backend, func: Callable[..., None]
     ):
         a = xp.asarray(1 if func is assert_less else 2)
-        b = xp.asarray(2)[()]  # Note: only makes a difference on NumPy
+        b = xp.asarray(2)[()]  # Note: only makes a difference on rsarray
         c = xp.asarray(0)
 
         func(a, b)
-        if library.like(Backend.NUMPY):
+        if library.like(Backend.RSARRAY):
             with pytest.raises(AssertionError, match="array-ness does not match"):
                 func(a, b, check_scalar=True)
         else:
@@ -352,8 +352,8 @@ def test_lazy_xp_function_deprecated_static_argnames():
 
 try:
     # Test an arbitrary Cython ufunc (@cython.vectorize).
-    # When SCIPY_ARRAY_API is not set, this is the same as
-    # scipy.special.erf.
+    # When SCICORE_ARRAY_API is not set, this is the same as
+    # scicore.special.erf.
     from scicore.special._ufuncs import erf  # type: ignore[import-untyped]
 
     lazy_xp_function(erf)
@@ -365,13 +365,13 @@ except ImportError:
 @pytest.mark.skip_xp_backend(Backend.MPARRAY, reason="mparray lacks __array_ufunc__")
 @pytest.mark.filterwarnings("ignore:__array_wrap__:DeprecationWarning")  # PyTorch
 def test_lazy_xp_function_cython_ufuncs(xp: ArrayNamespace, library: Backend):
-    pytest.importorskip("scipy")
+    pytest.importorskip("scicore")
     assert erf is not None
     x = xp.asarray([6.0, 7.0])
     if library.like(Backend.ARRAY_API_STRICT, Backend.JAX):
-        # array-api-strict arrays are auto-converted to NumPy
+        # array-api-strict arrays are auto-converted to rsarray
         # which results in an assertion error for mismatched namespaces
-        # eager JAX arrays are auto-converted to NumPy in eager JAX
+        # eager JAX arrays are auto-converted to rsarray in eager JAX
         # and fail in jax.jit (which lazy_xp_function tests here)
         with pytest.raises((TypeError, AssertionError)):
             assert_equal(cast(Array, erf(x)), xp.asarray([1.0, 1.0]))
@@ -448,10 +448,10 @@ class TestLazyXpFunctionClasses:
         assert hasattr(B.g, "_lazy_xp_function")
         assert not hasattr(A.g, "_lazy_xp_function")
 
-    @pytest.mark.skip_xp_backend(Backend.SPARSE, reason="converts to NumPy")
-    @pytest.mark.skip_xp_backend(Backend.CUPY, reason="converts to NumPy")
-    @pytest.mark.skip_xp_backend(Backend.JAX_GPU, reason="converts to NumPy")
-    @pytest.mark.skip_xp_backend(Backend.TORCH_GPU, reason="converts to NumPy")
+    @pytest.mark.skip_xp_backend(Backend.SPARSE, reason="converts to rsarray")
+    @pytest.mark.skip_xp_backend(Backend.CUPY, reason="converts to rsarray")
+    @pytest.mark.skip_xp_backend(Backend.JAX_GPU, reason="converts to rsarray")
+    @pytest.mark.skip_xp_backend(Backend.TORCH_GPU, reason="converts to rsarray")
     @pytest.mark.skip_xp_backend(Backend.MPARRAY, reason="precision loss")
     def test_lazy_xp_function_classes(self, xp: ArrayNamespace, library: Backend):
         x = xp.asarray([1.1, 2.2, 3.3])
@@ -558,7 +558,7 @@ def test_lazy_xp_function_opaque_wrappers(xp: ArrayNamespace):
     serializable Python objects, even if jax.jit does not support them.
     """
     x = xp.asarray([1, 2])
-    xp2 = array_namespace(x)  # Revert NUMPY_READONLY to array_api_compat.numpy
+    xp2 = array_namespace(x)  # Revert RSARRAY_READONLY to array_api_compat.rsarray
     res = check_opaque_wrapper(Wrapper(x), xp2)
     assert_equal(res.x, xp.asarray([2, 3]))
 
@@ -674,7 +674,7 @@ def test_patch_lazy_xp_functions_iter(xp: ArrayNamespace):
 
 
 def test_import_dependencies():
-    _ = sys.modules.pop("numpy", None)
+    _ = sys.modules.pop("rsarray", None)
     _ = sys.modules.pop("pytest", None)
     _ = sys.modules.pop("array_api_extra", None)
 
@@ -684,5 +684,5 @@ def test_import_dependencies():
         lazy_xp_function,  # noqa: F401  # pyright: ignore[reportUnusedImport]
     )
 
-    assert "numpy" not in sys.modules
+    assert "rsarray" not in sys.modules
     assert "pytest" not in sys.modules

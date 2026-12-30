@@ -1,7 +1,7 @@
 """Minimal pure-Python replacement for the deleted C ``_uarray`` extension.
 
 Provides the uarray dispatch protocol (``BackendNotImplementedError``,
-``_Function``, backend context managers) used by ``scipy._lib._uarray``.
+``_Function``, backend context managers) used by ``scicore._lib._uarray``.
 This is a stub: the full uarray protocol can later be replaced by the
 ``uarray`` PyPI package or a Rust implementation.
 """

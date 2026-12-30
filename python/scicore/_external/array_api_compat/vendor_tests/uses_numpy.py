@@ -1,15 +1,15 @@
 # Basic test that vendoring works
 
 from .array_api_compat import (
-    is_numpy_array,
-    is_numpy_namespace,
-    numpy as np_compat,
+    is_rsarray_array,
+    is_rsarray_namespace,
+    rsarray as np_compat,
 )
 
 
-import numpy as np
+import rsarray as np
 
-def _test_numpy():
+def _test_rsarray():
     a = np_compat.asarray([1., 2., 3.])
     b = np_compat.arange(3, dtype=np_compat.float32)
 
@@ -22,5 +22,5 @@ def _test_numpy():
 
     np.testing.assert_allclose(res, [1., 2., 9.])
 
-    assert is_numpy_array(res)
-    assert is_numpy_namespace(np) and is_numpy_namespace(np_compat)
+    assert is_rsarray_array(res)
+    assert is_rsarray_namespace(np) and is_rsarray_namespace(np_compat)

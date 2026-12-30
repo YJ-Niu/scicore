@@ -19,7 +19,7 @@ def _dispatch(func):
     """
     Function annotation that creates a uarray multimethod from the function
     """
-    return generate_multimethod(func, _x_replacer, domain="rsarray.scipy.fft")
+    return generate_multimethod(func, _x_replacer, domain="rsarray.scicore.fft")
 
 
 @xp_capabilities(allow_dask_compute=True)
@@ -63,7 +63,7 @@ def fft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
         details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -93,7 +93,7 @@ def fft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     (DFT) can be calculated efficiently, by using symmetries in the calculated
     terms. The symmetry is highest when `n` is a power of 2, and the transform
     is therefore most efficient for these sizes. For poorly factorizable sizes,
-    `scipy.fft` uses Bluestein's algorithm [2]_ and so is never worse than
+    `scicore.fft` uses Bluestein's algorithm [2]_ and so is never worse than
     O(`n` log `n`). Further performance improvements may be seen by zero-padding
     the input using `next_fast_len`.
 
@@ -145,7 +145,7 @@ def fft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     --------
     >>> import scicore.fft
     >>> import rsarray as np
-    >>> scipy.fft.fft(np.exp(2j * np.pi * np.arange(8) / 8))
+    >>> scicore.fft.fft(np.exp(2j * np.pi * np.arange(8) / 8))
     array([-2.33486982e-16+1.14423775e-17j,  8.00000000e+00-1.25557246e-15j,
             2.33486982e-16+2.33486982e-16j,  0.00000000e+00+1.22464680e-16j,
            -1.14423775e-17+2.33486982e-16j,  0.00000000e+00+5.20784380e-16j,
@@ -212,10 +212,10 @@ def ifft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -254,7 +254,7 @@ def ifft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     --------
     >>> import scicore.fft
     >>> import rsarray as np
-    >>> scipy.fft.ifft([0, 4, 0, 0])
+    >>> scicore.fft.ifft([0, 4, 0, 0])
     array([ 1.+0.j,  0.+1.j, -1.+0.j,  0.-1.j]) # may vary
 
     Create and plot a band-limited signal with random phases:
@@ -264,7 +264,7 @@ def ifft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     >>> t = np.arange(400)
     >>> n = np.zeros((400,), dtype=complex)
     >>> n[40:60] = np.exp(1j*rng.uniform(0, 2*np.pi, (20,)))
-    >>> s = scipy.fft.ifft(n)
+    >>> s = scicore.fft.ifft(n)
     >>> plt.plot(t, s.real, 'b-', t, s.imag, 'r--')
     [<matplotlib.lines.Line2D object at ...>, <matplotlib.lines.Line2D object at ...>]
     >>> plt.legend(('real', 'imaginary'))
@@ -306,10 +306,10 @@ def rfft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -357,9 +357,9 @@ def rfft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     Examples
     --------
     >>> import scicore.fft
-    >>> scipy.fft.fft([0, 1, 0, 0])
+    >>> scicore.fft.fft([0, 1, 0, 0])
     array([ 1.+0.j,  0.-1.j, -1.+0.j,  0.+1.j]) # may vary
-    >>> scipy.fft.rfft([0, 1, 0, 0])
+    >>> scicore.fft.rfft([0, 1, 0, 0])
     array([ 1.+0.j,  0.-1.j, -1.+0.j]) # may vary
 
     Notice how the final element of the `fft` output is the complex conjugate
@@ -410,10 +410,10 @@ def irfft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -458,9 +458,9 @@ def irfft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     Examples
     --------
     >>> import scicore.fft
-    >>> scipy.fft.ifft([1, -1j, -1, 1j])
+    >>> scicore.fft.ifft([1, -1j, -1, 1j])
     array([0.+0.j,  1.+0.j,  0.+0.j,  0.+0.j]) # may vary
-    >>> scipy.fft.irfft([1, -1j, -1])
+    >>> scicore.fft.irfft([1, -1j, -1])
     array([0.,  1.,  0.,  0.])
 
     Notice how the last term in the input to the ordinary `ifft` is the
@@ -502,10 +502,10 @@ def hfft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -584,10 +584,10 @@ def ihfft(x, n=None, axis=-1, norm=None, overwrite_x=False, workers=None, *,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -658,10 +658,10 @@ def fftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -700,7 +700,7 @@ def fftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     >>> import scicore.fft
     >>> import rsarray as np
     >>> x = np.mgrid[:3, :3, :3][0]
-    >>> scipy.fft.fftn(x, axes=(1, 2))
+    >>> scicore.fft.fftn(x, axes=(1, 2))
     array([[[ 0.+0.j,   0.+0.j,   0.+0.j], # may vary
             [ 0.+0.j,   0.+0.j,   0.+0.j],
             [ 0.+0.j,   0.+0.j,   0.+0.j]],
@@ -710,7 +710,7 @@ def fftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
            [[18.+0.j,   0.+0.j,   0.+0.j],
             [ 0.+0.j,   0.+0.j,   0.+0.j],
             [ 0.+0.j,   0.+0.j,   0.+0.j]]])
-    >>> scipy.fft.fftn(x, (2, 2), axes=(0, 1))
+    >>> scicore.fft.fftn(x, (2, 2), axes=(0, 1))
     array([[[ 2.+0.j,  2.+0.j,  2.+0.j], # may vary
             [ 0.+0.j,  0.+0.j,  0.+0.j]],
            [[-2.+0.j, -2.+0.j, -2.+0.j],
@@ -721,8 +721,8 @@ def fftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     >>> [X, Y] = np.meshgrid(2 * np.pi * np.arange(200) / 12,
     ...                      2 * np.pi * np.arange(200) / 34)
     >>> S = np.sin(X) + np.cos(Y) + rng.uniform(0, 1, X.shape)
-    >>> FS = scipy.fft.fftn(S)
-    >>> plt.imshow(np.log(np.abs(scipy.fft.fftshift(FS))**2))
+    >>> FS = scicore.fft.fftn(S)
+    >>> plt.imshow(np.log(np.abs(scicore.fft.fftshift(FS))**2))
     <matplotlib.image.AxesImage object at 0x...>
     >>> plt.show()
 
@@ -772,10 +772,10 @@ def ifftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -813,7 +813,7 @@ def ifftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     >>> import scicore.fft
     >>> import rsarray as np
     >>> x = np.eye(4)
-    >>> scipy.fft.ifftn(scipy.fft.fftn(x, axes=(0,)), axes=(1,))
+    >>> scicore.fft.ifftn(scicore.fft.fftn(x, axes=(0,)), axes=(1,))
     array([[1.+0.j,  0.+0.j,  0.+0.j,  0.+0.j], # may vary
            [0.+0.j,  1.+0.j,  0.+0.j,  0.+0.j],
            [0.+0.j,  0.+0.j,  1.+0.j,  0.+0.j],
@@ -826,7 +826,7 @@ def ifftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     >>> rng = np.random.default_rng()
     >>> n = np.zeros((200,200), dtype=complex)
     >>> n[60:80, 20:40] = np.exp(1j*rng.uniform(0, 2*np.pi, (20, 20)))
-    >>> im = scipy.fft.ifftn(n).real
+    >>> im = scicore.fft.ifftn(n).real
     >>> plt.imshow(im)
     <matplotlib.image.AxesImage object at 0x...>
     >>> plt.show()
@@ -870,10 +870,10 @@ def fft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None, *
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -919,7 +919,7 @@ def fft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None, *
     >>> import scicore.fft
     >>> import rsarray as np
     >>> x = np.mgrid[:5, :5][0]
-    >>> scipy.fft.fft2(x)
+    >>> scicore.fft.fft2(x)
     array([[ 50.  +0.j        ,   0.  +0.j        ,   0.  +0.j        , # may vary
               0.  +0.j        ,   0.  +0.j        ],
            [-12.5+17.20477401j,   0.  +0.j        ,   0.  +0.j        ,
@@ -977,10 +977,10 @@ def ifft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None, 
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -1022,7 +1022,7 @@ def ifft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None, 
     >>> import scicore.fft
     >>> import rsarray as np
     >>> x = 4 * np.eye(4)
-    >>> scipy.fft.ifft2(x)
+    >>> scicore.fft.ifft2(x)
     array([[1.+0.j,  0.+0.j,  0.+0.j,  0.+0.j], # may vary
            [0.+0.j,  0.+0.j,  0.+0.j,  1.+0.j],
            [0.+0.j,  0.+0.j,  1.+0.j,  0.+0.j],
@@ -1069,10 +1069,10 @@ def rfftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -1117,13 +1117,13 @@ def rfftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     >>> import scicore.fft
     >>> import rsarray as np
     >>> x = np.ones((2, 2, 2))
-    >>> scipy.fft.rfftn(x)
+    >>> scicore.fft.rfftn(x)
     array([[[8.+0.j,  0.+0.j], # may vary
             [0.+0.j,  0.+0.j]],
            [[0.+0.j,  0.+0.j],
             [0.+0.j,  0.+0.j]]])
 
-    >>> scipy.fft.rfftn(x, axes=(2, 0))
+    >>> scicore.fft.rfftn(x, axes=(2, 0))
     array([[[4.+0.j,  0.+0.j], # may vary
             [4.+0.j,  0.+0.j]],
            [[0.+0.j,  0.+0.j],
@@ -1156,10 +1156,10 @@ def rfft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None, 
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -1185,7 +1185,7 @@ def rfft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None, 
     >>> import scicore.fft
     >>> import rsarray as np
     >>> x = np.broadcast_to([1, 0, -1, 0], (4, 4))
-    >>> scipy.fft.rfft2(x)
+    >>> scicore.fft.rfft2(x)
     array([[0.+0.j, 8.+0.j, 0.+0.j],
            [0.+0.j, 0.+0.j, 0.+0.j],
            [0.+0.j, 0.+0.j, 0.+0.j],
@@ -1238,10 +1238,10 @@ def irfftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -1291,7 +1291,7 @@ def irfftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     >>> import rsarray as np
     >>> x = np.zeros((3, 2, 2))
     >>> x[0, 0, 0] = 3 * 2 * 2
-    >>> scipy.fft.irfftn(x)
+    >>> scicore.fft.irfftn(x)
     array([[[1.,  1.],
             [1.,  1.]],
            [[1.,  1.],
@@ -1327,10 +1327,10 @@ def irfft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -1448,10 +1448,10 @@ def hfftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -1510,7 +1510,7 @@ def hfftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     >>> import scicore.fft
     >>> import rsarray as np
     >>> x = np.ones((3, 2, 2))
-    >>> scipy.fft.hfftn(x)
+    >>> scicore.fft.hfftn(x)
     array([[[12.,  0.],
             [ 0.,  0.]],
            [[ 0.,  0.],
@@ -1545,10 +1545,10 @@ def hfft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None, 
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -1572,7 +1572,7 @@ def hfft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None, 
     >>> import scicore.fft
     >>> import rsarray as np
     >>> x = np.array([[1+0j, 2+0j], [2+0j, 1+0j]])  # Hermitian-symmetric input
-    >>> scipy.fft.hfft2(x, s=(2, 2))
+    >>> scicore.fft.hfft2(x, s=(2, 2))
     array([[ 6.,  0.],
            [ 0., -2.]])
 
@@ -1616,10 +1616,10 @@ def ihfftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 
@@ -1660,12 +1660,12 @@ def ihfftn(x, s=None, axes=None, norm=None, overwrite_x=False, workers=None, *,
     >>> import scicore.fft
     >>> import rsarray as np
     >>> x = np.ones((2, 2, 2))
-    >>> scipy.fft.ihfftn(x)
+    >>> scicore.fft.ihfftn(x)
     array([[[1.+0.j,  0.+0.j], # may vary
             [0.+0.j,  0.+0.j]],
            [[0.+0.j,  0.+0.j],
             [0.+0.j,  0.+0.j]]])
-    >>> scipy.fft.ihfftn(x, axes=(2, 0))
+    >>> scicore.fft.ihfftn(x, axes=(2, 0))
     array([[[1.+0.j,  0.+0.j], # may vary
             [1.+0.j,  0.+0.j]],
            [[0.+0.j,  0.+0.j],
@@ -1699,10 +1699,10 @@ def ihfft2(x, s=None, axes=(-2, -1), norm=None, overwrite_x=False, workers=None,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     plan : object, optional
         This argument is reserved for passing in a precomputed plan provided
-        by downstream FFT vendors. It is currently not used in SciPy.
+        by downstream FFT vendors. It is currently not used in SciCore.
 
         .. versionadded:: 1.5.0
 

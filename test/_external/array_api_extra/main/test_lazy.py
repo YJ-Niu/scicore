@@ -1,7 +1,7 @@
 import contextlib
 from typing import cast
 
-import numpy as np
+import rsarray as np
 import pytest
 
 import array_api_extra as xpx  # Let some tests bypass lazy_xp_function
@@ -15,8 +15,8 @@ from array_api_extra.testing import assert_equal, lazy_xp_function
 
 lazy_xp_function(lazy_apply)
 
-as_numpy = pytest.mark.parametrize(
-    "as_numpy",
+as_rsarray = pytest.mark.parametrize(
+    "as_rsarray",
     [
         False,
         pytest.param(
@@ -34,7 +34,7 @@ as_numpy = pytest.mark.parametrize(
 )
 
 
-@as_numpy
+@as_rsarray
 @pytest.mark.parametrize("shape", [(2,), (3, 2)])
 @pytest.mark.parametrize("dtype", ["int32", "float64"])
 def test_lazy_apply_simple(
@@ -42,26 +42,26 @@ def test_lazy_apply_simple(
     library: Backend,
     shape: tuple[int, ...],
     dtype: str,
-    as_numpy: bool,
+    as_rsarray: bool,
 ):
     def f(x: Array) -> Array:
         xp2 = array_namespace(x)
-        if as_numpy or library in (Backend.NUMPY_READONLY, Backend.DASK):
+        if as_rsarray or library in (Backend.RSARRAY_READONLY, Backend.DASK):
             assert isinstance(x, np.ndarray)
         else:
             assert xp2 is xp
 
         y = xp2.broadcast_to(xp2.astype(x + 1, getattr(xp2, dtype)), shape)
-        return xp2.asarray(y, copy=True)  # PyTorch: ensure writeable NumPy array
+        return xp2.asarray(y, copy=True)  # PyTorch: ensure writeable rsarray array
 
     x = xp.asarray([1, 2], dtype=xp.int16)
     expect = xp.broadcast_to(xp.astype(x + 1, getattr(xp, dtype)), shape)
-    actual = lazy_apply(f, x, shape=shape, dtype=getattr(xp, dtype), as_numpy=as_numpy)
+    actual = lazy_apply(f, x, shape=shape, dtype=getattr(xp, dtype), as_rsarray=as_rsarray)
     assert_equal(actual, expect)
 
 
-@as_numpy
-def test_lazy_apply_broadcast(xp: ArrayNamespace, as_numpy: bool):
+@as_rsarray
+def test_lazy_apply_broadcast(xp: ArrayNamespace, as_rsarray: bool):
     """Test that default shape and dtype are broadcasted from the inputs."""
 
     def f(x: Array, y: Array) -> Array:
@@ -69,17 +69,17 @@ def test_lazy_apply_broadcast(xp: ArrayNamespace, as_numpy: bool):
 
     x = xp.asarray([1, 2], dtype=xp.int16)
     y = xp.asarray([[4], [5], [6]], dtype=xp.int32)
-    z = lazy_apply(f, x, y, as_numpy=as_numpy)
+    z = lazy_apply(f, x, y, as_rsarray=as_rsarray)
     assert_equal(z, x + y)
 
 
-@as_numpy
-def test_lazy_apply_multi_output(xp: ArrayNamespace, as_numpy: bool):
+@as_rsarray
+def test_lazy_apply_multi_output(xp: ArrayNamespace, as_rsarray: bool):
     def f(x: Array) -> tuple[Array, Array]:
         xp2 = array_namespace(x)
         y = x + xp2.asarray(2, dtype=xp2.int8)  # Sparse: bad dtype propagation
         z = xp2.broadcast_to(xp2.astype(x + 1, xp2.int16), (3, 2))
-        z = xp2.asarray(z, copy=True)  # PyTorch: ensure writeable NumPy array
+        z = xp2.asarray(z, copy=True)  # PyTorch: ensure writeable rsarray array
         return y, z
 
     x = xp.asarray([1, 2], dtype=xp.int8)
@@ -88,7 +88,7 @@ def test_lazy_apply_multi_output(xp: ArrayNamespace, as_numpy: bool):
         xp.asarray([[2, 3], [2, 3], [2, 3]], dtype=xp.int16),
     )
     actual = lazy_apply(
-        f, x, shape=((2,), (3, 2)), dtype=(xp.int8, xp.int16), as_numpy=as_numpy
+        f, x, shape=((2,), (3, 2)), dtype=(xp.int8, xp.int16), as_rsarray=as_rsarray
     )
     assert isinstance(actual, tuple)
     assert len(actual) == 2
@@ -97,7 +97,7 @@ def test_lazy_apply_multi_output(xp: ArrayNamespace, as_numpy: bool):
 
 
 @pytest.mark.parametrize(
-    "as_numpy",
+    "as_rsarray",
     [
         False,
         pytest.param(
@@ -113,7 +113,7 @@ def test_lazy_apply_multi_output(xp: ArrayNamespace, as_numpy: bool):
         ),
     ],
 )
-def test_lazy_apply_multi_output_broadcast_dtype(xp: ArrayNamespace, as_numpy: bool):
+def test_lazy_apply_multi_output_broadcast_dtype(xp: ArrayNamespace, as_rsarray: bool):
     """
     If dtype is omitted and there are multiple shapes, use the same
     dtype for all output arrays, broadcasted from the inputs
@@ -128,7 +128,7 @@ def test_lazy_apply_multi_output_broadcast_dtype(xp: ArrayNamespace, as_numpy: b
         xp.asarray([4, 5], dtype=xp.float64),
         xp.asarray([-2, -1], dtype=xp.float64),
     )
-    actual = lazy_apply(f, x, y, shape=((2,), (2,)), as_numpy=as_numpy)
+    actual = lazy_apply(f, x, y, shape=((2,), (2,)), as_rsarray=as_rsarray)
     assert isinstance(actual, tuple)
     assert len(actual) == 2
     assert_equal(actual[0], expect[0])
@@ -174,11 +174,11 @@ def test_lazy_apply_dont_run_on_meta(da: ArrayNamespace):
     assert_equal(y, x + 1)
 
 
-def test_lazy_apply_dask_non_numpy_meta(da: ArrayNamespace):
-    """Test Dask wrapping around a meta-namespace other than numpy."""
+def test_lazy_apply_dask_non_rsarray_meta(da: ArrayNamespace):
+    """Test Dask wrapping around a meta-namespace other than rsarray."""
     # At the moment of writing, of all Array API namespaces CuPy is
     # the only one that Dask supports.
-    # For this reason, we can only test as_numpy=False since
+    # For this reason, we can only test as_rsarray=False since
     # np.asarray(cp.Array) is blocked by the transfer guard.
 
     cp = pytest.importorskip("cupy")
@@ -275,7 +275,7 @@ def test_lazy_apply_none_shape_broadcast(xp: ArrayNamespace):
 
 
 @pytest.mark.parametrize(
-    "as_numpy",
+    "as_rsarray",
     [
         False,
         pytest.param(
@@ -297,16 +297,16 @@ def test_lazy_apply_none_shape_broadcast(xp: ArrayNamespace):
         ),
     ],
 )
-def test_lazy_apply_device(xp: ArrayNamespace, as_numpy: bool, device: Device):
+def test_lazy_apply_device(xp: ArrayNamespace, as_rsarray: bool, device: Device):
     def f(x: Array) -> Array:
         xp2 = array_namespace(x)
         # Deliberately forgetting to add device here to test that the
         # output is transferred to the right device. This is necessary when
-        # as_numpy=True anyway.
+        # as_rsarray=True anyway.
         return xp2.zeros(x.shape, dtype=x.dtype)
 
     x = xp.asarray([1, 2], device=device)
-    y = lazy_apply(f, x, as_numpy=as_numpy)
+    y = lazy_apply(f, x, as_rsarray=as_rsarray)
     assert _compat.device(y) == device
 
 
@@ -348,7 +348,7 @@ def test_lazy_apply_scalars_and_nones(xp: ArrayNamespace, library: Backend):
     assert_equal(w, x + 3)
 
 
-def check_lazy_apply_kwargs(x: Array, expect_cls: type, as_numpy: bool) -> Array:
+def check_lazy_apply_kwargs(x: Array, expect_cls: type, as_rsarray: bool) -> Array:
     is_dask = is_dask_array(x)
     recursive: list[object] = []
     if not is_dask:  # dask.delayed crashes on recursion
@@ -391,20 +391,20 @@ def check_lazy_apply_kwargs(x: Array, expect_cls: type, as_numpy: bool) -> Array
         recursive=recursive,
         shape=x.shape,
         dtype=x.dtype,
-        as_numpy=as_numpy,
+        as_rsarray=as_rsarray,
     )
 
 
 lazy_xp_function(check_lazy_apply_kwargs)
 
 
-@as_numpy
-def test_lazy_apply_kwargs(xp: ArrayNamespace, library: Backend, as_numpy: bool):
-    """When as_numpy=True, search and replace arrays in the (nested) keywords arguments
-    with numpy arrays, and leave the rest untouched."""
+@as_rsarray
+def test_lazy_apply_kwargs(xp: ArrayNamespace, library: Backend, as_rsarray: bool):
+    """When as_rsarray=True, search and replace arrays in the (nested) keywords arguments
+    with rsarray arrays, and leave the rest untouched."""
     x = xp.asarray(0)
-    expect_cls = np.ndarray if as_numpy or library is Backend.DASK else type(x)
-    actual = check_lazy_apply_kwargs(x, expect_cls, as_numpy)
+    expect_cls = np.ndarray if as_rsarray or library is Backend.DASK else type(x)
+    actual = check_lazy_apply_kwargs(x, expect_cls, as_rsarray)
     assert_equal(actual, x + 1)
 
 

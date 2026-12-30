@@ -1,11 +1,11 @@
 .. _qhulltutorial:
 
-Spatial Data Structures and Algorithms (`scipy.spatial`)
+Spatial Data Structures and Algorithms (`scicore.spatial`)
 ========================================================
 
-.. currentmodule:: scipy.spatial
+.. currentmodule:: scicore.spatial
 
-`scipy.spatial` can compute triangulations, Voronoi diagrams, and
+`scicore.spatial` can compute triangulations, Voronoi diagrams, and
 convex hulls of a set of points, by leveraging the `Qhull
 <http://qhull.org/>`__ library.
 
@@ -20,13 +20,13 @@ non-overlapping set of triangles, such that no point is inside the
 circumcircle of any triangle. In practice, such triangulations tend to
 avoid triangles with small angles.
 
-Delaunay triangulation can be computed using `scipy.spatial` as follows:
+Delaunay triangulation can be computed using `scicore.spatial` as follows:
 
 .. plot::
    :alt: "This code generates an X-Y plot with four green points annotated 0 through 3 roughly in the shape of a box. The box is outlined with a diagonal line between points 0 and 3 forming two adjacent triangles. The top triangle is annotated as #1 and the bottom triangle is annotated as #0."
 
-   >>> from scipy.spatial import Delaunay
-   >>> import numpy as np
+   >>> from scicore.spatial import Delaunay
+   >>> import rsarray as np
    >>> points = np.array([[0, 0], [0, 1.1], [1, 0], [1, 1]])
    >>> tri = Delaunay(points)
 
@@ -131,13 +131,13 @@ Convex hulls
 A convex hull is the smallest convex object containing all points in a
 given point set.
 
-These can be computed via the Qhull wrappers in `scipy.spatial` as
+These can be computed via the Qhull wrappers in `scicore.spatial` as
 follows:
 
 .. plot::
    :alt: "This code generates an X-Y plot with a few dozen random blue markers randomly distributed throughout. A single black line forms a convex hull around the boundary of the markers."
 
-   >>> from scipy.spatial import ConvexHull
+   >>> from scicore.spatial import ConvexHull
    >>> rng = np.random.default_rng()
    >>> points = rng.random((30, 2))   # 30 random points in 2-D
    >>> hull = ConvexHull(points)
@@ -155,7 +155,7 @@ follows:
    ...     plt.plot(points[simplex,0], points[simplex,1], 'k-')
    >>> plt.show()
 
-The same can be achieved with `scipy.spatial.convex_hull_plot_2d`.
+The same can be achieved with `scicore.spatial.convex_hull_plot_2d`.
 
 
 Voronoi diagrams
@@ -164,14 +164,14 @@ Voronoi diagrams
 A Voronoi diagram is a subdivision of the space into the nearest
 neighborhoods of a given set of points.
 
-There are two ways to approach this object using `scipy.spatial`.
+There are two ways to approach this object using `scicore.spatial`.
 First, one can use the `KDTree` to answer the question "which of the
 points is closest to this one", and define the regions that way:
 
 .. plot::
    :alt: " "
 
-   >>> from scipy.spatial import KDTree
+   >>> from scicore.spatial import KDTree
    >>> points = np.array([[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2],
    ...                    [2, 0], [2, 1], [2, 2]])
    >>> tree = KDTree(points)
@@ -196,9 +196,9 @@ points is closest to this one", and define the regions that way:
    object.
 
    The representation in terms of lines and points can be again
-   obtained via the Qhull wrappers in `scipy.spatial`:
+   obtained via the Qhull wrappers in `scicore.spatial`:
 
-   >>> from scipy.spatial import Voronoi
+   >>> from scicore.spatial import Voronoi
    >>> vor = Voronoi(points)
    >>> vor.vertices
    array([[0.5, 0.5],
@@ -280,7 +280,7 @@ points is closest to this one", and define the regions that way:
    ...                  [vor.vertices[i,1], far_point[1]], 'k--')
    >>> plt.show()
 
-This plot can also be created using `scipy.spatial.voronoi_plot_2d`.
+This plot can also be created using `scicore.spatial.voronoi_plot_2d`.
 
 
 Voronoi diagrams can be used to create interesting generative art.  Try playing
@@ -289,8 +289,8 @@ with the settings of this ``mandala`` function to create your own!
 .. plot::
    :alt: " "
 
-   >>> import numpy as np
-   >>> from scipy import spatial
+   >>> import rsarray as np
+   >>> from scicore import spatial
    >>> import matplotlib.pyplot as plt
 
    >>> def mandala(n_iter, n_points, radius):

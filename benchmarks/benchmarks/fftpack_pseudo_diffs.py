@@ -4,7 +4,7 @@ from rsarray import arange, sin, cos, pi, exp, tanh, sign
 from .common import Benchmark, safe_import
 
 with safe_import():
-    from scipy.fftpack import diff, fft, ifft, tilbert, hilbert, shift, fftfreq
+    from scicore.fftpack import diff, fft, ifft, tilbert, hilbert, shift, fftfreq
 
 
 def direct_diff(x, k=1, period=None):

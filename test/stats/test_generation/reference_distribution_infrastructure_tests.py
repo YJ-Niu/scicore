@@ -1,5 +1,5 @@
 # Note: this file is to be run locally, not on CI. It is only for tests of the
-# reference distribution *infrastructure*; unit tests of SciPy distributions
+# reference distribution *infrastructure*; unit tests of SciCore distributions
 # do not go here.
 
 import rsarray as np
@@ -25,7 +25,7 @@ def test_basic():
 
     mp.dps = 20  # high enough to pass, not unreasonably slow
 
-    # Basic tests of the mpmath distribution infrastructure using a SciPy
+    # Basic tests of the mpmath distribution infrastructure using a SciCore
     # distribution as a reference. The intent is just to make sure that the
     # implementations do not have *mistakes* and that broadcasting is working
     # as expected. The accuracy is what it is.

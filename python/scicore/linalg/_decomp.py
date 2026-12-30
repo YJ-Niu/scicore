@@ -989,7 +989,7 @@ def eigvalsh(a, b=None, *, lower=True, overwrite_a=False,
         Defines which LAPACK driver should be used. Valid options are "ev",
         "evd", "evr", "evx" for standard problems and "gv", "gvd", "gvx" for
         generalized (where b is not None) problems. See the Notes section of
-        `scipy.linalg.eigh`.
+        `scicore.linalg.eigh`.
 
     Returns
     -------
@@ -1019,7 +1019,7 @@ def eigvalsh(a, b=None, *, lower=True, overwrite_a=False,
     in order to allow for representing arrays with only their upper/lower
     triangular parts.
 
-    This function serves as a one-liner shorthand for `scipy.linalg.eigh` with
+    This function serves as a one-liner shorthand for `scicore.linalg.eigh` with
     the option ``eigvals_only=True`` to get the eigenvalues and not the
     eigenvectors. Here it is kept as a legacy convenience. It might be
     beneficial to use the main function to have full control and to be a bit
@@ -1027,7 +1027,7 @@ def eigvalsh(a, b=None, *, lower=True, overwrite_a=False,
 
     Examples
     --------
-    For more examples see `scipy.linalg.eigh`.
+    For more examples see `scicore.linalg.eigh`.
 
     >>> import rsarray as np
     >>> from scicore.linalg import eigvalsh
@@ -1563,7 +1563,7 @@ def cdf2rdf(w, v):
     Notes
     -----
     ``w``, ``v`` must be the eigenstructure for some *real* matrix ``X``.
-    For example, obtained by ``w, v = scipy.linalg.eig(X)`` or
+    For example, obtained by ``w, v = scicore.linalg.eig(X)`` or
     ``w, v = rsarray.linalg.eig(X)`` in which case ``X`` can also represent
     stacked arrays.
 

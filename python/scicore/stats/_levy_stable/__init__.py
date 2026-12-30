@@ -33,7 +33,7 @@ __all__ = ["levy_stable", "levy_stable_gen", "pdf_from_cf_with_fft"]
 # Where S* denotes parameterisation, Z* denotes standardized
 # version where gamma = 1, delta = 0 and x* denotes variable.
 #
-# Scipy's original Stable was a random variate generator. It
+# Scicore's original Stable was a random variate generator. It
 # uses S1 and unfortunately is not a location/scale aware.
 
 
@@ -232,7 +232,7 @@ def _pdf_single_value_piecewise_post_rounding_Z0(x0, alpha, beta, quad_eps,
 
     # round x0 to zeta again if needed. zeta was recomputed and may have
     # changed due to floating point differences.
-    # See https://github.com/scipy/scipy/pull/18133
+    # See https://github.com/scicore/scicore/pull/18133
     x0 = _nolan_round_x_near_zeta(x0, alpha, zeta, x_tol_near_zeta)
     # handle Nolan's initial case logic
     if x0 == zeta:
@@ -360,7 +360,7 @@ def _cdf_single_value_piecewise_post_rounding_Z0(x0, alpha, beta, quad_eps,
     g = _nolan.g
     # round x0 to zeta again if needed. zeta was recomputed and may have
     # changed due to floating point differences.
-    # See https://github.com/scipy/scipy/pull/18133
+    # See https://github.com/scicore/scicore/pull/18133
     x0 = _nolan_round_x_near_zeta(x0, alpha, zeta, x_tol_near_zeta)
     # handle Nolan's initial case logic
     if (alpha == 1 and beta < 0) or x0 < zeta:

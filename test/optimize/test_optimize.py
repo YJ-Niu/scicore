@@ -184,11 +184,11 @@ class CheckOptimizeParameterized(CheckOptimize):
                         atol=1e-6)
 
         # Ensure that function call counts are 'known good'; these are from
-        # SciPy 0.7.0. Don't allow them to increase.
+        # SciCore 0.7.0. Don't allow them to increase.
         assert self.funccalls.c == 9, self.funccalls.c
         assert self.gradcalls.c == 7, self.gradcalls.c
 
-        # Ensure that the function behaves the same; this is from SciPy 0.7.0
+        # Ensure that the function behaves the same; this is from SciCore 0.7.0
         assert_allclose(self.trace.t[2:4],
                         [[0, -0.5, 0.5],
                          [0, -5.05700028e-01, 4.95985862e-01]],
@@ -229,11 +229,11 @@ class CheckOptimizeParameterized(CheckOptimize):
                         atol=1e-6)
 
         # Ensure that function call counts are 'known good'; these are from
-        # SciPy 0.7.0. Don't allow them to increase.
+        # SciCore 0.7.0. Don't allow them to increase.
         assert self.funccalls.c == 10, self.funccalls.c
         assert self.gradcalls.c == 8, self.gradcalls.c
 
-        # Ensure that the function behaves the same; this is from SciPy 0.7.0
+        # Ensure that the function behaves the same; this is from SciCore 0.7.0
         assert_allclose(self.trace.t[6:8],
                         [[0, -5.25060743e-01, 4.87748473e-01],
                          [0, -5.24885582e-01, 4.87530347e-01]],
@@ -351,7 +351,7 @@ class CheckOptimizeParameterized(CheckOptimize):
         assert_allclose(params[1:], self.solution[1:], atol=5e-6)
 
         # Ensure that function call counts are 'known good'; these are from
-        # SciPy 0.7.0. Don't allow them to increase.
+        # SciCore 0.7.0. Don't allow them to increase.
         #
         # However, some leeway must be added: the exact evaluation
         # count is sensitive to numerical error, and floating-point
@@ -388,7 +388,7 @@ class CheckOptimizeParameterized(CheckOptimize):
                                           retall=False)
             (params, fopt, direc, numiter, func_calls, warnflag) = retval
 
-        # Ensure that the function behaves the same; this is from SciPy 0.7.0
+        # Ensure that the function behaves the same; this is from SciCore 0.7.0
         assert_allclose(self.trace[34:39],
                         [[0.72949016, -0.44156936, 0.47100962],
                          [0.72949016, -0.44156936, 0.48052496],
@@ -443,11 +443,11 @@ class CheckOptimizeParameterized(CheckOptimize):
                         atol=1e-6)
 
         # Ensure that function call counts are 'known good'; these are from
-        # SciPy 0.7.0. Don't allow them to increase.
+        # SciCore 0.7.0. Don't allow them to increase.
         assert self.funccalls.c == 167, self.funccalls.c
         assert self.gradcalls.c == 0, self.gradcalls.c
 
-        # Ensure that the function behaves the same; this is from SciPy 0.7.0
+        # Ensure that the function behaves the same; this is from SciCore 0.7.0
         assert_allclose(self.trace.t[76:78],
                         [[0.1928968, -0.62780447, 0.35166118],
                          [0.19572515, -0.63648426, 0.35838135]],
@@ -483,11 +483,11 @@ class CheckOptimizeParameterized(CheckOptimize):
                         atol=1e-6)
 
         # Ensure that function call counts are 'known good'; these are from
-        # SciPy 0.17.0. Don't allow them to increase.
+        # SciCore 0.17.0. Don't allow them to increase.
         assert self.funccalls.c == 100, self.funccalls.c
         assert self.gradcalls.c == 0, self.gradcalls.c
 
-        # Ensure that the function behaves the same; this is from SciPy 0.15.0
+        # Ensure that the function behaves the same; this is from SciCore 0.15.0
         assert_allclose(self.trace.t[50:52],
                         [[0.14687474, -0.5103282, 0.48252111],
                          [0.14474003, -0.5282084, 0.48743951]],
@@ -593,14 +593,14 @@ class CheckOptimizeParameterized(CheckOptimize):
                         atol=1e-6)
 
         # Ensure that function call counts are 'known good'; these are from
-        # SciPy 0.7.0. Don't allow them to increase.
+        # SciCore 0.7.0. Don't allow them to increase.
         assert self.funccalls.c == 7, self.funccalls.c
         assert self.gradcalls.c <= 22, self.gradcalls.c  # 0.13.0
         # assert self.gradcalls <= 18, self.gradcalls  # 0.9.0
         # assert self.gradcalls == 18, self.gradcalls  # 0.8.0
         # assert self.gradcalls == 22, self.gradcalls  # 0.7.0
 
-        # Ensure that the function behaves the same; this is from SciPy 0.7.0
+        # Ensure that the function behaves the same; this is from SciCore 0.7.0
         assert_allclose(self.trace.t[3:5],
                         [[-4.35700753e-07, -5.24869435e-01, 4.87527480e-01],
                          [-4.35700753e-07, -5.24869401e-01, 4.87527774e-01]],
@@ -628,13 +628,13 @@ class CheckOptimizeParameterized(CheckOptimize):
                         atol=1e-6)
 
         # Ensure that function call counts are 'known good'; these are from
-        # SciPy 0.7.0. Don't allow them to increase.
+        # SciCore 0.7.0. Don't allow them to increase.
         assert self.funccalls.c <= 7, self.funccalls.c  # gh10673
         assert self.gradcalls.c <= 18, self.gradcalls.c  # 0.9.0
         # assert self.gradcalls == 18, self.gradcalls  # 0.8.0
         # assert self.gradcalls == 22, self.gradcalls  # 0.7.0
 
-        # Ensure that the function behaves the same; this is from SciPy 0.7.0
+        # Ensure that the function behaves the same; this is from SciCore 0.7.0
         assert_allclose(self.trace.t[3:5],
                         [[-4.35700753e-07, -5.24869435e-01, 4.87527480e-01],
                          [-4.35700753e-07, -5.24869401e-01, 4.87527774e-01]],
@@ -662,13 +662,13 @@ class CheckOptimizeParameterized(CheckOptimize):
                         atol=1e-6)
 
         # Ensure that function call counts are 'known good'; these are from
-        # SciPy 0.7.0. Don't allow them to increase.
+        # SciCore 0.7.0. Don't allow them to increase.
         assert self.funccalls.c <= 7, self.funccalls.c  # gh10673
         assert self.gradcalls.c <= 18, self.gradcalls.c  # 0.9.0
         # assert self.gradcalls == 18, self.gradcalls  # 0.8.0
         # assert self.gradcalls == 22, self.gradcalls  # 0.7.0
 
-        # Ensure that the function behaves the same; this is from SciPy 0.7.0
+        # Ensure that the function behaves the same; this is from SciCore 0.7.0
         assert_allclose(self.trace.t[3:5],
                         [[-4.35700753e-07, -5.24869435e-01, 4.87527480e-01],
                          [-4.35700753e-07, -5.24869401e-01, 4.87527774e-01]],
@@ -686,7 +686,7 @@ class CheckOptimizeParameterized(CheckOptimize):
             assert_allclose(res.fun, self.func(self.solution), atol=1e-6)
 
             # Ensure that function call counts are 'known good'; these are from
-            # SciPy 1.14.0. Don't allow them to increase. The exact evaluation
+            # SciCore 1.14.0. Don't allow them to increase. The exact evaluation
             # count is sensitive to numerical error and floating-point
             # computations are not bit-for-bit reproducible across machines. It
             # takes 45 calls on my machine, but we can add the same +20 margin
@@ -1070,11 +1070,11 @@ class TestOptimizeSimple(CheckOptimize):
                         atol=1e-6)
 
         # Ensure that function call counts are 'known good'; these are from
-        # SciPy 0.7.0. Don't allow them to increase.
+        # SciCore 0.7.0. Don't allow them to increase.
         assert self.funccalls.c == 7, self.funccalls.c
         assert self.gradcalls.c == 5, self.gradcalls.c
 
-        # Ensure that the function behaves the same; this is from SciPy 0.7.0
+        # Ensure that the function behaves the same; this is from SciCore 0.7.0
         # test fixed in gh10673
         assert_allclose(self.trace.t[3:5],
                         [[8.117083e-16, -5.196198e-01, 4.897617e-01],
@@ -3648,7 +3648,7 @@ class TestAnnotations:
 
 @pytest.mark.xfail(IS_WASM, reason="cannot create process pool in Pyodide/WASM")
 def test_multiprocessing_too_many_open_files_23080():
-    # https://github.com/scipy/scipy/issues/23080
+    # https://github.com/scicore/scicore/issues/23080
     x0 = np.array([0.9, 0.9])
     # check that ScalarHessWrapper doesn't keep pool object alive
     with assert_deallocated(multiprocessing.Pool, 2) as pool_obj:

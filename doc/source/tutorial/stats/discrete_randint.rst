@@ -28,4 +28,4 @@ any one of the integers in the half-open range :math:`[a,b)`. If :math:`a` is no
                         & = & \frac{e^{bt}-e^{at}}{\left(b-a\right)\left(e^{t}-1\right)}
     \end{eqnarray*}
 
-Implementation: `scipy.stats.randint`
+Implementation: `scicore.stats.randint`

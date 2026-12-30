@@ -276,19 +276,19 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
         In the latter case, the frequencies in `cutoff` should be positive
         and monotonically increasing between 0 and `fs/2`. The values 0
         and `fs/2` must not be included in `cutoff`. It should be noted
-        that this is different from the behavior of `~scipy.signal.iirdesign`,
+        that this is different from the behavior of `~scicore.signal.iirdesign`,
         where the cutoff is the half-power point (-3 dB).
     width : float or None, optional
-        If not ``None``, then a `~scipy.signal.windows.kaiser` window is calculated
+        If not ``None``, then a `~scicore.signal.windows.kaiser` window is calculated
         where `width` specifies the approximate width of the transition region
         (expressed in the same unit as `fs`). This is achieved by utilizing
-        `~scipy.signal.kaiser_atten` to calculate an attenuation which is passed to
-        `~scipy.signal.kaiser_beta` for determining the β parameter for the kaiser
+        `~scicore.signal.kaiser_atten` to calculate an attenuation which is passed to
+        `~scicore.signal.kaiser_beta` for determining the β parameter for the kaiser
         window. In this case, the `window` argument is ignored.
     window : str or tuple of str and parameter values, optional
         Desired window to use. Default is ``'hamming'``. The window will be symmetric,
         unless a suffix ``'_periodic'`` is appended to the window name (e.g.,
-        ``'hamming_periodic'``) Consult `~scipy.signal.get_window` for a list of windows
+        ``'hamming_periodic'``) Consult `~scicore.signal.get_window` for a list of windows
         and required parameters.
     pass_zero : {True, False, 'bandpass', 'lowpass', 'highpass', 'bandstop'}, optional
         Toggles the zero frequency bin (or DC gain) to be in the passband (``True``) or
@@ -439,7 +439,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
 
     The plot shows that the choice of window mainly influences the balance of the
     suppression in the stopband against the width of the transition region. Note that
-    utilizing the `~scipy.signal.windows.boxcar` window corresponds to just truncating
+    utilizing the `~scicore.signal.windows.boxcar` window corresponds to just truncating
     the ideal infinite impulse response to the length of `numtaps` samples.
 
     The last example illustrates  how to use the `cutoff` and `pass_zero` parameters to
@@ -472,7 +472,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
     ...             xlim=(0, 1))
     >>> plt.show()
     """
-    # NB: scipy's version of array_namespace returns `np_compat` for int or floats
+    # NB: scicore's version of array_namespace returns `np_compat` for int or floats
     xp = array_namespace(cutoff)
 
     # The major enhancements to this function added in November 2010 were
@@ -611,7 +611,7 @@ def firwin2(numtaps, freq, gain, *, nfreqs=None, window='hamming',
     window : str or (str, float) or float, or None, optional
         Desired window to use. Default is ``'hamming'``. The window will be symmetric,
         unless a suffix ``'_periodic'`` is appended to the window name (e.g.,
-        ``'hamming_periodic'``) Consult `~scipy.signal.get_window` for a list of windows
+        ``'hamming_periodic'``) Consult `~scicore.signal.get_window` for a list of windows
         and required parameters. If ``None``, no window function is applied.
     antisymmetric : bool, optional
         Whether resulting impulse response is symmetric/antisymmetric.
@@ -1439,7 +1439,7 @@ def firwin_2d(hsize, window, *, fc=None, fs=2, circular=False,
         circularly symmetric 2-D windows. Each element should be a string or tuple of
         string and parameter values. The generated windows will be symmetric, unless a
         suffix ``'_periodic'`` is appended to the window name (e.g.,
-        ``'hamming_periodic'``). Consult `~scipy.signal.get_window` for a list of
+        ``'hamming_periodic'``). Consult `~scicore.signal.get_window` for a list of
         windows and required parameters.
     fc : float or 1-D array_like, optional
         Cutoff frequency of the filter in the same units as `fs`. This defines

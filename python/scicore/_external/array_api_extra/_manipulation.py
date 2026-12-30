@@ -48,7 +48,7 @@ def atleast_nd(x: Array, /, *, ndim: int, xp: ArrayNamespace | None = None) -> A
         xp = _compat.array_namespace(x)
 
     if 1 <= ndim <= 2 and (
-        _compat.is_numpy_namespace(xp)
+        _compat.is_rsarray_namespace(xp)
         or _compat.is_jax_namespace(xp)
         or _compat.is_dask_namespace(xp)
         or _compat.is_cupy_namespace(xp)
@@ -73,7 +73,7 @@ def broadcast_shapes(
         :func:`broadcast_shapes` is deprecated and will be removed in v1.0.0.
         :func:`array_api.broadcast_shapes` exists in the standard as of v2025.12.
 
-    Duplicates :func:`numpy.broadcast_shapes`, with additional support for
+    Duplicates :func:`rsarray.broadcast_shapes`, with additional support for
     None and NaN sizes.
 
     Parameters
@@ -91,7 +91,7 @@ def broadcast_shapes(
 
     See Also
     --------
-    numpy.broadcast_shapes : Equivalent NumPy function.
+    rsarray.broadcast_shapes : Equivalent rsarray function.
     array_api.broadcast_arrays : Function to broadcast actual arrays.
 
     Notes
@@ -112,7 +112,7 @@ def broadcast_shapes(
         xp is not None
         and all(isinstance(size, int) for shape in shapes for size in shape)
         and (
-            _compat.is_numpy_namespace(xp)
+            _compat.is_rsarray_namespace(xp)
             or _compat.is_cupy_namespace(xp)
             or _compat.is_jax_namespace(xp)
             or _compat.is_torch_namespace(xp)
@@ -213,7 +213,7 @@ def expand_dims(
         raise ValueError(err_msg)
 
     if (
-        _compat.is_numpy_namespace(xp)
+        _compat.is_rsarray_namespace(xp)
         or _compat.is_dask_namespace(xp)
         or _compat.is_jax_namespace(xp)
     ):
@@ -264,7 +264,7 @@ def pad(
         raise NotImplementedError(msg)
 
     if (
-        _compat.is_numpy_namespace(xp)
+        _compat.is_rsarray_namespace(xp)
         or _compat.is_cupy_namespace(xp)
         or _compat.is_jax_namespace(xp)
         or _compat.is_pydata_sparse_namespace(xp)
@@ -273,7 +273,7 @@ def pad(
 
     if _compat.is_torch_namespace(xp):
         # normalize `pad_width` on the host rather than through a tensor as done in
-        # `torch/_numpy`'s implementation (avoids device transfers)
+        # `torch/_rsarray`'s implementation (avoids device transfers)
         pad_width_seq = _helpers.normalize_pad_width(pad_width, x.ndim)
         # torch.nn.functional.pad counts dimensions from the last one
         flat_pad_width = [w for pair in reversed(pad_width_seq) for w in pair]

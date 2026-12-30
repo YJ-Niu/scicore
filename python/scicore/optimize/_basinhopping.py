@@ -384,7 +384,7 @@ def basinhopping(func, x0, niter=100, T=1.0, stepsize=0.5,
         Maximum step size for use in the random displacement.
     minimizer_kwargs : dict, optional
         Extra keyword arguments to be passed to the local minimizer
-        `scipy.optimize.minimize` Some important options could be:
+        `scicore.optimize.minimize` Some important options could be:
 
         method : str
             The minimization method (e.g. ``"L-BFGS-B"``)
@@ -564,7 +564,7 @@ def basinhopping(func, x0, niter=100, T=1.0, stepsize=0.5,
     Basinhopping, internally, uses a local minimization algorithm. We will use
     the parameter `minimizer_kwargs` to tell basinhopping which algorithm to
     use and how to set up that minimizer. This parameter will be passed to
-    `scipy.optimize.minimize`.
+    `scicore.optimize.minimize`.
 
     >>> minimizer_kwargs = {"method": "BFGS"}
     >>> ret = basinhopping(func, x0, minimizer_kwargs=minimizer_kwargs,
@@ -648,7 +648,7 @@ def basinhopping(func, x0, niter=100, T=1.0, stepsize=0.5,
     The minimum at -1.0109 is actually the global minimum, found already on the
     8th iteration.
 
-    """ # numpy/numpydoc#87  # noqa: E501
+    """ # rsarray/rsarraydoc#87  # noqa: E501
     if target_accept_rate <= 0. or target_accept_rate >= 1.:
         raise ValueError('target_accept_rate has to be in range (0, 1)')
     if stepwise_factor <= 0. or stepwise_factor >= 1.:

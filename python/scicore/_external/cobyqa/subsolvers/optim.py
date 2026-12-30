@@ -30,17 +30,17 @@ def tangential_byrd_omojokun(grad, hess_prod, xl, xu, delta, debug, **kwargs):
 
     Parameters
     ----------
-    grad : `numpy.ndarray`, shape (n,)
+    grad : `rsarray.ndarray`, shape (n,)
         Gradient :math:`g` as shown above.
     hess_prod : callable
         Product of the Hessian matrix :math:`H` with any vector.
 
-            ``hess_prod(s) -> `numpy.ndarray`, shape (n,)``
+            ``hess_prod(s) -> `rsarray.ndarray`, shape (n,)``
 
         returns the product :math:`H s`.
-    xl : `numpy.ndarray`, shape (n,)
+    xl : `rsarray.ndarray`, shape (n,)
         Lower bounds :math:`l` as shown above.
-    xu : `numpy.ndarray`, shape (n,)
+    xu : `rsarray.ndarray`, shape (n,)
         Upper bounds :math:`u` as shown above.
     delta : float
         Trust-region radius :math:`\Delta` as shown above.
@@ -49,7 +49,7 @@ def tangential_byrd_omojokun(grad, hess_prod, xl, xu, delta, debug, **kwargs):
 
     Returns
     -------
-    `numpy.ndarray`, shape (n,)
+    `rsarray.ndarray`, shape (n,)
         Approximate solution :math:`s`.
 
     Other Parameters
@@ -353,23 +353,23 @@ def constrained_tangential_byrd_omojokun(
 
     Parameters
     ----------
-    grad : `numpy.ndarray`, shape (n,)
+    grad : `rsarray.ndarray`, shape (n,)
         Gradient :math:`g` as shown above.
     hess_prod : callable
         Product of the Hessian matrix :math:`H` with any vector.
 
-            ``hess_prod(s) -> `numpy.ndarray`, shape (n,)``
+            ``hess_prod(s) -> `rsarray.ndarray`, shape (n,)``
 
         returns the product :math:`H s`.
-    xl : `numpy.ndarray`, shape (n,)
+    xl : `rsarray.ndarray`, shape (n,)
         Lower bounds :math:`l` as shown above.
-    xu : `numpy.ndarray`, shape (n,)
+    xu : `rsarray.ndarray`, shape (n,)
         Upper bounds :math:`u` as shown above.
-    aub : `numpy.ndarray`, shape (m_linear_ub, n)
+    aub : `rsarray.ndarray`, shape (m_linear_ub, n)
         Coefficient matrix :math:`A_{\scriptscriptstyle I}` as shown above.
-    bub : `numpy.ndarray`, shape (m_linear_ub,)
+    bub : `rsarray.ndarray`, shape (m_linear_ub,)
         Right-hand side :math:`b_{\scriptscriptstyle I}` as shown above.
-    aeq : `numpy.ndarray`, shape (m_linear_eq, n)
+    aeq : `rsarray.ndarray`, shape (m_linear_eq, n)
         Coefficient matrix :math:`A_{\scriptscriptstyle E}` as shown above.
     delta : float
         Trust-region radius :math:`\Delta` as shown above.
@@ -378,7 +378,7 @@ def constrained_tangential_byrd_omojokun(
 
     Returns
     -------
-    `numpy.ndarray`, shape (n,)
+    `rsarray.ndarray`, shape (n,)
         Approximate solution :math:`s`.
 
     Other Parameters
@@ -762,17 +762,17 @@ def normal_byrd_omojokun(aub, bub, aeq, beq, xl, xu, delta, debug, **kwargs):
 
     Parameters
     ----------
-    aub : `numpy.ndarray`, shape (m_linear_ub, n)
+    aub : `rsarray.ndarray`, shape (m_linear_ub, n)
         Matrix :math:`A_{\scriptscriptstyle I}` as shown above.
-    bub : `numpy.ndarray`, shape (m_linear_ub,)
+    bub : `rsarray.ndarray`, shape (m_linear_ub,)
         Vector :math:`b_{\scriptscriptstyle I}` as shown above.
-    aeq : `numpy.ndarray`, shape (m_linear_eq, n)
+    aeq : `rsarray.ndarray`, shape (m_linear_eq, n)
         Matrix :math:`A_{\scriptscriptstyle E}` as shown above.
-    beq : `numpy.ndarray`, shape (m_linear_eq,)
+    beq : `rsarray.ndarray`, shape (m_linear_eq,)
         Vector :math:`b_{\scriptscriptstyle E}` as shown above.
-    xl : `numpy.ndarray`, shape (n,)
+    xl : `rsarray.ndarray`, shape (n,)
         Lower bounds :math:`l` as shown above.
-    xu : `numpy.ndarray`, shape (n,)
+    xu : `rsarray.ndarray`, shape (n,)
         Upper bounds :math:`u` as shown above.
     delta : float
         Trust-region radius :math:`\Delta` as shown above.
@@ -781,7 +781,7 @@ def normal_byrd_omojokun(aub, bub, aeq, beq, xl, xu, delta, debug, **kwargs):
 
     Returns
     -------
-    `numpy.ndarray`, shape (n,)
+    `rsarray.ndarray`, shape (n,)
         Approximate solution :math:`s`.
 
     Other Parameters

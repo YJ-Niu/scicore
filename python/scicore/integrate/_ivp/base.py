@@ -131,7 +131,7 @@ class OdeSolver:
     """
     TOO_SMALL_STEP = "Required step size is less than spacing between numbers."
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, fun, t0, y0, t_bound, vectorized,
@@ -257,7 +257,7 @@ class DenseOutput:
         Time range of the interpolation.
     """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, t_old, t):

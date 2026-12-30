@@ -41,7 +41,7 @@ def levinson(a, b):
     Notes
     -----
     The layout below is derived from the recursion itself and verified against
-    `scipy.linalg.solve_toeplitz`; note that it is **not** the one the original
+    `scicore.linalg.solve_toeplitz`; note that it is **not** the one the original
     Cython docstring claimed.  A length-`2n-1` array `a` encodes
 
     .. code-block:: text
@@ -56,7 +56,7 @@ def levinson(a, b):
         a = np.concatenate((r[-1:0:-1], c))
 
     where ``c`` is the first column and ``r`` the first row of the Toeplitz
-    matrix -- exactly what `scipy.linalg._basic._solve_toeplitz` passes.  For
+    matrix -- exactly what `scicore.linalg._basic._solve_toeplitz` passes.  For
     n = 5 that reads ``[r4, r3, r2, r1, c0, c1, c2, c3, c4]`` with ``c0 == r0``.
 
     The original Cython docstring described the transpose of this arrangement

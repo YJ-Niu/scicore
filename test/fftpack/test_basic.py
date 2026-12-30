@@ -860,7 +860,7 @@ class TestOverwrite:
 
 @pytest.mark.parametrize('func', [fftn, ifftn, fft2])
 def test_shape_axes_ndarray(func):
-    # Test fftn and ifftn work with NumPy arrays for shape and axes arguments
+    # Test fftn and ifftn work with rsarray arrays for shape and axes arguments
     # Regression test for gh-13342
     a = np.random.rand(10, 10)
 

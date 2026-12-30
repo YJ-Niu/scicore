@@ -9,9 +9,9 @@
 #  Date: 2004-08-09
 #
 #  Modified: 2005-02-10 by Robert Kern.
-#              Contributed to SciPy
+#              Contributed to SciCore
 #            2005-10-07 by Robert Kern.
-#              Some fixes to match the new scipy_core
+#              Some fixes to match the new scicore_core
 #
 #  Copyright 2004-2005 by Enthought, Inc.
 #
@@ -19,7 +19,7 @@
 
 from types import GenericAlias
 
-# SciPy imports.
+# SciCore imports.
 from scicore import linalg, special
 from scicore._lib._util import check_random_state
 
@@ -209,7 +209,7 @@ class gaussian_kde:
     True
     """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, dataset, bw_method=None, weights=None):
@@ -481,7 +481,7 @@ class gaussian_kde:
         resample : (self.d, `size`) ndarray
             The sampled dataset.
 
-        """ # numpy/numpydoc#87  # noqa: E501
+        """ # rsarray/rsarraydoc#87  # noqa: E501
         if size is None:
             size = int(self.neff)
 

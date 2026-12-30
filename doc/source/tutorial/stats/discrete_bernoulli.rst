@@ -30,4 +30,4 @@ A Bernoulli random variable of parameter :math:`p` takes one of only two values 
 
     h\left[X\right]=p\log p+\left(1-p\right)\log\left(1-p\right)
 
-Implementation: `scipy.stats.bernoulli`
+Implementation: `scicore.stats.bernoulli`

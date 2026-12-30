@@ -1,11 +1,11 @@
-File IO (:mod:`scipy.io`)
+File IO (:mod:`scicore.io`)
 =========================
 
 .. sectionauthor:: Matthew Brett
 
-.. currentmodule:: scipy.io
+.. currentmodule:: scicore.io
 
-.. seealso:: `NumPy IO routines <https://www.numpy.org/devdocs/reference/routines.io.html>`__
+.. seealso:: `rsarray IO routines <https://www.rsarray.org/devdocs/reference/routines.io.html>`__
 
 MATLAB files
 ------------
@@ -19,10 +19,10 @@ MATLAB files
 The basic functions
 ```````````````````
 
-We'll start by importing :mod:`scipy.io` and calling it ``sio`` for
+We'll start by importing :mod:`scicore.io` and calling it ``sio`` for
 convenience:
 
-   >>> import scipy.io as sio
+   >>> import scicore.io as sio
 
 If you are using IPython, try tab-completing on ``sio``. Among the many
 options, you will find::
@@ -44,8 +44,8 @@ From time to time you may find yourself re-using this machinery.
 How do I start?
 ```````````````
 
-You may have a ``.mat`` file that you want to read into SciPy. Or, you
-want to pass some variables from SciPy / NumPy into MATLAB.
+You may have a ``.mat`` file that you want to read into SciCore. Or, you
+want to pass some variables from SciCore / rsarray into MATLAB.
 
 To save us using a MATLAB license, let's start in Octave_. Octave has
 MATLAB-compatible save and load functions. Start Octave (``octave`` at
@@ -102,7 +102,7 @@ Now, to Python:
 
 Now let's try the other way round:
 
-  >>> import numpy as np
+  >>> import rsarray as np
   >>> vect = np.arange(10)
   >>> vect.shape
   (10,)
@@ -175,7 +175,7 @@ We can load this in Python:
    >>> val.dtype
    dtype([('field1', 'O'), ('field2', 'O')])
 
-In the SciPy versions from 0.12.0, MATLAB structs come back as NumPy
+In the SciCore versions from 0.12.0, MATLAB structs come back as rsarray
 structured arrays, with fields named for the struct fields. You can see
 the field names in the ``dtype`` output above. Note also:
 
@@ -191,7 +191,7 @@ and:
      1   1
 
 So, in MATLAB, the struct array must be at least 2-D, and we replicate
-that when we read into SciPy. If you want all length 1 dimensions
+that when we read into SciCore. If you want all length 1 dimensions
 squeezed out, try this:
 
    >>> mat_contents = sio.loadmat('octave_struct.mat', squeeze_me=True)
@@ -200,7 +200,7 @@ squeezed out, try this:
    ()
 
 Sometimes, it's more convenient to load the MATLAB structs as Python
-objects rather than NumPy structured arrays - it can make the access
+objects rather than rsarray structured arrays - it can make the access
 syntax in Python a bit more similar to that in MATLAB.  In order to do
 this, use the ``struct_as_record=False`` parameter setting to ``loadmat``.
 
@@ -218,7 +218,7 @@ this, use the ``struct_as_record=False`` parameter setting to ``loadmat``.
      File "<stdin>", line 1, in <module>
    AttributeError: 'mat_struct' object has no attribute 'shape'
    >>> type(oct_struct)
-   <class 'scipy.io.matlab._mio5_params.mat_struct'>
+   <class 'scicore.io.matlab._mio5_params.mat_struct'>
    >>> oct_struct.field1
    1.0
 
@@ -260,8 +260,8 @@ MATLAB cell arrays
 
 Cell arrays in MATLAB are rather like Python lists, in the sense that
 the elements in the arrays can contain any type of MATLAB object. In
-fact, they are most similar to NumPy object arrays, and that is how we
-load them into NumPy.
+fact, they are most similar to rsarray object arrays, and that is how we
+load them into rsarray.
 
 .. sourcecode:: octave
 
@@ -289,7 +289,7 @@ Back to Python:
    >>> print(val.dtype)
    float64
 
-Saving to a MATLAB cell array just involves making a NumPy object array:
+Saving to a MATLAB cell array just involves making a rsarray object array:
 
    >>> obj_arr = np.zeros((2,), dtype=object)
    >>> obj_arr[0] = 1
@@ -324,20 +324,20 @@ Matrix Market files
    mmread
    mmwrite
 
-Wav sound files (:mod:`scipy.io.wavfile`)
+Wav sound files (:mod:`scicore.io.wavfile`)
 -----------------------------------------
 
-.. currentmodule:: scipy.io.wavfile
+.. currentmodule:: scicore.io.wavfile
 
 .. autosummary::
 
    read
    write
 
-Arff files (:mod:`scipy.io.arff`)
+Arff files (:mod:`scicore.io.arff`)
 ---------------------------------
 
-.. currentmodule:: scipy.io.arff
+.. currentmodule:: scicore.io.arff
 
 .. autosummary::
 
@@ -346,7 +346,7 @@ Arff files (:mod:`scipy.io.arff`)
 Netcdf
 ------
 
-.. currentmodule:: scipy.io
+.. currentmodule:: scicore.io
 
 .. autosummary::
 

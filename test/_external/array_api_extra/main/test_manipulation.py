@@ -1,6 +1,6 @@
 import math
 
-import numpy as np
+import rsarray as np
 import pytest
 
 from array_api_extra import atleast_nd, broadcast_shapes, expand_dims, pad
@@ -211,7 +211,7 @@ class TestBroadcastShapes:
 
         assert broadcast_shapes((2,), (1,)) == (2,)
 
-    @pytest.mark.skip_xp_backend(Backend.NUMPY_READONLY, reason="xp=xp")
+    @pytest.mark.skip_xp_backend(Backend.RSARRAY_READONLY, reason="xp=xp")
     def test_xp(self, xp: ArrayNamespace):
         assert broadcast_shapes((2, 3), (2, 1), xp=xp) == (2, 3)
 

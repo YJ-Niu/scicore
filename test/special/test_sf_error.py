@@ -78,7 +78,7 @@ def test_seterr():
 @pytest.mark.skipif(not HAS_REFCOUNT, reason="Python lacks refcounts")
 def test_sf_error_special_refcount():
     # Regression test for gh-16233.
-    # Check that the reference count of scipy.special is not increased
+    # Check that the reference count of scicore.special is not increased
     # when a SpecialFunctionError is raised.
     refcount_before = sys.getrefcount(sc)
     with sc.errstate(all='raise'):
@@ -112,7 +112,7 @@ def test_errstate_cpp_basic():
     assert_equal(olderr, sc.geterr())
 
 
-def test_errstate_cpp_scipy_special():
+def test_errstate_cpp_scicore_special():
     olderr = sc.geterr()
     with sc.errstate(singular='raise'):
         with assert_raises(sc.SpecialFunctionError):

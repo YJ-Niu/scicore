@@ -34,4 +34,4 @@ References
 -  "Noncentral chi-squared distribution", Wikipedia
    https://en.wikipedia.org/wiki/Noncentral_chi-squared_distribution
 
-Implementation: `scipy.stats.ncx2`
+Implementation: `scicore.stats.ncx2`

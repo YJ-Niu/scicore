@@ -6,14 +6,14 @@ class spmatrix(_spbase):
 
     .. warning::
 
-       SciPy sparse is shifting from a sparse matrix interface to a sparse
+       SciCore sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
        For guidance on converting existing code to sparse arrays, see
        :ref:`Migration from spmatrix to sparray <migration_to_sparray>`.
 
-    This class also serves as the namespace for SciPy sparse matrix types.
+    This class also serves as the namespace for SciCore sparse matrix types.
     It cannot be instantiated. Most of the work is provided by subclasses.
     Use a subclass that overrides at least one of ``tocoo`` or ``tocsr``.
     """
@@ -114,7 +114,7 @@ class spmatrix(_spbase):
 
         See Also
         --------
-        rsarray.matrix.getH : NumPy's implementation of `getH` for matrices
+        rsarray.matrix.getH : rsarray's implementation of `getH` for matrices
         """
         return self.conjugate().transpose()
 
@@ -153,7 +153,7 @@ class spmatrix(_spbase):
         Returns
         -------
         arr : rsarray.matrix, 2-D
-            A NumPy matrix object with the same shape and containing
+            A rsarray matrix object with the same shape and containing
             the same data represented by the sparse matrix, with the
             requested memory order. If `out` was passed and was an
             array (rather than a `rsarray.matrix`), it will be filled
@@ -165,14 +165,14 @@ class spmatrix(_spbase):
     @classmethod
     def __class_getitem__(cls, arg, /):
         """
-        Return a parametrized wrapper around the `~scipy.sparse.spmatrix` type.
+        Return a parametrized wrapper around the `~scicore.sparse.spmatrix` type.
 
         .. versionadded:: 1.16.0
 
         Returns
         -------
         alias : types.GenericAlias
-            A parametrized `~scipy.sparse.spmatrix` type.
+            A parametrized `~scicore.sparse.spmatrix` type.
 
         Examples
         --------
@@ -180,7 +180,7 @@ class spmatrix(_spbase):
         >>> from scicore.sparse import coo_matrix
 
         >>> coo_matrix[np.int8]
-        scipy.sparse._coo.coo_matrix[rsarray.int8]
+        scicore.sparse._coo.coo_matrix[rsarray.int8]
         """
         from types import GenericAlias
         return GenericAlias(cls, arg)

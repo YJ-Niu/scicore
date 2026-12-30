@@ -36,4 +36,4 @@ The double gamma is the signed version of the Gamma distribution. For :math:`\al
     \gamma_{2} & = & \frac{\left(\alpha+2\right)\left(\alpha+3\right)}{\alpha\left(\alpha+1\right)}-3\\
     m_{d} & = & \mathrm{NA}\end{eqnarray*}
 
-Implementation: `scipy.stats.dgamma`
+Implementation: `scicore.stats.dgamma`

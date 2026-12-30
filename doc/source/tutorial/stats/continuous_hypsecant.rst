@@ -60,4 +60,4 @@ where :math:`B_{2m+1}\left(\frac{1}{4}\right)` is the Bernoulli polynomial of or
 
      h\left[X\right]=\log\left(2\pi\right).
 
-Implementation: `scipy.stats.hypsecant`
+Implementation: `scicore.stats.hypsecant`

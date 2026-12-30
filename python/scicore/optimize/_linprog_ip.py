@@ -200,7 +200,7 @@ def _get_delta(A, b, c, x, y, z, tau, kappa, gamma, eta, sparse=False,
         This option can impact the convergence of the
         interior point algorithm; test different values to determine which
         performs best for your problem. For more information, refer to
-        ``scipy.sparse.linalg.splu``.
+        ``scicore.sparse.linalg.splu``.
 
     Returns
     -------
@@ -268,15 +268,15 @@ def _get_delta(A, b, c, x, y, z, tau, kappa, gamma, eta, sparse=False,
         # sometimes numerical difficulties arise as the solution is approached
         # this loop tries to solve the equations using a sequence of functions
         # for solve. For dense systems, the order is:
-        # 1. scipy.linalg.cho_factor/scipy.linalg.cho_solve,
-        # 2. scipy.linalg.solve w/ sym_pos = True,
-        # 3. scipy.linalg.solve w/ sym_pos = False, and if all else fails
-        # 4. scipy.linalg.lstsq
+        # 1. scicore.linalg.cho_factor/scicore.linalg.cho_solve,
+        # 2. scicore.linalg.solve w/ sym_pos = True,
+        # 3. scicore.linalg.solve w/ sym_pos = False, and if all else fails
+        # 4. scicore.linalg.lstsq
         # For sparse systems, the order is:
         # 1. sksparse.cholmod.cholesky (if available)
-        # 2. scipy.sparse.linalg.factorized (if umfpack available)
-        # 3. scipy.sparse.linalg.splu
-        # 4. scipy.sparse.linalg.lsqr
+        # 2. scicore.sparse.linalg.factorized (if umfpack available)
+        # 3. scicore.sparse.linalg.splu
+        # 4. scicore.sparse.linalg.lsqr
         solved = False
         while not solved:
             try:
@@ -648,11 +648,11 @@ def _ip_hsd(A, b, c, c0, alpha0, beta, maxiter, disp, tol, sparse, lstsq,
         This option can impact the convergence of the
         interior point algorithm; test different values to determine which
         performs best for your problem. For more information, refer to
-        ``scipy.sparse.linalg.splu``.
+        ``scicore.sparse.linalg.splu``.
     callback : callable, optional
         If a callback function is provided, it will be called within each
         iteration of the algorithm. The callback function must accept a single
-        `scipy.optimize.OptimizeResult` consisting of the following fields:
+        `scicore.optimize.OptimizeResult` consisting of the following fields:
 
             x : 1-D array
                 Current solution vector
@@ -937,7 +937,7 @@ def _linprog_ip(c, c0, A, b, callback, postsolve_args, maxiter=1000, tol=1e-8,
         This option can impact the convergence of the
         interior point algorithm; test different values to determine which
         performs best for your problem. For more information, refer to
-        ``scipy.sparse.linalg.splu``.
+        ``scicore.sparse.linalg.splu``.
     unknown_options : dict
         Optional arguments not used by this particular solver. If
         `unknown_options` is non-empty a warning is issued listing all
@@ -996,24 +996,24 @@ def _linprog_ip(c, c0, A, b, callback, postsolve_args, maxiter=1000, tol=1e-8,
 
     For dense problems, solvers are tried in the following order:
 
-    1. ``scipy.linalg.cho_factor``
+    1. ``scicore.linalg.cho_factor``
 
-    2. ``scipy.linalg.solve`` with option ``sym_pos=True``
+    2. ``scicore.linalg.solve`` with option ``sym_pos=True``
 
-    3. ``scipy.linalg.solve`` with option ``sym_pos=False``
+    3. ``scicore.linalg.solve`` with option ``sym_pos=False``
 
-    4. ``scipy.linalg.lstsq``
+    4. ``scicore.linalg.lstsq``
 
     For sparse problems:
 
     1. ``sksparse.cholmod.cholesky`` (if scikit-sparse and SuiteSparse are installed)
 
-    2. ``scipy.sparse.linalg.factorized``
+    2. ``scicore.sparse.linalg.factorized``
         (if scikit-umfpack and SuiteSparse are installed)
 
-    3. ``scipy.sparse.linalg.splu`` (which uses SuperLU distributed with SciPy)
+    3. ``scicore.sparse.linalg.splu`` (which uses SuperLU distributed with SciCore)
 
-    4. ``scipy.sparse.linalg.lsqr``
+    4. ``scicore.sparse.linalg.lsqr``
 
     If the solver fails for any reason, successively more robust (but slower)
     solvers are attempted in the order indicated. Attempting, failing, and

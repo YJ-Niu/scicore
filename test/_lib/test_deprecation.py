@@ -2,9 +2,9 @@ import pytest
 
 @pytest.mark.thread_unsafe(reason="deprecate_cython_api is not thread-safe")
 def test_cython_api_deprecation():
-    match = ("`scipy._lib._test_deprecation_def.foo_deprecated` "
+    match = ("`scicore._lib._test_deprecation_def.foo_deprecated` "
              "is deprecated, use `foo` instead!\n"
-             "Deprecated in Scipy 42.0.0")
+             "Deprecated in Scicore 42.0.0")
     with pytest.warns(DeprecationWarning, match=match):
         from .. import _test_deprecation_call
     assert _test_deprecation_call.call() == (1, 1)

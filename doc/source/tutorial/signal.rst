@@ -1,11 +1,11 @@
-Signal Processing (`scipy.signal`)
+Signal Processing (`scicore.signal`)
 ==================================
 
 .. sectionauthor:: Travis E. Oliphant
 
 .. sectionauthor:: Pim Schellart
 
-.. currentmodule:: scipy.signal
+.. currentmodule:: scicore.signal
 
 The signal processing toolbox currently contains some filtering
 functions, a limited set of filter design tools, and a few B-spline
@@ -15,7 +15,7 @@ interpolation category, they are included here because they only work
 with equally-spaced data and make heavy use of filter-theory and
 transfer-function formalism to provide a fast B-spline transform. To
 understand this section, you will need to understand that a signal in
-SciPy is an array of real or complex numbers.
+SciCore is an array of real or complex numbers.
 
 .. _tutorial-signal-bsplines:
 
@@ -106,7 +106,7 @@ standard-deviation equal to :math:`\sigma_{o}=\left(o+1\right)/12` :
 A function to compute this Gaussian for arbitrary :math:`x` and :math:`o` is
 also available ( :func:`gauss_spline` ). The following code and figure use
 spline-filtering to compute an edge-image (the second derivative of a smoothed
-spline) of a raccoon's face, which is an array returned by the command :func:`scipy.datasets.face`.
+spline) of a raccoon's face, which is an array returned by the command :func:`scicore.datasets.face`.
 The command :func:`sepfir2d` was used to apply a separable 2-D FIR
 filter with mirror-symmetric boundary conditions to the spline coefficients.
 This function is ideally-suited for reconstructing samples from spline
@@ -117,8 +117,8 @@ conditions.
 .. plot::
    :alt: "This code displays two plots. The first plot is a normal grayscale photo of a raccoon climbing on a palm plant. The second plot has the 2-D spline filter applied to the photo and is completely grey except the edges of the photo have been emphasized, especially on the raccoon fur and palm fronds."
 
-   >>> import numpy as np
-   >>> from scipy import signal, datasets
+   >>> import rsarray as np
+   >>> from scicore import signal, datasets
    >>> import matplotlib.pyplot as plt
 
    >>> image = datasets.face(gray=True).astype(np.float32)
@@ -151,17 +151,17 @@ Filtering
 ---------
 
 Filtering is a generic name for any system that modifies an input
-signal in some way. In SciPy, a signal can be thought of as a NumPy
+signal in some way. In SciCore, a signal can be thought of as a rsarray
 array. There are different kinds of filters for different kinds of
 operations. There are two broad kinds of filtering operations: linear
 and non-linear. Linear filters can always be reduced to multiplication
-of the flattened NumPy array by an appropriate matrix resulting in
-another flattened NumPy array. Of course, this is not usually the best
+of the flattened rsarray array by an appropriate matrix resulting in
+another flattened rsarray array. Of course, this is not usually the best
 way to compute the filter, as the matrices and vectors involved may be
 huge. For example, filtering a :math:`512 \times 512` image with this
 method would require multiplication of a :math:`512^2 \times 512^2`
 matrix with a :math:`512^2` vector. Just trying to store the
-:math:`512^2 \times 512^2` matrix using a standard NumPy array would
+:math:`512^2 \times 512^2` matrix using a standard rsarray array would
 require :math:`68,719,476,736` elements. At 4 bytes per element this
 would require :math:`256\textrm{GB}` of memory. In most applications,
 most of the elements of this matrix are zero and a different method
@@ -210,7 +210,7 @@ Thus, the full discrete convolution of two finite sequences of lengths
 :math:`K+1` and :math:`M+1`, respectively, results in a finite sequence of length
 :math:`K+M+1=\left(K+1\right)+\left(M+1\right)-1.`
 
-1-D convolution is implemented in SciPy with the function
+1-D convolution is implemented in SciCore with the function
 :func:`convolve`. This function takes as inputs the signals :math:`x,`
 :math:`h`, and two optional flags 'mode' and 'method', and returns the signal
 :math:`y.`
@@ -287,7 +287,7 @@ Assuming again that :math:`K\geq M`, this is
     \begin{eqnarray*} w\left[-K\right] & = & y\left[K\right]x\left[0\right]\\ w\left[-K+1\right] & = & y\left[K-1\right]x\left[0\right]+y\left[K\right]x\left[1\right]\\ \vdots & \vdots & \vdots\\ w\left[M-K\right] & = & y\left[K-M\right]x\left[0\right]+y\left[K-M+1\right]x\left[1\right]+\cdots+y\left[K\right]x\left[M\right]\\ w\left[M-K+1\right] & = & y\left[K-M-1\right]x\left[0\right]+\cdots+y\left[K-1\right]x\left[M\right]\\ \vdots & \vdots & \vdots\\ w\left[-1\right] & = & y\left[1\right]x\left[0\right]+y\left[2\right]x\left[1\right]+\cdots+y\left[M+1\right]x\left[M\right]\\ w\left[0\right] & = & y\left[0\right]x\left[0\right]+y\left[1\right]x\left[1\right]+\cdots+y\left[M\right]x\left[M\right]\\ w\left[1\right] & = & y\left[0\right]x\left[1\right]+y\left[1\right]x\left[2\right]+\cdots+y\left[M-1\right]x\left[M\right]\\ w\left[2\right] & = & y\left[0\right]x\left[2\right]+y\left[1\right]x\left[3\right]+\cdots+y\left[M-2\right]x\left[M\right]\\ \vdots & \vdots & \vdots\\ w\left[M-1\right] & = & y\left[0\right]x\left[M-1\right]+y\left[1\right]x\left[M\right]\\ w\left[M\right] & = & y\left[0\right]x\left[M\right].\end{eqnarray*}
 
 
-The SciPy function :func:`correlate` implements this operation. Equivalent
+The SciCore function :func:`correlate` implements this operation. Equivalent
 flags are available for this operation to return the full :math:`K+M+1` length
 sequence ('full') or a sequence with the same size as the largest sequence
 starting at :math:`w\left[-K+\left\lfloor \frac{M-1}{2}\right\rfloor \right]`
@@ -309,8 +309,8 @@ enhancing, and edge-detection for an image.
 .. plot::
    :alt: "This code displays two plots. The first plot is the familiar photo of a raccoon climbing on a palm. The second plot has the FIR filter applied and has the two copies of the photo superimposed due to the twin peaks manually set in the filter kernel definition."
 
-   >>> import numpy as np
-   >>> from scipy import signal, datasets
+   >>> import rsarray as np
+   >>> from scicore import signal, datasets
    >>> import matplotlib.pyplot as plt
 
    >>> image = datasets.face(gray=True)
@@ -345,7 +345,7 @@ If the filter function :math:`w[n,m]` can be factored according to
   h[n, m] = h_1[n] h_2[m],
 
 convolution can be calculated by means of the function :func:`sepfir2d`. As an
-example, we consider a Gaussian filter :func:`~scipy.signal.windows.gaussian`
+example, we consider a Gaussian filter :func:`~scicore.signal.windows.gaussian`
 
 .. math::
 
@@ -356,8 +356,8 @@ which is often used for blurring.
 .. plot::
    :alt: "This code displays two plots. The first plot is a grayscale photo of two people climbing a wooden staircase taken from below. The second plot has the 2-D gaussian FIR window applied and appears very blurry. You can still tell it's a photo but the subject is ambiguous."
 
-   >>> import numpy as np
-   >>> from scipy import signal, datasets
+   >>> import rsarray as np
+   >>> from scicore import signal, datasets
    >>> import matplotlib.pyplot as plt
 
    >>> image = np.asarray(datasets.ascent(), np.float64)
@@ -404,7 +404,7 @@ The difference equation filter can be thought of as finding
 
     a_{0}y\left[n\right]=-a_{1}y\left[n-1\right]-\cdots-a_{N}y\left[n-N\right]+\cdots+b_{0}x\left[n\right]+\cdots+b_{M}x\left[n-M\right].
 
-Often, :math:`a_{0}=1` is chosen for normalization. The implementation in SciPy
+Often, :math:`a_{0}=1` is chosen for normalization. The implementation in SciCore
 of this general difference equation filter is a little more complicated than
 would be implied by the previous equation. It is implemented so that only one
 signal needs to be delayed. The actual implementation equations are (assuming
@@ -423,7 +423,7 @@ values :math:`z_{0}\left[n-1\right], \ldots, z_{K-1}\left[n-1\right]` are
 computed and stored at each time step.
 
 The difference-equation filter is called using the command :func:`lfilter` in
-SciPy. This command takes as inputs the vector :math:`b,` the vector,
+SciCore. This command takes as inputs the vector :math:`b,` the vector,
 :math:`a,` a signal :math:`x` and returns the vector :math:`y` (the same
 length as :math:`x` ) computed using the equation given above. If :math:`x` is
 N-D, then the filter is computed along the axis provided.
@@ -462,8 +462,8 @@ The code calculates the signal :math:`y[n]` for a given signal :math:`x[n]`;
 first for initial conditions :math:`y[-1] = 0` (default case), then for
 :math:`y[-1] = 2` by means of :func:`lfiltic`.
 
->>> import numpy as np
->>> from scipy import signal
+>>> import rsarray as np
+>>> from scicore import signal
 
 >>> x = np.array([1., 0., 0., 0.])
 >>> b = np.array([1.0/2, 1.0/4])
@@ -491,7 +491,7 @@ means of its transfer function :math:`H(z)`, according to
 
    H(z) = k \frac{ (z-z_1)(z-z_2)...(z-z_{N_z})}{ (z-p_1)(z-p_2)...(z-p_{N_p})}.
 
-This alternative representation can be obtained with the scipy function
+This alternative representation can be obtained with the scicore function
 :func:`tf2zpk`; the inverse is provided by :func:`zpk2tf`.
 
 For the above example we have
@@ -503,7 +503,7 @@ For the above example we have
 
 i.e., the system has a zero at :math:`z=-1/2` and a pole at :math:`z=1/3`.
 
-The scipy function :func:`freqz` allows calculation of the frequency response
+The scicore function :func:`freqz` allows calculation of the frequency response
 of a system described by the coefficients :math:`a_k` and :math:`b_k`. See the
 help of the :func:`freqz` function for a comprehensive example.
 
@@ -513,7 +513,7 @@ Filter Design
 
 Time-discrete filters can be classified into finite response (FIR) filters and
 infinite response (IIR) filters. FIR filters can provide a linear phase
-response, whereas IIR filters cannot. SciPy provides functions
+response, whereas IIR filters cannot. SciCore provides functions
 for designing both types of filters.
 
 FIR Filter
@@ -550,7 +550,7 @@ default sampling frequencies.
 IIR Filter
 """"""""""
 
-SciPy provides two functions to directly design IIR :func:`iirdesign` and
+SciCore provides two functions to directly design IIR :func:`iirdesign` and
 :func:`iirfilter`, where the filter type (e.g., elliptic) is passed as an
 argument and several more filter design functions for specific filter types,
 e.g., :func:`ellip`.
@@ -563,8 +563,8 @@ stop-band attenuation of :math:`\approx 60` dB.
 .. plot::
    :alt: "This code generates an X-Y plot with amplitude response on the Y axis vs Frequency on the X axis. A single trace shows a smooth low-pass filter with the left third passband near 0 dB. The right two-thirds are about 60 dB down with two sharp narrow valleys dipping down to -100 dB."
 
-   >>> import numpy as np
-   >>> import scipy.signal as signal
+   >>> import rsarray as np
+   >>> import scicore.signal as signal
    >>> import matplotlib.pyplot as plt
    ...
    >>> b, a = signal.iirfilter(4, Wn=0.2, rp=5, rs=60, btype='lowpass', ftype='ellip')
@@ -588,9 +588,9 @@ stop-band attenuation of :math:`\approx 60` dB.
     .. plot::
         :alt: "This code generates an example plot displaying the differences in cutoff frequency between FIR and IIR filters. FIR filters have a cutoff frequency at half-amplitude, while IIR filter cutoffs are at half-power."
 
-        >>> import numpy as np
+        >>> import rsarray as np
         >>> from matplotlib import pyplot as plt
-        >>> from scipy import signal as sig
+        >>> from scicore import signal as sig
         ...
         >>> fs = 16000
         >>> b = sig.firwin(101, 2500, fs=fs)
@@ -701,7 +701,7 @@ or the analog transfer function:
     {\prod_{i=0}^{M-1} (s - z_i)}
     {\prod_{i=0}^{N-1} (s - p_i)}.
 
-Although the sets of roots are stored as ordered NumPy arrays, their ordering
+Although the sets of roots are stored as ordered rsarray arrays, their ordering
 does not matter: ``([-1, -2], [-3, -4], 1)`` is the same filter as
 ``([-2, -1], [-4, -3], 1)``.
 
@@ -878,8 +878,8 @@ in the amplitude response.
 .. plot::
    :alt: "This code displays two plots. The first plot is an IIR filter response as an X-Y plot with amplitude response on the Y axis vs frequency on the X axis. The low-pass filter shown has a passband from 0 to 100 Hz with 0 dB response and a stop-band from about 175 Hz to 1 KHz about 40 dB down. There are two sharp discontinuities in the filter near 175 Hz and 300 Hz. The second plot is an X-Y showing the transfer function in the complex plane. The Y axis is real-valued and the X axis is complex-valued. The filter has four zeros near [300+0j, 175+0j, -175+0j, -300+0j] shown as blue X markers. The filter also has four poles near [50-30j, -50-30j, 100-8j, -100-8j] shown as red dots."
 
-   >>> import numpy as np
-   >>> import scipy.signal as signal
+   >>> import rsarray as np
+   >>> import scicore.signal as signal
    >>> import matplotlib.pyplot as plt
 
    >>> b, a = signal.iirdesign(wp=100, ws=200, gpass=2.0, gstop=40., analog=True)
@@ -939,9 +939,9 @@ of a continuous-time sine wave signal of fixed duration. Then the use of the dis
 Fourier transform [#Wiki_DFT]_ on a sampled version of that sine wave is discussed.
 
 Separate subsections are devoted to the spectrum's phase, estimating the power spectral
-density without (:func:`~scipy.signal.periodogram`) and with averaging
-(:func:`~scipy.signal.welch`) as well for non-equally spaced signals
-(:func:`~scipy.signal.lombscargle`).
+density without (:func:`~scicore.signal.periodogram`) and with averaging
+(:func:`~scicore.signal.welch`) as well for non-equally spaced signals
+(:func:`~scicore.signal.lombscargle`).
 
 Note that the concept of Fourier series is closely related but differs in a crucial
 point: Fourier series have a spectrum made up of discrete-frequency harmonics, while in
@@ -1120,7 +1120,7 @@ energy and power, i.e.,
 
 delivers the identical result as in the continuous time case of Eq.
 :math:numref:`eq_SpectA_ContEnergy`. The discrete Fourier transform (DFT) and its
-inverse (as implemented using efficient FFT calculations in the :mod:`scipy.fft` module)
+inverse (as implemented using efficient FFT calculations in the :mod:`scicore.fft` module)
 is given by
 
 .. math::
@@ -1159,7 +1159,7 @@ following two common techniques can be utilized to improve a spectrum:
 
 The so-called "zero-padding" decreases :math:`\Delta f` by appending zeros to the end
 of the signal. To oversample the frequency `q` times, pass the parameter ``n=q*n_x`` to
-the :func:`~scipy.fft.fft` / :func:`~scipy.fft.rfft` function with ``n_x`` being the
+the :func:`~scicore.fft.fft` / :func:`~scicore.fft.rfft` function with ``n_x`` being the
 length of the input signal.
 
 The second technique is called windowing, i.e., multiplying the input signal with a
@@ -1187,7 +1187,7 @@ power of a frequency interval as defined in Eq. :math:numref:`eq_SpectA_FT_Power
 consistent. The absolute values are needed since complex-valued windows are not
 forbidden.
 
-The following plot shows the result of applying a :func:`~scipy.signal.windows.hann`
+The following plot shows the result of applying a :func:`~scicore.signal.windows.hann`
 window and three times over-sampling to :math:`x(t)`:
 
 .. plot:: tutorial/examples/signal_SpectralAnalysis_MagnitudeSpectrum_Hann_3x.py
@@ -1275,7 +1275,7 @@ spectral energy/power.
 
 Though the hann window is the most common window function used in spectral analysis,
 other windows exist. The following plot shows the magnitude spectrum of various window
-functions of the :mod:`~scipy.signal.windows` submodule. It may be interpreted as the
+functions of the :mod:`~scicore.signal.windows` submodule. It may be interpreted as the
 lobe shape of a single frequency input signal. Note that only the right half is shown
 and the :math:`y`-axis is in decibel, i.e., it is logarithmically scaled.
 
@@ -1283,7 +1283,7 @@ and the :math:`y`-axis is in decibel, i.e., it is logarithmically scaled.
 
 This plot shows that the choice of window function is typically a trade-off between
 width of the main lobes and the height of the side lobes. Note that the
-:func:`~scipy.signal.windows.boxcar` window corresponds to a :math:`\rect` function,
+:func:`~scicore.signal.windows.boxcar` window corresponds to a :math:`\rect` function,
 i.e., to no windowing. Furthermore, many of the depicted windows are more frequently
 used in filter design than in spectral analysis.
 
@@ -1291,7 +1291,7 @@ used in filter design than in spectral analysis.
 
 Phase of Spectrum
 ^^^^^^^^^^^^^^^^^
-The phase (i.e., :func:`~numpy.angle()`) of the Fourier transform is typically utilized
+The phase (i.e., :func:`~rsarray.angle()`) of the Fourier transform is typically utilized
 for investigating the time delay of the spectral components of a signal passing through
 a system like a filter. In the following example the standard test signal, an impulse
 with unit power, is passed through a simple filter, which delays the input by three
@@ -1313,17 +1313,17 @@ Fourier transform, i.e.,
         X(f)\,  e^{-\jj2\pi \Delta t f}\ .
 
 Note that in the plot the phase is not limited to the interval :math:`(+\pi, \pi]`
-(output of :func:`~numpy.angle`) and hence does not have any discontinuities. This is
-achieved by utilizing the :func:`numpy.unwrap` function. If the transfer function of
-the filter is known, :func:`~scipy.signal.freqz` can be used to determine the spectral
+(output of :func:`~rsarray.angle`) and hence does not have any discontinuities. This is
+achieved by utilizing the :func:`rsarray.unwrap` function. If the transfer function of
+the filter is known, :func:`~scicore.signal.freqz` can be used to determine the spectral
 response of a filter directly.
 
 
 Spectra with Averaging
 ^^^^^^^^^^^^^^^^^^^^^^
-The :func:`~scipy.signal.periodogram` function calculates a power spectral density
+The :func:`~scicore.signal.periodogram` function calculates a power spectral density
 (``scaling='density'``) or a squared magnitude spectrum (``scaling='spectrum'``). To
-obtain a smoothed periodogram, the :func:`~scipy.signal.welch` function can be used. It
+obtain a smoothed periodogram, the :func:`~scicore.signal.welch` function can be used. It
 does the smoothing by dividing the input signal into overlapping segments, to then
 calculate the windowed DFT of each segment. The result is to the average of those DFTs.
 
@@ -1338,14 +1338,14 @@ with mean of :math:`10^{-3}\,\text{V}^2/\text{Hz}`.
 
 .. plot:: tutorial/examples/signal_SpectralAnalysis_PeriodogramWelch.py
 
-The plots shows that the :func:`~scipy.signal.welch` function produces a much smoother
+The plots shows that the :func:`~scicore.signal.welch` function produces a much smoother
 noise floor at the expense of the frequency resolution. Due to the smoothing the height
 of sine's lobe is wider and not as high as in the periodogram. The left plot can be
 used to read the height of the lobe, i.e., half sine's squared magnitude of
 :math:`1\,\text{V}^2`. The right plot can be used to determine the noise floor of
 :math:`10^{-3}\,\text{V}^2/\text{Hz}`. Note that the lobe height of the averaged
 squared magnitude spectrum is not exactly one due to limited frequency resolution.
-Either zero-padding (e.g., passing ``nfft=4*len(x)`` to :func:`~scipy.signal.welch`) or
+Either zero-padding (e.g., passing ``nfft=4*len(x)`` to :func:`~scicore.signal.welch`) or
 reducing the number of segments by increasing the segment length (setting parameter
 ``nperseg``) could be utilized to increase the number of frequency bins.
 
@@ -1388,13 +1388,13 @@ allows for the weighting of individual samples and calculating an unknown offset
 
 
 
-.. currentmodule:: scipy.signal.ShortTimeFFT
+.. currentmodule:: scicore.signal.ShortTimeFFT
 
 .. shorthands to make the source more legible:
-.. |ShortTimeFFT| replace:: :class:`ShortTimeFFT <scipy.signal.ShortTimeFFT>`
-.. |old_stft| replace:: `stft <scipy.signal.stft>`
-.. |old_istft| replace:: `istft <scipy.signal.istft>`
-.. |old_spectrogram| replace:: `spectrogram <scipy.signal.spectrogram>`
+.. |ShortTimeFFT| replace:: :class:`ShortTimeFFT <scicore.signal.ShortTimeFFT>`
+.. |old_stft| replace:: `stft <scicore.signal.stft>`
+.. |old_istft| replace:: `istft <scicore.signal.istft>`
+.. |old_spectrogram| replace:: `spectrogram <scicore.signal.spectrogram>`
 
 .. _tutorial_stft:
 
@@ -1498,7 +1498,7 @@ Note that an inverse STFT does not necessarily exist for all windows and hop siz
 a given window :math:`w[m]` the hop size :math:`h` must be small enough to ensure that
 every sample of :math:`x[k]` is touched by a non-zero value of at least one
 window slice. This is sometimes referred as the "non-zero overlap condition"
-(see :func:`~scipy.signal.check_NOLA`). Some more details are
+(see :func:`~scicore.signal.check_NOLA`). Some more details are
 given in the subsection :ref:`tutorial_stft_dual_win`.
 
 .. _tutorial_stft_sliding_win:
@@ -1582,7 +1582,7 @@ will be sketched out in the following:
 Since the STFT given in Eq. :math:numref:`eq_dSTFT` is a linear mapping in
 :math:`x[k]`, it can be expressed in vector-matrix notation. This allows us to
 express the inverse via the formal solution of the linear least squares method
-(as in :func:`~scipy.linalg.lstsq`), which leads to a beautiful and simple result.
+(as in :func:`~scicore.linalg.lstsq`), which leads to a beautiful and simple result.
 
 We begin by reformulating the windowing of Eq. :math:numref:`eq_STFT_windowing`
 
@@ -1872,7 +1872,7 @@ unitary mappings, the equality of the scalar products, holds. I.e.,
 
 with :math:`S_{x,y}` being the STFT of :math:`x,y`. Alternatively, the window can
 be scaled by :math:`1/\sqrt{M}` and the dual by :math:`\sqrt{M}` to obtain a unitary
-mapping, which is implemented in `~scipy.signal.ShortTimeFFT.from_win_equals_dual`.
+mapping, which is implemented in `~scicore.signal.ShortTimeFFT.from_win_equals_dual`.
 
 
 
@@ -1895,9 +1895,9 @@ with a negative slope:
 .. plot::
 
     >>> import matplotlib.pyplot as plt
-    >>> import numpy as np
-    >>> from scipy.fft import fftshift
-    >>> from scipy.signal import stft, istft, spectrogram, ShortTimeFFT
+    >>> import rsarray as np
+    >>> from scicore.fft import fftshift
+    >>> from scicore.signal import stft, istft, spectrogram, ShortTimeFFT
     ...
     >>> fs, N = 200, 1001  # 200 Hz sampling rate for 5 s signal
     >>> t_z = np.arange(N) / fs  # time indexes for signal
@@ -1984,7 +1984,7 @@ Further differences between the new and legacy versions in this example are:
 
 * The parameter ``fft_mode='centered'`` ensures that the zero frequency is
   vertically centered for two-sided FFTs in the plot. With the legacy
-  implementation, `fftshift <scipy.fft.fftshift>` needs to be utilized.
+  implementation, `fftshift <scicore.fft.fftshift>` needs to be utilized.
   ``fft_mode='twosided'`` produces the same behavior as the old version.
 * The parameter ``phase_shift=None`` ensures identical phases of the two
   versions. |ShortTimeFFT|'s default value of ``0`` produces STFT slices
@@ -2081,7 +2081,7 @@ table shows those correspondences:
 
 When using ``onesided`` output on complex-valued input signals, the old
 |old_spectrogram| switches to ``two-sided`` mode. The |ShortTimeFFT| raises
-a :exc:`TypeError`, since the utilized `~scipy.fft.rfft` function only accepts
+a :exc:`TypeError`, since the utilized `~scicore.fft.rfft` function only accepts
 real-valued inputs. Consult the :ref:`tutorial_SpectralAnalysis` section above for a
 discussion on the various spectral representations which are induced by the various
 parameterizations.

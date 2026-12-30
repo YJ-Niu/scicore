@@ -45,4 +45,4 @@ is given by:
                  \exp \left(k \mu + \frac{k^2 \sigma^2}{2} \right)
     \end{eqnarray*}
 
-Implementation: `scipy.stats.dpareto_lognorm`
+Implementation: `scicore.stats.dpareto_lognorm`

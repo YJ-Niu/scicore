@@ -48,7 +48,7 @@ def _bws_input_validation(x, y, alternative, axis, method):
     method = PermutationMethod() if method is None else method
     if not isinstance(method, PermutationMethod):
         raise ValueError('`method` must be an instance of '
-                         '`scipy.stats.PermutationMethod`')
+                         '`scicore.stats.PermutationMethod`')
 
     return x, y, alternative, axis, method, xp
 
@@ -138,7 +138,7 @@ def bws_test(x, y, *, alternative="two-sided", axis=0, method=None):
 
     See Also
     --------
-    scipy.stats.wilcoxon, scipy.stats.mannwhitneyu, scipy.stats.ttest_ind
+    scicore.stats.wilcoxon, scicore.stats.mannwhitneyu, scicore.stats.ttest_ind
 
     Notes
     -----

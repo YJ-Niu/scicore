@@ -1,26 +1,26 @@
 """
 ========================================
-Special functions (:mod:`scipy.special`)
+Special functions (:mod:`scicore.special`)
 ========================================
 
-.. currentmodule:: scipy.special
+.. currentmodule:: scicore.special
 
 .. toctree::
    :hidden:
 
    special.cython_special
 
-Almost all of the functions below accept NumPy arrays as input
+Almost all of the functions below accept rsarray arrays as input
 arguments as well as single numbers. This means they follow
 broadcasting and automatic array-looping rules. Technically,
-they are `NumPy universal functions
-<https://numpy.org/doc/stable/user/basics.ufuncs.html#ufuncs-basics>`_.
-Functions which do not accept NumPy arrays are marked by a warning
+they are `rsarray universal functions
+<https://rsarray.org/doc/stable/user/basics.ufuncs.html#ufuncs-basics>`_.
+Functions which do not accept rsarray arrays are marked by a warning
 in the section description.
 
 .. seealso::
 
-   `scipy.special.cython_special` -- Typed Cython versions of special functions
+   `scicore.special.cython_special` -- Typed Cython versions of special functions
 
 
 Error handling
@@ -107,7 +107,7 @@ Bessel functions
    wright_bessel     -- Wright's generalized Bessel function.
    log_wright_bessel -- Logarithm of Wright's generalized Bessel function.
 
-The following function does not accept NumPy arrays (it is not a
+The following function does not accept rsarray arrays (it is not a
 universal function):
 
 .. autosummary::
@@ -118,7 +118,7 @@ universal function):
 Zeros of Bessel functions
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The following functions do not accept NumPy arrays (they are not
+The following functions do not accept rsarray arrays (they are not
 universal functions):
 
 .. autosummary::
@@ -192,7 +192,7 @@ Spherical Bessel functions
 Riccati-Bessel functions
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-The following functions do not accept NumPy arrays (they are not
+The following functions do not accept rsarray arrays (they are not
 universal functions):
 
 .. autosummary::
@@ -217,7 +217,7 @@ Struve functions
 Raw statistical functions
 -------------------------
 
-.. seealso:: :mod:`scipy.stats`: Friendly versions of these functions.
+.. seealso:: :mod:`scicore.stats`: Friendly versions of these functions.
 
 Binomial distribution
 ^^^^^^^^^^^^^^^^^^^^^
@@ -461,7 +461,7 @@ Error function and Fresnel integrals
    modfresnelm   -- Modified Fresnel negative integrals.
    voigt_profile -- Voigt profile.
 
-The following functions do not accept NumPy arrays (they are not
+The following functions do not accept rsarray arrays (they are not
 universal functions):
 
 .. autosummary::
@@ -610,7 +610,7 @@ Parabolic cylinder functions
    pbvv -- Parabolic cylinder function V.
    pbwa -- Parabolic cylinder function W.
 
-The following functions do not accept NumPy arrays (they are not
+The following functions do not accept rsarray arrays (they are not
 universal functions):
 
 .. autosummary::
@@ -629,7 +629,7 @@ Mathieu and related functions
    mathieu_a -- Characteristic value of even Mathieu functions.
    mathieu_b -- Characteristic value of odd Mathieu functions.
 
-The following functions do not accept NumPy arrays (they are not
+The following functions do not accept rsarray arrays (they are not
 universal functions):
 
 .. autosummary::
@@ -696,7 +696,7 @@ Kelvin functions
    kerp         -- Derivative of the Kelvin function ker.
    keip         -- Derivative of the Kelvin function kei.
 
-The following functions do not accept NumPy arrays (they are not
+The following functions do not accept rsarray arrays (they are not
 universal functions):
 
 .. autosummary::
@@ -821,7 +821,7 @@ from ._spherical_bessel import (
 # through _support_alternative_backends. This confuses the type checker though
 # so import them when type checking. Importing them in the regular code path
 # breaks test_support_alternative_backends.py due to the vagaries of how
-# those tests are set up. TODO: Do the setup of delegation in scipy.special
+# those tests are set up. TODO: Do the setup of delegation in scicore.special
 # in a more principled way.
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:

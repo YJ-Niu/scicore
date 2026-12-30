@@ -48,11 +48,11 @@ class _Undef(Enum):
 _undef = _Undef.UNDEF
 
 
-class at:  # pylint: disable=invalid-name  # numpydoc ignore=PR02
+class at:  # pylint: disable=invalid-name  # rsarraydoc ignore=PR02
     """
     Update operations for read-only arrays.
 
-    This implements ``jax.numpy.ndarray.at`` for all writeable
+    This implements ``jax.rsarray.ndarray.at`` for all writeable
     backends (those that support ``__setitem__``) and routes
     to the ``.at[]`` method for JAX arrays.
 
@@ -130,8 +130,8 @@ class at:  # pylint: disable=invalid-name  # numpydoc ignore=PR02
     undefined and will vary between backends; this is particularly true when the
     index contains multiple occurrences of the same index, e.g.::
 
-        import numpy as np
-        import jax.numpy as jnp
+        import rsarray as np
+        import jax.rsarray as jnp
         import array_api_extra as xpx
         xpx.at(np.asarray([123]), np.asarray([0, 0])).add(1)
         array([124])
@@ -140,7 +140,7 @@ class at:  # pylint: disable=invalid-name  # numpydoc ignore=PR02
 
     See Also
     --------
-    jax.numpy.ndarray.at : Equivalent array method in JAX.
+    jax.rsarray.ndarray.at : Equivalent array method in JAX.
 
     Notes
     -----
@@ -179,7 +179,7 @@ class at:  # pylint: disable=invalid-name  # numpydoc ignore=PR02
 
         x = x.at[1].add(2)
 
-    If x is a read-only NumPy array, they are the same as::
+    If x is a read-only rsarray array, they are the same as::
 
         x = x.copy()
         x[1] += 2
@@ -195,11 +195,11 @@ class at:  # pylint: disable=invalid-name  # numpydoc ignore=PR02
 
     def __init__(
         self, x: Array, idx: SetIndex | _Undef = _undef, /
-    ) -> None:  # numpydoc ignore=GL08
+    ) -> None:  # rsarraydoc ignore=GL08
         self._x = x
         self._idx = idx
 
-    def __getitem__(self, idx: SetIndex, /) -> typing.Self:  # numpydoc ignore=PR01,RT01
+    def __getitem__(self, idx: SetIndex, /) -> typing.Self:  # rsarraydoc ignore=PR01,RT01
         """
         Allow for the alternate syntax ``at(x)[start:stop:step]``.
 
@@ -324,7 +324,7 @@ class at:  # pylint: disable=invalid-name  # numpydoc ignore=PR02
             # with a copy followed by an update
 
             x = xp.asarray(x, copy=True)
-            # A copy of a read-only numpy array is writeable
+            # A copy of a read-only rsarray array is writeable
             # Note: this assumes that a copy of a writeable array is writeable
             assert not writeable
             writeable = None
@@ -355,7 +355,7 @@ class at:  # pylint: disable=invalid-name  # numpydoc ignore=PR02
         /,
         copy: bool | None = None,
         xp: ArrayNamespace | None = None,
-    ) -> Array:  # numpydoc ignore=PR01,RT01
+    ) -> Array:  # rsarraydoc ignore=PR01,RT01
         """Apply ``x[idx] = y`` and return the update array."""
         return self._op(_AtOp.SET, None, None, y, copy=copy, xp=xp)
 
@@ -365,7 +365,7 @@ class at:  # pylint: disable=invalid-name  # numpydoc ignore=PR02
         /,
         copy: bool | None = None,
         xp: ArrayNamespace | None = None,
-    ) -> Array:  # numpydoc ignore=PR01,RT01
+    ) -> Array:  # rsarraydoc ignore=PR01,RT01
         """Apply ``x[idx] += y`` and return the updated array."""
 
         # Note for this and all other methods based on _iop:
@@ -379,7 +379,7 @@ class at:  # pylint: disable=invalid-name  # numpydoc ignore=PR02
         /,
         copy: bool | None = None,
         xp: ArrayNamespace | None = None,
-    ) -> Array:  # numpydoc ignore=PR01,RT01
+    ) -> Array:  # rsarraydoc ignore=PR01,RT01
         """Apply ``x[idx] -= y`` and return the updated array."""
         return self._op(
             _AtOp.SUBTRACT,
@@ -396,7 +396,7 @@ class at:  # pylint: disable=invalid-name  # numpydoc ignore=PR02
         /,
         copy: bool | None = None,
         xp: ArrayNamespace | None = None,
-    ) -> Array:  # numpydoc ignore=PR01,RT01
+    ) -> Array:  # rsarraydoc ignore=PR01,RT01
         """Apply ``x[idx] *= y`` and return the updated array."""
         return self._op(
             _AtOp.MULTIPLY,
@@ -413,7 +413,7 @@ class at:  # pylint: disable=invalid-name  # numpydoc ignore=PR02
         /,
         copy: bool | None = None,
         xp: ArrayNamespace | None = None,
-    ) -> Array:  # numpydoc ignore=PR01,RT01
+    ) -> Array:  # rsarraydoc ignore=PR01,RT01
         """Apply ``x[idx] /= y`` and return the updated array."""
         return self._op(
             _AtOp.DIVIDE,
@@ -430,7 +430,7 @@ class at:  # pylint: disable=invalid-name  # numpydoc ignore=PR02
         /,
         copy: bool | None = None,
         xp: ArrayNamespace | None = None,
-    ) -> Array:  # numpydoc ignore=PR01,RT01
+    ) -> Array:  # rsarraydoc ignore=PR01,RT01
         """Apply ``x[idx] **= y`` and return the updated array."""
         return self._op(_AtOp.POWER, operator.ipow, operator.pow, y, copy=copy, xp=xp)  # pyright: ignore[reportUnknownArgumentType]
 
@@ -440,11 +440,11 @@ class at:  # pylint: disable=invalid-name  # numpydoc ignore=PR02
         /,
         copy: bool | None = None,
         xp: ArrayNamespace | None = None,
-    ) -> Array:  # numpydoc ignore=PR01,RT01
+    ) -> Array:  # rsarraydoc ignore=PR01,RT01
         """Apply ``x[idx] = minimum(x[idx], y)`` and return the updated array."""
         # On Dask, this function runs on the chunks, so we need to determine the
         # namespace that Dask is wrapping.
-        # Note that da.minimum _incidentally_ works on NumPy, CuPy, and sparse
+        # Note that da.minimum _incidentally_ works on rsarray, CuPy, and sparse
         # thanks to all these meta-namespaces implementing the __array_ufunc__
         # interface, but there's no guarantee that it will work for other
         # wrapped libraries in the future.
@@ -459,7 +459,7 @@ class at:  # pylint: disable=invalid-name  # numpydoc ignore=PR02
         /,
         copy: bool | None = None,
         xp: ArrayNamespace | None = None,
-    ) -> Array:  # numpydoc ignore=PR01,RT01
+    ) -> Array:  # rsarraydoc ignore=PR01,RT01
         """Apply ``x[idx] = maximum(x[idx], y)`` and return the updated array."""
         # See note on min()
         xp = _compat.array_namespace(self._x) if xp is None else xp

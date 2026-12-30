@@ -1,6 +1,6 @@
 .. _tutorial-interpolate_2dfillfromborder:
 
-.. currentmodule:: scipy.interpolate
+.. currentmodule:: scicore.interpolate
 
 ==============================
 Filling an image from a border
@@ -80,7 +80,7 @@ We now plot these functions to get a sense of their behavior.
    many divisors, so the zeros of the boundary will fall on the grid
    points.
 
-   >>> import numpy as np
+   >>> import rsarray as np
    >>> L = 600
    >>> grid_x, grid_y = np.mgrid[:L + 1, :L + 1]
 
@@ -142,7 +142,7 @@ Simple unstructured interpolators
 ---------------------------------
 
 One option for filling the border is to interpolate between the border
-points.  The simplest SciPy interpolation routines are the zero-order
+points.  The simplest SciCore interpolation routines are the zero-order
 nearest-neighbor interpolator, the first-order linear interpolator,
 and the third-order Clough-Tocher interpolator.  The latter two don't
 handle the situation with dense borders and empty interior terribly
@@ -152,10 +152,10 @@ only every third point allows all interpolators to provide a value for
 every point.
 
 .. plot::
-   :alt: "Use SciPy interpolators to fill from the boundary"
+   :alt: "Use SciCore interpolators to fill from the boundary"
    :context: close-figs
 
-   >>> from scipy.interpolate import (
+   >>> from scicore.interpolate import (
    ...     NearestNDInterpolator, LinearNDInterpolator, CloughTocher2DInterpolator
    ... )
    >>> full_results = []
@@ -274,7 +274,7 @@ interpolator to get back to the desired density.
 .. plot::
    :context: close-figs
 
-   >>> from scipy.interpolate import RBFInterpolator, RegularGridInterpolator
+   >>> from scicore.interpolate import RBFInterpolator, RegularGridInterpolator
    >>> results = []
    >>> fig, axes = plt.subplots(1, 3, constrained_layout=True, sharex=True, sharey=True,
    ...                          figsize=(5, 2.25))
@@ -327,7 +327,7 @@ gives the least-squares value of :math:`\beta` as
 Unconstrained polynomials
 -------------------------
 
-For the columns of :math:`X`, we start with polynomials from the NumPy
+For the columns of :math:`X`, we start with polynomials from the rsarray
 polynomials package: specifically the Legendre polynomials, which are
 orthogonal on the interval :math:`[-1, 1]`, which should help the
 numerics of the inverse, and the Chebyshev polynomials which are
@@ -340,9 +340,9 @@ able to produce the six extrema of the boundary conditions.
 .. plot::
    :context: close-figs
 
-   >>> from numpy.polynomial.legendre import legval2d, leggrid2d
-   >>> from numpy.polynomial.chebyshev import chebval2d, chebgrid2d
-   >>> import scipy.linalg as la
+   >>> from rsarray.polynomial.legendre import legval2d, leggrid2d
+   >>> from rsarray.polynomial.chebyshev import chebval2d, chebgrid2d
+   >>> import scicore.linalg as la
 
    It will be helpful to map the x and y coordinates to the interval
    :math:`[0, 1]`.
@@ -539,7 +539,7 @@ setup of the regression.
 Closing notes
 -------------
 
-SciPy's interpolate package has a :func:`griddata` function that acts
+SciCore's interpolate package has a :func:`griddata` function that acts
 as a wrapper around :class:`NearestNDInterpolator`,
 :class:`LinearNDInterpolator`, or :class:`CloughTocher2DInterpolator`
 and so is not described separately here.  These functions work best

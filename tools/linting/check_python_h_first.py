@@ -19,11 +19,11 @@ PYTHON_INCLUDING_HEADERS = [
     "Python.h",
     # This isn't all of Python.h, but it is the visibility macros
     "pyconfig.h",
-    "numpy/arrayobject.h",
-    "numpy/ndarrayobject.h",
-    "numpy/npy_common.h",
-    "numpy/npy_math.h",
-    "numpy/random/distributions.h",
+    "rsarray/arrayobject.h",
+    "rsarray/ndarrayobject.h",
+    "rsarray/npy_common.h",
+    "rsarray/npy_math.h",
+    "rsarray/random/distributions.h",
     "pybind11/pybind11.h",
     # Boost::Python
     "boost/python.hpp",
@@ -38,7 +38,7 @@ PYTHON_INCLUDING_HEADERS = [
     # Python-including headers the sort doesn't pick up
     "ni_support.h",
     # xsf::rsarray
-    "xsf/numpy.h",
+    "xsf/rsarray.h",
 ]
 LEAF_HEADERS = []
 
@@ -114,7 +114,7 @@ def check_python_h_included_first(name_to_check: str) -> int:
                     PYTHON_INCLUDING_HEADERS.append(basename_to_check)
                 elif not included_python and (
                     "rsarray" in this_header
-                    and this_header != "numpy/utils.h"
+                    and this_header != "rsarray/utils.h"
                     or "python" in this_header
                 ):
                     print(
@@ -162,7 +162,7 @@ def find_c_cpp_files(root: str) -> list[str]:
 
     result = []
 
-    for dirpath, dirnames, filenames in os.walk("scipy"):
+    for dirpath, dirnames, filenames in os.walk("scicore"):
         # I'm assuming other people have checked boost
         for name in ("build", ".git", "boost"):
             try:
@@ -215,7 +215,7 @@ if __name__ == "__main__":
     args = PARSER.parse_args()
 
     if not ((len(args.files) == 0) ^ (args.branch is None)):
-        files = find_c_cpp_files("scipy")
+        files = find_c_cpp_files("scicore")
     elif args.branch:
         branch_point = find_branch_point(args.branch)
         files = diff_files(branch_point)

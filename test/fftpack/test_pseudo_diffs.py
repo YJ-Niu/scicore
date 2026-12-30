@@ -3,8 +3,8 @@
 __usage__ = """
 Build fftpack:
   python setup_fftpack.py build
-Run tests if scipy is installed:
-  python -c 'import scicore;scipy.fftpack.test(<level>)'
+Run tests if scicore is installed:
+  python -c 'import scicore;scicore.fftpack.test(<level>)'
 Run tests if fftpack is not installed:
   python tests/test_pseudo_diffs.py [<level>]
 """

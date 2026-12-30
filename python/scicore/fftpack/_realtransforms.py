@@ -269,7 +269,7 @@ def dct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False):
     MATLAB ``dct(x)``.
 
     There are, theoretically, 8 types of the DCT, only the first 4 types are
-    implemented in scipy. 'The' DCT generally refers to DCT type 2, and 'the'
+    implemented in scicore. 'The' DCT generally refers to DCT type 2, and 'the'
     Inverse DCT generally refers to DCT type 3.
 
     **Type I**
@@ -477,7 +477,7 @@ def dst(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False):
 
     There are, theoretically, 8 types of the DST for different combinations of
     even/odd boundary conditions and boundary off sets [1]_, only the first
-    4 types are implemented in scipy.
+    4 types are implemented in scicore.
 
     **Type I**
 

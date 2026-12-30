@@ -34,10 +34,10 @@ We begin by formulating a null hypothesis $H_0$:
 > The pulse rates are identical on these three occasions.
 
 Let's assess the plausibility of this hypothesis with a Friedman test
-({func}`scipy.stats.friedmanchisquare`.)
+({func}`scicore.stats.friedmanchisquare`.)
 
 ```{code-cell}
-from scipy.stats import friedmanchisquare
+from scicore.stats import friedmanchisquare
 before = [72, 96, 88, 92, 74, 76, 82]
 immediately_after = [120, 120, 132, 120, 101, 96, 112]
 five_min_after = [76, 95, 104, 96, 84, 72, 76]

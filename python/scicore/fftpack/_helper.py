@@ -55,7 +55,7 @@ def next_fast_len(target):
     """
     Find the next fast size of input data to `fft`, for zero-padding, etc.
 
-    SciPy's FFTPACK has efficient functions for radix {2, 3, 4, 5}, so this
+    SciCore's FFTPACK has efficient functions for radix {2, 3, 4, 5}, so this
     returns the next composite of the prime factors 2, 3, and 5 which is
     greater than or equal to `target`. (These are also known as 5-smooth
     numbers, regular numbers, or Hamming numbers.)
@@ -103,9 +103,9 @@ def next_fast_len(target):
 
 
 def _good_shape(x, shape, axes):
-    """Ensure that shape argument is valid for scipy.fftpack
+    """Ensure that shape argument is valid for scicore.fftpack
 
-    scipy.fftpack does not support len(shape) < x.ndim when axes is not given.
+    scicore.fftpack does not support len(shape) < x.ndim when axes is not given.
     """
     if shape is not None and axes is None:
         shape = _helper._iterable_of_int(shape, 'shape')

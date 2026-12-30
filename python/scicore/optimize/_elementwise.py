@@ -7,7 +7,7 @@ from scicore._lib._array_api import xp_capabilities
 @xp_capabilities(
     skip_backends=[('dask.array', 'boolean indexing assignment'),
                    ('array_api_strict', 'Currently uses fancy indexing assignment.'),
-                   ('jax.numpy', 'JAX arrays do not support item assignment.')])
+                   ('jax.rsarray', 'JAX arrays do not support item assignment.')])
 def find_root(f, init, /, *, args=(), kwargs=None,
               tolerances=None, maxiter=None, callback=None, preserve_shape=False):
     """Find the root of a monotonic, real-valued function of a real variable.
@@ -98,7 +98,7 @@ def find_root(f, init, /, *, args=(), kwargs=None,
     Returns
     -------
     res : object
-        An object similar to an instance of `scipy.optimize.OptimizeResult` with the
+        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.
@@ -260,7 +260,7 @@ def find_root(f, init, /, *, args=(), kwargs=None,
 @xp_capabilities(
     skip_backends=[('dask.array', 'boolean indexing assignment'),
                    ('array_api_strict', 'Currently uses fancy indexing assignment.'),
-                   ('jax.numpy', 'JAX arrays do not support item assignment.')])
+                   ('jax.rsarray', 'JAX arrays do not support item assignment.')])
 def find_minimum(f, init, /, *, args=(), kwargs=None,
                  tolerances=None, maxiter=100, callback=None, preserve_shape=False):
     """Find the minimum of a unimodal, real-valued function of a real variable.
@@ -351,7 +351,7 @@ def find_minimum(f, init, /, *, args=(), kwargs=None,
     Returns
     -------
     res : object
-        An object similar to an instance of `scipy.optimize.OptimizeResult` with the
+        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.
@@ -510,7 +510,7 @@ def find_minimum(f, init, /, *, args=(), kwargs=None,
 @xp_capabilities(
     skip_backends=[('dask.array', 'boolean indexing assignment'),
                    ('array_api_strict', 'Currently uses fancy indexing assignment.'),
-                   ('jax.numpy', 'JAX arrays do not support item assignment.')])
+                   ('jax.rsarray', 'JAX arrays do not support item assignment.')])
 def bracket_root(f, xl0, xr0=None, *, xmin=None, xmax=None, factor=None,
                  args=(), kwargs=None, maxiter=1000, preserve_shape=False):
     """Bracket the root of a monotonic, real-valued function of a real variable.
@@ -578,7 +578,7 @@ def bracket_root(f, xl0, xr0=None, *, xmin=None, xmax=None, factor=None,
     Returns
     -------
     res : object
-        An object similar to an instance of `scipy.optimize.OptimizeResult` with the
+        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.
@@ -612,7 +612,7 @@ def bracket_root(f, xl0, xr0=None, *, xmin=None, xmax=None, factor=None,
     Notes
     -----
     This function generalizes an algorithm found in pieces throughout the
-    `scipy.stats` codebase. The strategy is to iteratively grow the bracket `(l, r)`
+    `scicore.stats` codebase. The strategy is to iteratively grow the bracket `(l, r)`
     until ``f(l) < 0 < f(r)`` or ``f(r) < 0 < f(l)``. The bracket grows to the left
     as follows.
 
@@ -699,7 +699,7 @@ def bracket_root(f, xl0, xr0=None, *, xmin=None, xmax=None, factor=None,
 @xp_capabilities(
     skip_backends=[('dask.array', 'boolean indexing assignment'),
                    ('array_api_strict', 'Currently uses fancy indexing assignment.'),
-                   ('jax.numpy', 'JAX arrays do not support item assignment.'),
+                   ('jax.rsarray', 'JAX arrays do not support item assignment.'),
                    ('torch', 'data-apis/array-api-compat#271')])
 def bracket_minimum(f, xm0, *, xl0=None, xr0=None, xmin=None, xmax=None,
                     factor=None, args=(), kwargs=None, maxiter=1000,
@@ -770,7 +770,7 @@ def bracket_minimum(f, xm0, *, xl0=None, xr0=None, xmin=None, xmax=None,
     Returns
     -------
     res : object
-        An object similar to an instance of `scipy.optimize.OptimizeResult` with the
+        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.
@@ -804,12 +804,12 @@ def bracket_minimum(f, xm0, *, xl0=None, xr0=None, xmin=None, xmax=None,
 
     Notes
     -----
-    Similar to `scipy.optimize.bracket`, this function seeks to find real
+    Similar to `scicore.optimize.bracket`, this function seeks to find real
     points ``xl < xm < xr`` such that ``f(xl) >= f(xm)`` and ``f(xr) >= f(xm)``,
-    where at least one of the inequalities is strict. Unlike `scipy.optimize.bracket`,
+    where at least one of the inequalities is strict. Unlike `scicore.optimize.bracket`,
     this function can operate in a vectorized manner on array input, so long as
     the input arrays are broadcastable with each other. Also unlike
-    `scipy.optimize.bracket`, users may specify minimum and maximum endpoints
+    `scicore.optimize.bracket`, users may specify minimum and maximum endpoints
     for the desired bracket.
 
     Given an initial trio of points ``xl = xl0``, ``xm = xm0``, ``xr = xr0``,
@@ -832,8 +832,8 @@ def bracket_minimum(f, xm0, *, xl0=None, xr0=None, xmin=None, xmax=None,
 
     See Also
     --------
-    scipy.optimize.bracket
-    scipy.optimize.elementwise.find_minimum
+    scicore.optimize.bracket
+    scicore.optimize.elementwise.find_minimum
 
     Examples
     --------

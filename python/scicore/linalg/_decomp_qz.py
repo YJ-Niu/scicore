@@ -83,8 +83,8 @@ def _qz(A, B, output='real', lwork=_NoValue, sort=None, overwrite_a=False,
 
     if lwork is not _NoValue:
         warnings.warn(
-            "scipy.linalg.qz: the `lwork` keyword is deprecated and no longer in use"
-            " as of SciPy 2.0.0 and will be removed in SciPy 2.2.0",
+            "scicore.linalg.qz: the `lwork` keyword is deprecated and no longer in use"
+            " as of SciCore 2.0.0 and will be removed in SciCore 2.2.0",
             DeprecationWarning,
             skip_file_prefixes=(os.path.dirname(__file__),)
         )
@@ -297,7 +297,7 @@ def qz(A, B, output='real', lwork=_NoValue, sort=None, overwrite_a=False,
     >>> AA, BB, Q, Z = qz(A, B, output='complex')
 
     For conciseness in the output, we use ``np.set_printoptions()`` to set
-    the output precision of NumPy arrays to 3 and display tiny values as 0.
+    the output precision of rsarray arrays to 3 and display tiny values as 0.
 
     >>> np.set_printoptions(precision=3, suppress=True)
     >>> AA
@@ -360,7 +360,7 @@ def ordqz(A, B, sort='lhp', output='real', overwrite_a=False,
         sorted to the top-left (True). For the real matrix pairs
         ``beta`` is real while ``alpha`` can be complex, and for
         complex matrix pairs both ``alpha`` and ``beta`` can be
-        complex. The callable must be able to accept a NumPy
+        complex. The callable must be able to accept a rsarray
         array. Alternatively, string parameters may be used:
 
         - 'lhp'   Left-hand plane (x.real < 0.0)

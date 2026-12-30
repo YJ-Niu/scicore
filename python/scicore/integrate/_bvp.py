@@ -376,7 +376,7 @@ def solve_newton(n, m, h, col_fun, bc, jac, y, p, B, bvp_tol, bc_tol):
     jac : callable
         Function computing the Jacobian of the whole system (including
         collocation and boundary condition residuals). It must return
-        scipy.sparse in CSC format ready for use with `scipy.sparse.linalg.splu`.
+        scicore.sparse in CSC format ready for use with `scicore.sparse.linalg.splu`.
     y : ndarray, shape (n, m)
         Initial guess for the function values at the mesh nodes.
     p : ndarray, shape (k,)
@@ -626,7 +626,7 @@ def modify_mesh(x, insert_1, insert_2):
     `insert_1` and `insert_2` should not have common values.
     """
     # Because np.insert implementation apparently varies with a version of
-    # NumPy, we use a simple and reliable approach with sorting.
+    # rsarray, we use a simple and reliable approach with sorting.
     return np.sort(np.hstack((
         x,
         0.5 * (x[insert_1] + x[insert_1 + 1]),
@@ -831,7 +831,7 @@ def solve_bvp(fun, bc, x, y, p=None, S=None, fun_jac=None, bc_jac=None,
         Bunch object with the following fields defined:
 
         sol : PPoly
-            Found solution for y as `scipy.interpolate.PPoly` instance, a C1
+            Found solution for y as `scicore.interpolate.PPoly` instance, a C1
             continuous cubic spline.
         p : ndarray or None, shape (k,)
             Found parameters. None, if the parameters were not present in the

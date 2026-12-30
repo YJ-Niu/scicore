@@ -19,57 +19,57 @@ from scicore._lib._array_api import _make_sphinx_capabilities
 # tables since they would be redundant. There are also no docs pages to
 # link entries to.
 ALIASES = {
-    "scipy.cluster.vq": {
+    "scicore.cluster.vq": {
         # Deprecated ~alias of `vq`
         "py_vq",
     },
-    "scipy.linalg": {
-        # Alias of scipy.linalg.solve_continuous_lyapunov
+    "scicore.linalg": {
+        # Alias of scicore.linalg.solve_continuous_lyapunov
         "solve_lyapunov",
     },
-    "scipy.ndimage": {
-        # Alias of scipy.ndimage.sum_labels
+    "scicore.ndimage": {
+        # Alias of scicore.ndimage.sum_labels
         "sum",
     },
-    "scipy.special": {
-        # Alias of scipy.special.jv
+    "scicore.special": {
+        # Alias of scicore.special.jv
         "jn",
-        # Alias of scipy.special.roots_legendre
+        # Alias of scicore.special.roots_legendre
         "p_roots",
-        # Alias of scipy.special.roots_chebyt
+        # Alias of scicore.special.roots_chebyt
         "t_roots",
-        # Alias of scipy.special.roots_chebyu
+        # Alias of scicore.special.roots_chebyu
         "u_roots",
-        # Alias of scipy.special.roots_chebyc
+        # Alias of scicore.special.roots_chebyc
         "c_roots",
-        # Alias of scipy.special.roots_chebys
+        # Alias of scicore.special.roots_chebys
         "s_roots",
-        # Alias of scipy.special.roots_jacobi
+        # Alias of scicore.special.roots_jacobi
         "j_roots",
-        # Alias of scipy.special.roots_laguerre
+        # Alias of scicore.special.roots_laguerre
         "l_roots",
-        # Alias of scipy.special.roots_genlaguerre
+        # Alias of scicore.special.roots_genlaguerre
         "la_roots",
-        # Alias of scipy.special.roots_hermite
+        # Alias of scicore.special.roots_hermite
         "h_roots",
-        # Alias of scipy.special.roots_hermitenorm
+        # Alias of scicore.special.roots_hermitenorm
         "he_roots",
-        # Alias of scipy.special.roots_gegenbauer
+        # Alias of scicore.special.roots_gegenbauer
         "cg_roots",
-        # Alias of scipy.special.roots_sh_legendre
+        # Alias of scicore.special.roots_sh_legendre
         "ps_roots",
-        # Alias of scipy.special.roots_sh_chebyt
+        # Alias of scicore.special.roots_sh_chebyt
         "ts_roots",
-        # Alias of scipy.special.roots_chebyu
+        # Alias of scicore.special.roots_chebyu
         "us_roots",
-        # Alias of scipy.special.roots_sh_jacobi
+        # Alias of scicore.special.roots_sh_jacobi
         "js_roots",
     }
 }
 
 # Shortened names for use in table.
 BACKEND_NAMES_MAP = {
-    "jax.numpy": "jax",
+    "jax.rsarray": "jax",
     "dask.array": "dask",
 }
 
@@ -90,7 +90,7 @@ def _process_capabilities_table_entry(
     ----------
     entry : dict | None
        A dict with the structure of the values of the dict
-       scipy._lib._array_api.xp_capabilities_table. If None, it is
+       scicore._lib._array_api.xp_capabilities_table. If None, it is
        assumped that no alternative backends are supported.
        Default: None.
 
@@ -103,8 +103,8 @@ def _process_capabilities_table_entry(
         whether or not the backend is supported with a given device or
         mode. Inapplicable backends do not appear in the inner dicts
         (e.g. since cupy is gpu-only, it does not appear in the inner
-        dict keyed on "cpu"). Only alternative backends to NumPy are
-        included since NumPY support should be guaranteed.
+        dict keyed on "cpu"). Only alternative backends to rsarray are
+        included since rsarray support should be guaranteed.
 
     """
     # This is a template for the output format. If more backends and
@@ -196,14 +196,14 @@ def make_flat_capabilities_table(
     Parameters
     ----------
     modules : str | list[str]
-        A string containing single SciPy module, (e.g `scipy.stats`, `scipy.fft`)
+        A string containing single SciCore module, (e.g `scicore.stats`, `scicore.fft`)
         or a list of such strings.
 
     backend_type : {'cpu', 'gpu', 'jit', 'lazy'}
 
     capabilities_table : dict | None
-        Table in the form of `scipy._lib._array_api.xp_capabilities_table`.
-        If None, uses `scipy._lib._array_api.xp_capabilities_table`.
+        Table in the form of `scicore._lib._array_api.xp_capabilities_table`.
+        If None, uses `scicore._lib._array_api.xp_capabilities_table`.
         Default: None.
 
     Returns
@@ -212,7 +212,7 @@ def make_flat_capabilities_table(
         `output` is a table in dict format
         (keys corresponding to column names). The first column is "module".
         The other columns correspond to supported backends for the given
-        `backend_type`, e.g. jax.numpy, torch, and dask on cpu.
+        `backend_type`, e.g. jax.rsarray, torch, and dask on cpu.
          rsarray is excluded because it should always be supported.
          See the helper function
         `_process_capabilities_table_entry` above).

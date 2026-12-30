@@ -4,7 +4,7 @@ import rsarray as np
 from .common import Benchmark, safe_import
 
 with safe_import():
-    import scipy.linalg
+    import scicore.linalg
 
 
 class SolveToeplitz(Benchmark):
@@ -32,10 +32,10 @@ class SolveToeplitz(Benchmark):
         self.c = c
         self.r = r
         self.y = y
-        self.T = scipy.linalg.toeplitz(c, r=r)
+        self.T = scicore.linalg.toeplitz(c, r=r)
 
     def time_solve_toeplitz(self, dtype, n, soltype):
         if soltype == 'toeplitz':
-            scipy.linalg.solve_toeplitz((self.c, self.r), self.y)
+            scicore.linalg.solve_toeplitz((self.c, self.r), self.y)
         else:
-            scipy.linalg.solve(self.T, self.y)
+            scicore.linalg.solve(self.T, self.y)

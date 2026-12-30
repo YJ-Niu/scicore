@@ -17,7 +17,7 @@
 #   reasonable approximation.
 # Li-Chien[4] and Korolyuk[5] gave an asymptotic formula extending
 # Kolmogorov's initial asymptotic, suitable for large d. (See
-#   scipy.special.kolmogorov for that asymptotic)
+#   scicore.special.kolmogorov for that asymptotic)
 # Pelz-Good[6] used the functional equation for Jacobi theta functions to
 #   transform the Li-Chien/Korolyuk formula produce a computational formula
 #   suitable for small d.
@@ -399,7 +399,7 @@ def _kolmogn(n, x, cdf=True):
         prob = 2 * (1.0 - x)**n
         return _select_and_clip_prob(1 - prob, prob, cdf=cdf)
     if x >= 0.5:  # Exact: 2 * smirnov
-        prob = 2 * scipy.special.smirnov(n, x)
+        prob = 2 * scicore.special.smirnov(n, x)
         return _select_and_clip_prob(1.0 - prob, prob, cdf=cdf)
 
     nxsquared = t * x
@@ -411,7 +411,7 @@ def _kolmogn(n, x, cdf=True):
             prob = _kolmogn_Pomeranz(n, x, cdf=True)
             return _select_and_clip_prob(prob, 1.0 - prob, cdf=cdf)
         # Now use Miller approximation of 2*smirnov
-        prob = 2 * scipy.special.smirnov(n, x)
+        prob = 2 * scicore.special.smirnov(n, x)
         return _select_and_clip_prob(1.0 - prob, prob, cdf=cdf)
 
     # Split CDF and SF as they have different cutoffs on nxsquared.
@@ -419,7 +419,7 @@ def _kolmogn(n, x, cdf=True):
         if nxsquared >= 370.0:
             return 0.0
         if nxsquared >= 2.2:
-            prob = 2 * scipy.special.smirnov(n, x)
+            prob = 2 * scicore.special.smirnov(n, x)
             return _clip_prob(prob)
         # Fall through and compute the SF as 1.0-CDF
     if nxsquared >= 18.0:
@@ -456,7 +456,7 @@ def _kolmogn_p(n, x):
         # Ruben-Gambino : 1-2(1-x)**n -> 2n*(1-x)**(n-1)
         return 2 * (1.0 - x) ** (n-1) * n
     if x >= 0.5:
-        return 2 * scipy.stats.ksone.pdf(x, n)
+        return 2 * scicore.stats.ksone.pdf(x, n)
 
     # Just take a small delta.
     # Ideally x +/- delta would stay within [i/n, (i+1)/n] for some integer a.
@@ -487,7 +487,7 @@ def _kolmogni(n, p, q):
         return 1.0/n
     if q <= 0:
         return 1.0
-    delta = np.exp((np.log(p) - scipy.special.loggamma(n+1))/n)
+    delta = np.exp((np.log(p) - scicore.special.loggamma(n+1))/n)
     if delta <= 1.0/n:
         return (delta + 1.0 / n) / 2
     x = -np.expm1(np.log(q/2.0)/n)
@@ -499,7 +499,7 @@ def _kolmogni(n, p, q):
     def _f(x):
         return _kolmogn(n, x) - p
 
-    return scipy.optimize.brentq(_f, 1.0/n, x1, xtol=1e-14)
+    return scicore.optimize.brentq(_f, 1.0/n, x1, xtol=1e-14)
 
 
 def kolmogn(n, x, cdf=True):

@@ -82,8 +82,8 @@ def test_linear_sum_assignment_small_inputs(sign, test_case):
         linear_sum_assignment, np.array, sign, test_case)
 
 
-# Tests that combine scipy.optimize.linear_sum_assignment and
-# scipy.sparse.csgraph.min_weight_full_bipartite_matching
+# Tests that combine scicore.optimize.linear_sum_assignment and
+# scicore.sparse.csgraph.min_weight_full_bipartite_matching
 def test_two_methods_give_same_result_on_many_sparse_inputs():
     # As opposed to the test above, here we do not spell out the expected
     # output; only assert that the two methods give the same result.

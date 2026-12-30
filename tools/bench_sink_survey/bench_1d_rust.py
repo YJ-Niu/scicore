@@ -1,12 +1,12 @@
 """Three-way benchmark of the Rust 1-D ndimage kernels:
-scicore-Rust vs scicore-pure-Python vs scipy, on realistic workloads.
+scicore-Rust vs scicore-pure-Python vs scicore, on realistic workloads.
 """
 import statistics
 import time
 
 import rsarray as np
-import numpy as npr
-import scipy.ndimage as sni
+import rsarray as npr
+import scicore.ndimage as sni
 import scicore.ndimage as snd
 import scicore.ndimage._nd_image as nni
 
@@ -70,7 +70,7 @@ def run_case(label, sp_fn, f_public):
     ok = 'OK ' if (d_rs <= 1e-12 and d_ps <= 1e-12) else 'BAD'
     print(f'{ok} {label:<34s} rust={t_rust:8.3f}ms  py={t_py:8.3f}ms  '
           f'sp={t_sp:8.3f}ms  vs py {t_py / t_rust:7.1f}x  '
-          f'vs scipy {t_sp / t_rust:6.1f}x  (rust-sp {d_rs:.1e}, '
+          f'vs scicore {t_sp / t_rust:6.1f}x  (rust-sp {d_rs:.1e}, '
           f'py-sp {d_ps:.1e})')
 
 

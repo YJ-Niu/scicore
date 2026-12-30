@@ -4,7 +4,7 @@ import re
 import os
 
 # Where to put the data (directory will be created)
-DATA_DIR = 'scipy/special/tests/data/boost'
+DATA_DIR = 'scicore/special/tests/data/boost'
 # Where to pull out boost data
 BOOST_SRC = "boostmath/test"
 
@@ -31,7 +31,7 @@ IGNORE_PATTERNS = [
     "sph_bessel_prime_data.ipp",
     "sph_neumann_prime_data.ipp",
 
-    # Data files not needed by scipy special tests.
+    # Data files not needed by scicore special tests.
     "ibeta_derivative_",
     r"ellint_d2?_",
     "jacobi_",

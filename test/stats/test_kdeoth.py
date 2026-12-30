@@ -348,7 +348,7 @@ def test_gaussian_kde_covariance_caching():
 
 
 def test_gaussian_kde_monkeypatch():
-    """Ugly, but people may rely on this.  See scipy pull request 123,
+    """Ugly, but people may rely on this.  See scicore pull request 123,
     specifically the linked ML thread "Width of the Gaussian in stats.kde".
     If it is necessary to break this later on, that is to be discussed on ML.
     """

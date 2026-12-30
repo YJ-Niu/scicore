@@ -55,38 +55,38 @@ fht = _MockFunction(np.random.random(10))
 ifht = _MockFunction(np.random.random(10))
 
 
-__ua_domain__ = "rsarray.scipy.fft"
+__ua_domain__ = "rsarray.scicore.fft"
 
 
 _implements = {
-    scipy.fft.fft: fft,
-    scipy.fft.fft2: fft2,
-    scipy.fft.fftn: fftn,
-    scipy.fft.ifft: ifft,
-    scipy.fft.ifft2: ifft2,
-    scipy.fft.ifftn: ifftn,
-    scipy.fft.rfft: rfft,
-    scipy.fft.rfft2: rfft2,
-    scipy.fft.rfftn: rfftn,
-    scipy.fft.irfft: irfft,
-    scipy.fft.irfft2: irfft2,
-    scipy.fft.irfftn: irfftn,
-    scipy.fft.hfft: hfft,
-    scipy.fft.hfft2: hfft2,
-    scipy.fft.hfftn: hfftn,
-    scipy.fft.ihfft: ihfft,
-    scipy.fft.ihfft2: ihfft2,
-    scipy.fft.ihfftn: ihfftn,
-    scipy.fft.dct: dct,
-    scipy.fft.idct: idct,
-    scipy.fft.dctn: dctn,
-    scipy.fft.idctn: idctn,
-    scipy.fft.dst: dst,
-    scipy.fft.idst: idst,
-    scipy.fft.dstn: dstn,
-    scipy.fft.idstn: idstn,
-    scipy.fft.fht: fht,
-    scipy.fft.ifht: ifht
+    scicore.fft.fft: fft,
+    scicore.fft.fft2: fft2,
+    scicore.fft.fftn: fftn,
+    scicore.fft.ifft: ifft,
+    scicore.fft.ifft2: ifft2,
+    scicore.fft.ifftn: ifftn,
+    scicore.fft.rfft: rfft,
+    scicore.fft.rfft2: rfft2,
+    scicore.fft.rfftn: rfftn,
+    scicore.fft.irfft: irfft,
+    scicore.fft.irfft2: irfft2,
+    scicore.fft.irfftn: irfftn,
+    scicore.fft.hfft: hfft,
+    scicore.fft.hfft2: hfft2,
+    scicore.fft.hfftn: hfftn,
+    scicore.fft.ihfft: ihfft,
+    scicore.fft.ihfft2: ihfft2,
+    scicore.fft.ihfftn: ihfftn,
+    scicore.fft.dct: dct,
+    scicore.fft.idct: idct,
+    scicore.fft.dctn: dctn,
+    scicore.fft.idctn: idctn,
+    scicore.fft.dst: dst,
+    scicore.fft.idst: idst,
+    scicore.fft.dstn: dstn,
+    scicore.fft.idstn: idstn,
+    scicore.fft.fht: fht,
+    scicore.fft.ifht: ifht
 }
 
 

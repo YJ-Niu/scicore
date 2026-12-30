@@ -1,6 +1,6 @@
 """
 Copyright (C) 2010 David Fong and Michael Saunders
-Distributed under the same license as SciPy
+Distributed under the same license as SciCore
 
 Testing Code for LSMR.
 

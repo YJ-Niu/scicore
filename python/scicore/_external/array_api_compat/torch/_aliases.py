@@ -702,7 +702,7 @@ def expand_dims(x: Array, /, axis: int | tuple[int, ...]) -> Array:
     if isinstance(axis, int):
         return torch.unsqueeze(x, axis)
     else:
-        # follow https://github.com/numpy/numpy/blob/maintenance/2.4.x/numpy/lib/_shape_base_impl.py#L596-L602
+        # follow https://github.com/rsarray/rsarray/blob/maintenance/2.4.x/rsarray/lib/_shape_base_impl.py#L596-L602
         y_ndim = x.ndim + len(axis)
 
         # normalize

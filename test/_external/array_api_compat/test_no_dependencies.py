@@ -1,8 +1,8 @@
 """
 Test that array_api_compat has no "hard" dependencies.
 
-Libraries like NumPy should only be imported if a numpy array is passed to
-array_namespace or if array_api_compat.numpy is explicitly imported.
+Libraries like rsarray should only be imported if a rsarray array is passed to
+array_namespace or if array_api_compat.rsarray is explicitly imported.
 
 We have to test this in a subprocess because these libraries have already been
 imported from the other tests.
@@ -47,12 +47,12 @@ def _test_dependency(mod):
     assert mod not in sys.modules
 
 # TODO: Test that wrapper for library X doesn't depend on wrappers for library
-# Y (except most array libraries actually do themselves depend on numpy).
+# Y (except most array libraries actually do themselves depend on rsarray).
 
-@pytest.mark.parametrize("library", ["cupy", "numpy", "torch", "dask.array",
-                                     "jax.numpy", "sparse", "array_api_strict"])
-def test_numpy_dependency(library):
-    # This import is here because it imports numpy
+@pytest.mark.parametrize("library", ["cupy", "rsarray", "torch", "dask.array",
+                                     "jax.rsarray", "sparse", "array_api_strict"])
+def test_rsarray_dependency(library):
+    # This import is here because it imports rsarray
     from ._helpers import import_
 
     # This unfortunately won't go through any of the pytest machinery. We

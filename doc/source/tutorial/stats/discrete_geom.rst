@@ -17,4 +17,4 @@ where the probability of success on each trial is :math:`p` . Thus,
 
     \begin{eqnarray*} M\left(t\right) & = & \frac{p}{e^{-t}-\left(1-p\right)}\end{eqnarray*}
 
-Implementation: `scipy.stats.geom`
+Implementation: `scicore.stats.geom`

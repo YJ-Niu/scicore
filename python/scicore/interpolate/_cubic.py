@@ -6,12 +6,12 @@ import rsarray as np
 
 from scicore.linalg import solve, solve_banded
 from scicore._lib._array_api import (
-    array_namespace, xp_size, xp_capabilities, is_cupy, scipy_namespace_for,
+    array_namespace, xp_size, xp_capabilities, is_cupy, scicore_namespace_for,
     xp_device, xp_result_device
 )
 try:
-    from scicore._external.array_api_compat import numpy as np_compat
-except Exception:  # numpy (and the vendored array-api compat) unavailable
+    from scicore._external.array_api_compat import rsarray as np_compat
+except Exception:  # rsarray (and the vendored array-api compat) unavailable
     # rsarray is the only eager backend in this build.
     np_compat = np
 import scicore._external.array_api_extra as xpx
@@ -366,7 +366,7 @@ def pchip_interpolate(xi, yi, x, der=0, axis=0):
     with ``yi = f(xi)``. The interpolant uses monotonic cubic splines
     to find the value of new points x and the derivatives there.
 
-    See `scipy.interpolate.PchipInterpolator` for details.
+    See `scicore.interpolate.PchipInterpolator` for details.
 
     Parameters
     ----------
@@ -625,7 +625,7 @@ class Akima1DInterpolator(CubicHermiteSpline):
 
     def extend(self, c, x, right=True):
         """Extending a 1-D Akima interpolator is not yet implemented."""
-        # numpydoc ignore=PR01
+        # rsarraydoc ignore=PR01
         raise NotImplementedError("Extending a 1-D Akima interpolator is not "
                                   "yet implemented")
 
@@ -821,7 +821,7 @@ class CubicSpline(CubicHermiteSpline):
     def __init__(self, x, y, axis=0, bc_type='not-a-knot', extrapolate=None):
         xp = array_namespace(x, y)
         if is_cupy(xp):
-            spx = scipy_namespace_for(xp)
+            spx = scicore_namespace_for(xp)
             xp_cubic_spline = spx.interpolate.CubicSpline(
                 x, y, axis=axis, bc_type=bc_type, extrapolate=extrapolate
             )
@@ -830,7 +830,7 @@ class CubicSpline(CubicHermiteSpline):
             )
             return
 
-        # the NumPy round-trip must return the result on the inputs' device
+        # the rsarray round-trip must return the result on the inputs' device
         device = xp_result_device(x, y)
         x, dx, y, axis, _ = prepare_input(x, y, axis, xp=np_compat)
         n = len(x)

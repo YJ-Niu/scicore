@@ -1,9 +1,9 @@
 """
 ==============================================
-Discrete Fourier transforms (:mod:`scipy.fft`)
+Discrete Fourier transforms (:mod:`scicore.fft`)
 ==============================================
 
-.. currentmodule:: scipy.fft
+.. currentmodule:: scicore.fft
 
 Fast Fourier Transforms (FFTs)
 ==============================

@@ -1,6 +1,6 @@
 import rsarray as np
 from scicore.sparse import issparse
-from scicore.sparse._sputils import convert_pydata_sparse_to_scipy
+from scicore.sparse._sputils import convert_pydata_sparse_to_scicore
 from scicore.sparse.csgraph._tools import (
     csgraph_to_dense, csgraph_from_dense,
     csgraph_masked_from_dense, csgraph_from_masked
@@ -23,7 +23,7 @@ def validate_graph(csgraph, directed, dtype=DTYPE,
         accept_fv.append(np.inf)
     if nan_null:
         accept_fv.append(np.nan)
-    csgraph = convert_pydata_sparse_to_scipy(csgraph, accept_fv=accept_fv)
+    csgraph = convert_pydata_sparse_to_scicore(csgraph, accept_fv=accept_fv)
 
     # if undirected and csc storage, then transposing in-place
     # is quicker than later converting to csr.

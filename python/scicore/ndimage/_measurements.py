@@ -350,11 +350,11 @@ def value_indices(arr, *, ignore_value=None):
     This is useful when matching a categorical image (e.g. a segmentation
     or classification) to an associated image of other data, allowing
     any per-class statistic(s) to then be calculated. Provides a
-    more flexible alternative to functions like ``scipy.ndimage.mean()``
-    and ``scipy.ndimage.variance()``.
+    more flexible alternative to functions like ``scicore.ndimage.mean()``
+    and ``scicore.ndimage.variance()``.
 
     Some other closely related functionality, with different strengths and
-    weaknesses, can also be found in ``scipy.stats.binned_statistic()`` and
+    weaknesses, can also be found in ``scicore.stats.binned_statistic()`` and
     the `scikit-image <https://scikit-image.org/>`_ function
     ``skimage.measure.regionprops()``.
 
@@ -581,7 +581,7 @@ def labeled_comprehension(input, labels, index, func, out_dtype, default,
 
 
 def _safely_castable_to_int(dt):
-    """Test whether the NumPy data type `dt` can be safely cast to an int."""
+    """Test whether the rsarray data type `dt` can be safely cast to an int."""
     int_size = np.dtype(int).itemsize
     safe = ((np.issubdtype(dt, np.signedinteger) and dt.itemsize <= int_size) or
             (np.issubdtype(dt, np.unsignedinteger) and dt.itemsize < int_size))
@@ -708,7 +708,7 @@ def sum(input, labels=None, index=None):
     reasons, for new code please prefer `sum_labels`.  See the `sum_labels`
     docstring for more details.
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     return sum_labels(input, labels, index)
 
 
@@ -1069,7 +1069,7 @@ def minimum(input, labels=None, index=None):
 
     Notes
     -----
-    The function returns a Python list and not a NumPy array, use
+    The function returns a Python list and not a rsarray array, use
     `np.array` to convert the list to an array.
 
     Examples
@@ -1132,7 +1132,7 @@ def maximum(input, labels=None, index=None):
 
     Notes
     -----
-    The function returns a Python list and not a NumPy array, use
+    The function returns a Python list and not a rsarray array, use
     `np.array` to convert the list to an array.
 
     Examples
@@ -1211,7 +1211,7 @@ def median(input, labels=None, index=None):
 
     Notes
     -----
-    The function returns a Python list and not a NumPy array, use
+    The function returns a Python list and not a rsarray array, use
     `np.array` to convert the list to an array.
 
     Examples

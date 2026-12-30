@@ -27,13 +27,13 @@ where :math:`\gamma` is the lower incomplete gamma function, :math:`\gamma\left(
     \gamma_{2} & = & \frac{-6\mu^{4}\nu+\left(8\nu-2\right)\mu^{2}-2\nu+1}{\nu\mu_{2}^{2}}
     \end{eqnarray*}
 
-Implementation: `scipy.stats.nakagami`
+Implementation: `scicore.stats.nakagami`
 
 
-MLE of the Nakagami Distribution in SciPy (:code:`nakagami.fit`)
+MLE of the Nakagami Distribution in SciCore (:code:`nakagami.fit`)
 ----------------------------------------------------------------
 
-The probability density function of the :code:`nakagami` distribution in SciPy is
+The probability density function of the :code:`nakagami` distribution in SciCore is
 
 .. math::
    :nowrap:

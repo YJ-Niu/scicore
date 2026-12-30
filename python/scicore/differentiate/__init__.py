@@ -1,11 +1,11 @@
 """
 ==============================================================
-Finite Difference Differentiation (:mod:`scipy.differentiate`)
+Finite Difference Differentiation (:mod:`scicore.differentiate`)
 ==============================================================
 
-.. currentmodule:: scipy.differentiate
+.. currentmodule:: scicore.differentiate
 
-SciPy ``differentiate`` provides functions for performing finite difference
+SciCore ``differentiate`` provides functions for performing finite difference
 numerical differentiation of black-box functions.
 
 .. autosummary::

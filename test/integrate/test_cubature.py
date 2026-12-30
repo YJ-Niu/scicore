@@ -277,8 +277,8 @@ def genz_malik_1980_f_5_exact(a, b, alphas, betas, xp):
         * 1/xp.prod(alphas, axis=-1)
         * (math.pi**(ndim/2))
         * xp.prod(
-            scipy.special.erf(alphas * (betas - a))
-            + scipy.special.erf(alphas * (b - betas)),
+            scicore.special.erf(alphas * (betas - a))
+            + scicore.special.erf(alphas * (b - betas)),
             axis=-1,
         )
     )

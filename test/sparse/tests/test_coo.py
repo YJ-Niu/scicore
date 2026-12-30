@@ -842,7 +842,7 @@ def test_block_diag(shape):
     den_x = sp_x.toarray()
 
     # converting n-d rsarray array to an array of slices of 2-D matrices,
-    # to pass as argument into scipy.linalg.block_diag
+    # to pass as argument into scicore.linalg.block_diag
     num_slices = int(np.prod(den_x.shape[:-2]))
     reshaped_array = den_x.reshape((num_slices,) + den_x.shape[-2:])
     matrices = [reshaped_array[i, :, :] for i in range(num_slices)]

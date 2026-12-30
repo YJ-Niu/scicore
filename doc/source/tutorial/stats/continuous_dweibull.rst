@@ -39,4 +39,4 @@ This is a signed form of the Weibull distribution. There is one shape parameter 
     \gamma_{2} & = & \frac{\Gamma\left(1+\frac{4}{c}\right)}{\Gamma^{2}\left(1+\frac{2}{c}\right)}\\
     m_{d} & = & \text{NA bimodal}\end{eqnarray*}
 
-Implementation: `scipy.stats.dweibull`
+Implementation: `scicore.stats.dweibull`

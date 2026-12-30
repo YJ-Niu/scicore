@@ -1,6 +1,6 @@
 """MC vs QMC in terms of space filling."""
-from scipy.stats import qmc
-import numpy as np
+from scicore.stats import qmc
+import rsarray as np
 
 import matplotlib.pyplot as plt
 

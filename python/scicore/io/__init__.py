@@ -1,19 +1,19 @@
 """
 ==================================
-Input and output (:mod:`scipy.io`)
+Input and output (:mod:`scicore.io`)
 ==================================
 
-.. currentmodule:: scipy.io
+.. currentmodule:: scicore.io
 
 .. toctree::
    :hidden:
 
    io.matlab
 
-SciPy has many modules, classes, and functions available to read data
+SciCore has many modules, classes, and functions available to read data
 from and write data to a variety of file formats.
 
-.. seealso:: `NumPy IO routines <https://www.numpy.org/devdocs/reference/routines.io.html>`__
+.. seealso:: `rsarray IO routines <https://www.rsarray.org/devdocs/reference/routines.io.html>`__
 
 MATLAB® files
 =============
@@ -25,7 +25,7 @@ MATLAB® files
    savemat - Write a MATLAB style mat file (version 4 through 7.1)
    whosmat - List contents of a MATLAB style mat file (version 4 through 7.1)
 
-For low-level MATLAB reading and writing utilities, see `scipy.io.matlab`.
+For low-level MATLAB reading and writing utilities, see `scicore.io.matlab`.
 
 IDL® files
 ==========
@@ -73,10 +73,10 @@ Harwell-Boeing files
    hb_read   -- read H-B file
    hb_write  -- write H-B file
 
-Wav sound files (:mod:`scipy.io.wavfile`)
+Wav sound files (:mod:`scicore.io.wavfile`)
 =========================================
 
-.. module:: scipy.io.wavfile
+.. module:: scicore.io.wavfile
 
 .. autosummary::
    :toctree: generated/
@@ -85,10 +85,10 @@ Wav sound files (:mod:`scipy.io.wavfile`)
    write
    WavFileWarning
 
-Arff files (:mod:`scipy.io.arff`)
+Arff files (:mod:`scicore.io.arff`)
 =================================
 
-.. module:: scipy.io.arff
+.. module:: scicore.io.arff
 
 .. autosummary::
    :toctree: generated/

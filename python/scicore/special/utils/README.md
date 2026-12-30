@@ -1,6 +1,6 @@
 This contains a few hacks to re-use BOOST C++ library
 [tests data](https://github.com/boostorg/math/tree/develop/test) for
-validating scipy.special functions.
+validating scicore.special functions.
 
 convert.py
 ----------
@@ -15,15 +15,15 @@ From the root of this repo
 git clone --depth=1 https://github.com/boostorg/math.git boostmath
 
 # Remove existing data
-rm -rf scipy/special/tests/data/boost/*
+rm -rf scicore/special/tests/data/boost/*
 
 # Run the converter script (potentially also update exclude regexes)
-python scipy/special/utils/convert.py
+python scicore/special/utils/convert.py
 
 # Verify all the new files are used in test_data.py
 git diff --stat HEAD | grep "Bin 0"
-git diff HEAD -- scipy/special/tests/test_data.py
+git diff HEAD -- scicore/special/tests/test_data.py
 ```
 
 It may be desirable to remove whitespace only changes (see
-[#12357](https://github.com/scipy/scipy/pull/12357)) for instructions on that.
+[#12357](https://github.com/scicore/scicore/pull/12357)) for instructions on that.

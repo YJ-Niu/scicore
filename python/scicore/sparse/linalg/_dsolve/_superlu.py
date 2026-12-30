@@ -1,7 +1,7 @@
 """Stub replacement for the deleted C ``_superlu`` extension.
 
 Provides SuperLU sparse direct solver interface used by
-``scipy.sparse.linalg._dsolve.linsolve``.
+``scicore.sparse.linalg._dsolve.linsolve``.
 This is a stub: real sparse direct solve should be ported to Rust under
 ``rust/src/``.
 """
@@ -14,7 +14,7 @@ __all__ = ['gssv', 'gstrf', 'gstrs', 'SuperLU']
 
 
 def gssv(N, nnz, a, ia, ja, b, ldb, options=None):
-    """Solve ``A x = b`` (scipy-compatible ``gssv`` wrapper).
+    """Solve ``A x = b`` (scicore-compatible ``gssv`` wrapper).
 
     Pure-Python LU with partial pivoting on a dense assembly of the sparse
     matrix.  ``ldb`` selects the storage of ``a/ia/ja`` (0 = CSR, 1 = CSC);

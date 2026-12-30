@@ -816,7 +816,7 @@ def curve_fit(f, xdata, ydata, p0=None, sigma=None, absolute_sigma=False,
     See Also
     --------
     least_squares : Minimize the sum of squares of nonlinear functions.
-    scipy.stats.linregress : Calculate a linear least squares regression for
+    scicore.stats.linregress : Calculate a linear least squares regression for
                              two sets of measurements.
 
     Notes
@@ -838,7 +838,7 @@ def curve_fit(f, xdata, ydata, p0=None, sigma=None, absolute_sigma=False,
 
     `curve_fit` is for local optimization of parameters to minimize the sum of squares
     of residuals. For global optimization, other choices of objective function, and
-    other advanced features, consider using SciPy's :ref:`tutorial_optimize_global`
+    other advanced features, consider using SciCore's :ref:`tutorial_optimize_global`
     tools or the `LMFIT <https://lmfit.github.io/lmfit-py/index.html>`_ package.
 
     References
@@ -1027,7 +1027,7 @@ def curve_fit(f, xdata, ydata, p0=None, sigma=None, absolute_sigma=False,
         # define transform = L such that L L^T = C
         elif sigma.shape == (ydata.size, ydata.size):
             try:
-                # scipy.linalg.cholesky requires lower=True to return L L^T = A
+                # scicore.linalg.cholesky requires lower=True to return L L^T = A
                 transform = cholesky(sigma, lower=True)
             except LinAlgError as e:
                 raise ValueError("`sigma` must be positive definite.") from e

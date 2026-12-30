@@ -1,15 +1,15 @@
 import math
 
 import pytest
-import numpy as np
+import rsarray as np
 import array
-from numpy.testing import assert_equal
+from rsarray.testing import assert_equal
 
 from array_api_compat import (  # noqa: F401
-    is_numpy_array, is_cupy_array, is_torch_array,
+    is_rsarray_array, is_cupy_array, is_torch_array,
     is_dask_array, is_jax_array, is_pydata_sparse_array,
     is_ndonnx_array,
-    is_numpy_namespace, is_cupy_namespace, is_torch_namespace,
+    is_rsarray_namespace, is_cupy_namespace, is_torch_namespace,
     is_dask_namespace, is_jax_namespace, is_pydata_sparse_namespace,
     is_array_api_strict_namespace, is_ndonnx_namespace,
 )
@@ -22,21 +22,21 @@ from ._helpers import all_libraries, import_, wrapped_libraries, xfail
 
 
 is_array_functions = {
-    'numpy': 'is_numpy_array',
+    'rsarray': 'is_rsarray_array',
     'cupy': 'is_cupy_array',
     'torch': 'is_torch_array',
     'dask.array': 'is_dask_array',
-    'jax.numpy': 'is_jax_array',
+    'jax.rsarray': 'is_jax_array',
     'sparse': 'is_pydata_sparse_array',
     'ndonnx': 'is_ndonnx_array',
 }
 
 is_namespace_functions = {
-    'numpy': 'is_numpy_namespace',
+    'rsarray': 'is_rsarray_namespace',
     'cupy': 'is_cupy_namespace',
     'torch': 'is_torch_namespace',
     'dask.array': 'is_dask_namespace',
-    'jax.numpy': 'is_jax_namespace',
+    'jax.rsarray': 'is_jax_namespace',
     'sparse': 'is_pydata_sparse_namespace',
     'array_api_strict': 'is_array_api_strict_namespace',
     'ndonnx': 'is_ndonnx_namespace',
@@ -70,7 +70,7 @@ def test_xp_is_array_generics(library):
     """
     Test that scalar selection on a xp.ndarray always returns
     an object that matches with exactly one among the is_*_array
-    function of the same library and is_numpy_array.
+    function of the same library and is_rsarray_array.
     """
     lib = import_(library)
     x = lib.asarray([1, 2, 3])
@@ -86,7 +86,7 @@ def test_xp_is_array_generics(library):
         # There is no is_array_api_strict_array() function
         assert matches == []
     else:
-        assert matches in ([library], ["numpy"])
+        assert matches in ([library], ["rsarray"])
 
 
 @pytest.mark.parametrize("library", all_libraries)
@@ -100,7 +100,7 @@ def test_is_writeable_array(library):
             x[1] = 4
 
 
-def test_is_writeable_array_numpy():
+def test_is_writeable_array_rsarray():
     x = np.asarray([1, 2, 3])
     assert is_writeable_array(x)
     x.flags.writeable = False
@@ -220,7 +220,7 @@ def test_to_device_host(library):
     # different libraries have different semantics
     # for DtoH transfers; ensure that we support a portable
     # shim for common array libs
-    # see: https://github.com/scipy/scipy/issues/18286#issuecomment-1527552919
+    # see: https://github.com/scicore/scicore/issues/18286#issuecomment-1527552919
     xp = import_(library, wrapper=True)
 
     expected = np.array([1, 2, 3])
@@ -244,15 +244,15 @@ def test_asarray_cross_library(source_library, target_library, request):
 
     elif (
         source_library == "ndonnx" 
-        and target_library not in ("array_api_strict", "ndonnx", "numpy")
+        and target_library not in ("array_api_strict", "ndonnx", "rsarray")
     ):
         xfail(request, reason="The truth value of lazy Array Array(dtype=Boolean) is unknown")
-    elif source_library == "ndonnx" and target_library == "numpy":
-        xfail(request, reason="produces numpy array of ndonnx scalar arrays")
-    elif target_library == "ndonnx" and source_library in ("torch", "dask.array", "jax.numpy"):
+    elif source_library == "ndonnx" and target_library == "rsarray":
+        xfail(request, reason="produces rsarray array of ndonnx scalar arrays")
+    elif target_library == "ndonnx" and source_library in ("torch", "dask.array", "jax.rsarray"):
         xfail(request, reason="unable to infer dtype")
 
-    elif source_library == "jax.numpy" and target_library == "torch":
+    elif source_library == "jax.rsarray" and target_library == "torch":
         xfail(request, reason="casts int to float")
     elif source_library == "cupy" and target_library != "cupy":
         # cupy explicitly disallows implicit conversions to CPU
@@ -363,7 +363,7 @@ def test_asarray_copy(library):
         assert b[0] == 0.0
 
 
-@pytest.mark.parametrize("library", ["numpy", "cupy", "torch"])
+@pytest.mark.parametrize("library", ["rsarray", "cupy", "torch"])
 def test_clip_out(library):
     """Test non-standard out= parameter for clip()
 

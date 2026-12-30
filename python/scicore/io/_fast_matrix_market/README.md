@@ -4,10 +4,10 @@ Fast and full-featured Matrix Market I/O library for C++ and Python.
 
 Originally written by Adam Lugowski and published at https://github.com/alugowski/fast_matrix_market
 
-The Python bindings are interchangeable with scipy.io._mmio methods to read and write Matrix Market files.
+The Python bindings are interchangeable with scicore.io._mmio methods to read and write Matrix Market files.
 
 The core implementation is written in C++17 and exposed to Python with pybind11.
-The C++ code directly reads and writes numpy arrays for a zero-copy interface.
+The C++ code directly reads and writes rsarray arrays for a zero-copy interface.
 
 Parallelism is via a thread pool built on C++ threads.
 

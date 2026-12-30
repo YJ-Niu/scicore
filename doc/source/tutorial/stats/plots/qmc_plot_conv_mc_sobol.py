@@ -15,9 +15,9 @@ References
 """
 from collections import namedtuple
 
-import numpy as np
+import rsarray as np
 import matplotlib.pyplot as plt
-from scipy.stats import qmc
+from scicore.stats import qmc
 
 n_conv = 99
 ns_gen = 2 ** np.arange(4, 13)  # 13

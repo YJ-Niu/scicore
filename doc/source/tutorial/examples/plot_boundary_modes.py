@@ -1,7 +1,7 @@
-import numpy as np
+import rsarray as np
 import matplotlib.pyplot as plt
 
-from scipy import ndimage
+from scicore import ndimage
 
 img = np.array([-2, -1, 0, 1, 2], float)
 x = np.linspace(-2, 6, num=1000)

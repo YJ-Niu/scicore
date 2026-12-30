@@ -1,6 +1,6 @@
 """Stub replacement for the deleted Cython ``_gufuncs`` extension.
 
-Provides generalized ufuncs used by ``scipy.special`` and other modules,
+Provides generalized ufuncs used by ``scicore.special`` and other modules,
 implemented on top of :mod:`rsarray`.  This is a stub: real special-function
 implementations should later be ported to Rust under ``rust/src/``.
 """
@@ -29,7 +29,7 @@ class _gufunc(np.ufunc):
 
     def resolve_dtypes(self, dtypes=None, *args, **kwargs):
         raise NotImplementedError(
-            "rsarray gufunc does not expose a NumPy ufunc C-API object")
+            "rsarray gufunc does not expose a rsarray ufunc C-API object")
 
     def __call__(self, *args, **kwargs):
         import rsarray as _np
@@ -57,7 +57,7 @@ def _stub(*args, **kwargs):
     return float('nan')
 
 
-# Functions imported by other SciPy modules
+# Functions imported by other SciCore modules
 _for_stub = [
     # from _spfun_stats.py
     '_poisson_binom_pmf', '_poisson_binom_cdf',

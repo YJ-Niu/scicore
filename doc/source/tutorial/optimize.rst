@@ -1,4 +1,4 @@
-Optimization (:mod:`scipy.optimize`)
+Optimization (:mod:`scicore.optimize`)
 ====================================
 
 .. sectionauthor:: Travis E. Oliphant
@@ -7,20 +7,20 @@ Optimization (:mod:`scipy.optimize`)
 
 .. sectionauthor:: Denis Laxalde
 
-.. currentmodule:: scipy.optimize
+.. currentmodule:: scicore.optimize
 
 .. contents::
 
-The :mod:`scipy.optimize` package provides several commonly used
+The :mod:`scicore.optimize` package provides several commonly used
 optimization algorithms. A detailed listing is available:
-:mod:`scipy.optimize` (can also be found by ``help(scipy.optimize)``).
+:mod:`scicore.optimize` (can also be found by ``help(scicore.optimize)``).
 
 Local minimization of multivariate scalar functions (:func:`minimize`)
 ----------------------------------------------------------------------
 
 The :func:`minimize` function provides a common interface to unconstrained
 and constrained minimization algorithms for multivariate scalar functions
-in `scipy.optimize`. To demonstrate the minimization function, consider the
+in `scicore.optimize`. To demonstrate the minimization function, consider the
 problem of minimizing the Rosenbrock function of :math:`N` variables:
 
 .. math::
@@ -31,12 +31,12 @@ The minimum value of this function is 0 which is achieved when
 :math:`x_{i}=1.`
 
 Note that the Rosenbrock function and its derivatives are included in
-`scipy.optimize`. The implementations shown in the following sections
+`scicore.optimize`. The implementations shown in the following sections
 provide examples of how to define an objective function as well as its
-jacobian and hessian functions. Objective functions in `scipy.optimize`
-expect a numpy array as their first parameter which is to be optimized
+jacobian and hessian functions. Objective functions in `scicore.optimize`
+expect a rsarray array as their first parameter which is to be optimized
 and must return a float value. The exact calling signature must be
-``f(x, *args)`` where ``x`` represents a numpy array and ``args``
+``f(x, *args)`` where ``x`` represents a rsarray array and ``args``
 a tuple of additional arguments supplied to the objective function.
 
 Unconstrained minimization
@@ -49,8 +49,8 @@ In the example below, the :func:`minimize` routine is used
 with the *Nelder-Mead* simplex algorithm (selected through the ``method``
 parameter):
 
-    >>> import numpy as np
-    >>> from scipy.optimize import minimize
+    >>> import rsarray as np
+    >>> from scicore.optimize import minimize
 
     >>> def rosen(x):
     ...     """The Rosenbrock function"""
@@ -226,7 +226,7 @@ gradient.
 
 When we call minimize, we specify ``jac=True`` to indicate that the provided
 function returns both the objective function and its gradient. While
-convenient, not all :mod:`scipy.optimize` functions support this feature,
+convenient, not all :mod:`scicore.optimize` functions support this feature,
 and moreover, it is only for sharing calculations between the function and its
 gradient, whereas in some problems we will want to share calculations with the
 Hessian (second derivative of the objective function) and constraints. A more
@@ -584,7 +584,7 @@ for large-scale problems.
 The bound constraints  :math:`0 \leq  x_0  \leq 1` and :math:`-0.5 \leq  x_1  \leq 2.0`
 are defined using a :func:`Bounds` object.
 
-    >>> from scipy.optimize import Bounds
+    >>> from scicore.optimize import Bounds
     >>> bounds = Bounds([0, -0.5], [1.0, 2.0])
 
 **Defining Linear Constraints**
@@ -602,7 +602,7 @@ and :math:`2 x_0 + x_1 = 1` can be written in the linear constraint standard for
 
 and defined using a :func:`LinearConstraint` object.
 
-    >>> from scipy.optimize import LinearConstraint
+    >>> from scicore.optimize import LinearConstraint
     >>> linear_constraint = LinearConstraint([[1, 2], [2, 1]], [-np.inf, 1], [1, 1])
 
 **Defining Nonlinear Constraints**
@@ -643,21 +643,21 @@ is defined using a :func:`NonlinearConstraint` object.
     ...     return [[2*x[0], 1], [2*x[0], -1]]
     >>> def cons_H(x, v):
     ...     return v[0]*np.array([[2, 0], [0, 0]]) + v[1]*np.array([[2, 0], [0, 0]])
-    >>> from scipy.optimize import NonlinearConstraint
+    >>> from scicore.optimize import NonlinearConstraint
     >>> nonlinear_constraint = NonlinearConstraint(cons_f, -np.inf, 1, jac=cons_J, hess=cons_H)
 
 Alternatively, it is also possible to define the Hessian :math:`H(x, v)`
 as a sparse matrix,
 
-    >>> from scipy.sparse import csc_array
+    >>> from scicore.sparse import csc_array
     >>> def cons_H_sparse(x, v):
     ...     return v[0]*csc_array([[2, 0], [0, 0]]) + v[1]*csc_array([[2, 0], [0, 0]])
     >>> nonlinear_constraint = NonlinearConstraint(cons_f, -np.inf, 1,
     ...                                            jac=cons_J, hess=cons_H_sparse)
 
-or as a :obj:`~scipy.sparse.linalg.LinearOperator` object.
+or as a :obj:`~scicore.sparse.linalg.LinearOperator` object.
 
-    >>> from scipy.sparse.linalg import LinearOperator
+    >>> from scicore.sparse.linalg import LinearOperator
     >>> def cons_H_linear_operator(x, v):
     ...     def matvec(p):
     ...         return np.array([p[0]*2*(v[0]+v[1]), 0])
@@ -669,7 +669,7 @@ When the evaluation of the Hessian :math:`H(x, v)`
 is difficult to implement or computationally infeasible, one may use :class:`HessianUpdateStrategy`.
 Currently available strategies are :class:`BFGS` and :class:`SR1`.
 
-    >>> from scipy.optimize import BFGS
+    >>> from scicore.optimize import BFGS
     >>> nonlinear_constraint = NonlinearConstraint(cons_f, -np.inf, 1, jac=cons_J, hess=BFGS())
 
 Alternatively, the Hessian may be approximated using finite differences.
@@ -696,7 +696,7 @@ The optimization problem is solved using:
     >>> print(res.x)
     [0.41494531 0.17010937]
 
-When needed, the objective function Hessian can be defined using a :obj:`~scipy.sparse.linalg.LinearOperator` object,
+When needed, the objective function Hessian can be defined using a :obj:`~scicore.sparse.linalg.LinearOperator` object,
 
     >>> def rosen_hess_linop(x):
     ...     def matvec(p):
@@ -726,7 +726,7 @@ Alternatively, the first and second derivatives of the objective function can be
 For instance,  the Hessian can be approximated with :func:`SR1` quasi-Newton approximation
 and the gradient with finite differences.
 
-    >>> from scipy.optimize import SR1
+    >>> from scicore.optimize import SR1
     >>> res = minimize(rosen, x0, method='trust-constr',  jac="2-point", hess=SR1(),
     ...                constraints=[linear_constraint, nonlinear_constraint],
     ...                options={'verbose': 1}, bounds=bounds)
@@ -909,7 +909,7 @@ Global optimization
 Global optimization aims to find the global minimum of a function within given
 bounds, in the presence of potentially many local minima. Typically, global
 minimizers efficiently search the parameter space, while using a local
-minimizer (e.g., :func:`minimize`) under the hood.  SciPy contains a
+minimizer (e.g., :func:`minimize`) under the hood.  SciCore contains a
 number of good global optimizers.  Here, we'll use those on the same objective
 function, namely the (aptly named) ``eggholder`` function::
 
@@ -947,7 +947,7 @@ We now use the global optimizers to obtain the minimum and the function value
 at the minimum. We'll store the results in a dictionary so we can compare
 different optimization results later.
 
-   >>> from scipy import optimize
+   >>> from scicore import optimize
    >>> results = dict()
    >>> results['shgo'] = optimize.shgo(eggholder, bounds)
    >>> results['shgo']
@@ -1070,7 +1070,7 @@ meet your needs (e.g. execution time, objective function value).
 Least-squares minimization (:func:`least_squares`)
 --------------------------------------------------
 
-SciPy is capable of solving robustified bound-constrained nonlinear
+SciCore is capable of solving robustified bound-constrained nonlinear
 least-squares problems:
 
 .. math::
@@ -1136,7 +1136,7 @@ finally plots the original data and the fitted model function:
 .. plot::
     :alt: "This code plots an X-Y time-series. The series starts in the lower left at (0, 0) and rapidly trends up to the maximum of 0.2 then flattens out. The fitted model is shown as a smooth orange trace and is well fit to the data."
 
-    >>> from scipy.optimize import least_squares
+    >>> from scicore.optimize import least_squares
 
     >>> def model(x, u):
     ...     return x[0] * (u ** 2 + x[1] * u) / (u ** 2 + x[2] * u + x[3])
@@ -1190,13 +1190,13 @@ Further examples
 Three interactive examples below illustrate usage of :func:`least_squares` in
 greater detail.
 
-1. `Large-scale bundle adjustment in scipy <https://scipy-cookbook.readthedocs.io/items/bundle_adjustment.html>`_
+1. `Large-scale bundle adjustment in scicore <https://scicore-cookbook.readthedocs.io/items/bundle_adjustment.html>`_
    demonstrates large-scale capabilities of :func:`least_squares` and how to
    efficiently compute finite difference approximation of sparse Jacobian.
-2. `Robust nonlinear regression in scipy <https://scipy-cookbook.readthedocs.io/items/robust_regression.html>`_
+2. `Robust nonlinear regression in scicore <https://scicore-cookbook.readthedocs.io/items/robust_regression.html>`_
    shows how to handle outliers with a robust loss function in a nonlinear
    regression.
-3. `Solving a discrete boundary-value problem in scipy <https://scipy-cookbook.readthedocs.io/items/discrete_bvp.html>`_
+3. `Solving a discrete boundary-value problem in scicore <https://scicore-cookbook.readthedocs.io/items/discrete_bvp.html>`_
    examines how to solve a large system of equations and use bounds to achieve
    desired properties of the solution.
 
@@ -1233,7 +1233,7 @@ result in an unexpected minimum being returned).
 
 Here is an example:
 
-    >>> from scipy.optimize import minimize_scalar
+    >>> from scicore.optimize import minimize_scalar
     >>> f = lambda x: (x - 2) * (x + 1)**2
     >>> res = minimize_scalar(f, method='brent')
     >>> print(res.x)
@@ -1255,7 +1255,7 @@ For example, to find the minimum of :math:`J_{1}\left( x \right)` near
 :math:`\left[ 4, 7 \right]` as a constraint. The result is
 :math:`x_{\textrm{min}}=5.3314` :
 
-    >>> from scipy.special import j1
+    >>> from scicore.special import j1
     >>> res = minimize_scalar(j1, bounds=(4, 7), method='bounded')
     >>> res.x
     5.33144184241
@@ -1277,7 +1277,7 @@ Let us consider an (admittedly rather virtual) need to use a trivial
 custom multivariate minimization method that will just search the
 neighborhood in each dimension independently with a fixed step size::
 
-    >>> from scipy.optimize import OptimizeResult
+    >>> from scicore.optimize import OptimizeResult
     >>> def custmin(fun, x0, args=(), maxfev=None, stepsize=0.1,
     ...         maxiter=100, callback=None, **options):
     ...     bestx = x0
@@ -1398,8 +1398,8 @@ equation
 
 a root of which can be found as follows::
 
-    >>> import numpy as np
-    >>> from scipy.optimize import root
+    >>> import rsarray as np
+    >>> from scicore.optimize import root
     >>> def func(x):
     ...     return x + 2 * np.cos(x)
     >>> sol = root(func, 0.3)
@@ -1473,9 +1473,9 @@ The problem we have can now be solved as follows:
 .. plot::
     :alt: "This code generates a 2-D heatmap with Z values from 0 to 1. The graph resembles a smooth, dark blue-green, U shape, with an open yellow top. The right, bottom, and left edges have a value near zero and the top has a value close to 1. The center of the solution space has a value close to 0.8."
 
-    import numpy as np
-    from scipy.optimize import root
-    from numpy import cosh, zeros_like, mgrid, zeros
+    import rsarray as np
+    from scicore.optimize import root
+    from rsarray import cosh, zeros_like, mgrid, zeros
 
     # parameters
     nx, ny = 75, 75
@@ -1531,7 +1531,7 @@ is, the equation should be easier for the Krylov method to deal with.
 
 The matrix *M* can be passed to :func:`root` with method ``krylov`` as an
 option ``options['jac_options']['inner_M']``. It can be a (sparse) matrix
-or a :obj:`scipy.sparse.linalg.LinearOperator` instance.
+or a :obj:`scicore.sparse.linalg.LinearOperator` instance.
 
 For the problem in the previous section, we note that the function to
 solve consists of two parts: the first one is the application of the
@@ -1561,8 +1561,8 @@ The matrix :math:`J_2` of the Jacobian corresponding to the integral
 is more difficult to calculate, and since *all* of its entries are
 nonzero, it will be difficult to invert. :math:`J_1` on the other hand
 is a relatively simple matrix, and can be inverted by
-:obj:`scipy.sparse.linalg.splu` (or the inverse can be approximated by
-:obj:`scipy.sparse.linalg.spilu`). So we are content to take
+:obj:`scicore.sparse.linalg.splu` (or the inverse can be approximated by
+:obj:`scicore.sparse.linalg.spilu`). So we are content to take
 :math:`M\approx{}J_1^{-1}` and hope for the best.
 
 In the example below, we use the preconditioner :math:`M=J_1^{-1}`.
@@ -1736,8 +1736,8 @@ Finally, we can solve the transformed problem using :func:`linprog`.
 
 ::
 
-    >>> import numpy as np
-    >>> from scipy.optimize import linprog
+    >>> import rsarray as np
+    >>> from scicore.optimize import linprog
     >>> c = np.array([-29.0, -45.0, 0.0, 0.0])
     >>> A_ub = np.array([[1.0, -1.0, -3.0, 0.0],
     ...                 [-2.0, 3.0, 7.0, -3.0]])
@@ -1839,7 +1839,7 @@ correspond with swimming styles and the columns correspond with students:
 
 ::
 
-    >>> import numpy as np
+    >>> import rsarray as np
     >>> cost = np.array([[43.5, 45.5, 43.4, 46.5, 46.3],
     ...                  [47.1, 42.1, 39.1, 44.1, 47.8],
     ...                  [48.4, 49.6, 42.1, 44.5, 50.4],
@@ -1849,7 +1849,7 @@ We can solve the assignment problem with :func:`linear_sum_assignment`:
 
 ::
 
-    >>> from scipy.optimize import linear_sum_assignment
+    >>> from scicore.optimize import linear_sum_assignment
     >>> row_ind, col_ind = linear_sum_assignment(cost)
 
 The ``row_ind`` and ``col_ind`` are optimal assigned matrix indexes of the cost matrix:
@@ -1951,8 +1951,8 @@ each is specified as follows.
 
 ::
 
-    >>> import numpy as np
-    >>> from scipy import optimize
+    >>> import rsarray as np
+    >>> from scicore import optimize
     >>> sizes = np.array([21, 11, 15, 9, 34, 25, 41, 52])
     >>> values = np.array([22, 12, 16, 10, 35, 26, 42, 53])
 
@@ -1984,7 +1984,7 @@ want to maximize the total value, so we set `c` to be negative of the values.
 
 ::
 
-    >>> from scipy.optimize import milp
+    >>> from scicore.optimize import milp
     >>> res = milp(c=-values, constraints=constraints,
     ...            integrality=integrality, bounds=bounds)
 
@@ -2004,7 +2004,7 @@ constraints) and attempted to round the decision variables.
 
 ::
 
-    >>> from scipy.optimize import milp
+    >>> from scicore.optimize import milp
     >>> res = milp(c=-values, constraints=constraints,
     ...            integrality=False, bounds=bounds)
     >>> res.x
@@ -2017,16 +2017,16 @@ capacity constraint, whereas if we were to round down to
 ``array([1., 1., 1., 1., 0., 1., 0., 0.])``, we would have a sub-optimal
 solution.
 
-For more MILP tutorials, see the Jupyter notebooks on SciPy Cookbooks:
+For more MILP tutorials, see the Jupyter notebooks on SciCore Cookbooks:
 
-- `Compressed Sensing l1 program <https://nbviewer.org/github/scipy/scipy-cookbook/blob/main/ipython/LinearAndMixedIntegerLinearProgramming/compressed_sensing_milp_tutorial_1.ipynb>`_
-- `Compressed Sensing l0 program <https://nbviewer.org/github/scipy/scipy-cookbook/blob/main/ipython/LinearAndMixedIntegerLinearProgramming/compressed_sensing_milp_tutorial_2.ipynb>`_
+- `Compressed Sensing l1 program <https://nbviewer.org/github/scicore/scicore-cookbook/blob/main/ipython/LinearAndMixedIntegerLinearProgramming/compressed_sensing_milp_tutorial_1.ipynb>`_
+- `Compressed Sensing l0 program <https://nbviewer.org/github/scicore/scicore-cookbook/blob/main/ipython/LinearAndMixedIntegerLinearProgramming/compressed_sensing_milp_tutorial_2.ipynb>`_
 
 
 Parallel execution support
 ---------------------------
 
-Some SciPy optimization methods, such as :func:`differential_evolution`, offer
+Some SciCore optimization methods, such as :func:`differential_evolution`, offer
 parallelization through the use of a ``workers`` keyword.
 
 For :func:`differential_evolution` there are two loops (iteration) levels in the
@@ -2057,8 +2057,8 @@ Lambda functions do not meet that requirement.
 
 ::
 
-    >>> import numpy as np
-    >>> from scipy.optimize import rosen, differential_evolution, Bounds
+    >>> import rsarray as np
+    >>> from scicore.optimize import rosen, differential_evolution, Bounds
     >>> bnds = Bounds([0., 0., 0.], [10., 10., 10.])
     >>> res = differential_evolution(rosen, bnds, workers=2, updating='deferred')
 
@@ -2081,7 +2081,7 @@ Alternatives to :class:`multiprocessing.Pool <multiprocessing.pool.Pool>` includ
 `mpi4py <https://mpi4py.readthedocs.io/en/stable/>`_ package, which enables parallel
 processing on clusters.
 
-In Scipy 1.16.0 the ``workers`` keyword was introduced to selected :func:`minimize`
+In Scicore 1.16.0 the ``workers`` keyword was introduced to selected :func:`minimize`
 methods. Here parallelization is typically applied during numerical differentiation.
 Either of the two approaches outlined above can be used, although it's strongly
 advised to supply the map-like callable due to the overhead of creating new processes.

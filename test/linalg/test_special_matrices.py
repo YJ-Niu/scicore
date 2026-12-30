@@ -585,7 +585,7 @@ class TestConvolutionMatrix:
     @pytest.mark.parametrize('na', [1, 2, 9])
     @pytest.mark.parametrize('nv', [1, 2, 9])
     @pytest.mark.parametrize('mode', [None, 'full', 'valid', 'same'])
-    def test_against_numpy_convolve(self, cpx, na, nv, mode):
+    def test_against_rsarray_convolve(self, cpx, na, nv, mode):
         a = self.create_vector(na, cpx)
         v = self.create_vector(nv, cpx)
         if mode is None:

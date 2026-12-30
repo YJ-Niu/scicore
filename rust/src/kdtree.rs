@@ -1,8 +1,8 @@
-//! kd-tree (cKDTree) — Rust port of scipy's C++ `ckdtree`.
+//! kd-tree (cKDTree) — Rust port of scicore's C++ `ckdtree`.
 //!
 //! The heavy computation (tree construction + nearest-neighbor / ball
 //! queries) lives here. The Python `cKDTree` wrapper in
-//! `scicore/spatial/_ckdtree.py` handles scipy-compatible output formatting
+//! `scicore/spatial/_ckdtree.py` handles scicore-compatible output formatting
 //! (squeezing, list-of-lists, sets, sparse matrices).
 //!
 //! Distances are tracked internally in `d**p` units (squared for `p=2`,

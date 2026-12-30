@@ -110,7 +110,7 @@ class ode:
 
     *Note*: The first two arguments of ``f(t, y, ...)`` are in the
     opposite order of the arguments in the system definition function used
-    by `scipy.integrate.odeint`.
+    by `scicore.integrate.odeint`.
 
     Parameters
     ----------
@@ -332,7 +332,7 @@ class ode:
     10.0 [-0.38404699+0.56382299j  0.04878055+0.j        ]
     """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(types.GenericAlias)
 
     def __init__(self, f, jac=None):
@@ -771,7 +771,7 @@ class IntegratorBase:
     integrator_classes: list[type] = []
     scalar: type = float
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(types.GenericAlias)
 
     def acquire_new_handle(self):

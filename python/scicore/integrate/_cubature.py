@@ -319,7 +319,7 @@ def cubature(f, a, b, *, rule="gk21", rtol=1e-8, atol=0, max_subdivisions=10000,
     """
 
     # It is also possible to use a custom rule, but this is not yet part of the public
-    # API. An example of this can be found in the class scipy.integrate._rules.Rule.
+    # API. An example of this can be found in the class scicore.integrate._rules.Rule.
 
     xp = array_namespace(a, b)
     max_subdivisions = float("inf") if max_subdivisions is None else max_subdivisions

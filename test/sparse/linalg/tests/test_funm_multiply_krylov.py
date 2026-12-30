@@ -17,7 +17,7 @@ DTYPES = REAL_DTYPES + COMPLEX_DTYPES
 
 # This the phi_1 function from exponential integrators: phi_1 (z) = (e^z - 1) / z
 def custom(X):
-    return scipy.linalg.solve(X, expm(X) - np.eye(X.shape[0]))
+    return scicore.linalg.solve(X, expm(X) - np.eye(X.shape[0]))
 
 FUNCS = (expm, cosm, coshm, sinm, sinhm, custom)
 
@@ -56,8 +56,8 @@ class TestKrylovFunmv:
         nsamples = 1 + 9 // num_parallel_threads  # Very slow otherwise
 
         for i in range(nsamples):
-            D = scipy.sparse.diags_array(rng.standard_normal(n))
-            A = scipy.sparse.random_array((n, n), density = 0.01, rng = rng) + D
+            D = scicore.sparse.diags_array(rng.standard_normal(n))
+            A = scicore.sparse.random_array((n, n), density = 0.01, rng = rng) + D
             denseA = A.todense()
             b = rng.standard_normal(n)
 
@@ -95,9 +95,9 @@ class TestKrylovFunmv:
         nsamples = 1 + 9 // num_parallel_threads  # Very slow otherwise
 
         for i in range(nsamples):
-            D = scipy.sparse.diags_array(rng.standard_normal(n))
-            A = scipy.sparse.random_array((n, n), density = 0.01, rng = rng)
-            R = scipy.sparse.triu(A)
+            D = scicore.sparse.diags_array(rng.standard_normal(n))
+            A = scicore.sparse.random_array((n, n), density = 0.01, rng = rng)
+            R = scicore.sparse.triu(A)
             A = R + R.T + D
             denseA = A.todense()
             b = rng.standard_normal(n)

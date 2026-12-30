@@ -1,7 +1,7 @@
 .. _contributing-docs:
 
 =======================================
-Contributing to the SciPy documentation
+Contributing to the SciCore documentation
 =======================================
 
 We're eager to hear about and fix doc defects. But to attack the biggest
@@ -14,7 +14,7 @@ parameter, a faulty description of a function/parameter/method, and so on. Other
 easy to confirm and put in place. You can
 :ref:`submit a pull request (PR)<editing-workflow>` with the fix, if you know
 how to do that; otherwise please
-`open an issue <https://github.com/scipy/scipy/issues/new/choose>`__.
+`open an issue <https://github.com/scicore/scicore/issues/new/choose>`__.
 
 **Typos and misspellings** fall on a lower rung; we welcome hearing about them
 but may not be able to fix them promptly. These too can be handled as pull
@@ -51,17 +51,17 @@ tools.
 Rendering documentation locally with Sphinx
 -------------------------------------------
 
-SciPy docstrings are rendered to HTML using `Sphinx`_ and the
+SciCore docstrings are rendered to HTML using `Sphinx`_ and the
 `PyData Sphinx theme`_. Writing
-docstrings is covered in the :ref:`numpy:howto-document`; this document
+docstrings is covered in the :ref:`rsarray:howto-document`; this document
 explains how to check that docstrings render properly.
 
-*For a video walkthrough, please see* \ `Rendering SciPy Documentation
+*For a video walkthrough, please see* \ `Rendering SciCore Documentation
 with Sphinx`_ \ *.*
 
 To render the documentation on your own machine:
 
-0. Ensure that you have a working SciPy build (see :ref:`building-contributor`).
+0. Ensure that you have a working SciCore build (see :ref:`building-contributor`).
 #. Then run ``spin docs`` to build the documentation.
    This can take a while the first time, but subsequent documentation builds
    are typically much faster.
@@ -73,18 +73,18 @@ To render the documentation on your own machine:
 
    - Changes to certain documents do not take effect when Sphinx documentation
      is rebuilt. In this case, you can build from scratch by deleting the
-     directories ``scipy/doc/build`` and ``source/reference/generated``, or by
+     directories ``scicore/doc/build`` and ``source/reference/generated``, or by
      running ``spin docs clean`` then building the docs again.
 
-   - In case the SciPy version found by the above command is different from
+   - In case the SciCore version found by the above command is different from
      that of the latest commit in the repo, you will see a message like::
 
-         installed scipy 5fd20ec1aa != current repo git version '35fd20ec1a'
+         installed scicore 5fd20ec1aa != current repo git version '35fd20ec1a'
 
-     This indicates that you're likely picking up the wrong SciPy install,
-     check with ``python -c "import scipy; print(scipy.__file__)"``.
+     This indicates that you're likely picking up the wrong SciCore install,
+     check with ``python -c "import scicore; print(scicore.__file__)"``.
 
-   - The SciPy documentation contains interactive examples rendered with the
+   - The SciCore documentation contains interactive examples rendered with the
      help of the ``jupyterlite-sphinx`` extension. For more details, see
      :ref:`adding-notebooks` and :ref:`interactive-docs`.
 
@@ -218,7 +218,7 @@ work" when copy-pasted into a fresh Python interpreter.
 
     Yes::
 
-        >>> import numpy as np
+        >>> import rsarray as np
         >>> rng = np.random.default_rng()
 
     No::
@@ -233,7 +233,7 @@ text.
 
         Some initial text
 
-        >>> import numpy as np
+        >>> import rsarray as np
         >>> rng = np.random.default_rng()
 
         This is some explanation
@@ -250,24 +250,24 @@ adjusted (e.g. because the API has changed since it was written).
 Doctests are not meant to be used as unit tests of underlying implementation.
 
 In case a random number generator is needed, `np.random.Generator` must be
-used. The canonical way to create a NumPy ``Generator`` is to use
+used. The canonical way to create a rsarray ``Generator`` is to use
 `np.random.default_rng`.
 
     Yes::
 
-        >>> import numpy as np
+        >>> import rsarray as np
         >>> rng = np.random.default_rng()
         >>> sample = rng.random(10)
 
     Yes::
 
-        >>> import numpy as np
+        >>> import rsarray as np
         >>> rng = np.random.default_rng(102524723947864966825913730119128190984)
         >>> sample = rng.random(10)
 
     No::
 
-        >>> import numpy as np
+        >>> import rsarray as np
         >>> sample = np.random.random(10)
 
 Seeding the generator object is optional. If a seed is used, avoid common numbers and
@@ -300,13 +300,13 @@ replace the old one. This message will be appended to the default message::
 
    .. legacy::
 
-      New code should use :mod:`scipy.fft`.
+      New code should use :mod:`scicore.fft`.
 
 will create the following output:
 
 .. legacy::
 
-   New code should use :mod:`scipy.fft`.
+   New code should use :mod:`scicore.fft`.
 
 Finally, if you want to mention a function, method (or any custom object)
 instead of a *submodule*, you can use an optional argument::
@@ -324,8 +324,8 @@ This will create the following output:
 .. _Sphinx: https://www.sphinx-doc.org/en/master/
 .. _PyData Sphinx theme: https://pydata-sphinx-theme.readthedocs.io/en/latest/
 .. _Sphinx-Design: https://sphinx-design.readthedocs.io
-.. _numpydoc: https://numpydoc.readthedocs.io
+.. _rsarraydoc: https://rsarraydoc.readthedocs.io
 .. _matplotlib: https://www.matplotlib.org/
-.. _Rendering SciPy Documentation with Sphinx: https://youtu.be/kGSYU39EhJQ
+.. _Rendering SciCore Documentation with Sphinx: https://youtu.be/kGSYU39EhJQ
 .. _git submodules: https://git-scm.com/book/en/v2/Git-Tools-Submodules
 .. _Make build automation tool: https://en.wikipedia.org/wiki/Make_(software)

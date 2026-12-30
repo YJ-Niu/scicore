@@ -51,7 +51,7 @@ from scicore.cluster.hierarchy._hierarchy_impl import (
 from scicore.spatial.distance import pdist
 from scicore._lib._array_api import (
     eager_warns, make_xp_test_case, xp_assert_equal,
-    xp_assert_close, make_xp_pytest_param, xp_copy_to_numpy
+    xp_assert_close, make_xp_pytest_param, xp_copy_to_rsarray
 )
 import scicore._external.array_api_extra as xpx
 
@@ -66,7 +66,7 @@ class eager:
     is_valid_linkage = is_valid_linkage
 
 
-# Matplotlib is not a scipy dependency but is optionally used in dendrogram, so
+# Matplotlib is not a scicore dependency but is optionally used in dendrogram, so
 # check if it's available. Do not select a backend here: plotting tests request
 # the `mpl_agg` fixture instead (gh-3588).
 try:
@@ -81,7 +81,7 @@ skip_xp_backends = pytest.mark.skip_xp_backends
 @make_xp_test_case(linkage)
 class TestLinkage:
 
-    @skip_xp_backends("jax.numpy", reason="Can't raise inside jax.pure_callback")
+    @skip_xp_backends("jax.rsarray", reason="Can't raise inside jax.pure_callback")
     def test_linkage_non_finite_elements_in_distance_matrix(self, xp):
         # Tests linkage(Y) where Y contains a non-finite element (e.g. NaN or Inf).
         # Exception expected.
@@ -172,7 +172,7 @@ class TestLinkage:
         Z2 = linkage(xp.asarray([[0, 1], [0, 0]]), method='single', metric='euclidean')
         xp_assert_close(Z1, Z2, rtol=1e-15)
 
-    @skip_xp_backends("jax.numpy", reason="Can't raise inside jax.pure_callback")
+    @skip_xp_backends("jax.rsarray", reason="Can't raise inside jax.pure_callback")
     def test_centroid_neg_distance(self, xp):
         # gh-21011
         values = xp.asarray([0, 0, -1])
@@ -191,7 +191,7 @@ class TestLinkage:
         # supporting alt-backends must be tested with the xp fixture.
         X = xp.asarray([[-1, -1], [0, 0], [1, 1]])
         expected = xp.asarray(
-            linkage(xp_copy_to_numpy(X), method=func.__name__, metric="euclidean")
+            linkage(xp_copy_to_rsarray(X), method=func.__name__, metric="euclidean")
         )
         observed = func(X)
         xp_assert_close(observed, expected)
@@ -231,7 +231,7 @@ class TestCopheneticDistance:
         xp_assert_close(c, expectedc, atol=1e-10)
         xp_assert_close(M, expectedM, atol=1e-10)
 
-    @skip_xp_backends("jax.numpy", reason="Can't raise inside jax.pure_callback")
+    @skip_xp_backends("jax.rsarray", reason="Can't raise inside jax.pure_callback")
     def test_gh_22183(self, xp):
         # check for lack of segfault
         # (out of bounds memory access)
@@ -987,7 +987,7 @@ class TestDendrogram:
 
     @skip_xp_backends('torch',
          reason='MPL 3.9.2 & torch DeprecationWarning from __array_wrap__'
-                ' and NumPy 2.0'
+                ' and rsarray 2.0'
     )
     @skip_xp_backends('dask.array',
          reason='dask.array has bad interaction with matplotlib'
@@ -1060,7 +1060,7 @@ class TestDendrogram:
 
     @skip_xp_backends('torch',
           reason='MPL 3.9.2 & torch DeprecationWarning from __array_wrap__'
-                 ' and NumPy 2.0'
+                 ' and rsarray 2.0'
      )
     @skip_xp_backends('dask.array',
          reason='dask.array has bad interaction with matplotlib'
@@ -1246,7 +1246,7 @@ def test_optimal_leaf_ordering(xp):
     xp_assert_close(Z, xp.asarray(expectedZ), atol=1e-06)
 
 
-def test_Heap():  # `Heap` only supports NumPy backend
+def test_Heap():  # `Heap` only supports rsarray backend
     values = np.asarray([2, -1, 0, -1.5, 3])
     heap = Heap(values)
 

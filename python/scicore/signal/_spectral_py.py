@@ -782,7 +782,7 @@ def csd(x, y, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None, nfft=
       returning the doubled squared magnitude in this case, which does not have a
       sensible interpretation.
     * `ShortTimeFFT` uses `float64` / `complex128` internally, which is due to the
-      behavior of the utilized `~scipy.fft` module. Thus, those are the dtypes being
+      behavior of the utilized `~scicore.fft` module. Thus, those are the dtypes being
       returned. The `csd` function casts the return values to `float32` / `complex64`
       if the input is `float32` / `complex64` as well.
     * The `csd` function calculates ``np.conj(Sx[q,p]) * Sy[q,p]``, whereas
@@ -2038,7 +2038,7 @@ def _spectral_helper(x, y, fs=1.0, window='hann', nperseg=None, noverlap=None,
     .. legacy:: function
 
         This function is solely used by the legacy functions `spectrogram` and `stft`
-        (which are also in this same source file `scipy/signal/_spectral_py.py`).
+        (which are also in this same source file `scicore/signal/_spectral_py.py`).
 
     This is a helper function that implements the commonality between
     the stft, psd, csd, and spectrogram functions. It is not designed to
@@ -2335,7 +2335,7 @@ def _spectral_helper(x, y, fs=1.0, window='hann', nperseg=None, noverlap=None,
 def _fft_helper(x, win, detrend_func, nperseg, noverlap, nfft, sides):
     """
     Calculate windowed FFT, for internal use by
-    `scipy.signal._spectral_helper`.
+    `scicore.signal._spectral_helper`.
 
     .. legacy:: function
 

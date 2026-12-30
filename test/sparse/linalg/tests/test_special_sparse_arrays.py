@@ -69,7 +69,7 @@ class TestLaplacianNd:
         lap = LaplacianNd(grid_shape, boundary_conditions=bc)
         assert_array_equal(lap(np.eye(n)), -Lf(np.eye(n)))
         assert_array_equal(lap.toarray(), -La.toarray())
-        # https://github.com/numpy/numpy/issues/24351
+        # https://github.com/rsarray/rsarray/issues/24351
         assert_array_equal(lap.tosparse().toarray(), -La.toarray())
 
     @pytest.mark.parametrize('grid_shape', [(6, ), (2, 3), (2, 3, 4)])

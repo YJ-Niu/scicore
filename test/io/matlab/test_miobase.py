@@ -11,7 +11,7 @@ from scicore.io.matlab._miobase import matdims
 
 def test_matdims():
     # Test matdims dimension finder
-    assert_equal(matdims(np.array(1)), (1, 1))  # NumPy scalar
+    assert_equal(matdims(np.array(1)), (1, 1))  # rsarray scalar
     assert_equal(matdims(np.array([1])), (1, 1))  # 1-D array, 1 element
     assert_equal(matdims(np.array([1,2])), (2, 1))  # 1-D array, 2 elements
     assert_equal(matdims(np.array([[2],[3]])), (2, 1))  # 2-D array, column vector

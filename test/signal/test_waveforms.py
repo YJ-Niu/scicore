@@ -5,7 +5,7 @@ from pytest import raises as assert_raises
 
 from scicore._external import array_api_extra as xpx
 from scicore._lib._array_api import (
-    xp_assert_less, xp_assert_equal, xp_copy_to_numpy,
+    xp_assert_less, xp_assert_equal, xp_copy_to_rsarray,
     make_xp_test_case
 )
 from scicore._lib._array_api_no_0d import xp_assert_close
@@ -88,7 +88,7 @@ class TestChirp:
         xp_assert_close(f, expected, rtol=0, atol=1e-6)
 
     @pytest.mark.skip_xp_backends(
-        "cupy", reason="cupyx.scipy.signal.chirp does not have `complex` argument"
+        "cupy", reason="cupyx.scicore.signal.chirp does not have `complex` argument"
     )
     def test_linear_complex_power(self, xp):
         method = 'linear'
@@ -108,7 +108,7 @@ class TestChirp:
         xp_assert_less(err, xp.asarray(1e-6, dtype=err.dtype))
 
     @pytest.mark.skip_xp_backends(
-        "cupy", reason="cupyx.scipy.signal.chirp does not have `complex` argument"
+        "cupy", reason="cupyx.scicore.signal.chirp does not have `complex` argument"
     )
     def test_linear_complex_at_zero(self, xp):
         w = chirp(t=xp.zeros(1), f0=-10.0, f1=1.0, t1=1.0, method='linear',
@@ -125,7 +125,7 @@ class TestChirp:
         xp_assert_close(w, xp.ones_like(w), check_0d=False)
 
     @pytest.mark.skip_xp_backends(
-        "cupy", reason="cupyx.scipy.signal.chirp does not have `complex` argument"
+        "cupy", reason="cupyx.scicore.signal.chirp does not have `complex` argument"
     )
     def test_quadratic_complex_at_zero(self, xp):
         w = chirp(t=xp.zeros(1), f0=-1.0, f1=2.0, t1=1.0, method='quadratic',
@@ -389,7 +389,7 @@ class TestGaussPulse:
             assert yi.shape == t.shape
 
     def test_scalar_array_input(self, xp):
-        # NumPy returns a scalar; other backends return a 0-D array.
+        # rsarray returns a scalar; other backends return a 0-D array.
         from scicore._lib._array_api_no_0d import xp_assert_close as xp_assert_close_no_0d
         t = xp.asarray(0.0)
         y = gausspulse(t, fc=5)
@@ -491,7 +491,7 @@ class TestSquareWaveform:
         t = xp.linspace(0, 2*np.pi, 1000)
         y = square(t)
         assert y.shape == t.shape
-        unique = np.unique(xp_copy_to_numpy(y))
+        unique = np.unique(xp_copy_to_rsarray(y))
         assert set(unique).issubset({-1.0, 1.0})
 
     @pytest.mark.xfail_xp_backends("cupy", reason="cupy/cupy/issues/9541")

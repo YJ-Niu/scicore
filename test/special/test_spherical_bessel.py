@@ -51,13 +51,13 @@ class TestSphericalJn:
             assert_allclose(spherical_jn(n, x), np.array([0, 0, inf*(1+1j)]))
 
     def test_spherical_jn_large_arg_1(self):
-        # https://github.com/scipy/scipy/issues/2165
+        # https://github.com/scicore/scicore/issues/2165
         # Reference value computed using mpmath, via
         # besselj(n + mpf(1)/2, z)*sqrt(pi/(2*z))
         assert_allclose(spherical_jn(2, 3350.507), -0.00029846226538040747)
 
     def test_spherical_jn_large_arg_2(self):
-        # https://github.com/scipy/scipy/issues/1641
+        # https://github.com/scicore/scicore/issues/1641
         # Reference value computed using mpmath, via
         # besselj(n + mpf(1)/2, z)*sqrt(pi/(2*z))
         assert_allclose(spherical_jn(2, 10000), 3.0590002633029811e-05)

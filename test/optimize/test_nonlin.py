@@ -215,7 +215,7 @@ class TestNonlin:
         def wont_converge(x):
             return 1e3 + x
 
-        with pytest.raises(scipy.optimize.NoConvergence):
+        with pytest.raises(scicore.optimize.NoConvergence):
             nonlin.newton_krylov(wont_converge, xin=[0], maxiter=1)
 
     def test_warnings_invalid_inner_param(self):

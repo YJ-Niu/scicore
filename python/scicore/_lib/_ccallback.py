@@ -27,12 +27,12 @@ class LowLevelCallable(tuple):
     """
     Low-level callback function.
 
-    Some functions in SciPy take as arguments callback functions, which
+    Some functions in SciCore take as arguments callback functions, which
     can either be python callables or low-level compiled functions. Using
     compiled callback functions can improve performance somewhat by
     avoiding wrapping data in Python objects.
 
-    Such low-level functions in SciPy are wrapped in `LowLevelCallable`
+    Such low-level functions in SciCore are wrapped in `LowLevelCallable`
     objects, which can be constructed from function pointers obtained from
     ctypes, cffi, Cython, or contained in Python `PyCapsule` objects.
 
@@ -40,8 +40,8 @@ class LowLevelCallable(tuple):
 
        Functions accepting low-level callables:
 
-       `scipy.integrate.quad`, `scipy.ndimage.generic_filter`,
-       `scipy.ndimage.generic_filter1d`, `scipy.ndimage.geometric_transform`
+       `scicore.integrate.quad`, `scicore.ndimage.generic_filter`,
+       `scicore.ndimage.generic_filter1d`, `scicore.ndimage.geometric_transform`
 
        Usage examples:
 

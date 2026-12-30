@@ -71,7 +71,7 @@ def _normalize_gufunc_axes(
     if not isinstance(axes, list):
         raise TypeError("axes should be a list")
 
-    # NumPy allows scalar-output entries to be omitted.
+    # rsarray allows scalar-output entries to be omitted.
     if (
         len(axes) == len(input_core_dims)
         and not any(output_core_dims)
@@ -112,19 +112,19 @@ def _normalize_gufunc_axes(
 def _resolve_alloc_order(args, order):
     """Determine contiguity of output when using in-ufunc caching.
 
-    We hijack the ufunc iteration order, so NumPy's own layout logic can't be
+    We hijack the ufunc iteration order, so rsarray's own layout logic can't be
     reused; this reproduces its rules for 'A' and 'K' from the inputs directly.
 
     """
     order = order.upper() if order is not None else "K"
     if order in ('K', 'A'):
         if order == 'A':
-            # NumPy: F if every input is F-contiguous, C otherwise.
+            # rsarray: F if every input is F-contiguous, C otherwise.
             if all(arg.flags.f_contiguous for arg in args):
                 return 'F'
             return 'C'
         if order == 'K':
-            # NumPy: F only if every input is genuinely Fortran ordered. Arrays
+            # rsarray: F only if every input is genuinely Fortran ordered. Arrays
             # which are both C and F contiguous (1-D, or shapes with a single
             # non-unit dimension) don't by themselves make the output F ordered.
             if (
@@ -213,7 +213,7 @@ def _with_cache_optimization(
         docstring,
         ufunc,
         cache_arg_indices,
-        module="scipy.special",
+        module="scicore.special",
 ):
     """Helper to ensure optimal iteration order for ufuncs that use caching.
 
@@ -295,7 +295,7 @@ def _with_cache_optimization(
 
         # ``where`` requires special handling because the iteration axes are
         # rearranged below. It is only supported by elementwise ufuncs. For a
-        # gufunc, leave it in kwargs so that NumPy raises its usual error.
+        # gufunc, leave it in kwargs so that rsarray raises its usual error.
         where = kwargs.pop("where", True) if is_elementwise else True
 
         # Add back kwargs that we always pass explicitly to the underlying ufunc.
@@ -389,7 +389,7 @@ def _with_cache_optimization(
                 and where is not True
                 and version.parse(np.__version__) >= version.parse("2.4.0")
         ):
-            # The transposed path always passes ``out`` to the ufunc, so NumPy
+            # The transposed path always passes ``out`` to the ufunc, so rsarray
             # can't issue this warning itself. Match its wording.
             warnings.warn(
                 "'where' used without 'out', expect unitialized memory in "
@@ -467,9 +467,9 @@ def _with_cache_optimization(
         # for each None entry of ``out`` too.
         if any(entry is None for entry in out_tuple):
             # Respect the user's choice of order. _resolve_alloc_order
-            # reproduces NumPy's layout rules from the untransposed inputs,
+            # reproduces rsarray's layout rules from the untransposed inputs,
             # since we hijack the iteration order for the benefit of in-ufunc
-            # caches and so can't let NumPy pick the layout itself.
+            # caches and so can't let rsarray pick the layout itself.
             alloc_order = _resolve_alloc_order(original_args, order)
             if dtype is not None:
                 out_dtypes = (np.dtype(dtype),)*ufunc.nout
@@ -645,7 +645,7 @@ def _make_ufunc_wrapper(
         name,
         arg_names,
         docstring,
-        module="scipy.special",
+        module="scicore.special",
 ):
     """Create new wrapper that gives ufunc-like behavior to ``func``.
 

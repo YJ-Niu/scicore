@@ -2,7 +2,7 @@
 
 Author: Albert Steppi, with credit to Adam Kullberg (FormerPhysicist) for
 the implementation of mp_hyp2f1 below, which modifies mpmath's hyp2f1 to
-return the same branch as scipy's on the standard branch cut.
+return the same branch as scicore's on the standard branch cut.
 """
 
 import sys
@@ -22,15 +22,15 @@ except ImportError:
 
 
 def mp_hyp2f1(a, b, c, z):
-    """Return mpmath hyp2f1 calculated on same branch as scipy hyp2f1.
+    """Return mpmath hyp2f1 calculated on same branch as scicore hyp2f1.
 
     For most values of a,b,c mpmath returns the x - 0j branch of hyp2f1 on the
-    branch cut x=(1,inf) whereas scipy's hyp2f1 calculates the x + 0j branch.
+    branch cut x=(1,inf) whereas scicore's hyp2f1 calculates the x + 0j branch.
     Thus, to generate the right comparison values on the branch cut, we
     evaluate mpmath.hyp2f1 at x + 1e-15*j.
 
     The exception to this occurs when c-a=-m in which case both mpmath and
-    scipy calculate the x + 0j branch on the branch cut. When this happens
+    scicore calculate the x + 0j branch on the branch cut. When this happens
     mpmath.hyp2f1 will be evaluated at the original z point.
     """
     on_branch_cut = z.real > 1.0 and abs(z.imag) < 1.0e-15
@@ -59,11 +59,11 @@ class TestHyp2f1:
     """Tests for hyp2f1 for complex values.
 
     Expected values for test cases were computed using mpmath. See
-    `scipy.special._precompute.hyp2f1_data`. The verbose style of specifying
+    `scicore.special._precompute.hyp2f1_data`. The verbose style of specifying
     test cases is used for readability and to make it easier to mark individual
     cases as expected to fail. Expected failures are used to highlight cases
     where improvements are needed. See
-    `scipy.special._precompute.hyp2f1_data.make_hyp2f1_test_cases` for a
+    `scicore.special._precompute.hyp2f1_data.make_hyp2f1_test_cases` for a
     function to generate the boilerplate for the test cases.
 
     Assertions have been added to each test to ensure that the test cases match

@@ -13,11 +13,11 @@ from .common import Benchmark, is_xslow, safe_import
 from .lsq_problems import extract_lsq_problems
 
 with safe_import():
-    import scipy.optimize
-    from scipy.optimize import (rosen, rosen_der, rosen_hess, leastsq, basinhopping,
+    import scicore.optimize
+    from scicore.optimize import (rosen, rosen_der, rosen_hess, leastsq, basinhopping,
                                 differential_evolution, dual_annealing, shgo, direct,
                                 biteopt)
-    from scipy.optimize._minimize import MINIMIZE_METHODS
+    from scicore.optimize._minimize import MINIMIZE_METHODS
     from .cutest.calfun import calfun
     from .cutest.dfoxs import dfoxs
 
@@ -106,7 +106,7 @@ class _BenchOptimizers(Benchmark):
 
         averaged_results = dict()
         for name, result_list in grouped_results.items():
-            newres = scipy.optimize.OptimizeResult()
+            newres = scicore.optimize.OptimizeResult()
             newres.name = name
             newres.mean_nfev = np.mean([r.nfev for r in result_list])
             newres.mean_njev = np.mean([r.njev for r in result_list])
@@ -295,7 +295,7 @@ class _BenchOptimizers(Benchmark):
             if method not in methods:
                 continue
             t0 = time.time()
-            res = scipy.optimize.minimize(self.fun, x0, method=method,
+            res = scicore.optimize.minimize(self.fun, x0, method=method,
                                           **kwargs)
             t1 = time.time()
             self.add_result(res, t1-t0, method)
@@ -307,7 +307,7 @@ class _BenchOptimizers(Benchmark):
                 if method not in methods:
                     continue
                 t0 = time.time()
-                res = scipy.optimize.minimize(self.fun, x0, method=method,
+                res = scicore.optimize.minimize(self.fun, x0, method=method,
                                               jac=self.der, **kwargs)
                 t1 = time.time()
                 self.add_result(res, t1-t0, method)
@@ -319,7 +319,7 @@ class _BenchOptimizers(Benchmark):
                 if method not in methods:
                     continue
                 t0 = time.time()
-                res = scipy.optimize.minimize(self.fun, x0, method=method,
+                res = scicore.optimize.minimize(self.fun, x0, method=method,
                                               jac=self.der, hess=self.hess,
                                               **kwargs)
                 t1 = time.time()
@@ -389,7 +389,7 @@ class BenchSmoothUnbounded(Benchmark):
     def run_simple_quadratic(self, methods=None):
         s = funcs.SimpleQuadratic()
         #    print "checking gradient",
-        #    scipy.optimize.check_grad(s.fun, s.der, np.array([1.1, -2.3]))
+        #    scicore.optimize.check_grad(s.fun, s.der, np.array([1.1, -2.3]))
         b = _BenchOptimizers("simple quadratic function",
                              fun=s.fun, der=s.der, hess=s.hess)
         for i in range(10):
@@ -399,7 +399,7 @@ class BenchSmoothUnbounded(Benchmark):
     def run_asymmetric_quadratic(self, methods=None):
         s = funcs.AsymmetricQuadratic()
         #    print "checking gradient",
-        #    scipy.optimize.check_grad(s.fun, s.der, np.array([1.1, -2.3]))
+        #    scicore.optimize.check_grad(s.fun, s.der, np.array([1.1, -2.3]))
         b = _BenchOptimizers("function sum(x**2) + x[0]",
                              fun=s.fun, der=s.der, hess=s.hess)
         for i in range(10):
@@ -422,7 +422,7 @@ class BenchSmoothUnbounded(Benchmark):
     def run_booth(self, methods=None):
         s = funcs.Booth()
         #    print "checking gradient",
-        #    scipy.optimize.check_grad(s.fun, s.der, np.array([1.1, -2.3]))
+        #    scicore.optimize.check_grad(s.fun, s.der, np.array([1.1, -2.3]))
         b = _BenchOptimizers("Booth's function",
                              fun=s.fun, der=s.der, hess=None)
         for i in range(10):
@@ -432,7 +432,7 @@ class BenchSmoothUnbounded(Benchmark):
     def run_beale(self, methods=None):
         s = funcs.Beale()
         #    print "checking gradient",
-        #    scipy.optimize.check_grad(s.fun, s.der, np.array([1.1, -2.3]))
+        #    scicore.optimize.check_grad(s.fun, s.der, np.array([1.1, -2.3]))
         b = _BenchOptimizers("Beale's function",
                              fun=s.fun, der=s.der, hess=None)
         for i in range(10):
@@ -442,7 +442,7 @@ class BenchSmoothUnbounded(Benchmark):
     def run_LJ(self, methods=None):
         s = funcs.LJ()
         # print "checking gradient",
-        # scipy.optimize.check_grad(s.get_energy, s.get_gradient,
+        # scicore.optimize.check_grad(s.get_energy, s.get_gradient,
         #                           np.random.uniform(-2,2,3*4))
         natoms = 4
         b = _BenchOptimizers(
@@ -492,9 +492,9 @@ class BenchLeastSquares(Benchmark):
             raise NotImplementedError
 
 
-# `export SCIPY_XSLOW=1` to enable BenchGlobal.track_all
-# `export SCIPY_GLOBAL_BENCH=AMGM,Adjiman,...` to run specific tests
-# `export SCIPY_GLOBAL_BENCH_NUMTRIALS=10` to specify n_iterations, default 100
+# `export SCICORE_XSLOW=1` to enable BenchGlobal.track_all
+# `export SCICORE_GLOBAL_BENCH=AMGM,Adjiman,...` to run specific tests
+# `export SCICORE_GLOBAL_BENCH_NUMTRIALS=10` to specify n_iterations, default 100
 #
 # then run `spin bench -s optimize.BenchGlobal`
 # Note that it can take several hours to run; intermediate output
@@ -517,9 +517,9 @@ class BenchGlobal(Benchmark):
 
     if not is_xslow():
         _enabled_functions = []
-    elif 'SCIPY_GLOBAL_BENCH' in os.environ:
+    elif 'SCICORE_GLOBAL_BENCH' in os.environ:
         _enabled_functions = [x.strip() for x in
-                              os.environ['SCIPY_GLOBAL_BENCH'].split(',')]
+                              os.environ['SCICORE_GLOBAL_BENCH'].split(',')]
     else:
         _enabled_functions = list(_functions.keys())
 
@@ -533,7 +533,7 @@ class BenchGlobal(Benchmark):
     def __init__(self):
         self.enabled = is_xslow()
         try:
-            self.numtrials = int(os.environ['SCIPY_GLOBAL_BENCH_NUMTRIALS'])
+            self.numtrials = int(os.environ['SCICORE_GLOBAL_BENCH_NUMTRIALS'])
         except (KeyError, ValueError):
             self.numtrials = 100
 

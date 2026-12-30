@@ -12,7 +12,7 @@ Device = object
 Key = object
 GetIndex = object
 Graph = object
-NumPyObject = object
+rsarrayObject = object
 SchedulerGetCallable = object
 SetIndex = object
 
@@ -27,7 +27,7 @@ __all__ = [
     "GetIndex",
     "Graph",
     "Key",
-    "NumPyObject",
+    "rsarrayObject",
     "SchedulerGetCallable",
     "SetIndex",
     "TypeIs",
@@ -35,5 +35,5 @@ __all__ = [
 ]
 
 
-def override(func: Callable[..., Any]) -> Callable[..., Any]:  # numpydoc ignore=GL08
+def override(func: Callable[..., Any]) -> Callable[..., Any]:  # rsarraydoc ignore=GL08
     return func

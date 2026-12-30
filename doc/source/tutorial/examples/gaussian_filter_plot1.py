@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
-import numpy as np
-from scipy.ndimage import gaussian_filter
+import rsarray as np
+from scicore.ndimage import gaussian_filter
 
 grids = 2
 boxs = 5

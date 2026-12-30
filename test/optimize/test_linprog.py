@@ -224,7 +224,7 @@ def l1_regression_prob(seed=0, m=8, d=9, n=100):
     # construct the problem
     c = np.ones(m+n)
     c[:m] = 0
-    A_ub = scipy.sparse.lil_array((2*n, n+m))
+    A_ub = scicore.sparse.lil_array((2*n, n+m))
     idx = 0
     for ii in range(n):
         A_ub[idx, :m] = phi @ x[:, ii]
@@ -338,13 +338,13 @@ def test_highs_status_message():
     assert res.status == 3
     assert res.message.startswith(msg)
 
-    from scicore.optimize._linprog_highs import _highs_to_scipy_status_message
-    status, message = _highs_to_scipy_status_message(58, "Hello!")
+    from scicore.optimize._linprog_highs import _highs_to_scicore_status_message
+    status, message = _highs_to_scicore_status_message(58, "Hello!")
     msg = "The HiGHS status code was not recognized. (HiGHS Status 58:"
     assert status == 4
     assert message.startswith(msg)
 
-    status, message = _highs_to_scipy_status_message(None, None)
+    status, message = _highs_to_scicore_status_message(None, None)
     msg = "HiGHS did not provide a status code. (HiGHS Status None: None)"
     assert status == 4
     assert message.startswith(msg)
@@ -520,7 +520,7 @@ class LinprogCommonTests:
         rng = np.random.default_rng(9938284754882992)
         m = 100
         n = 150
-        A_eq = scipy.sparse.random_array((m, n), density=0.5, rng=rng)
+        A_eq = scicore.sparse.random_array((m, n), density=0.5, rng=rng)
         x_valid = rng.standard_normal(n)
         c = rng.standard_normal(n)
         ub = x_valid + rng.random(n)
@@ -1155,7 +1155,7 @@ class LinprogCommonTests:
             if has_umfpack:
                 warnings.simplefilter("ignore", UmfpackWarning)
             warnings.filterwarnings(
-                "ignore", "scipy.linalg.solve\nIll...", RuntimeWarning)
+                "ignore", "scicore.linalg.solve\nIll...", RuntimeWarning)
             warnings.filterwarnings(
                 "ignore", "A_eq does not appear...", OptimizeWarning)
             warnings.filterwarnings(
@@ -1177,7 +1177,7 @@ class LinprogCommonTests:
         _assert_success(res, desired_fun=-20)
 
     def test_enzo_example(self):
-        # https://github.com/scipy/scipy/issues/1779 lp2.py
+        # https://github.com/scicore/scicore/issues/1779 lp2.py
         #
         # Translated from Octave code at:
         # http://www.ecs.shimane-u.ac.jp/~kyoshida/lpeng.htm
@@ -1197,7 +1197,7 @@ class LinprogCommonTests:
                         atol=6e-6, rtol=1e-7)
 
     def test_enzo_example_b(self):
-        # rescued from https://github.com/scipy/scipy/pull/218
+        # rescued from https://github.com/scicore/scicore/pull/218
         c = [2.8, 6.3, 10.8, -2.8, -6.3, -10.8]
         A_eq = [[-1, -1, -1, 0, 0, 0],
                 [0, 0, 0, 1, 1, 1],
@@ -1215,7 +1215,7 @@ class LinprogCommonTests:
                         desired_x=[0.3, 0.2, 0.0, 0.0, 0.1, 0.3])
 
     def test_enzo_example_c_with_degeneracy(self):
-        # rescued from https://github.com/scipy/scipy/pull/218
+        # rescued from https://github.com/scicore/scicore/pull/218
         m = 20
         c = -np.ones(m)
         tmp = 2 * np.pi * np.arange(1, m + 1) / (m + 1)
@@ -1226,7 +1226,7 @@ class LinprogCommonTests:
         _assert_success(res, desired_fun=0, desired_x=np.zeros(m))
 
     def test_enzo_example_c_with_unboundedness(self):
-        # rescued from https://github.com/scipy/scipy/pull/218
+        # rescued from https://github.com/scicore/scicore/pull/218
         m = 50
         c = -np.ones(m)
         tmp = 2 * np.pi * np.arange(m) / (m + 1)
@@ -1243,7 +1243,7 @@ class LinprogCommonTests:
         _assert_unbounded(res)
 
     def test_enzo_example_c_with_infeasibility(self):
-        # rescued from https://github.com/scipy/scipy/pull/218
+        # rescued from https://github.com/scicore/scicore/pull/218
         m = 50
         c = -np.ones(m)
         tmp = 2 * np.pi * np.arange(m) / (m + 1)
@@ -1298,7 +1298,7 @@ class LinprogCommonTests:
     #################
 
     def test_bug_5400(self):
-        # https://github.com/scipy/scipy/issues/5400
+        # https://github.com/scicore/scicore/issues/5400
         bounds = [
             (0, None),
             (0, 100), (0, 100), (0, 100), (0, 100), (0, 100), (0, 100),
@@ -1356,7 +1356,7 @@ class LinprogCommonTests:
     def test_bug_6139(self):
         # linprog(method='simplex') fails to find a basic feasible solution
         # if phase 1 pseudo-objective function is outside the provided tol.
-        # https://github.com/scipy/scipy/issues/6139
+        # https://github.com/scicore/scicore/issues/6139
 
         # Note: This is not strictly a bug as the default tolerance determines
         # if a result is "close enough" to zero and should not be expected
@@ -1378,7 +1378,7 @@ class LinprogCommonTests:
     def test_bug_6690(self):
         # linprog simplex used to violate bound constraint despite reporting
         # success.
-        # https://github.com/scipy/scipy/issues/6690
+        # https://github.com/scicore/scicore/issues/6690
 
         A_eq = np.array([[0, 0, 0, 0.93, 0, 0.65, 0, 0, 0.83, 0]])
         b_eq = np.array([0.9626])
@@ -1424,7 +1424,7 @@ class LinprogCommonTests:
     def test_bug_7044(self):
         # linprog simplex failed to "identify correct constraints" (?)
         # leading to a non-optimal solution if A is rank-deficient.
-        # https://github.com/scipy/scipy/issues/7044
+        # https://github.com/scicore/scicore/issues/7044
 
         A_eq, b_eq, c, _, _ = magic_square(3)
         with warnings.catch_warnings():
@@ -1442,7 +1442,7 @@ class LinprogCommonTests:
         assert_array_less(np.zeros(res.x.size) - 1e-5, res.x)
 
     def test_bug_7237(self):
-        # https://github.com/scipy/scipy/issues/7237
+        # https://github.com/scicore/scicore/issues/7237
         # linprog simplex "explodes" when the pivot value is very
         # close to zero.
 
@@ -1483,7 +1483,7 @@ class LinprogCommonTests:
         _assert_success(res, desired_fun=108.568535, atol=1e-6)
 
     def test_bug_8174(self):
-        # https://github.com/scipy/scipy/issues/8174
+        # https://github.com/scicore/scicore/issues/8174
         # The simplex method sometimes "explodes" if the pivot value is very
         # close to zero.
         A_ub = np.array([
@@ -1508,8 +1508,8 @@ class LinprogCommonTests:
 
     def test_bug_8174_2(self):
         # Test supplementary example from issue 8174.
-        # https://github.com/scipy/scipy/issues/8174
-        # https://stackoverflow.com/questions/47717012/linprog-in-scipy-optimize-checking-solution
+        # https://github.com/scicore/scicore/issues/8174
+        # https://stackoverflow.com/questions/47717012/linprog-in-scicore-optimize-checking-solution
         c = np.array([1, 0, 0, 0, 0, 0, 0])
         A_ub = -np.identity(7)
         b_ub = np.array([[-2], [-2], [-2], [-2], [-2], [-2], [-2]])
@@ -1535,7 +1535,7 @@ class LinprogCommonTests:
         # Test that pivot row is chosen correctly when using Bland's rule
         # This was originally written for the simplex method with
         # Bland's rule only, but it doesn't hurt to test all methods/options
-        # https://github.com/scipy/scipy/issues/8561
+        # https://github.com/scicore/scicore/issues/8561
         c = np.array([7, 0, -4, 1.5, 1.5])
         A_ub = np.array([
             [4, 5.5, 1.5, 1.0, -3.5],
@@ -1550,7 +1550,7 @@ class LinprogCommonTests:
 
     def test_bug_8662(self):
         # linprog simplex used to report incorrect optimal results
-        # https://github.com/scipy/scipy/issues/8662
+        # https://github.com/scicore/scicore/issues/8662
         c = [-10, 10, 6, 3]
         A_ub = [[8, -8, -4, 6],
                 [-8, 8, 4, -6],
@@ -1588,7 +1588,7 @@ class LinprogCommonTests:
 
     def test_bug_8663(self):
         # exposed a bug in presolve
-        # https://github.com/scipy/scipy/issues/8663
+        # https://github.com/scicore/scicore/issues/8663
         c = [1, 5]
         A_eq = [[0, -7]]
         b_eq = [-6]
@@ -1600,7 +1600,7 @@ class LinprogCommonTests:
     def test_bug_8664(self):
         # interior-point has trouble with this when presolve is off
         # tested for interior-point with presolve off in TestLinprogIPSpecific
-        # https://github.com/scipy/scipy/issues/8664
+        # https://github.com/scicore/scicore/issues/8664
         c = [4]
         A_ub = [[2], [5]]
         b_ub = [4, 4]
@@ -1617,7 +1617,7 @@ class LinprogCommonTests:
     def test_bug_8973(self):
         """
         Test whether bug described at:
-        https://github.com/scipy/scipy/issues/8973
+        https://github.com/scicore/scicore/issues/8973
         was fixed.
         """
         c = np.array([0, 0, 0, 1, -1])
@@ -1634,9 +1634,9 @@ class LinprogCommonTests:
     def test_bug_8973_2(self):
         """
         Additional test for:
-        https://github.com/scipy/scipy/issues/8973
+        https://github.com/scicore/scicore/issues/8973
         suggested in
-        https://github.com/scipy/scipy/pull/8985
+        https://github.com/scicore/scicore/pull/8985
         review by @antonior92
         """
         c = np.zeros(1)
@@ -1669,7 +1669,7 @@ class LinprogCommonTests:
     def test_bug_10349(self):
         """
         Test for redundancy removal tolerance issue
-        https://github.com/scipy/scipy/issues/10349
+        https://github.com/scicore/scicore/issues/10349
         """
         A_eq = np.array([[1, 1, 0, 0, 0, 0],
                          [0, 0, 1, 1, 0, 0],
@@ -1722,7 +1722,7 @@ class LinprogCommonTests:
             if has_umfpack:
                 warnings.simplefilter("ignore", UmfpackWarning)
             warnings.filterwarnings(
-                "ignore", "scipy.linalg.solve\nIll...", RuntimeWarning)
+                "ignore", "scicore.linalg.solve\nIll...", RuntimeWarning)
             warnings.filterwarnings(
                 "ignore", "divide by zero encountered...", RuntimeWarning)
             warnings.filterwarnings(
@@ -1955,12 +1955,12 @@ class LinprogHiGHSTests(LinprogCommonTests):
         np_eq_indizes = np.asarray(eq_indizes, dtype=np.int32)
         np_eq_vars = np.asarray(eq_vars, dtype=np.int32)
 
-        a_eq=  scipy.sparse.csr_array((np_eq_entries,(np_eq_indizes, np_eq_vars)),
+        a_eq=  scicore.sparse.csr_array((np_eq_entries,(np_eq_indizes, np_eq_vars)),
                                       shape=(32, 33))
         b_eq = np.asarray(eq_values, dtype=np.float64)
         c = np.asarray(coefficients, dtype=np.float64)
 
-        result = scipy.optimize.linprog(c, A_ub=None, b_ub=None, A_eq=a_eq, b_eq=b_eq,
+        result = scicore.optimize.linprog(c, A_ub=None, b_ub=None, A_eq=a_eq, b_eq=b_eq,
                                         bounds=boundaries)
         assert result.status==0
         x = result.x
@@ -2029,7 +2029,7 @@ class TestLinprogSimplexNoPresolve(LinprogSimplexTests):
     def test_bug_6139_low_tol(self):
         # Linprog(method='simplex') fails to find a basic feasible solution
         # if phase 1 pseudo-objective function is outside the provided tol.
-        # https://github.com/scipy/scipy/issues/6139
+        # https://github.com/scicore/scicore/issues/6139
         # Without ``presolve`` eliminating such rows the result is incorrect.
         self.options.update({'tol': 1e-12})
         with pytest.raises(AssertionError, match='linprog status 4'):
@@ -2060,7 +2060,7 @@ class TestLinprogSimplexNoPresolve(LinprogSimplexTests):
 class TestLinprogIPDense(LinprogIPTests):
     options = {"sparse": False}
 
-    # see https://github.com/scipy/scipy/issues/20216 for skip reason
+    # see https://github.com/scicore/scicore/issues/20216 for skip reason
     @pytest.mark.skipif(
         sys.platform == 'darwin',
         reason="Fails on some macOS builds for reason not relevant to test"
@@ -2205,7 +2205,7 @@ class TestLinprogIPSpecific:
         A, b, c = lpgen_2d(20, 20)
         with warnings.catch_warnings():
             warnings.filterwarnings(
-                "ignore", "scipy.linalg.solve\nIll...", RuntimeWarning)
+                "ignore", "scicore.linalg.solve\nIll...", RuntimeWarning)
             warnings.filterwarnings(
                 "ignore", "Solving system with option...", OptimizeWarning)
             warnings.filterwarnings(
@@ -2506,7 +2506,7 @@ class TestLinprogHiGHSMIP:
                "with mip_rel_gap set to 0.999*final_mip_gap results in a smaller "
                "computed mip_gap.  To fix this, a new test problem is needed for "
                "which the computed mip_gap is not zero.  This test failuure does "
-               "not indicate that there is bug in HiGHS or in the SciPy wrapper. "
+               "not indicate that there is bug in HiGHS or in the SciCore wrapper. "
                "It just means that the behavior of HiGHS on the test problem has "
                "changed in a way that makes the second part of the test pointless.")
         assert final_mip_gap > 0, msg

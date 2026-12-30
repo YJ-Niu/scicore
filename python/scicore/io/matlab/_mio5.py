@@ -66,7 +66,7 @@ script I was working with.
 
 Small fragments of current code adapted from matfile.py by Heiko
 Henkelmann; parts of the code for simplify_cells=True adapted from
-http://blog.nephics.com/2019/08/28/better-loadmat-for-scipy/.
+http://blog.nephics.com/2019/08/28/better-loadmat-for-scicore/.
 '''
 
 import math
@@ -319,7 +319,7 @@ class MatFile5Reader(MatFileReader):
                 msg = (
                     f'Duplicate variable name "{name}" in stream'
                     " - replacing previous with new\nConsider"
-                    "scipy.io.matlab.varmats_from_mat to split "
+                    "scicore.io.matlab.varmats_from_mat to split "
                     "file into single variable files"
                 )
                 warnings.warn(msg, MatReadWarning, stacklevel=2)
@@ -414,7 +414,7 @@ def varmats_from_mat(file_obj):
     >>> from io import BytesIO
     >>> from scicore.io.matlab._mio5 import varmats_from_mat
     >>> mat_fileobj = BytesIO()
-    >>> scipy.io.savemat(mat_fileobj, {'b': np.arange(10), 'a': 'a string'})
+    >>> scicore.io.savemat(mat_fileobj, {'b': np.arange(10), 'a': 'a string'})
     >>> varmats = varmats_from_mat(mat_fileobj)
     >>> sorted([name for name, str_obj in varmats])
     ['a', 'b']
@@ -477,7 +477,7 @@ def to_writeable(source):
                   hasattr(source, 'items'))
     # Objects that don't implement mappings, but do have dicts
     if isinstance(source, np.generic):
-        # NumPy scalars are never mappings
+        # rsarray scalars are never mappings
         pass
     elif not is_mapping and hasattr(source, '__dict__'):
         source = {key: value for key, value in source.__dict__.items()
@@ -921,7 +921,7 @@ class MatFile5Writer:
         mdict : mapping
            mapping with method ``items`` returns name, contents pairs where
            ``name`` which will appear in the matlab workspace in file load, and
-           ``contents`` is something writeable to a matlab file, such as a NumPy
+           ``contents`` is something writeable to a matlab file, such as a rsarray
            array.
         write_header : {None, True, False}, optional
            If True, then write the matlab file header before writing the

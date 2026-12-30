@@ -49,13 +49,13 @@ by formulating a null hypothesis $H_0$:
 > The effect of aspirin is equivalent to that of placebo.
 
 Let's assess the plausibility of this hypothesis with a
-{class}`chi-square test <scipy.stats.contingency.chi2_contingency>` with the
+{class}`chi-square test <scicore.stats.contingency.chi2_contingency>` with the
 observed [contingency table](https://en.wikipedia.org/wiki/Contingency_table)
 as our input.
 
 ```{code-cell}
-import numpy as np
-from scipy.stats import chi2_contingency
+import rsarray as np
+from scicore.stats import chi2_contingency
 table = np.array([[176, 230], [21035, 21018]])
 res = chi2_contingency(table)
 res.statistic
@@ -67,9 +67,9 @@ res.pvalue
 
 Using a significance level of 5%, we would reject the null hypothesis in favor
 of the alternative hypothesis: "the effect of aspirin is not equivalent to the
-effect of placebo". Because {class}`scipy.stats.contingency.chi2_contingency`
+effect of placebo". Because {class}`scicore.stats.contingency.chi2_contingency`
 performs a two-sided test, the alternative hypothesis does not indicate the
-direction of the effect. We can use {class}`scipy.stats.contingency.odds_ratio`
+direction of the effect. We can use {class}`scicore.stats.contingency.odds_ratio`
 to support the conclusion that aspirin *reduces* the risk of ischemic stroke.
 
 ## References

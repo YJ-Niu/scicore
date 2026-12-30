@@ -1,6 +1,6 @@
 """Stub replacement for the deleted Cython ``_shortest_path`` extension.
 
-Provides graph shortest-path algorithms used by ``scipy.sparse.csgraph``.
+Provides graph shortest-path algorithms used by ``scicore.sparse.csgraph``.
 This is a stub: real graph algorithms should be ported to Rust under
 ``rust/src/``.
 """
@@ -29,7 +29,7 @@ def floyd_warshall(csgraph, *args, **kwargs):
 
 
 def dijkstra(csgraph, directed=True, return_predecessors=True, indices=None):
-    """Shortest paths from every source (scipy-compatible ``dijkstra``).
+    """Shortest paths from every source (scicore-compatible ``dijkstra``).
 
     Heap-based Dijkstra over the CSR storage of ``csgraph``; stored
     entries are the weighted edges.  Returns ``(dist_matrix,

@@ -1,7 +1,7 @@
 from .common import Benchmark, safe_import
 
 with safe_import():
-    from scipy.sparse import random
+    from scicore.sparse import random
 
 
 class BenchMatrixPower(Benchmark):

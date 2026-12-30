@@ -1,4 +1,4 @@
-.. currentmodule:: scipy.interpolate
+.. currentmodule:: scicore.interpolate
 
 
 .. _tutorial-extrapolation:
@@ -9,7 +9,7 @@ Extrapolation tips and tricks
 
 Handling of extrapolation---evaluation of the interpolators on query
 points outside of the domain of interpolated data---is not fully
-consistent among different routines in `scipy.interpolate`. Different
+consistent among different routines in `scicore.interpolate`. Different
 interpolators use different sets of keyword arguments to control the behavior
 outside of the data domain: some use ``extrapolate=True/False/None``, some
 allow the ``fill_value`` keyword. Refer to the API documentation for details
@@ -41,16 +41,16 @@ handling of your particular problem.
 
 .. _tutorial-extrapolation-left-right:
 
-Replicate `numpy.interp` left and right fill values
+Replicate `rsarray.interp` left and right fill values
 ===================================================
 
-`numpy.interp` uses constant extrapolation, and defaults to extending
+`rsarray.interp` uses constant extrapolation, and defaults to extending
 the first and last values of the ``y`` array in the interpolation
 interval: the output of ``np.interp(xnew, x, y)`` is ``y[0]`` for
 ``xnew < x[0]`` and ``y[-1]`` for ``xnew > x[-1]``. The values are also
 controllable by optional ``left`` and ``right`` keyword arguments.
 
-While ``scipy.interpolate`` interpolators do not offer this behavior out of the box,
+While ``scicore.interpolate`` interpolators do not offer this behavior out of the box,
 it is straightforward to emulate manually: we first compute the interpolation, and
 then explicitly fill the required values for ``xnew < min(x)`` and ``x > max(x)`` with
 ``left`` and ``right``, respectively.
@@ -59,9 +59,9 @@ To illustrate:
 
 .. plot::
 
-    import numpy as np
+    import rsarray as np
     import matplotlib.pyplot as plt
-    from scipy.interpolate import make_interp_spline
+    from scicore.interpolate import make_interp_spline
 
     def clipped(xnew, func, x, y, left=None, right=None):
         if left is None:
@@ -129,9 +129,9 @@ several boundary conditions:
 
 .. plot::
 
-    import numpy as np
+    import rsarray as np
     import matplotlib.pyplot as plt
-    from scipy.interpolate import CubicSpline
+    from scicore.interpolate import CubicSpline
 
     xs = [1, 2, 3, 4, 5, 6, 7, 8]
     ys = [4.5, 3.6, 1.6, 0.0, -3.3, -3.1, -1.8, -1.7]
@@ -171,9 +171,9 @@ extrapolation proceeds using these two additional intervals.
 
 .. plot::
 
-    import numpy as np
+    import rsarray as np
     import matplotlib.pyplot as plt
-    from scipy.interpolate import CubicSpline
+    from scicore.interpolate import CubicSpline
 
     def add_boundary_knots(spline):
         """
@@ -263,9 +263,9 @@ Solving this equation *once* is straightforward:
 
 .. plot::
 
-    import numpy as np
+    import rsarray as np
     import matplotlib.pyplot as plt
-    from scipy.optimize import brentq
+    from scicore.optimize import brentq
 
     def f(x, a):
         return a*x - 1/np.tan(x)
@@ -284,7 +284,7 @@ Solving this equation *once* is straightforward:
 
 However, if we need to solve it multiple times (e.g. to find *a series*
 of roots due to periodicity of the ``tan`` function), repeated calls to
-`scipy.optimize.brentq` become prohibitively expensive.
+`scicore.optimize.brentq` become prohibitively expensive.
 
 To circumvent this difficulty, we tabulate :math:`y = ax - 1/\tan{x}`
 and interpolate it on the tabulated grid. In fact, we will use the *inverse*
@@ -299,9 +299,9 @@ derivatives of the tabulated function. We will use
 
 .. plot::
 
-    import numpy as np
+    import rsarray as np
     import matplotlib.pyplot as plt
-    from scipy.interpolate import BPoly
+    from scicore.interpolate import BPoly
 
     def f(x, a):
         return a*x - 1/np.tan(x)
@@ -421,17 +421,17 @@ point the value of its nearest neighbor.
 Since `CloughTocher2DInterpolator` accepts either 2D data or a Delaunay
 triangulation of the data points, the efficient way of finding nearest
 neighbors of query points would be to construct the triangulation (using
-`scipy.spatial` tools) and use it to find nearest neighbors on the convex hull
+`scicore.spatial` tools) and use it to find nearest neighbors on the convex hull
 of the data.
 
 We will instead use a simpler, naive method and rely on looping over the
-whole dataset using NumPy broadcasting.
+whole dataset using rsarray broadcasting.
 
 .. plot::
 
-    import numpy as np
+    import rsarray as np
     import matplotlib.pyplot as plt
-    from scipy.interpolate import CloughTocher2DInterpolator as CT
+    from scicore.interpolate import CloughTocher2DInterpolator as CT
 
     def my_CT(xy, z):
         """CT interpolator + nearest-neighbor extrapolation.

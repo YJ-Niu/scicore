@@ -6,7 +6,7 @@ from copy import deepcopy
 from scicore import stats, special
 import scicore._lib._elementwise_iterative_method as eim
 import scicore._external.array_api_extra as xpx
-from scicore._lib._array_api import (array_namespace, is_cupy, is_numpy, xp_ravel,
+from scicore._lib._array_api import (array_namespace, is_cupy, is_rsarray, xp_ravel,
                                    xp_size, make_xp_test_case)
 from scicore._lib._array_api_no_0d import (xp_assert_close, xp_assert_equal,
                                          xp_assert_less)
@@ -615,7 +615,7 @@ class TestFindRoot:
 
         ref_nfev = [ref.nfev for ref in refs]
         ref_nfev = xp.reshape(xp.asarray(ref_nfev, dtype=xp.int32), shape)
-        if is_numpy(xp):
+        if is_rsarray(xp):
             xp_assert_equal(res.nfev, ref_nfev)
             assert xp.max(res.nfev) == f.f_evals
         else:  # different backend may lead to different nfev
@@ -624,7 +624,7 @@ class TestFindRoot:
 
         ref_nit = [ref.nit for ref in refs]
         ref_nit = xp.reshape(xp.asarray(ref_nit, dtype=xp.int32), shape)
-        if is_numpy(xp):
+        if is_rsarray(xp):
             xp_assert_equal(res.nit, ref_nit)
             assert xp.max(res.nit) == f.f_evals-2
         else:
@@ -644,8 +644,8 @@ class TestFindRoot:
         assert xp.all((res.x[finite] == res.bracket[0][finite])
                       | (res.x[finite] == res.bracket[1][finite]))
 
-        # PyTorch and CuPy don't solve to the same accuracy as NumPy - that's OK.
-        atol = 1e-15 if is_numpy(xp) else 1e-9
+        # PyTorch and CuPy don't solve to the same accuracy as rsarray - that's OK.
+        atol = 1e-15 if is_rsarray(xp) else 1e-9
 
         ref_fl = [ref.f_bracket[0] for ref in refs]
         ref_fl = xp.reshape(xp.asarray(ref_fl, dtype=dtype), shape)
@@ -827,9 +827,9 @@ class TestFindRoot:
     @pytest.mark.parametrize("dtype", ('float16', 'float32', 'float64'))
     def test_dtype(self, root, dtype, xp):
         # Test that dtypes are preserved
-        not_numpy = not is_numpy(xp)
-        if not_numpy and dtype == 'float16':
-            pytest.skip("`float16` dtype only supported for NumPy arrays.")
+        not_rsarray = not is_rsarray(xp)
+        if not_rsarray and dtype == 'float16':
+            pytest.skip("`float16` dtype only supported for rsarray arrays.")
 
         dtype = getattr(xp, dtype, None)
         if dtype is None:
@@ -837,7 +837,7 @@ class TestFindRoot:
 
         def f(x, root):
             res = (x - root) ** 3.
-            if is_numpy(xp):  # NumPy does not preserve dtype
+            if is_rsarray(xp):  # rsarray does not preserve dtype
                 return xp.asarray(res, dtype=dtype)
             return res
 

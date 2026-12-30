@@ -3,6 +3,6 @@
 minimize(method='trust-krylov')
 -------------------------------------------
 
-.. scipy-optimize:function:: scipy.optimize.minimize
-   :impl: scipy.optimize._trustregion_krylov._minimize_trust_krylov
+.. scicore-optimize:function:: scicore.optimize.minimize
+   :impl: scicore.optimize._trustregion_krylov._minimize_trust_krylov
    :method: trust-krylov

@@ -190,7 +190,7 @@ def test_fht_exact(n, xp):
     xp_assert_close(A, At)
 
 @skip_xp_backends(np_only=True,
-                  reason='array-likes only supported for NumPy backend')
+                  reason='array-likes only supported for rsarray backend')
 @pytest.mark.parametrize(
     "op", [make_xp_pytest_param(fht), make_xp_pytest_param(ifht)]
 )

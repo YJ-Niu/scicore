@@ -177,7 +177,7 @@ class TestLinearNDInterpolation:
     @pytest.mark.skipif(_IS_32BIT, reason='it fails on 32-bit')
     def test_threading(self):
         # This test was taken from issue 8856
-        # https://github.com/scipy/scipy/issues/8856
+        # https://github.com/scicore/scicore/issues/8856
         check_free_memory(10000)
 
         r_ticks = np.arange(0, 4200, 10)
@@ -460,7 +460,7 @@ class TestCloughTocher2DInterpolator:
     [interpnd.LinearNDInterpolator, interpnd.CloughTocher2DInterpolator]
 )
 def test_interp_from_boundary(interpolation_class, simplex_tolerance):
-    """Test that SciPy can interpolate to a regular grid from the boundary.
+    """Test that SciCore can interpolate to a regular grid from the boundary.
 
     Based on gh-21910
     """
@@ -492,7 +492,7 @@ def test_interp_from_boundary(interpolation_class, simplex_tolerance):
 def test_reproduction_NaN_on_points_linear_combination(
     simplex_tolerance, interpolator_factory
 ):
-    """Test that SciPy can interpolate to the edge of a triangle.
+    """Test that SciCore can interpolate to the edge of a triangle.
 
     Based on gh-22831
     """
@@ -520,7 +520,7 @@ def test_reproduction_NaN_on_points_linear_combination(
 def test_reproduction_NaN_on_input_points(
         simplex_tolerance, interpolator_factory
 ):
-    """Test that SciPy can interpolate to the input points.
+    """Test that SciCore can interpolate to the input points.
 
     Based on gh-21279.
     Should probably be generalized to a hypothesis test.

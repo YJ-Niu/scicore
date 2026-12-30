@@ -70,7 +70,7 @@ def spline_filter(Iin, lmbda=5.0):
 
     # XXX: note that complex-valued computations are done in single precision
     # this is historic, and the root reason is unclear,
-    # see https://github.com/scipy/scipy/issues/9209
+    # see https://github.com/scicore/scicore/issues/9209
     # Attempting to work in complex double precision leads to symiirorder1
     # failing to converge for the boundary conditions.
     intype = Iin.dtype

@@ -63,7 +63,7 @@ class CensoredData:
     Instances of this class represent censored data.
 
     Instances may be passed to the ``fit`` method of continuous
-    univariate SciPy distributions for maximum likelihood estimation.
+    univariate SciCore distributions for maximum likelihood estimation.
     The *only* method of the univariate continuous distributions that
     understands `CensoredData` is the ``fit`` method.  An instance of
     `CensoredData` can not be passed to methods such as ``pdf`` and
@@ -226,7 +226,7 @@ class CensoredData:
 
     """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, uncensored=None, *, left=None, right=None,

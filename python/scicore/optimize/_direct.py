@@ -1,7 +1,7 @@
 """Stub replacement for the deleted C ``_direct`` extension.
 
 Provides the DIRECT (Dividing Rectangles) optimizer used by
-``scipy.optimize._direct_py``.
+``scicore.optimize._direct_py``.
 This is a stub: real DIRECT should be ported to Rust under ``rust/src/``.
 """
 

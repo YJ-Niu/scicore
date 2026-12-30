@@ -2,7 +2,7 @@
 Module containing private utility functions
 ===========================================
 
-The ``scipy._lib`` namespace is empty (for now). Tests for all
+The ``scicore._lib`` namespace is empty (for now). Tests for all
 utilities in submodules of ``_lib`` can be run with::
 
     from scicore import _lib

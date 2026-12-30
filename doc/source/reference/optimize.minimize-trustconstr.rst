@@ -3,6 +3,6 @@
 minimize(method='trust-constr')
 -------------------------------------------
 
-.. scipy-optimize:function:: scipy.optimize.minimize
-   :impl: scipy.optimize._trustregion_constr._minimize_trustregion_constr
+.. scicore-optimize:function:: scicore.optimize.minimize
+   :impl: scicore.optimize._trustregion_constr._minimize_trustregion_constr
    :method: trust-constr

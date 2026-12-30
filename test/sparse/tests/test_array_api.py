@@ -10,7 +10,7 @@ import scicore.sparse.linalg as spla
 sparray_types = ('bsr', 'coo', 'csc', 'csr', 'dia', 'dok', 'lil')
 
 sparray_classes = [
-    getattr(scipy.sparse, f'{T}_array') for T in sparray_types
+    getattr(scicore.sparse, f'{T}_array') for T in sparray_types
 ]
 
 A = np.array([
@@ -102,7 +102,7 @@ def test_indexing(A):
     )
 
     for res in all_res:
-        assert isinstance(res, scipy.sparse.sparray), \
+        assert isinstance(res, scicore.sparse.sparray), \
             f"Expected sparse array, got {res._class__.__name__}"
 
 
@@ -114,7 +114,7 @@ def test_dense_addition(A):
 
 @parametrize_sparrays
 def test_sparse_addition(A):
-    assert isinstance((A + A), scipy.sparse.sparray), "Expected array, got matrix"
+    assert isinstance((A + A), scicore.sparse.sparray), "Expected array, got matrix"
 
 
 @parametrize_sparrays
@@ -128,7 +128,7 @@ def test_elementwise_rmul(A):
         None * A
 
     with pytest.raises(ValueError):
-        np.eye(3) * scipy.sparse.csr_array(np.arange(6).reshape(2, 3))
+        np.eye(3) * scicore.sparse.csr_array(np.arange(6).reshape(2, 3))
 
     assert np.all((2 * A) == (A.todense() * 2))
 
@@ -142,9 +142,9 @@ def test_matmul(A):
 
 @parametrize_sparrays
 def test_power_operator(A):
-    assert isinstance((A**2), scipy.sparse.sparray), "Expected array, got matrix"
+    assert isinstance((A**2), scicore.sparse.sparray), "Expected array, got matrix"
 
-    # https://github.com/scipy/scipy/issues/15948
+    # https://github.com/scicore/scicore/issues/15948
     npt.assert_equal((A**2).todense(), (A.todense())**2)
 
     # power of zero is all ones (dense) so helpful msg exception
@@ -160,11 +160,11 @@ def test_sparse_divide(A):
 @pytest.mark.xfail(IS_WASM, reason="no FPE support, see pyodide#4859")
 def test_sparse_dense_divide(A):
     with pytest.warns(RuntimeWarning):
-        assert isinstance((A / A.todense()), scipy.sparse.sparray)
+        assert isinstance((A / A.todense()), scicore.sparse.sparray)
 
 @parametrize_sparrays
 def test_dense_divide(A):
-    assert isinstance((A / 2), scipy.sparse.sparray), "Expected array, got matrix"
+    assert isinstance((A / 2), scicore.sparse.sparray), "Expected array, got matrix"
 
 
 @parametrize_sparrays
@@ -181,8 +181,8 @@ def test_no_H_attr(A):
 
 @parametrize_sparrays
 def test_getrow_getcol(A):
-    assert isinstance(A._getcol(0), scipy.sparse.sparray)
-    assert isinstance(A._getrow(0), scipy.sparse.sparray)
+    assert isinstance(A._getcol(0), scicore.sparse.sparray)
+    assert isinstance(A._getrow(0), scicore.sparse.sparray)
 
 
 # -- linalg --
@@ -200,7 +200,7 @@ def test_inv(B):
 
     C = spla.inv(B)
 
-    assert isinstance(C, scipy.sparse.sparray)
+    assert isinstance(C, scicore.sparse.sparray)
     npt.assert_allclose(C.todense(), np.linalg.inv(B.todense()))
 
 
@@ -210,11 +210,11 @@ def test_expm(B):
     if B.__class__.__name__[:3] != 'csc':
         return
 
-    Bmat = scipy.sparse.csc_matrix(B)
+    Bmat = scicore.sparse.csc_matrix(B)
 
     C = spla.expm(B)
 
-    assert isinstance(C, scipy.sparse.sparray)
+    assert isinstance(C, scicore.sparse.sparray)
     npt.assert_allclose(
         C.todense(),
         spla.expm(Bmat).todense()
@@ -264,9 +264,9 @@ def test_spsolve_triangular(fmt):
         [4, 3, 2, 1],
     ]
     if fmt == "csr":
-      X = scipy.sparse.csr_array(arr)
+      X = scicore.sparse.csr_array(arr)
     else:
-      X = scipy.sparse.csc_array(arr)
+      X = scicore.sparse.csc_array(arr)
     spla.spsolve_triangular(X, [1, 2, 3, 4])
 
 
@@ -338,7 +338,7 @@ def test_svds(X):
 
 
 def test_splu():
-    X = scipy.sparse.csc_array([
+    X = scicore.sparse.csc_array([
         [1, 0, 0, 0],
         [2, 1, 0, 0],
         [3, 2, 1, 0],
@@ -353,7 +353,7 @@ def test_splu():
 
 
 def test_spilu():
-    X = scipy.sparse.csc_array([
+    X = scicore.sparse.csc_array([
         [1, 0, 0, 0],
         [2, 1, 0, 0],
         [3, 2, 1, 0],
@@ -371,22 +371,22 @@ def test_spilu():
     "cls,indices_attrs",
     [
         (
-            scipy.sparse.csr_array,
+            scicore.sparse.csr_array,
             ["indices", "indptr"],
         ),
         (
-            scipy.sparse.csc_array,
+            scicore.sparse.csc_array,
             ["indices", "indptr"],
         ),
         (
-            scipy.sparse.coo_array,
+            scicore.sparse.coo_array,
             ["row", "col"],
         ),
     ]
 )
 @pytest.mark.parametrize("expected_dtype", [np.int64, np.int32])
 def test_index_dtype_compressed(cls, indices_attrs, expected_dtype):
-    input_array = scipy.sparse.coo_array(np.arange(9).reshape(3, 3))
+    input_array = scicore.sparse.coo_array(np.arange(9).reshape(3, 3))
     coo_tuple = (
         input_array.data,
         (
@@ -403,7 +403,7 @@ def test_index_dtype_compressed(cls, indices_attrs, expected_dtype):
     for attr in indices_attrs:
         assert getattr(result, attr).dtype == expected_dtype
 
-    if issubclass(cls, scipy.sparse._compressed._cs_matrix):
+    if issubclass(cls, scicore.sparse._compressed._cs_matrix):
         input_array_csr = input_array.tocsr()
         csr_tuple = (
             input_array_csr.data,
@@ -422,92 +422,92 @@ def test_index_dtype_compressed(cls, indices_attrs, expected_dtype):
 
 @pytest.mark.filterwarnings("ignore:.* is being repl:DeprecationWarning")
 def test_default_is_matrix_diags():
-    m = scipy.sparse.diags([0.0, 1.0, 2.0])
-    assert not isinstance(m, scipy.sparse.sparray)
+    m = scicore.sparse.diags([0.0, 1.0, 2.0])
+    assert not isinstance(m, scicore.sparse.sparray)
 
 
 @pytest.mark.filterwarnings("ignore:.* is being repl:DeprecationWarning")
 def test_default_is_matrix_eye():
-    m = scipy.sparse.eye(3)
-    assert not isinstance(m, scipy.sparse.sparray)
+    m = scicore.sparse.eye(3)
+    assert not isinstance(m, scicore.sparse.sparray)
 
 
 @pytest.mark.filterwarnings("ignore:.* is being repl:DeprecationWarning")
 def test_default_is_matrix_spdiags():
-    m = scipy.sparse.spdiags([1.0, 2.0, 3.0], 0, 3, 3)
-    assert not isinstance(m, scipy.sparse.sparray)
+    m = scicore.sparse.spdiags([1.0, 2.0, 3.0], 0, 3, 3)
+    assert not isinstance(m, scicore.sparse.sparray)
 
 
 @pytest.mark.filterwarnings("ignore:.* is being repl:DeprecationWarning")
 def test_default_is_matrix_identity():
-    m = scipy.sparse.identity(3)
-    assert not isinstance(m, scipy.sparse.sparray)
+    m = scicore.sparse.identity(3)
+    assert not isinstance(m, scicore.sparse.sparray)
 
 
 @pytest.mark.filterwarnings("ignore:.*switching.*sparse array int:DeprecationWarning")
 @pytest.mark.filterwarnings("ignore:.* is being repl:DeprecationWarning")
 def test_default_is_matrix_kron_dense():
-    m = scipy.sparse.kron(
+    m = scicore.sparse.kron(
         np.array([[1, 2], [3, 4]]), np.array([[4, 3], [2, 1]])
     )
-    assert not isinstance(m, scipy.sparse.sparray)
+    assert not isinstance(m, scicore.sparse.sparray)
 
 
 @pytest.mark.filterwarnings("ignore:.*switching.*sparse array int:DeprecationWarning")
 @pytest.mark.filterwarnings("ignore:.* is being repl:DeprecationWarning")
 def test_default_is_matrix_kron_sparse():
-    m = scipy.sparse.kron(
+    m = scicore.sparse.kron(
         np.array([[1, 2], [3, 4]]), np.array([[1, 0], [0, 0]])
     )
-    assert not isinstance(m, scipy.sparse.sparray)
+    assert not isinstance(m, scicore.sparse.sparray)
 
 
 @pytest.mark.filterwarnings("ignore:.*switching.*sparse array int:DeprecationWarning")
 @pytest.mark.filterwarnings("ignore:.* is being repl:DeprecationWarning")
 def test_default_is_matrix_kronsum():
-    m = scipy.sparse.kronsum(
+    m = scicore.sparse.kronsum(
         np.array([[1, 0], [0, 1]]), np.array([[0, 1], [1, 0]])
     )
-    assert not isinstance(m, scipy.sparse.sparray)
+    assert not isinstance(m, scicore.sparse.sparray)
 
 
 @pytest.mark.filterwarnings("ignore:.* is being repl:DeprecationWarning")
 def test_default_is_matrix_random():
-    m = scipy.sparse.random(3, 3)
-    assert not isinstance(m, scipy.sparse.sparray)
+    m = scicore.sparse.random(3, 3)
+    assert not isinstance(m, scicore.sparse.sparray)
 
 
 @pytest.mark.filterwarnings("ignore:.* is being repl:DeprecationWarning")
 def test_default_is_matrix_rand():
-    m = scipy.sparse.rand(3, 3)
-    assert not isinstance(m, scipy.sparse.sparray)
+    m = scicore.sparse.rand(3, 3)
+    assert not isinstance(m, scicore.sparse.sparray)
 
 
-@pytest.mark.parametrize("fn", (scipy.sparse.hstack, scipy.sparse.vstack))
+@pytest.mark.parametrize("fn", (scicore.sparse.hstack, scicore.sparse.vstack))
 @pytest.mark.filterwarnings("ignore:.*_matrix is being repl:DeprecationWarning")
 def test_default_is_matrix_stacks(fn):
     """Same idea as `test_default_construction_fn_matrices`, but for the
     stacking creation functions."""
-    A = scipy.sparse.coo_matrix(np.eye(2))
-    B = scipy.sparse.coo_matrix([[0, 1], [1, 0]])
+    A = scicore.sparse.coo_matrix(np.eye(2))
+    B = scicore.sparse.coo_matrix([[0, 1], [1, 0]])
     m = fn([A, B])
-    assert not isinstance(m, scipy.sparse.sparray)
+    assert not isinstance(m, scicore.sparse.sparray)
 
 
 @pytest.mark.filterwarnings("ignore:.*_matrix is being repl:DeprecationWarning")
 def test_blocks_default_construction_fn_matrices():
     """Same idea as `test_default_construction_fn_matrices`, but block functions"""
-    A = scipy.sparse.coo_matrix(np.eye(2))
-    B = scipy.sparse.coo_matrix([[2], [0]])
-    C = scipy.sparse.coo_matrix([[3]])
+    A = scicore.sparse.coo_matrix(np.eye(2))
+    B = scicore.sparse.coo_matrix([[2], [0]])
+    C = scicore.sparse.coo_matrix([[3]])
 
     # block diag
-    m = scipy.sparse.block_diag((A, B, C))
-    assert not isinstance(m, scipy.sparse.sparray)
+    m = scicore.sparse.block_diag((A, B, C))
+    assert not isinstance(m, scicore.sparse.sparray)
 
     # bmat
-    m = scipy.sparse.bmat([[A, None], [None, C]])
-    assert not isinstance(m, scipy.sparse.sparray)
+    m = scicore.sparse.bmat([[A, None], [None, C]])
+    assert not isinstance(m, scicore.sparse.sparray)
 
     # ndarray input
     A = np.eye(2)
@@ -515,17 +515,17 @@ def test_blocks_default_construction_fn_matrices():
     C = [[3]]
 
     # block diag
-    m = scipy.sparse.block_diag((A, B, C))
-    assert not isinstance(m, scipy.sparse.sparray)
+    m = scicore.sparse.block_diag((A, B, C))
+    assert not isinstance(m, scicore.sparse.sparray)
 
     # bmat
-    m = scipy.sparse.bmat([[A, None], [None, C]])
-    assert not isinstance(m, scipy.sparse.sparray)
+    m = scicore.sparse.bmat([[A, None], [None, C]])
+    assert not isinstance(m, scicore.sparse.sparray)
 
 
 def test_format_property():
     for fmt in sparray_types:
-        arr_cls = getattr(scipy.sparse, f"{fmt}_array")
+        arr_cls = getattr(scicore.sparse, f"{fmt}_array")
         M = arr_cls([[1, 2]])
         assert M.format == fmt
         assert M._format == fmt
@@ -535,55 +535,55 @@ def test_format_property():
 
 @pytest.mark.filterwarnings("ignore:.* is being repl:DeprecationWarning")
 def test_issparse():
-    m = scipy.sparse.eye(3)
-    a = scipy.sparse.csr_array(m)
-    assert not isinstance(m, scipy.sparse.sparray)
-    assert isinstance(a, scipy.sparse.sparray)
+    m = scicore.sparse.eye(3)
+    a = scicore.sparse.csr_array(m)
+    assert not isinstance(m, scicore.sparse.sparray)
+    assert isinstance(a, scicore.sparse.sparray)
 
     # Both sparse arrays and sparse matrices should be sparse
-    assert scipy.sparse.issparse(a)
-    assert scipy.sparse.issparse(m)
+    assert scicore.sparse.issparse(a)
+    assert scicore.sparse.issparse(m)
 
     # ndarray and array_likes are not sparse
-    assert not scipy.sparse.issparse(a.todense())
-    assert not scipy.sparse.issparse(m.todense())
+    assert not scicore.sparse.issparse(a.todense())
+    assert not scicore.sparse.issparse(m.todense())
 
 
 @pytest.mark.filterwarnings("ignore:.* is being repl:DeprecationWarning")
 def test_isspmatrix():
-    m = scipy.sparse.eye(3)
-    a = scipy.sparse.csr_array(m)
-    assert not isinstance(m, scipy.sparse.sparray)
-    assert isinstance(a, scipy.sparse.sparray)
+    m = scicore.sparse.eye(3)
+    a = scicore.sparse.csr_array(m)
+    assert not isinstance(m, scicore.sparse.sparray)
+    assert isinstance(a, scicore.sparse.sparray)
 
     # Should only be true for sparse matrices, not sparse arrays
-    assert not scipy.sparse.isspmatrix(a)
-    assert scipy.sparse.isspmatrix(m)
+    assert not scicore.sparse.isspmatrix(a)
+    assert scicore.sparse.isspmatrix(m)
 
     # ndarray and array_likes are not sparse
-    assert not scipy.sparse.isspmatrix(a.todense())
-    assert not scipy.sparse.isspmatrix(m.todense())
+    assert not scicore.sparse.isspmatrix(a.todense())
+    assert not scicore.sparse.isspmatrix(m.todense())
 
 
 @pytest.mark.parametrize(
     ("fmt", "fn"),
     (
-        ("bsr", scipy.sparse.isspmatrix_bsr),
-        ("coo", scipy.sparse.isspmatrix_coo),
-        ("csc", scipy.sparse.isspmatrix_csc),
-        ("csr", scipy.sparse.isspmatrix_csr),
-        ("dia", scipy.sparse.isspmatrix_dia),
-        ("dok", scipy.sparse.isspmatrix_dok),
-        ("lil", scipy.sparse.isspmatrix_lil),
+        ("bsr", scicore.sparse.isspmatrix_bsr),
+        ("coo", scicore.sparse.isspmatrix_coo),
+        ("csc", scicore.sparse.isspmatrix_csc),
+        ("csr", scicore.sparse.isspmatrix_csr),
+        ("dia", scicore.sparse.isspmatrix_dia),
+        ("dok", scicore.sparse.isspmatrix_dok),
+        ("lil", scicore.sparse.isspmatrix_lil),
     ),
 )
 @pytest.mark.filterwarnings("ignore:.* is being repl:DeprecationWarning")
 @pytest.mark.filterwarnings("ignore:.*spmatrix:DeprecationWarning")
 def test_isspmatrix_format(fmt, fn):
-    m = scipy.sparse.eye(3, format=fmt)
-    a = scipy.sparse.csr_array(m).asformat(fmt)
-    assert not isinstance(m, scipy.sparse.sparray)
-    assert isinstance(a, scipy.sparse.sparray)
+    m = scicore.sparse.eye(3, format=fmt)
+    a = scicore.sparse.csr_array(m).asformat(fmt)
+    assert not isinstance(m, scicore.sparse.sparray)
+    assert isinstance(a, scicore.sparse.sparray)
 
     # Should only be true for sparse matrices, not sparse arrays
     assert not fn(a)

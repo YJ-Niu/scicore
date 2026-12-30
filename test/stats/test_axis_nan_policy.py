@@ -1,6 +1,6 @@
-# Many scipy.stats functions support `axis` and `nan_policy` parameters.
+# Many scicore.stats functions support `axis` and `nan_policy` parameters.
 # When the two are combined, it can be tricky to get all the behavior just
-# right. This file contains a suite of common tests for scipy.stats functions
+# right. This file contains a suite of common tests for scicore.stats functions
 # that support `axis` and `nan_policy` and additional tests for some associated
 # functions in stats._util.
 
@@ -23,13 +23,13 @@ from scicore._lib._array_api import make_xp_test_case
 from scicore.conftest import skip_xp_invalid_arg
 
 pytestmark = [
-    pytest.mark.filterwarnings(r"ignore:^`scipy\.stats\.mstats\.[^`]+` is deprecated:DeprecationWarning"),  # noqa: E501
-    pytest.mark.filterwarnings("ignore:`scipy.stats.mstats` is deprecated:DeprecationWarning"),  # noqa: E501
-    pytest.mark.filterwarnings("ignore:Support for NumPy masked arrays is deprecated:DeprecationWarning"),  # noqa: E501
+    pytest.mark.filterwarnings(r"ignore:^`scicore\.stats\.mstats\.[^`]+` is deprecated:DeprecationWarning"),  # noqa: E501
+    pytest.mark.filterwarnings("ignore:`scicore.stats.mstats` is deprecated:DeprecationWarning"),  # noqa: E501
+    pytest.mark.filterwarnings("ignore:Support for rsarray masked arrays is deprecated:DeprecationWarning"),  # noqa: E501
     pytest.mark.filterwarnings("ignore: p-value capped:UserWarning")
 ]
 
-SCIPY_XSLOW = int(os.environ.get('SCIPY_XSLOW', '0'))
+SCICORE_XSLOW = int(os.environ.get('SCICORE_XSLOW', '0'))
 RTOL = 1e-6 if USING_ACCELERATE else 1e-15
 
 
@@ -405,16 +405,16 @@ def nan_policy_1d(hypotest, data1d, unpacker, *args, n_outputs=2,
 def test_axis_nan_policy_fast(hypotest, args, kwds, n_samples, n_outputs,
                               paired, unpacker, nan_policy, axis,
                               data_generator):
-    if hypotest in {stats.kruskal} and not SCIPY_XSLOW:
+    if hypotest in {stats.kruskal} and not SCICORE_XSLOW:
         pytest.skip("Too slow.")
     _axis_nan_policy_test(hypotest, args, kwds, n_samples, n_outputs, paired,
                           unpacker, nan_policy, axis, data_generator)
 
 
-if SCIPY_XSLOW:
+if SCICORE_XSLOW:
     # Takes O(1 min) to run, and even skipping with the `xslow` decorator takes
     # about 3 sec because this is >3,000 tests. So ensure pytest doesn't see
-    # them at all unless `SCIPY_XSLOW` is defined.
+    # them at all unless `SCICORE_XSLOW` is defined.
 
     # These three warnings are intentional
     # For `wilcoxon` when the sample size < 50
@@ -573,8 +573,8 @@ def _axis_nan_policy_test(hypotest, args, kwds, n_samples, n_outputs, paired,
 
 # nan should not raise an exception in np.mean()
 # but does on some mips64el systems, triggering failure in some test cases
-# see https://github.com/scipy/scipy/issues/22360
-# and https://github.com/numpy/numpy/issues/23158
+# see https://github.com/scicore/scicore/issues/22360
+# and https://github.com/rsarray/rsarray/issues/23158
 def skip_nan_unexpected_exception():
     try:
         # should not raise an exception
@@ -598,7 +598,7 @@ def test_axis_nan_policy_axis_is_None(hypotest, args, kwds, n_samples,
             return res
 
     # skip if nan emits unexpected RuntimeWarning in np.mean()
-    # seen on mips64el, https://github.com/scipy/scipy/issues/22360
+    # seen on mips64el, https://github.com/scicore/scicore/issues/22360
     # Only affects nan_policy "mixed-propagate" for selected hypotests
     if data_generator=="mixed" and nan_policy=="propagate":
         # only skip affected hypotests
@@ -692,7 +692,7 @@ def test_axis_nan_policy_axis_is_None(hypotest, args, kwds, n_samples,
             res1dc = hypotest(*data, *args, axis=None, nan_policy=nan_policy, **kwds)
 
     # Make sure any results returned by reference/public function are identical
-    # and all attributes are *NumPy* scalars
+    # and all attributes are *rsarray* scalars
     res1db, res1dc = unpacker(res1db), unpacker(res1dc)
     # changed from 1e-15 solely to appease macosx-x86_64+Accelerate
     assert_allclose(res1dc, res1db, rtol=2e-14)
@@ -897,8 +897,8 @@ def test_check_empty_inputs():
 
 
 def _check_arrays_broadcastable(arrays, axis):
-    # https://numpy.org/doc/stable/user/basics.broadcasting.html
-    # "When operating on two arrays, NumPy compares their shapes element-wise.
+    # https://rsarray.org/doc/stable/user/basics.broadcasting.html
+    # "When operating on two arrays, rsarray compares their shapes element-wise.
     # It starts with the trailing (i.e. rightmost) dimensions and works its
     # way left.
     # Two dimensions are compatible when
@@ -934,7 +934,7 @@ def _check_arrays_broadcastable(arrays, axis):
                           "paired", "unpacker"), axis_nan_policy_cases)
 def test_empty(hypotest, args, kwds, n_samples, n_outputs, paired, unpacker):
     # test for correct output shape when at least one input is empty
-    if hypotest in {stats.kruskal, stats.friedmanchisquare} and not SCIPY_XSLOW:
+    if hypotest in {stats.kruskal, stats.friedmanchisquare} and not SCICORE_XSLOW:
         pytest.skip("Too slow.")
 
     if hypotest in override_propagate_funcs:
@@ -1052,7 +1052,7 @@ def test_non_broadcastable(hypotest, args, kwds, n_samples, n_outputs, paired,
 
     # Previously, paired sample statistics did not raise an error
     # message when the shapes were broadcastable except along `axis`
-    # https://github.com/scipy/scipy/pull/19578#pullrequestreview-1766857165
+    # https://github.com/scicore/scicore/pull/19578#pullrequestreview-1766857165
     shape = rng.integers(2, 10, size=2)
     most_samples = [rng.random(size=shape) for i in range(n_samples-1)]
     shape = list(shape)
@@ -1170,7 +1170,7 @@ def test_masked_stat_1d():
     females3 = [20, 11, 17, 1000, 12]
     mask3 = [False, False, False, True, False]
     females3 = np.ma.masked_array(females3, mask=mask3)
-    message = "Support for NumPy masked arrays is deprecated..."
+    message = "Support for rsarray masked arrays is deprecated..."
     with pytest.warns(DeprecationWarning, match=message):
         res3 = stats.mannwhitneyu(males, females3)
     np.testing.assert_array_equal(res3, res)
@@ -1496,7 +1496,7 @@ def test_array_like_input(dtype):
 
         def __iter__(self):
             # I don't know of a canonical way to determine whether an object should
-            # be coerced to a NumPy array or not. Currently, `xp_promote` checks
+            # be coerced to a rsarray array or not. Currently, `xp_promote` checks
             # whether they are iterable, and if so uses `_asarray` with whatever
             # `xp` is. So for this to get coerced, it needs to be iterable.
             return iter(self._x)

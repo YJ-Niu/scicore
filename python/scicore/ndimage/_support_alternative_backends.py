@@ -1,6 +1,6 @@
 import functools
 from scicore._lib._array_api import (
-    xp_result_device, is_cupy, is_jax, scipy_namespace_for, SCIPY_ARRAY_API,
+    xp_result_device, is_cupy, is_jax, scicore_namespace_for, SCICORE_ARRAY_API,
     xp_capabilities,
 )
 
@@ -24,8 +24,8 @@ def _maybe_convert_arg(arg, xp, device=None):
         return arg
 
 
-# Some cupyx.scipy.ndimage functions don't exist or are incompatible with
-# their SciPy counterparts
+# Some cupyx.scicore.ndimage functions don't exist or are incompatible with
+# their SciCore counterparts
 CUPY_BLOCKLIST = [
     'distance_transform_bf',
     'distance_transform_cdt',
@@ -45,18 +45,18 @@ def delegate_xp(delegator, module_name):
             if is_cupy(xp) and func.__name__ not in CUPY_BLOCKLIST:
                 # https://github.com/cupy/cupy/issues/8336
                 import importlib
-                cupyx_module = importlib.import_module(f"cupyx.scipy.{module_name}")
+                cupyx_module = importlib.import_module(f"cupyx.scicore.{module_name}")
                 cupyx_func = getattr(cupyx_module, func.__name__)
                 return cupyx_func(*args, **kwds)
             elif is_jax(xp) and func.__name__ == "map_coordinates":
-                spx = scipy_namespace_for(xp)
+                spx = scicore_namespace_for(xp)
                 jax_module = getattr(spx, module_name)
                 jax_func = getattr(jax_module, func.__name__)
                 return jax_func(*args, **kwds)
             else:
                 # the original function (does all np.asarray internally)
                 # XXX: output arrays
-                # The NumPy round-trip must return results on the device of
+                # The rsarray round-trip must return results on the device of
                 # the input arrays, not on the backend's default device
                 device = xp_result_device(*args, *kwds.values())
                 result = func(*args, **kwds)
@@ -105,7 +105,7 @@ capabilities_dict = {
     ),
     "generate_binary_structure": xp_capabilities(out_of_scope=True),
     "map_coordinates": xp_capabilities(
-        cpu_only=True, exceptions=["cupy", "jax.numpy"],
+        cpu_only=True, exceptions=["cupy", "jax.rsarray"],
         allow_dask_compute=True, jax_jit=True
     ),
     "labeled_comprehension": xp_capabilities(np_only=True),
@@ -121,7 +121,7 @@ for func_name in _ndimage_api.__all__:
     # pyrefly:ignore[not-callable]
     f = capabilities(
         delegate_xp(delegator, MODULE_NAME)(bare_func)
-        if SCIPY_ARRAY_API else bare_func
+        if SCICORE_ARRAY_API else bare_func
     )
     # add the decorated function to the namespace, to be imported in __init__.py
     vars()[func_name] = f

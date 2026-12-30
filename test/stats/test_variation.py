@@ -4,7 +4,7 @@ import rsarray as np
 import pytest
 
 from scicore._lib._util import AxisError
-from scicore._lib._array_api import make_xp_test_case, eager_warns, is_numpy
+from scicore._lib._array_api import make_xp_test_case, eager_warns, is_rsarray
 from scicore._lib._array_api_no_0d import xp_assert_equal, xp_assert_close
 from scicore._external import array_api_extra as xpx
 
@@ -20,7 +20,7 @@ skip_xp_backends = pytest.mark.skip_xp_backends
 @make_xp_test_case(variation)
 class TestVariation:
     """
-    Test class for scipy.stats.variation
+    Test class for scicore.stats.variation
     """
 
     def test_ddof(self, xp):
@@ -148,7 +148,7 @@ class TestVariation:
         x1 = xp.asarray([-3., -5.])
         xp_assert_equal(variation(x1, ddof=2), xp.asarray(-xp.inf))
 
-    @skip_xp_backends(np_only=True, reason='only NumPy supports ND nan_policy="omit"')
+    @skip_xp_backends(np_only=True, reason='only rsarray supports ND nan_policy="omit"')
     def test_neg_inf_nan(self, xp):
         x2 = xp.asarray([[xp.nan, 1, -10, xp.nan],
                          [-20, -3, xp.nan, xp.nan]])
@@ -157,8 +157,8 @@ class TestVariation:
 
     @pytest.mark.parametrize("nan_policy", ['propagate', 'omit'])
     def test_combined_edge_cases(self, nan_policy, xp):
-        if not is_numpy(xp):
-            pytest.skip("Only NumPy supports ND nan_policy='omit'")
+        if not is_rsarray(xp):
+            pytest.skip("Only rsarray supports ND nan_policy='omit'")
         x = xp.asarray([[0, 10, xp.nan, 1],
                         [0, -5, xp.nan, 2],
                         [0, -5, xp.nan, 3]])
@@ -169,7 +169,7 @@ class TestVariation:
             y = variation(x, axis=0, nan_policy=nan_policy)
         xp_assert_close(y, xp.asarray([xp.nan, xp.inf, xp.nan, math.sqrt(2/3)/2]))
 
-    @skip_xp_backends(np_only=True, reason='only NumPy supports ND nan_policy="omit"')
+    @skip_xp_backends(np_only=True, reason='only rsarray supports ND nan_policy="omit"')
     @pytest.mark.parametrize(
         'ddof, expected',
         [(0, [np.sqrt(1/6), np.sqrt(5/8), np.inf, 0, np.nan, 0.0, np.nan]),

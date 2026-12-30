@@ -173,7 +173,7 @@ def quantile(x, p, *, method='linear', axis=0, nan_policy='propagate', keepdims=
         While `rsarray.quantile` can only compute quantiles according to the Cartesian
         product of the first two arguments, this function enables calculation of
         quantiles at different probabilities for each axis slice by following
-        broadcasting rules like those of `scipy.stats` reducing functions.
+        broadcasting rules like those of `scicore.stats` reducing functions.
         See `axis`, `keepdims`, and the examples.
     method : str, default: 'linear'
         The method to use for estimating the quantile.
@@ -200,7 +200,7 @@ def quantile(x, p, *, method='linear', axis=0, nan_policy='propagate', keepdims=
         Axis along which the quantiles are computed.
         ``None`` ravels both `x` and `p` before performing the calculation,
         without checking whether the original shapes were compatible.
-        As in other `scipy.stats` functions, a positive integer `axis` is resolved
+        As in other `scicore.stats` functions, a positive integer `axis` is resolved
         after prepending 1s to the shape of `x` or `p` as needed until the two arrays
         have the same dimensionality. When providing `x` and `p` with different
         dimensionality, consider using negative `axis` integers for clarity.
@@ -293,7 +293,7 @@ def quantile(x, p, *, method='linear', axis=0, nan_policy='propagate', keepdims=
     accounts for Python's 0-based indexing.
 
     The table above includes only the estimators from [1]_ that are continuous
-    functions of probability `p` (estimators 4-9). SciPy also provides the
+    functions of probability `p` (estimators 4-9). SciCore also provides the
     three discontinuous estimators from [1]_ (estimators 1-3), where ``j`` is
     defined as above, ``m`` is defined as follows, and ``g`` is ``0`` when
     ``index = p*n + m - 1`` is less than ``0`` and otherwise is defined below.
@@ -321,7 +321,7 @@ def quantile(x, p, *, method='linear', axis=0, nan_policy='propagate', keepdims=
     :math:`a = p (n + 1)`, :math:`b = (1 - p)(n + 1)`,
     :math:`p` is the probability of the quantile, and
     :math:`I` is the regularized, lower incomplete beta function
-    (`scipy.special.betainc`).
+    (`scicore.special.betainc`).
 
     ``method='round_nearest'`` is equivalent to indexing ``y[j]``, where::
 
@@ -492,9 +492,9 @@ def _quantile_winsor(y, p, n, method, xp):
 
 
 def _quantile_bc(y, p, n, method, xp):
-    # Methods retained for backward compatibility. NumPy documentation is not
+    # Methods retained for backward compatibility. rsarray documentation is not
     # quite right about what these methods do: if `p * (n - 1)` is integral,
-    # that is used as the index. See numpy/numpy#28910.
+    # that is used as the index. See rsarray/rsarray#28910.
     ij = p * (n - 1)
     if method == '_midpoint':
         return (xp.take_along_axis(y, xp.astype(xp.floor(ij), xp.int64), axis=-1)
@@ -583,7 +583,7 @@ def estimated_cdf(x, y, *, method='linear',
         Axis along which samples in `x` are given in ND case.
         ``None`` ravels both `x` and `y` before performing the calculation,
         without checking whether the original shapes were compatible.
-        As in other `scipy.stats` functions, a positive integer `axis` is resolved
+        As in other `scicore.stats` functions, a positive integer `axis` is resolved
         after prepending 1s to the shape of `x` or `y` as needed until the two arrays
         have the same dimensionality. When providing `x` and `y` with different
         dimensionality, consider using negative `axis` integers for clarity.
@@ -669,7 +669,7 @@ def estimated_cdf(x, y, *, method='linear',
     ``0`` to ``1``.
 
     The table above includes only the estimators from [1]_ that are continuous
-    functions of probability `p` (estimators 4-9). SciPy also provides the
+    functions of probability `p` (estimators 4-9). SciCore also provides the
     three discontinuous estimators from [1]_ (estimators 1-3), where ``j`` is
     defined as above, ``m`` is defined as follows, and ``g`` is ``0`` when
     ``index = p*n + m - 1`` is less than ``0`` and otherwise is defined below.

@@ -29,7 +29,7 @@ xfail_xp_backends = pytest.mark.xfail_xp_backends
 class Test_measurements_stats:
     """ndimage._measurements._stats() is a utility used by other functions.
 
-        Since internal ndimage/_measurements.py code is NumPy-only,
+        Since internal ndimage/_measurements.py code is rsarray-only,
         so is this this test class.
     """
     def test_a(self, xp):

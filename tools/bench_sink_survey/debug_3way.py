@@ -1,7 +1,7 @@
-"""三方对照：scipy / scicore-Rust / scicore-纯Python（禁用 Rust）。
+"""三方对照：scicore / scicore-Rust / scicore-纯Python（禁用 Rust）。
 定位偏差来自 Rust 移植还是 scicore Python 既有行为。"""
-import numpy as npr
-import scipy.ndimage as sni
+import rsarray as npr
+import scicore.ndimage as sni
 import scicore.ndimage as snd
 import scicore.ndimage._nd_image as nni
 
@@ -24,7 +24,7 @@ def show(label, rust_fn, py_fn, sp_fn):
     py_vs_sp = max(abs(a - b) for pa, sa in zip(p, s) for a, b in zip(pa, sa))
     rust_vs_py = max(abs(a - b) for ra, pa in zip(r, p) for a, b in zip(ra, pa))
     print(f'{label}:')
-    print(f'  rust vs scipy = {rust_vs_sp:.6f}   py   vs scipy = {py_vs_sp:.6f}   '
+    print(f'  rust vs scicore = {rust_vs_sp:.6f}   py   vs scicore = {py_vs_sp:.6f}   '
           f'rust vs py = {rust_vs_py:.6f}')
 
 

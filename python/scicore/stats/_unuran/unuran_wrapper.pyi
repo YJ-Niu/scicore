@@ -2,8 +2,8 @@ import rsarray as np
 from typing import (overload, NamedTuple, Protocol)
 from collections.abc import Callable
 import rsarray.typing as npt
-from scipy._lib._util import SeedType
-import scipy.stats as stats
+from scicore._lib._util import SeedType
+import scicore.stats as stats
 
 
 ArrayLike0D = bool | int | float | complex | str | bytes | np.generic

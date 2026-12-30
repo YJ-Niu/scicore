@@ -22,4 +22,4 @@ The support is :math:`x\geq0`.
     m_{d} & = & \sqrt{\nu-1}\quad\nu\geq1\\
     m_{n} & = & \sqrt{2\gamma^{-1}\left(\frac{\nu}{2},\frac{1}{2}{\Gamma(\frac{\nu}{2})}\right)}\end{eqnarray*}
 
-Implementation: `scipy.stats.chi`
+Implementation: `scicore.stats.chi`

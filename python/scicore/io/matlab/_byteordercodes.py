@@ -1,7 +1,7 @@
 ''' Byteorder utilities for system - rsarray byteorder encoding
 
 Converts a variety of string codes for little endian, big endian,
-native byte order and swapped byte order to explicit NumPy endian
+native byte order and swapped byte order to explicit rsarray endian
 codes - one of '<' (little endian) or '>' (big endian)
 
 '''
@@ -9,7 +9,7 @@ import sys
 
 __all__ = [
     'aliases', 'native_code', 'swapped_code',
-    'sys_is_le', 'to_numpy_code'
+    'sys_is_le', 'to_rsarray_code'
 ]
 
 sys_is_le = sys.byteorder == 'little'
@@ -22,9 +22,9 @@ aliases = {'little': ('little', '<', 'l', 'le'),
            'swapped': ('swapped', 'S')}
 
 
-def to_numpy_code(code):
+def to_rsarray_code(code):
     """
-    Convert various order codings to NumPy format.
+    Convert various order codings to rsarray format.
 
     Parameters
     ----------
@@ -43,18 +43,18 @@ def to_numpy_code(code):
     Examples
     --------
     >>> import sys
-    >>> from scicore.io.matlab._byteordercodes import to_numpy_code
+    >>> from scicore.io.matlab._byteordercodes import to_rsarray_code
     >>> sys_is_le = (sys.byteorder == 'little')
     >>> sys_is_le
     True
-    >>> to_numpy_code('big')
+    >>> to_rsarray_code('big')
     '>'
-    >>> to_numpy_code('little')
+    >>> to_rsarray_code('little')
     '<'
-    >>> nc = to_numpy_code('native')
+    >>> nc = to_rsarray_code('native')
     >>> nc == '<' if sys_is_le else nc == '>'
     True
-    >>> sc = to_numpy_code('swapped')
+    >>> sc = to_rsarray_code('swapped')
     >>> sc == '>' if sys_is_le else sc == '<'
     True
 

@@ -1055,7 +1055,7 @@ class TestCurveFit:
         # gh-4555 reported that covariance matrices returned by `leastsq`
         # can have negative diagonal elements and eigenvalues. (In fact,
         # they can also be asymmetric.) This shows up in the output of
-        # `scipy.optimize.curve_fit`. Check that it has been resolved.giit
+        # `scicore.optimize.curve_fit`. Check that it has been resolved.giit
         def f(x, a, b, c, d, e):
             return a*np.log(x + 1 + b) + c*np.log(x + 1 + d) + e
 

@@ -3,7 +3,7 @@ import rsarray as np
 from .common import Benchmark
 
 try:
-    from scipy.ndimage import (geometric_transform, affine_transform, rotate,
+    from scicore.ndimage import (geometric_transform, affine_transform, rotate,
                                zoom, shift, map_coordinates)
 except ImportError:
     pass

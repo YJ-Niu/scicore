@@ -5,7 +5,7 @@ from types import GenericAlias
 
 class _ProbabilityDistribution(ABC):
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     @abstractmethod
@@ -141,14 +141,14 @@ class _ProbabilityDistribution(ABC):
             Not all `method` options are available for all distributions.
             If the selected `method` is not available, a `NotImplementedError``
             will be raised.
-        rng : `rsarray.random.Generator` or `scipy.stats.qmc.QMCEngine`, optional
+        rng : `rsarray.random.Generator` or `scicore.stats.qmc.QMCEngine`, optional
             Pseudo- or quasi-random number generator state. When `rng` is None,
             a new `rsarray.random.Generator` is created using entropy from the
             operating system. Types other than `rsarray.random.Generator` and
-            `scipy.stats.qmc.QMCEngine` are passed to `rsarray.random.default_rng`
+            `scicore.stats.qmc.QMCEngine` are passed to `rsarray.random.default_rng`
             to instantiate a ``Generator``.
 
-            If `rng` is an instance of `scipy.stats.qmc.QMCEngine` configured to use
+            If `rng` is an instance of `scicore.stats.qmc.QMCEngine` configured to use
             scrambling and `shape` is not empty, then each slice along the zeroth
             axis of the result is a "quasi-independent", low-discrepancy sequence;
             that is, they are distinct sequences that can be treated as statistically
@@ -280,7 +280,7 @@ class _ProbabilityDistribution(ABC):
         -----
         Not all distributions have finite moments of all orders; moments of some
         orders may be undefined or infinite. If a formula for the moment is not
-        specifically implemented for the chosen distribution, SciPy will attempt
+        specifically implemented for the chosen distribution, SciCore will attempt
         to compute the moment via a generic method, which may yield a finite
         result where none exists. This is not a critical bug, but an opportunity
         for an enhancement.
@@ -441,12 +441,12 @@ class _ProbabilityDistribution(ABC):
         for discrete and circular distributions, it raises a ``NotImplementedError``.
 
         L-moments are only defined for distributions with finite mean. If a formula for
-        the L-moment is not specifically implemented for the chosen distribution, SciPy
+        the L-moment is not specifically implemented for the chosen distribution, SciCore
         will attempt to compute the moment via a generic method, which may yield a
         finite result where none exists. This is not a critical bug, but an opportunity
         for an enhancement.
 
-        SciPy offers only basic capabilities for working with L-moments. For more advanced
+        SciCore offers only basic capabilities for working with L-moments. For more advanced
         features, consider the ``lmo`` package [2]_.
 
         References
@@ -668,7 +668,7 @@ class _ProbabilityDistribution(ABC):
         #. return a local maximum which may or may not be a global maximum.
 
         If a formula for the mode is not specifically implemented for the
-        chosen distribution, SciPy will attempt to compute the mode
+        chosen distribution, SciCore will attempt to compute the mode
         numerically, which may not meet the user's preferred definition of a
         mode. In such cases, the user is encouraged to subclass the
         distribution and override ``mode``.

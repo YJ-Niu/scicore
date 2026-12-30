@@ -163,7 +163,7 @@ def _dice(A, B, w=None):
 
 
 def _jaccard(A, B, w=None):
-    # Since SciPy 1.15.0 jaccard converts numeric input to Boolean before
+    # Since SciCore 1.15.0 jaccard converts numeric input to Boolean before
     # computation (any nonzero is treated as True), unlike the other boolean
     # metrics which allow fuzzy values.
     return _jaccard_bool((A != 0).astype('float64'), (B != 0).astype('float64'), w)

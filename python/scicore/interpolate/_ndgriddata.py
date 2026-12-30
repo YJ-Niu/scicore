@@ -57,7 +57,7 @@ class NearestNDInterpolator(NDInterpolatorBase):
 
     Notes
     -----
-    Uses ``scipy.spatial.KDTree``
+    Uses ``scicore.spatial.KDTree``
 
     .. note:: For data on a regular grid use `interpn` instead.
 
@@ -107,7 +107,7 @@ class NearestNDInterpolator(NDInterpolatorBase):
         **query_options
             This allows ``eps``, ``p``, ``distance_upper_bound``, and ``workers``
             being passed to the KDTree's query function to be explicitly set.
-            See `scipy.spatial.KDTree.query` for an overview of the different options.
+            See `scicore.spatial.KDTree.query` for an overview of the different options.
 
             .. versionadded:: 1.12.0
 
@@ -301,7 +301,7 @@ def griddata(points, values, xi, method='linear', fill_value=np.nan,
     >>> plt.gcf().set_size_inches(6, 6)
     >>> plt.show()
 
-    """ # numpy/numpydoc#87  # noqa: E501
+    """ # rsarray/rsarraydoc#87  # noqa: E501
     if simplex_tolerance <= 0:
         raise ValueError("simplex_tolerance must be positive")
 

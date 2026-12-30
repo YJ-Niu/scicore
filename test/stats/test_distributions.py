@@ -57,12 +57,12 @@ def _assert_hasattr(a, b, msg=None):
 
 
 def test_api_regression():
-    # https://github.com/scipy/scipy/issues/3802
-    _assert_hasattr(scipy.stats.distributions, 'f_gen')
+    # https://github.com/scicore/scicore/issues/3802
+    _assert_hasattr(scicore.stats.distributions, 'f_gen')
 
 
 def test_distributions_submodule():
-    actual = set(scipy.stats.distributions.__all__)
+    actual = set(scicore.stats.distributions.__all__)
     continuous = [dist[0] for dist in distcont]    # continuous dist names
     discrete = [dist[0] for dist in distdiscrete]  # discrete dist names
     other = ['rv_discrete', 'rv_continuous', 'rv_histogram',
@@ -70,7 +70,7 @@ def test_distributions_submodule():
     expected = continuous + discrete + other
 
     # need to remove, e.g.,
-    # <scipy.stats._continuous_distns.trapezoid_gen at 0x1df83bbc688>
+    # <scicore.stats._continuous_distns.trapezoid_gen at 0x1df83bbc688>
     expected = set(filter(lambda s: not str(s).startswith('<'), expected))
 
     assert actual == expected
@@ -275,10 +275,10 @@ class TestVonMises:
         # are computed.
 
         # Test that no exception is raised when the lower bound is violated.
-        scipy.stats.vonmises.fit([0, 3.7e-08], floc=0)
+        scicore.stats.vonmises.fit([0, 3.7e-08], floc=0)
 
         # Test that no exception is raised when the upper bound is violated.
-        scipy.stats.vonmises.fit([np.pi/2*(1-4.86e-9)], floc=0)
+        scicore.stats.vonmises.fit([np.pi/2*(1-4.86e-9)], floc=0)
 
 
 def _assert_less_or_close_loglike(dist, data, func=None, maybe_identical=False,
@@ -886,7 +886,7 @@ class TestNBinom:
         assert_allclose(np.exp(stats.nbinom.logpmf(700, 721, 0.52)),
                         stats.nbinom.pmf(700, 721, 0.52))
         # logpmf(0,1,1) shouldn't return nan (regression test for gh-4029)
-        val = scipy.stats.nbinom.logpmf(0, 1, 1)
+        val = scicore.stats.nbinom.logpmf(0, 1, 1)
         assert_equal(val, 0)
 
     def test_logcdf_gh16159(self):
@@ -3153,7 +3153,7 @@ class TestKSTwo:
             # (E.g. Exact values given by Eqn 1 in Simard / L'Ecuyer)
             x = np.array([0, 0.5/n, 1/n, 0.5, 1-1.0/n, 1])
             v1 = (1.0/n)**n
-            lg = scipy.special.gammaln(n+1)
+            lg = scicore.special.gammaln(n+1)
             elg = (np.exp(lg) if v1 != 0 else 0)
             expected = np.array([0, 0, v1 * elg,
                                  1 - 2*stats.ksone.sf(0.5, n),
@@ -3168,7 +3168,7 @@ class TestKSTwo:
             # Same x values as in test_cdf, and use sf = 1 - cdf
             x = np.array([0, 0.5/n, 1/n, 0.5, 1-1.0/n, 1])
             v1 = (1.0/n)**n
-            lg = scipy.special.gammaln(n+1)
+            lg = scicore.special.gammaln(n+1)
             elg = (np.exp(lg) if v1 != 0 else 0)
             expected = np.array([1.0, 1.0,
                                  1 - v1 * elg,
@@ -5210,7 +5210,7 @@ class TestBetaPrime:
 
     def test_cdf(self):
         # regression test for gh-4030: Implementation of
-        # scipy.stats.betaprime.cdf()
+        # scicore.stats.betaprime.cdf()
         x = stats.betaprime.cdf(0, 0.2, 0.3)
         assert_equal(x, 0.0)
 
@@ -5711,7 +5711,7 @@ class TestLevyStable:
 
             stablec.exe <<
             1 # pdf
-            1 # Nolan S equivalent to S0 in scipy
+            1 # Nolan S equivalent to S0 in scicore
             .25,2,.25 # alpha
             -1,-1,0 # beta
             -10,10,1 # x
@@ -5755,7 +5755,7 @@ class TestLevyStable:
 
             stablec.exe <<
             2 # cdf
-            1 # Nolan S equivalent to S0 in scipy
+            1 # Nolan S equivalent to S0 in scicore
             .25,2,.25 # alpha
             -1,-1,0 # beta
             -10,10,1 # x
@@ -6424,7 +6424,7 @@ class TestLevyStable:
         #         alpha = alphas(ii);
         #         beta = betas(ii);
         #         pd = makedist('Stable','alpha',alpha,'beta',beta,'gam',1,'delta',0);
-        #         % we need to adjust x. It is the same as x = 0 In scipy.
+        #         % we need to adjust x. It is the same as x = 0 In scicore.
         #         x = x0 - beta * tan(pi * alpha / 2);
         #         disp(pd.pdf(x))
         #     end
@@ -7304,7 +7304,7 @@ class TestNct:
 
     def test_nct_stats_large_df_values(self):
         # previously gamma function was used which lost precision at df=345
-        # cf. https://github.com/scipy/scipy/issues/12919 for details
+        # cf. https://github.com/scicore/scicore/issues/12919 for details
         nct_mean_df_1000 = stats.nct.mean(1000, 2)
         nct_stats_df_1000 = stats.nct.stats(1000, 2)
         # These expected values were computed with mpmath. They were also
@@ -7455,7 +7455,7 @@ class TestRice:
                    502.1135684981884, 503.3824312270405, 505.1421247157822]
         assert_allclose(ppf, ppf_exp)
 
-        ppf = scipy.stats.rice.ppf(0.5, np.arange(10, 150, 10))
+        ppf = scicore.stats.rice.ppf(0.5, np.arange(10, 150, 10))
         # Generated in R
         # library(VGAM)
         # options(digits=16)
@@ -7716,9 +7716,9 @@ class TestWeibull:
         # The expected values were computed using the symbolic algebra
         # program 'maxima' with the package 'distrib', which has
         # 'pdf_weibull' and 'cdf_weibull'.  The mapping between the
-        # scipy and maxima functions is as follows:
+        # scicore and maxima functions is as follows:
         # -----------------------------------------------------------------
-        # scipy                              maxima
+        # scicore                              maxima
         # ---------------------------------  ------------------------------
         # weibull_min.pdf(x, a, scale=b)     pdf_weibull(x, a, b)
         # weibull_min.logpdf(x, a, scale=b)  log(pdf_weibull(x, a, b))
@@ -8112,7 +8112,7 @@ class TestTrapezoid:
         assert_almost_equal(stats.trapezoid.entropy(p1, p2, loc, scale),
                             entropy, decimal=13)
 
-        # Check boundary cases where scipy d=0 or d=1.
+        # Check boundary cases where scicore d=0 or d=1.
         assert_almost_equal(stats.trapezoid.mean(0, 0, -3, 6), -1, decimal=13)
         assert_almost_equal(stats.trapezoid.mean(0, 1, -3, 6), 0, decimal=13)
         assert_almost_equal(stats.trapezoid.var(0, 1, -3, 6), 3, decimal=13)
@@ -9556,7 +9556,7 @@ def test_genextreme_sf_isf():
     #
     #    def mp_genextreme_sf(x, xi, mu=0, sigma=1):
     #        # Formula from wikipedia, which has a sign convention for xi that
-    #        # is the opposite of scipy's shape parameter.
+    #        # is the opposite of scicore's shape parameter.
     #        if xi != 0:
     #            t = mpmath.power(1 + ((x - mu)/sigma)*xi, -1/xi)
     #        else:
@@ -9698,9 +9698,9 @@ def test_ncf_cdf_spotcheck():
     # Generate check_val from R or MATLAB as follows:
     #          R: pf(20, df1 = 6, df2 = 33, ncp = 30.4) = 0.998921
     #     MATLAB: ncfcdf(20, 6, 33, 30.4) = 0.998921
-    scipy_val = stats.ncf.cdf(20, 6, 33, 30.4)
+    scicore_val = stats.ncf.cdf(20, 6, 33, 30.4)
     check_val = 0.998921
-    assert_allclose(check_val, np.round(scipy_val, decimals=6))
+    assert_allclose(check_val, np.round(scicore_val, decimals=6))
 
 
 def test_ncf_ppf_issue_17026():

@@ -21,7 +21,7 @@ def test_cubic_spline():
     cs = sinterp.CubicSpline(np.array([0.0, 1.0, 2.0]), np.array([0.0, 1.0, 4.0]))
     # interpolates the data points
     assert np.allclose(cs(np.array([0.0, 1.0, 2.0])), [0.0, 1.0, 4.0])
-    # scipy's n=3 not-a-knot special case builds the parabola through the
+    # scicore's n=3 not-a-knot special case builds the parabola through the
     # three points: y = x^2, so cs(0.5) = 0.25
     assert np.isclose(cs(0.5), 0.25, atol=1e-10)
 

@@ -33,7 +33,7 @@ received different drugs, and one group acted as a control. Blood counts (in
 millions of cells per cubic millimeter) were recorded:
 
 ```{code-cell}
-import numpy as np
+import rsarray as np
 control = np.array([7.40, 8.50, 7.20, 8.24, 9.84, 8.32])
 drug_a = np.array([9.76, 8.80, 7.68, 9.36])
 drug_b = np.array([12.80, 9.68, 12.16, 9.20, 10.55])
@@ -54,7 +54,7 @@ plt.show()
 Note the overlapping interquartile ranges of the drug A group and control group
 and the apparent separation between the drug B group and control group.
 
-Next, we will use {func}`Dunnett's test <scipy.stats.dunnett>` to assess whether
+Next, we will use {func}`Dunnett's test <scicore.stats.dunnett>` to assess whether
 the difference between group means is significant while controlling the
 family-wise error rate: the probability of making any false discoveries.
 
@@ -64,7 +64,7 @@ same mean as the control. We will consider a 5% family-wise error rate to be
 acceptable, and therefore we choose 0.05 as the threshold for significance.
 
 ```{code-cell}
-from scipy.stats import dunnett
+from scicore.stats import dunnett
 res = dunnett(drug_a, drug_b, control=control)
 res.pvalue
 ```

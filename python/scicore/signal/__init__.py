@@ -1,6 +1,6 @@
 """
 =======================================
-Signal processing (:mod:`scipy.signal`)
+Signal processing (:mod:`scicore.signal`)
 =======================================
 
 .. toctree::
@@ -244,9 +244,9 @@ Waveforms
 Window functions
 ================
 
-For window functions, see the `scipy.signal.windows` namespace.
+For window functions, see the `scicore.signal.windows` namespace.
 
-In the `scipy.signal` namespace, there is a convenience function to
+In the `scicore.signal` namespace, there is a convenience function to
 obtain these windows by name:
 
 .. autosummary::

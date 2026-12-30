@@ -4,9 +4,9 @@ from .common import Benchmark, safe_import
 from asv_runner.benchmarks.mark import SkipNotImplemented
 
 with safe_import():
-    from scipy.linalg import eigh, cholesky_banded, cho_solve_banded, eig_banded
-    from scipy.sparse.linalg import lobpcg, eigsh, LinearOperator
-    from scipy.sparse.linalg._special_sparse_arrays import Sakurai, MikotaPair
+    from scicore.linalg import eigh, cholesky_banded, cho_solve_banded, eig_banded
+    from scicore.sparse.linalg import lobpcg, eigsh, LinearOperator
+    from scicore.sparse.linalg._special_sparse_arrays import Sakurai, MikotaPair
 
 
 class Bench(Benchmark):
@@ -17,7 +17,7 @@ class Bench(Benchmark):
     # ensure that the unconverged benchmark fails by sleeping
     # over the timeout limit.
     # all the benchmark tests are repeated in the unit test suite
-    # `scipy/sparse/linalg/_eigen/lobpcg/tests/test_lobpcg.py`
+    # `scicore/sparse/linalg/_eigen/lobpcg/tests/test_lobpcg.py`
 
     params = [
         [],

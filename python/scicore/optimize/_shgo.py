@@ -84,7 +84,7 @@ def shgo(
         current parameter vector.
     minimizer_kwargs : dict, optional
         Extra keyword arguments to be passed to the minimizer
-        ``scipy.optimize.minimize``. Some important options could be:
+        ``scicore.optimize.minimize``. Some important options could be:
 
         method : str
             The minimization method. If not given, chosen to be one of
@@ -99,7 +99,7 @@ def shgo(
 
     options : dict, optional
         A dictionary of solver options. Many of the options specified for the
-        global routine are also passed to the ``scipy.optimize.minimize``
+        global routine are also passed to the ``scicore.optimize.minimize``
         routine. The options that are also passed to the local routine are
         marked with "(L)".
 
@@ -166,7 +166,7 @@ def shgo(
             along with the objective function. If False, the gradient will be
             estimated numerically. ``jac`` can also be a callable returning the
             gradient of the objective. In this case, it must accept the same
-            arguments as ``fun``. (Passed to `scipy.optimize.minimize`
+            arguments as ``fun``. (Passed to `scicore.optimize.minimize`
             automatically)
 
         hess, hessp : callable, optional
@@ -177,7 +177,7 @@ def shgo(
             ``hessp`` will be ignored. If neither ``hess`` nor ``hessp`` is
             provided, then the Hessian product will be approximated using
             finite differences on ``jac``. ``hessp`` must compute the Hessian
-            times an arbitrary vector. (Passed to `scipy.optimize.minimize`
+            times an arbitrary vector. (Passed to `scicore.optimize.minimize`
             automatically)
 
         Algorithm settings:
@@ -275,14 +275,14 @@ def shgo(
     is used [1]_.
 
     The local search method may be specified using the ``minimizer_kwargs``
-    parameter which is passed on to ``scipy.optimize.minimize``. By default,
+    parameter which is passed on to ``scicore.optimize.minimize``. By default,
     the ``SLSQP`` method is used. In general, it is recommended to use the
     ``SLSQP``, ``COBYLA``, or ``COBYQA`` local minimization if inequality
     constraints are defined for the problem since the other methods do not use
     constraints.
 
     The ``halton`` and ``sobol`` method points are generated using
-    `scipy.stats.qmc`. Any other QMC method could be used.
+    `scicore.stats.qmc`. Any other QMC method could be used.
 
     References
     ----------
@@ -299,7 +299,7 @@ def shgo(
     .. [4] Wales, DJ (2015) "Perspective: Insight into reaction coordinates and
            dynamics from the potential energy landscape",
            Journal of Chemical Physics, 142(13), 2015.
-    .. [5] https://docs.scipy.org/doc/scipy/tutorial/optimize.html#constrained-minimization-of-multivariate-scalar-functions-minimize
+    .. [5] https://docs.scicore.org/doc/scicore/tutorial/optimize.html#constrained-minimization-of-multivariate-scalar-functions-minimize
 
     Examples
     --------
@@ -768,7 +768,7 @@ class SHGO:
         self.LMC = LMapCache()
 
         # Initialize return object
-        self.res = OptimizeResult()  # scipy.optimize.OptimizeResult object
+        self.res = OptimizeResult()  # scicore.optimize.OptimizeResult object
         self.res.nfev = 0  # Includes each sampling point as func evaluation
         self.res.nlfev = 0  # Local function evals for all minimisers
         self.res.nljev = 0  # Local Jacobian evals for all minimisers
@@ -1392,7 +1392,7 @@ class SHGO:
             logging.info('bounds in kwarg:')
             logging.info(self.minimizer_kwargs['bounds'])
 
-        # Local minimization using scipy.optimize.minimize:
+        # Local minimization using scicore.optimize.minimize:
         lres = minimize(self.func, x_min, **self.minimizer_kwargs)
 
         if self.disp:
@@ -1405,7 +1405,7 @@ class SHGO:
         if 'nhev' in lres:
             self.res.nlhev += lres.nhev
 
-        try:  # Needed because of the brain dead 1x1 NumPy arrays
+        try:  # Needed because of the brain dead 1x1 rsarray arrays
             lres.fun = lres.fun[0]
         except (IndexError, TypeError):
             lres.fun

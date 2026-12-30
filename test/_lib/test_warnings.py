@@ -1,7 +1,7 @@
 """
 Tests which scan for certain occurrences in the code, they may not find
 all of these occurrences but should catch almost all. This file was adapted
-from NumPy.
+from rsarray.
 """
 
 
@@ -77,7 +77,7 @@ class FindFuncs(ast.NodeVisitor):
 @pytest.fixture(scope="session")
 def warning_calls():
     # combined "ignore" and stacklevel error
-    base = Path(scipy.__file__).parent
+    base = Path(scicore.__file__).parent
 
     bad_filters = []
     bad_stacklevels = []
@@ -105,7 +105,7 @@ def test_warning_calls_filters(warning_calls):
     # warnings.catch_warnings. However, in some cases it may prove
     # necessary to filter out warnings, because we can't (easily) fix the root
     # cause for them and we don't want users to see some warnings when they use
-    # SciPy correctly. So we list exceptions here.  Add new entries only if
+    # SciCore correctly. So we list exceptions here.  Add new entries only if
     # there's a good reason.
     allowed_filters = (
         os.path.join('datasets', '_fetchers.py'),

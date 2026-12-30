@@ -13,17 +13,17 @@ def test_native():
     assert_(sibc.sys_is_le == native_is_le)
 
 
-def test_to_numpy():
+def test_to_rsarray():
     if sys.byteorder == 'little':
-        assert_(sibc.to_numpy_code('native') == '<')
-        assert_(sibc.to_numpy_code('swapped') == '>')
+        assert_(sibc.to_rsarray_code('native') == '<')
+        assert_(sibc.to_rsarray_code('swapped') == '>')
     else:
-        assert_(sibc.to_numpy_code('native') == '>')
-        assert_(sibc.to_numpy_code('swapped') == '<')
-    assert_(sibc.to_numpy_code('native') == sibc.to_numpy_code('='))
-    assert_(sibc.to_numpy_code('big') == '>')
+        assert_(sibc.to_rsarray_code('native') == '>')
+        assert_(sibc.to_rsarray_code('swapped') == '<')
+    assert_(sibc.to_rsarray_code('native') == sibc.to_rsarray_code('='))
+    assert_(sibc.to_rsarray_code('big') == '>')
     for code in ('little', '<', 'l', 'L', 'le'):
-        assert_(sibc.to_numpy_code(code) == '<')
+        assert_(sibc.to_rsarray_code(code) == '<')
     for code in ('big', '>', 'b', 'B', 'be'):
-        assert_(sibc.to_numpy_code(code) == '>')
-    assert_raises(ValueError, sibc.to_numpy_code, 'silly string')
+        assert_(sibc.to_rsarray_code(code) == '>')
+    assert_raises(ValueError, sibc.to_rsarray_code, 'silly string')

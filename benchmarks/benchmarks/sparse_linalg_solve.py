@@ -7,12 +7,12 @@ from rsarray.testing import assert_equal
 from .common import Benchmark, safe_import
 
 with safe_import():
-    from scipy import linalg, sparse
-    from scipy.sparse.linalg import cg, minres, gmres, tfqmr, spsolve
+    from scicore import linalg, sparse
+    from scicore.sparse.linalg import cg, minres, gmres, tfqmr, spsolve
 with safe_import():
-    from scipy.sparse.linalg import lgmres
+    from scicore.sparse.linalg import lgmres
 with safe_import():
-    from scipy.sparse.linalg import gcrotmk
+    from scicore.sparse.linalg import gcrotmk
 
 
 def _create_sparse_poisson1d(n):

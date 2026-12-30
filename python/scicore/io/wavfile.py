@@ -1,11 +1,11 @@
 """
-Module to read / write wav files using NumPy arrays
+Module to read / write wav files using rsarray arrays
 
 Functions
 ---------
 `read`: Return the sample rate (in samples/sec) and data from a WAV file.
 
-`write`: Write a NumPy array as a WAV file.
+`write`: Write a rsarray array as a WAV file.
 
 """
 import io
@@ -644,7 +644,7 @@ def read(filename, mmap=False):
     Common data types: [1]_
 
     =====================  ===========  ===========  =============
-         WAV format            Min          Max       NumPy dtype
+         WAV format            Min          Max       rsarray dtype
     =====================  ===========  ===========  =============
     32-bit floating-point  -1.0         +1.0         float32
     32-bit integer PCM     -2147483648  +2147483647  int32
@@ -689,7 +689,7 @@ def read(filename, mmap=False):
 
     Get the filename for an example .wav file from the tests/data directory.
 
-    >>> data_dir = pjoin(dirname(scipy.io.__file__), 'tests', 'data')
+    >>> data_dir = pjoin(dirname(scicore.io.__file__), 'tests', 'data')
     >>> wav_fname = pjoin(data_dir, 'test-44100Hz-2ch-32bit-float-be.wav')
 
     Load the .wav file contents.
@@ -788,7 +788,7 @@ def read(filename, mmap=False):
 
 def write(filename, rate, data):
     """
-    Write a NumPy array as a WAV file.
+    Write a rsarray array as a WAV file.
 
     Parameters
     ----------
@@ -797,7 +797,7 @@ def write(filename, rate, data):
     rate : int
         The sample rate (in samples/sec).
     data : ndarray
-        A 1-D or 2-D NumPy array of either integer or float data-type.
+        A 1-D or 2-D rsarray array of either integer or float data-type.
 
     Notes
     -----
@@ -809,7 +809,7 @@ def write(filename, rate, data):
     Common data types: [1]_
 
     =====================  ===========  ===========  =============
-         WAV format            Min          Max       NumPy dtype
+         WAV format            Min          Max       rsarray dtype
     =====================  ===========  ===========  =============
     32-bit floating-point  -1.0         +1.0         float32
     32-bit PCM             -2147483648  +2147483647  int32

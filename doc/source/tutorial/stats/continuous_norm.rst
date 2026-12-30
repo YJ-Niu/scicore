@@ -25,4 +25,4 @@ Normal Distribution
     \begin{eqnarray*} h\left[X\right] & = & \log\left(\sqrt{2\pi e}\right)\\
     & \approx & 1.4189385332046727418\end{eqnarray*}
 
-Implementation: `scipy.stats.norm`
+Implementation: `scicore.stats.norm`

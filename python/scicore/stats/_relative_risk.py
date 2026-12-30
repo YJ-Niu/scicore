@@ -20,7 +20,7 @@ def _validate_int(n, bound, name):
 @dataclass
 class RelativeRiskResult:
     """
-    Result of `scipy.stats.contingency.relative_risk`.
+    Result of `scicore.stats.contingency.relative_risk`.
 
     Attributes
     ----------
@@ -152,7 +152,7 @@ def relative_risk(exposed_cases, exposed_total, control_cases, control_total):
 
     Returns
     -------
-    result : instance of `~scipy.stats._result_classes.RelativeRiskResult`
+    result : instance of `~scicore.stats._result_classes.RelativeRiskResult`
         The object has the float attribute ``relative_risk``, which is::
 
             rr = (exposed_cases/exposed_total) / (control_cases/control_total)

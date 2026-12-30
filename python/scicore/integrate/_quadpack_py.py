@@ -31,20 +31,20 @@ def quad(func, a, b, args=(), full_output=0, epsabs=1.49e-8, epsrel=1.49e-8,
 
     Parameters
     ----------
-    func : {function, scipy.LowLevelCallable}
+    func : {function, scicore.LowLevelCallable}
         A Python function or method to integrate. If `func` takes many
         arguments, it is integrated along the axis corresponding to the
         first argument.
 
         If the user desires improved integration performance, then `f` may
-        be a `scipy.LowLevelCallable` with one of the signatures::
+        be a `scicore.LowLevelCallable` with one of the signatures::
 
             double func(double x)
             double func(double x, void *user_data)
             double func(int n, double *xx)
             double func(int n, double *xx, void *user_data)
 
-        The ``user_data`` is the data contained in the `scipy.LowLevelCallable`.
+        The ``user_data`` is the data contained in the `scicore.LowLevelCallable`.
         In the call forms with ``xx``,  ``n`` is the length of the ``xx``
         array which contains ``xx[0] == x`` and the rest of the items are
         numbers contained in the ``args`` argument of quad.
@@ -125,7 +125,7 @@ def quad(func, a, b, args=(), full_output=0, epsabs=1.49e-8, epsrel=1.49e-8,
     fixed_quad : fixed-order Gaussian quadrature
     simpson : integrator for sampled data
     romb : integrator for sampled data
-    scipy.special : for coefficients and roots of orthogonal polynomials
+    scicore.special : for coefficients and roots of orthogonal polynomials
 
     Notes
     -----
@@ -745,7 +745,7 @@ def dblquad(func, a, b, gfun, hfun, args=(), epsabs=1.49e-8, epsrel=1.49e-8):
     fixed_quad : fixed-order Gaussian quadrature
     simpson : integrator for sampled data
     romb : integrator for sampled data
-    scipy.special : for coefficients and roots of orthogonal polynomials
+    scicore.special : for coefficients and roots of orthogonal polynomials
 
 
     Notes
@@ -880,7 +880,7 @@ def tplquad(func, a, b, gfun, hfun, qfun, rfun, args=(), epsabs=1.49e-8,
     nquad : N-dimensional integrals
     romb : Integrators for sampled data
     simpson : Integrators for sampled data
-    scipy.special : For coefficients and roots of orthogonal polynomials
+    scicore.special : For coefficients and roots of orthogonal polynomials
 
     Notes
     -----
@@ -990,7 +990,7 @@ def nquad(func, ranges, args=None, opts=None, full_output=False):
 
     Parameters
     ----------
-    func : {callable, scipy.LowLevelCallable}
+    func : {callable, scicore.LowLevelCallable}
         The function to be integrated. Has arguments of ``x0, ..., xn``,
         ``t0, ..., tm``, where integration is carried out over ``x0, ..., xn``,
         which must be floats.  Where ``t0, ..., tm`` are extra arguments
@@ -1000,14 +1000,14 @@ def nquad(func, ranges, args=None, opts=None, full_output=False):
         is the innermost integral, and ``xn`` is the outermost.
 
         If the user desires improved integration performance, then `f` may
-        be a `scipy.LowLevelCallable` with one of the signatures::
+        be a `scicore.LowLevelCallable` with one of the signatures::
 
             double func(int n, double *xx)
             double func(int n, double *xx, void *user_data)
 
         where ``n`` is the number of variables and args.  The ``xx`` array
         contains the coordinates and extra arguments. ``user_data`` is the data
-        contained in the `scipy.LowLevelCallable`.
+        contained in the `scicore.LowLevelCallable`.
     ranges : iterable object
         Each element of ranges may be either a sequence  of 2 numbers, or else
         a callable that returns such a sequence. ``ranges[0]`` corresponds to

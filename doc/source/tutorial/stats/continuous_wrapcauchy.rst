@@ -31,4 +31,4 @@ There is one shape parameter :math:`c\in\left(0,1\right)` with support :math:`x\
 
      h\left[X\right]=\log\left(2\pi\left(1-c^{2}\right)\right).
 
-Implementation: `scipy.stats.wrapcauchy`
+Implementation: `scicore.stats.wrapcauchy`

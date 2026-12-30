@@ -31,7 +31,7 @@ There are no shape parameters, and the support is :math:`x\in\left[0,\infty\righ
 
     \begin{eqnarray*}  F\left(x\right) & = & 1 - 2 \sum_{k=1}^{\infty} (-1)^{k-1} e^{-2k^2 x^2}\\
     & = & \frac{\sqrt{2\pi}}{x} \sum_{k=1}^{\infty} e^{-(2k-1)^2 \pi^2/(8x^2)}\\
-    & = & 1 - \textrm{scipy.special.kolmogorov}(n, x) \\
+    & = & 1 - \textrm{scicore.special.kolmogorov}(n, x) \\
     f\left(x\right) & = & 8x \sum_{k=1}^{\infty} (-1)^{k-1} k^2 e^{-2k^2 x^2} \end{eqnarray*}
 
 
@@ -51,4 +51,4 @@ References
    *Ann. Math. Statist.* 19 (1948), no. 2, 177--189. and "Errata"  *Ann. Math. Statist.* 21 (1950), no. 2, 301--302.
 
 
-Implementation: `scipy.stats.kstwobign`
+Implementation: `scicore.stats.kstwobign`

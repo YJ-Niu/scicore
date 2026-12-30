@@ -312,7 +312,7 @@ def least_squares(
         ``jac(x, *args, **kwargs)`` and should return a good approximation
         (or the exact value) for the Jacobian as an array_like (np.atleast_2d
         is applied), a sparse array (csr_array preferred for performance) or
-        a `scipy.sparse.linalg.LinearOperator`.
+        a `scicore.sparse.linalg.LinearOperator`.
 
         .. versionchanged:: 1.16.0
             An ability to use the '3-point', 'cs' keywords with the 'lm' method.
@@ -444,7 +444,7 @@ def least_squares(
           matrix.
         * 'lsmr' is suitable for problems with sparse and large Jacobian
           matrices. It uses the iterative procedure
-          `scipy.sparse.linalg.lsmr` for finding a solution of a linear
+          `scicore.sparse.linalg.lsmr` for finding a solution of a linear
           least-squares problem and only requires matrix-vector product
           evaluations.
 
@@ -454,7 +454,7 @@ def least_squares(
         Keyword options passed to trust-region solver.
 
         * ``tr_solver='exact'``: `tr_options` are ignored.
-        * ``tr_solver='lsmr'``: options for `scipy.sparse.linalg.lsmr`.
+        * ``tr_solver='lsmr'``: options for `scicore.sparse.linalg.lsmr`.
           Additionally,  ``method='trf'`` supports  'regularize' option
           (bool, default is True), which adds a regularization term to the
           normal equation, which improves convergence if the Jacobian is
@@ -501,7 +501,7 @@ def least_squares(
 
         The signature is ``callback(intermediate_result: OptimizeResult)``
 
-        ``intermediate_result`` is a `scipy.optimize.OptimizeResult`
+        ``intermediate_result`` is a `scicore.optimize.OptimizeResult`
         which contains the intermediate results of the optimization at the
         current iteration.
 
@@ -614,7 +614,7 @@ def least_squares(
     of Givens rotation eliminations. For large sparse Jacobians a 2-D subspace
     approach of solving trust-region subproblems is used [STIR]_, [Byrd]_.
     The subspace is spanned by a scaled gradient and an approximate
-    Gauss-Newton solution delivered by `scipy.sparse.linalg.lsmr`. When no
+    Gauss-Newton solution delivered by `scicore.sparse.linalg.lsmr`. When no
     constraints are imposed the algorithm is very similar to MINPACK and has
     generally comparable performance. The algorithm works quite robust in
     unbounded and bounded problems, thus it is chosen as a default algorithm.
@@ -625,7 +625,7 @@ def least_squares(
     rectangular, so on each iteration a quadratic minimization problem subject
     to bound constraints is solved approximately by Powell's dogleg method
     [NumOpt]_. The required Gauss-Newton step can be computed exactly for
-    dense Jacobians or approximately by `scipy.sparse.linalg.lsmr` for large
+    dense Jacobians or approximately by `scicore.sparse.linalg.lsmr` for large
     sparse Jacobians. The algorithm is likely to exhibit slow convergence when
     the rank of Jacobian is less than the number of variables. The algorithm
     often outperforms 'trf' in bounded problems with a small number of

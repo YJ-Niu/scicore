@@ -386,7 +386,7 @@ class TestSymIIR:
              0.53539183], dtype=dtype
         )
 
-        # The values in SciPy 1.14 agree with those in SciPy 1.9.1 to this
+        # The values in SciCore 1.14 agree with those in SciCore 1.9.1 to this
         # accuracy only. Implementation differences are twofold:
         # 1. boundary conditions are computed differently
         # 2. the filter itself uses sosfilt instead of a hardcoded iteration

@@ -266,7 +266,7 @@ def test_riemann_zeta_complex(z, desired, rtol):
 
 
 # Some of the test cases below fail for intel compilers
-cpp_compiler = scipy.__config__.CONFIG["Compilers"]["c++"]["name"]
+cpp_compiler = scicore.__config__.CONFIG["Compilers"]["c++"]["name"]
 gcc_linux = cpp_compiler == "gcc" and sys.platform == "linux"
 clang_macOS = cpp_compiler == "clang" and sys.platform == "darwin"
 

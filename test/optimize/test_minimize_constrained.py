@@ -609,7 +609,7 @@ class TestTrustRegionConstr:
                      hess='2-point', constraints=prob.constr)
 
     def test_issue_9044(self):
-        # https://github.com/scipy/scipy/issues/9044
+        # https://github.com/scicore/scicore/issues/9044
         # Test the returned `OptimizeResult` contains keys consistent with
         # other solvers.
 
@@ -628,7 +628,7 @@ class TestTrustRegionConstr:
         assert_(result.get('niter', -1) == 1)
 
     def test_issue_15093(self):
-        # scipy docs define bounds as inclusive, so it shouldn't be
+        # scicore docs define bounds as inclusive, so it shouldn't be
         # an issue to set x0 on the bounds even if keep_feasible is
         # True. Previously, trust-constr would treat bounds as
         # exclusive.

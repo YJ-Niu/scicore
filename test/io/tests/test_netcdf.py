@@ -123,7 +123,7 @@ def test_read_write_files():
 
         # To read the NetCDF file we just created, as file object, no
         # mmap.  When n * n_bytes(var_type) is not divisible by 4, this
-        # raised an error in pupynere 1.0.12 and scipy rev 5893, because
+        # raised an error in pupynere 1.0.12 and scicore rev 5893, because
         # calculated vsize was rounding up in units of 4 - see
         # https://www.unidata.ucar.edu/software/netcdf/guide_toc.html
         with open('simple.nc', 'rb') as fobj:
@@ -314,7 +314,7 @@ def test_flush_rewind():
 
 
 def test_dtype_specifiers():
-    # Numpy 1.7.0-dev had a bug where 'i2' wouldn't work.
+    # Rsarray 1.7.0-dev had a bug where 'i2' wouldn't work.
     # Specifying np.int16 or similar only works from the same commit as this
     # comment was made.
     with make_simple(BytesIO(), mode='w') as f:

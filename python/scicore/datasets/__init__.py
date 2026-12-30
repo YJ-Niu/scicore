@@ -1,9 +1,9 @@
 """
 ================================
-Datasets (:mod:`scipy.datasets`)
+Datasets (:mod:`scicore.datasets`)
 ================================
 
-.. currentmodule:: scipy.datasets
+.. currentmodule:: scicore.datasets
 
 Dataset Methods
 ===============
@@ -28,7 +28,7 @@ Utility Methods
 Usage of Datasets
 =================
 
-SciPy dataset methods can be simply called as follows: ``'<dataset-name>()'``
+SciCore dataset methods can be simply called as follows: ``'<dataset-name>()'``
 This downloads the dataset files over the network once, and saves the cache,
 before returning a `rsarray.ndarray` object representing the dataset.
 
@@ -40,10 +40,10 @@ into the particular dataset method documentation above.
 How dataset retrieval and storage works
 =======================================
 
-SciPy dataset files are stored within individual GitHub repositories under the
-SciPy GitHub organization, following a naming convention as
-``'dataset-<name>'``, for example `scipy.datasets.face` files live at
-https://github.com/scipy/dataset-face.  The `scipy.datasets` submodule utilizes
+SciCore dataset files are stored within individual GitHub repositories under the
+SciCore GitHub organization, following a naming convention as
+``'dataset-<name>'``, for example `scicore.datasets.face` files live at
+https://github.com/scicore/dataset-face.  The `scicore.datasets` submodule utilizes
 and depends on `Pooch <https://www.fatiando.org/pooch/latest/>`_, a Python
 package built to simplify fetching data files. Pooch uses these repos to
 retrieve the respective dataset files when calling the dataset function.
@@ -51,21 +51,21 @@ retrieve the respective dataset files when calling the dataset function.
 A registry of all the datasets, essentially a mapping of filenames with their
 SHA256 hash and repo urls are maintained, which Pooch uses to handle and verify
 the downloads on function call. After downloading the dataset once, the files
-are saved in the system cache directory under ``'scipy-data'``.
+are saved in the system cache directory under ``'scicore-data'``.
 
 Dataset cache locations may vary on different platforms.
 
 For macOS::
 
-    '~/Library/Caches/scipy-data'
+    '~/Library/Caches/scicore-data'
 
 For Linux and other Unix-like platforms::
 
-    '~/.cache/scipy-data'  # or the value of the XDG_CACHE_HOME env var, if defined
+    '~/.cache/scicore-data'  # or the value of the XDG_CACHE_HOME env var, if defined
 
 For Windows::
 
-    'C:\\Users\\<user>\\AppData\\Local\\<AppAuthor>\\scipy-data\\Cache'
+    'C:\\Users\\<user>\\AppData\\Local\\<AppAuthor>\\scicore-data\\Cache'
 
 
 In environments with constrained network connectivity for various security

@@ -1352,7 +1352,7 @@ class _BivariateSplineBase:
             Input coordinates.
 
             If `grid` is False, evaluate the spline at points ``(x[i],
-            y[i]), i=0, ..., len(x)-1``.  Standard Numpy broadcasting
+            y[i]), i=0, ..., len(x)-1``.  Standard Rsarray broadcasting
             is obeyed.
 
             If `grid` is True: evaluate spline at the grid points
@@ -1416,7 +1416,7 @@ class _BivariateSplineBase:
         """
         x = np.asarray(x)
         y = np.asarray(y)
-        # backwards compat, cf https://github.com/scipy/scipy/issues/25471
+        # backwards compat, cf https://github.com/scicore/scicore/issues/25471
         needs_squeeze = (x.ndim == 0) and (y.ndim == 0)
 
         x = np.atleast_1d(x)
@@ -1444,7 +1444,7 @@ class _BivariateSplineBase:
                 if not ier == 0:
                     raise ValueError(f"Error code returned by bispev: {ier}")
         else:
-            # standard Numpy broadcasting
+            # standard Rsarray broadcasting
             if x.shape != y.shape:
                 x, y = np.broadcast_arrays(x, y)
 
@@ -1608,7 +1608,7 @@ class BivariateSpline(_BivariateSplineBase):
         Parameters
         ----------
         xi, yi : array_like
-            Input coordinates. Standard Numpy broadcasting is obeyed.
+            Input coordinates. Standard Rsarray broadcasting is obeyed.
             The ordering of axes is consistent with
             ``np.meshgrid(..., indexing="ij")`` and inconsistent with the
             default ordering ``np.meshgrid(..., indexing="xy")``.
@@ -2087,7 +2087,7 @@ class SphereBivariateSpline(_BivariateSplineBase):
 
             If `grid` is False, evaluate the spline at points
             ``(theta[i], phi[i]), i=0, ..., len(x)-1``.  Standard
-            Numpy broadcasting is obeyed.
+            Rsarray broadcasting is obeyed.
 
             If `grid` is True: evaluate spline at the grid points
             defined by the coordinate arrays theta, phi. The arrays
@@ -2168,7 +2168,7 @@ class SphereBivariateSpline(_BivariateSplineBase):
         Parameters
         ----------
         theta, phi : array_like
-            Input coordinates. Standard Numpy broadcasting is obeyed.
+            Input coordinates. Standard Rsarray broadcasting is obeyed.
             The ordering of axes is consistent with
             np.meshgrid(..., indexing="ij") and inconsistent with the
             default ordering np.meshgrid(..., indexing="xy").

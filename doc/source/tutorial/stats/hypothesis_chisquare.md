@@ -24,7 +24,7 @@ kernelspec:
 
 # Chi-square test
 
-The {class}`chi-square test <scipy.stats.chisquare>` tests the null hypothesis
+The {class}`chi-square test <scicore.stats.chisquare>` tests the null hypothesis
 that a given set of categorical data has the given frequencies.
 
 In [^1], bird foraging behavior was investigated in an old-growth forest of
@@ -43,7 +43,7 @@ Using the above proportions of canopy volume and observed events, we can infer
 expected frequencies.
 
 ```{code-cell} ipython3
-import numpy as np
+import rsarray as np
 f_exp = np.array([44, 24, 29, 3]) / 100 * 189
 ```
 
@@ -56,7 +56,7 @@ f_obs = np.array([43, 52, 54, 40])
 We can now compare the observed frequencies with the expected frequencies.
 
 ```{code-cell} ipython3
-from scipy.stats import chisquare
+from scicore.stats import chisquare
 chisquare(f_obs=f_obs, f_exp=f_exp)
 ```
 

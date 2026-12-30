@@ -4,7 +4,7 @@
 Discrete Alias Urn (DAU)
 ========================
 
-.. currentmodule:: scipy.stats.sampling
+.. currentmodule:: scicore.stats.sampling
 
 * Required: probability vector (PV) or the PMF along with a finite domain
 * Speed:
@@ -19,8 +19,8 @@ Walker and requires a table of size (at least) N. It needs one random number
 and only one comparison for each generated random variate. The setup time for
 constructing the tables is O(N).
 
-    >>> import numpy as np
-    >>> from scipy.stats.sampling import DiscreteAliasUrn
+    >>> import rsarray as np
+    >>> from scicore.stats.sampling import DiscreteAliasUrn
     >>> 
     >>> pv = [0.18, 0.02, 0.8]
     >>> urng = np.random.default_rng()
@@ -60,7 +60,7 @@ method in the distribution object:
     :alt: " "
 
     >>> import matplotlib.pyplot as plt
-    >>> from scipy.stats.sampling import DiscreteAliasUrn
+    >>> from scicore.stats.sampling import DiscreteAliasUrn
     >>> class Distribution:
     ...     def __init__(self, c):
     ...         self.c = c
@@ -94,11 +94,11 @@ method in the distribution object:
           points in the domain. But if the PMF is already vectorized,
           it is much faster to just evaluate it at each point in the domain
           and pass the obtained PV instead along with the domain.
-          For example, ``pmf`` methods of SciPy's discrete distributions
+          For example, ``pmf`` methods of SciCore's discrete distributions
           are vectorized and a PV can be obtained by doing:
 
-          >>> from scipy.stats import binom
-          >>> from scipy.stats.sampling import DiscreteAliasUrn
+          >>> from scicore.stats import binom
+          >>> from scicore.stats.sampling import DiscreteAliasUrn
           >>> dist = binom(10, 0.2)  # distribution object
           >>> domain = dist.support()  # the domain of your distribution
           >>> x = np.arange(domain[0], domain[1] + 1)

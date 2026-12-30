@@ -1,7 +1,7 @@
 .. _tutorial-interpolate:
 
 ========================================
-Interpolation (:mod:`scipy.interpolate`)
+Interpolation (:mod:`scicore.interpolate`)
 ========================================
 
 .. sectionauthor:: Travis E. Oliphant
@@ -10,10 +10,10 @@ Interpolation (:mod:`scipy.interpolate`)
 
 .. sectionauthor:: Evgeni Burovski
 
-.. currentmodule:: scipy.interpolate
+.. currentmodule:: scicore.interpolate
 
 
-There are several general facilities available in SciPy for interpolation and
+There are several general facilities available in SciCore for interpolation and
 smoothing for data in 1, 2, and higher dimensions. The choice of a specific
 interpolation routine depends on the data: whether it is one-dimensional,
 is given on a structured grid, or is unstructured. One other factor is the
@@ -23,7 +23,7 @@ interpolation* can be summarized as follows:
 +------------------+-------------------------+------------------------------+------------------------+---------------------------------------+
 |                  | **kind**                | **routine**                  | **continuity**         | **comment**                           |
 +==================+=========================+==============================+========================+=======================================+
-|                  | linear                  | `numpy.interp`               | piecewise continuous   | Alternatively,                        |
+|                  | linear                  | `rsarray.interp`               | piecewise continuous   | Alternatively,                        |
 |                  |                         |                              |                        | ``make_interp_spline(..., k=1)``      |
 +                  +-------------------------+------------------------------+------------------------+---------------------------------------+
 |                  | cubic spline            | `CubicSpline`                | 2nd derivative         |                                       |

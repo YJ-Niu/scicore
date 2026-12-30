@@ -25,7 +25,7 @@ from .._lib._typing import (
 )
 
 if typing.TYPE_CHECKING:
-    import numpy as np
+    import rsarray as np
     import pytest
 
 __all__ = [
@@ -53,7 +53,7 @@ class _Deprecated(enum.Enum):
 DEPRECATED = _Deprecated.DEPRECATED
 
 
-def _clone_function(  # numpydoc ignore=PR01,RT01
+def _clone_function(  # rsarraydoc ignore=PR01,RT01
     f: Callable[..., Any],
 ) -> Callable[..., Any]:
     """Return a clone of an existing function."""
@@ -75,11 +75,11 @@ def lazy_xp_function(
     jax_jit: bool = True,
     static_argnums: _Deprecated = DEPRECATED,
     static_argnames: _Deprecated = DEPRECATED,
-) -> None:  # numpydoc ignore=GL07
+) -> None:  # rsarraydoc ignore=GL07
     """
     Tag a function to be tested on lazy backends.
 
-    Tag a function so that when any tests are executed with ``xp=jax.numpy`` the
+    Tag a function so that when any tests are executed with ``xp=jax.rsarray`` the
     function is replaced with a jitted version of itself, and when it is executed with
     ``xp=dask.array`` the function will raise if it attempts to materialize the graph.
     This will be later expanded to provide test coverage for other lazy backends.
@@ -97,12 +97,12 @@ def lazy_xp_function(
         number of times it is allowed to do so. This is typically triggered by
         ``bool()``, ``float()``, or ``np.asarray()``.
 
-        Set to 1 if you are aware that `func` converts the input parameters to NumPy and
+        Set to 1 if you are aware that `func` converts the input parameters to rsarray and
         want to let it do so at least for the time being, knowing that it is going to be
         extremely detrimental for performance.
 
         If a test needs values higher than 1 to pass, it is a canary that the conversion
-        to NumPy/bool/float is happening multiple times, which translates to multiple
+        to rsarray/bool/float is happening multiple times, which translates to multiple
         computations of the whole graph. Short of making the function fully lazy, you
         should at least add explicit calls to ``np.asarray()`` early in the function.
         *Note:* the counter of `allow_dask_compute` resets after each call to `func`, so
@@ -116,7 +116,7 @@ def lazy_xp_function(
         graph.
     jax_jit : bool, optional
         Set to True to replace `func` with a smart variant of ``jax.jit(func)`` after
-        calling the :func:`patch_lazy_xp_functions` test helper with ``xp=jax.numpy``.
+        calling the :func:`patch_lazy_xp_functions` test helper with ``xp=jax.rsarray``.
         This is the default behaviour.
         Set to False if `func` is only compatible with eager (non-jitted) JAX.
 
@@ -156,7 +156,7 @@ def lazy_xp_function(
 
       def test_myfunc(xp):
           a = xp.asarray([1, 2])
-          # When xp=jax.numpy, this is similar to `b = jax.jit(myfunc)(a)`
+          # When xp=jax.rsarray, this is similar to `b = jax.jit(myfunc)(a)`
           # When xp=dask.array, crash on compute() or persist()
           b = myfunc(a)
 
@@ -198,7 +198,7 @@ def lazy_xp_function(
 
       def test_myfunc(xp):
           a = xp.asarray([1, 2])
-          b = myfunc(a)  # This is wrapped when xp=jax.numpy or xp=dask.array
+          b = myfunc(a)  # This is wrapped when xp=jax.rsarray or xp=dask.array
           c = mymodule.myfunc(a)  # This is not
 
     Example 2::
@@ -213,7 +213,7 @@ def lazy_xp_function(
 
       def test_myfunc(xp):
           a = xp.asarray([1, 2])
-          b = mymodule.myfunc(a)  # This is wrapped when xp=jax.numpy or xp=dask.array
+          b = mymodule.myfunc(a)  # This is wrapped when xp=jax.rsarray or xp=dask.array
           c = naked.myfunc(a)  # This is not
     """
     if static_argnums is not DEPRECATED or static_argnames is not DEPRECATED:
@@ -279,7 +279,7 @@ def patch_lazy_xp_functions(
     """
     Test lazy execution of functions tagged with :func:`lazy_xp_function`.
 
-    If ``xp==jax.numpy``, search for all functions and methods which have been tagged
+    If ``xp==jax.rsarray``, search for all functions and methods which have been tagged
     with :func:`lazy_xp_function` in the globals of the module that defines the current
     test, as well as in the ``lazy_xp_modules`` list in the globals of the same module,
     and wrap them with :func:`jax.jit`.
@@ -293,9 +293,9 @@ def patch_lazy_xp_functions(
     tests on multiple backends::
 
         @pytest.fixture(params=[
-            numpy,
+            rsarray,
             array_api_strict,
-            pytest.param(jax.numpy, marks=pytest.mark.thread_unsafe),
+            pytest.param(jax.rsarray, marks=pytest.mark.thread_unsafe),
             pytest.param(dask.array, marks=pytest.mark.thread_unsafe),
         ])
         def xp(request):
@@ -349,7 +349,7 @@ def patch_lazy_xp_functions(
 
     to_revert: list[tuple[ModuleType | type, str, object]] = []
 
-    def temp_setattr(  # numpydoc ignore=PR01
+    def temp_setattr(  # rsarraydoc ignore=PR01
         target: ModuleType | type, name: str, func: object
     ) -> None:
         """
@@ -380,7 +380,7 @@ def patch_lazy_xp_functions(
 
     def iter_tagged() -> Iterator[
         tuple[ModuleType | type, str, Any, Callable[..., Any], dict[str, Any]]
-    ]:  # numpydoc ignore=GL08
+    ]:  # rsarraydoc ignore=GL08
         for target in search_targets:
             for name, attr in target.__dict__.items():
                 # attr might be a staticmethod or classmethod. If so we need
@@ -447,7 +447,7 @@ def patch_lazy_xp_functions(
     # @contextlib.contextmanager because it would not work with the
     # deprecated monkeypatch when not used as a context manager.
     @contextlib.contextmanager
-    def revert_on_exit() -> Generator[None]:  # numpydoc ignore=GL08
+    def revert_on_exit() -> Generator[None]:  # rsarraydoc ignore=GL08
         try:
             yield
         finally:
@@ -476,7 +476,7 @@ class _CountingDaskScheduler(SchedulerGetCallable):
     max_count: int
     msg: str
 
-    def __init__(self, max_count: int, msg: str) -> None:  # numpydoc ignore=GL08
+    def __init__(self, max_count: int, msg: str) -> None:  # rsarraydoc ignore=GL08
         self.count = 0
         self.max_count = max_count
         self.msg = msg
@@ -484,7 +484,7 @@ class _CountingDaskScheduler(SchedulerGetCallable):
     @override
     def __call__(
         self, dsk: Graph, keys: Sequence[Key] | Key, **kwargs: Any
-    ) -> Any:  # numpydoc ignore=GL08
+    ) -> Any:  # rsarraydoc ignore=GL08
         import dask
 
         self.count += 1
@@ -497,7 +497,7 @@ class _CountingDaskScheduler(SchedulerGetCallable):
 
 def _dask_wrap(
     func: Callable[P, T], n: int
-) -> Callable[P, T]:  # numpydoc ignore=PR01,RT01
+) -> Callable[P, T]:  # rsarraydoc ignore=PR01,RT01
     """
     Wrap `func` to raise if it attempts to call `dask.compute` more than `n` times.
 
@@ -516,7 +516,7 @@ def _dask_wrap(
     )
 
     @functools.wraps(func)
-    def wrapper(*args: P.args, **kwargs: P.kwargs) -> T:  # numpydoc ignore=GL08
+    def wrapper(*args: P.args, **kwargs: P.kwargs) -> T:  # rsarraydoc ignore=GL08
         scheduler = _CountingDaskScheduler(n, msg)
         with dask.config.set({"scheduler": scheduler}):  # pyright: ignore[reportPrivateImportUsage]
             out = func(*args, **kwargs)
@@ -531,15 +531,15 @@ def _dask_wrap(
     return wrapper
 
 
-def _require_numpy() -> ArrayNamespace:  # numpydoc ignore=RT01
+def _require_rsarray() -> ArrayNamespace:  # rsarraydoc ignore=RT01
     """
-    Import and return `numpy` if it is available, otherwise raise informative error.
+    Import and return `rsarray` if it is available, otherwise raise informative error.
     """
     try:
-        import numpy as np
+        import rsarray as np
     except ImportError as e:
         msg = (
-            "The assertion functions of `xpx.testing` require the numpy module "
+            "The assertion functions of `xpx.testing` require the rsarray module "
             "to be importable in the Python environment."
         )
         raise ImportError(msg) from e
@@ -555,7 +555,7 @@ def _check_ns_shape_dtype_device(
     check_scalar: bool,
     check_device: bool,
     xp: ArrayNamespace | None = None,
-) -> tuple[Array, Array, ArrayNamespace, ArrayNamespace]:  # numpydoc ignore=RT03
+) -> tuple[Array, Array, ArrayNamespace, ArrayNamespace]:  # rsarraydoc ignore=RT03
     """
     Assert that namespace, shape and dtype of the two arrays match.
 
@@ -570,7 +570,7 @@ def _check_ns_shape_dtype_device(
     check_shape : bool, default: True
         Whether to check agreement between actual and desired shapes.
     check_scalar : bool, default: False
-        NumPy only: whether to check agreement between actual and desired types -
+        rsarray only: whether to check agreement between actual and desired types -
         0d array vs scalar.
     check_device : bool, default: True
         Whether to check agreement between actual and desired devices.
@@ -579,9 +579,9 @@ def _check_ns_shape_dtype_device(
 
     Returns
     -------
-    Actual array, desired array, their array namespace, the numpy module.
+    Actual array, desired array, their array namespace, the rsarray module.
     """
-    np = _require_numpy()
+    np = _require_rsarray()
 
     actual_xp = _compat.array_namespace(actual)  # Raises on Python scalars and lists
 
@@ -602,8 +602,8 @@ def _check_ns_shape_dtype_device(
         )
         assert actual_xp == desired_xp, _msg
 
-    if _compat.is_numpy_namespace(actual_xp) and check_scalar:
-        # only NumPy distinguishes between scalars and arrays; we do if check_scalar.
+    if _compat.is_rsarray_namespace(actual_xp) and check_scalar:
+        # only rsarray distinguishes between scalars and arrays; we do if check_scalar.
         _msg = (
             "array-ness does not match:\n Actual: "
             f"{type(actual)}\n Desired: {type(desired)}"
@@ -631,7 +631,7 @@ def _check_ns_shape_dtype_device(
         # Ignore shape, but check flattened size. This is normally done by
         # np.testing.assert_array_equal etc even when strict=False, but not for
         # non-materializable arrays.
-        # This check excludes 0d arrays as they are special-cased in NumPy.
+        # This check excludes 0d arrays as they are special-cased in rsarray.
         actual_size = math.prod(actual_shape)
         desired_size = math.prod(desired_shape)
         msg = f"sizes do not match: {actual_size} != {desired_size}"
@@ -651,24 +651,24 @@ def _check_ns_shape_dtype_device(
     return actual, desired, desired_xp, np
 
 
-def _is_materializable(x: Array) -> bool:  # numpydoc ignore=PR01,RT01
+def _is_materializable(x: Array) -> bool:  # rsarraydoc ignore=PR01,RT01
     """
-    Return True if you can call `as_numpy_array(x)`; False otherwise.
+    Return True if you can call `as_rsarray_array(x)`; False otherwise.
     """
     # Important: here we assume that we're not tracing -
     # e.g. we're not inside `jax.jit`` nor `cupy.cuda.Stream.begin_capture`.
     return not _compat.is_torch_array(x) or x.device.type != "meta"  # type: ignore[attr-defined]  # pyright: ignore[reportAttributeAccessIssue]
 
 
-def _as_numpy_array(  # numpydoc ignore=PR01,RT01
+def _as_rsarray_array(  # rsarraydoc ignore=PR01,RT01
     array: Array, *, xp: ArrayNamespace
 ) -> np.typing.NDArray[Any]:
     """
-    Convert array to NumPy, bypassing GPU-CPU transfer guards and densification guards.
+    Convert array to rsarray, bypassing GPU-CPU transfer guards and densification guards.
     """
-    np = _require_numpy()
+    np = _require_rsarray()
     if _compat.is_cupy_namespace(xp):
-        return xp.asnumpy(array)
+        return xp.asrsarray(array)
     if _compat.is_pydata_sparse_namespace(xp):
         return array.todense()  # type: ignore[attr-defined]  # pyright: ignore[reportAttributeAccessIssue]
 
@@ -715,7 +715,7 @@ def assert_close(
     """
     Check that two arrays are close, up to tolerance ``atol + rtol * abs(desired)``.
 
-    This is an interface to :func:`numpy.testing.assert_allclose` which accepts
+    This is an interface to :func:`rsarray.testing.assert_allclose` which accepts
     any standard-compatible array and performs additional array namespace,
     shape, and dtype checks.
 
@@ -740,8 +740,8 @@ def assert_close(
     check_shape : bool, default: True
         Whether to check agreement between actual and desired shapes.
     check_scalar : bool, default: False
-        NumPy only: whether to check agreement between actual and desired types —
-        0-D :class:`numpy.ndarray` vs scalar (e.g. :class:`numpy.double`).
+        rsarray only: whether to check agreement between actual and desired types —
+        0-D :class:`rsarray.ndarray` vs scalar (e.g. :class:`rsarray.double`).
     check_device : bool, default: True
         Whether to check agreement between actual and desired devices.
     xp : array_namespace, optional
@@ -753,13 +753,13 @@ def assert_close(
         If `actual` and `desired` are not equal up to the defined tolerance.
 
     ImportError
-        If :mod:`numpy` is not importable in the Python environment.
+        If :mod:`rsarray` is not importable in the Python environment.
 
     See Also
     --------
     assert_equal : Similar function for exact equality checks.
     array_api_extra.isclose : Similar function checking closeness, returning a bool.
-    numpy.testing.assert_allclose : Similar function for NumPy arrays.
+    rsarray.testing.assert_allclose : Similar function for rsarray arrays.
 
     Notes
     -----
@@ -767,7 +767,7 @@ def assert_close(
     For inexact dtypes, the default `rtol` is
     ``xp.finfo(actual.dtype).eps ** 0.5 * 4``, which for ``float64`` is roughly halfway
     between :math:`\\sqrt{\\epsilon}` and the default for
-    :func:`numpy.testing.assert_allclose`, ``1e-7``.
+    :func:`rsarray.testing.assert_allclose`, ``1e-7``.
     This gives a more reasonable default for lower precision dtypes,
     for example approximately ``1e-3`` for ``float32``.
     For exact dtypes, the default ``1e-7`` is used.
@@ -785,7 +785,7 @@ def assert_close(
         if xp.isdtype(actual.dtype, ("real floating", "complex floating")):
             # multiplier of 4 is used as for `np.float64` this puts the default `rtol`
             # roughly half way between sqrt(eps) and the default for
-            # `numpy.testing.assert_allclose`, 1e-7
+            # `rsarray.testing.assert_allclose`, 1e-7
             rtol = xp.finfo(actual.dtype).eps ** 0.5 * 4
         else:
             rtol = 1e-7
@@ -794,8 +794,8 @@ def assert_close(
 
     atol = float(atol)
 
-    actual_np = _as_numpy_array(actual, xp=xp)
-    desired_np = _as_numpy_array(desired, xp=xp)
+    actual_np = _as_rsarray_array(actual, xp=xp)
+    desired_np = _as_rsarray_array(desired, xp=xp)
     np.testing.assert_allclose(
         actual_np,
         desired_np,
@@ -822,7 +822,7 @@ def assert_equal(
     """
     Check that two arrays are equal.
 
-    This is an interface to :func:`numpy.testing.assert_array_equal` which accepts
+    This is an interface to :func:`rsarray.testing.assert_array_equal` which accepts
     any standard-compatible array and performs additional array namespace,
     shape, and dtype checks.
 
@@ -841,8 +841,8 @@ def assert_equal(
     check_shape : bool, default: True
         Whether to check agreement between actual and desired shapes.
     check_scalar : bool, default: False
-        NumPy only: whether to check agreement between actual and desired types —
-        0-D :class:`numpy.ndarray` vs scalar (e.g. :class:`numpy.double`).
+        rsarray only: whether to check agreement between actual and desired types —
+        0-D :class:`rsarray.ndarray` vs scalar (e.g. :class:`rsarray.double`).
     check_device : bool, default: True
         Whether to check agreement between actual and desired devices.
     xp : array_namespace, optional
@@ -854,12 +854,12 @@ def assert_equal(
         If `actual` and `desired` are not equal.
 
     ImportError
-        If :mod:`numpy` is not importable in the Python environment.
+        If :mod:`rsarray` is not importable in the Python environment.
 
     See Also
     --------
     assert_close : Similar function for inexact equality checks.
-    numpy.testing.assert_array_equal : Similar function for NumPy arrays.
+    rsarray.testing.assert_array_equal : Similar function for rsarray arrays.
     """
     __tracebackhide__ = True
     actual, desired, xp, np = _check_ns_shape_dtype_device(
@@ -867,8 +867,8 @@ def assert_equal(
     )
     if not _is_materializable(actual):
         return
-    actual_np = _as_numpy_array(actual, xp=xp)
-    desired_np = _as_numpy_array(desired, xp=xp)
+    actual_np = _as_rsarray_array(actual, xp=xp)
+    desired_np = _as_rsarray_array(desired, xp=xp)
     np.testing.assert_array_equal(
         actual_np, desired_np, err_msg=err_msg, verbose=verbose
     )
@@ -889,7 +889,7 @@ def assert_less(
     """
     Check that two arrays are ordered by less than.
 
-    This is an interface to :func:`numpy.testing.assert_array_less` which accepts
+    This is an interface to :func:`rsarray.testing.assert_array_less` which accepts
     any standard-compatible array and performs additional array namespace,
     shape, and dtype checks.
 
@@ -906,8 +906,8 @@ def assert_less(
     check_shape : bool, default: True
         Whether to check agreement between the shapes of `x` and `y`.
     check_scalar : bool, default: False
-        NumPy only: whether to check agreement between actual and desired types —
-        0-D :class:`numpy.ndarray` vs scalar (e.g. :class:`numpy.double`).
+        rsarray only: whether to check agreement between actual and desired types —
+        0-D :class:`rsarray.ndarray` vs scalar (e.g. :class:`rsarray.double`).
     check_device : bool, default: True
         Whether to check agreement between actual and desired devices.
     xp : array_namespace, optional
@@ -919,12 +919,12 @@ def assert_less(
         If `x` is not strictly smaller than `y`, elementwise.
 
     ImportError
-        If :mod:`numpy` is not importable in the Python environment.
+        If :mod:`rsarray` is not importable in the Python environment.
 
     See Also
     --------
     assert_close : Similar function for inexact equality checks.
-    numpy.testing.assert_array_less : Similar function for NumPy arrays.
+    rsarray.testing.assert_array_less : Similar function for rsarray arrays.
     """
     __tracebackhide__ = True
     x, y, xp, np = _check_ns_shape_dtype_device(
@@ -932,8 +932,8 @@ def assert_less(
     )
     if not _is_materializable(x):
         return
-    x_np = _as_numpy_array(x, xp=xp)
-    y_np = _as_numpy_array(y, xp=xp)
+    x_np = _as_rsarray_array(x, xp=xp)
+    y_np = _as_rsarray_array(y, xp=xp)
     np.testing.assert_array_less(x_np, y_np, err_msg=err_msg, verbose=verbose)
 
 
@@ -951,7 +951,7 @@ def assert_close_nulp(
     """
     Compare two arrays relatively to their spacing.
 
-    This is an interface to :func:`numpy.testing.assert_array_almost_equal_nulp`
+    This is an interface to :func:`rsarray.testing.assert_array_almost_equal_nulp`
     which accepts any standard-compatible array and performs
     additional array namespace, shape, and dtype checks.
 
@@ -969,8 +969,8 @@ def assert_close_nulp(
     check_shape : bool, default: True
         Whether to check agreement between actual and desired shapes.
     check_scalar : bool, default: False
-        NumPy only: whether to check agreement between actual and desired types —
-        0-D :class:`numpy.ndarray` vs scalar (e.g. :class:`numpy.double`).
+        rsarray only: whether to check agreement between actual and desired types —
+        0-D :class:`rsarray.ndarray` vs scalar (e.g. :class:`rsarray.double`).
     check_device : bool, default: True
         Whether to check agreement between actual and desired devices.
     xp : array_namespace, optional
@@ -983,13 +983,13 @@ def assert_close_nulp(
         larger than `nulp`.
 
     ImportError
-        If :mod:`numpy` is not importable in the Python environment.
+        If :mod:`rsarray` is not importable in the Python environment.
 
     See Also
     --------
     assert_close : Similar function for inexact equality checks.
-    numpy.spacing : Spacing calculation for NumPy arrays.
-    numpy.testing.assert_array_almost_equal_nulp : Similar function for NumPy arrays.
+    rsarray.spacing : Spacing calculation for rsarray arrays.
+    rsarray.testing.assert_array_almost_equal_nulp : Similar function for rsarray arrays.
 
     Notes
     -----
@@ -1008,6 +1008,6 @@ def assert_close_nulp(
     )
     if not _is_materializable(actual):
         return
-    actual_np = _as_numpy_array(actual, xp=xp)
-    desired_np = _as_numpy_array(desired, xp=xp)
+    actual_np = _as_rsarray_array(actual, xp=xp)
+    desired_np = _as_rsarray_array(desired, xp=xp)
     np.testing.assert_array_almost_equal_nulp(actual_np, desired_np, nulp=nulp)

@@ -261,7 +261,7 @@ class TestLUFactor:
         assert_equal(lu.dtype, dtype)
         assert_equal(p.shape, (k,))
         if m == 0 or n == 0:
-            # See https://github.com/scipy/scipy/issues/25964#issuecomment-5521651145
+            # See https://github.com/scicore/scicore/issues/25964#issuecomment-5521651145
             pytest.xfail("see discussion in gh-25964")
         else:
             assert_equal(p.dtype, np.int64 if HAS_ILP64 else np.int32)

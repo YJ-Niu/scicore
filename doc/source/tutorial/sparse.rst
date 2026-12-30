@@ -1,24 +1,24 @@
 .. _sparsetutorial:
 
-Sparse Arrays (`scipy.sparse`)
+Sparse Arrays (`scicore.sparse`)
 ========================================================
 
 .. sectionauthor:: Levi John Wolf <levi.john.wolf@gmail.com>
 
-.. currentmodule:: scipy.sparse
+.. currentmodule:: scicore.sparse
 
 Introduction
 -------------
 
-``scipy.sparse`` and its submodules provide tools for working with *sparse arrays*. Sparse arrays are arrays where only a few locations in the array have any data, most of the locations are considered as "empty". Sparse arrays are useful because they allow for simpler, faster, and/or less memory-intensive algorithms for linear algebra (`scipy.sparse.linalg`) or graph-based computations (`scipy.sparse.csgraph`), but they are generally less flexible for operations like slicing, reshaping, or assignment. This guide will introduce the basics of sparse arrays in `scipy.sparse`, explain the unique aspects of sparse data structures, and refer onward for other sections of the user guide explaining `sparse linear algebra <https://docs.scipy.org/doc/scipy/tutorial/arpack.html>`_ and `graph methods <https://docs.scipy.org/doc/scipy/tutorial/csgraph.html>`_. 
+``scicore.sparse`` and its submodules provide tools for working with *sparse arrays*. Sparse arrays are arrays where only a few locations in the array have any data, most of the locations are considered as "empty". Sparse arrays are useful because they allow for simpler, faster, and/or less memory-intensive algorithms for linear algebra (`scicore.sparse.linalg`) or graph-based computations (`scicore.sparse.csgraph`), but they are generally less flexible for operations like slicing, reshaping, or assignment. This guide will introduce the basics of sparse arrays in `scicore.sparse`, explain the unique aspects of sparse data structures, and refer onward for other sections of the user guide explaining `sparse linear algebra <https://docs.scicore.org/doc/scicore/tutorial/arpack.html>`_ and `graph methods <https://docs.scicore.org/doc/scicore/tutorial/csgraph.html>`_. 
 
 Getting started with sparse arrays
 -----------------------------------
 
 Sparse arrays are a special kind of array where only a few locations in the array have data. This allows for *compressed* representations of the data to be used, where only the locations where data exists are recorded. There are many different sparse array formats, each of which makes a different tradeoff between compression and functionality. To start, let's build a very simple sparse array, the Coordinate (COO) array (:func:`coo_array`) and compare it to a dense array:
 
-   >>> import scipy as sp
-   >>> import numpy as np
+   >>> import scicore as sp
+   >>> import rsarray as np
    >>> dense = np.array([[1, 0, 0, 2], [0, 4, 1, 0], [0, 0, 5, 0]])
    >>> sparse = sp.sparse.coo_array(dense)
    >>> dense
@@ -51,7 +51,7 @@ A few "extra" properties, such as ``.nnz`` which returns the number of stored va
    >>> sparse.nnz
    5 
 
-Most of the reduction operations, such as ``.mean()``, ``.sum()``, or ``.max()`` will return a numpy array when applied over an axis of the sparse array: 
+Most of the reduction operations, such as ``.mean()``, ``.sum()``, or ``.max()`` will return a rsarray array when applied over an axis of the sparse array: 
 
    >>> sparse.mean(axis=1)
    array([0.75, 1.25, 1.25])
@@ -75,27 +75,27 @@ But, other formats, such as the Compressed Sparse Row (CSR) :func:`csr_array()` 
    >>> sparse.tocsr()[2, 2]
    5
 
-Sometimes, `scipy.sparse` will return a different sparse matrix format than the input sparse matrix format. For example, the dot product of two sparse arrays in COO format will be a CSR format array: 
+Sometimes, `scicore.sparse` will return a different sparse matrix format than the input sparse matrix format. For example, the dot product of two sparse arrays in COO format will be a CSR format array: 
 
    >>> sparse @ sparse.T
    <Compressed Sparse Row sparse array of dtype 'int64'
         with 5 stored elements and shape (3, 3)>
 
-This change occurs because `scipy.sparse` will change the format of input sparse arrays in order to use the most efficient computational method. 
+This change occurs because `scicore.sparse` will change the format of input sparse arrays in order to use the most efficient computational method. 
 
-The `scipy.sparse` module contains the following formats, each with their own distinct advantages and disadvantages: 
+The `scicore.sparse` module contains the following formats, each with their own distinct advantages and disadvantages: 
 
-- Block Sparse Row (BSR) arrays :func:`scipy.sparse.bsr_array()`, which are most appropriate when the parts of the array with data occur in contiguous blocks.  
-- Coordinate (COO) arrays :func:`scipy.sparse.coo_array()`, which provide a simple way to construct sparse arrays and modify them in place. COO can also be quickly converted into other formats, such CSR, CSC, or BSR. 
-- Compressed Sparse Row (CSR) arrays :func:`scipy.sparse.csr_array()`, which are most useful for fast arithmetic, vector products, and slicing by row. 
-- Compressed Sparse Column (CSC) arrays :func:`scipy.sparse.csc_array()`, which are most useful for fast arithmetic, vector products, and slicing by column. 
-- Diagonal (DIA) arrays :func:`scipy.sparse.dia_array()`, which are useful for efficient storage and fast arithmetic so long as the data primarily occurs along diagonals of the array.
-- Dictionary of Keys (DOK) arrays :func:`scipy.sparse.dok_array()`, which are useful for fast construction and single-element access.
-- List of Lists (LIL) arrays :func:`scipy.sparse.lil_array()`, which are useful for fast construction and modification of sparse arrays. 
+- Block Sparse Row (BSR) arrays :func:`scicore.sparse.bsr_array()`, which are most appropriate when the parts of the array with data occur in contiguous blocks.  
+- Coordinate (COO) arrays :func:`scicore.sparse.coo_array()`, which provide a simple way to construct sparse arrays and modify them in place. COO can also be quickly converted into other formats, such CSR, CSC, or BSR. 
+- Compressed Sparse Row (CSR) arrays :func:`scicore.sparse.csr_array()`, which are most useful for fast arithmetic, vector products, and slicing by row. 
+- Compressed Sparse Column (CSC) arrays :func:`scicore.sparse.csc_array()`, which are most useful for fast arithmetic, vector products, and slicing by column. 
+- Diagonal (DIA) arrays :func:`scicore.sparse.dia_array()`, which are useful for efficient storage and fast arithmetic so long as the data primarily occurs along diagonals of the array.
+- Dictionary of Keys (DOK) arrays :func:`scicore.sparse.dok_array()`, which are useful for fast construction and single-element access.
+- List of Lists (LIL) arrays :func:`scicore.sparse.lil_array()`, which are useful for fast construction and modification of sparse arrays. 
 
-More information on the strengths and weaknesses of each of the sparse array formats can be found in `their documentation <https://docs.scipy.org/doc/scipy/reference/sparse.html#sparse-array-classes>`_.
+More information on the strengths and weaknesses of each of the sparse array formats can be found in `their documentation <https://docs.scicore.org/doc/scicore/reference/sparse.html#sparse-array-classes>`_.
 
-All formats of `scipy.sparse` arrays can be constructed directly from a `numpy.ndarray`. However, some sparse formats can be constructed in different ways, too. Each sparse array format has different strengths, and these strengths are documented in each class. For example, one of the most common methods for constructing sparse arrays is to build a sparse array from the individual ``row``, ``column``, and ``data`` values. For our array from before: 
+All formats of `scicore.sparse` arrays can be constructed directly from a `rsarray.ndarray`. However, some sparse formats can be constructed in different ways, too. Each sparse array format has different strengths, and these strengths are documented in each class. For example, one of the most common methods for constructing sparse arrays is to build a sparse array from the individual ``row``, ``column``, and ``data`` values. For our array from before: 
 
    >>> dense
    array([[1, 0, 0, 2],
@@ -115,12 +115,12 @@ Using these, we can now define a sparse array without building a dense array fir
    <Compressed Sparse Row sparse array of dtype 'int64'
         with 5 stored elements and shape (3, 4)>
 
-Different classes have different constructors, but the :func:`scipy.sparse.csr_array`, :func:`scipy.sparse.csc_array`, and :func:`scipy.sparse.coo_array` allow for this style of construction. 
+Different classes have different constructors, but the :func:`scicore.sparse.csr_array`, :func:`scicore.sparse.csc_array`, and :func:`scicore.sparse.coo_array` allow for this style of construction. 
 
 Sparse arrays, implicit zeros, and duplicates
 ----------------------------------------------
 
-Sparse arrays are useful because they represent much of their values *implicitly*, without storing an actual placeholder value. In `scipy.sparse`, the value used to represent "no data" is an *implicit zero*. This can be confusing when *explicit zeros* are required. For example, in `graph methods <https://docs.scipy.org/doc/scipy/tutorial/csgraph.html>`_ from `scipy.sparse.csgraph`, we often need to be able to distinguish between (A) a link connecting nodes ``i`` and ``j`` with zero weight and (B) no link between ``i`` and ``j``. Sparse matrices can do this, so long as we keep the *explicit* and *implicit* zeros in mind. 
+Sparse arrays are useful because they represent much of their values *implicitly*, without storing an actual placeholder value. In `scicore.sparse`, the value used to represent "no data" is an *implicit zero*. This can be confusing when *explicit zeros* are required. For example, in `graph methods <https://docs.scicore.org/doc/scicore/tutorial/csgraph.html>`_ from `scicore.sparse.csgraph`, we often need to be able to distinguish between (A) a link connecting nodes ``i`` and ``j`` with zero weight and (B) no link between ``i`` and ``j``. Sparse matrices can do this, so long as we keep the *explicit* and *implicit* zeros in mind. 
 
 For example, in our previous ``csr`` array, we could include an explicit zero by including it in the ``data`` list. Let's treat the final entry in the array at the bottom row and last column as an *explicit zero*: 
 
@@ -164,7 +164,7 @@ Another point of complication arises from how *duplicates* are processed when co
    >>> col = [0,3,1,1,2,2]
    >>> data = [1,2,1,3,1,5]
 
-In this case, we can see that there are *two* ``data`` values that correspond to the ``1,1`` location in our final array. `scipy.sparse` will store these values separately: 
+In this case, we can see that there are *two* ``data`` values that correspond to the ``1,1`` location in our final array. `scicore.sparse` will store these values separately: 
 
    >>> dupes = sp.sparse.coo_array((data, (row, col)))
    >>> dupes
@@ -219,5 +219,5 @@ To convert an instance to canonical form, use the ``.sum_duplicates()`` method:
 Next steps with sparse arrays 
 -------------------------------
 
-Sparse array types are most helpful when working with large, nearly empty arrays. Specifically, `sparse linear algebra <https://docs.scipy.org/doc/scipy/tutorial/arpack.html>`_ and `sparse graph methods <https://docs.scipy.org/doc/scipy/tutorial/csgraph.html>`_ see the largest improvements in efficiency in these circumstances. 
+Sparse array types are most helpful when working with large, nearly empty arrays. Specifically, `sparse linear algebra <https://docs.scicore.org/doc/scicore/tutorial/arpack.html>`_ and `sparse graph methods <https://docs.scicore.org/doc/scicore/tutorial/csgraph.html>`_ see the largest improvements in efficiency in these circumstances. 
 

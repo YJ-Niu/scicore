@@ -35,4 +35,4 @@ Now
 
     M\left(t\right)=\left[1-p\left(1-e^{t}\right)\right]^{n}
 
-Implementation: `scipy.stats.binom`
+Implementation: `scicore.stats.binom`

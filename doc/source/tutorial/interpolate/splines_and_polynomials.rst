@@ -1,6 +1,6 @@
 .. _tutorial-interpolate_splines_and_poly:
 
-.. currentmodule:: scipy.interpolate
+.. currentmodule:: scicore.interpolate
 
 =================================
 Piecewise polynomials and splines
@@ -17,7 +17,7 @@ interpolants and so on.
 A polynomial of degree :math:`k` can be thought of as a linear combination of
 :math:`k+1` monomial basis elements, :math:`1, x, x^2, \cdots, x^k`. 
 In some applications, it is useful to consider alternative (if formally
-equivalent) bases. Two popular bases, implemented in `scipy.interpolate` are
+equivalent) bases. Two popular bases, implemented in `scicore.interpolate` are
 B-splines (`BSpline`) and Bernstein polynomials (`BPoly`).
 B-splines are often used, for example, in non-parametric regression problems,
 and Bernstein polynomials are used for constructing Bezier curves.
@@ -51,8 +51,8 @@ Manipulating `PPoly` objects
 and antiderivatives, computing integrals and root-finding. For example, we
 tabulate the sine function and find the roots of its derivative.
 
-    >>> import numpy as np
-    >>> from scipy.interpolate import CubicSpline
+    >>> import rsarray as np
+    >>> from scicore.interpolate import CubicSpline
     >>> x = np.linspace(0, 10, 71)
     >>> y = np.sin(x)
     >>> spl = CubicSpline(x, y)
@@ -100,7 +100,7 @@ method which accepts the lower and the upper limits of integration. As an
 example, we compute an approximation to the complete elliptic integral
 :math:`K(m) = \int_0^{\pi/2} [1 - m\sin^2 x]^{-1/2} dx`:
 
-    >>> from scipy.special import ellipk
+    >>> from scicore.special import ellipk
     >>> m = 0.5
     >>> ellipk(m)
     1.8540746773013719
@@ -108,7 +108,7 @@ example, we compute an approximation to the complete elliptic integral
 To this end, we tabulate the integrand and interpolate it using the monotone
 PCHIP interpolant (we could as well have used a `CubicSpline`):
 
-    >>> from scipy.interpolate import PchipInterpolator
+    >>> from scicore.interpolate import PchipInterpolator
     >>> x = np.linspace(0, np.pi/2, 70)
     >>> y = (1 - m*np.sin(x)**2)**(-1/2)
     >>> spl = PchipInterpolator(x, y)
@@ -118,7 +118,7 @@ and integrate
     >>> spl.integrate(0, np.pi/2)
     1.854074674965991
 
-which is indeed close to the value computed by `scipy.special.ellipk`.
+which is indeed close to the value computed by `scicore.special.ellipk`.
 
 All piecewise polynomials can be constructed with N-dimensional ``y`` values.
 If ``y.ndim > 1``, it is interpreted as a stack of 1D ``y`` values, which are
@@ -126,11 +126,11 @@ arranged along the interpolation axis (with the default value of 0).
 The latter is specified via the ``axis`` argument, and the invariant is that
 ``len(x) == y.shape[axis]``. As an example, we extend the elliptic integral
 example above to compute the approximation for a range of ``m`` values, using
-the NumPy broadcasting:
+the rsarray broadcasting:
 
 .. plot::
 
-    >>> from scipy.interpolate import PchipInterpolator
+    >>> from scicore.interpolate import PchipInterpolator
     >>> m = np.linspace(0, 0.9, 11)
     >>> x = np.linspace(0, np.pi/2, 70)
     >>> y = 1 / np.sqrt(1 - m[:, None]*np.sin(x)**2)
@@ -142,7 +142,7 @@ the NumPy broadcasting:
     >>> import matplotlib.pyplot as plt
     >>> plt.plot(m, spl.integrate(0, np.pi/2), '--')
 
-    >>> from scipy.special import ellipk
+    >>> from scicore.special import ellipk
     >>> plt.plot(m, ellipk(m), 'o')
     >>> plt.legend(['`ellipk`', 'integrated piecewise polynomial'])
     >>> plt.show()
@@ -159,7 +159,7 @@ The knots are available as the ``t`` attribute of a `BSpline` instance:
 
     >>> x = np.linspace(0, 3/2, 7)
     >>> y = np.sin(np.pi*x)
-    >>> from scipy.interpolate import make_interp_spline
+    >>> from scicore.interpolate import make_interp_spline
     >>> bspl = make_interp_spline(x, y, k=3)
     >>> print(bspl.t)
     [0.  0.  0.  0.        0.5  0.75  1.        1.5  1.5  1.5  1.5 ]
@@ -222,7 +222,7 @@ interval:
     >>> t = [0., 1.4, 2., 3.1, 5.]   # internal knots
     >>> t = np.r_[[0]*k, t, [5]*k]   # add boundary knots
 
-    >>> from scipy.interpolate import BSpline
+    >>> from scicore.interpolate import BSpline
     >>> import matplotlib.pyplot as plt
     >>> for j in [-2, -1, 0, 1, 2]:
     ...     a, b = t[k+j], t[-k+j-1]
@@ -273,7 +273,7 @@ Next, take 'observations' to be
 
 and construct the design matrix in the sparse CSR format
 
->>> from scipy.interpolate import BSpline
+>>> from scicore.interpolate import BSpline
 >>> mat = BSpline.design_matrix(xnew, t, k=3)
 >>> mat
 <Compressed Sparse Row sparse array of dtype 'float64'

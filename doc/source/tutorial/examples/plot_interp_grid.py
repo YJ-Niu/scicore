@@ -1,6 +1,6 @@
 import math
 
-import numpy as np
+import rsarray as np
 import matplotlib.pyplot as plt
 from matplotlib import ticker
 

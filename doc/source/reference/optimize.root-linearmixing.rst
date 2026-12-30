@@ -3,6 +3,6 @@
 root(method='linearmixing')
 ------------------------------------------
 
-.. scipy-optimize:function:: scipy.optimize.root
-   :impl: scipy.optimize._root._root_linearmixing_doc
+.. scicore-optimize:function:: scicore.optimize.root
+   :impl: scicore.optimize._root._root_linearmixing_doc
    :method: linearmixing

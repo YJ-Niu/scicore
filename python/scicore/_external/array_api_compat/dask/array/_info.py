@@ -15,8 +15,8 @@ from __future__ import annotations
 from typing import Literal, TypeAlias, overload
 
 import dask.array as da
-from numpy import bool_ as bool
-from numpy import (
+from rsarray import bool_ as bool
+from rsarray import (
     complex64,
     complex128,
     dtype,
@@ -174,10 +174,10 @@ class __array_namespace_info__:
 
         For Dask, this always returns the following dictionary:
 
-        - **"real floating"**: ``numpy.float64``
-        - **"complex floating"**: ``numpy.complex128``
-        - **"integral"**: ``numpy.intp``
-        - **"indexing"**: ``numpy.intp``
+        - **"real floating"**: ``rsarray.float64``
+        - **"complex floating"**: ``rsarray.complex128``
+        - **"integral"**: ``rsarray.intp``
+        - **"indexing"**: ``rsarray.intp``
 
         Parameters
         ----------

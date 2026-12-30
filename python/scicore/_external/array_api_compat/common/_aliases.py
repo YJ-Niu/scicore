@@ -1,5 +1,5 @@
 """
-These are functions that are just aliases of existing functions in NumPy.
+These are functions that are just aliases of existing functions in rsarray.
 """
 
 from __future__ import annotations
@@ -17,9 +17,9 @@ if TYPE_CHECKING:
     # TODO: import from typing (requires Python >=3.13)
     from typing_extensions import TypeIs
 
-# These functions are modified from the NumPy versions.
+# These functions are modified from the rsarray versions.
 
-# Creation functions add the device keyword (which does nothing for NumPy and Dask)
+# Creation functions add the device keyword (which does nothing for rsarray and Dask)
 
 
 def arange(
@@ -198,7 +198,7 @@ class UniqueInverseResult(NamedTuple):
 
 
 def _unique_kwargs(xp: Namespace) -> dict[str, bool]:
-    # Older versions of NumPy and CuPy do not have equal_nan. Rather than
+    # Older versions of rsarray and CuPy do not have equal_nan. Rather than
     # trying to parse version numbers, just check if equal_nan is in the
     # signature.
     s = inspect.signature(xp.unique)
@@ -217,7 +217,7 @@ def unique_all(x: Array, /, xp: Namespace) -> UniqueAllResult:
         **kwargs,
     )
     # np.unique() flattens inverse indices, but they need to share x's shape
-    # See https://github.com/numpy/numpy/issues/20638
+    # See https://github.com/rsarray/rsarray/issues/20638
     inverse_indices = inverse_indices.reshape(x.shape)
     return UniqueAllResult(
         values,
@@ -246,7 +246,7 @@ def unique_inverse(x: Array, /, xp: Namespace) -> UniqueInverseResult:
         **kwargs,
     )
     # xp.unique() flattens inverse indices, but they need to share x's shape
-    # See https://github.com/numpy/numpy/issues/20638
+    # See https://github.com/rsarray/rsarray/issues/20638
     inverse_indices = inverse_indices.reshape(x.shape)
     return UniqueInverseResult(values, inverse_indices)
 
@@ -370,7 +370,7 @@ def cumulative_prod(
     return res
 
 
-# The min and max argument names in clip are different and not optional in numpy, and type
+# The min and max argument names in clip are different and not optional in rsarray, and type
 # promotion behavior is different.
 def clip(
     x: Array,
@@ -399,7 +399,7 @@ def clip(
 
     # Note: cases where min or max overflow (integer) or round (float) in the
     # wrong direction when downcasting to x.dtype are unspecified. This code
-    # just does whatever NumPy does when it downcasts in the assignment, but
+    # just does whatever rsarray does when it downcasts in the assignment, but
     # other behavior could be preferred, especially for integers. For example,
     # this code produces:
 
@@ -407,10 +407,10 @@ def clip(
     # -128
 
     # but an answer of 0 might be preferred. See
-    # https://github.com/numpy/numpy/issues/24976 for more discussion on this issue.
+    # https://github.com/rsarray/rsarray/issues/24976 for more discussion on this issue.
 
     # At least handle the case of Python integers correctly (see
-    # https://github.com/numpy/numpy/pull/26892).
+    # https://github.com/rsarray/rsarray/pull/26892).
     if wrapped_xp.isdtype(x.dtype, "integral"):
         if type(min) is int and min <= wrapped_xp.iinfo(x.dtype).min:
             min = None
@@ -476,14 +476,14 @@ def argsort(
     **kwargs: object,
 ) -> Array:
     # Note: this keyword argument is different, and the default is different.
-    # We set it in kwargs like this because numpy.sort uses kind='quicksort'
+    # We set it in kwargs like this because rsarray.sort uses kind='quicksort'
     # as the default whereas cupy.sort uses kind=None.
     if stable:
         kwargs["kind"] = "stable"
     if not descending:
         res = xp.argsort(x, axis=axis, **kwargs)
     else:
-        # As NumPy has no native descending sort, we imitate it here. Note that
+        # As rsarray has no native descending sort, we imitate it here. Note that
         # simply flipping the results of xp.argsort(x, ...) would not
         # respect the relative order like it would in native descending sorts.
         res = xp.flip(
@@ -508,7 +508,7 @@ def sort(
     **kwargs: object,
 ) -> Array:
     # Note: this keyword argument is different, and the default is different.
-    # We set it in kwargs like this because numpy.sort uses kind='quicksort'
+    # We set it in kwargs like this because rsarray.sort uses kind='quicksort'
     # as the default whereas cupy.sort uses kind=None.
     if stable:
         kwargs["kind"] = "stable"
@@ -625,7 +625,7 @@ def unstack(x: Array, /, xp: Namespace, *, axis: int = 0) -> tuple[Array, ...]:
     return tuple(xp.moveaxis(x, axis, 0))
 
 
-# numpy 1.26 does not use the standard definition for sign on complex numbers
+# rsarray 1.26 does not use the standard definition for sign on complex numbers
 
 
 def sign(x: Array, /, xp: Namespace, **kwargs: object) -> Array:

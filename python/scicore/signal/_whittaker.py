@@ -11,7 +11,7 @@ def _solveh_banded(ab, b, calc_logdet=False):
     Solve the equation ``a @ x = b`` for ``x``,  where ``a`` is the
     Hermitian positive-definite banded matrix defined by `ab`.
 
-    Same as scipy.linalg.solveh_banded(lower=True, check_finite=False), but:
+    Same as scicore.linalg.solveh_banded(lower=True, check_finite=False), but:
     - also returns the log of the determinant and info
     - no error is raised if info > 0
     - no input validation
@@ -97,7 +97,7 @@ def whittaker_henderson(signal, *, lamb="reml", order=2, weights=None):
     Returns
     -------
     res : object
-        An object similar to an instance of `scipy.optimize.OptimizeResult` with the
+        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
         following attributes:
 
         x : ndarray
@@ -164,7 +164,7 @@ def whittaker_henderson(signal, *, lamb="reml", order=2, weights=None):
     >>> # For the most recent data, use
     ... # fname="https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv"
     ... # Here, we instead use a copy made in 2026.
-    ... fname = Path(scipy.signal.__file__).parent / "tests/data/GLB.Ts+dSST.csv"
+    ... fname = Path(scicore.signal.__file__).parent / "tests/data/GLB.Ts+dSST.csv"
     >>> data = np.genfromtxt(
     ...     fname=fname,
     ...     delimiter=",", skip_header=2, missing_values="***"

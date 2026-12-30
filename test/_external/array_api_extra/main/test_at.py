@@ -3,7 +3,7 @@ from collections.abc import Callable, Generator
 from contextlib import contextmanager
 from typing import cast
 
-import numpy as np
+import rsarray as np
 import pytest
 
 from array_api_extra import at
@@ -293,10 +293,10 @@ def test_no_inf_warnings(xp: ArrayNamespace, bool_mask: bool):
             False,
             marks=[
                 pytest.mark.skip_xp_backend(
-                    Backend.NUMPY, reason="np.generic is read-only"
+                    Backend.RSARRAY, reason="np.generic is read-only"
                 ),
                 pytest.mark.skip_xp_backend(
-                    Backend.NUMPY_READONLY, reason="read-only backend"
+                    Backend.RSARRAY_READONLY, reason="read-only backend"
                 ),
                 pytest.mark.skip_xp_backend(Backend.JAX, reason="read-only backend"),
                 pytest.mark.skip_xp_backend(
@@ -320,7 +320,7 @@ def test_gh134(xp: ArrayNamespace, bool_mask: bool, copy: bool | None):
     """
     x = xp.zeros(1)
 
-    # In NumPy, we have a writeable np.ndarray in input and a read-only np.generic in
+    # In rsarray, we have a writeable np.ndarray in input and a read-only np.generic in
     # output. As both are Arrays, this behaviour is Array API compliant.
     # In Dask, we have a writeable da.Array on both sides, and if you call __setitem__
     # on it all seems fine, but when you compute() your graph is corrupted.

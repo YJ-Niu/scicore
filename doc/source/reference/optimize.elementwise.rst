@@ -1,4 +1,4 @@
-.. automodule:: scipy.optimize.elementwise
+.. automodule:: scicore.optimize.elementwise
    :no-members:
    :no-inherited-members:
    :no-special-members:

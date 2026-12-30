@@ -58,7 +58,7 @@ __all__ = [  # noqa: F822
     'stdtr', 'stdtridf', 'stdtrit', 'struve', 'tandg', 'tklmbda',
     'voigt_profile', 'wofz', 'wright_bessel', 'wrightomega', 'xlog1py',
     'xlogy', 'y0', 'y1', 'yn', 'yv', 'yve', 'zetac',
-    # internal ufuncs used by other SciPy modules
+    # internal ufuncs used by other SciCore modules
     '_cosine_cdf', '_cosine_invcdf', '_bivariate_normal_cdf', '_cospi',
     '_ellip_harm', '_gen_harmonic', '_igam_fac', '_iv_ratioinv',
     '_kolmogc', '_kolmogci', '_kolmogp', '_lambertw', '_lgam1p',
@@ -87,7 +87,7 @@ __all__ = [  # noqa: F822
 
 
 # ---------------------------------------------------------------------------
-# Error state (mirrors numpy.seterr/geterr for ufuncs)
+# Error state (mirrors rsarray.seterr/geterr for ufuncs)
 # ---------------------------------------------------------------------------
 
 _errstate = {'over': 'ignore', 'divide': 'ignore', 'invalid': 'ignore',
@@ -124,7 +124,7 @@ class errstate:
 # ---------------------------------------------------------------------------
 # ufunc-like callable wrapper
 #
-# Each special function is exposed as an object that behaves like a NumPy
+# Each special function is exposed as an object that behaves like a rsarray
 # ufunc: it accepts rsarray arrays (and scalars) and applies the underlying
 # scalar function elementwise.
 # ---------------------------------------------------------------------------
@@ -147,12 +147,12 @@ class _ufunc(np.ufunc):
     def resolve_dtypes(self, dtypes=None, *args, **kwargs):
         """Find the dtypes that the ufunc would use for the given inputs."""
         raise NotImplementedError(
-            "rsarray ufunc does not expose a NumPy ufunc C-API object")
+            "rsarray ufunc does not expose a rsarray ufunc C-API object")
 
     def __call__(self, *args, **kwargs):
         # Convert rsarray arrays to plain Python lists / scalars, apply
         # elementwise, then wrap back in rsarray.
-        # ufunc calls may pass the output buffer positionally (scipy does
+        # ufunc calls may pass the output buffer positionally (scicore does
         # `_riemann_zeta(x, out)`); a None buffer means "return the result".
         while args and args[-1] is None:
             args = args[:-1]
@@ -215,7 +215,7 @@ class _ufunc(np.ufunc):
 
     def __getattr__(self, item):
         # ufuncs expose attributes like ``reduce``, ``accumulate``, ``outer``
-        # that SciPy sometimes touches.  Provide no-ops.
+        # that SciCore sometimes touches.  Provide no-ops.
         raise AttributeError(f"'{self.name}' ufunc has no attribute {item!r}")
 
 
@@ -277,20 +277,20 @@ for _n in _for_math1:
     if hasattr(math, _n):
         _register(_n, _math1(getattr(math, _n)))
 
-# ``math.lgamma`` is ln|Gamma(x)|; scipy exposes it as ``gammaln`` and
+# ``math.lgamma`` is ln|Gamma(x)|; scicore exposes it as ``gammaln`` and
 # ``loggamma`` — neither name exists in the stdlib ``math`` module, so wire
 # them explicitly (otherwise they fall through to the NaN stubs).
 _register('gammaln', _math1(math.lgamma))
 _register('loggamma', _math1(math.lgamma))
 
-# Degree-based trigonometric functions (scipy names, not in stdlib ``math``).
+# Degree-based trigonometric functions (scicore names, not in stdlib ``math``).
 _register('cosdg', _math1(lambda x: math.cos(math.radians(x))))
 _register('sindg', _math1(lambda x: math.sin(math.radians(x))))
 _register('tandg', _math1(lambda x: math.tan(math.radians(x))))
 _register('cotdg', _math1(lambda x: 1.0 / math.tan(math.radians(x))))
 
 
-# scipy.special.xlogy: 0 if x == 0, else x * log(y) (two-argument).
+# scicore.special.xlogy: 0 if x == 0, else x * log(y) (two-argument).
 def _xlogy(x, y):
     if x == 0:
         return 0.0
@@ -299,15 +299,15 @@ def _xlogy(x, y):
 
 _register('xlogy', _math2(_xlogy))
 
-# scipy.special.ndtr: standard normal CDF, ndtr(x) = 0.5 * erfc(-x/sqrt(2)).
+# scicore.special.ndtr: standard normal CDF, ndtr(x) = 0.5 * erfc(-x/sqrt(2)).
 _register('ndtr', _math1(lambda x: 0.5 * math.erfc(-x / math.sqrt(2.0))))
 
-# scipy.special.entr: entr(x) = -x*log(x), 0 if x == 0.
+# scicore.special.entr: entr(x) = -x*log(x), 0 if x == 0.
 _register('entr', _math1(
     lambda x: 0.0 if x == 0 else -x * math.log(x)))
 
 
-# --- Regularized incomplete beta function + Student's t CDF (scipy names,
+# --- Regularized incomplete beta function + Student's t CDF (scicore names,
 # not in stdlib ``math``); needed by the beta and studentt distributions ---
 def _betacf(a, b, x):
     """Continued fraction for the incomplete beta function (Lentz method)."""
@@ -401,7 +401,7 @@ def _erfinv(x):
 
 _register('erfinv', _math1(_erfinv))
 
-# --- Closed forms (scipy names, not in stdlib ``math``) ---
+# --- Closed forms (scicore names, not in stdlib ``math``) ---
 _register('expit', _math1(lambda x: 0.5 * (1.0 + math.tanh(x / 2.0))))
 _register('exprel', _math1(lambda x: 1.0 if x == 0 else math.expm1(x) / x))
 _register('rel_entr', _math2(lambda x, y: 0.0 if x <= 0 else x * math.log(x / y)))

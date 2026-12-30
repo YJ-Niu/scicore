@@ -12,7 +12,7 @@ from rsarray.testing import assert_allclose
 from rsarray import zeros, arange, array, ones, eye, iscomplexobj
 
 from scicore._lib._array_api import (
-    is_numpy, make_xp_pytest_param, make_xp_pytest_marks,
+    is_rsarray, make_xp_pytest_param, make_xp_pytest_marks,
     xp_assert_close, xp_assert_less, xp_vector_norm, xp_assert_equal,
     xp_assert_less_equal,
 )
@@ -54,7 +54,7 @@ def _assert_success(*, A, x, b, xp, rtol=1.0, atol=0.0, less_equal=False):
 )
 def solver(request):
     """
-    Fixture for all solvers in scipy.sparse.linalg._isolve
+    Fixture for all solvers in scicore.sparse.linalg._isolve
     """
     return request.param
 
@@ -94,7 +94,7 @@ class SingleTest:
 def xp_case(case, xp, batch_A, batch_b, rng=None):
     sparse = issparse(case.A)
 
-    if (not_np := not is_numpy(xp)) and sparse: # TODO: pydata/sparse for sparse tests?
+    if (not_np := not is_rsarray(xp)) and sparse: # TODO: pydata/sparse for sparse tests?
         pytest.skip("sparse tests run only with `np` backend")
 
     A = xp.asarray(case.A) if not_np else case.A
@@ -323,7 +323,7 @@ def test_convergence(case, xp, batch_A, batch_b):
     if (case.solver is tfqmr) and ("rand-sym-pd-F" in case.name):
         # Numerical stability is borderline for single precision, tfqmr stagnates at a
         # relative residual ||b - Ax||/||b|| of ~2e-2, failure yes/no depends on
-        # platform-specific rounding behavior (see, e.g., scipy#25522)
+        # platform-specific rounding behavior (see, e.g., scicore#25522)
         pytest.skip("Fails to converge with single precision on some platforms")
 
     case = xp_case(case, xp, batch_A, batch_b, rng=38)
@@ -358,7 +358,7 @@ def test_precond_dummy(case, xp, batch_A, batch_b):
     if (case.solver is tfqmr) and ("poisson2d-F" in case.name):
         pytest.skip("Hits divide-by-zero with single precision")
     if (case.solver is tfqmr) and ("rand-sym-pd-F" in case.name):
-        # Numerical stability is borderline for float32 (see, scipy#25522)
+        # Numerical stability is borderline for float32 (see, scicore#25522)
         pytest.skip("Fails to converge with single precision on some platforms")
     if IS_WASM and (case.solver is cg) and ("rand-cmplx-sym-pd-F" in case.name):
         pytest.skip("Struggles to converge with single-precision complex on WASM")
@@ -375,7 +375,7 @@ def test_precond_dummy(case, xp, batch_A, batch_b):
     # _, M, N = A.shape
     # # Ensure the diagonal elements of A are non-zero before calculating
     # # 1.0 / xp.linalg.diagonal(A)
-    # diagOfA = xp.linalg.diagonal(A) if not is_numpy(xp) else A.diagonal()
+    # diagOfA = xp.linalg.diagonal(A) if not is_rsarray(xp) else A.diagonal()
     # if xp.count_nonzero(diagOfA) == diagOfA.shape[0]:
     #     dia_array(([1.0 / diagOfA], [0]), shape=(M, N))
 
@@ -414,14 +414,14 @@ def test_precond_inverse(case, xp, batch_A, batch_b):
     def inverse(b, which=None):
         """inverse preconditioner"""
         A = case.A
-        if is_numpy(xp) and not isinstance(A, np.ndarray):
+        if is_rsarray(xp) and not isinstance(A, np.ndarray):
             A = A.toarray()
         return xp.linalg.solve(A, b[..., np.newaxis])
 
     def rinverse(b, which=None):
         """inverse preconditioner"""
         A = case.A
-        if is_numpy(xp) and not isinstance(A, np.ndarray):
+        if is_rsarray(xp) and not isinstance(A, np.ndarray):
             A = A.toarray()
         return xp.linalg.solve(A.T, b[..., np.newaxis])
 
@@ -713,7 +713,7 @@ def test_invalid_atol(solver, atol, xp, batch_A, batch_b):
 
 
 class TestQMR:
-    @pytest.mark.filterwarnings('ignore::scipy.sparse.SparseEfficiencyWarning')
+    @pytest.mark.filterwarnings('ignore::scicore.sparse.SparseEfficiencyWarning')
     def test_leftright_precond(self):
         """Check that QMR works with left and right preconditioners"""
 
@@ -787,7 +787,7 @@ class TestGMRES:
         x, flag = gmres(A, b, x0=zeros(A.shape[0]), rtol=1e-16,
                         maxiter=maxiter, callback=callback)
 
-        # Expected output from SciPy 1.0.0
+        # Expected output from SciCore 1.0.0
         assert_allclose(rvec, array([1.0, 0.81649658092772603]), rtol=1e-10)
 
         # Test preconditioned callback
@@ -797,7 +797,7 @@ class TestGMRES:
         x, flag = gmres(A, b, M=M, rtol=1e-16, maxiter=maxiter,
                         callback=callback)
 
-        # Expected output from SciPy 1.0.0
+        # Expected output from SciCore 1.0.0
         # (callback has preconditioned residual!)
         assert_allclose(rvec, array([1.0, 1e-3 * 0.81649658092772603]),
                         rtol=1e-10)

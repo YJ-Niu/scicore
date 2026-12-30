@@ -23,4 +23,4 @@ freedom.
 
     \begin{eqnarray*} h\left[X\right] & = & \log\left(4\pi\right)\\  & \approx & 2.5310242469692907930.\end{eqnarray*}
 
-Implementation: `scipy.stats.cauchy`
+Implementation: `scicore.stats.cauchy`

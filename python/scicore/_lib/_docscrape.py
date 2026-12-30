@@ -1,5 +1,5 @@
-# copied from numpydoc/docscrape.py, commit 97a6026508e0dd5382865672e9563a72cc113bd2
-"""Extract reference documentation from the NumPy source tree."""
+# copied from rsarraydoc/docscrape.py, commit 97a6026508e0dd5382865672e9563a72cc113bd2
+"""Extract reference documentation from the rsarray source tree."""
 
 import copy
 import inspect
@@ -109,8 +109,8 @@ class ParseError(Exception):
 Parameter = namedtuple("Parameter", ["name", "type", "desc"])
 
 
-class NumpyDocString(Mapping):
-    """Parses a numpydoc string to an abstract representation
+class RsarrayDocString(Mapping):
+    """Parses a rsarraydoc string to an abstract representation
 
     Instances define a mapping from section title to structured data.
 
@@ -575,7 +575,7 @@ def dedent_lines(lines):
     return textwrap.dedent("\n".join(lines)).split("\n")
 
 
-class FunctionDoc(NumpyDocString):
+class FunctionDoc(RsarrayDocString):
     def __init__(self, func, role="func", doc=None, config=None):
         self._f = func
         self._role = role  # e.g. "func" or "meth"
@@ -586,7 +586,7 @@ class FunctionDoc(NumpyDocString):
             doc = inspect.getdoc(func) or ""
         if config is None:
             config = {}
-        NumpyDocString.__init__(self, doc, config)
+        RsarrayDocString.__init__(self, doc, config)
 
     def get_func(self):
         func_name = getattr(self._f, "__name__", self.__class__.__name__)
@@ -612,15 +612,15 @@ class FunctionDoc(NumpyDocString):
         return out
 
 
-class ObjDoc(NumpyDocString):
+class ObjDoc(RsarrayDocString):
     def __init__(self, obj, doc=None, config=None):
         self._f = obj
         if config is None:
             config = {}
-        NumpyDocString.__init__(self, doc, config=config)
+        RsarrayDocString.__init__(self, doc, config=config)
 
 
-class ClassDoc(NumpyDocString):
+class ClassDoc(RsarrayDocString):
     extra_public_methods = ["__call__"]
 
     def __init__(self, cls, doc=None, modulename="", func_doc=FunctionDoc, config=None):
@@ -646,7 +646,7 @@ class ClassDoc(NumpyDocString):
                 raise ValueError("No class or documentation string given")
             doc = pydoc.getdoc(cls)
 
-        NumpyDocString.__init__(self, doc)
+        RsarrayDocString.__init__(self, doc)
 
         _members = config.get("members", [])
         if _members is ALL:

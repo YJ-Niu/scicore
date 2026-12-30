@@ -1,5 +1,5 @@
 import matplotlib.pyplot as plt
-import scipy.ndimage
+import scicore.ndimage
 
 
 def plot_voxels(varray, ax, title):
@@ -12,7 +12,7 @@ fig = plt.figure(figsize=(16, 9))
 
 for i in [1, 2, 3]:
     ax = fig.add_subplot(1, 3, i, projection="3d")
-    array = scipy.ndimage.generate_binary_structure(3, i)
+    array = scicore.ndimage.generate_binary_structure(3, i)
     plot_voxels(array, ax, title=f"rank=3 \n connectivity={i}")
 
 plt.tight_layout()

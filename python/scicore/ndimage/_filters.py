@@ -301,7 +301,7 @@ def vectorized_filter(input, function, *, size=None, footprint=None, output=None
 
     See Also
     --------
-    scipy.ndimage.generic_filter
+    scicore.ndimage.generic_filter
 
     Notes
     -----
@@ -320,7 +320,7 @@ def vectorized_filter(input, function, *, size=None, footprint=None, output=None
 
     When a specialized filter is not available, this function is ideal when `function`
     is a vectorized, pure-Python callable. Even better performance may be possible
-    by passing a `scipy.LowLevelCallable` to `generic_filter`. `generic_filter` may
+    by passing a `scicore.LowLevelCallable` to `generic_filter`. `generic_filter` may
     also be preferred for expensive callables with large filter footprints and
     callables that are not vectorized (i.e. those without ``axis`` support).
 
@@ -407,7 +407,7 @@ def vectorized_filter(input, function, *, size=None, footprint=None, output=None
 
     Suppose we wish to implement a "mode" filter - a filter that selects the most
     frequently occurring value within the window. A simple (but rather slow)
-    approach is to use `generic_filter` with `scipy.stats.mode`.
+    approach is to use `generic_filter` with `scicore.stats.mode`.
 
     >>> from scicore import stats
     >>> rng = np.random.default_rng(3195824598724609246)
@@ -465,7 +465,7 @@ def vectorized_filter(input, function, *, size=None, footprint=None, output=None
         swv = cp.lib.stride_tricks.sliding_window_view
         pad = cp.pad
     else:
-        # Try to perform no-copy conversion to NumPy for padding and
+        # Try to perform no-copy conversion to rsarray for padding and
         # `sliding_window_view`. (If that fails, fine - for now, the only
         # GPU backend we support is CuPy.)
         swv = np.lib.stride_tricks.sliding_window_view
@@ -2117,12 +2117,12 @@ def median_filter(input, size=None, footprint=None, output=None,
 
     See Also
     --------
-    scipy.signal.medfilt2d
+    scicore.signal.medfilt2d
 
     Notes
     -----
     For 2-dimensional images with ``uint8``, ``float32`` or ``float64`` dtypes
-    the specialised function `scipy.signal.medfilt2d` may be faster. It is
+    the specialised function `scicore.signal.medfilt2d` may be faster. It is
     however limited to constant mode with ``cval=0``.
 
     The filter always returns the argument that would appear at index ``n // 2`` in
@@ -2132,7 +2132,7 @@ def median_filter(input, size=None, footprint=None, output=None,
     behavior in the presence of NaNs is undefined, and memory consumption scales with
     ``n**4``. For ``float16`` support, greater control over the definition of the
     filter, and to limit memory usage, consider using `vectorized_filter` with
-    NumPy functions `np.median` or `np.nanmedian`.
+    rsarray functions `np.median` or `np.nanmedian`.
 
     Examples
     --------
@@ -2215,7 +2215,7 @@ def generic_filter1d(input, function, filter_size, axis=-1,
     Parameters
     ----------
     %(input)s
-    function : {callable, scipy.LowLevelCallable}
+    function : {callable, scicore.LowLevelCallable}
         Function to apply along given axis.
     filter_size : scalar
         Length of the filter.
@@ -2235,7 +2235,7 @@ def generic_filter1d(input, function, filter_size, axis=-1,
     Notes
     -----
     This function also accepts low-level callback functions with one of
-    the following signatures and wrapped in `scipy.LowLevelCallable`:
+    the following signatures and wrapped in `scicore.LowLevelCallable`:
 
     .. code:: c
 
@@ -2255,7 +2255,7 @@ def generic_filter1d(input, function, filter_size, axis=-1,
     the filter and store the result in the array passed through
     ``output_line``. The length of the output line is passed through
     ``output_length``. ``user_data`` is the data pointer provided
-    to `scipy.LowLevelCallable` as-is.
+    to `scicore.LowLevelCallable` as-is.
 
     The callback function must return an integer error status that is zero
     if something went wrong and one otherwise. If an error occurs, you should
@@ -2321,7 +2321,7 @@ def generic_filter(input, function, size=None, footprint=None,
     Parameters
     ----------
     %(input)s
-    function : {callable, scipy.LowLevelCallable}
+    function : {callable, scicore.LowLevelCallable}
         Function to apply at each element.
     %(size_foot)s
     %(output)s
@@ -2348,7 +2348,7 @@ def generic_filter(input, function, size=None, footprint=None,
 
     Notes
     -----
-    This function is ideal for use with instances of `scipy.LowLevelCallable`;
+    This function is ideal for use with instances of `scicore.LowLevelCallable`;
     for vectorized, pure-Python callables, consider `vectorized_filter` for improved
     performance.
 
@@ -2367,7 +2367,7 @@ def generic_filter(input, function, size=None, footprint=None,
     passed through the ``buffer`` parameter, and the number of elements
     within the footprint through ``filter_size``. The calculated value is
     returned in ``return_value``. ``user_data`` is the data pointer provided
-    to `scipy.LowLevelCallable` as-is.
+    to `scicore.LowLevelCallable` as-is.
 
     The callback function must return an integer error status that is zero
     if something went wrong and one otherwise. If an error occurs, you should
@@ -2390,14 +2390,14 @@ def generic_filter(input, function, size=None, footprint=None,
     >>> import matplotlib.pyplot as plt
     >>> ascent = zoom(datasets.ascent(), 0.5)
 
-    Compute a maximum filter with kernel size 5 by passing a simple NumPy
+    Compute a maximum filter with kernel size 5 by passing a simple rsarray
     aggregation function as argument to `function`.
 
     >>> maximum_filter_result = generic_filter(ascent, np.amax, [5, 5])
 
     While a maximum filter could also directly be obtained using
     `maximum_filter`, `generic_filter` allows generic Python function or
-    `scipy.LowLevelCallable` to be used as a filter. Here, we compute the
+    `scicore.LowLevelCallable` to be used as a filter. Here, we compute the
     range between maximum and minimum value as an example for a kernel size
     of 5.
 

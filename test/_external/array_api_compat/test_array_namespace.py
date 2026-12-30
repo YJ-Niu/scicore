@@ -2,7 +2,7 @@ import subprocess
 import sys
 import warnings
 
-import numpy as np
+import rsarray as np
 import pytest
 
 import array_api_compat
@@ -24,7 +24,7 @@ def test_array_namespace(request, library, api_version, use_compat):
         pytest.raises(ValueError, lambda: array_namespace(array, use_compat=use_compat))
         return
     if (library == "sparse" and api_version in ("2023.12", "2024.12")) or (
-        library == "jax.numpy" and api_version in ("2021.12", "2022.12", "2023.12")
+        library == "jax.rsarray" and api_version in ("2021.12", "2022.12", "2023.12")
     ):
         xfail(request, "Unsupported API version")
 
@@ -33,7 +33,7 @@ def test_array_namespace(request, library, api_version, use_compat):
         namespace = array_namespace(array, api_version=api_version, use_compat=use_compat)
 
     if use_compat is False or use_compat is None and library not in wrapped_libraries:
-        if library == "jax.numpy" and not hasattr(xp, "__array_api_version__"):
+        if library == "jax.rsarray" and not hasattr(xp, "__array_api_version__"):
             # Backwards compatibility for JAX <0.4.32
             import jax.experimental.array_api
             assert namespace == jax.experimental.array_api
@@ -44,8 +44,8 @@ def test_array_namespace(request, library, api_version, use_compat):
     else:
         assert namespace == getattr(array_api_compat, library)
 
-    if library == "numpy":
-        # check that the same namespace is returned for NumPy scalars
+    if library == "rsarray":
+        # check that the same namespace is returned for rsarray scalars
         with warnings.catch_warnings():
             warnings.simplefilter('ignore', UserWarning)
 
@@ -62,15 +62,15 @@ def test_jax_backwards_compat():
     pytest.importorskip("jax")
     code = """\
 import sys
-import jax.numpy
+import jax.rsarray
 import array_api_compat
 
-array = jax.numpy.asarray([1.0, 2.0, 3.0])
+array = jax.rsarray.asarray([1.0, 2.0, 3.0])
 assert 'jax.experimental.array_api' not in sys.modules
 namespace = array_api_compat.array_namespace(array)
 
-if hasattr(jax.numpy, '__array_api_version__'):
-    assert namespace == jax.numpy
+if hasattr(jax.rsarray, '__array_api_version__'):
+    assert namespace == jax.rsarray
 else:
     import jax.experimental.array_api
     assert namespace == jax.experimental.array_api
@@ -80,8 +80,8 @@ else:
 
 def test_jax_zero_gradient():
     jax = pytest.importorskip("jax")
-    jx = jax.numpy.arange(4)
-    jax_zero = jax.vmap(jax.grad(jax.numpy.float32, allow_int=True))(jx)
+    jx = jax.rsarray.arange(4)
+    jax_zero = jax.vmap(jax.grad(jax.rsarray.float32, allow_int=True))(jx)
     assert array_namespace(jax_zero) is array_namespace(jx)
 
 

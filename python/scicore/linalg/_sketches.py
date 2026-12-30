@@ -110,7 +110,7 @@ def clarkson_woodruff_transform(input_matrix, sketch_size, rng=None):
 
     This implementation takes advantage of sparsity: computing
     a sketch takes time proportional to ``A.nnz``. Data ``A`` which
-    is in ``scipy.sparse.csc_array`` format gives the quickest
+    is in ``scicore.sparse.csc_array`` format gives the quickest
     computation time for sparse input.
 
     >>> import rsarray as np

@@ -1,7 +1,7 @@
 """
 .. note:
-    If you are looking for overrides for NumPy-specific methods, see the
-    documentation for :obj:`unumpy`. This page explains how to write
+    If you are looking for overrides for rsarray-specific methods, see the
+    documentation for :obj:`ursarray`. This page explains how to write
     back-ends and multimethods.
 
 ``uarray`` is built around a back-end protocol, and overridable multimethods.
@@ -113,4 +113,4 @@ will not be possible.
 """
 
 from ._backend import *
-__version__ = '0.8.8.dev0+aa94c5a4.scipy'
+__version__ = '0.8.8.dev0+aa94c5a4.scicore'

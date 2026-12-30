@@ -6,13 +6,13 @@ import rsarray as np
 from .common import Benchmark, is_xslow, safe_import
 
 with safe_import():
-    from scipy.optimize import linprog, OptimizeWarning
+    from scicore.optimize import linprog, OptimizeWarning
 
 with safe_import():
-    from scipy.optimize.tests.test_linprog import lpgen_2d, magic_square
+    from scicore.optimize.tests.test_linprog import lpgen_2d, magic_square
 
 with safe_import():
-    from scipy.linalg import toeplitz
+    from scicore.linalg import toeplitz
 
 methods = [("highs-ipm", {}),
            ("highs-ds", {})]
@@ -143,7 +143,7 @@ class LpGen(Benchmark):
         method, options = meth
         with warnings.catch_warnings():
             warnings.filterwarnings(
-                "ignore", "scipy.linalg.solve\nIll-conditioned", RuntimeWarning)
+                "ignore", "scicore.linalg.solve\nIll-conditioned", RuntimeWarning)
             linprog(c=self.c, A_ub=self.A, b_ub=self.b,
                     method=method, options=options)
 

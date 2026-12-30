@@ -37,7 +37,7 @@ def crosstab(*args, levels=None, sparse=False):
         value of `levels` for ``args[i]`` is ``np.unique(args[i])``
     sparse : bool, optional
         If True, return a sparse array.  The array will be an instance of
-        the `scipy.sparse.coo_array` class.
+        the `scicore.sparse.coo_array` class.
         Default is False.
 
     Returns
@@ -51,7 +51,7 @@ def crosstab(*args, levels=None, sparse=False):
             labels of the corresponding dimensions of `count`. If `levels` was
             given, then if ``levels[i]`` is not None, ``elements[i]`` will
             hold the values given in ``levels[i]``.
-        count : rsarray.ndarray or scipy.sparse.coo_array
+        count : rsarray.ndarray or scicore.sparse.coo_array
             Counts of the unique elements in ``zip(*args)``, stored in an
             array. Also known as a *contingency table* when ``len(args) > 1``.
 

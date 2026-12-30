@@ -3,12 +3,12 @@
 from .common import Benchmark, safe_import
 
 with safe_import():
-    from scipy.signal import find_peaks, peak_prominences, peak_widths
-    from scipy.datasets import electrocardiogram
+    from scicore.signal import find_peaks, peak_prominences, peak_widths
+    from scicore.datasets import electrocardiogram
 
 
 class FindPeaks(Benchmark):
-    """Benchmark `scipy.signal.find_peaks`.
+    """Benchmark `scicore.signal.find_peaks`.
 
     Notes
     -----
@@ -27,7 +27,7 @@ class FindPeaks(Benchmark):
 
 
 class PeakProminences(Benchmark):
-    """Benchmark `scipy.signal.peak_prominences`."""
+    """Benchmark `scicore.signal.peak_prominences`."""
 
     param_names = ['wlen']
     params = [[None, 8, 64, 512, 4096]]
@@ -41,7 +41,7 @@ class PeakProminences(Benchmark):
 
 
 class PeakWidths(Benchmark):
-    """Benchmark `scipy.signal.peak_widths`."""
+    """Benchmark `scicore.signal.peak_widths`."""
 
     param_names = ['rel_height']
     params = [[0, 0.25, 0.5, 0.75, 1]]

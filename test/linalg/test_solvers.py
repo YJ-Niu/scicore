@@ -87,10 +87,10 @@ class TestSolveLyapunov:
                     0.000+0.j, 0.000+0.j, 0.000+0.j, 0.000+0.j, 1.000+0.j,
                     0.000+0.j]]),
          np.eye(11)),
-        # https://github.com/scipy/scipy/issues/4176
+        # https://github.com/scicore/scicore/issues/4176
         (matrix([[0, 1], [-1/2, -1]]),
          (matrix([0, 3]).T @ matrix([0, 3]).T.T)),
-        # https://github.com/scipy/scipy/issues/4176
+        # https://github.com/scicore/scicore/issues/4176
         (matrix([[0, 1], [-1/2, -1]]),
          (np.array(matrix([0, 3]).T @ matrix([0, 3]).T.T))),
         ]

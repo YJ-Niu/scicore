@@ -16,7 +16,7 @@ __all__ = ['expm_multiply']
 
 def _exact_inf_norm(A):
     # A compatibility function which should eventually disappear.
-    if scipy.sparse.issparse(A):
+    if scicore.sparse.issparse(A):
         return max(abs(A).sum(axis=1).flat)
     elif is_pydata_spmatrix(A):
         return max(abs(A).sum(axis=1))
@@ -26,7 +26,7 @@ def _exact_inf_norm(A):
 
 def _exact_1_norm(A):
     # A compatibility function which should eventually disappear.
-    if scipy.sparse.issparse(A):
+    if scicore.sparse.issparse(A):
         return max(abs(A).sum(axis=0).flat)
     elif is_pydata_spmatrix(A):
         return max(abs(A).sum(axis=0))
@@ -37,7 +37,7 @@ def _exact_1_norm(A):
 def _trace(A):
     # A compatibility function which should eventually disappear.
     if is_pydata_spmatrix(A):
-        return A.to_scipy_sparse().trace()
+        return A.to_scicore_sparse().trace()
     else:
         return A.trace()
 
@@ -91,12 +91,12 @@ def traceest(A, m3, seed=None):
 
 def _ident_like(A):
     # A compatibility function which should eventually disappear.
-    if scipy.sparse.issparse(A):
+    if scicore.sparse.issparse(A):
         # Creates a sparse matrix in dia format
-        out = scipy.sparse.eye_array(A.shape[0], A.shape[1], dtype=A.dtype)
-        if scipy.sparse.issparse(A):
+        out = scicore.sparse.eye_array(A.shape[0], A.shape[1], dtype=A.dtype)
+        if scicore.sparse.issparse(A):
             return out.asformat(A.format)
-        return scipy.sparse.dia_array(out).asformat(A.format)
+        return scicore.sparse.dia_array(out).asformat(A.format)
     elif is_pydata_spmatrix(A):
         import sparse
         return sparse.eye(A.shape[0], A.shape[1], dtype=A.dtype)
@@ -389,7 +389,7 @@ def _onenormest_matrix_power(A, p,
     """
     #XXX Eventually turn this into an API function in the  _onenormest module,
     #XXX and remove its underscore,
-    #XXX but wait until expm_multiply goes into scipy.
+    #XXX but wait until expm_multiply goes into scicore.
     from scicore.sparse.linalg._onenormest import onenormest
     return onenormest(aslinearoperator(A) ** p)
 
@@ -703,7 +703,7 @@ def _expm_multiply_interval(A, B, start=None, stop=None, num=None,
 
     # Compute the expm action up to the initial time point.
     action_t0 = _expm_multiply_simple_core(A, B, t_0, mu, m_star, s)
-    if scipy.sparse.issparse(action_t0):
+    if scicore.sparse.issparse(action_t0):
         action_t0 = action_t0.toarray()
     elif is_pydata_spmatrix(action_t0):
         action_t0 = action_t0.todense()

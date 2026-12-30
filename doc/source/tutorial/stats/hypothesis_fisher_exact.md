@@ -51,10 +51,10 @@ We begin by formulating a null hypothesis $H_0$:
 > the acetazolamide treatment as they are with placebo.
 
 Let's assess the plausibility of this hypothesis with
-{class}`Fisher's test <scipy.stats.fisher_exact>`.
+{class}`Fisher's test <scicore.stats.fisher_exact>`.
 
 ```{code-cell}
-from scipy.stats import fisher_exact
+from scicore.stats import fisher_exact
 res = fisher_exact([[7, 17], [15, 5]], alternative='less')
 res.statistic
 ```
@@ -80,12 +80,12 @@ group. But the number of cases of acute mountain sickness is not
 (and cannot be) fixed before conducting the experiment. It is a
 consequence.
 
-{class}`Boschloo's test <scipy.stats.boschloo_exact>` does not depend on the
+{class}`Boschloo's test <scicore.stats.boschloo_exact>` does not depend on the
 assumption that the row sums are fixed, and consequently, it provides a more
 powerful test in this situation.
 
 ```{code-cell}
-from scipy.stats import boschloo_exact
+from scicore.stats import boschloo_exact
 res = boschloo_exact([[7, 17], [15, 5]], alternative='less')
 res.statistic
 ```

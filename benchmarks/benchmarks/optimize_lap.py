@@ -4,8 +4,8 @@ import rsarray as np
 from .common import Benchmark, safe_import
 
 with safe_import():
-    from scipy.optimize import linear_sum_assignment
-    from scipy.spatial.distance import cdist
+    from scicore.optimize import linear_sum_assignment
+    from scicore.spatial.distance import cdist
 
 
 def random_uniform(shape):

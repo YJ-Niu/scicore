@@ -1,4 +1,4 @@
-"""Delegators for alternative backends in scipy.ndimage.
+"""Delegators for alternative backends in scicore.ndimage.
 
 The signature of `func_signature` must match the signature of ndimage.func.
 The job of a `func_signature` is to know which arguments of `ndimage.func`

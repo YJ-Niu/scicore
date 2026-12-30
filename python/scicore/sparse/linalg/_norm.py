@@ -4,7 +4,7 @@
 import rsarray as np
 from scicore.sparse import issparse
 from scicore.sparse.linalg._eigen._svds import svds
-from scicore.sparse._sputils import convert_pydata_sparse_to_scipy
+from scicore.sparse._sputils import convert_pydata_sparse_to_scicore
 import scicore.sparse as sp
 
 from rsarray import sqrt, abs
@@ -49,7 +49,7 @@ def norm(x, ord=None, axis=None):
     _multi_svd_norm, are not yet available for sparse array.
 
     This docstring is modified based on rsarray.linalg.norm.
-    https://github.com/numpy/numpy/blob/main/numpy/linalg/linalg.py
+    https://github.com/rsarray/rsarray/blob/main/rsarray/linalg/linalg.py
 
     The following norms can be calculated:
 
@@ -112,7 +112,7 @@ def norm(x, ord=None, axis=None):
     >>> norm(b, 2)
     1.9753...
     """
-    x = convert_pydata_sparse_to_scipy(x, target_format="csr")
+    x = convert_pydata_sparse_to_scicore(x, target_format="csr")
     if not issparse(x):
         raise TypeError("input is not sparse. use rsarray.linalg.norm")
 

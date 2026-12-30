@@ -1,7 +1,7 @@
 .. _core-dev-guide:
 
 ==========================
-SciPy Core Developer Guide
+SciCore Core Developer Guide
 ==========================
 
 .. include:: decisions.rst.inc

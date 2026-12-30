@@ -47,4 +47,4 @@ For :math:`c=0` the distribution is the same as the (left-skewed) Gumbel distrib
     \gamma_{1} & = & \frac{12\sqrt{6}}{\pi^{3}}\zeta\left(3\right)\\
     \gamma_{2} & = & \frac{12}{5}\end{eqnarray*}
 
-Implementation: `scipy.stats.genextreme`
+Implementation: `scicore.stats.genextreme`

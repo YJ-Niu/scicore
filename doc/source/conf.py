@@ -11,17 +11,17 @@ from docutils.parsers.rst import Directive
 from intersphinx_registry import get_intersphinx_mapping
 import matplotlib
 import matplotlib.pyplot as plt
-from numpydoc.docscrape_sphinx import SphinxDocString
+from rsarraydoc.docscrape_sphinx import SphinxDocString
 from sphinx.util import inspect
 
-import scipy
-from scipy._lib._util import _rng_html_rewrite
+import scicore
+from scicore._lib._util import _rng_html_rewrite
 # Workaround for sphinx-doc/sphinx#6573
 # ua._Function should not be treated as an attribute
-import scipy._lib.uarray as ua
-from scipy.special._ufunc_tools import _UFuncWrapper
-from scipy.stats._distn_infrastructure import rv_generic
-from scipy.stats._multivariate import multi_rv_generic
+import scicore._lib.uarray as ua
+from scicore.special._ufunc_tools import _UFuncWrapper
+from scicore.stats._distn_infrastructure import rv_generic
+from scicore.stats._multivariate import multi_rv_generic
 
 
 old_isdesc = inspect.isdescriptor
@@ -37,7 +37,7 @@ inspect.isdescriptor = (lambda obj: old_isdesc(obj)
 
 sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 
-import numpydoc.docscrape as np_docscrape  # noqa: E402
+import rsarraydoc.docscrape as np_docscrape  # noqa: E402
 
 extensions = [
     'sphinx.ext.autodoc',
@@ -45,10 +45,10 @@ extensions = [
     'sphinx.ext.coverage',
     'sphinx.ext.mathjax',
     'sphinx.ext.intersphinx',
-    'numpydoc',
+    'rsarraydoc',
     'sphinx_copybutton',
     'sphinx_design',
-    'scipyoptdoc',
+    'scicoreoptdoc',
     'doi_role',
     'matplotlib.sphinxext.plot_directive',
     'myst_nb',
@@ -72,12 +72,12 @@ source_suffix = {'.rst': 'restructuredtext'}
 master_doc = 'index'
 
 # General substitutions.
-project = 'SciPy'
-copyright = '2008, The SciPy community'
+project = 'SciCore'
+copyright = '2008, The SciCore community'
 
 # The default replacements for |version| and |release|, also used in various
 # other places throughout the built documents.
-version = re.sub(r'\.dev.*$', r'.dev', scipy.__version__)
+version = re.sub(r'\.dev.*$', r'.dev', scicore.__version__)
 release = version
 
 if os.environ.get('CIRCLE_JOB', False) and \
@@ -151,10 +151,10 @@ warnings.filterwarnings(  # matplotlib<->pyparsing issue
 # warnings in examples (mostly) that we allow
 # TODO: eventually these should be eliminated!
 for key in (
-        'invalid escape sequence',  # numpydoc 0.8 has some bad escape chars
+        'invalid escape sequence',  # rsarraydoc 0.8 has some bad escape chars
         'The integral is probably divergent',  # stats.mielke example
         'underflow encountered in square',  # signal.filtfilt underflow
-        'underflow encountered in multiply',  # scipy.spatial.HalfspaceIntersection
+        'underflow encountered in multiply',  # scicore.spatial.HalfspaceIntersection
         'underflow encountered in nextafter',  # tuterial/interpolate.rst
         # stats.skewnorm, stats.norminvgauss, stats.gaussian_kde,
         # tutorial/stats.rst (twice):
@@ -180,15 +180,15 @@ warnings.filterwarnings(
     category=DeprecationWarning,
 )
 
-# see: https://github.com/scipy/scipy/issues/22020
+# see: https://github.com/scicore/scicore/issues/22020
 warnings.filterwarnings(
     'ignore',
-    message=r'.*py:obj reference target not found: scipy.misc.*',
+    message=r'.*py:obj reference target not found: scicore.misc.*',
     category=Warning,
 )
 warnings.filterwarnings(
     'ignore',
-    message=r'.*`scipy.stats.mstats` is deprecated.*',
+    message=r'.*`scicore.stats.mstats` is deprecated.*',
     category=DeprecationWarning,
 )
 
@@ -216,34 +216,34 @@ html_theme_options = {
     "icon_links": [
       {
         "name": "GitHub",
-        "url": "https://github.com/scipy/scipy",
+        "url": "https://github.com/scicore/scicore",
         "icon": "fa-brands fa-github",
       },
       {
         "name": "Scientific Python Forum",
-        "url": "https://discuss.scientific-python.org/c/contributor/scipy/",
-        "icon": "fa-custom fa-SciPy_Forum", # defined in file `_static/custom-icons.js`
+        "url": "https://discuss.scientific-python.org/c/contributor/scicore/",
+        "icon": "fa-custom fa-SciCore_Forum", # defined in file `_static/custom-icons.js`
         "type": "fontawesome",
       },
     ],
     "logo": {
-        "text": "SciPy",
+        "text": "SciCore",
     },
     "navbar_start": ["navbar-logo"],
     "navbar_end": ["version-switcher", "theme-switcher", "navbar-icon-links"],
     "navbar_persistent": [],
     "switcher": {
-        "json_url": "https://scipy.github.io/devdocs/_static/version_switcher.json",
+        "json_url": "https://scicore.github.io/devdocs/_static/version_switcher.json",
         "version_match": version,
     },
     "show_version_warning_banner": True,
     "secondary_sidebar_items": ["page-toc"],
     # The service https://plausible.io is used to gather simple
     # and privacy-friendly analytics for the site. The dashboard can be accessed
-    # at https://analytics.scientific-python.org/docs.scipy.org
+    # at https://analytics.scientific-python.org/docs.scicore.org
     # The Scientific-Python community is hosting and managing the account.
     "analytics": {
-        "plausible_analytics_domain": "docs.scipy.org",
+        "plausible_analytics_domain": "docs.scicore.org",
         "plausible_analytics_url": "https://views.scientific-python.org/js/script.js",
     },
 }
@@ -257,7 +257,7 @@ html_static_path = ['_static']
 html_last_updated_fmt = '%b %d, %Y'
 
 html_css_files = [
-    "scipy.css",
+    "scicore.css",
 ]
 
 # html_additional_pages = {
@@ -269,9 +269,9 @@ html_domain_indices = False
 html_copy_source = False
 html_file_suffix = '.html'
 
-htmlhelp_basename = 'scipy'
+htmlhelp_basename = 'scicore'
 
-mathjax_path = "scipy-mathjax/MathJax.js?config=scipy-mathjax"
+mathjax_path = "scicore-mathjax/MathJax.js?config=scicore-mathjax"
 
 # sphinx-copybutton configurations
 copybutton_prompt_text = r">>> |\.\.\. |\$ |In \[\d*\]: | {2,5}\.{3,}: | {5,8}: "
@@ -281,18 +281,18 @@ copybutton_prompt_is_regexp = True
 # Intersphinx configuration
 # -----------------------------------------------------------------------------
 intersphinx_mapping = get_intersphinx_mapping(
-    packages={"python", "numpy", "neps", "matplotlib", "asv", "statsmodels", "mpmath"}
+    packages={"python", "rsarray", "neps", "matplotlib", "asv", "statsmodels", "mpmath"}
 )
 
 # -----------------------------------------------------------------------------
-# Numpy extensions
+# Rsarray extensions
 # -----------------------------------------------------------------------------
 
 # If we want to do a phantom import from an XML file for all autodocs
 phantom_import_file = 'dump.xml'
 
 # Generate plots for example sections
-numpydoc_use_plots = True
+rsarraydoc_use_plots = True
 np_docscrape.ClassDoc.extra_public_methods = [  # should match class.rst
     '__call__', '__mul__', '__getitem__', '__len__', '__pow__', '__matmul__',
     '__truediv__', '__add__', '__rmul__', '__rmatmul__'
@@ -305,15 +305,15 @@ np_docscrape.ClassDoc.extra_public_methods = [  # should match class.rst
 autosummary_generate = True
 
 # maps functions with a name same as a class name that is indistinguishable
-# Ex: scipy.signal.czt and scipy.signal.CZT
+# Ex: scicore.signal.czt and scicore.signal.CZT
 # Otherwise, the stubs are overwritten when the name is same for
 # OS (like MacOS) which has a filesystem that ignores the case
 # See https://github.com/sphinx-doc/sphinx/pull/7927
 autosummary_filename_map = {
-    "scipy.signal.czt": "czt-function",
-    "scipy.signal.ShortTimeFFT.t": "scipy.signal.ShortTimeFFT.t.lower",
-    "scipy.stats.logistic": "scipy.stats.logistic.lower",
-    "scipy.stats.uniform": "scipy.stats.uniform.lower",
+    "scicore.signal.czt": "czt-function",
+    "scicore.signal.ShortTimeFFT.t": "scicore.signal.ShortTimeFFT.t.lower",
+    "scicore.stats.logistic": "scicore.stats.logistic.lower",
+    "scicore.stats.uniform": "scicore.stats.uniform.lower",
 }
 
 
@@ -362,7 +362,7 @@ for key in (
         ):
     warnings.filterwarnings(action='ignore', message='.*' + key + '.*')
 
-import numpy as np
+import rsarray as np
 np.random.seed(123)
 """
 
@@ -428,12 +428,12 @@ jupyterlite_overrides = "overrides.json"
 global_enable_try_examples = True
 try_examples_global_button_text = "Try it in your browser!"
 try_examples_global_warning_text = (
-    "SciPy's interactive examples with Jupyterlite are experimental and may"
+    "SciCore's interactive examples with Jupyterlite are experimental and may"
     " not always work as expected. Execution of cells containing imports may"
     " result in large downloads (up to 60MB of content for the first import"
-    " from SciPy). Load times when importing from SciPy may take roughly 10-20"
+    " from SciCore). Load times when importing from SciCore may take roughly 10-20"
     " seconds. If you notice any problems, feel free to open an"
-    " [issue](https://github.com/scipy/scipy/issues/new/choose)."
+    " [issue](https://github.com/scicore/scicore/issues/new/choose)."
 )
 
 # -----------------------------------------------------------------------------
@@ -443,7 +443,7 @@ try_examples_global_warning_text = (
 # Not the same as from sphinx.util import inspect and needed here
 import inspect  # noqa: E402
 
-for name in ['sphinx.ext.linkcode', 'linkcode', 'numpydoc.linkcode']:
+for name in ['sphinx.ext.linkcode', 'linkcode', 'rsarraydoc.linkcode']:
     try:
         __import__(name)
         extensions.append(name)
@@ -478,7 +478,7 @@ def linkcode_resolve(domain, info):
     # Use the original function object if it is wrapped.
     while hasattr(obj, "__wrapped__"):
         obj = obj.__wrapped__
-    # SciPy's distributions are instances of *_gen. Point to this
+    # SciCore's distributions are instances of *_gen. Point to this
     # class since it contains the implementation of all the methods.
     if isinstance(obj, rv_generic | multi_rv_generic):
         obj = obj.__class__
@@ -507,23 +507,23 @@ def linkcode_resolve(domain, info):
     else:
         linespec = ""
 
-    startdir = os.path.abspath(os.path.join(dirname(scipy.__file__), '..'))
+    startdir = os.path.abspath(os.path.join(dirname(scicore.__file__), '..'))
     fn = relpath(fn, start=startdir).replace(os.path.sep, '/')
 
-    if fn.startswith('scipy/'):
-        m = re.match(r'^.*dev0\+([a-f0-9]+)$', scipy.__version__)
-        base_url = "https://github.com/scipy/scipy/blob"
+    if fn.startswith('scicore/'):
+        m = re.match(r'^.*dev0\+([a-f0-9]+)$', scicore.__version__)
+        base_url = "https://github.com/scicore/scicore/blob"
         if m:
             return f"{base_url}/{m.group(1)}/{fn}{linespec}"
-        elif 'dev' in scipy.__version__:
+        elif 'dev' in scicore.__version__:
             return f"{base_url}/main/{fn}{linespec}"
         else:
-            return f"{base_url}/v{scipy.__version__}/{fn}{linespec}"
+            return f"{base_url}/v{scicore.__version__}/{fn}{linespec}"
     else:
         return None
 
 
-# Tell overwrite numpydoc's logic to render examples containing rng.
+# Tell overwrite rsarraydoc's logic to render examples containing rng.
 SphinxDocString._str_examples = _rng_html_rewrite(
     SphinxDocString._str_examples
 )
@@ -594,9 +594,9 @@ def _note_extension_dependency(app, what, name, obj, options, lines):
 
     Sphinx records the Python source of the module an object is documented from,
     and only falls back to the compiled module when that has no source at all. So
-    for anything re-exported into a pure-Python package -- ``scipy.special``
+    for anything re-exported into a pure-Python package -- ``scicore.special``
     re-exporting ``loggamma`` from ``_special_ufuncs*.so``, say -- it records
-    ``scipy/special/__init__.py``, and rebuilding the extension never invalidates
+    ``scicore/special/__init__.py``, and rebuilding the extension never invalidates
     the page. See gh-23440.
     """
     # an object that knows its own module is authoritative; scanning past it

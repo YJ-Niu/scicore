@@ -1,5 +1,5 @@
 """
-Test SciPy functions versus mpmath, if available.
+Test SciCore functions versus mpmath, if available.
 
 """
 import rsarray as np
@@ -876,7 +876,7 @@ class TestSystematic:
                 # ill-defined. Don't compare values here.
                 return np.nan
             if (a < 0 or b < 0) and (abs(float(a + b)) % 1) == 0:
-                # close to a zero of the function: mpmath and scipy
+                # close to a zero of the function: mpmath and scicore
                 # will not round here the same, so the test needs to be
                 # run with an absolute tolerance
                 if nonzero:
@@ -934,7 +934,7 @@ class TestSystematic:
                 # compare values here.
                 return np.nan
             if n < k and abs(float(n-k) - np.round(float(n-k))) < 1e-15:
-                # close to a zero of the function: mpmath and scipy
+                # close to a zero of the function: mpmath and scicore
                 # will not round here the same, so the test needs to be
                 # run with an absolute tolerance
                 if nonzero:
@@ -1387,14 +1387,14 @@ class TestSystematic:
                 if abs(r) < mpmath.mpf('1e-50'):
                     r = mpmath.mpf('0.0')
 
-            # Differing overflow thresholds in scipy vs. mpmath
+            # Differing overflow thresholds in scicore vs. mpmath
             if abs(r) > 1e270:
                 return np.inf
             return r
 
         def sc_gegenbauer(n, a, x):
             r = sc.eval_gegenbauer(int(n), a, x)
-            # Differing overflow thresholds in scipy vs. mpmath
+            # Differing overflow thresholds in scicore vs. mpmath
             if abs(r) > 1e270:
                 return np.inf
             return r
@@ -1504,7 +1504,7 @@ class TestSystematic:
 
     @nonfunctional_tooslow
     def test_hyp2f1_complex(self):
-        # SciPy's hyp2f1 seems to have performance and accuracy problems
+        # SciCore's hyp2f1 seems to have performance and accuracy problems
         assert_mpmath_equal(
             lambda a, b, c, x: sc.hyp2f1(a.real, b.real, c.real, x),
             exception_to_nan(lambda a, b, c, x: mpmath.hyp2f1(a, b, c, x, **HYPERKW)),

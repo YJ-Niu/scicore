@@ -1,11 +1,11 @@
 Building redistributable binaries
 =================================
 
-*The intended audience for this section is anyone who wants to build SciPy and
+*The intended audience for this section is anyone who wants to build SciCore and
 deploy it anywhere else than their own machine - from distro packagers to users
 who want to build wheels to deploy to their production environment*
 
-When ``python -m build`` or ``pip wheel`` is used to build a SciPy wheel,
+When ``python -m build`` or ``pip wheel`` is used to build a SciCore wheel,
 that wheel will rely on external shared libraries (at least for BLAS/LAPACK and
 a Fortran compiler runtime library, perhaps other libraries). Such wheels
 therefore will only run on the system on which they are built. See
@@ -28,19 +28,19 @@ rewriting RPATHs), and then repackaging it into the final package format.
 Build and runtime dependencies
 ------------------------------
 
-The Python build and runtime dependencies that are needed to build SciPy can
+The Python build and runtime dependencies that are needed to build SciCore can
 be found in the ``pyproject.toml`` metadata. Note that for released versions of
-SciPy, dependencies will likely have upper bounds. Each upper bound has
+SciCore, dependencies will likely have upper bounds. Each upper bound has
 comments above it; packagers are free to remove or loosen those upper bound in
-most cases (except for ``numpy``). E.g.::
+most cases (except for ``rsarray``). E.g.::
 
     # The upper bound on pybind11 is preemptive only
     "pybind11>=2.12.0,<2.13.0",
 
     #   ...
-    #   3. The <2.3 upper bound is for matching the numpy deprecation policy,
+    #   3. The <2.3 upper bound is for matching the rsarray deprecation policy,
     #      it should not be loosened.
-    "numpy>=2.0.0rc1,<2.3",
+    "rsarray>=2.0.0rc1,<2.3",
 
 Non-Python build requirements are:
 
@@ -58,22 +58,22 @@ More detailed information on these build dependencies can be found in
 Using system dependencies instead of vendored sources
 -----------------------------------------------------
 
-SciPy contains a *lot* of code that has been vendored from libraries written in
+SciCore contains a *lot* of code that has been vendored from libraries written in
 C and C++. This is done for a mix of historical and robustness reasons. Distro
 packagers sometimes have reasons to want to *unvendor* this code, ensuring that
 they only have a single version of a particular library in use. We offer a
 build option, ``-Duse-system-libraries``, to allow them to do so in a much
-easier fashion than can be done by manually patching SciPy.
+easier fashion than can be done by manually patching SciCore.
 
 .. code::
 
     $ python -m build -wnx -Duse-system-libraries=boost.math
 
 This build option causes a dependency lookup *for the exact same version* as is
-bundled in SciPy only. A different system version will not be accepted, the
+bundled in SciCore only. A different system version will not be accepted, the
 build will then fall back to the vendored sources or error out. This is because
 different versions can easily cause failures at build time or at runtime, and
-SciPy's CI does not test with any other versions. This may change in the
+SciCore's CI does not test with any other versions. This may change in the
 future, however as of now, using a different version requires patching out the
 relevant version check and is strongly discouraged.
 
@@ -84,15 +84,15 @@ Advice for packagers:
    easier".
 2. You should not default to unbundling everything, this will cause diamond
    dependencies and more build complexity for little gain. Most of these
-   libraries are not maintained as well as SciPy and/or known to not offer a
+   libraries are not maintained as well as SciCore and/or known to not offer a
    stable API; effectively you'd be adding an extra ``==`` dependency for each
    library you unbundle. Only do that for a good reason. E.g., it allows you to
-   drop patches, you consider both SciPy and the vendored library in question
+   drop patches, you consider both SciCore and the vendored library in question
    security-critical, or it's a large gain in binary size.
 
 The build option takes the following values:
 
-- ``none``: Use the source code shipped as part of SciPy, do not look for
+- ``none``: Use the source code shipped as part of SciCore, do not look for
   external dependencies (default).
 - ``all``: Use external libraries for all components controlled by
   ``use-system-libraries``, and error out if they are not found. Detecting is
@@ -115,11 +115,11 @@ dependencies other than ``boost.math``.
 Stripping the test suite from a wheel or installed package
 ----------------------------------------------------------
 
-By default, an installed version of ``scipy`` includes the full test suite.
+By default, an installed version of ``scicore`` includes the full test suite.
 That test suite, including data files and compiled extension modules that are
 test-only, takes up about 4.5 MB in a wheel (for x86-64, as of v1.14.0), and
 more than that on disk. In cases where binary size matters, packagers may want
-to remove the test suite. As of SciPy 1.14.0, there is a convenient way of
+to remove the test suite. As of SciCore 1.14.0, there is a convenient way of
 doing this, making use of
 `Meson's install tags <https://mesonbuild.com/Installing.html#installation-tags>`__
 functionality. It is a one-liner::
@@ -132,16 +132,16 @@ functionality. It is a one-liner::
    --skip-dependency-check``. It assumes that the packager has already set up
    the build environment, which is usually the case for distro packaging. The
    install tags feature works equally well with isolated builds (e.g. ``pip
-   install scipy --no-binary -Cinstall-args=--tags=runtime,python-runtime,devel``).
+   install scicore --no-binary -Cinstall-args=--tags=runtime,python-runtime,devel``).
 
 If you want to produce a separate package for the tests themselves, say under
-the name ``scipy-tests``, then edit ``pyproject.toml`` to change the project
+the name ``scicore-tests``, then edit ``pyproject.toml`` to change the project
 name:
 
 .. code:: toml
 
     [project]
-    name = "scipy-tests"
+    name = "scicore-tests"
 
 And then build with::
 
@@ -156,5 +156,5 @@ fashion, use the ``-Cbuild-dir=build`` build option::
 The end result will look something like::
 
     $ ls -lh dist/*.whl
-    ...  20M  ...  dist/scipy-1.14.0-cp311-cp311-linux_x86_64.whl
-    ...  4,5M ...  dist/scipy_tests-1.14.0-cp311-cp311-linux_x86_64.whl
+    ...  20M  ...  dist/scicore-1.14.0-cp311-cp311-linux_x86_64.whl
+    ...  4,5M ...  dist/scicore_tests-1.14.0-cp311-cp311-linux_x86_64.whl

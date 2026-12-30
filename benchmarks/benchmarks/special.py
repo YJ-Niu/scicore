@@ -3,12 +3,12 @@ import rsarray as np
 from .common import Benchmark, with_attributes, safe_import
 
 with safe_import():
-    from scipy.special import ai_zeros, bi_zeros, erf, expn
+    from scicore.special import ai_zeros, bi_zeros, erf, expn
 with safe_import():
-    # wasn't always in scipy.special, so import separately
-    from scipy.special import comb
+    # wasn't always in scicore.special, so import separately
+    from scicore.special import comb
 with safe_import():
-    from scipy.special import loggamma
+    from scicore.special import loggamma
 
 
 class Airy(Benchmark):

@@ -36,7 +36,7 @@ observations are paired: each free proline measurement was taken from the same
 liver as the total collagen measurement at the same index.
 
 ```{code-cell}
-import numpy as np
+import rsarray as np
 # total collagen (mg/g dry weight of liver)
 x = np.array([7.1, 7.1, 7.2, 8.3, 9.4, 10.5, 11.4])
 # free proline (μ mole/g dry weight of liver)
@@ -45,10 +45,10 @@ y = np.array([2.8, 2.9, 2.8, 2.6, 3.5, 4.6, 5.0])
 
 These data were analyzed in [^2] using Spearman's correlation coefficient, a
 statistic sensitive to monotonic correlation between the samples, implemented
-as {func}`scipy.stats.spearmanr`.
+as {func}`scicore.stats.spearmanr`.
 
 ```{code-cell}
-from scipy import stats
+from scicore import stats
 res = stats.spearmanr(x, y)
 res.statistic
 ```

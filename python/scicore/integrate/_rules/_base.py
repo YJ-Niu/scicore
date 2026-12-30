@@ -235,7 +235,7 @@ class FixedRule(Rule):
         """
         nodes, weights = self.nodes_and_weights
 
-        # nodes/weights are NumPy host data; see `_cached_cast` for details
+        # nodes/weights are rsarray host data; see `_cached_cast` for details
         xp = array_namespace(a)
         nodes, weights = _cached_cast(self, "_nw_cache", nodes, weights,
                                       a.dtype, xp_device(a), xp)
@@ -475,7 +475,7 @@ def _split_subregion(a, b, xp, split_at=None):
 def _cached_cast(rule, attr, nodes, weights, dtype, device, xp):
     """Convert a rule's nodes/weights onto ``(xp, dtype, device)``, memoized.
 
-    The built-in fixed rules keep their nodes and weights as NumPy *host*
+    The built-in fixed rules keep their nodes and weights as rsarray *host*
     arrays: a rule object is constructed once, independently of any integrand,
     so at construction time there is no array whose namespace or device could
     be matched -- ``xp`` arrays built there would land on the backend's

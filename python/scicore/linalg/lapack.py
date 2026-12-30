@@ -1,5 +1,5 @@
 """
-Low-level LAPACK functions (:mod:`scipy.linalg.lapack`)
+Low-level LAPACK functions (:mod:`scicore.linalg.lapack`)
 =======================================================
 
 This module contains low-level functions from the LAPACK library.
@@ -28,13 +28,13 @@ This module contains low-level functions from the LAPACK library.
 
    These functions do little to no error checking.
    It is possible to cause crashes by misusing them,
-   so prefer using the higher-level routines in `scipy.linalg`.
+   so prefer using the higher-level routines in `scicore.linalg`.
 
 .. note::
 
     Prefer using ``get_lapack_funcs`` to importing the bare functions directly.
     If you do, for example, ``from scicore.linalg.lapack import dsysv``, the ``dsysv``
-    function may be either LP64 or ILP64, depending on how SciPy is built.
+    function may be either LP64 or ILP64, depending on how SciCore is built.
 
     The following is more robust:
 
@@ -920,7 +920,7 @@ else:
     _flapack_64 = None
 
 if not (HAS_LP64 or HAS_ILP64):
-    raise RuntimeError("SciPy needs either LP64 or ILP64 LAPACK.")
+    raise RuntimeError("SciCore needs either LP64 or ILP64 LAPACK.")
 
 if HAS_LP64:
     from scicore.linalg._flapack import *  # noqa: F403
@@ -976,14 +976,14 @@ def get_lapack_funcs(names, arrays=(), dtype=None, ilp64="preferred"):
 
     See Also
     --------
-    scipy.linalg.blas.get_blas_funcs
+    scicore.linalg.blas.get_blas_funcs
         A similar routine for selecting BLAS functions.
 
     Notes
     -----
     In LAPACK, the naming convention is that all functions start with a
     type prefix, which depends on the type of the principal
-    matrix. These can be one of ``{'s', 'd', 'c', 'z'}`` for the NumPy
+    matrix. These can be one of ``{'s', 'd', 'c', 'z'}`` for the rsarray
     types ``{float32, float64, complex64, complex128}`` respectively, and
     are stored in attribute ``typecode`` of the returned functions.
 
@@ -1045,7 +1045,7 @@ def get_lapack_funcs(names, arrays=(), dtype=None, ilp64="preferred"):
                           ilp64=False)
     else:
         if not HAS_ILP64:
-            raise RuntimeError("LAPACK ILP64 routine requested, but Scipy "
+            raise RuntimeError("LAPACK ILP64 routine requested, but Scicore "
                                "compiled only with 32-bit LAPACK")
         return _get_funcs(names, arrays, dtype,
                           "LAPACK", _flapack_64, "flapack_64", _lapack_alias,

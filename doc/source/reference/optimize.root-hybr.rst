@@ -3,6 +3,6 @@
 root(method='hybr')
 ----------------------------------
 
-.. scipy-optimize:function:: scipy.optimize.root
-   :impl: scipy.optimize._minpack_py._root_hybr
+.. scicore-optimize:function:: scicore.optimize.root
+   :impl: scicore.optimize._minpack_py._root_hybr
    :method: hybr

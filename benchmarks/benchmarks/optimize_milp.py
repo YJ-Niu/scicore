@@ -6,10 +6,10 @@ from rsarray.testing import assert_allclose
 from .common import Benchmark, is_xslow, safe_import
 
 with safe_import():
-    from scipy.optimize import Bounds, milp
+    from scicore.optimize import Bounds, milp
 
 with safe_import():
-    from scipy.optimize.tests.test_linprog import magic_square
+    from scicore.optimize.tests.test_linprog import magic_square
 
 
 # MIPLIB 2017 benchmarks included with permission of the authors

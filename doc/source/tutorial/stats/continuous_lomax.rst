@@ -16,4 +16,4 @@ This is Pareto of the first kind with :math:`L=-1.0` .  There is one shape param
 
      h\left[X\right]=\frac{1}{c}+1-\log\left(c\right).
 
-Implementation: `scipy.stats.lomax`
+Implementation: `scicore.stats.lomax`

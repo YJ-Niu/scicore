@@ -31,7 +31,7 @@
 # OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
 # DAMAGE.
 
-# The Poisson binomial distribution functions copyright SciPy developers 2026.
+# The Poisson binomial distribution functions copyright SciCore developers 2026.
 
 """Some more special functions which may be useful for multivariate statistical
 analysis."""
@@ -157,7 +157,7 @@ _poisson_binom_cdf_doc = (
         Optional output array for the function results.
     **kwargs
         For other keyword-only arguments, see the
-        `NumPy ufunc docs <https://numpy.org/doc/stable/reference/ufuncs.html#optional-keyword-arguments>`_.
+        `rsarray ufunc docs <https://rsarray.org/doc/stable/reference/ufuncs.html#optional-keyword-arguments>`_.
 
     Returns
     -------
@@ -166,7 +166,7 @@ _poisson_binom_cdf_doc = (
 
     See Also
     --------
-    scipy.stats.poisson_binom
+    scicore.stats.poisson_binom
 
     Notes
     -----
@@ -219,5 +219,5 @@ poisson_binom_cdf = _with_cache_optimization(
     docstring=_poisson_binom_cdf_doc,
     ufunc=_gufuncs._poisson_binom_cdf,
     cache_arg_indices=[1],
-    module="scipy.special._spfun_stats",
+    module="scicore.special._spfun_stats",
 )

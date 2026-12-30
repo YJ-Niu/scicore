@@ -10,7 +10,7 @@ from ._common import ConfidenceInterval
 
 class BinomTestResult:
     """
-    Result of `scipy.stats.binomtest`.
+    Result of `scicore.stats.binomtest`.
 
     Attributes
     ----------
@@ -181,7 +181,7 @@ def _binom_wilson_conf_int(k, n, confidence_level, alternative, correction, *, x
 
 @xp_capabilities(
     skip_backends=[('dask.array', "")], cpu_only=True,
-    reason="binomial distribution ufuncs only available for NumPy",
+    reason="binomial distribution ufuncs only available for rsarray",
     extra_note="`alternative='two-sided'` is incompatible with JAX arrays.",
 )
 def binomtest(k, n, p=0.5, alternative='two-sided'):
@@ -195,7 +195,7 @@ def binomtest(k, n, p=0.5, alternative='two-sided'):
     as section 24.5 of [2]_.
 
     The documentation is written as though the function accepts and returns Python
-    scalars, but the function is vectorized to work elementwise with NumPy arrays.
+    scalars, but the function is vectorized to work elementwise with rsarray arrays.
 
     Parameters
     ----------
@@ -213,7 +213,7 @@ def binomtest(k, n, p=0.5, alternative='two-sided'):
 
     Returns
     -------
-    result : `~scipy.stats._result_classes.BinomTestResult` instance
+    result : `~scicore.stats._result_classes.BinomTestResult` instance
         The return value is an object with the following attributes:
 
         k : int
@@ -400,7 +400,7 @@ class _SimpleBinomial:
 
     def f(self, x, fun):
         xp = self.xp
-        return xpx.lazy_apply(fun, x, self.n, self.p, as_numpy=True, xp=xp)
+        return xpx.lazy_apply(fun, x, self.n, self.p, as_rsarray=True, xp=xp)
 
     def cdf(self, x):
         return self.xp.where(x >= 0, self.f(self.xp.floor(x), scu._binom_cdf), 0.0)

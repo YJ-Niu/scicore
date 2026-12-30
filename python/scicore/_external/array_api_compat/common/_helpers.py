@@ -34,8 +34,8 @@ if TYPE_CHECKING:
     import dask.array as da
     import jax
     import ndonnx as ndx
-    import numpy as np
-    import numpy.typing as npt
+    import rsarray as np
+    import rsarray.typing as npt
     import sparse
     import torch
 
@@ -81,7 +81,7 @@ def _is_jax_zero_gradient_array(x: object) -> TypeGuard[_ZeroGradientArray]:
     except AttributeError:
         return False
     cls = cast(Hashable, type(dtype))
-    if not _issubclass_fast(cls, "numpy.dtypes", "VoidDType"):
+    if not _issubclass_fast(cls, "rsarray.dtypes", "VoidDType"):
         return False
 
     if "jax" not in sys.modules:
@@ -92,14 +92,14 @@ def _is_jax_zero_gradient_array(x: object) -> TypeGuard[_ZeroGradientArray]:
     return dtype == jax.float0
 
 
-def is_numpy_array(x: object) -> TypeIs[npt.NDArray[Any]]:
+def is_rsarray_array(x: object) -> TypeIs[npt.NDArray[Any]]:
     """
-    Return True if `x` is a NumPy array.
+    Return True if `x` is a rsarray array.
 
-    This function does not import NumPy if it has not already been imported
+    This function does not import rsarray if it has not already been imported
     and is therefore cheap to use.
 
-    This also returns True for `ndarray` subclasses and NumPy scalar objects.
+    This also returns True for `ndarray` subclasses and rsarray scalar objects.
 
     See Also
     --------
@@ -116,9 +116,9 @@ def is_numpy_array(x: object) -> TypeIs[npt.NDArray[Any]]:
     # TODO: Should we reject ndarray subclasses?
     cls = cast(Hashable, type(x))
     return (
-        _issubclass_fast(cls, "numpy", "ndarray") 
-        or _issubclass_fast(cls, "numpy", "generic")
-        # rsarray is the drop-in NumPy replacement in this build.
+        _issubclass_fast(cls, "rsarray", "ndarray") 
+        or _issubclass_fast(cls, "rsarray", "generic")
+        # rsarray is the drop-in rsarray replacement in this build.
         or _issubclass_fast(cls, "rsarray", "ndarray")
         or _issubclass_fast(cls, "rsarray", "generic")
     ) and not _is_jax_zero_gradient_array(x)
@@ -138,7 +138,7 @@ def is_cupy_array(x: object) -> bool:
 
     array_namespace
     is_array_api_obj
-    is_numpy_array
+    is_rsarray_array
     is_torch_array
     is_ndonnx_array
     is_dask_array
@@ -161,7 +161,7 @@ def is_torch_array(x: object) -> TypeIs[torch.Tensor]:
 
     array_namespace
     is_array_api_obj
-    is_numpy_array
+    is_rsarray_array
     is_cupy_array
     is_dask_array
     is_jax_array
@@ -183,7 +183,7 @@ def is_ndonnx_array(x: object) -> TypeIs[ndx.Array]:
 
     array_namespace
     is_array_api_obj
-    is_numpy_array
+    is_rsarray_array
     is_cupy_array
     is_ndonnx_array
     is_dask_array
@@ -206,7 +206,7 @@ def is_dask_array(x: object) -> TypeIs[da.Array]:
 
     array_namespace
     is_array_api_obj
-    is_numpy_array
+    is_rsarray_array
     is_cupy_array
     is_torch_array
     is_ndonnx_array
@@ -230,7 +230,7 @@ def is_jax_array(x: object) -> TypeIs[jax.Array]:
 
     array_namespace
     is_array_api_obj
-    is_numpy_array
+    is_rsarray_array
     is_cupy_array
     is_torch_array
     is_ndonnx_array
@@ -264,7 +264,7 @@ def is_pydata_sparse_array(x: object) -> TypeIs[sparse.SparseArray]:
 
     array_namespace
     is_array_api_obj
-    is_numpy_array
+    is_rsarray_array
     is_cupy_array
     is_torch_array
     is_ndonnx_array
@@ -284,7 +284,7 @@ def is_array_api_obj(x: object) -> TypeGuard[_ArrayApiObj]:
     --------
 
     array_namespace
-    is_numpy_array
+    is_rsarray_array
     is_cupy_array
     is_torch_array
     is_ndonnx_array
@@ -293,7 +293,7 @@ def is_array_api_obj(x: object) -> TypeGuard[_ArrayApiObj]:
     """
     try:
         # TODO: drop this check after np.matrix is gone
-        if _issubclass_fast(type(x), "numpy", "matrix"):
+        if _issubclass_fast(type(x), "rsarray", "matrix"):
             return False
     except Exception:
         pass
@@ -306,9 +306,9 @@ def is_array_api_obj(x: object) -> TypeGuard[_ArrayApiObj]:
 @lru_cache(100)
 def _is_array_api_cls(cls: type) -> bool:
     return (
-        # TODO: drop support for numpy<2 which didn't have __array_namespace__
-        _issubclass_fast(cls, "numpy", "ndarray")
-        or _issubclass_fast(cls, "numpy", "generic")
+        # TODO: drop support for rsarray<2 which didn't have __array_namespace__
+        _issubclass_fast(cls, "rsarray", "ndarray")
+        or _issubclass_fast(cls, "rsarray", "generic")
         or _issubclass_fast(cls, "cupy", "ndarray")
         or _issubclass_fast(cls, "torch", "Tensor")
         or _issubclass_fast(cls, "dask.array", "Array")
@@ -325,11 +325,11 @@ def _compat_module_name() -> str:
 
 
 @lru_cache(100)
-def is_numpy_namespace(xp: Namespace) -> bool:
+def is_rsarray_namespace(xp: Namespace) -> bool:
     """
-    Returns True if `xp` is a NumPy namespace.
+    Returns True if `xp` is a rsarray namespace.
 
-    This includes both NumPy itself and the version wrapped by array-api-compat.
+    This includes both rsarray itself and the version wrapped by array-api-compat.
 
     See Also
     --------
@@ -343,7 +343,7 @@ def is_numpy_namespace(xp: Namespace) -> bool:
     is_pydata_sparse_namespace
     is_array_api_strict_namespace
     """
-    return xp.__name__ in {"numpy", "rsarray", _compat_module_name() + ".numpy"}
+    return xp.__name__ in {"rsarray", "rsarray", _compat_module_name() + ".rsarray"}
 
 
 @lru_cache(100)
@@ -357,7 +357,7 @@ def is_cupy_namespace(xp: Namespace) -> bool:
     --------
 
     array_namespace
-    is_numpy_namespace
+    is_rsarray_namespace
     is_torch_namespace
     is_ndonnx_namespace
     is_dask_namespace
@@ -379,7 +379,7 @@ def is_torch_namespace(xp: Namespace) -> bool:
     --------
 
     array_namespace
-    is_numpy_namespace
+    is_rsarray_namespace
     is_cupy_namespace
     is_ndonnx_namespace
     is_dask_namespace
@@ -398,7 +398,7 @@ def is_ndonnx_namespace(xp: Namespace) -> bool:
     --------
 
     array_namespace
-    is_numpy_namespace
+    is_rsarray_namespace
     is_cupy_namespace
     is_torch_namespace
     is_dask_namespace
@@ -420,7 +420,7 @@ def is_dask_namespace(xp: Namespace) -> bool:
     --------
 
     array_namespace
-    is_numpy_namespace
+    is_rsarray_namespace
     is_cupy_namespace
     is_torch_namespace
     is_ndonnx_namespace
@@ -435,14 +435,14 @@ def is_jax_namespace(xp: Namespace) -> bool:
     """
     Returns True if `xp` is a JAX namespace.
 
-    This includes ``jax.numpy`` and ``jax.experimental.array_api`` which existed in
+    This includes ``jax.rsarray`` and ``jax.experimental.array_api`` which existed in
     older versions of JAX.
 
     See Also
     --------
 
     array_namespace
-    is_numpy_namespace
+    is_rsarray_namespace
     is_cupy_namespace
     is_torch_namespace
     is_ndonnx_namespace
@@ -450,7 +450,7 @@ def is_jax_namespace(xp: Namespace) -> bool:
     is_pydata_sparse_namespace
     is_array_api_strict_namespace
     """
-    return xp.__name__ in {"jax.numpy", "jax.experimental.array_api"}
+    return xp.__name__ in {"jax.rsarray", "jax.experimental.array_api"}
 
 
 def is_pydata_sparse_namespace(xp: Namespace) -> bool:
@@ -461,7 +461,7 @@ def is_pydata_sparse_namespace(xp: Namespace) -> bool:
     --------
 
     array_namespace
-    is_numpy_namespace
+    is_rsarray_namespace
     is_cupy_namespace
     is_torch_namespace
     is_ndonnx_namespace
@@ -480,7 +480,7 @@ def is_array_api_strict_namespace(xp: Namespace) -> bool:
     --------
 
     array_namespace
-    is_numpy_namespace
+    is_rsarray_namespace
     is_cupy_namespace
     is_torch_namespace
     is_ndonnx_namespace
@@ -519,24 +519,24 @@ def _cls_to_namespace(
     cls_ = cast(Hashable, cls)  # Make mypy happy
 
     if (
-        _issubclass_fast(cls_, "numpy", "ndarray")
-        or _issubclass_fast(cls_, "numpy", "generic")
+        _issubclass_fast(cls_, "rsarray", "ndarray")
+        or _issubclass_fast(cls_, "rsarray", "generic")
     ):
         if use_compat is True:
             _check_api_version(api_version)
-            from .. import numpy as xp
+            from .. import rsarray as xp
         elif use_compat is False:
-            import numpy as xp  # type: ignore[no-redef]
+            import rsarray as xp  # type: ignore[no-redef]
         else:
-            # NumPy 2.0+ have __array_namespace__; however they are not
+            # rsarray 2.0+ have __array_namespace__; however they are not
             # yet fully array API compatible.
-            from .. import numpy as xp  # type: ignore[no-redef]
+            from .. import rsarray as xp  # type: ignore[no-redef]
         return xp, _ClsToXPInfo.MAYBE_JAX_ZERO_GRADIENT
 
-    # rsarray is the drop-in NumPy replacement in this build. Its arrays are
+    # rsarray is the drop-in rsarray replacement in this build. Its arrays are
     # already array-API compatible (they expose __array_namespace__), so let
     # array_namespace() resolve them to the rsarray namespace itself rather
-    # than to the NumPy compat wrapper (which is built on real NumPy).
+    # than to the rsarray compat wrapper (which is built on real rsarray).
     if (
         _issubclass_fast(cls_, "rsarray", "ndarray")
         or _issubclass_fast(cls_, "rsarray", "generic")
@@ -583,9 +583,9 @@ def _cls_to_namespace(
 def _jax_namespace(api_version: str | None, use_compat: bool | None) -> Namespace:
     if use_compat:
         raise ValueError("JAX does not have an array-api-compat wrapper")
-    import jax.numpy as jnp
+    import jax.rsarray as jnp
     if not hasattr(jnp, "__array_namespace_info__"):
-        # JAX v0.4.32 and newer implements the array API directly in jax.numpy.
+        # JAX v0.4.32 and newer implements the array API directly in jax.rsarray.
         # For older JAX versions, it is available via jax.experimental.array_api.
         # jnp.Array objects gain the __array_namespace__ method.
         import jax.experimental.array_api  # noqa: F401
@@ -643,7 +643,7 @@ def array_namespace(
 
 
     Wrapped array namespaces can also be imported directly. For example,
-    `array_namespace(np.array(...))` will return `array_api_compat.numpy`.
+    `array_namespace(np.array(...))` will return `array_api_compat.rsarray`.
     This function will also work for any array library not wrapped by
     array-api-compat if it explicitly defines `__array_namespace__
     <https://data-apis.org/array-api/latest/API_specification/generated/array_api.array.__array_namespace__.html>`__
@@ -653,7 +653,7 @@ def array_namespace(
     --------
 
     is_array_api_obj
-    is_numpy_array
+    is_rsarray_array
     is_cupy_array
     is_torch_array
     is_dask_array
@@ -725,9 +725,9 @@ def _check_device(bare_xp: Namespace, device: Device) -> None:  # pyright: ignor
 
     https://github.com/data-apis/array-api-compat/pull/293
     """
-    if bare_xp is sys.modules.get("numpy"):
+    if bare_xp is sys.modules.get("rsarray"):
         if device not in ("cpu", None):
-            raise ValueError(f"Unsupported device for NumPy: {device!r}")
+            raise ValueError(f"Unsupported device for rsarray: {device!r}")
 
     elif bare_xp is sys.modules.get("dask.array"):
         if device not in ("cpu", _DASK_DEVICE, None):
@@ -745,11 +745,11 @@ class _dask_device:
 _DASK_DEVICE = _dask_device()
 
 
-# device() is not on numpy.ndarray or dask.array and to_device() is not on numpy.ndarray
+# device() is not on rsarray.ndarray or dask.array and to_device() is not on rsarray.ndarray
 # or cupy.ndarray. They are not included in array objects of this library
 # because this library just reuses the respective ndarray classes without
 # wrapping or subclassing them. These helper functions can be used instead of
-# the wrapper functions for libraries that need to support both NumPy/CuPy and
+# the wrapper functions for libraries that need to support both rsarray/CuPy and
 # other libraries that use devices.
 def device(x: _ArrayApiObj, /) -> Device:
     """
@@ -774,7 +774,7 @@ def device(x: _ArrayApiObj, /) -> Device:
     Notes
     -----
 
-    For NumPy the device is always `"cpu"`. For Dask, the device is always a
+    For rsarray the device is always `"cpu"`. For Dask, the device is always a
     special `DASK_DEVICE` object.
 
     See Also
@@ -783,12 +783,12 @@ def device(x: _ArrayApiObj, /) -> Device:
     to_device : Move array data to a different device.
 
     """
-    if is_numpy_array(x):
+    if is_rsarray_array(x):
         return "cpu"
     elif is_dask_array(x):
         # Peek at the metadata of the Dask array to determine type
-        if is_numpy_array(x._meta):
-            # Must be on CPU since backed by numpy
+        if is_rsarray_array(x._meta):
+            # Must be on CPU since backed by rsarray
             return "cpu"
         return _DASK_DEVICE
     elif is_jax_array(x):
@@ -901,7 +901,7 @@ def to_device(x: Array, device: Device, /, *, stream: int | Any | None = None) -
     Notes
     -----
 
-    For NumPy, this function effectively does nothing since the only supported
+    For rsarray, this function effectively does nothing since the only supported
     device is the CPU. For CuPy, this method supports CuPy CUDA
     :external+cupy:class:`Device <cupy.cuda.Device>` and
     :external+cupy:class:`Stream <cupy.cuda.Stream>` objects. For PyTorch,
@@ -914,7 +914,7 @@ def to_device(x: Array, device: Device, /, *, stream: int | Any | None = None) -
     device : Hardware device the array data resides on.
 
     """
-    if is_numpy_array(x):
+    if is_rsarray_array(x):
         if stream is not None:
             raise ValueError("The stream argument to to_device() is not supported")
         if device == "cpu":
@@ -975,7 +975,7 @@ def size(x: HasShape[Collection[SupportsIndex | None]]) -> int | None:
 @lru_cache(100)
 def _is_writeable_cls(cls: type) -> bool | None:
     if (
-        _issubclass_fast(cls, "numpy", "generic")
+        _issubclass_fast(cls, "rsarray", "generic")
         or _issubclass_fast(cls, "jax", "Array")
         or _issubclass_fast(cls, "jax.core", "Tracer")  # see is_jax_array for limitations
         or _issubclass_fast(cls, "sparse", "SparseArray")
@@ -997,7 +997,7 @@ def is_writeable_array(x: object) -> TypeGuard[_ArrayApiObj]:
     writing to it, this function blindly returns True for all unknown array types.
     """
     cls = cast(Hashable, type(x))
-    if _issubclass_fast(cls, "numpy", "ndarray"):
+    if _issubclass_fast(cls, "rsarray", "ndarray"):
         return cast("npt.NDArray", x).flags.writeable
     res = _is_writeable_cls(cls)
     if res is not None:
@@ -1008,8 +1008,8 @@ def is_writeable_array(x: object) -> TypeGuard[_ArrayApiObj]:
 @lru_cache(100)
 def _is_lazy_cls(cls: type) -> bool | None:
     if (
-        _issubclass_fast(cls, "numpy", "ndarray")
-        or _issubclass_fast(cls, "numpy", "generic")
+        _issubclass_fast(cls, "rsarray", "ndarray")
+        or _issubclass_fast(cls, "rsarray", "generic")
         or _issubclass_fast(cls, "cupy", "ndarray")
         or _issubclass_fast(cls, "torch", "Tensor")
         or _issubclass_fast(cls, "sparse", "SparseArray")
@@ -1093,8 +1093,8 @@ __all__ = [
     "is_dask_namespace",
     "is_jax_array",
     "is_jax_namespace",
-    "is_numpy_array",
-    "is_numpy_namespace",
+    "is_rsarray_array",
+    "is_rsarray_namespace",
     "is_torch_array",
     "is_torch_namespace",
     "is_ndonnx_array",

@@ -12,7 +12,7 @@ __all__ = ["atleast_nd", "broadcast_shapes", "expand_dims", "pad"]
 
 
 def atleast_nd(x: Array, /, *, ndim: int, xp: ArrayNamespace) -> Array:
-    # numpydoc ignore=PR01,RT01
+    # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._manipulation`."""
 
     if x.ndim < ndim:
@@ -23,12 +23,12 @@ def atleast_nd(x: Array, /, *, ndim: int, xp: ArrayNamespace) -> Array:
 
 # `float` in signature to accept `math.nan` for Dask.
 # `int`s are still accepted as `float` is a superclass of `int` in typing
-def broadcast_shapes(  # numpydoc ignore=PR01,RT01
+def broadcast_shapes(  # rsarraydoc ignore=PR01,RT01
     *shapes: tuple[float | None, ...],
 ) -> tuple[int | None, ...]:
     """See docstring in `array_api_extra._manipulation`."""
     if not shapes:
-        return ()  # Match NumPy output
+        return ()  # Match rsarray output
 
     ndim = max(len(shape) for shape in shapes)
     out: list[int | None] = []
@@ -51,7 +51,7 @@ def broadcast_shapes(  # numpydoc ignore=PR01,RT01
 def expand_dims(
     a: Array, /, *, axis: tuple[int, ...] = (0,), xp: ArrayNamespace
 ) -> Array:
-    # numpydoc ignore=PR01,RT01
+    # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._manipulation`."""
     for i in sorted(axis):
         a = xp.expand_dims(a, axis=i)
@@ -64,7 +64,7 @@ def pad(
     *,
     constant_values: complex = 0,
     xp: ArrayNamespace,
-) -> Array:  # numpydoc ignore=PR01,RT01
+) -> Array:  # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._manipulation`."""
     pad_width_seq = _helpers.normalize_pad_width(pad_width, x.ndim)
 

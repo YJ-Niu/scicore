@@ -193,13 +193,13 @@ def _remove_redundancy_pivot_dense(A, rhs, true_rank=None):
             j = b[i-1]
             lu = bg_update_dense(lu, perm_r, A[:, j], i-1)
         except Exception:
-            lu = scipy.linalg.lu_factor(A[:, b])
+            lu = scicore.linalg.lu_factor(A[:, b])
             LU, p = lu
             perm_r = list(range(m))
             for i1, i2 in enumerate(p):
                 perm_r[i1], perm_r[i2] = perm_r[i2], perm_r[i1]
 
-        pi = scipy.linalg.lu_solve(lu, e, trans=1)
+        pi = scicore.linalg.lu_solve(lu, e, trans=1)
 
         js = js_candidates[js_mask]
         batch = 50
@@ -289,7 +289,7 @@ def _remove_redundancy_pivot_sparse(A, rhs):
     d = []                  # Indices of dependent rows
 
     A_orig = A
-    A = scipy.sparse.hstack((scipy.sparse.eye_array(m), A)).tocsc()
+    A = scicore.sparse.hstack((scicore.sparse.eye_array(m), A)).tocsc()
     e = np.zeros(m)
 
     # Implements basic algorithm from [2]
@@ -309,7 +309,7 @@ def _remove_redundancy_pivot_sparse(A, rhs):
     # I tried and tried and tried to improve performance using the
     # Bartels-Golub update. It works, but it's only practical if the LU
     # factorization can be specialized as described, and that is not possible
-    # until the SciPy SuperLU interface permits control over column
+    # until the SciCore SuperLU interface permits control over column
     # permutation - see issue #7700.
 
     for i in v:
@@ -319,7 +319,7 @@ def _remove_redundancy_pivot_sparse(A, rhs):
         if i > 0:
             e[i-1] = 0
 
-        pi = scipy.sparse.linalg.spsolve(B.transpose(), e).reshape(-1, 1)
+        pi = scicore.sparse.linalg.spsolve(B.transpose(), e).reshape(-1, 1)
 
         js = list(k-set(b))  # not efficient, but this is not the time sink...
 

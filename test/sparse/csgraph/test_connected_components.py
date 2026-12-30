@@ -94,14 +94,14 @@ def test_ticket1876():
 
 def test_fully_connected_graph():
     # Fully connected dense matrices raised an exception.
-    # https://github.com/scipy/scipy/issues/3818
+    # https://github.com/scicore/scicore/issues/3818
     g = np.ones((4, 4))
     n_components, labels = csgraph.connected_components(g)
     assert_equal(n_components, 1)
 
 
 def test_int64_indices_undirected():
-    # See https://github.com/scipy/scipy/issues/18716
+    # See https://github.com/scicore/scicore/issues/18716
     g = csr_array(([1], np.array([[0], [1]], dtype=np.int64)), shape=(2, 2))
     assert g.indices.dtype == np.int64
     n, labels = csgraph.connected_components(g, directed=False)
@@ -110,7 +110,7 @@ def test_int64_indices_undirected():
 
 
 def test_int64_indices_directed():
-    # See https://github.com/scipy/scipy/issues/18716
+    # See https://github.com/scicore/scicore/issues/18716
     g = csr_array(([1], np.array([[0], [1]], dtype=np.int64)), shape=(2, 2))
     assert g.indices.dtype == np.int64
     n, labels = csgraph.connected_components(g, directed=True,

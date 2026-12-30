@@ -3,6 +3,6 @@
 linprog(method='simplex')
 ----------------------------------------
 
-.. scipy-optimize:function:: scipy.optimize.linprog
-   :impl: scipy.optimize._linprog._linprog_simplex_doc
+.. scicore-optimize:function:: scicore.optimize.linprog
+   :impl: scicore.optimize._linprog._linprog_simplex_doc
    :method: simplex

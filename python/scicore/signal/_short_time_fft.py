@@ -9,7 +9,7 @@
 # * The HTML documentation currently renders each method/property on a separate
 #   page without reference to the parent class. Thus, a link to `ShortTimeFFT`
 #   was added to the "See Also" section of each method/property. These links
-#   can be removed, when SciPy updates ``pydata-sphinx-theme`` to >= 0.13.3
+#   can be removed, when SciCore updates ``pydata-sphinx-theme`` to >= 0.13.3
 #   (currently 0.9). Consult Issue 18512 and PR 16660 for further details.
 
 
@@ -226,7 +226,7 @@ class ShortTimeFFT:
     r"""Provide a parametrized discrete Short-time Fourier transform (stft)
     and its inverse (istft).
 
-    .. currentmodule:: scipy.signal.ShortTimeFFT
+    .. currentmodule:: scicore.signal.ShortTimeFFT
 
     The `~ShortTimeFFT.stft` calculates sequential FFTs by sliding a
     window (`win`) over an input signal by `hop` increments. It can be used to
@@ -248,7 +248,7 @@ class ShortTimeFFT:
 
     By default, the so-called canonical dual window is used. It is the window with
     minimal energy among all possible dual windows. `from_win_equals_dual` and
-    `~scipy.signal.closest_STFT_dual_window` provide means for utilizing alternative
+    `~scicore.signal.closest_STFT_dual_window` provide means for utilizing alternative
     dual windows. Note that `win` is also always a dual window of `dual_win`.
 
     Due to the convention of time t = 0 being at the first sample of the input
@@ -425,7 +425,7 @@ class ShortTimeFFT:
     _cache_f: tuple[tuple[FFT_MODE_TYPE, int, float], np.ndarray] = \
         ('onesided', -1, 1.), np.ndarray([])
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, win: np.ndarray, hop: int, fs: float, *,
@@ -609,7 +609,7 @@ class ShortTimeFFT:
 
         See Also
         --------
-        scipy.signal.get_window: Return a window of a given length and type.
+        scicore.signal.get_window: Return a window of a given length and type.
         from_dual: Create instance using dual window.
         ShortTimeFFT: Create instance using standard initializer.
         """
@@ -691,7 +691,7 @@ class ShortTimeFFT:
         The reason of distinguishing between no scaling (i.e., parameter `scale_to` is
         ``None``) and unitary scaling (i.e., ``scale_to = 'unitary'``) is due to the
         utilized FFT function not being unitary (i.e., using the default value
-        ``'backward'`` for the `~scipy.fft.fft` parameter `norm`).
+        ``'backward'`` for the `~scicore.fft.fft` parameter `norm`).
 
 
         See Also
@@ -886,14 +886,14 @@ class ShortTimeFFT:
 
         'twosided':
             Two-sided FFT, where values for the negative frequencies are in
-            upper half of the array. Corresponds to :func:`~scipy.fft.fft()`.
+            upper half of the array. Corresponds to :func:`~scicore.fft.fft()`.
         'centered':
             Two-sided FFT with the values being ordered along monotonically
             increasing frequencies. Corresponds to applying
-            :func:`~scipy.fft.fftshift()` to :func:`~scipy.fft.fft()`.
+            :func:`~scicore.fft.fftshift()` to :func:`~scicore.fft.fft()`.
         'onesided':
             Calculates only values for non-negative frequency values.
-            Corresponds to :func:`~scipy.fft.rfft()`.
+            Corresponds to :func:`~scicore.fft.rfft()`.
         'onesided2X':
             Like `onesided`, but the non-zero frequencies are doubled if
             `scaling` is set to 'magnitude' or multiplied by ``sqrt(2)`` if
@@ -1165,7 +1165,7 @@ class ShortTimeFFT:
         p_range: Determine and validate slice index range.
         stft_detrend: STFT with detrended segments.
         t: Times of STFT for an input signal with `n` samples.
-        :class:`scipy.signal.ShortTimeFFT`: Class this method belongs to.
+        :class:`scicore.signal.ShortTimeFFT`: Class this method belongs to.
         """
         return self.stft_detrend(x, None, p0, p1, k_offset=k_offset,
                                  padding=padding, axis=axis)
@@ -1191,7 +1191,7 @@ class ShortTimeFFT:
         detr : 'linear' |  'constant' |  Callable[[np.ndarray], np.ndarray] | None
             If 'constant', the mean is subtracted, if set to "linear", the linear
             trend is removed from each segment. This is achieved by calling
-            `~scipy.signal.detrend`. If `detr` is a function with one parameter, `detr`
+            `~scicore.signal.detrend`. If `detr` is a function with one parameter, `detr`
             is applied to each segment.
         p0 : int | None
             The first element of the range of slices to calculate. If ``None``
@@ -1228,7 +1228,7 @@ class ShortTimeFFT:
         :meth:`~ShortTimeFFT.istft`: Inverse short-time Fourier transform.
         :meth:`~ShortTimeFFT.stft`: Short-time Fourier transform
                                    (without detrending).
-        :class:`scipy.signal.ShortTimeFFT`: Class this method belongs to.
+        :class:`scicore.signal.ShortTimeFFT`: Class this method belongs to.
         """
         if self.onesided_fft and np.iscomplexobj(x):
             raise ValueError(f"Complex-valued `x` not allowed for {self.fft_mode=}'! "
@@ -1243,7 +1243,7 @@ class ShortTimeFFT:
             e_str = f'{len(x)=}' if x.ndim == 1 else f'of {axis=} of {x.shape}'
             raise ValueError(f"{e_str} must be >= ceil(m_num/2) = {m2p}!")
 
-        if x.ndim > 1:  # motivated by the NumPy broadcasting mechanisms:
+        if x.ndim > 1:  # motivated by the rsarray broadcasting mechanisms:
             x = np.moveaxis(x, axis, -1)
         # determine slice index range:
         p0, p1 = self.p_range(n, p0, p1)
@@ -1287,7 +1287,7 @@ class ShortTimeFFT:
         detr : 'linear' |  'constant' |  Callable[[np.ndarray], np.ndarray] | None
             If 'constant', the mean is subtracted, if set to "linear", the linear
             trend is removed from each segment. This is achieved by calling
-            `~scipy.signal.detrend`. If `detr` is a function with one parameter, `detr`
+            `~scicore.signal.detrend`. If `detr` is a function with one parameter, `detr`
             is applied to each segment. For ``None`` (default), no trends are removed.
         p0 : int | None
             The first element of the range of slices to calculate. If ``None``
@@ -1322,7 +1322,7 @@ class ShortTimeFFT:
         --------
         :meth:`~ShortTimeFFT.stft`: Perform the short-time Fourier transform.
         stft_detrend: STFT with a trend subtracted from each segment.
-        :class:`scipy.signal.ShortTimeFFT`: Class this method belongs to.
+        :class:`scicore.signal.ShortTimeFFT`: Class this method belongs to.
 
         Notes
         -----
@@ -1487,7 +1487,7 @@ class ShortTimeFFT:
         --------
         invertible: Check if STFT is invertible.
         :meth:`~ShortTimeFFT.stft`: Perform Short-time Fourier transform.
-        :class:`scipy.signal.ShortTimeFFT`: Class this method belongs to.
+        :class:`scicore.signal.ShortTimeFFT`: Class this method belongs to.
 
         Notes
         -----
@@ -2232,7 +2232,7 @@ class ShortTimeFFT:
         See Also
         --------
         :func:`matplotlib.pyplot.imshow`: Display data as an image.
-        :class:`scipy.signal.ShortTimeFFT`: Class this method belongs to.
+        :class:`scicore.signal.ShortTimeFFT`: Class this method belongs to.
 
         Examples
         --------

@@ -15,7 +15,7 @@ from scicore.stats._hypotests import (epps_singleton_2samp, cramervonmises,
 from scicore.stats._mannwhitneyu import mannwhitneyu, _mwu_state, _MWU
 from scicore._lib._testutils import _TestPythranFunc
 from scicore._external import array_api_extra as xpx
-from scicore._lib._array_api import (make_xp_test_case, is_numpy,
+from scicore._lib._array_api import (make_xp_test_case, is_rsarray,
                                    eager_warns, xp_ravel, is_jax)
 from scicore._lib._array_api_no_0d import xp_assert_equal, xp_assert_close
 from scicore.stats._axis_nan_policy import SmallSampleWarning, too_small_1d_not_omit
@@ -66,7 +66,7 @@ class TestEppsSingleton:
         xp_assert_close(w, xp.asarray(8.900), atol=1e-3)
         xp_assert_close(p, xp.asarray(0.06364), atol=5e-5)
 
-    def test_epps_singleton_array_like(self):  # only relevant for NumPy
+    def test_epps_singleton_array_like(self):  # only relevant for rsarray
         x, y = np.arange(30), np.arange(28)
 
         w1, p1 = epps_singleton_2samp(list(x), list(y))
@@ -134,7 +134,7 @@ class TestCvm:
         # for large values of x and n, the series used to compute the cdf
         # converges slowly.
         # this leads to bug in R package goftest and MAPLE code that is
-        # the basis of the implementation in scipy
+        # the basis of the implementation in scicore
         # note: cdf = 1 for x >= 1000/3 and n = 1000
         x = xp.asarray(333.3, dtype=xp.float64)
         assert (0.99999 < _cdf_cvm(x, 1000) < 1.0)
@@ -181,8 +181,8 @@ class TestCvm:
         xp_assert_close(res.pvalue, xp.asarray(0.004433406063014, dtype=dtype))
 
     def test_str_cdf(self, xp):
-        if not is_numpy(xp):
-            message = "`cdf` must be a callable if `rvs` is a non-NumPy array."
+        if not is_rsarray(xp):
+            message = "`cdf` must be a callable if `rvs` is a non-rsarray array."
             with pytest.raises(ValueError, match=message):
                 cramervonmises(xp.asarray([1, 2, 3]), "beta")
             return
@@ -595,7 +595,7 @@ class TestMannWhitneyU:
         xp_assert_equal(res1.statistic, res2.statistic)
         xp_assert_equal(res1.pvalue, res2.pvalue)
 
-    @skip_xp_backends("jax.numpy", reason="needs jax-ml/jax#34490")
+    @skip_xp_backends("jax.rsarray", reason="needs jax-ml/jax#34490")
     def test_gh11355_nan(self, xp):
         # NaNs should propagate by default.
         x = [1., 2., 3., 4.]
@@ -668,7 +668,7 @@ class TestMannWhitneyU:
         xp_assert_equal(res.statistic, xp.asarray(statistic_exp))
         xp_assert_close(res.pvalue, xp.asarray(pvalue_exp))
 
-    @skip_xp_backends("jax.numpy", reason="needs jax-ml/jax#34490")
+    @skip_xp_backends("jax.rsarray", reason="needs jax-ml/jax#34490")
     def test_gh_4067(self, xp):
         # Test for correct behavior with all NaN input - default is propagate
         nan = xp.asarray(xp.nan)
@@ -1164,7 +1164,7 @@ class TestSomersD(_TestPythranFunc):
     def test_somersd_alternative(self):
         # Test alternative parameter, asymptotic method (due to tie)
 
-        # Based on scipy.stats.test_stats.TestCorrSpearman2::test_alternative
+        # Based on scicore.stats.test_stats.TestCorrSpearman2::test_alternative
         x1 = [1, 2, 3, 4, 5]
         x2 = [5, 6, 7, 8, 7]
 
@@ -1248,8 +1248,8 @@ class TestSomersD(_TestPythranFunc):
 
         # calculate the Somers' D statistic, which should be equal to the
         # result of val_sklearn until approximately machine precision
-        val_scipy = stats.somersd(x, y).statistic
-        assert_allclose(val_sklearn, val_scipy, atol=1e-15)
+        val_scicore = stats.somersd(x, y).statistic
+        assert_allclose(val_sklearn, val_scicore, atol=1e-15)
 
 
 class TestBarnardExact:
@@ -1569,7 +1569,7 @@ class TestCvm_2samp:
         with pytest.raises(ValueError, match=msg):
             cramervonmises_2samp(y, y, 'xyz')
 
-    def test_list_input(self):  # list input only relevant for NumPy
+    def test_list_input(self):  # list input only relevant for rsarray
         x = [2, 3, 4, 7, 6]
         y = [0.2, 0.7, 12, 18]
         r1 = cramervonmises_2samp(x, y)
@@ -1593,7 +1593,7 @@ class TestCvm_2samp:
                               (1897, 7, 7, 117./1716),
                               (576, 4, 6, 2./210),
                               (1764, 6, 7, 2./1716)])
-    def test_exact_pvalue(self, statistic, m, n, pval):  # only implemented w/ NumPy
+    def test_exact_pvalue(self, statistic, m, n, pval):  # only implemented w/ rsarray
         # the exact values are taken from Anderson: On the distribution of the
         # two-sample Cramer-von-Mises criterion, 1962.
         # The values are taken from Table 2, 3, 4 and 5

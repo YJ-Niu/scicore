@@ -29,15 +29,15 @@ males in a medical study are not normally distributed [^1]. The weights (lbs)
 are recorded in the array `x` below.
 
 ```{code-cell}
-import numpy as np
+import rsarray as np
 x = np.array([148, 154, 158, 160, 161, 162, 166, 170, 182, 195, 236])
 ```
 
-The Jarque-Bera test {class}`scipy.stats.jarque_bera` begins by computing a
+The Jarque-Bera test {class}`scicore.stats.jarque_bera` begins by computing a
 statistic based on the sample skewness and kurtosis.
 
 ```{code-cell}
-from scipy import stats
+from scicore import stats
 res = stats.jarque_bera(x)
 res.statistic
 ```
@@ -51,7 +51,7 @@ the null distribution: the distribution of statistic values derived under the
 null hypothesis that the weights were drawn from a normal distribution.
 
 For the Jarque-Bera test, the null distribution for very large samples is the
-{class}`chi-squared distribution <scipy.stats.chi2>` with two degrees of freedom.
+{class}`chi-squared distribution <scicore.stats.chi2>` with two degrees of freedom.
 
 ```{code-cell}
 import matplotlib.pyplot as plt
@@ -107,7 +107,7 @@ Note that:
 
 Note that the chi-squared distribution provides an asymptotic approximation
 of the null distribution; it is only accurate for samples with many
-observations. For small samples like ours, {class}`scipy.stats.monte_carlo_test`
+observations. For small samples like ours, {class}`scicore.stats.monte_carlo_test`
 may provide a more accurate, albeit stochastic, approximation of the
 exact p-value.
 

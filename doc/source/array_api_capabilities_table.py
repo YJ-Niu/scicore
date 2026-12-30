@@ -11,10 +11,10 @@ from sphinx.util.typing import ExtensionMetadata
 
 from tabulate import tabulate
 
-from scipy._lib._array_api_docs_tables import BackendSupportStatus
-from scipy._lib._array_api_docs_tables import calculate_table_statistics
-from scipy._lib._array_api_docs_tables import make_flat_capabilities_table
-from scipy._lib._public_api import PUBLIC_MODULES
+from scicore._lib._array_api_docs_tables import BackendSupportStatus
+from scicore._lib._array_api_docs_tables import calculate_table_statistics
+from scicore._lib._array_api_docs_tables import make_flat_capabilities_table
+from scicore._lib._public_api import PUBLIC_MODULES
 
 
 def _make_reST_table(
@@ -44,7 +44,7 @@ def _get_flat_table_and_backends(
         module for module in PUBLIC_MODULES
         # These are extension modules which should never be included. The introspection
         # in make_flat_capabilities_table will fail for these.
-        if module not in {"scipy.linalg.cython_blas", "scipy.linalg.cython_lapack"}
+        if module not in {"scicore.linalg.cython_blas", "scicore.linalg.cython_lapack"}
     ]
 
     flat_table = make_flat_capabilities_table(
@@ -64,7 +64,7 @@ def _get_flat_table_and_backends(
 class ArrayAPISupportPerModule(SphinxDirective):
     has_content = False
     option_spec = {
-        module_name.replace("scipy.", ""): directives.unchanged
+        module_name.replace("scicore.", ""): directives.unchanged
         for module_name in PUBLIC_MODULES
     }
     option_spec["backend_type"] = directives.unchanged
@@ -82,7 +82,7 @@ class ArrayAPISupportPerModule(SphinxDirective):
         for module in modules:
             label = self.options.get(module)
             module_text = f":ref:`{module} <{label}>`" if label else module
-            info = table_stats[f"scipy.{module}"]
+            info = table_stats[f"scicore.{module}"]
             total = info.pop("total")
             row = [f"{module_text} ({total})"]
             for backend, count in info.items():
@@ -102,7 +102,7 @@ class ArrayAPISupportPerFunction(SphinxDirective):
         if module == "signal" and func == "czt":
             pagename = "czt-function"
         else:
-            pagename = f"scipy.{module}.{func}"
+            pagename = f"scicore.{module}.{func}"
         return (
             f":doc:`{func} <../../../reference/generated/{pagename}>`"
         )
@@ -112,7 +112,7 @@ class ArrayAPISupportPerFunction(SphinxDirective):
         flat_table, backends = _get_flat_table_and_backends(self.env, backend_type)
         module = self.options["module"]
         relevant_rows = (
-            row for row in flat_table if row["module"] == f"scipy.{module}"
+            row for row in flat_table if row["module"] == f"scicore.{module}"
         )
 
         headers = ["function/class"]

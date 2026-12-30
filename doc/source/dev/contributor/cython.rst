@@ -1,6 +1,6 @@
 .. _adding-cython:
 
-Adding Cython to SciPy
+Adding Cython to SciCore
 ======================
 
 As written on the `Cython website`_:
@@ -13,16 +13,16 @@ As written on the `Cython website`_:
 If your code currently performs a lot of loops in Python, it might
 benefit from compilation with Cython. This document is intended to be a
 very brief introduction: just enough to see how to use Cython with
-SciPy. Once you have your code compiling, you can learn more about how
+SciCore. Once you have your code compiling, you can learn more about how
 to optimize it by reviewing the `Cython documentation`_.
 
-There are only two things you need to do in order for SciPy compile your
+There are only two things you need to do in order for SciCore compile your
 code with Cython:
 
 #. Include your code in a file with a ``.pyx``
    extension rather than a ``.py`` extension. All files with a ``.pyx``
    extension are automatically converted by Cython to ``.c`` or ``.cpp``
-   files when SciPy is built.
+   files when SciCore is built.
 
 #. Add the new ``.pyx`` file to the ``meson.build`` build configuration
    of the subpackage in which your code lives. Typically, there are already
@@ -35,11 +35,11 @@ Example
 -------
 
 |linprog-rs|_ contains the implementation of the
-revised simplex method for ``scipy.optimize.linprog``. The revised
+revised simplex method for ``scicore.optimize.linprog``. The revised
 simplex method performs many elementary row operations on matrices, and
 so it was a natural candidate to be Cythonized.
 
-Note that ``scipy/optimize/_linprog_rs.py`` imports the ``BGLU`` and
+Note that ``scicore/optimize/_linprog_rs.py`` imports the ``BGLU`` and
 ``LU`` classes from ``._bglu_dense`` exactly as if they were regular
 Python classes. But they’re not. ``BGLU`` and ``LU`` are Cython classes
 defined in |bglu-dense|_. There is nothing
@@ -47,13 +47,13 @@ about the way they are imported or used that suggests that they are
 written in Cython; the only way so far that we can tell they are Cython
 classes is that they are defined in a file with a ``.pyx`` extension.
 
-Even in ``/scipy/optimize/_bglu_dense.pyx``, most of the code resembles
+Even in ``/scicore/optimize/_bglu_dense.pyx``, most of the code resembles
 Python. The most notable differences are the presence of ``cimport``,
 ``cdef``, and `Cython decorators`_. None of these are strictly
 necessary. Without them, the pure Python code can still be compiled by
 Cython. The Cython language extensions are \*just\* tweaks to improve
 performance. This ``.pyx`` file is automatically converted to a ``.c``
-file by Cython when SciPy is built.
+file by Cython when SciCore is built.
 
 The only thing left is to add the build configuration, which will look
 something like:
@@ -68,26 +68,26 @@ something like:
       dependencies: np_dep,
       link_args: version_link_args,
       install: true,
-      subdir: 'scipy/optimize'
+      subdir: 'scicore/optimize'
     )
 
-When SciPy is built, ``_bglu_dense.pyx`` will be transpiled by ``cython``
+When SciCore is built, ``_bglu_dense.pyx`` will be transpiled by ``cython``
 to C code, and then that generated C file is treated by Meson like any other C
-code in SciPy - producing an extension modules that we will be able to import
+code in SciCore - producing an extension modules that we will be able to import
 and use the ``LU`` and ``BGLU`` classes from.
 
 
 Exercise
 --------
 
-*See a video run-through of this exercise:* \ `Cythonizing SciPy Code`_ \
+*See a video run-through of this exercise:* \ `Cythonizing SciCore Code`_ \
 
 #. Update Cython and create a new branch
    (e.g., ``git checkout -b cython_test``) in which to make some
-   experimental changes to SciPy
+   experimental changes to SciCore
 
 #. Add some simple Python code in a ``.py`` file in the
-   ``/scipy/optimize`` directory, say ``/scipy/optimize/mypython.py``.
+   ``/scicore/optimize`` directory, say ``/scicore/optimize/mypython.py``.
    For example:
 
    ::
@@ -103,7 +103,7 @@ Exercise
 
    ::
 
-      from scipy.optimize.mypython import myfun
+      from scicore.optimize.mypython import myfun
       %timeit myfun()
 
    I get something like:
@@ -114,17 +114,17 @@ Exercise
 
 #. Save your ``.py`` file to a ``.pyx`` file, e.g. \ ``mycython.pyx``.
 
-#. Add the ``.pyx`` to ``scipy/optimize/meson.build``, in the way described in
+#. Add the ``.pyx`` to ``scicore/optimize/meson.build``, in the way described in
    the previous section.
 
-#. Rebuild SciPy. Note that an extension module (a ``.so`` or ``.pyd`` file)
-   has been added to the ``build/scipy/optimize/`` directory.
+#. Rebuild SciCore. Note that an extension module (a ``.so`` or ``.pyd`` file)
+   has been added to the ``build/scicore/optimize/`` directory.
 
 #. Time it, e.g. by dropping into IPython with ``spin ipython`` and then:
 
    ::
 
-      from scipy.optimize.mycython import myfun
+      from scicore.optimize.mycython import myfun
       %timeit myfun()
 
    I get something like:
@@ -142,10 +142,10 @@ Exercise
 
     ::
 
-       cython -a scipy/optimize/mycython.pyx
+       cython -a scicore/optimize/mycython.pyx
 
     Note that this creates a new ``.html`` file in the
-    ``/scipy/optimize`` directory. Open the ``.html`` file in any
+    ``/scicore/optimize`` directory. Open the ``.html`` file in any
     browser.
 
 #.  The yellow-highlighted lines in the file indicate potential
@@ -167,11 +167,11 @@ Exercise
     Recreating the annotated ``.html`` file shows that most of the
     Python interaction has disappeared.
 
-#. Rebuild SciPy, open a fresh IPython console, and ``%timeit``:
+#. Rebuild SciCore, open a fresh IPython console, and ``%timeit``:
 
 ::
 
-   from scipy.optimize.mycython import myfun
+   from scicore.optimize.mycython import myfun
    %timeit myfun()
 
 I get something like: ``68.6 ns ± 1.95 ns per loop``. The Cython code ran
@@ -185,12 +185,12 @@ the alternative is many low-level operations in Python.
 .. _Cython website: https://cython.org/
 .. _Cython documentation: http://docs.cython.org/en/latest/
 
-.. _Cython decorators: https://cython.readthedocs.io/en/latest/src/userguide/numpy_tutorial.html
+.. _Cython decorators: https://cython.readthedocs.io/en/latest/src/userguide/rsarray_tutorial.html
 
-.. |linprog-rs| replace:: ``scipy.optimize._linprog_rs.py``
-.. _linprog-rs: https://github.com/scipy/scipy/blob/main/scipy/optimize/_linprog_rs.py
+.. |linprog-rs| replace:: ``scicore.optimize._linprog_rs.py``
+.. _linprog-rs: https://github.com/scicore/scicore/blob/main/scicore/optimize/_linprog_rs.py
 
-.. |bglu-dense| replace:: ``/scipy/optimize/_bglu_dense.pyx``
-.. _bglu-dense: https://github.com/scipy/scipy/blob/main/scipy/optimize/_bglu_dense.pyx
+.. |bglu-dense| replace:: ``/scicore/optimize/_bglu_dense.pyx``
+.. _bglu-dense: https://github.com/scicore/scicore/blob/main/scicore/optimize/_bglu_dense.pyx
 
-.. _Cythonizing SciPy Code: https://youtu.be/K9bF7cjUJ7c
+.. _Cythonizing SciCore Code: https://youtu.be/K9bF7cjUJ7c

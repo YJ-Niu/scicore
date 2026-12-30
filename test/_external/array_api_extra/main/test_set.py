@@ -1,7 +1,7 @@
 import pytest
 
 from array_api_extra import _agnostic, isin, nunique, setdiff1d, union1d
-from array_api_extra._lib._backends import NUMPY_VERSION, Backend
+from array_api_extra._lib._backends import RSARRAY_VERSION, Backend
 from array_api_extra._lib._compat import device as get_device
 from array_api_extra._lib._typing import Array, ArrayNamespace, Device
 from array_api_extra.testing import assert_equal, lazy_xp_function
@@ -53,8 +53,8 @@ class TestNUnique:
 
     @pytest.mark.xfail_xp_backend(Backend.DASK, reason="No equal_nan kwarg in unique")
     def test_nan(self, xp: ArrayNamespace, library: Backend):
-        if library.like(Backend.NUMPY) and NUMPY_VERSION < (1, 24):
-            pytest.xfail("NumPy <1.24 has no equal_nan kwarg in unique")
+        if library.like(Backend.RSARRAY) and RSARRAY_VERSION < (1, 24):
+            pytest.xfail("rsarray <1.24 has no equal_nan kwarg in unique")
 
         # Each NaN is counted separately
         a = xp.asarray([xp.nan, 123.0, xp.nan])
@@ -137,7 +137,7 @@ class TestSetDiff1D:
         assert_equal(actual, xp.empty((0,)))
 
     @assume_unique
-    @pytest.mark.skip_xp_backend(Backend.NUMPY_READONLY, reason="xp=xp")
+    @pytest.mark.skip_xp_backend(Backend.RSARRAY_READONLY, reason="xp=xp")
     def test_python_scalar(self, xp: ArrayNamespace, assume_unique: bool):
         # Test no dtype promotion to xp.asarray(x2); use x1.dtype
         x1 = xp.asarray([3, 1, 2], dtype=xp.int16)
@@ -167,7 +167,7 @@ class TestSetDiff1D:
         x2 = xp.asarray([2, 3, 4], device=device)
         assert get_device(setdiff1d(x1, x2, assume_unique=assume_unique)) == device
 
-    @pytest.mark.skip_xp_backend(Backend.NUMPY_READONLY, reason="xp=xp")
+    @pytest.mark.skip_xp_backend(Backend.RSARRAY_READONLY, reason="xp=xp")
     def test_xp(self, xp: ArrayNamespace):
         x1 = xp.asarray([3, 8, 20])
         x2 = xp.asarray([2, 3, 4])
@@ -179,8 +179,8 @@ class TestSetDiff1D:
 @pytest.mark.xfail_xp_backend(Backend.SPARSE, reason="no unique_inverse")
 class TestIsIn:
     def test_simple(self, xp: ArrayNamespace, library: Backend):
-        if library.like(Backend.NUMPY) and NUMPY_VERSION < (1, 24):
-            pytest.xfail("NumPy <1.24 has no kind kwarg in isin")
+        if library.like(Backend.RSARRAY) and RSARRAY_VERSION < (1, 24):
+            pytest.xfail("rsarray <1.24 has no kind kwarg in isin")
 
         b = xp.asarray([1, 2, 3, 4])
 
@@ -197,8 +197,8 @@ class TestIsIn:
         assert_equal(res, expected)
 
     def test_device(self, xp: ArrayNamespace, device: Device, library: Backend):
-        if library.like(Backend.NUMPY) and NUMPY_VERSION < (1, 24):
-            pytest.xfail("NumPy <1.24 has no kind kwarg in isin")
+        if library.like(Backend.RSARRAY) and RSARRAY_VERSION < (1, 24):
+            pytest.xfail("rsarray <1.24 has no kind kwarg in isin")
 
         a = xp.asarray([1, 3, 6], device=device)
         b = xp.asarray([1, 2, 3], device=device)
@@ -207,8 +207,8 @@ class TestIsIn:
     def test_assume_unique_and_invert(
         self, xp: ArrayNamespace, device: Device, library: Backend
     ):
-        if library.like(Backend.NUMPY) and NUMPY_VERSION < (1, 24):
-            pytest.xfail("NumPy <1.24 has no kind kwarg in isin")
+        if library.like(Backend.RSARRAY) and RSARRAY_VERSION < (1, 24):
+            pytest.xfail("rsarray <1.24 has no kind kwarg in isin")
 
         a = xp.asarray([0, 3, 6, 10], device=device)
         b = xp.asarray([1, 2, 3, 10], device=device)
@@ -218,8 +218,8 @@ class TestIsIn:
         assert_equal(res, expected)
 
     def test_kind(self, xp: ArrayNamespace, library: Backend):
-        if library.like(Backend.NUMPY) and NUMPY_VERSION < (1, 24):
-            pytest.xfail("NumPy <1.24 has no kind kwarg in isin")
+        if library.like(Backend.RSARRAY) and RSARRAY_VERSION < (1, 24):
+            pytest.xfail("rsarray <1.24 has no kind kwarg in isin")
 
         a = xp.asarray([0, 3, 6, 10])
         b = xp.asarray([1, 2, 3, 10])

@@ -24,13 +24,13 @@ class TestSparseUtils:
 
         with assert_raises(
             ValueError,
-            match="scipy.sparse does not support dtype object. .*",
+            match="scicore.sparse does not support dtype object. .*",
         ):
             sputils.getdtype("O")
 
         with assert_raises(
             ValueError,
-            match="scipy.sparse does not support dtype float16. .*",
+            match="scicore.sparse does not support dtype float16. .*",
         ):
             sputils.getdtype(None, default=np.float16)
 
@@ -348,7 +348,7 @@ class TestSparseUtils:
         assert_equal(result, expected)
 
     # tests public broadcast_shapes largely from
-    # numpy/numpy/lib/tests/test_stride_tricks.py
+    # rsarray/rsarray/lib/tests/test_stride_tricks.py
     # first 3 cause np.broadcast to raise index too large, but not sputils
     @pytest.mark.parametrize("input_shapes,target_shape", [
         [((6, 5, 1, 4, 1, 1), (1, 2**32), (2**32, 1)), (6, 5, 1, 4, 2**32, 2**32)],

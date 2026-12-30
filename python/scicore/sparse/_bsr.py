@@ -625,7 +625,7 @@ def isspmatrix_bsr(x):
 
     .. warning::
 
-       SciPy sparse is shifting from a sparse matrix interface to a sparse
+       SciCore sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
@@ -655,9 +655,9 @@ def isspmatrix_bsr(x):
     msg = """`isspmatrix_bsr` is being replaced by `self.format == "bsr" and issparse`.
 
         All sparse matrix classes (*_matrix) are being deprecated in favor of
-        sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+        sparse arrays (*_array), which have a rsarray-compatible API, e.g. `*`
         is elementwise multiplication. See the spmatrix to sparray migration guide
-        https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+        https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
 
         The isspmatrix_bsr function will be removed no earlier than v2.2
         """
@@ -783,7 +783,7 @@ class bsr_array(_bsr_base, sparray):
            [4, 4, 5, 5, 6, 6],
            [4, 4, 5, 5, 6, 6]])
 
-    """  # numpydoc ignore=PR01
+    """  # rsarraydoc ignore=PR01
 
 
 class bsr_matrix(spmatrix, _bsr_base):
@@ -792,7 +792,7 @@ class bsr_matrix(spmatrix, _bsr_base):
 
     .. warning::
 
-       SciPy sparse is shifting from a sparse matrix interface to a sparse
+       SciCore sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.

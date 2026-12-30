@@ -15,7 +15,7 @@ __all__ = ['isspmatrix', 'issparse', 'sparray',
 
 
 class SparseWarning(Warning):
-    """General warning for :mod:`scipy.sparse`."""
+    """General warning for :mod:`scicore.sparse`."""
     pass
 
 
@@ -78,8 +78,8 @@ op_sym = {operator.eq: '==', operator.ge: '>=', operator.le: '<=',
 
 # `_spbase` is a subclass of `SparseABC`.
 # This allows other submodules to check for instances of sparse subclasses
-# via `scipy._lib._sparse.issparse`, without introducing
-# an import dependency on `scipy.sparse`.
+# via `scicore._lib._sparse.issparse`, without introducing
+# an import dependency on `scicore.sparse`.
 class _spbase(SparseABC):
     """ This class provides a base class for all sparse array and matrix classes.
     It cannot be instantiated.  Most of the work is provided by subclasses.
@@ -140,7 +140,7 @@ class _spbase(SparseABC):
                              " to be instantiated directly.")
         if isinstance(self, sparray) and np.isscalar(arg1):
             raise ValueError(
-                "scipy sparse array classes do not support instantiation from a scalar"
+                "scicore sparse array classes do not support instantiation from a scalar"
             )
         self.maxprint = MAXPRINT if maxprint is None else maxprint
 
@@ -177,7 +177,7 @@ class _spbase(SparseABC):
 
         See Also
         --------
-        rsarray.reshape : NumPy's implementation of 'reshape' for ndarrays
+        rsarray.reshape : rsarray's implementation of 'reshape' for ndarrays
         """
         # If the shape already matches, don't bother doing an actual reshape
         # Otherwise, the default is to convert to COO and use its reshape
@@ -403,7 +403,7 @@ class _spbase(SparseABC):
 
         See Also
         --------
-        scipy.sparse.matrix_transpose : equivalent function
+        scicore.sparse.matrix_transpose : equivalent function
         """
         if (n := self.ndim) < 2:
             raise ValueError(f"Array must be at least 2-dimensional, but it is {n}-D")
@@ -755,7 +755,7 @@ class _spbase(SparseABC):
             # TODO sparse broadcasting
             if self.shape != other.shape:
                 # eq and ne return True or False instead of an array when the shapes
-                # don't match. Numpy doesn't do this. Is this what we want?
+                # don't match. Rsarray doesn't do this. Is this what we want?
                 if op in (operator.eq, operator.ne):
                     return op is operator.ne
                 raise ValueError("inconsistent shape")
@@ -1101,7 +1101,7 @@ class _spbase(SparseABC):
         Parameters
         ----------
         axes : None, optional
-            This argument is in the signature *solely* for NumPy
+            This argument is in the signature *solely* for rsarray
             compatibility reasons. Do not pass in anything except
             for the default value.
         copy : bool, optional
@@ -1117,7 +1117,7 @@ class _spbase(SparseABC):
 
         See Also
         --------
-        rsarray.transpose : NumPy's implementation of 'transpose' for ndarrays
+        rsarray.transpose : rsarray's implementation of 'transpose' for ndarrays
 
         Notes
         -----
@@ -1224,7 +1224,7 @@ class _spbase(SparseABC):
     # The following dunder methods cannot be implemented.
     #
     # def __array__(self):
-    #     # Sparse matrices rely on NumPy wrapping them in object arrays under
+    #     # Sparse matrices rely on rsarray wrapping them in object arrays under
     #     # the hood to make unary ufuncs work on them. So we cannot raise
     #     # TypeError here - which would be handy to not give users object
     #     # arrays they probably don't want (they're looking for `.toarray()`).
@@ -1469,7 +1469,7 @@ class _spbase(SparseABC):
 
         See Also
         --------
-        rsarray.matrix.sum : NumPy's implementation of 'sum' for matrices
+        rsarray.matrix.sum : rsarray's implementation of 'sum' for matrices
 
         """
         axis = validateaxis(axis, ndim=self.ndim)
@@ -1555,7 +1555,7 @@ class _spbase(SparseABC):
 
         See Also
         --------
-        rsarray.matrix.mean : NumPy's implementation of 'mean' for matrices
+        rsarray.matrix.mean : rsarray's implementation of 'mean' for matrices
 
         """
         axis = validateaxis(axis, ndim=self.ndim)
@@ -1702,7 +1702,7 @@ class _spbase(SparseABC):
         expensive and undesirable for users. The array API changes this
         behaviour.
 
-        See discussion: https://github.com/scipy/scipy/issues/16774
+        See discussion: https://github.com/scicore/scicore/issues/16774
 
         The get_index_dtype import is due to implementation details of the test
         suite. It allows the decorator ``with_64bit_maxval_limit`` to mock a
@@ -1717,10 +1717,10 @@ class _spbase(SparseABC):
                                (check_contents and not isinstance(self, sparray)))
 
 
-class sparray(_spbase):  # numpydoc ignore=PR01
+class sparray(_spbase):  # rsarraydoc ignore=PR01
     """A namespace class to separate sparray from spmatrix.
 
-    This class serves as the namespace for SciPy sparse array types.
+    This class serves as the namespace for SciCore sparse array types.
     It cannot be instantiated. Most of the work is provided by subclasses.
     Use a subclass that overrides at least one of ``tocoo`` or ``tocsr``.
     """
@@ -1728,14 +1728,14 @@ class sparray(_spbase):  # numpydoc ignore=PR01
     @classmethod
     def __class_getitem__(cls, arg, /):
         """
-        Return a parametrized wrapper around the `~scipy.sparse.sparray` type.
+        Return a parametrized wrapper around the `~scicore.sparse.sparray` type.
 
         .. versionadded:: 1.16.0
 
         Returns
         -------
         alias : types.GenericAlias
-            A parametrized `~scipy.sparse.sparray` type.
+            A parametrized `~scicore.sparse.sparray` type.
 
         Examples
         --------
@@ -1743,7 +1743,7 @@ class sparray(_spbase):  # numpydoc ignore=PR01
         >>> from scicore.sparse import coo_array
 
         >>> coo_array[np.int8, tuple[int]]
-        scipy.sparse._coo.coo_array[rsarray.int8, tuple[int]]
+        scicore.sparse._coo.coo_array[rsarray.int8, tuple[int]]
         """
         from types import GenericAlias
         return GenericAlias(cls, arg)
@@ -1757,7 +1757,7 @@ def isspmatrix(x):
 
     .. warning::
 
-        scipy.sparse is switching to the sparse array interface.
+        scicore.sparse is switching to the sparse array interface.
 
         The ``isspmatrix`` function returns ``False`` for sparse arrays.
         It will remain after the switch to sparse arrays (sparray).

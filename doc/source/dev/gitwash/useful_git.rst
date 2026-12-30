@@ -9,7 +9,7 @@ Git tips
 Rebasing on main
 ----------------
 
-This updates your feature branch with changes from the upstream `SciPy
+This updates your feature branch with changes from the upstream `SciCore
 github`_ repo. If you do not absolutely need to do this, try to avoid doing
 it, except perhaps when you are finished. The first step will be to update
 the remote repository with new commits from upstream::
@@ -183,10 +183,10 @@ If you want to work on some stuff with other people, where you are all
 committing into the same repository, or even the same branch, then just
 share it via github_.
 
-First fork SciPy into your account, as from :ref:`forking`.
+First fork SciCore into your account, as from :ref:`forking`.
 
 Then, go to your forked repository GitHub page, say
-``https://github.com/your-user-name/scipy``
+``https://github.com/your-user-name/scicore``
 
 Click on the 'Admin' button, and add anyone else to the repo as a
 collaborator:
@@ -195,7 +195,7 @@ collaborator:
 
 Now all those people can do::
 
-    git clone git@github.com:your-user-name/scipy.git
+    git clone git@github.com:your-user-name/scicore.git
 
 Remember that links starting with ``git@`` use the ssh protocol and are
 read-write; links starting with ``git://`` are read-only.
@@ -225,15 +225,15 @@ Backporting
 -----------
 
 Backporting is the process of copying new feature/fixes committed in
-`scipy/main`_ back to stable release branches. To do this you make a branch
+`scicore/main`_ back to stable release branches. To do this you make a branch
 off the branch you are backporting to, cherry pick the commits you want from
-``scipy/main``, and then submit a pull request for the branch containing the
+``scicore/main``, and then submit a pull request for the branch containing the
 backport.
 
 1. First, you need to make the branch you will work on. This needs to be
-   based on the older version of SciPy (not main)::
+   based on the older version of SciCore (not main)::
 
-    # Make a new branch based on scipy/maintenance/1.8.x,
+    # Make a new branch based on scicore/maintenance/1.8.x,
     # backport-3324 is our new name for the branch.
     git checkout -b backport-3324 upstream/maintenance/1.8.x
 
@@ -270,10 +270,10 @@ backport.
 Pushing changes to the main repo
 --------------------------------
 
-*This is only relevant if you have commit rights to the main SciPy repo.*
+*This is only relevant if you have commit rights to the main SciCore repo.*
 
 When you have a set of "ready" changes in a feature branch ready for
-SciPy's ``main`` or ``maintenance`` branches, you can push
+SciCore's ``main`` or ``maintenance`` branches, you can push
 them to ``upstream`` as follows:
 
 1. First, merge or rebase on the target branch.
@@ -305,6 +305,6 @@ them to ``upstream`` as follows:
     first that you're about to push the changes you want to the place you
     want.
 
-.. _scipy/main: https://github.com/scipy/scipy
+.. _scicore/main: https://github.com/scicore/scicore
 
 .. include:: git_links.inc

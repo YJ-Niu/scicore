@@ -180,7 +180,7 @@ class TestLogM:
                 [[2, 3], [1, 2]]):
 
             # check that the spectrum has the expected properties
-            W = scipy.linalg.eigvals(matrix_as_list)
+            W = scicore.linalg.eigvals(matrix_as_list)
             assert_(not any(w.imag or w.real < 0 for w in W))
 
             # check float type preservation
@@ -204,7 +204,7 @@ class TestLogM:
         M = [[1, 1, 2], [2, 1, 1], [1, 2, 1]]
         for dt in float, complex:
             X = np.array(M, dtype=dt)
-            w = scipy.linalg.eigvals(X)
+            w = scicore.linalg.eigvals(X)
             assert_(1e-2 < np.absolute(w.imag).sum())
             Y = logm(X)
             assert_(np.issubdtype(Y.dtype, np.inexact))
@@ -332,7 +332,7 @@ class TestSqrtM:
                 [[1, 1], [1, 1]]):
 
             # check that the spectrum has the expected properties
-            W = scipy.linalg.eigvals(matrix_as_list)
+            W = scicore.linalg.eigvals(matrix_as_list)
             assert_(not any(w.imag or w.real < 0 for w in W))
 
             # Last test matrix is singular so suppress the warning
@@ -362,7 +362,7 @@ class TestSqrtM:
                 [[0, 1, 0], [0, 0, -1], [1, 0, 0]]):
 
             # check that the spectrum has the expected properties
-            W = scipy.linalg.eigvals(matrix_as_list)
+            W = scicore.linalg.eigvals(matrix_as_list)
             assert_(any(w.imag or w.real < 0 for w in W))
 
             # check complex->complex
@@ -418,7 +418,7 @@ class TestSqrtM:
                 [0, 0, 0]], dtype=dt)
             assert_array_equal(B, A @ A)
 
-            # But scipy sqrtm is not clever enough to find it.
+            # But scicore sqrtm is not clever enough to find it.
             B_sqrtm, info = sqrtm(B, disp=False)
             assert_(np.isnan(B_sqrtm).all())
     """
@@ -710,7 +710,7 @@ class TestFractionalMatrixPower:
                 [[2, 3], [1, 2]]):
 
             # check that the spectrum has the expected properties
-            W = scipy.linalg.eigvals(matrix_as_list)
+            W = scicore.linalg.eigvals(matrix_as_list)
             assert_(not any(w.imag or w.real < 0 for w in W))
 
             # Check various positive and negative powers
@@ -740,7 +740,7 @@ class TestFractionalMatrixPower:
                 [[0, 1, 0], [0, 0, 1], [1, 0, 0]]):
 
             # check that the spectrum has the expected properties
-            W = scipy.linalg.eigvals(matrix_as_list)
+            W = scicore.linalg.eigvals(matrix_as_list)
             assert_(any(w.imag or w.real < 0 for w in W))
 
             # Check various positive and negative powers
@@ -898,8 +898,8 @@ class TestExpmFrechet:
             [3, 4],
             [7, 8],
             ], dtype=float)
-        expected_expm = scipy.linalg.expm(A)
-        expected_frechet = scipy.linalg.expm(M)[:2, 2:]
+        expected_expm = scicore.linalg.expm(A)
+        expected_frechet = scicore.linalg.expm(M)[:2, 2:]
         for kwargs in ({}, {'method':'SPS'}, {'method':'blockEnlarge'}):
             observed_expm, observed_frechet = expm_frechet(A, E, **kwargs)
             assert_allclose(expected_expm, observed_expm)
@@ -921,19 +921,19 @@ class TestExpmFrechet:
             [3, 4],
             [7, 8],
             ], dtype=float)
-        A_original_norm_1 = scipy.linalg.norm(A_original, 1)
+        A_original_norm_1 = scicore.linalg.norm(A_original, 1)
         selected_m_list = [1, 3, 5, 7, 9, 11, 13, 15]
         m_neighbor_pairs = zip(selected_m_list[:-1], selected_m_list[1:])
         for ma, mb in m_neighbor_pairs:
-            ell_a = scipy.linalg._expm_frechet.ell_table_61[ma]
-            ell_b = scipy.linalg._expm_frechet.ell_table_61[mb]
+            ell_a = scicore.linalg._expm_frechet.ell_table_61[ma]
+            ell_b = scicore.linalg._expm_frechet.ell_table_61[mb]
             target_norm_1 = 0.5 * (ell_a + ell_b)
             scale = target_norm_1 / A_original_norm_1
             M = scale * M_original
             A = scale * A_original
             E = scale * E_original
-            expected_expm = scipy.linalg.expm(A)
-            expected_frechet = scipy.linalg.expm(M)[:2, 2:]
+            expected_expm = scicore.linalg.expm(A)
+            expected_frechet = scicore.linalg.expm(M)[:2, 2:]
             observed_expm, observed_frechet = expm_frechet(A, E)
             assert_allclose(expected_expm, observed_expm)
             assert_allclose(expected_frechet, observed_frechet)
@@ -953,15 +953,15 @@ class TestExpmFrechet:
             n = rng.integers(2, 16)
             A_original = rfunc(size=(n,n))
             E_original = rfunc(size=(n,n))
-            A_original_norm_1 = scipy.linalg.norm(A_original, 1)
+            A_original_norm_1 = scicore.linalg.norm(A_original, 1)
             scale = target_norm_1 / A_original_norm_1
             A = scale * A_original
             E = scale * E_original
             M = np.vstack([
                 np.hstack([A, E]),
                 np.hstack([np.zeros_like(A), A])])
-            expected_expm = scipy.linalg.expm(A)
-            expected_frechet = scipy.linalg.expm(M)[:n, n:]
+            expected_expm = scicore.linalg.expm(A)
+            expected_frechet = scicore.linalg.expm(M)[:n, n:]
             observed_expm, observed_frechet = expm_frechet(A, E)
             assert_allclose(expected_expm, observed_expm, atol=5e-8)
             assert_allclose(expected_frechet, observed_frechet, atol=1e-7)
@@ -976,7 +976,7 @@ class TestExpmFrechet:
                 [1.87864034, 2.07055038],
                 [1.34102727, 0.67341123],
                 ], dtype=float)
-        scipy.linalg.norm(A, 1)
+        scicore.linalg.norm(A, 1)
         sps_expm, sps_frechet = expm_frechet(
                 A, E, method='SPS')
         blockEnlarge_expm, blockEnlarge_frechet = expm_frechet(
@@ -1010,7 +1010,7 @@ def _help_expm_cond_search(A, A_norm, X, X_norm, eps, p):
 
 
 def _normalized_like(A, B):
-    return A * (scipy.linalg.norm(B) / scipy.linalg.norm(A))
+    return A * (scicore.linalg.norm(B) / scicore.linalg.norm(A))
 
 
 def _relative_error(f, A, perturbation):
@@ -1057,9 +1057,9 @@ class TestExpmConditionNumber:
         for i in range(nsamples):
             n = rng.randint(2, 5)
             A = rng.randn(n, n)
-            A_norm = scipy.linalg.norm(A)
+            A_norm = scicore.linalg.norm(A)
             X = expm(A)
-            X_norm = scipy.linalg.norm(X)
+            X_norm = scicore.linalg.norm(X)
             kappa = expm_cond(A)
 
             # Look for the small perturbation that gives the greatest

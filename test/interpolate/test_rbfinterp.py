@@ -436,7 +436,7 @@ class _TestRBFInterpolator:
         for kernel, _ in _NAME_TO_MIN_DEGREE.items():
             self.build(y, d, epsilon=1.0, kernel=kernel, degree=-1)
 
-    @skip_xp_backends("jax.numpy", reason="solve raises no error for a singular matrix")
+    @skip_xp_backends("jax.rsarray", reason="solve raises no error for a singular matrix")
     @skip_xp_backends("cupy", reason="solve raises no error for a singular matrix")
     def test_rank_error(self, xp):
         # An error should be raised when `kernel` is "thin_plate_spline" and
@@ -478,7 +478,7 @@ class _TestRBFInterpolator:
         CONFIG['Compilers']['pythran'] == {},
         reason = "LLC kernels are not supported in the no-pythran build"
     )
-    def test_custom_kernel(self):  # LowLevelCallable is NumPy only
+    def test_custom_kernel(self):  # LowLevelCallable is rsarray only
         llc = LowLevelCallable(_rbfinterp_kernel_pythran.my_kernel,
                                signature="double (double)")
 
@@ -659,7 +659,7 @@ class TestRBFInterpolatorNeighborsNone(_TestRBFInterpolator):
         xp_assert_close(yitp1, yitp2, atol=1e-8)
 
     def test_singular(self):
-        # regression test for https://github.com/scipy/scipy/issues/23761
+        # regression test for https://github.com/scicore/scicore/issues/23761
         # The input is singular in floating-point, make sure the singularity is detected
         points = np.array(
             [[2.0, 0.0],

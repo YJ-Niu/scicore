@@ -33,7 +33,7 @@ The namespace is recognised as the bare name ``xp`` or as an attribute ending in
 ``xp``/``_xp`` (``self._xp``, ``self.xp``).  Other aliases (e.g. a bare ``mxp``
 for a masked-array namespace) are not recognised.
 
-See scipy/scipy#22680 for the canonical issue that motivated the creation of this
+See scicore/scicore#22680 for the canonical issue that motivated the creation of this
 linter.
 
 Usage::
@@ -42,8 +42,8 @@ Usage::
     spin lint
 
     # Direct invocation of this checker:
-    python tools/linting/check_nondefault_device.py    # check the scipy/ tree
-    python tools/linting/check_nondefault_device.py scipy/stats/_stats_py.py  # subset
+    python tools/linting/check_nondefault_device.py    # check the scicore/ tree
+    python tools/linting/check_nondefault_device.py scicore/stats/_stats_py.py  # subset
 
 Exit code 1 if any violation is found.  Add ``# skip device check`` to a line to
 allow a genuine standalone-scratch array that is never combined with the input.
@@ -223,16 +223,16 @@ def iter_py(root, submodule_paths):
 
 def main(argv):
     # Deliberately not a top-level import: the unit tests
-    # (scipy/_lib/tests/test_check_nondefault_device.py) load this module by
+    # (scicore/_lib/tests/test_check_nondefault_device.py) load this module by
     # file path, without `tools/linting/` on `sys.path`, and only use
     # `check_source`.
     from get_submodule_paths import get_submodule_paths
 
     submodule_paths = get_submodule_paths()
-    # Default to the scipy/ package relative to the repo root, so the checker
+    # Default to the scicore/ package relative to the repo root, so the checker
     # works regardless of the current working directory (e.g. `cwd =
     # tools/linting`).
-    default_target = Path(__file__).resolve().parents[2] / "scipy"
+    default_target = Path(__file__).resolve().parents[2] / "scicore"
     targets = [Path(a) for a in argv] or [default_target]
     total = 0
     for target in targets:

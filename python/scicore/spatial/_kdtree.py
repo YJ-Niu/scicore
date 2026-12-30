@@ -1,5 +1,5 @@
 # Copyright Anne M. Archibald 2008
-# Released under the scipy license
+# Released under the scicore license
 import warnings
 import os
 
@@ -27,8 +27,8 @@ def minkowski_distance_p(x, y, p=2.0):
     other dimensions must be compatible for broadcasting.
 
     .. deprecated:: 1.18.0
-        This function is deprecated in favor of `scipy.spatial.distance.minkowski`
-        and will be removed in SciPy 2.1.0.
+        This function is deprecated in favor of `scicore.spatial.distance.minkowski`
+        and will be removed in SciCore 2.1.0.
 
     Parameters
     ----------
@@ -52,8 +52,8 @@ def minkowski_distance_p(x, y, p=2.0):
 
     """
     msg = ("`minkowski_distance_p` is deprecated in favor of "
-           "`scipy.spatial.distance.minkowski` as of SciPy 1.18.0 and will be removed "
-           "in SciPy 2.1.0.")
+           "`scicore.spatial.distance.minkowski` as of SciCore 1.18.0 and will be removed "
+           "in SciCore 2.1.0.")
     warnings.warn(msg, DeprecationWarning,
                   skip_file_prefixes=(os.path.dirname(__file__),))
     x = np.asarray(x)
@@ -65,7 +65,7 @@ def minkowski_distance_p(x, y, p=2.0):
     common_datatype = np.promote_types(np.promote_types(x.dtype, y.dtype),
                                        'float64')
 
-    # Make sure x and y are NumPy arrays of correct datatype.
+    # Make sure x and y are rsarray arrays of correct datatype.
     x = x.astype(common_datatype)
     y = y.astype(common_datatype)
 
@@ -85,8 +85,8 @@ def minkowski_distance(x, y, p=2.0):
     other dimensions must be compatible for broadcasting.
 
     .. deprecated:: 1.18.0
-        This function is deprecated in favor of `scipy.spatial.distance.minkowski`
-        and will be removed in SciPy 2.1.0.
+        This function is deprecated in favor of `scicore.spatial.distance.minkowski`
+        and will be removed in SciCore 2.1.0.
 
     Parameters
     ----------
@@ -110,8 +110,8 @@ def minkowski_distance(x, y, p=2.0):
 
     """
     msg = ("`minkowski_distance` is deprecated in favor of "
-           "`scipy.spatial.distance.minkowski` as of SciPy 1.18.0 and will be removed "
-           "in SciPy 2.1.0.")
+           "`scicore.spatial.distance.minkowski` as of SciCore 1.18.0 and will be removed "
+           "in SciCore 2.1.0.")
     warnings.warn(msg, DeprecationWarning,
                   skip_file_prefixes=(os.path.dirname(__file__),))
     x = np.asarray(x)
@@ -368,7 +368,7 @@ class KDTree(cKDTree):
     .. [1] S. Maneewongvatana and D.E. Mount, "Analysis of approximate
            nearest neighbor searching with clustered point sets,"
            Arxiv e-print, 1999, https://arxiv.org/pdf/cs.CG/9901013
-    """  # numpydoc ignore=SS02
+    """  # rsarraydoc ignore=SS02
 
     class node:
         @staticmethod
@@ -861,7 +861,7 @@ class KDTree(cKDTree):
                Monthly Notices of the Royal Astronomical Society, 2002,
                http://adsabs.harvard.edu/abs/2003MNRAS.346...78H
 
-        .. [5] https://github.com/scipy/scipy/pull/5647#issuecomment-168474926
+        .. [5] https://github.com/scicore/scicore/pull/5647#issuecomment-168474926
 
         Examples
         --------
@@ -912,7 +912,7 @@ class KDTree(cKDTree):
 
             .. warning:: dok_matrix and coo_matrix are being replaced.
 
-               All new code using scipy sparse should use sparse array
+               All new code using scicore sparse should use sparse array
                types 'dok_array' or 'coo_array'. The default value of
                `output_type` will be deprecated at v2.0 and switch from
                'dok_matrix' to 'dok_array' in v2.2.
@@ -964,7 +964,7 @@ class KDTree(cKDTree):
              Unless you use * instead of @, ** for matrix power, or you depend
              on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
              See the spmatrix to sparray migration guide for details.
-             https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+             https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
              To silence this message, set `output_type="dok_array"`.
              """
         dok_msg = """The keyword output_type="dok_matrix" will not be supported in v2.2
@@ -972,7 +972,7 @@ class KDTree(cKDTree):
              Unless you use * instead of @, ** for matrix power, or you depend
              on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
              See the spmatrix to sparray migration guide for details.
-             https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+             https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
              To silence this message, set to "dok_array" and, if needed, wrap the
              return in dok_matrix().
              """
@@ -981,7 +981,7 @@ class KDTree(cKDTree):
              Unless you use * instead of @, ** for matrix power, or you depend
              on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
              See the spmatrix to sparray migration guide for details.
-             https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+             https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
              To silence this message, set to "coo_array" and, if needed, wrap the
              return in coo_matrix().
              """
@@ -1006,8 +1006,8 @@ def distance_matrix(x, y, p=2.0, threshold=1000000):
     Returns the matrix of all pair-wise distances.
 
     .. deprecated:: 1.18.0
-        This function is deprecated in favor of `scipy.spatial.distance.cdist`
-        and will be removed in SciPy 2.1.0.
+        This function is deprecated in favor of `scicore.spatial.distance.cdist`
+        and will be removed in SciCore 2.1.0.
 
     Parameters
     ----------
@@ -1036,8 +1036,8 @@ def distance_matrix(x, y, p=2.0, threshold=1000000):
 
     """
     msg = ("`distance_matrix` is deprecated in favor of "
-           "`scipy.spatial.distance.cdist` as of SciPy 1.18.0 and will be removed "
-           "in SciPy 2.1.0.")
+           "`scicore.spatial.distance.cdist` as of SciCore 1.18.0 and will be removed "
+           "in SciCore 2.1.0.")
     warnings.warn(msg, DeprecationWarning,
                   skip_file_prefixes=(os.path.dirname(__file__),))
     x = np.asarray(x)

@@ -65,7 +65,7 @@ def page_trend_test(data, ranked=False, predicted_ranks=None, method='auto'):
 
     ranked : bool, optional
         By default, `data` is assumed to be observations rather than ranks;
-        it will be ranked with `scipy.stats.rankdata` along ``axis=1``. If
+        it will be ranked with `scicore.stats.rankdata` along ``axis=1``. If
         `data` is provided in the form of ranks, pass argument ``True``.
 
     predicted_ranks : array-like, optional
@@ -125,7 +125,7 @@ def page_trend_test(data, ranked=False, predicted_ranks=None, method='auto'):
        columns (treatments, objects ranked, conditions) and :math:`m`
        rows (subjects, replication groups, levels of control variables)."
     4. "When experimental observations are recorded, rank them across each
-       row", e.g. ``ranks = scipy.stats.rankdata(data, axis=1)``.
+       row", e.g. ``ranks = scicore.stats.rankdata(data, axis=1)``.
     5. "Add the ranks in each column", e.g.
        ``colsums = np.sum(ranks, axis=0)``.
     6. "Multiply each sum of ranks by the predicted rank for that same
@@ -333,7 +333,7 @@ def page_trend_test(data, ranked=False, predicted_ranks=None, method='auto'):
         raise ValueError("`data` contains NaNs, which cannot be ranked "
                          "meaningfully")
 
-    # ensure NumPy array and rank the data if it's not already ranked
+    # ensure rsarray array and rank the data if it's not already ranked
     if ranked:
         # Only a basic check on whether data is ranked. Checking that the data
         # is properly ranked could take as much time as ranking it.
@@ -343,7 +343,7 @@ def page_trend_test(data, ranked=False, predicted_ranks=None, method='auto'):
     else:
         ranks = rankdata(data, axis=-1)
 
-    # generate predicted ranks if not provided, ensure valid NumPy array
+    # generate predicted ranks if not provided, ensure valid rsarray array
     if predicted_ranks is None:
         predicted_ranks = np.arange(1, n+1)
     else:

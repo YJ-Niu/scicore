@@ -1,7 +1,7 @@
 """
 Platform independent script to download all the
-`scipy.datasets` module data files.
-This doesn't require a full scipy build.
+`scicore.datasets` module data files.
+This doesn't require a full scicore build.
 
 Run: python _download_all.py <download_dir>
 """
@@ -27,7 +27,7 @@ else:
 def download_all(path=None):
     """
     Utility method to download all the dataset files
-    for `scipy.datasets` module.
+    for `scicore.datasets` module.
 
     Parameters
     ----------
@@ -49,12 +49,12 @@ def download_all(path=None):
     """
     if pooch is None:
         raise ImportError("Missing optional dependency 'pooch' required "
-                          "for scipy.datasets module. Please use pip or "
+                          "for scicore.datasets module. Please use pip or "
                           "conda to install 'pooch'.")
     if path is None:
-        path = pooch.os_cache('scipy-data')
-    # https://github.com/scipy/scipy/issues/21879
-    downloader = pooch.HTTPDownloader(headers={"User-Agent": "SciPy"})
+        path = pooch.os_cache('scicore-data')
+    # https://github.com/scicore/scicore/issues/21879
+    downloader = pooch.HTTPDownloader(headers={"User-Agent": "SciCore"})
     for dataset_name, dataset_hash in _registry.registry.items():
         pooch.retrieve(url=_registry.registry_urls[dataset_name],
                        known_hash=dataset_hash,
@@ -62,9 +62,9 @@ def download_all(path=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Download SciPy data files.')
+    parser = argparse.ArgumentParser(description='Download SciCore data files.')
     parser.add_argument("path", nargs='?', type=str,
-                        default=pooch.os_cache('scipy-data'),
+                        default=pooch.os_cache('scicore-data'),
                         help="Directory path to download all the data files.")
     args = parser.parse_args()
     download_all(args.path)

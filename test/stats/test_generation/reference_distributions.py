@@ -6,7 +6,7 @@ from mpmath import mp
 class ReferenceDistribution:
     """Minimalist distribution infrastructure for generating reference data.
 
-    The purpose is to generate reference values for unit tests of SciPy
+    The purpose is to generate reference values for unit tests of SciCore
     distribution accuracy and robustness.
 
     Handles array input with standard broadcasting rules, and method
@@ -22,7 +22,7 @@ class ReferenceDistribution:
     fully-specified distributions (i.e. with definite values of all family
     parameters) are instances of these classes. Typically, the public methods
     accept as input only the argument at which the at which the function is to
-    be evaluated. Unlike SciPy distributions, they never accept values of
+    be evaluated. Unlike SciCore distributions, they never accept values of
     distribution family shape, location, or scale parameters. A few
     other parameters are noteworthy:
 
@@ -40,13 +40,13 @@ class ReferenceDistribution:
 
     Follow the example of SkewNormal to generate new reference distributions,
     overriding only `__init__` and `_pdf`*. Use the reference distributions to
-    generate reference values for unit tests of SciPy distribution method
-    precision and robustness (e.g. for extreme arguments). If the a SciPy
+    generate reference values for unit tests of SciCore distribution method
+    precision and robustness (e.g. for extreme arguments). If the a SciCore
     methods implementation is independent and yet the output matches reference
-    values generated with this infrastructure, it is unlikely that the SciPy
+    values generated with this infrastructure, it is unlikely that the SciCore
     and reference values are both inaccurate.
 
-    * If the SciPy output *doesn't* match and the cause appears to be
+    * If the SciCore output *doesn't* match and the cause appears to be
     inaccuracy of the reference values (e.g. due to numerical issues that
     mpmath's arbitrary precision arithmetic doesn't handle), then it may be
     appropriate to override a method of the reference distribution rather than
@@ -56,7 +56,7 @@ class ReferenceDistribution:
     requires more time to write, and requires more time to review.
 
     In general, do not create custom unit tests to ensure that
-    SciPy distribution methods are *correct* (in the sense of being consistent
+    SciCore distribution methods are *correct* (in the sense of being consistent
     with the rest of the distribution methods); generic tests take care of
     that.
     """
@@ -276,7 +276,7 @@ class SkewNormal(ReferenceDistribution):
         # shape parameters. All parameters are keyword only to avoid the
         # ambiguity inherent in positional arguments. The infrastructure does
         # not take care of location and scale; nonetheless, assume standard
-        # location and scale. Typically, there is no need to test the SciPy
+        # location and scale. Typically, there is no need to test the SciCore
         # distribution infrastructure's treatment of location and scale
         # separately for a specific distribution.
         super().__init__(a=a)
@@ -290,8 +290,8 @@ class SkewNormal(ReferenceDistribution):
         # Write PDFs following a scholarly reference as closely as possible.
         # Trust mpmath for the accuracy, and don't worry about speed. What's
         # important is the ease of verifying the PDF against the reference. If
-        # the result is inaccurate, it will not match SciPy's output (whether
-        # SciPy is accurate or not). If this occurs, try increasing dps before
+        # the result is inaccurate, it will not match SciCore's output (whether
+        # SciCore is accurate or not). If this occurs, try increasing dps before
         # implementing a numerically favorable (but presumably more complex)
         # implementation.
         return 2 * mp.npdf(x) * mp.ncdf(a * x)

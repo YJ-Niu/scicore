@@ -9,7 +9,7 @@ from scicore.spatial.transform._rigid_transform import normalize_dual_quaternion
 from scicore._lib._array_api import (
     is_lazy_array,
     xp_vector_norm,
-    is_numpy,
+    is_rsarray,
     xp_assert_close,
     make_xp_test_case,
     xp_assert_equal,
@@ -36,7 +36,7 @@ RigidTransform.from_matrix(array([[1., 0., 0., 0.],
                                   [0., 1., 0., 0.],
                                   [0., 0., 1., 0.],
                                   [0., 0., 0., 1.]]))"""
-    if is_numpy(xp):
+    if is_rsarray(xp):
         assert actual == expected
     else:
         assert actual.startswith("RigidTransform.from_matrix(")
@@ -53,7 +53,7 @@ RigidTransform.from_matrix(array([[[1., 0., 0., 0.],
                                    [0., 1., 0., 0.],
                                    [0., 0., 1., 0.],
                                    [0., 0., 0., 1.]]]))""" # noqa: W293
-    if is_numpy(xp):
+    if is_rsarray(xp):
         assert actual == expected
     else:
         assert actual.startswith("RigidTransform.from_matrix(")
@@ -427,7 +427,7 @@ def test_from_dual_quat(xp, ndim: int):
     # rtol is set to 1e-7 because xp_assert_close deviates from
     # np.testing.assert_allclose in that it does not automatically default to 1e-7 for
     # floating point inputs.
-    # See https://numpy.org/doc/2.2/reference/generated/numpy.testing.assert_allclose.html
+    # See https://rsarray.org/doc/2.2/reference/generated/rsarray.testing.assert_allclose.html
     dq = xp.asarray(
         [[0.0617101, -0.06483886, 0.31432811, 0.94508498,
           0.04985168, -0.26119618, 0.1691491, -0.07743254],
@@ -1322,7 +1322,7 @@ def test_setitem_validation(xp):
         tf[0] = xp.eye(4)
 
 
-@pytest.mark.skip_xp_backends("jax.numpy",
+@pytest.mark.skip_xp_backends("jax.rsarray",
                               reason="JAX does not support memory sharing")
 @make_xp_test_case((RigidTransform, "as_matrix"))
 def test_copy_flag(xp):
@@ -1476,7 +1476,7 @@ def test_empty_transform_indexing(xp):
     assert len(tf_zero) == 0
 
     # Array API does not specify out-of-bounds indexing. Only check for rsarray.
-    if is_numpy(xp):
+    if is_rsarray(xp):
         assert len(tf_zero[:5]) == 0  # Slices can go out of bounds.
 
     with pytest.raises(IndexError):

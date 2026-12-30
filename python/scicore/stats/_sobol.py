@@ -38,7 +38,7 @@ def _write_buffer(array, data):
 
 
 def _parse_npy(contents, expected_shape, expected_fortran_order):
-    if contents[:6] != b"\x93NUMPY":
+    if contents[:6] != b"\x93RSARR":
         raise ValueError("invalid Sobol direction-number archive")
     major = contents[6]
     if major == 1:

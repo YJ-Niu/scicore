@@ -31,7 +31,7 @@ Use `threadpoolctl` to set this value.
 ALWAYS_FIND_SYMMETRY = False
 """
 Whether mmwrite() with symmetry='AUTO' will always search for symmetry
-inside the matrix. This is scipy.io._mmio.mmwrite()'s default behavior,
+inside the matrix. This is scicore.io._mmio.mmwrite()'s default behavior,
 but has a significant performance cost on large matrices.
 """
 
@@ -74,8 +74,8 @@ try:
     import threadpoolctl
 
     class _FMMThreadPoolCtlController(threadpoolctl.LibController):
-        user_api = "scipy"
-        internal_api = "scipy_mmio"
+        user_api = "scicore"
+        internal_api = "scicore_mmio"
 
         filename_prefixes = ("_fmm_core",)
 
@@ -412,7 +412,7 @@ def mmread(source, *, spmatrix=_NoValue):
              Unless you use * instead of @, ** for matrix power, or you depend
              on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
              See the spmatrix to sparray migration guide for details.
-             https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+             https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
              """
             prefixes = (os.path.dirname(__file__),)
             warn(msg, DeprecationWarning, skip_file_prefixes=prefixes)
@@ -467,7 +467,7 @@ def mmwrite(target, a, comment=None, field=None, precision=None, symmetry="AUTO"
     >>> from scicore.sparse import coo_array
     >>> from scicore.io import mmwrite
 
-    Write a small NumPy array to a matrix market file.  The file will be
+    Write a small rsarray array to a matrix market file.  The file will be
     written in the ``'array'`` format.
 
     >>> a = np.array([[1.0, 0, 0, 0], [0, 2.5, 0, 6.25]])
@@ -578,7 +578,7 @@ def mmwrite(target, a, comment=None, field=None, precision=None, symmetry="AUTO"
         _fmm_core.write_body_array(cursor, wfield, a.shape, a.flatten().tolist())
 
     elif issparse(a):
-        # Write sparse scipy matrices
+        # Write sparse scicore matrices
         a = a.tocoo()
 
         if symmetry is not None and symmetry != "general":

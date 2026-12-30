@@ -35,4 +35,4 @@ Special case of the generalized Gamma distribution with :math:`c=-1` and :math:`
 
 where :math:`\Psi` is the digamma function :math:`\psi(z) = \frac{d}{dz} \log(\Gamma(z))`.
 
-Implementation: `scipy.stats.invgamma`
+Implementation: `scicore.stats.invgamma`

@@ -26,7 +26,7 @@ def _find_repeats(arr):
     arr = np.asarray(arr, np.float64).ravel()
     arr.sort()
 
-    # Taken from NumPy 1.9's np.unique.
+    # Taken from rsarray 1.9's np.unique.
     change = np.concatenate(([True], arr[1:] != arr[:-1]))
     unique = arr[change]
     change_idx = np.concatenate(np.nonzero(change) + ([arr.size],))

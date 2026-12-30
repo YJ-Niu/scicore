@@ -1,6 +1,6 @@
 //! Rust port of the pure-rsarray 1-D filter kernels from
 //! `scicore/ndimage/_nd_image.py` (`correlate1d`, `uniform_filter1d`,
-//! `min_or_max_filter1d`; scipy `ni_filters.c` semantics).
+//! `min_or_max_filter1d`; scicore `ni_filters.c` semantics).
 //!
 //! rsarray only exposes a **read-only** float64 buffer, so the kernels read
 //! the input zero-copy through `PyBuffer<f64>` and return a flat C-ordered
@@ -18,7 +18,7 @@ use pyo3::prelude::*;
 /// 6 grid-constant.
 ///
 /// Maps a possibly out-of-range index `cc` into `[0, n)`, mirroring the
-/// scipy C core (ni_support.c `NI_ExtendLine` integer form).  Returns
+/// scicore C core (ni_support.c `NI_ExtendLine` integer form).  Returns
 /// `None` when the caller must substitute `cval` (constant modes).
 fn boundary_index(cc: isize, n: usize, mode: usize) -> Option<usize> {
     if mode == 4 || mode == 6 {
@@ -35,7 +35,7 @@ fn boundary_index(cc: isize, n: usize, mode: usize) -> Option<usize> {
         2 => {
             // reflect: abcddcba|abcd|dcbaabcd (edge duplicated, period
             // 2*n) — ni_support.c NI_ExtendLine NI_EXTEND_REFLECT.  The
-            // scipy docs ASCII patterns for reflect/mirror are swapped
+            // scicore docs ASCII patterns for reflect/mirror are swapped
             // relative to the C implementation; follow the C code.
             let sz2 = 2 * n as isize;
             let t = cc.rem_euclid(sz2);
@@ -488,7 +488,7 @@ pub fn register(module: &Bound<'_, PyModule>) -> PyResult<()> {
 mod tests {
     use super::{boundary_index, line_geometry, line_value};
 
-    // Reference values hand-checked against the scipy C implementation
+    // Reference values hand-checked against the scicore C implementation
     // (n = 4, a=0 b=1 c=2 d=3):
     //   reflect: abcddcba|abcd|dcbaabcd (edge duplicated, period 8)
     //   mirror:  cbabcdcb|abcd|cbabcdcb (edge not duplicated, period 6)

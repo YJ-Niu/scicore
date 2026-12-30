@@ -1,7 +1,7 @@
 """Stub replacement for the deleted Cython ``_bglu_dense`` extension.
 
 Provides BGLU (blocked Gaussian elimination) dense factorization used by
-``scipy.optimize._linprog_rs``.
+``scicore.optimize._linprog_rs``.
 This is a stub: real BGLU should be ported to Rust under ``rust/src/``.
 """
 

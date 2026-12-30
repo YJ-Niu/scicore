@@ -1,7 +1,7 @@
 """Contract tests for the hand-written C++ BLAS/LAPACK binding layer.
 
 These do not test numerics -- ``test_blas.py``, ``test_fblas.py`` and ``test_lapack.py``
-do that. They test the *wrapper machinery* in ``scipy/linalg/src/``: the parts that
+do that. They test the *wrapper machinery* in ``scicore/linalg/src/``: the parts that
 ``f2py`` used to generate from the ``.pyf.src`` declarations and that are now written by
 hand, where a transcription slip produces a silently wrong answer rather than a build
 failure.
@@ -583,7 +583,7 @@ class TestScalarCoercion:
         rot(x, y, 0.6, 0.8, overwrite_x=np.int64(1))
 
     @pytest.mark.skipif(flapack is None, reason='_flapack not built')
-    def test_option_letter_accepts_str_bytes_and_numpy_str(self):
+    def test_option_letter_accepts_str_bytes_and_rsarray_str(self):
         a = np.asfortranarray(np.eye(3) * 2 + 1)
         lange = flapack.dlange
         reference = lange('1', a)

@@ -23,4 +23,4 @@ There is are one shape parameter :math:`c > 0` and the support is :math:`x \in [
     h\left[X\right] & = & 2-\log c\end{eqnarray*}
 
 
-Implementation: `scipy.stats.fisk`
+Implementation: `scicore.stats.fisk`

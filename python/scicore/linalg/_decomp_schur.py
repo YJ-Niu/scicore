@@ -166,8 +166,8 @@ def schur(a, output='real', lwork=_NoValue, overwrite_a=False, sort=None,
 
     if lwork is not _NoValue:
         warnings.warn(
-            "scipy.linalg.schur: the `lwork` keyword is deprecated and no longer in use"
-            " as of SciPy 2.0.0 and will be removed in SciPy 2.2.0",
+            "scicore.linalg.schur: the `lwork` keyword is deprecated and no longer in use"
+            " as of SciCore 2.0.0 and will be removed in SciCore 2.2.0",
             DeprecationWarning,
             skip_file_prefixes=(os.path.dirname(__file__),)
         )

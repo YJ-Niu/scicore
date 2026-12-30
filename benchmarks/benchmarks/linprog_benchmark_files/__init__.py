@@ -4,7 +4,7 @@
 ==============================================================================
 
 This module provides a comprehensive set of problems for benchmarking linear
-programming routines, that is, scipy.optimize.linprog with method =
+programming routines, that is, scicore.optimize.linprog with method =
 'interior-point' or 'simplex'.
 
 """

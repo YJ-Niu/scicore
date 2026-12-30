@@ -1,6 +1,6 @@
-"""Level-3 BLAS interface used by `scipy.linalg.blas.get_blas_funcs`.
+"""Level-3 BLAS interface used by `scicore.linalg.blas.get_blas_funcs`.
 
-Replaces the C++ extension built from ``scipy/linalg/src/blas/blas_l*.cpp``.
+Replaces the C++ extension built from ``scicore/linalg/src/blas/blas_l*.cpp``.
 Each routine below mirrors the (keyword-based) calling convention of the wrapper
 it replaces, e.g.
 

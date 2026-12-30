@@ -17,7 +17,7 @@ from scicore._lib._array_api import (
     array_namespace,
     is_marray,
     xp_capabilities,
-    is_numpy,
+    is_rsarray,
     is_jax,
     is_dask,
     is_torch,
@@ -714,7 +714,7 @@ def ppcc_max(x, brack=(0.0, 1.0), dist='tukeylambda'):
     brack : tuple, optional
         Triple (a,b,c) where (a<b<c). If bracket consists of two numbers (a, c)
         then they are assumed to be a starting interval for a downhill bracket
-        search (see `scipy.optimize.brent`).
+        search (see `scicore.optimize.brent`).
     dist : str or stats.distributions instance, optional
         Distribution or distribution function name.  Objects that look enough
         like a stats.distributions instance (i.e. they have a ``ppf`` method)
@@ -1095,7 +1095,7 @@ def boxcox(x, lmbda=None, alpha=None, optimizer=None, *, nan_policy='propagate')
         Input array to be transformed.
 
         If `lmbda` is not None, this is an alias of
-        `scipy.special.boxcox`.
+        `scicore.special.boxcox`.
         Returns nan if ``x < 0``; returns -inf if ``x == 0 and lmbda < 0``.
 
         If `lmbda` is None, array must be positive, 1-dimensional, and
@@ -1124,11 +1124,11 @@ def boxcox(x, lmbda=None, alpha=None, optimizer=None, *, nan_policy='propagate')
             log-likelihood function at a provided value of `lmbda`
 
         and returns an object, such as an instance of
-        `scipy.optimize.OptimizeResult`, which holds the optimal value of
+        `scicore.optimize.OptimizeResult`, which holds the optimal value of
         `lmbda` in an attribute `x`.
 
         See the example in `boxcox_normmax` or the documentation of
-        `scipy.optimize.minimize_scalar` for more information.
+        `scicore.optimize.minimize_scalar` for more information.
 
         If `lmbda` is not None, `optimizer` is ignored.
     nan_policy : {'propagate', 'omit', 'raise'}
@@ -1300,11 +1300,11 @@ def boxcox_normmax(
             that *minimizes* `fun`.
 
         and returns an object, such as an instance of
-        `scipy.optimize.OptimizeResult`, which holds the optimal value of
+        `scicore.optimize.OptimizeResult`, which holds the optimal value of
         `lmbda` in an attribute `x`.
 
         See the example below or the documentation of
-        `scipy.optimize.minimize_scalar` for more information.
+        `scicore.optimize.minimize_scalar` for more information.
     ymax : float, optional
         The unconstrained optimal transform parameter may cause Box-Cox
         transformed data to have extreme magnitude or even overflow.
@@ -1328,7 +1328,7 @@ def boxcox_normmax(
 
     See Also
     --------
-    boxcox, boxcox_llf, boxcox_normplot, scipy.optimize.minimize_scalar
+    boxcox, boxcox_llf, boxcox_normplot, scicore.optimize.minimize_scalar
 
     Examples
     --------
@@ -1361,10 +1361,10 @@ def boxcox_normmax(
 
     Alternatively, we can define our own `optimizer` function. Suppose we
     are only interested in values of `lmbda` on the interval [6, 7], we
-    want to use `scipy.optimize.minimize_scalar` with ``method='bounded'``,
+    want to use `scicore.optimize.minimize_scalar` with ``method='bounded'``,
     and we want to use tighter tolerances when optimizing the log-likelihood
     function. To do this, we define a function that accepts positional argument
-    `fun` and uses `scipy.optimize.minimize_scalar` to minimize `fun` subject
+    `fun` and uses `scicore.optimize.minimize_scalar` to minimize `fun` subject
     to the provided bounds and tolerances:
 
     >>> from scicore import optimize
@@ -2008,7 +2008,7 @@ def yeojohnson_normmax(x, brack=None, *, nan_policy='propagate'):
         # Compute the bounds by approximating the inverse of the Yeo-Johnson
         # transform on the smallest and largest floating point exponents, given
         # the largest data we expect to observe. See [1] for further details.
-        # [1] https://github.com/scipy/scipy/pull/18852#issuecomment-1630286174
+        # [1] https://github.com/scicore/scicore/pull/18852#issuecomment-1630286174
         lb = log_tiny_float / log1p_max_x
         ub = log_max_float / log1p_max_x
         # Convert the bounds if all or some of the data is negative.
@@ -2176,12 +2176,12 @@ def shapiro(x, *, axis=None):
     y = xp_promote(y, force_floating=True, xp=xp)
     w, pw = _swilk(y, xp=xp)
     if N > 5000:
-        warnings.warn("scipy.stats.shapiro: For N > 5000, computed p-value "
+        warnings.warn("scicore.stats.shapiro: For N > 5000, computed p-value "
                       f"may not be accurate. Current N is {N}.",
                       stacklevel=2)
 
     # `w` and `pw` are always Python floats, which are double precision.
-    # We want to ensure that they are NumPy floats, so until dtypes are
+    # We want to ensure that they are rsarray floats, so until dtypes are
     # respected, we can explicitly convert each to float64 (faster than
     # `np.array([w, pw])`).
     return ShapiroResult(w[()], pw[()])
@@ -2204,7 +2204,7 @@ def _swilk(y, *, xp):
         # [2] Table 5 gives the first four digits
         c = math.sqrt(2) / 2
         a = xp.asarray([-c, 0, c], device=xp_device(y))
-        # [2] Corollary 4; discussed in https://github.com/scipy/scipy/issues/18322
+        # [2] Corollary 4; discussed in https://github.com/scicore/scicore/issues/18322
         W = xp.clip(_swilk_w(y, a, xp=xp), 0.75, 1.)
         pvalue = xp.clip(1. - 6/np.pi * xp.acos(xp.sqrt(W)), 0., 1.)
         return W, pvalue
@@ -2314,7 +2314,7 @@ def _weibull_fit_check(params, x):
     suggestion = ("Maximum likelihood estimation is known to be challenging "
                   "for the three-parameter Weibull distribution. Consider "
                   "performing a custom goodness-of-fit test using "
-                  "`scipy.stats.monte_carlo_test`.")
+                  "`scicore.stats.monte_carlo_test`.")
 
     if np.allclose(u, np.min(x)) or m < 1:
         # The critical values provided by [7] don't seem to control the
@@ -2350,7 +2350,7 @@ def _weibull_fit_check(params, x):
 @xp_capabilities(
     skip_backends=[('dask.array', 'no take_along_axis')],
     extra_note=("Only `dist='norm'` and `dist='expon'` with `method='interpolate'` "
-                "are implemented for non-NumPy arrays.")
+                "are implemented for non-rsarray arrays.")
 )
 @_axis_nan_policy_factory(SignificanceResult)
 def anderson(x, dist='norm', *, method="interpolate", axis=0):
@@ -2378,7 +2378,7 @@ def anderson(x, dist='norm', *, method="interpolate", axis=0):
         pre-calculated tables (without extrapolating). This is the only method
         implemented for batched input (multidimensional `x`).
         If `method` is an instance of `MonteCarloMethod`, the p-value is computed using
-        `scipy.stats.monte_carlo_test` with the provided configuration options and other
+        `scicore.stats.monte_carlo_test` with the provided configuration options and other
         appropriate settings.
 
     Returns
@@ -2406,7 +2406,7 @@ def anderson(x, dist='norm', *, method="interpolate", axis=0):
     However, for some data - especially data with no left tail - `anderson`
     is likely to result in an error message. In this case, consider
     performing a custom goodness of fit test using
-    `scipy.stats.monte_carlo_test`.
+    `scicore.stats.monte_carlo_test`.
 
     References
     ----------
@@ -2452,7 +2452,7 @@ def anderson(x, dist='norm', *, method="interpolate", axis=0):
     The p-value is approximately 0.012,, so the null hypothesis may be rejected
     at a significance level of 2.5%, but not at a significance level of 1%.
 
-    """ # numpy/numpydoc#87  # noqa: E501
+    """ # rsarray/rsarraydoc#87  # noqa: E501
     dist = dist.lower()
     if dist in {'extreme1', 'gumbel'}:
         dist = 'gumbel_l'
@@ -2472,7 +2472,7 @@ def anderson(x, dist='norm', *, method="interpolate", axis=0):
 
     if dist not in {'norm', 'expon'}:
         prefix = f"`dist='{dist}'` is not implemented for"
-        if not is_numpy(xp):
+        if not is_rsarray(xp):
             message = f"{prefix} the provided array type."
             raise NotImplementedError(message)
         elif x.ndim > 1:
@@ -2481,7 +2481,7 @@ def anderson(x, dist='norm', *, method="interpolate", axis=0):
 
     if method != 'interpolate':
         prefix = "The provided `method` is not implemented for"
-        if not is_numpy(xp):
+        if not is_rsarray(xp):
             message = f"{prefix} the provided array type."
             raise NotImplementedError(message)
         elif x.ndim > 1:
@@ -2516,7 +2516,7 @@ def anderson(x, dist='norm', *, method="interpolate", axis=0):
         Avals_expon = xp.asarray(_Avals_expon, dtype=dtype, device=device)
         critical = Avals_expon / (1.0 + 0.6/N)
 
-    # Other distributions are NumPy-only for now
+    # Other distributions are rsarray-only for now
     elif dist == 'logistic':
         def rootfunc(ab, xj, N):
             a, b = ab
@@ -2551,7 +2551,7 @@ def anderson(x, dist='norm', *, method="interpolate", axis=0):
         message = ("Critical values of the test statistic are given for the "
                    "asymptotic distribution. These may not be accurate for "
                    "samples with fewer than 10 observations. Consider using "
-                   "`scipy.stats.monte_carlo_test`.")
+                   "`scicore.stats.monte_carlo_test`.")
         if N < 10:
             warnings.warn(message, stacklevel=2)
         # [7] writes our 'c' as 'm', and they write `c = 1/m`. Use their names.
@@ -2581,7 +2581,7 @@ def anderson(x, dist='norm', *, method="interpolate", axis=0):
 
 def _anderson_simulate_pvalue(x, dist, method):
     message = ("The `___` attribute of a `MonteCarloMethod` object passed as the "
-               "`method` parameter of `scipy.stats.anderson` is ignored.")
+               "`method` parameter of `scicore.stats.anderson` is ignored.")
 
     method = method._asdict()
     if method.pop('rvs', False):
@@ -2728,8 +2728,8 @@ def _anderson_ksamp_right(samples, Z, Zstar, k, n, N):
 
 
 @xp_capabilities(
-    skip_backends=[('jax.numpy', 'no attempt'), ('dask.array', 'no attempt')],
-    extra_note=("For non-NumPy arrays, only ``variant='continuous'`` is compatible "
+    skip_backends=[('jax.rsarray', 'no attempt'), ('dask.array', 'no attempt')],
+    extra_note=("For non-rsarray arrays, only ``variant='continuous'`` is compatible "
                 "with batch input and permutation `method`."))
 def anderson_ksamp(samples, *, variant="midrank", method=None,
                    axis=0, nan_policy='propagate', keepdims=False):
@@ -2755,7 +2755,7 @@ def anderson_ksamp(samples, *, variant="midrank", method=None,
     method : PermutationMethod, optional
         Defines the method used to compute the p-value. If `method` is an
         instance of `PermutationMethod`, the p-value is computed using
-        `scipy.stats.permutation_test` with the provided configuration options
+        `scicore.stats.permutation_test` with the provided configuration options
         and other appropriate settings. Otherwise, the p-value is interpolated
         from tabulated values (without extrapolating).
     axis : int, default: 0
@@ -3189,7 +3189,7 @@ def ansari(x, y, alternative='two-sided', *, axis=0, method='auto'):
         method = 'exact' if ((m < 55) and (n < 55) and not repeats) else 'asymptotic'
 
     if method == 'exact':
-        # np.vectorize converts to NumPy here, and we convert back to the result
+        # np.vectorize converts to rsarray here, and we convert back to the result
         # type before returning
         cdf = np.vectorize(_abw_state.a.cdf, otypes=[np.float64])
         sf = np.vectorize(_abw_state.a.sf, otypes=[np.float64])
@@ -3387,7 +3387,7 @@ def levene(*samples, center='median', proportiontocut=0.05, axis=0):
         is 'median'.
     proportiontocut : float, optional
         When `center` is 'trimmed', this gives the proportion of data points
-        to cut from each end. (See `scipy.stats.trim_mean`.)
+        to cut from each end. (See `scicore.stats.trim_mean`.)
         Default is 0.05.
     axis : int or tuple of ints, default: 0
         If an int or tuple of ints, the axis or axes of the input along which
@@ -3470,7 +3470,7 @@ def levene(*samples, center='median', proportiontocut=0.05, axis=0):
 
         def func(x):
             return (xp.median(x, axis=-1, keepdims=True)
-                    if (is_numpy(xp) or is_dask(xp))
+                    if (is_rsarray(xp) or is_dask(xp))
                     else stats.quantile(x, 0.5, axis=-1, keepdims=True))
 
     elif center == 'mean':
@@ -3538,7 +3538,7 @@ def fligner(*samples, center='median', proportiontocut=0.05, axis=0):
         is 'median'.
     proportiontocut : float, optional
         When `center` is 'trimmed', this gives the proportion of data points
-        to cut from each end. (See `scipy.stats.trim_mean`.)
+        to cut from each end. (See `scicore.stats.trim_mean`.)
         Default is 0.05.
     axis : int or tuple of ints, default: 0
         If an int or tuple of ints, the axis or axes of the input along which
@@ -3634,7 +3634,7 @@ def fligner(*samples, center='median', proportiontocut=0.05, axis=0):
 
         def func(x):
             return (xp.median(x, axis=-1, keepdims=True)
-                    if (is_numpy(xp) or is_dask(xp))
+                    if (is_rsarray(xp) or is_dask(xp))
                     else stats.quantile(x, 0.5, axis=-1, keepdims=True))
 
     elif center == 'mean':
@@ -4162,7 +4162,7 @@ def median_test(*samples, ties='below', correction=True, lambda_=1,
     all the data is computed, and a contingency table is formed by
     classifying the values in each sample as being above or below the grand
     median.  The contingency table, along with `correction` and `lambda_`,
-    are passed to `scipy.stats.chi2_contingency` to compute the test statistic
+    are passed to `scicore.stats.chi2_contingency` to compute the test statistic
     and p-value.
 
     Parameters
@@ -4216,8 +4216,8 @@ def median_test(*samples, ties='below', correction=True, lambda_=1,
             n is the number of samples.  The first row holds the counts of the
             values above the grand median, and the second row holds the counts
             of the values below the grand median.  The table allows further
-            analysis with, for example, `scipy.stats.chi2_contingency`, or with
-            `scipy.stats.fisher_exact` if there are two samples, without having
+            analysis with, for example, `scicore.stats.chi2_contingency`, or with
+            `scicore.stats.fisher_exact` if there are two samples, without having
             to recompute the table.  If ``nan_policy`` is "propagate" and there
             are nans in the input, the return value for ``table`` is ``None``.
 
@@ -4557,7 +4557,7 @@ def false_discovery_control(ps, *, axis=0, method='bh'):
         axis = 0
         ps = xp_ravel(ps)
 
-    axis = np.asarray(axis)[()]  # use of NumPy for input validation is OK
+    axis = np.asarray(axis)[()]  # use of rsarray for input validation is OK
     if not np.issubdtype(axis.dtype, np.integer) or axis.size != 1:
         raise ValueError("`axis` must be an integer or `None`")
     axis = int(axis)
@@ -4591,7 +4591,7 @@ def false_discovery_control(ps, *, axis=0, method='bh'):
     # defined in Eq. 1 of either [1] or [2]. See [3]. Starting with the index j
     # of the second to last element, we replace element j with element j+1 if
     # the latter is smaller.
-    if is_numpy(xp):
+    if is_rsarray(xp):
         np.minimum.accumulate(ps[..., ::-1], out=ps[..., ::-1], axis=-1)
     else:
         n = ps.shape[-1]

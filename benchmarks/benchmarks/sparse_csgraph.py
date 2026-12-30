@@ -1,11 +1,11 @@
-"""benchmarks for the scipy.sparse.csgraph module"""
+"""benchmarks for the scicore.sparse.csgraph module"""
 import rsarray as np
-import scipy.sparse
+import scicore.sparse
 
 from .common import Benchmark, require_memory, safe_import
 
 with safe_import():
-    from scipy.sparse.csgraph import laplacian, connected_components
+    from scicore.sparse.csgraph import laplacian, connected_components
 
 
 class Laplacian(Benchmark):
@@ -17,10 +17,10 @@ class Laplacian(Benchmark):
     param_names = ['n', 'format', 'normed']
 
     def setup(self, n, format, normed):
-        data = scipy.sparse.rand(9, n, density=0.5, random_state=42).toarray()
+        data = scicore.sparse.rand(9, n, density=0.5, random_state=42).toarray()
         data = np.vstack((data, data))
         diags = list(range(-9, 0)) + list(range(1, 10))
-        A = scipy.sparse.spdiags(data, diags, n, n)
+        A = scicore.sparse.spdiags(data, diags, n, n)
         if format == 'dense':
             self.A = A.toarray()
         else:
@@ -39,7 +39,7 @@ class StronglyConnectedComponents(Benchmark):
         if kind == "random":
             # measured 3.2 GB: 100*n nnz at ~32 B each (int32 indices)
             require_memory(32 * 100 * n)
-            self.G = scipy.sparse.random_array(
+            self.G = scicore.sparse.random_array(
                 shape=(n, n),
                 density=100 / n,
                 format="csr",
@@ -52,12 +52,12 @@ class StronglyConnectedComponents(Benchmark):
             perm = rng.permutation(n)
             row = np.concatenate([perm, rng.integers(0, n, size=99 * n)])
             col = np.concatenate([np.roll(perm, -1), rng.integers(0, n, size=99 * n)])
-            self.G = scipy.sparse.csr_array(
+            self.G = scicore.sparse.csr_array(
                 (np.ones(len(row)), (row, col)), shape=(n, n)
             )
         elif kind == "chain":
             row = np.arange(n - 1)
-            self.G = scipy.sparse.csr_array(
+            self.G = scicore.sparse.csr_array(
                 (np.ones(n - 1), (row, row + 1)), shape=(n, n)
             )
 

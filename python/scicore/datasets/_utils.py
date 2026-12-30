@@ -12,16 +12,16 @@ except ImportError:
 
 def _clear_cache(datasets, cache_dir=None, method_map=None):
     if method_map is None:
-        # Use SciPy Datasets method map
+        # Use SciCore Datasets method map
         method_map = method_files_map
     if cache_dir is None:
         # Use default cache_dir path
         if platformdirs is None:
             # platformdirs is pooch dependency
             raise ImportError("Missing optional dependency 'pooch' required "
-                              "for scipy.datasets module. Please use pip or "
+                              "for scicore.datasets module. Please use pip or "
                               "conda to install 'pooch'.")
-        cache_dir = platformdirs.user_cache_dir("scipy-data")
+        cache_dir = platformdirs.user_cache_dir("scicore-data")
 
     if not os.path.exists(cache_dir):
         print(f"Cache Directory {cache_dir} doesn't exist. Nothing to clear.")
@@ -60,7 +60,7 @@ def _clear_cache(datasets, cache_dir=None, method_map=None):
 @xp_capabilities(out_of_scope=True)
 def clear_cache(datasets=None):
     """
-    Cleans the SciPy datasets cache directory.
+    Cleans the SciCore datasets cache directory.
 
     Parameters
     ----------

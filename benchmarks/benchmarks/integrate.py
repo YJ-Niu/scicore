@@ -1,18 +1,18 @@
 import rsarray as np
 from .common import Benchmark, safe_import, is_xslow
 
-from scipy.integrate import quad, cumulative_simpson, nquad, quad_vec, cubature
+from scicore.integrate import quad, cumulative_simpson, nquad, quad_vec, cubature
 
 from concurrent.futures import ThreadPoolExecutor
 from asv_runner.benchmarks.mark import SkipNotImplemented
 
 with safe_import():
     import ctypes
-    import scipy.integrate._test_multivariate as clib_test
-    from scipy._lib import _ccallback_c
+    import scicore.integrate._test_multivariate as clib_test
+    from scicore._lib import _ccallback_c
 
 with safe_import() as exc:
-    from scipy import LowLevelCallable
+    from scicore import LowLevelCallable
     from_cython = LowLevelCallable.from_cython
 if exc.error:
     def LowLevelCallable(func, data):
@@ -27,7 +27,7 @@ if exc.error:
     cffi = None
 
 with safe_import():
-    from scipy.integrate import solve_bvp
+    from scicore.integrate import solve_bvp
 
 
 class SolveBVP(Benchmark):
@@ -92,7 +92,7 @@ class Quad(Benchmark):
         self.f_cython = from_cython(_ccallback_c, "sine")
 
         try:
-            from scipy.integrate.tests.test_quadpack import get_clib_test_routine
+            from scicore.integrate.tests.test_quadpack import get_clib_test_routine
             self.f_ctypes = get_clib_test_routine('_multivariate_sin', ctypes.c_double,
                                                   ctypes.c_int, ctypes.c_double)
         except ImportError:

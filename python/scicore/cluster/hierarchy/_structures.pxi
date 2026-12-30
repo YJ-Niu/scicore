@@ -1,5 +1,5 @@
 # cython: boundscheck=False, wraparound=False, cdivision=True
-import numpy as np
+import rsarray as np
 
 
 ctypedef struct Pair:

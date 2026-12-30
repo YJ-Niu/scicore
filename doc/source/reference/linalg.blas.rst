@@ -1,4 +1,4 @@
-.. automodule:: scipy.linalg.blas
+.. automodule:: scicore.linalg.blas
    :no-members:
    :no-inherited-members:
    :no-special-members:

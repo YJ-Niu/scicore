@@ -351,14 +351,14 @@ class TestBracketRoot:
         # after corresponding searches on other side failed due to reaching the
         # boundary.
 
-        # https://github.com/scipy/scipy/pull/22560#discussion_r1962853839
+        # https://github.com/scicore/scicore/pull/22560#discussion_r1962853839
         def f(x, p):
             return np.exp(x) - p
 
         p = np.asarray([0.29, 0.35])
         res = _bracket_root(f, xl0=-1, xmin=-np.inf, xmax=0, args=(p, ))
 
-        # https://github.com/scipy/scipy/pull/22560/files#r1962952517
+        # https://github.com/scicore/scicore/pull/22560/files#r1962952517
         def f(x, p, c):
             return np.exp(x*c) - p
 
@@ -376,7 +376,7 @@ class TestBracketRoot:
         res = _bracket_root(f, xl0=xl0, xr0=xr0, xmin=xmin, xmax=xmax, args=(p, c))
 
         # 2. Default xl0 + 1 for xr0 exceeds xmax.
-        # https://github.com/scipy/scipy/pull/22560#discussion_r1962947434
+        # https://github.com/scicore/scicore/pull/22560#discussion_r1962947434
         res = _bracket_root(lambda x: x + 0.25, xl0=-0.5, xmin=-np.inf, xmax=0)
         assert res.success
 
@@ -901,7 +901,7 @@ class TestBracketMinimum:
         xp_assert_equal(result.fr, f(xr0, *args))
 
     def test_gh_20562_left(self, xp):
-        # Regression test for https://github.com/scipy/scipy/issues/20562
+        # Regression test for https://github.com/scicore/scicore/issues/20562
         # minimum of f in [xmin, xmax] is at xmin.
         xmin, xmax = xp.asarray(0.21933608), xp.asarray(1.39713606)
 
@@ -914,7 +914,7 @@ class TestBracketMinimum:
         xp_assert_close(result.xl, xmin)
 
     def test_gh_20562_right(self, xp):
-        # Regression test for https://github.com/scipy/scipy/issues/20562
+        # Regression test for https://github.com/scicore/scicore/issues/20562
         # minimum of f in [xmin, xmax] is at xmax.
         xmin, xmax = xp.asarray(-1.39713606), xp.asarray(-0.21933608)
 

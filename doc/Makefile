@@ -29,9 +29,9 @@ help:
 	@echo "  changes   to make an overview over all changed/added/deprecated items"
 	@echo "  linkcheck to check all external links for integrity"
 	@echo "  clean     to clean all build files/directories"
-	@echo "  dist      to make a distribution-ready tree (installing Scipy in venv)"
-	@echo "  doc-dist  to make a distribution-ready tree (assuming Scipy is installed)"
-	@echo "  upload USERNAME=... RELEASE=... to upload built docs to docs.scipy.org"
+	@echo "  dist      to make a distribution-ready tree (installing Scicore in venv)"
+	@echo "  doc-dist  to make a distribution-ready tree (assuming Scicore is installed)"
+	@echo "  upload USERNAME=... RELEASE=... to upload built docs to docs.scicore.org"
 	@echo "  show      to show the HTML output"
 
 clean:
@@ -42,7 +42,7 @@ clean:
 # Automated generation of all documents
 #------------------------------------------------------------------------------
 
-# Build the current scipy version, and extract docs from it.
+# Build the current scicore version, and extract docs from it.
 # We have to be careful of some issues:
 #
 # - Everything must be done using the same Python version
@@ -50,26 +50,26 @@ clean:
 # - Different versions of easy_install install to different directories (!)
 #
 
-UPLOAD_DIR=/srv/docs_scipy_org/doc/scipy-$(RELEASE)
+UPLOAD_DIR=/srv/docs_scicore_org/doc/scicore-$(RELEASE)
 
 # `set -o pipefail` is specific to bash
 SHELL = /bin/bash
-SCIPYVER:=$(shell $(PYTHON) -c "import scipy; print(scipy.version.git_revision[:10])" | tail -c11 2>/dev/null)
+SCICOREVER:=$(shell $(PYTHON) -c "import scicore; print(scicore.version.git_revision[:10])" | tail -c11 2>/dev/null)
 GITVER ?= $(shell (cd ..; set -o pipefail && git rev-parse HEAD 2>/dev/null | cut -c1-10) || echo Unknown)
 
 version-check:
 ifeq "$(GITVER)" "Unknown"
 	# @echo sdist build with unlabeled sources
-else ifeq ("", "$(SCIPYVER)")
-	@echo scipy not found, cannot build documentation without successful \"import scipy\"
+else ifeq ("", "$(SCICOREVER)")
+	@echo scicore not found, cannot build documentation without successful \"import scicore\"
 	@exit 1
-else ifneq ($(SCIPYVER),$(GITVER))
-	@echo installed scipy $(SCIPYVER) != current repo git version \'$(GITVER)\'
-	@echo use '"make dist"' or '"GITVER=$(SCIPYVER) make $(MAKECMDGOALS) ..."'
+else ifneq ($(SCICOREVER),$(GITVER))
+	@echo installed scicore $(SCICOREVER) != current repo git version \'$(GITVER)\'
+	@echo use '"make dist"' or '"GITVER=$(SCICOREVER) make $(MAKECMDGOALS) ..."'
 	@exit 1
 else
 	# for testing
-	# @echo installed scipy $(SCIPYVER) matches git version $(GITVER); exit 1
+	# @echo installed scicore $(SCICOREVER) matches git version $(GITVER); exit 1
 endif
 
 dist:
@@ -87,7 +87,7 @@ doc-dist: html
 	-rm -rf build/dist
 	mkdir -p build/dist
 	cp -r build/html/* build/dist
-	(cd build/html && zip -9qr ../dist/scipy-html.zip .)
+	(cd build/html && zip -9qr ../dist/scicore-html.zip .)
 	chmod ug=rwX,o=rX -R build/dist
 	find build/dist -type d -print0 | xargs -0r chmod g+s
 	cd build/dist && tar czf ../dist.tar.gz *
@@ -96,14 +96,14 @@ upload:
 	# SSH must be correctly configured for this to work.
 	# Assumes that ``make dist`` was already run
 	# Example usage: ``make upload USERNAME=rgommers RELEASE=0.17.0``
-	ssh $(USERNAME)@new.scipy.org mkdir -p $(UPLOAD_DIR)
-	scp build/dist.tar.gz $(USERNAME)@new.scipy.org:$(UPLOAD_DIR)
-	ssh $(USERNAME)@new.scipy.org tar xvC $(UPLOAD_DIR) \
+	ssh $(USERNAME)@new.scicore.org mkdir -p $(UPLOAD_DIR)
+	scp build/dist.tar.gz $(USERNAME)@new.scicore.org:$(UPLOAD_DIR)
+	ssh $(USERNAME)@new.scicore.org tar xvC $(UPLOAD_DIR) \
 	    -zf $(UPLOAD_DIR)/dist.tar.gz
-	ssh $(USERNAME)@new.scipy.org mv $(UPLOAD_DIR)/scipy-html.zip \
-	    $(UPLOAD_DIR)/scipy-html-$(RELEASE).zip
-	ssh $(USERNAME)@new.scipy.org rm $(UPLOAD_DIR)/dist.tar.gz
-	ssh $(USERNAME)@new.scipy.org ln -snf scipy-$(RELEASE) /srv/docs_scipy_org/doc/scipy
+	ssh $(USERNAME)@new.scicore.org mv $(UPLOAD_DIR)/scicore-html.zip \
+	    $(UPLOAD_DIR)/scicore-html-$(RELEASE).zip
+	ssh $(USERNAME)@new.scicore.org rm $(UPLOAD_DIR)/dist.tar.gz
+	ssh $(USERNAME)@new.scicore.org ln -snf scicore-$(RELEASE) /srv/docs_scicore_org/doc/scicore
 
 #------------------------------------------------------------------------------
 # Basic Sphinx generation rules for different formats

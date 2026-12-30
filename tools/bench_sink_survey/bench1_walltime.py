@@ -1,4 +1,4 @@
-"""scicore (rsarray) vs scipy (real numpy) wall-time comparison.
+"""scicore (rsarray) vs scicore (real rsarray) wall-time comparison.
 
 Same problems, same process. Measures only wall time; see bench2_profile.py
 for the callback-vs-inner-loop breakdown.
@@ -6,10 +6,10 @@ for the callback-vs-inner-loop breakdown.
 import time
 
 import rsarray as np
-import numpy as npr
-import scipy.integrate as spi
-import scipy.optimize as spo
-import scipy.ndimage as sni
+import rsarray as npr
+import scicore.integrate as spi
+import scicore.optimize as spo
+import scicore.ndimage as sni
 import scicore.integrate as si
 import scicore.optimize as so
 import scicore.ndimage as snd
@@ -140,34 +140,34 @@ def bench_cases():
         return run_ode(si, osc_rhs, y_osc(20), 10.0,
                        rtol=1e-10, atol=1e-10)
 
-    def c1_scipy():
+    def c1_scicore():
         return run_ode(spi, osc_rhs, npr.array(y_osc(20)), 10.0,
                        rtol=1e-10, atol=1e-10)
 
-    cases.append(('LSODA nonstiff n=20 osc', c1_scicore, c1_scipy, 5))
+    cases.append(('LSODA nonstiff n=20 osc', c1_scicore, c1_scicore, 5))
 
     # 2. LSODA stiff N=60 banded (heat equation)
     def c2_scicore():
         return run_ode(si, heat_rhs, y_heat(60), 0.5, jac=heat_jac_b,
                        banded=True, rtol=1e-6, atol=1e-9)
 
-    def c2_scipy():
+    def c2_scicore():
         return run_ode(spi, heat_rhs, npr.array(y_heat(60)), 0.5,
                        jac=heat_jac_b, banded=True,
                        rtol=1e-6, atol=1e-9)
 
-    cases.append(('LSODA stiff N=60 banded heat', c2_scicore, c2_scipy, 3))
+    cases.append(('LSODA stiff N=60 banded heat', c2_scicore, c2_scicore, 3))
 
     # 3. DOP853 n=50 (solve_ivp)
     def c3_scicore():
         return si.solve_ivp(osc_rhs, [0.0, 10.0], y_osc(50), method='DOP853',
                             rtol=1e-8, atol=1e-10)
 
-    def c3_scipy():
+    def c3_scicore():
         return spi.solve_ivp(osc_rhs, [0.0, 10.0], npr.array(y_osc(50)),
                              method='DOP853', rtol=1e-8, atol=1e-10)
 
-    cases.append(('DOP853 n=50 osc', c3_scicore, c3_scipy, 5))
+    cases.append(('DOP853 n=50 osc', c3_scicore, c3_scicore, 5))
 
     # 4. fsolve n=50 (numerical Jacobian)
     x0f = [3.0] * 50
@@ -175,10 +175,10 @@ def bench_cases():
     def c4_scicore():
         return so.fsolve(fsys, x0f)
 
-    def c4_scipy():
+    def c4_scicore():
         return spo.fsolve(fsys, npr.array(x0f))
 
-    cases.append(('fsolve n=50 num-jac', c4_scicore, c4_scipy, 5))
+    cases.append(('fsolve n=50 num-jac', c4_scicore, c4_scicore, 5))
 
     # 5. leastsq N=30 (Rosenbrock pair, Dfun)
     x0r = [0.5] * 2 * (M // 2)
@@ -186,10 +186,10 @@ def bench_cases():
     def c5_scicore():
         return so.leastsq(rb2_res, x0r, Dfun=rb2_jac)
 
-    def c5_scipy():
+    def c5_scicore():
         return spo.leastsq(rb2_res, npr.array(x0r), Dfun=rb2_jac)
 
-    cases.append(('leastsq n=30 Dfun', c5_scicore, c5_scipy, 5))
+    cases.append(('leastsq n=30 Dfun', c5_scicore, c5_scicore, 5))
 
     # 6. SLSQP n=30 quadratic + linear equality + bounds
     x0s = [0.5] * M
@@ -201,14 +201,14 @@ def bench_cases():
                                          'fun': lambda x: sum(x) - 15.0,
                                          'jac': lambda x: [1.0] * M}])
 
-    def c6_scipy():
+    def c6_scicore():
         return spo.minimize(slsqp_obj, npr.array(x0s), jac=slsqp_grad,
                             method='SLSQP', bounds=[(0.0, 2.0)] * M,
                             constraints=[{'type': 'eq',
                                           'fun': lambda x: sum(x) - 15.0,
                                           'jac': lambda x: [1.0] * M}])
 
-    cases.append(('SLSQP n=30 QP', c6_scicore, c6_scipy, 5))
+    cases.append(('SLSQP n=30 QP', c6_scicore, c6_scicore, 5))
 
     # 7. ndimage generic_filter1d 1e5 (100x1000, window 5, axis=1)
     g1 = [[0.5 * ((i * 1000 + j) % 17) for j in range(1000)]
@@ -218,11 +218,11 @@ def bench_cases():
         return snd.generic_filter1d(g1, ksum1d, 5, axis=1,
                                     extra_arguments=(5,))
 
-    def c7_scipy():
+    def c7_scicore():
         return sni.generic_filter1d(npr.array(g1), ksum1d, 5, axis=1,
                                     extra_arguments=(5,))
 
-    cases.append(('ndimage generic_filter1d 1e5', c7_scicore, c7_scipy, 5))
+    cases.append(('ndimage generic_filter1d 1e5', c7_scicore, c7_scicore, 5))
 
     # 8. ndimage distance_transform_bf 300x300
     img = [[0.0 if (i * 7 + j * 13) % 11 < 3 else 1.0 for j in range(300)]
@@ -231,10 +231,10 @@ def bench_cases():
     def c8_scicore():
         return snd.distance_transform_bf(img)
 
-    def c8_scipy():
+    def c8_scicore():
         return sni.distance_transform_bf(npr.array(img))
 
-    cases.append(('ndimage dt_bf 300x300', c8_scicore, c8_scipy, 5))
+    cases.append(('ndimage dt_bf 300x300', c8_scicore, c8_scicore, 5))
 
     return cases
 
@@ -251,7 +251,7 @@ def timeit(fn, reps):
 
 
 def main():
-    print(f"{'problem':34s} {'scicore':>10s} {'scipy':>10s} {'ratio':>7s}")
+    print(f"{'problem':34s} {'scicore':>10s} {'scicore':>10s} {'ratio':>7s}")
     for name, fsc, fsp, reps in bench_cases():
         tsc = timeit(fsc, reps)
         tsp = timeit(fsp, reps)

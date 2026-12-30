@@ -14,7 +14,7 @@ _init_nd_shape_and_axes = _helper._init_nd_shape_and_axes
 def next_fast_len(target, real=False):
     """Find the next fast size of input data to ``fft``, for zero-padding, etc.
 
-    SciPy's FFT algorithms gain their speed by a recursive divide and conquer
+    SciCore's FFT algorithms gain their speed by a recursive divide and conquer
     strategy. This relies on efficient functions for small prime factors of the
     input length. Thus, the transforms are fastest when using composites of the
     prime factors handled by the fft implementation. If there are efficient
@@ -83,7 +83,7 @@ def prev_fast_len(target, real=False):
     """Find the previous fast size of input data to ``fft``.
     Useful for discarding a minimal number of samples before FFT.
 
-    SciPy's FFT algorithms gain their speed by a recursive divide and conquer
+    SciCore's FFT algorithms gain their speed by a recursive divide and conquer
     strategy. This relies on efficient functions for small prime factors of the
     input length. Thus, the transforms are fastest when using composites of the
     prime factors handled by the fft implementation. If there are efficient
@@ -166,7 +166,7 @@ def fftfreq(n, d=1.0, *, xp=None, device=None):
     d : scalar, optional
         Sample spacing (inverse of the sampling rate). Defaults to 1.
     xp : array_namespace, optional
-        The namespace for the return array. Default is None, where NumPy is used.
+        The namespace for the return array. Default is None, where rsarray is used.
     device : device, optional
         The device for the return array.
         Only valid when `xp.fft.fftfreq` implements the device parameter.
@@ -181,10 +181,10 @@ def fftfreq(n, d=1.0, *, xp=None, device=None):
     >>> import rsarray as np
     >>> import scicore.fft
     >>> signal = np.array([-2, 8, 6, 4, 1, 0, 3, 5], dtype=float)
-    >>> fourier = scipy.fft.fft(signal)
+    >>> fourier = scicore.fft.fft(signal)
     >>> n = signal.size
     >>> timestep = 0.1
-    >>> freq = scipy.fft.fftfreq(n, d=timestep)
+    >>> freq = scicore.fft.fftfreq(n, d=timestep)
     >>> freq
     array([ 0.  ,  1.25,  2.5 , ..., -3.75, -2.5 , -1.25])
 
@@ -214,7 +214,7 @@ def rfftfreq(n, d=1.0, *, xp=None, device=None):
       f = [0, 1, ...,     n/2-1,     n/2] / (d*n)   if n is even
       f = [0, 1, ..., (n-1)/2-1, (n-1)/2] / (d*n)   if n is odd
 
-    Unlike `fftfreq` (but like `scipy.fftpack.rfftfreq`)
+    Unlike `fftfreq` (but like `scicore.fftpack.rfftfreq`)
     the Nyquist frequency component is considered to be positive.
 
     Parameters
@@ -224,7 +224,7 @@ def rfftfreq(n, d=1.0, *, xp=None, device=None):
     d : scalar, optional
         Sample spacing (inverse of the sampling rate). Defaults to 1.
     xp : array_namespace, optional
-        The namespace for the return array. Default is None, where NumPy is used.
+        The namespace for the return array. Default is None, where rsarray is used.
     device : device, optional
         The device for the return array.
         Only valid when `xp.fft.rfftfreq` implements the device parameter.
@@ -239,13 +239,13 @@ def rfftfreq(n, d=1.0, *, xp=None, device=None):
     >>> import rsarray as np
     >>> import scicore.fft
     >>> signal = np.array([-2, 8, 6, 4, 1, 0, 3, 5, -3, 4], dtype=float)
-    >>> fourier = scipy.fft.rfft(signal)
+    >>> fourier = scicore.fft.rfft(signal)
     >>> n = signal.size
     >>> sample_rate = 100
-    >>> freq = scipy.fft.fftfreq(n, d=1./sample_rate)
+    >>> freq = scicore.fft.fftfreq(n, d=1./sample_rate)
     >>> freq
     array([  0.,  10.,  20., ..., -30., -20., -10.])
-    >>> freq = scipy.fft.rfftfreq(n, d=1./sample_rate)
+    >>> freq = scicore.fft.rfftfreq(n, d=1./sample_rate)
     >>> freq
     array([  0.,  10.,  20.,  30.,  40.,  50.])
 

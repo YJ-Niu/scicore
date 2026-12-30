@@ -7,7 +7,7 @@ import pytest
 import scicore.interpolate
 
 class TestGIL:
-    """Check if the GIL is properly released by scipy.interpolate functions."""
+    """Check if the GIL is properly released by scicore.interpolate functions."""
 
     def setup_method(self):
         self.messages = []
@@ -44,10 +44,10 @@ class TestGIL:
                     return args
 
         def interpolate(x, y, z):
-            scipy.interpolate.RectBivariateSpline(x, y, z)
+            scicore.interpolate.RectBivariateSpline(x, y, z)
 
         def interpolate_custom(x, y, z):
-            scipy.interpolate._regrid._regrid(x, y, z)
+            scicore.interpolate._regrid._regrid(x, y, z)
 
         args = calibrate_delay(requested_time=3)
         worker_thread = self.make_worker_thread(interpolate, args)

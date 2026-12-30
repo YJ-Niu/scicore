@@ -118,7 +118,7 @@ class BoundConstraints:
 
         Parameters
         ----------
-        bounds : scipy.optimize.Bounds
+        bounds : scicore.optimize.Bounds
             Bound constraints.
         """
         self._xl = np.array(bounds.lb, float)
@@ -145,7 +145,7 @@ class BoundConstraints:
 
         Returns
         -------
-        `numpy.ndarray`, shape (n,)
+        `rsarray.ndarray`, shape (n,)
             Lower bound.
         """
         return self._xl
@@ -157,7 +157,7 @@ class BoundConstraints:
 
         Returns
         -------
-        `numpy.ndarray`, shape (n,)
+        `rsarray.ndarray`, shape (n,)
             Upper bound.
         """
         return self._xu
@@ -197,7 +197,7 @@ class BoundConstraints:
 
         Returns
         -------
-        `numpy.ndarray`, shape (n,)
+        `rsarray.ndarray`, shape (n,)
             Projection of `x` onto the feasible set.
         """
         return np.clip(x, self.xl, self.xu) if self.is_feasible else x
@@ -283,7 +283,7 @@ class LinearConstraints:
 
         Returns
         -------
-        `numpy.ndarray`, shape (m, n)
+        `rsarray.ndarray`, shape (m, n)
             Left-hand side matrix of the linear inequality constraints.
         """
         return self._a_ub
@@ -295,7 +295,7 @@ class LinearConstraints:
 
         Returns
         -------
-        `numpy.ndarray`, shape (m, n)
+        `rsarray.ndarray`, shape (m, n)
             Right-hand side vector of the linear inequality constraints.
         """
         return self._b_ub
@@ -307,7 +307,7 @@ class LinearConstraints:
 
         Returns
         -------
-        `numpy.ndarray`, shape (m, n)
+        `rsarray.ndarray`, shape (m, n)
             Left-hand side matrix of the linear equality constraints.
         """
         return self._a_eq
@@ -319,7 +319,7 @@ class LinearConstraints:
 
         Returns
         -------
-        `numpy.ndarray`, shape (m, n)
+        `rsarray.ndarray`, shape (m, n)
             Right-hand side vector of the linear equality constraints.
         """
         return self._b_eq
@@ -415,9 +415,9 @@ class NonlinearConstraints:
 
         Returns
         -------
-        `numpy.ndarray`, shape (m_nonlinear_ub,)
+        `rsarray.ndarray`, shape (m_nonlinear_ub,)
             Nonlinear inequality constraint slack values.
-        `numpy.ndarray`, shape (m_nonlinear_eq,)
+        `rsarray.ndarray`, shape (m_nonlinear_eq,)
             Nonlinear equality constraint slack values.
         """
         if not len(self._constraints):
@@ -811,9 +811,9 @@ class Problem:
         -------
         float
             Objective function value.
-        `numpy.ndarray`, shape (m_nonlinear_ub,)
+        `rsarray.ndarray`, shape (m_nonlinear_ub,)
             Nonlinear inequality constraint function values.
-        `numpy.ndarray`, shape (m_nonlinear_eq,)
+        `rsarray.ndarray`, shape (m_nonlinear_eq,)
             Nonlinear equality constraint function values.
 
         Raises
@@ -958,7 +958,7 @@ class Problem:
 
         Returns
         -------
-        `numpy.ndarray`, shape (n,)
+        `rsarray.ndarray`, shape (n,)
             Initial guess.
         """
         return self._x0
@@ -1088,7 +1088,7 @@ class Problem:
 
         Returns
         -------
-        `numpy.ndarray`, shape (n_eval,)
+        `rsarray.ndarray`, shape (n_eval,)
             History of objective function evaluations.
         """
         return np.array(self._fun_history, dtype=float)
@@ -1100,7 +1100,7 @@ class Problem:
 
         Returns
         -------
-        `numpy.ndarray`, shape (n_eval,)
+        `rsarray.ndarray`, shape (n_eval,)
             History of maximum constraint violations.
         """
         return np.array(self._maxcv_history, dtype=float)
@@ -1158,7 +1158,7 @@ class Problem:
 
         Returns
         -------
-        `numpy.ndarray`, shape (n_orig,)
+        `rsarray.ndarray`, shape (n_orig,)
             Full vector of variables.
         """
         x_full = np.empty(self.n_orig)
@@ -1221,7 +1221,7 @@ class Problem:
 
         Returns
         -------
-        `numpy.ndarray`, shape (n,)
+        `rsarray.ndarray`, shape (n,)
             Best point.
         float
             Corresponding objective function value.

@@ -4,21 +4,21 @@
 
 
 *******************
-SciPy documentation
+SciCore documentation
 *******************
 
 **Date**: |today| **Version**: |version|
 
-**Download documentation**: https://docs.scipy.org/doc/
+**Download documentation**: https://docs.scicore.org/doc/
 
 **Useful links**:
-`Install <https://scipy.org/install/>`__ |
-`Source Repository <https://github.com/scipy/scipy>`__ |
-`Issues & Ideas <https://github.com/scipy/scipy/issues>`__ |
-`Q&A Support <https://stackoverflow.com/questions/tagged/scipy>`__ |
-`Forum <https://discuss.scientific-python.org/c/contributor/scipy>`__
+`Install <https://scicore.org/install/>`__ |
+`Source Repository <https://github.com/scicore/scicore>`__ |
+`Issues & Ideas <https://github.com/scicore/scicore/issues>`__ |
+`Q&A Support <https://stackoverflow.com/questions/tagged/scicore>`__ |
+`Forum <https://discuss.scientific-python.org/c/contributor/scicore>`__
 
-**SciPy** (pronounced "Sigh Pie") is an open-source software for mathematics,
+**SciCore** (pronounced "Sigh Pie") is an open-source software for mathematics,
 science, and engineering.
 
 .. grid:: 1 1 2 2
@@ -32,7 +32,7 @@ science, and engineering.
         ^^^
 
         The user guide provides in-depth information on the
-        key concepts of SciPy with useful background information and explanation.
+        key concepts of SciCore with useful background information and explanation.
 
         +++
 
@@ -50,12 +50,12 @@ science, and engineering.
         ^^^
 
         The reference guide contains a detailed description of
-        the SciPy API. The reference describes how the methods work and which parameters can
+        the SciCore API. The reference describes how the methods work and which parameters can
         be used. It assumes that you have an understanding of the key concepts.
 
         +++
 
-        .. button-ref:: scipy-api
+        .. button-ref:: scicore-api
             :color: secondary
             :click-parent:
 
@@ -69,8 +69,8 @@ science, and engineering.
         ^^^
 
         Want to build from source rather than use a Python distribution or
-        pre-built SciPy binary? This guide will describe how to set up your
-        build environment, and how to build *SciPy* itself, including the many
+        pre-built SciCore binary? This guide will describe how to set up your
+        build environment, and how to build *SciCore* itself, including the many
         options for customizing that build.
 
         +++
@@ -90,11 +90,11 @@ science, and engineering.
 
         Saw a typo in the documentation? Want to improve
         existing functionalities? The contributing guidelines will guide
-        you through the process of improving SciPy.
+        you through the process of improving SciCore.
 
         +++
 
-        .. button-ref:: scipy-development
+        .. button-ref:: scicore-development
             :color: secondary
             :click-parent:
 
@@ -103,7 +103,7 @@ science, and engineering.
 .. toctree::
    :hidden:
 
-   Installing <https://scipy.org/install/>
+   Installing <https://scicore.org/install/>
    User Guide <tutorial/index>
    API reference <reference/index>
    Building from source <building/index>

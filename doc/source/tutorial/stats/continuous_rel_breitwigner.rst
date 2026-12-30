@@ -37,4 +37,4 @@ where
    k & = & \frac{2\sqrt{2}\rho^2\sqrt{\rho^2 + 1}}{\pi\sqrt{\rho^2 + \rho\sqrt{\rho^2 + 1}}}
    \end{eqnarray*}
 
-Implementation `scipy.stats.rel_breitwigner`
+Implementation `scicore.stats.rel_breitwigner`

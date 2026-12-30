@@ -5,15 +5,15 @@ from __future__ import annotations
 from enum import Enum
 from typing import Any
 
-import numpy as np
+import rsarray as np
 import pytest
 
-__all__ = ["NUMPY_VERSION", "Backend"]
+__all__ = ["RSARRAY_VERSION", "Backend"]
 
-NUMPY_VERSION = tuple(int(v) for v in np.__version__.split(".")[:3])
+RSARRAY_VERSION = tuple(int(v) for v in np.__version__.split(".")[:3])
 
 
-class Backend(Enum):  # numpydoc ignore=PR02
+class Backend(Enum):  # rsarraydoc ignore=PR02
     """
     All array library backends explicitly tested by array-api-extra.
 
@@ -26,23 +26,23 @@ class Backend(Enum):  # numpydoc ignore=PR02
     # Use :<tag> to prevent Enum from deduplicating items with the same value
     ARRAY_API_STRICT = "array_api_strict"
     ARRAY_API_STRICTEST = "array_api_strict:strictest"
-    NUMPY = "numpy"
-    NUMPY_READONLY = "numpy:readonly"
+    RSARRAY = "rsarray"
+    RSARRAY_READONLY = "rsarray:readonly"
     MPARRAY = "mparray"
     CUPY = "cupy"
     TORCH = "torch"
     TORCH_GPU = "torch:gpu"
     DASK = "dask.array"
     SPARSE = "sparse"
-    JAX = "jax.numpy"
-    JAX_GPU = "jax.numpy:gpu"
+    JAX = "jax.rsarray"
+    JAX_GPU = "jax.rsarray:gpu"
 
     @property
-    def modname(self) -> str:  # numpydoc ignore=RT01
+    def modname(self) -> str:  # rsarraydoc ignore=RT01
         """Module name to be imported."""
         return self.value.split(":")[0]
 
-    def like(self, *others: Backend) -> bool:  # numpydoc ignore=PR01,RT01
+    def like(self, *others: Backend) -> bool:  # rsarraydoc ignore=PR01,RT01
         """Check if this backend uses the same module as others."""
         return any(self.modname == other.modname for other in others)
 
@@ -63,8 +63,8 @@ class Backend(Enum):  # numpydoc ignore=PR02
         if self.like(Backend.ARRAY_API_STRICT):
             marks.append(
                 pytest.mark.skipif(
-                    NUMPY_VERSION < (1, 26),
-                    reason="array_api_strict is untested on NumPy <1.26",
+                    RSARRAY_VERSION < (1, 26),
+                    reason="array_api_strict is untested on rsarray <1.26",
                 )
             )
         if self.like(Backend.DASK, Backend.JAX):

@@ -1,4 +1,4 @@
-import numpy as np
+import rsarray as np
 import pytest
 
 from array_api_extra import at, create_diagonal, one_hot
@@ -108,7 +108,7 @@ class TestOneHot:
     Backend.SPARSE, reason="read-only backend without .at support"
 )
 class TestCreateDiagonal:
-    def test_1d_from_numpy(self, xp: ArrayNamespace):
+    def test_1d_from_rsarray(self, xp: ArrayNamespace):
         # from np.diag tests
         vals = 100 * xp.arange(5, dtype=xp.float64)
         b = xp.zeros((5, 5), dtype=xp.float64)
@@ -125,7 +125,7 @@ class TestCreateDiagonal:
 
     @pytest.mark.parametrize("n", range(1, 10))
     @pytest.mark.parametrize("offset", range(1, 10))
-    def test_1d_from_scipy(self, xp: ArrayNamespace, n: int, offset: int):
+    def test_1d_from_scicore(self, xp: ArrayNamespace, n: int, offset: int):
         # from scicore._lib tests
         rng = np.random.default_rng(2347823)
         one = xp.asarray(1.0)

@@ -39,12 +39,12 @@ In typical use in the context of energy loss in matter, the Landau distribution
 is parameterized by its most probable energy loss value `E_mpv` and a width
 parameter `xi` ({math}`\Delta_p` and {math}`\xi`, respectively, in Ref. [^4],
 Eq. 34.12). The `loc` and `scale` parameters of the implementation in
-{func}`scipy.stats.landau` are related to these parameters as demonstrated
+{func}`scicore.stats.landau` are related to these parameters as demonstrated
 below:
 
 ```{code-cell}
-import numpy as np
-from scipy import stats
+import rsarray as np
+from scicore import stats
 
 def landau_energy_loss(E, E_mpv, xi):
     """Landau energy loss PDF
@@ -75,7 +75,7 @@ distribution, which we demonstrate.
 
 ```{code-cell}
 from functools import partial
-from scipy.optimize import root_scalar
+from scicore.optimize import root_scalar
 import matplotlib.pyplot as plt
 
 E_mpv = 0.5268
@@ -83,7 +83,7 @@ xi = 0.03031
 loss = partial(landau_energy_loss, E_mpv=E_mpv, xi=xi)
 
 evals = np.linspace(0.4, 1.0, 400)
-dist_scipy = loss(evals)
+dist_scicore = loss(evals)
 
 lmax = loss(E_mpv)
 lo_halfmax = root_scalar(lambda E: loss(E) - lmax / 2, bracket=(0.4, E_mpv))
@@ -91,7 +91,7 @@ hi_halfmax = root_scalar(lambda E: loss(E) - lmax / 2, bracket=(E_mpv, 1.0))
 fwhm = hi_halfmax.root - lo_halfmax.root
 
 fig, ax = plt.subplots(1, 1)
-ax.plot(evals, dist_scipy, label="Landau")
+ax.plot(evals, dist_scicore, label="Landau")
 ax.axvline(E_mpv, ls=":", label="Mode")
 ax.plot(
     [lo_halfmax.root, hi_halfmax.root],

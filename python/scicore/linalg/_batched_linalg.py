@@ -1,10 +1,10 @@
-"""Batched dense linear algebra helpers used across `scipy.linalg`.
+"""Batched dense linear algebra helpers used across `scicore.linalg`.
 
-Replaces the C++ extension built from ``scipy/linalg/src/_batched_linalg_module.cc``
+Replaces the C++ extension built from ``scicore/linalg/src/_batched_linalg_module.cc``
 and its ``_linalg_*.hh`` headers.
 
-Only `_bandwidth` is implemented so far.  It is the sole symbol `scipy.linalg`
-needs at *import* time (`_misc` pulls it in for `scipy.linalg.bandwidth`), and
+Only `_bandwidth` is implemented so far.  It is the sole symbol `scicore.linalg`
+needs at *import* time (`_misc` pulls it in for `scicore.linalg.bandwidth`), and
 it is also the only one that is self-contained: the remaining 11 routines
 (`_cholesky`, `_qr`, `_svd`, `_eig`, `_eigh`, `_lu`, `_det`, `_solve`, `_inv`,
 `_lstsq`) each bind a different LAPACK driver and belong with the `_flapack`
@@ -57,12 +57,12 @@ def _bandwidth(a):
     return lower, upper
 
 
-# The `qr` mode flags defined by `scipy.linalg._decomp_qr`.
+# The `qr` mode flags defined by `scicore.linalg._decomp_qr`.
 _FULL, _R, _RAW, _ECONOMIC = 1, 11, 21, 31
 
 
 def _qr(a1, overwrite_a, modeFlag, pivoting):
-    """QR factorisation backing `scipy.linalg.qr`.
+    """QR factorisation backing `scicore.linalg.qr`.
 
     Delegates to `rsarray.linalg.qr`, which factors with Householder
     reflections.  That keeps this free of another LAPACK binding, at the cost of
@@ -89,7 +89,7 @@ def _qr(a1, overwrite_a, modeFlag, pivoting):
     """
     if pivoting:
         raise NotImplementedError(
-            'scipy.linalg.qr(pivoting=True) needs the column-pivoted driver '
+            'scicore.linalg.qr(pivoting=True) needs the column-pivoted driver '
             'geqp3, which is not ported yet.')
 
     arr = np.asarray(a1)
@@ -101,7 +101,7 @@ def _qr(a1, overwrite_a, modeFlag, pivoting):
 
     if modeFlag == _RAW:
         raise NotImplementedError(
-            'scipy.linalg.qr(mode="raw") needs the packed reflectors (tau), '
+            'scicore.linalg.qr(mode="raw") needs the packed reflectors (tau), '
             'which the Householder-based rsarray factorisation does not expose.')
 
     if modeFlag not in (_FULL, _R, _ECONOMIC):
@@ -121,8 +121,8 @@ def _qr(a1, overwrite_a, modeFlag, pivoting):
 
 
 _UNIMPLEMENTED = (
-    'scipy.linalg._batched_linalg.{name} needs LAPACK driver {driver}; it is '
-    'part of the pending scipy.linalg._flapack port.'
+    'scicore.linalg._batched_linalg.{name} needs LAPACK driver {driver}; it is '
+    'part of the pending scicore.linalg._flapack port.'
 )
 
 _DRIVERS = {
@@ -301,7 +301,7 @@ def _eig(a1, left, right, overwrite_a, flag, b1=None):
     else:
         vr_mat = None
     if left:
-        # scipy convention: a.H @ vl[:, i] = conj(w[i]) @ vl[:, i], i.e. the
+        # scicore convention: a.H @ vl[:, i] = conj(w[i]) @ vl[:, i], i.e. the
         # left eigenvector for w[i] is the right eigenvector of the transpose
         # for the conjugate eigenvalue.
         AT = [[A[s][r] for s in range(n)] for r in range(n)]
@@ -336,7 +336,7 @@ def _as_svd_singular_values(s):
 
 def _svd(a1, lapack_driver, compute_uv, full_matrices, overwrite_a):
     """Pure-rsarray SVD (delegates to rsarray.linalg.svd, which already
-    returns ``Vh`` like numpy; only the singular-value shape is normalised
+    returns ``Vh`` like rsarray; only the singular-value shape is normalised
     to 1-D).  Stacked input remains unimplemented.
     """
     a1 = np.asarray(a1, dtype=np.float64)

@@ -2,7 +2,7 @@
 """
 python _generate_pyx.py
 
-Generate Ufunc definition source files for scipy.special. Produces
+Generate Ufunc definition source files for scicore.special. Produces
 files '_ufuncs.c' and '_ufuncs_cxx.c' by first producing Cython.
 
 This will generate both calls to PyUFunc_FromFuncAndData and the
@@ -677,8 +677,8 @@ def iter_variants(inputs, outputs):
         # Don't add float32 versions of ufuncs with integer arguments, as this
         # can lead to incorrect dtype selection if the integer arguments are
         # arrays, but float arguments are scalars.
-        # This may be a NumPy bug, but we need to work around it.
-        # cf. gh-4895, https://github.com/numpy/numpy/issues/5895
+        # This may be a rsarray bug, but we need to work around it.
+        # cf. gh-4895, https://github.com/rsarray/rsarray/issues/5895
         maps = maps + [(a + 'dD', b + 'fF') for a, b in maps]
 
     # do the replacements
@@ -974,7 +974,7 @@ def generate_ufuncs(fn_prefix, cxx_fn_prefix, ufuncs):
 
                 # let cython grab the function pointer from the c++ shared library
                 ufunc.function_name_overrides[c_name] = (
-                    "scipy.special._ufuncs_cxx._export_" + var_name
+                    "scicore.special._ufuncs_cxx._export_" + var_name
                 )
             else:
                 # usual case

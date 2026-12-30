@@ -1,8 +1,8 @@
 r"""
-Compressed sparse graph routines (:mod:`scipy.sparse.csgraph`)
+Compressed sparse graph routines (:mod:`scicore.sparse.csgraph`)
 ==============================================================
 
-.. currentmodule:: scipy.sparse.csgraph
+.. currentmodule:: scicore.sparse.csgraph
 
 Fast graph algorithms based on sparse matrix representations.
 
@@ -150,7 +150,7 @@ Note that a symmetric matrix will represent an undirected graph, regardless
 of whether the 'directed' keyword is set to True or False. In this case,
 using ``directed=True`` generally leads to more efficient computation.
 
-The routines in this module accept as input either scipy.sparse representations
+The routines in this module accept as input either scicore.sparse representations
 (csr, csc, or lil format), masked representations, or dense representations
 with non-edges indicated by zeros, infinities, and NaN entries.
 """  # noqa: E501

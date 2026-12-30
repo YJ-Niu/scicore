@@ -35,4 +35,4 @@ where :math:`U` and :math:`\chi_{\nu}` are independent and distributed as a stan
 where :math:`I_{y}(a,b)` is the regularized incomplete beta function and
 Airy's Hh function is :math:`Hh_{\nu}(x)=\frac{1}{\Gamma(\nu+1)}\int_0^\infty t^\nu e^{\frac{-(t+x)^2}{2}}dt`.
 
-Implementation: `scipy.stats.nct`
+Implementation: `scicore.stats.nct`

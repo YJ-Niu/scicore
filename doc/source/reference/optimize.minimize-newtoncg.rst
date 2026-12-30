@@ -3,6 +3,6 @@
 minimize(method='Newton-CG')
 -------------------------------------------
 
-.. scipy-optimize:function:: scipy.optimize.minimize
-   :impl: scipy.optimize._optimize._minimize_newtoncg
+.. scicore-optimize:function:: scicore.optimize.minimize
+   :impl: scicore.optimize._optimize._minimize_newtoncg
    :method: Newton-CG

@@ -18,7 +18,7 @@ def get_xp(xp: ModuleType) -> Callable[[Callable[..., _T]], Callable[..., _T]]:
 
     Use like
 
-    import numpy as np
+    import rsarray as np
 
     @get_xp(np)
     def func(x, /, xp, kwarg=None):
@@ -43,7 +43,7 @@ def get_xp(xp: ModuleType) -> Callable[[Callable[..., _T]], Callable[..., _T]]:
             wrapped_f.__doc__ = f"""\
 Array API compatibility wrapper for {f.__name__}.
 
-See the corresponding documentation in NumPy/CuPy and/or the array API
+See the corresponding documentation in rsarray/CuPy and/or the array API
 specification for more details.
 
 """

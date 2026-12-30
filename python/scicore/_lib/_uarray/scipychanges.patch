@@ -1,7 +1,7 @@
-diff --git a/scipy/_lib/_uarray/__init__.py b/scipy/_lib/_uarray/__init__.py
+diff --git a/scicore/_lib/_uarray/__init__.py b/scicore/_lib/_uarray/__init__.py
 index b3c395d0a..f837b0e9b 100644
---- a/scipy/_lib/_uarray/__init__.py
-+++ b/scipy/_lib/_uarray/__init__.py
+--- a/scicore/_lib/_uarray/__init__.py
++++ b/scicore/_lib/_uarray/__init__.py
 @@ -113,7 +113,5 @@ possible.
  """
  
@@ -10,4 +10,4 @@ index b3c395d0a..f837b0e9b 100644
  
 -__version__ = get_versions()["version"]
 -del get_versions
-+__version__ = '0.8.2+14.gaf53966.scipy'
++__version__ = '0.8.2+14.gaf53966.scicore'

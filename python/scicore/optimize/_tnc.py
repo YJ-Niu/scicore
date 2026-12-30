@@ -83,7 +83,7 @@ RCSTRINGS = {
 }
 
 # Changes to interface made by Travis Oliphant, Apr. 2004 for inclusion in
-#  SciPy
+#  SciCore
 
 
 def fmin_tnc(func, x0, fprime=None, args=(), approx_grad=0,

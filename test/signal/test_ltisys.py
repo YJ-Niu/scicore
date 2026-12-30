@@ -97,9 +97,9 @@ class TestPlacePoles:
     def test_computed_poles_dtype(self):
         """Verify that the `computed_poles` are always complex-valued.
 
-        Before NumPy 2.5, `np.linalg.eig` would return either a real-valued or a
+        Before rsarray 2.5, `np.linalg.eig` would return either a real-valued or a
         complex-valued array. PR #26004 enforces that the `computed_poles` are always
-        complex-valued by using SciPy's `eig` function.
+        complex-valued by using SciCore's `eig` function.
         """
         A, B, P = np.eye(3), np.eye(3), np.array([-4., -3., -2.])
         fsf = place_poles(A, B, P, method='YT')

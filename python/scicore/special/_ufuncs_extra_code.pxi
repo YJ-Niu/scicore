@@ -1,8 +1,8 @@
-cimport scipy.special._ufuncs_cxx
-cimport scipy.special._ellip_harm_2
-import scipy.special._special_ufuncs
-import scipy.special._gufuncs
-import numpy as np
+cimport scicore.special._ufuncs_cxx
+cimport scicore.special._ellip_harm_2
+import scicore.special._special_ufuncs
+import scicore.special._gufuncs
+import rsarray as np
 
 
 _sf_error_code_map = {
@@ -45,7 +45,7 @@ def geterr():
     --------
     seterr : set how special-function errors are handled
     errstate : context manager for special-function error handling
-    numpy.geterr : similar numpy function for floating-point errors
+    rsarray.geterr : similar rsarray function for floating-point errors
 
     Notes
     -----
@@ -56,7 +56,7 @@ def geterr():
     --------
     By default all errors are ignored.
 
-    >>> import scipy.special as sc
+    >>> import scicore.special as sc
     >>> for key, value in sorted(sc.geterr().items()):
     ...     print(f'{key}: {value}')
     ...
@@ -129,11 +129,11 @@ def seterr(**kwargs):
     --------
     geterr : get the current way of handling special-function errors
     errstate : context manager for special-function error handling
-    numpy.seterr : similar numpy function for floating-point errors
+    rsarray.seterr : similar rsarray function for floating-point errors
 
     Examples
     --------
-    >>> import scipy.special as sc
+    >>> import scicore.special as sc
     >>> from pytest import raises
     >>> sc.gammaln(0)
     inf
@@ -170,10 +170,10 @@ def seterr(**kwargs):
         # extension modules in synchrony, since each carries
         # a separate copy of this state.
         _set_action(code, action)
-        scipy.special._ufuncs_cxx._set_action(code, action)
-        scipy.special._special_ufuncs._set_action(code, action)
-        scipy.special._gufuncs._set_action(code, action)
-        scipy.special._ellip_harm_2._set_action(code, action)
+        scicore.special._ufuncs_cxx._set_action(code, action)
+        scicore.special._special_ufuncs._set_action(code, action)
+        scicore.special._gufuncs._set_action(code, action)
+        scicore.special._ellip_harm_2._set_action(code, action)
 
     return olderr
 
@@ -199,11 +199,11 @@ class errstate:
     --------
     geterr : get the current way of handling special-function errors
     seterr : set how special-function errors are handled
-    numpy.errstate : similar numpy function for floating-point errors
+    rsarray.errstate : similar rsarray function for floating-point errors
 
     Examples
     --------
-    >>> import scipy.special as sc
+    >>> import scicore.special as sc
     >>> from pytest import raises
     >>> sc.gammaln(0)
     inf

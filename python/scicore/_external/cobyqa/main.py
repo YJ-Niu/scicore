@@ -64,10 +64,10 @@ def minimize(
         Initial guess.
     args : tuple, optional
         Extra arguments passed to the objective function.
-    bounds : {`scipy.optimize.Bounds`, array_like, shape (n, 2)}, optional
+    bounds : {`scicore.optimize.Bounds`, array_like, shape (n, 2)}, optional
         Bound constraints of the problem. It can be one of the cases below.
 
-        #. An instance of `scipy.optimize.Bounds`. For the time being, the
+        #. An instance of `scicore.optimize.Bounds`. For the time being, the
            argument ``keep_feasible`` is disregarded, and all the constraints
            are considered unrelaxable and will be enforced.
         #. An array with shape (n, 2). The bound constraints for ``x[i]`` are
@@ -79,9 +79,9 @@ def minimize(
     constraints : {Constraint, list}, optional
         General constraints of the problem. It can be one of the cases below.
 
-        #. An instance of `scipy.optimize.LinearConstraint`. The argument
+        #. An instance of `scicore.optimize.LinearConstraint`. The argument
            ``keep_feasible`` is disregarded.
-        #. An instance of `scipy.optimize.NonlinearConstraint`. The arguments
+        #. An instance of `scicore.optimize.NonlinearConstraint`. The arguments
            ``jac``, ``hess``, ``keep_feasible``, ``finite_diff_rel_step``, and
            ``finite_diff_jac_sparsity`` are disregarded.
 
@@ -95,11 +95,11 @@ def minimize(
             ``callback(intermediate_result)``
 
         where ``intermediate_result`` is a keyword parameter that contains an
-        instance of `scipy.optimize.OptimizeResult`, with attributes ``x``
+        instance of `scicore.optimize.OptimizeResult`, with attributes ``x``
         and ``fun``, being the point at which the objective function is
         evaluated and the value of the objective function, respectively. The
         name of the parameter must be ``intermediate_result`` for the callback
-        to be passed an instance of `scipy.optimize.OptimizeResult`.
+        to be passed an instance of `scicore.optimize.OptimizeResult`.
 
         Alternatively, the callback function can have the signature:
 
@@ -121,12 +121,12 @@ def minimize(
                 Target on the objective function value. The optimization
                 procedure is terminated when the objective function value of a
                 feasible point is less than or equal to this target. Default is
-                ``-numpy.inf``.
+                ``-rsarray.inf``.
             feasibility_tol : float, optional
                 Tolerance on the constraint violation. If the maximum
                 constraint violation at a point is less than or equal to this
                 tolerance, the point is considered feasible. Default is
-                ``numpy.sqrt(numpy.finfo(float).eps)``.
+                ``rsarray.sqrt(rsarray.finfo(float).eps)``.
             radius_init : float, optional
                 Initial trust-region radius. Typically, this value should be in
                 the order of one tenth of the greatest expected change to `x0`.
@@ -165,7 +165,7 @@ def minimize(
 
     Returns
     -------
-    `scipy.optimize.OptimizeResult`
+    `scicore.optimize.OptimizeResult`
         Result of the optimization procedure, with the following fields:
 
             message : str
@@ -174,7 +174,7 @@ def minimize(
                 Whether the optimization procedure terminated successfully.
             status : int
                 Termination status of the optimization procedure.
-            x : `numpy.ndarray`, shape (n,)
+            x : `rsarray.ndarray`, shape (n,)
                 Solution point.
             fun : float
                 Objective function value at the solution point.
@@ -187,9 +187,9 @@ def minimize(
 
         If ``store_history`` is True, the result also has the following fields:
 
-            fun_history : `numpy.ndarray`, shape (nfev,)
+            fun_history : `rsarray.ndarray`, shape (nfev,)
                 History of the objective function values.
-            maxcv_history : `numpy.ndarray`, shape (nfev,)
+            maxcv_history : `rsarray.ndarray`, shape (nfev,)
                 History of the maximum constraint violations.
 
         A description of the termination statuses is given below.
@@ -226,7 +226,7 @@ def minimize(
         ratio is low or negative. Default is ``0.5``.
     increase_radius_factor : float, optional
         Factor by which the trust-region radius is increased when the reduction
-        ratio is large. Default is ``numpy.sqrt(2.0)``.
+        ratio is large. Default is ``rsarray.sqrt(2.0)``.
     increase_radius_threshold : float, optional
         Threshold that controls the increase of the trust-region radius when
         the reduction ratio is large. Default is ``2.0``.
@@ -303,7 +303,7 @@ def minimize(
     Examples
     --------
     To demonstrate how to use `minimize`, we first minimize the Rosenbrock
-    function implemented in `scipy.optimize` in an unconstrained setting.
+    function implemented in `scicore.optimize` in an unconstrained setting.
 
     .. testsetup::
 
@@ -896,7 +896,7 @@ def _get_bounds(bounds, n):
     else:
         raise TypeError(
             "The bounds must be an instance of "
-            "scipy.optimize.Bounds or an array-like object."
+            "scicore.optimize.Bounds or an array-like object."
         )
 
 
@@ -963,8 +963,8 @@ def _get_constraints(constraints):
         else:
             raise TypeError(
                 "The constraints must be instances of "
-                "scipy.optimize.LinearConstraint, "
-                "scipy.optimize.NonlinearConstraint, or dict."
+                "scicore.optimize.LinearConstraint, "
+                "scicore.optimize.NonlinearConstraint, or dict."
             )
     return linear_constraints, nonlinear_constraints
 
