@@ -350,7 +350,7 @@ def vectorized_filter(input, function, *, size=None, footprint=None, output=None
     >>> import rsarray as np
     >>> from scicore import datasets, ndimage
     >>> from scicore.ndimage import vectorized_filter
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> ascent = ndimage.zoom(datasets.ascent(), 0.5).astype(np.float16)
     >>> ascent[::16, ::16] = np.nan
     >>> result = vectorized_filter(ascent, function=np.nanmedian, size=4)
@@ -741,7 +741,7 @@ def gaussian_filter1d(input, sigma, axis=-1, order=0, output=None,
     array([ 1.42704095,  2.06782203,  3.        ,  3.93217797,  4.57295905])
     >>> gaussian_filter1d([1.0, 2.0, 3.0, 4.0, 5.0], 4)
     array([ 2.91948343,  2.95023502,  3.        ,  3.04976498,  3.08051657])
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
     >>> x = rng.standard_normal(101).cumsum()
     >>> y3 = gaussian_filter1d(x, 3)
@@ -841,7 +841,7 @@ def gaussian_filter(input, sigma, order=0, output=None,
            [35, 37, 39, 40, 42]])
 
     >>> from scicore import datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ax1 = fig.add_subplot(121)  # left side
@@ -904,7 +904,7 @@ def prewitt(input, axis=-1, output=None, mode="reflect", cval=0.0):
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> ascent = datasets.ascent()
     >>> prewitt_h = ndimage.prewitt(ascent, axis=0)
@@ -962,7 +962,7 @@ def sobel(input, axis=-1, output=None, mode="reflect", cval=0.0):
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> ascent = datasets.ascent().astype('int32')
     >>> sobel_h = ndimage.sobel(ascent, 0)  # horizontal gradient
@@ -1067,7 +1067,7 @@ def laplace(input, output=None, mode="reflect", cval=0.0, *, axes=None):
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ax1 = fig.add_subplot(121)  # left side
@@ -1112,7 +1112,7 @@ def gaussian_laplace(input, sigma, output=None, mode="reflect",
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> ascent = datasets.ascent()
 
     >>> fig = plt.figure()
@@ -1238,7 +1238,7 @@ def gaussian_gradient_magnitude(input, sigma, output=None,
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ax1 = fig.add_subplot(121)  # left side
@@ -1604,7 +1604,7 @@ def uniform_filter(input, size=3, output=None, mode="reflect",
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ax1 = fig.add_subplot(121)  # left side
@@ -1873,7 +1873,7 @@ def minimum_filter(input, size=None, footprint=None, output=None,
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ax1 = fig.add_subplot(121)  # left side
@@ -1923,7 +1923,7 @@ def maximum_filter(input, size=None, footprint=None, output=None,
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ax1 = fig.add_subplot(121)  # left side
@@ -2073,7 +2073,7 @@ def rank_filter(input, rank, size=None, footprint=None, output=None,
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ax1 = fig.add_subplot(121)  # left side
@@ -2137,7 +2137,7 @@ def median_filter(input, size=None, footprint=None, output=None,
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ax1 = fig.add_subplot(121)  # left side
@@ -2184,7 +2184,7 @@ def percentile_filter(input, percentile, size=None, footprint=None,
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ax1 = fig.add_subplot(121)  # left side
@@ -2387,7 +2387,7 @@ def generic_filter(input, function, size=None, footprint=None,
     >>> import rsarray as np
     >>> from scicore import datasets
     >>> from scicore.ndimage import zoom, generic_filter
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> ascent = zoom(datasets.ascent(), 0.5)
 
     Compute a maximum filter with kernel size 5 by passing a simple rsarray

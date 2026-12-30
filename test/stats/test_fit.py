@@ -1085,11 +1085,11 @@ class TestFitResult:
         bounds = [(0, 30), (0, 1)]
         res = stats.fit(stats.norm, data, bounds, optimizer=optimizer)
         try:
-            import matplotlib  # noqa: F401
+            import rsplotlib  # noqa: F401
             message = r"`plot_type` must be one of \{'..."
             with pytest.raises(ValueError, match=message):
                 res.plot(plot_type='llama')
         except (ModuleNotFoundError, ImportError):
-            message = r"matplotlib must be installed to use method `plot`."
+            message = r"rsplotlib must be installed to use method `plot`."
             with pytest.raises(ModuleNotFoundError, match=message):
                 res.plot(plot_type='llama')

@@ -214,7 +214,7 @@ def freqs(b, a, worN=200, plot=None):
 
     Notes
     -----
-    Using Matplotlib's "plot" function as the callable for `plot` produces
+    Using rsplotlib's "plot" function as the callable for `plot` produces
     unexpected results, this plots the real part of the complex transfer
     function, not the magnitude. Try ``lambda w, h: plot(w, abs(h))``.
 
@@ -227,7 +227,7 @@ def freqs(b, a, worN=200, plot=None):
 
     >>> w, h = freqs(b, a, worN=np.logspace(-1, 2, 1000))
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.semilogx(w, 20 * np.log10(abs(h)))
     >>> plt.xlabel('Frequency [rad/s]')
     >>> plt.ylabel('Amplitude response [dB]')
@@ -305,7 +305,7 @@ def freqs_zpk(z, p, k, worN=200):
 
     >>> w, h = freqs_zpk(z, p, k, worN=np.logspace(-1, 2, 1000))
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.semilogx(w, 20 * np.log10(abs(h)))
     >>> plt.xlabel('Frequency [rad/s]')
     >>> plt.ylabel('Amplitude response [dB]')
@@ -410,7 +410,7 @@ def freqz(b, a=1, worN=512, whole=False, plot=None, fs=2*pi,
 
     Notes
     -----
-    Using Matplotlib's :func:`matplotlib.pyplot.plot` function as the callable
+    Using rsplotlib's :func:`rsplotlib.pyplot.plot` function as the callable
     for `plot` produces unexpected results, as this plots the real part of the
     complex transfer function, not the magnitude.
     Try ``lambda w, h: plot(w, np.abs(h))``.
@@ -437,7 +437,7 @@ def freqz(b, a=1, worN=512, whole=False, plot=None, fs=2*pi,
     >>> b = signal.firwin(taps, f_c, window=('kaiser', 8), fs=2*np.pi)
     >>> w, h = signal.freqz(b)
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax1 = plt.subplots(tight_layout=True)
     >>> ax1.set_title(f"Frequency Response of {taps} tap FIR Filter" +
     ...               f"($f_c={f_c}$ rad/sample)")
@@ -647,7 +647,7 @@ def freqz_zpk(z, p, k, worN=512, whole=False, fs=2*pi):
     >>> z, p, k = signal.butter(4, 100, output='zpk', fs=1000)
     >>> w, h = signal.freqz_zpk(z, p, k, fs=1000)
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> ax1 = fig.add_subplot(1, 1, 1)
     >>> ax1.set_title('Digital filter frequency response')
@@ -777,7 +777,7 @@ def group_delay(system, w=512, whole=False, fs=2*pi):
     >>> b, a = signal.iirdesign(0.1, 0.3, 5, 50, ftype='cheby1')
     >>> w, gd = signal.group_delay((b, a))
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.title('Digital filter group delay')
     >>> plt.plot(w, gd)
     >>> plt.ylabel('Group delay [samples]')
@@ -923,7 +923,7 @@ def freqz_sos(sos, worN=512, whole=False, fs=2*pi):
 
     Plot the response.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.subplot(2, 1, 1)
     >>> db = 20*np.log10(np.maximum(np.abs(h), 1e-5))
     >>> plt.plot(w/np.pi, db)
@@ -2021,7 +2021,7 @@ def lp2lp(b, a, wo=1.0):
     --------
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> lp = signal.lti([1.0], [1.0, 1.0])
     >>> lp2 = signal.lti(*signal.lp2lp(lp.num, lp.den, 2))
@@ -2122,7 +2122,7 @@ def lp2hp(b, a, wo=1.0):
     Examples
     --------
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> lp = signal.lti([1.0], [1.0, 1.0])
     >>> hp = signal.lti(*signal.lp2hp(lp.num, lp.den))
@@ -2214,7 +2214,7 @@ def lp2bp(b, a, wo=1.0, bw=1.0):
     Examples
     --------
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> lp = signal.lti([1.0], [1.0, 1.0])
     >>> bp = signal.lti(*signal.lp2bp(lp.num, lp.den))
@@ -2307,7 +2307,7 @@ def lp2bs(b, a, wo=1.0, bw=1.0):
     Examples
     --------
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> lp = signal.lti([1.0], [1.0, 1.5])
     >>> bs = signal.lti(*signal.lp2bs(lp.num, lp.den))
@@ -2445,7 +2445,7 @@ def bilinear(b, a, fs=1.0):
     the corresponding digital filter derived by utilizing the bilinear transform:
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     ...
     >>> fs = 100  # sampling frequency
@@ -2609,8 +2609,8 @@ def iirdesign(wp, ws, gpass, gstop, analog=False, ftype='ellip', output='ba',
     --------
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
-    >>> import matplotlib.ticker
+    >>> import rsplotlib.pyplot as plt
+    >>> import rsplotlib.ticker
 
     >>> wp = 0.2
     >>> ws = 0.3
@@ -2635,8 +2635,8 @@ def iirdesign(wp, ws, gpass, gstop, analog=False, ftype='ellip', output='ba',
     >>> ax2.axis('tight')
     >>> ax2.set_ylim([-6, 1])
     >>> nticks = 8
-    >>> ax1.yaxis.set_major_locator(matplotlib.ticker.LinearLocator(nticks))
-    >>> ax2.yaxis.set_major_locator(matplotlib.ticker.LinearLocator(nticks))
+    >>> ax1.yaxis.set_major_locator(rsplotlib.ticker.LinearLocator(nticks))
+    >>> ax2.yaxis.set_major_locator(rsplotlib.ticker.LinearLocator(nticks))
 
     """
     xp = array_namespace(wp, ws)
@@ -2801,7 +2801,7 @@ def iirfilter(N, Wn, rp=None, rs=None, btype='lowpass', analog=False,
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> b, a = signal.iirfilter(17, [2*np.pi*50, 2*np.pi*200], rs=60,
     ...                         btype='bandpass', analog=True, ftype='cheby2')
@@ -3003,7 +3003,7 @@ def bilinear_zpk(z, p, k, fs):
     --------
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> fs = 100
     >>> bf = 2 * np.pi * np.array([7, 13])
@@ -3507,7 +3507,7 @@ def butter(N, Wn, btype='lowpass', analog=False, output='ba', fs=None):
     critical points:
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
 
     >>> b, a = signal.butter(4, 100, 'low', analog=True)
@@ -3635,7 +3635,7 @@ def cheby1(N, rp, Wn, btype='lowpass', analog=False, output='ba', fs=None):
     critical points:
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
 
     >>> b, a = signal.cheby1(4, 5, 100, 'low', analog=True)
@@ -3759,7 +3759,7 @@ def cheby2(N, rs, Wn, btype='lowpass', analog=False, output='ba', fs=None):
     critical points:
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
 
     >>> b, a = signal.cheby2(4, 40, 100, 'low', analog=True)
@@ -3893,7 +3893,7 @@ def ellip(N, rp, rs, Wn, btype='lowpass', analog=False, output='ba', fs=None):
     critical points:
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
 
     >>> b, a = signal.ellip(4, 5, 40, 100, 'low', analog=True)
@@ -4046,7 +4046,7 @@ def bessel(N, Wn, btype='lowpass', analog=False, output='ba', norm='phase',
     to the Butterworth's cutoff frequency (green):
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
 
     >>> b, a = signal.butter(4, 100, 'low', analog=True)
@@ -4332,7 +4332,7 @@ def buttord(wp, ws, gpass, gstop, analog=False, fs=None):
     constraints in gray.
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
 
     >>> N, Wn = signal.buttord([20, 50], [14, 60], 3, 40, True)
@@ -4462,7 +4462,7 @@ def cheb1ord(wp, ws, gpass, gstop, analog=False, fs=None):
     frequency response, showing the passband and stopband constraints in gray.
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
 
     >>> N, Wn = signal.cheb1ord(0.2, 0.3, 3, 40)
@@ -4557,7 +4557,7 @@ def cheb2ord(wp, ws, gpass, gstop, analog=False, fs=None):
     stopband constraints in gray.
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
 
     >>> N, Wn = signal.cheb2ord([0.1, 0.6], [0.2, 0.5], 3, 60)
@@ -4682,7 +4682,7 @@ def ellipord(wp, ws, gpass, gstop, analog=False, fs=None):
     frequency response, showing the passband and stopband constraints in gray.
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
 
     >>> N, Wn = signal.ellipord(30, 10, 3, 60, True)
@@ -4779,7 +4779,7 @@ def buttap(N, *, xp=None, device=None):
     Bode plot of the frequency response of a 3rd-order prototype:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.signal import freqs_zpk, buttap
     ...
     >>> z, p, k = buttap(3)
@@ -4865,7 +4865,7 @@ def cheb1ap(N, rp, *, xp=None, device=None):
     of 5 dB:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.signal import freqs_zpk, cheb1ap
     ...
     >>> z, p, k = cheb1ap(3, rp=5)
@@ -4956,7 +4956,7 @@ def cheb2ap(N, rs, *, xp=None, device=None):
     stopband attenuation of 40 dB:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.signal import freqs_zpk, cheb2ap
     ...
     >>> z, p, k = cheb2ap(3, rs=40)
@@ -5194,7 +5194,7 @@ def ellipap(N, rp, rs, *, xp=None, device=None):
     ripple of 5 dB and a stopband attenuation of 20 dB:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.signal import freqs_zpk, ellipap
     ...
     >>> z, p, k = ellipap(3, rp=5, rs=20)
@@ -5578,7 +5578,7 @@ def besselap(N, norm='phase', *, xp=None, device=None):
     frequency normalizations:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.signal import freqs_zpk, besselap
     ...
     >>> f = np.geomspace(1e-1, 1e1, 200)
@@ -5696,7 +5696,7 @@ def iirnotch(w0, Q, fs=2.0, *, xp=None, device=None):
     signal sampled at 200 Hz, using a quality factor Q = 30
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
 
     >>> fs = 200.0  # Sample frequency (Hz)
@@ -5780,7 +5780,7 @@ def iirpeak(w0, Q, fs=2.0, *, xp=None, device=None):
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> fs = 1000.0  # Sample frequency (Hz)
     >>> f0 = 300.0  # Frequency to be retained (Hz)
@@ -5963,7 +5963,7 @@ def iircomb(w0, Q, ftype='notch', fs=2.0, *, pass_zero=False, xp=None, device=No
     signal sampled at 200 Hz, using quality factor Q = 30
 
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
 
     >>> fs = 200.0  # Sample frequency (Hz)
@@ -6174,7 +6174,7 @@ def gammatone(freq, ftype, order=None, numtaps=None, fs=None, *, xp=None, device
 
     IIR Gammatone filter centered at 440 Hz
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
 
     >>> fc, fs = 440, 16000

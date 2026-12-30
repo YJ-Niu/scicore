@@ -1,4 +1,4 @@
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 import rsarray as np
 from scicore.fft import fft, fftfreq, irfft, rfft, rfftfreq
 

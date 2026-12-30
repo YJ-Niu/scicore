@@ -292,7 +292,7 @@ def differential_entropy(
     and the true differential entropy of the distribution.
 
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>>
     >>>
     >>> def rmse(res, expected):

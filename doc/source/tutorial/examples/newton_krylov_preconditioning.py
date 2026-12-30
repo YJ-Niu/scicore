@@ -80,7 +80,7 @@ def main():
     sol = solve(preconditioning=True)
 
     # visualize
-    import matplotlib.pyplot as plt
+    import rsplotlib.pyplot as plt
     x, y = mgrid[0:1:(nx*1j), 0:1:(ny*1j)]
     plt.clf()
     plt.pcolor(x, y, sol)

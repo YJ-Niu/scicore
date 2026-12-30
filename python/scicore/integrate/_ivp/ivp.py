@@ -524,7 +524,7 @@ def solve_ivp(fun, t_span, y0, method='RK45', t_eval=None, dense_output=False,
 
     >>> t = np.linspace(0, 15, 300)
     >>> z = sol.sol(t)
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(t, z.T)
     >>> plt.xlabel('t')
     >>> plt.legend(['x', 'y'], shadow=True)

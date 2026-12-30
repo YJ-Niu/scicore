@@ -59,7 +59,7 @@ def czt_points(m, w=None, a=1+0j):
     >>> import rsarray as np
     >>> from scicore.signal import czt_points
     >>> points = czt_points(16)
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(points.real, points.imag, 'o')
     >>> plt.gca().add_patch(plt.Circle((0,0), radius=1, fill=False, alpha=.3))
     >>> plt.axis('equal')
@@ -180,7 +180,7 @@ class CZT:
            -0.22252093+0.97492791j, -0.90096887+0.43388374j,
            -0.90096887-0.43388374j, -0.22252093-0.97492791j,
             0.62348980-0.78183148j])
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(czt_7.points().real, czt_7.points().imag, 'o')
     >>> plt.gca().add_patch(plt.Circle((0,0), radius=1, fill=False, alpha=.3))
     >>> plt.axis('equal')
@@ -333,7 +333,7 @@ class ZoomFFT(CZT):
     >>> transform = ZoomFFT(len(x), [f1, f2], len(x), fs=1021)
     >>> X = transform(x)
     >>> f = np.linspace(f1, f2, len(x))
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(f, 20*np.log10(np.abs(X)))
     >>> plt.show()
     """
@@ -433,7 +433,7 @@ def czt(x, m=None, w=None, a=1+0j, *, axis=-1):
     >>> f1, f2, fs = 8, 10, 200  # Hz
     >>> t = np.linspace(0, 1, fs, endpoint=False)
     >>> x = np.sin(2*np.pi*t*f2)
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(t, x)
     >>> plt.axis([0, 1, -1.1, 1.1])
     >>> plt.show()
@@ -468,7 +468,7 @@ def czt(x, m=None, w=None, a=1+0j, *, axis=-1):
     >>> a = np.exp(-f1/fs)  # Starting point of the circle, radius < 1
     >>> w = np.exp(-1j*np.pi/M)  # "Step size" of circle
     >>> points = czt_points(M + 1, w, a)  # M + 1 to include Nyquist
-    >>> from matplotlib.patches import Arc
+    >>> from rsplotlib.patches import Arc
     >>> fig, ax = plt.subplots()
     >>> ax.plot(points.real, points.imag, '.')
     >>> ax.add_patch(Arc((0, 0), width=2, height=2, theta1=0,
@@ -552,7 +552,7 @@ def zoom_fft(x, fn, m=None, *, fs=2, endpoint=False, axis=-1):
     >>> f1, f2 = 5, 27
     >>> X = zoom_fft(x, [f1, f2], len(x), fs=1021)
     >>> f = np.linspace(f1, f2, len(x))
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(f, 20*np.log10(np.abs(X)))
     >>> plt.show()
     """

@@ -27,7 +27,7 @@ and ``y``, and a third array, ``xnew``, of points to evaluate the interpolation 
 
    And plot it
 
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> plt.plot(xnew, ynew, '-', label='linear interp')
    >>> plt.plot(x, y, 'o', label='data')
    >>> plt.legend(loc='best')
@@ -66,7 +66,7 @@ derivative of order ``nu``. As an example, we plot the derivatives of a spline:
     >>> y = np.cos(-x**2 / 9.)
     >>> spl = CubicSpline(x, y)
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(4, 1, figsize=(5, 7))
     >>> xnew = np.linspace(0, 10, num=1001)
     >>> ax[0].plot(xnew, spl(xnew))
@@ -102,7 +102,7 @@ data with an outlier:
     >>> y = x**2
     >>> y[4] += 101
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> xx = np.linspace(1, 8, 51)
     >>> plt.plot(xx, CubicSpline(x, y)(xx), '--', label='spline')
     >>> plt.plot(xx, Akima1DInterpolator(x, y)(xx), '-', label='Akima1D')
@@ -136,7 +136,7 @@ B-splines form an alternative (though formally equivalent) representation of pie
     point and differentiated:
 
     >>> der = bspl.derivative()      # a BSpline representing the derivative
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> xx = np.linspace(0, 3/2, 51)
     >>> plt.plot(xx, bspl(xx), '--', label=r'$\sin(\pi x)$ approx')
     >>> plt.plot(x, y, 'o', label='data')
@@ -198,7 +198,7 @@ providing a two-dimensional array ``y`` such that ``y[i, j]`` records :math:`f_j
 To illustrate:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.interpolate import make_interp_spline
     >>> n = 11
     >>> x = 2 * np.pi * np.arange(n) / n
@@ -305,7 +305,7 @@ Chapter 6 of Ref [1] listed in the `BSpline` docstring:
     Now plot the resulting curves:
 
     >>> from scicore.interpolate import make_interp_spline
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 3, figsize=(8, 3))
     >>> parametrizations = ['uniform', 'chord length', 'centripetal']
     >>>
@@ -367,7 +367,7 @@ periodic interpolant:
 
 .. plot::
 
-    import matplotlib.pyplot as plt
+    import rsplotlib.pyplot as plt
     import rsarray as np
     from scicore.interpolate import CubicSpline
 
@@ -430,7 +430,7 @@ To illustrate, we consider :class:`PchipInterpolator` with several values of the
 
 .. plot::
 
-    import matplotlib.pyplot as plt
+    import rsplotlib.pyplot as plt
     import rsarray as np
     from scicore.interpolate import PchipInterpolator
 
@@ -516,7 +516,7 @@ its use, for linear and cubic spline interpolation:
    >>> f2 = interp1d(x, y, kind='cubic')
 
    >>> xnew = np.linspace(0, 10, num=41, endpoint=True)
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> plt.plot(x, y, 'o', xnew, f(xnew), '-', xnew, f2(xnew), '--')
    >>> plt.legend(['data', 'linear', 'cubic'], loc='best')
    >>> plt.show()
@@ -547,7 +547,7 @@ same data as in the previous example:
    >>> f3 = interp1d(x, y, kind='next')
 
    >>> xnew = np.linspace(0, 10, num=1001, endpoint=True)
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> plt.plot(x, y, 'o')
    >>> plt.plot(xnew, f1(xnew), '-', xnew, f2(xnew), '--', xnew, f3(xnew), ':')
    >>> plt.legend(['data', 'nearest', 'previous', 'next'], loc='best')
@@ -597,7 +597,7 @@ based on `rsarray.searchsorted`. For example, the ``"nearest"`` mode is nothing 
    >>> x_bds = x[:-1] / 2.0 + x[1:] / 2.0   # halfway points
    >>> idx = np.searchsorted(x_bds, x_new, side='left')
    >>> idx = np.clip(idx, 0, len(x) - 1)  # clip the indices so that they are within the range of x indices.
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> plt.plot(x, y, 'o')
    >>> plt.plot(x_new, y[idx], '--')
    >>> plt.show()

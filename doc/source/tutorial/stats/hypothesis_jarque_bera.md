@@ -54,7 +54,7 @@ For the Jarque-Bera test, the null distribution for very large samples is the
 {class}`chi-squared distribution <scicore.stats.chi2>` with two degrees of freedom.
 
 ```{code-cell}
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 
 dist = stats.chi2(df=2)
 jb_val = np.linspace(0, 11, 100)

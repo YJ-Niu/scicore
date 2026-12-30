@@ -5412,7 +5412,7 @@ def lebedev_rule(n):
     sphere of radius :math:`1`; the reference there is ``14.7680137457653``.
     Show the convergence to the expected result as the order increases:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> from scicore.integrate import lebedev_rule
     >>>

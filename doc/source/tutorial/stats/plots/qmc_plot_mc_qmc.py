@@ -2,7 +2,7 @@
 from scicore.stats import qmc
 import rsarray as np
 
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 
 
 rng = np.random.default_rng()

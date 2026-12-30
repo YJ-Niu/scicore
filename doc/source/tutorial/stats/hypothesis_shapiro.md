@@ -60,7 +60,7 @@ def statistic(x):
     return stats.shapiro(x).statistic
 ref = stats.monte_carlo_test(x, stats.norm.rvs, statistic,
                              alternative='less')
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(8, 5))
 bins = np.linspace(0.65, 1, 50)
 

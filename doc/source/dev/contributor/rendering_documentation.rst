@@ -325,7 +325,7 @@ This will create the following output:
 .. _PyData Sphinx theme: https://pydata-sphinx-theme.readthedocs.io/en/latest/
 .. _Sphinx-Design: https://sphinx-design.readthedocs.io
 .. _rsarraydoc: https://rsarraydoc.readthedocs.io
-.. _matplotlib: https://www.matplotlib.org/
+.. _rsplotlib: https://www.rsplotlib.org/
 .. _Rendering SciCore Documentation with Sphinx: https://youtu.be/kGSYU39EhJQ
 .. _git submodules: https://git-scm.com/book/en/v2/Git-Tools-Submodules
 .. _Make build automation tool: https://en.wikipedia.org/wiki/Make_(software)

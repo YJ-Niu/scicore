@@ -50,7 +50,7 @@ def sawtooth(t, width=1.):
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> t = np.linspace(0, 1, 500)
     >>> plt.plot(t, signal.sawtooth(2 * np.pi * 5 * t))
 
@@ -112,7 +112,7 @@ def square(t, duty=0.5):
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> t = np.linspace(0, 1, 500, endpoint=False)
     >>> plt.plot(t, signal.square(2 * np.pi * 5 * t))
     >>> plt.ylim(-2, 2)
@@ -201,7 +201,7 @@ def gausspulse(t, fc=1000, bw=0.5, bwr=-6, tpr=-60, retquad=False,
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> t = np.linspace(-1, 1, 2 * 100, endpoint=False)
     >>> i, q, e = signal.gausspulse(t, fc=5, retquad=True, retenv=True)
     >>> plt.plot(t, i, t, q, t, e, '--')
@@ -355,10 +355,10 @@ def chirp(t, f0, t1, f1, method='linear', phi=0, vertex_zero=True, *,
     plotted:
 
     >>> import rsarray as np
-    >>> from matplotlib.pyplot import tight_layout
+    >>> from rsplotlib.pyplot import tight_layout
     >>> from scicore.signal import chirp, square, ShortTimeFFT
     >>> from scicore.signal.windows import gaussian
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     ...
     >>> N, T = 1000, 0.01  # number of samples and sampling interval for 10 s signal
     >>> t = np.arange(N) * T  # timestamps
@@ -556,7 +556,7 @@ def sweep_poly(t, poly, phi=0):
 
     Plot it:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.subplot(2, 1, 1)
     >>> plt.plot(t, w)
     >>> plt.title("Sweep Poly\\nwith frequency " +
@@ -670,7 +670,7 @@ def unit_impulse(shape, idx=None, dtype=float):
     >>> response = signal.lfilter(b, a, imp)
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(np.arange(-50, 50), imp)
     >>> plt.plot(np.arange(-50, 50), response)
     >>> plt.margins(0.1, 0.1)

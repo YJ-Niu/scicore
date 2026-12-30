@@ -372,7 +372,7 @@ class TestSurvival:
         assert_equal(res.sf._d[:-1], ref.sf._d[:-1])  # difference @ [-1]
         assert_allclose(res.sf._sf[:-1], ref.sf._sf[:-1], rtol=1e-14)
 
-    @pytest.mark.thread_unsafe(reason="matplotlib's pyplot state is not thread-safe")
+    @pytest.mark.thread_unsafe(reason="rsplotlib's pyplot state is not thread-safe")
     @pytest.mark.usefixtures("mpl_agg")
     def test_plot_iv(self):
         rng = np.random.default_rng(1769658657308472721)
@@ -381,15 +381,15 @@ class TestSurvival:
         res = stats.ecdf(sample)
         res.sf.plot()  # no errors occur
 
-    def test_plot_without_matplotlib(self):
+    def test_plot_without_rsplotlib(self):
         try:
-            import matplotlib  # noqa: F401
+            import rsplotlib  # noqa: F401
         except ImportError:
             pass
         else:
-            pytest.skip("matplotlib is installed")
+            pytest.skip("rsplotlib is installed")
         res = stats.ecdf([1, 2, 3])
-        message = r"matplotlib must be installed to use method `plot`."
+        message = r"rsplotlib must be installed to use method `plot`."
         with pytest.raises(ModuleNotFoundError, match=message):
             res.sf.plot()
 

@@ -921,7 +921,7 @@ function, namely the (aptly named) ``eggholder`` function::
 
 This function looks like an egg carton::
 
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> from mpl_toolkits.mplot3d import Axes3D
 
    >>> x = np.arange(-512, 513)
@@ -1166,7 +1166,7 @@ finally plots the original data and the fitted model function:
     >>> res.x
     array([ 0.19280596,  0.19130423,  0.12306063,  0.13607247])
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> u_test = np.linspace(0, 5)
     >>> y_test = model(res.x, u_test)
     >>> plt.plot(u, y, 'o', markersize=4, label='data')
@@ -1506,7 +1506,7 @@ The problem we have can now be solved as follows:
     print('Residual: %g' % abs(residual(sol.x)).max())
 
     # visualize
-    import matplotlib.pyplot as plt
+    import rsplotlib.pyplot as plt
     x, y = mgrid[0:1:(nx*1j), 0:1:(ny*1j)]
     plt.pcolormesh(x, y, sol.x, shading='gouraud')
     plt.colorbar()

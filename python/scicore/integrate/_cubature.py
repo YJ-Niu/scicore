@@ -26,7 +26,7 @@ from scicore.integrate._rules._base import _split_subregion
 
 __all__ = ['cubature']
 
-type Array = Any  # To be changed to an array-api-typing Protocol later
+Array = Any  # To be changed to an array-api-typing Protocol later
 
 
 @dataclass

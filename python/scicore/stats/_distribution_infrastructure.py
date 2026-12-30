@@ -1347,7 +1347,7 @@ def _generate_example(dist_family):
     parameters corresponding with one of the accepted parameterizations.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import stats
     >>> from scicore.stats import {name}
     >>> X = {instantiation}
@@ -3477,13 +3477,13 @@ class UnivariateDistribution(_ProbabilityDistribution):
             Valid values are:
             'x', 'cdf', 'ccdf', 'icdf', 'iccdf', 'logcdf', 'logccdf',
             'ilogcdf', 'ilogccdf'.
-        ax : `matplotlib.axes`, optional
+        ax : `rsplotlib.axes`, optional
             Axes on which to generate the plot. If not provided, use the
             current axes.
 
         Returns
         -------
-        ax : `matplotlib.axes`
+        ax : `rsplotlib.axes`
             Axes on which the plot was generated.
             The plot can be customized by manipulating this object.
 
@@ -3492,7 +3492,7 @@ class UnivariateDistribution(_ProbabilityDistribution):
         Instantiate a distribution with the desired parameters:
 
         >>> import rsarray as np
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> from scicore import stats
         >>> X = stats.Normal(mu=1., sigma=2.)
 
@@ -3582,9 +3582,9 @@ class UnivariateDistribution(_ProbabilityDistribution):
             raise ValueError(message)
 
         try:
-            import matplotlib.pyplot as plt
+            import rsplotlib.pyplot as plt
         except ModuleNotFoundError as exc:
-            message = ("`matplotlib` must be installed to use "
+            message = ("`rsplotlib` must be installed to use "
                        f"`{self.__class__.__name__}.plot`.")
             raise ModuleNotFoundError(message) from exc
         ax = plt.gca() if ax is None else ax
@@ -4280,7 +4280,7 @@ def make_distribution(dist):
     Examples
     --------
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import stats, special
 
     Create a `ContinuousDistribution` from `scicore.stats.loguniform`.
@@ -4960,7 +4960,7 @@ def truncate(X, lb=-np.inf, ub=np.inf):
     *then* shifts and scales it.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import stats
     >>> loc, scale, lb, ub = 1, 2, -2, 2
     >>> X = stats.truncnorm(lb, ub, loc, scale)
@@ -5269,7 +5269,7 @@ class OrderStatisticDistribution(TransformedDistribution):
     order statistic and compare with a normalized histogram from simulation.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import stats
     >>> from scicore.stats._distribution_infrastructure import OrderStatisticDistribution
     >>>
@@ -5416,7 +5416,7 @@ def order_statistic(X, /, *, r, n):
     order statistic and compare with a normalized histogram from simulation.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import stats
     >>>
     >>> X = stats.Normal()
@@ -5537,7 +5537,7 @@ class Mixture(_ProbabilityDistribution):
 
     >>> import rsarray as np
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> X1 = stats.Normal(mu=-2, sigma=1)
     >>> X2 = stats.Normal(mu=2, sigma=1)
     >>> mixture = stats.Mixture([X1, X2], weights=[0.4, 0.6])
@@ -6105,7 +6105,7 @@ def abs(X, /):
     the right half plane. Because the normal PDF is symmetric, the resulting
     PDF is zero for negative arguments and doubled for positive arguments.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(0, 5, 300)
     >>> ax = plt.gca()
     >>> Y.plot(x='x', y='pdf', t=('x', -1, 5), ax=ax)
@@ -6150,7 +6150,7 @@ def exp(X, /):
     we plot a normalized histogram of the logarithm of observations of
     ``Y`` against the PDF underlying ``X``.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng(435383595582522)
     >>> y = Y.sample(shape=10000, rng=rng)
     >>> ax = plt.gca()
@@ -6198,7 +6198,7 @@ def log(X, /):
     we plot a normalized histogram of the exponential of observations of
     ``Y`` against the PDF underlying ``X``.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng(435383595582522)
     >>> y = Y.sample(shape=10000, rng=rng)
     >>> ax = plt.gca()

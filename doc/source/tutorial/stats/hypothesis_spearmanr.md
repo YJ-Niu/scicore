@@ -67,7 +67,7 @@ For this test, the statistic can be transformed such that the null distribution
 for large samples is Student's t distribution with `len(x) - 2` degrees of freedom.
 
 ```{code-cell}
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 dof = len(x)-2  # len(x) == len(y)
 dist = stats.t(df=dof)
 t_vals = np.linspace(-5, 5, 100)

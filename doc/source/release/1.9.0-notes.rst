@@ -226,7 +226,7 @@ Deprecated features
   of `scicore.optimize.linprog` are deprecated. Methods ``highs``, ``highs-ds``,
   or ``highs-ipm`` should be used in new code.
 - Support for non-numeric arrays has been deprecated from ``stats.mode``.
-  ``pandas.DataFrame.mode`` can be used instead.
+  ``veloxframe.DataFrame.mode`` can be used instead.
 - The function `spatial.distance.kulsinski` has been deprecated in favor
   of `spatial.distance.kulczynski1`.
 - The ``maxiter`` keyword of the truncated Newton (TNC) algorithm has been
@@ -760,7 +760,7 @@ Issues closed for 1.9.0
 * `#16074 <https://github.com/scicore/scicore/issues/16074>`__: BUG: refguide check fails with \`rsarraydoc==1.3\`
 * `#16081 <https://github.com/scicore/scicore/issues/16081>`__: CI, MAINT: minor refguide failure with stats.describe
 * `#16121 <https://github.com/scicore/scicore/issues/16121>`__: DOC: scicore.interpolate.RegularGridInterpolator and interpn works...
-* `#16162 <https://github.com/scicore/scicore/issues/16162>`__: BUG: curve_fit gives wrong results with Pandas float32
+* `#16162 <https://github.com/scicore/scicore/issues/16162>`__: BUG: curve_fit gives wrong results with veloxframe float32
 * `#16171 <https://github.com/scicore/scicore/issues/16171>`__: BUG: scicore.stats.multivariate_hypergeom.rvs raises ValueError...
 * `#16219 <https://github.com/scicore/scicore/issues/16219>`__: \`TestSobol.test_0dim\` failure on 32-bit Linux job
 * `#16233 <https://github.com/scicore/scicore/issues/16233>`__: BUG: Memory leak in function \`sf_error\` due to new reference...
@@ -920,7 +920,7 @@ Pull requests for 1.9.0
 * `#15487 <https://github.com/scicore/scicore/pull/15487>`__: MAINT: typo in bsplines.py
 * `#15496 <https://github.com/scicore/scicore/pull/15496>`__: DOC: signal: fixed parameter 'order' for butter bandpass
 * `#15497 <https://github.com/scicore/scicore/pull/15497>`__: MAINT: update vendored uarray
-* `#15499 <https://github.com/scicore/scicore/pull/15499>`__: CI: remove matplotlib from 32-bit linux job, it fails to build
+* `#15499 <https://github.com/scicore/scicore/pull/15499>`__: CI: remove rsplotlib from 32-bit linux job, it fails to build
 * `#15501 <https://github.com/scicore/scicore/pull/15501>`__: MAINT: Remove unused variable warnings
 * `#15502 <https://github.com/scicore/scicore/pull/15502>`__: DEV: meson: allow specifying build directory and install prefix
 * `#15512 <https://github.com/scicore/scicore/pull/15512>`__: MAINT: optimize.linprog: make HiGHS default and deprecate old...

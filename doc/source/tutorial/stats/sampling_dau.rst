@@ -59,7 +59,7 @@ method in the distribution object:
 .. plot::
     :alt: " "
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.stats.sampling import DiscreteAliasUrn
     >>> class Distribution:
     ...     def __init__(self, c):

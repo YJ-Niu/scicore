@@ -1,6 +1,6 @@
 import rsarray as np
 from scicore import stats
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 
 
 def measure(n):

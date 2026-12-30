@@ -37,7 +37,7 @@ y = np.array([2.8, 2.9, 2.8, 2.6, 3.5, 4.6, 5.0])
 ```
 
 ```{code-cell} ipython3
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 fig, ax = plt.subplots(figsize=(8, 5))
 ax.plot(x, y, '.')
 ax.set_xlabel("total collagen (mg/g)")

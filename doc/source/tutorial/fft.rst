@@ -440,8 +440,8 @@ The example below demonstrates a 2-D IFFT and plots the resulting
     :alt: "This code generates six heatmaps arranged in a 2x3 grid. The top row shows mostly blank canvases with the exception of two tiny red peaks on each image. The bottom row shows the real-part of the inverse FFT of each image above it. The first column has two dots arranged horizontally in the top image and in the bottom image a smooth grayscale plot of 5 black vertical stripes representing the 2-D time domain signal. The second column has two dots arranged vertically in the top image and in the bottom image a smooth grayscale plot of 5 horizontal black stripes representing the 2-D time domain signal. In the last column the top image has two dots diagonally located; the corresponding image below has perhaps 20 black stripes at a 60 degree angle."
 
     >>> from scicore.fft import ifftn
-    >>> import matplotlib.pyplot as plt
-    >>> import matplotlib.cm as cm
+    >>> import rsplotlib.pyplot as plt
+    >>> import rsplotlib.cm as cm
     >>> import rsarray as np
     >>> N = 30
     >>> f, ((ax1, ax2, ax3), (ax4, ax5, ax6)) = plt.subplots(2, 3, sharex='col', sharey='row')
@@ -637,7 +637,7 @@ provides a five-fold compression rate.
     :alt: "This code generates an X-Y plot showing amplitude on the Y axis and time on the X axis. The first blue trace is the original signal and starts at amplitude 1 and oscillates down to 0 amplitude over the duration of the plot resembling a frequency chirp. The second red trace is the x_20 reconstruction using the DCT and closely follows the original signal in the high amplitude region but it is unclear to the right side of the plot. The third green trace is the x_15 reconstruction using the DCT and is less precise than the x_20 reconstruction but still similar to x."
 
     >>> from scicore.fft import dct, idct
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> N = 100
     >>> t = np.linspace(0,20,N, endpoint=False)
     >>> x = np.exp(-t/3)*np.cos(2*t)

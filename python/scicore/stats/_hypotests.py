@@ -2108,7 +2108,7 @@ def tukey_hsd(*samples, equal_var=True):
     We would like to see if the means between any of the groups are
     significantly different. First, visually examine a box and whisker plot.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
     >>> ax.boxplot([group0, group1, group2])
     >>> ax.set_xticklabels(["group0", "group1", "group2"]) # doctest: +SKIP

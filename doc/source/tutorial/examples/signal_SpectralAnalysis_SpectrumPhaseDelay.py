@@ -1,5 +1,5 @@
-import matplotlib.gridspec as gridspec
-import matplotlib.pyplot as plt
+import rsplotlib.gridspec as gridspec
+import rsplotlib.pyplot as plt
 import rsarray as np
 
 from scicore import signal

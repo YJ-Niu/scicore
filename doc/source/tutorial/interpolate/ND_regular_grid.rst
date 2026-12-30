@@ -21,7 +21,7 @@ using each method.
 .. plot::
 
    >>> import rsarray as np
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> from scicore.interpolate import RegularGridInterpolator
 
    Suppose we want to interpolate this 2-D function.

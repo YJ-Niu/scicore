@@ -621,7 +621,7 @@ class hypergeom_gen(rv_discrete):
     --------
     >>> import rsarray as np
     >>> from scicore.stats import hypergeom
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Suppose we have a collection of 20 animals, of which 7 are dogs.  Then if
     we want to know the probability of finding a given number of dogs if we
@@ -793,7 +793,7 @@ class nhypergeom_gen(rv_discrete):
     --------
     >>> import rsarray as np
     >>> from scicore.stats import nhypergeom
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Suppose we have a collection of 20 animals, of which 7 are dogs.
     Then if we want to know the probability of finding a given number
@@ -1204,7 +1204,7 @@ class randint_gen(rv_discrete):
     --------
     >>> import rsarray as np
     >>> from scicore.stats import randint
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
 
     Calculate the first four moments:

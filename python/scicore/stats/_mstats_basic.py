@@ -1098,7 +1098,7 @@ def linregress(x, y=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import stats
     >>> rng = np.random.default_rng()
 
@@ -1258,7 +1258,7 @@ def _theilslopes(y, x=None, alpha=0.95, method='separate'):
     --------
     >>> import rsarray as np
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> x = np.linspace(-5, 5, num=150)
     >>> y = x + np.random.normal(size=x.size)

@@ -73,7 +73,7 @@ variances of the three groups are equal.
 For this test, the null distribution follows the F distribution as shown below.
 
 ```{code-cell}
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 k, n = 3, 60   # number of samples, total number of observations
 dist = stats.f(dfn=k-1, dfd=n-k)
 val = np.linspace(0, 5, 100)

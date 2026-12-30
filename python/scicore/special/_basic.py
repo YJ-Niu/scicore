@@ -115,7 +115,7 @@ def diric(x, n):
     --------
     >>> import rsarray as np
     >>> from scicore import special
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> x = np.linspace(-8*np.pi, 8*np.pi, num=201)
     >>> plt.figure(figsize=(8, 8));
@@ -283,7 +283,7 @@ def jnyn_zeros(n, nt):
     Plot :math:`J_1`, :math:`J_1'`, :math:`Y_1`, :math:`Y_1'` and their roots.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.special import jnyn_zeros, jvp, jn, yvp, yn
     >>> jn_roots, jnp_roots, yn_roots, ynp_roots = jnyn_zeros(1, 3)
     >>> fig, ax = plt.subplots()
@@ -362,7 +362,7 @@ def jn_zeros(n, nt):
     that the root located at 0 is not returned by `jn_zeros`.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.special import jn, jn_zeros
     >>> j3_roots = jn_zeros(3, 4)
     >>> xmax = 18
@@ -426,7 +426,7 @@ def jnp_zeros(n, nt):
     :math:`J_2`, :math:`J_2'` and the locations of the roots of :math:`J_2'`.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.special import jn, jnp_zeros, jvp
     >>> j2_roots = jnp_zeros(2, 4)
     >>> xmax = 15
@@ -485,7 +485,7 @@ def yn_zeros(n, nt):
     Plot :math:`Y_2` and its first four roots.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.special import yn, yn_zeros
     >>> xmin = 2
     >>> xmax = 15
@@ -546,7 +546,7 @@ def ynp_zeros(n, nt):
     :math:`Y_0'` are located at local extrema of :math:`Y_0`.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.special import yn, ynp_zeros, yvp
     >>> zeros = ynp_zeros(0, 4)
     >>> xmax = 13
@@ -614,7 +614,7 @@ def y0_zeros(nt, complex=False):
 
     Plot the real part of :math:`Y_0` and the first four computed roots.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.special import y0
     >>> xmin = 0
     >>> xmax = 11
@@ -696,7 +696,7 @@ def y1_zeros(nt, complex=False):
 
     Plot :math:`Y_1` and the first four computed roots.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.special import y1
     >>> xmin = 0
     >>> xmax = 13
@@ -773,7 +773,7 @@ def y1p_zeros(nt, complex=False):
     `y1p_zeros` can be used to calculate the extremal points of :math:`Y_1`
     directly. Here we plot :math:`Y_1` and the first four extrema.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.special import y1, yvp
     >>> y1_roots, y1_values_at_roots = y1p_zeros(4)
     >>> real_roots = y1_roots.real
@@ -876,7 +876,7 @@ def jvp(v, z, n=1):
     Plot the Bessel function of the first kind of order 1 and its
     first three derivatives.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(-10, 10, 1000)
     >>> fig, ax = plt.subplots()
     >>> ax.plot(x, jvp(1, x, 0), label=r"$J_1$")
@@ -956,7 +956,7 @@ def yvp(v, z, n=1):
     Plot the Bessel function of the second kind of order 1 and its
     first three derivatives.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(0, 5, 1000)
     >>> x[0] += 1e-15
     >>> fig, ax = plt.subplots()
@@ -1038,7 +1038,7 @@ def kvp(v, z, n=1):
     Plot the modified bessel function of the second kind and its
     first three derivatives.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(0, 5, 1000)
     >>> fig, ax = plt.subplots()
     >>> ax.plot(x, kvp(1, x, 0), label=r"$K_1$")
@@ -1120,7 +1120,7 @@ def ivp(v, z, n=1):
     Plot the modified Bessel function of the first kind of order 1 and its
     first three derivatives.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(-5, 5, 1000)
     >>> fig, ax = plt.subplots()
     >>> ax.plot(x, ivp(1, x, 0), label=r"$I_1$")
@@ -1626,7 +1626,7 @@ def assoc_laguerre(x, n, k=0.0):
 
     Plot :math:`L_3^{(k)}` for several values of :math:`k`:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(0, 8, 400)
     >>> fig, ax = plt.subplots()
     >>> for k in range(3):
@@ -1736,7 +1736,7 @@ def mathieu_even_coef(m, q):
     parameter `q = 14`.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.special import mathieu_even_coef, mathieu_cem
     >>> m = 5
     >>> q = 14
@@ -1846,7 +1846,7 @@ def mathieu_odd_coef(m, q):
     parameter `q = 11`.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.special import mathieu_odd_coef, mathieu_sem
     >>> m = 5
     >>> q = 11
@@ -2246,7 +2246,7 @@ def lqn(n, z):
 
     >>> import rsarray as np
     >>> from scicore.special import lqn
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> xs = np.linspace(-2, 2, 200)
     >>> n_max = 3

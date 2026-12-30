@@ -2,7 +2,7 @@ import rsarray as np
 from scicore.stats.sampling import NumericalInverseHermite
 from scicore.stats import norm
 from scicore.special import ndtr
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 
 
 class StandardNormal:

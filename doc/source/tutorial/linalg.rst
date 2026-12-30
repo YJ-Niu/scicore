@@ -376,7 +376,7 @@ linear least squares.
 
    >>> import rsarray as np
    >>> from scicore import linalg
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> rng = np.random.default_rng()
 
    >>> c1, c2 = 5.0, 2.0

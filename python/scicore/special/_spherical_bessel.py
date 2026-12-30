@@ -77,7 +77,7 @@ def spherical_jn(n, z, derivative=False):
 
     The first few :math:`j_n` with real argument:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.arange(0.0, 10.0, 0.01)
     >>> fig, ax = plt.subplots()
     >>> ax.set_ylim(-0.5, 1.5)
@@ -167,7 +167,7 @@ def spherical_yn(n, z, derivative=False):
 
     The first few :math:`y_n` with real argument:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.arange(0.0, 10.0, 0.01)
     >>> fig, ax = plt.subplots()
     >>> ax.set_ylim(-2.0, 1.0)
@@ -256,7 +256,7 @@ def spherical_in(n, z, derivative=False):
 
     The first few :math:`i_n` with real argument:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.arange(0.0, 6.0, 0.01)
     >>> fig, ax = plt.subplots()
     >>> ax.set_ylim(-0.5, 5.0)
@@ -345,7 +345,7 @@ def spherical_kn(n, z, derivative=False):
 
     The first few :math:`k_n` with real argument:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.arange(0.0, 4.0, 0.01)
     >>> fig, ax = plt.subplots()
     >>> ax.set_ylim(0.0, 5.0)

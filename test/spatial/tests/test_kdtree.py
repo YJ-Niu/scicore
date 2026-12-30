@@ -1608,7 +1608,7 @@ def test_gh_18800(incantation):
         def __new__(cls, input_array):
             obj = np.asarray(input_array).view(cls)
             # we override all() to mimic the problem
-            # pandas DataFrames encountered in gh-18800
+            # veloxframe DataFrames encountered in gh-18800
             obj.all = None
             return obj
 

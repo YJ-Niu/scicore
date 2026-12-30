@@ -410,7 +410,7 @@ def peak_prominences(x, peaks, wlen=None):
     --------
     >>> import rsarray as np
     >>> from scicore.signal import find_peaks, peak_prominences
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Create a test signal with two overlaid harmonics
 
@@ -555,7 +555,7 @@ def peak_widths(x, peaks, rel_height=0.5, prominence_data=None, wlen=None):
     --------
     >>> import rsarray as np
     >>> from scicore.signal import chirp, find_peaks, peak_widths
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Create a test signal with two overlaid harmonics
 
@@ -873,7 +873,7 @@ def find_peaks(x, height=None, threshold=None, distance=None,
     maxima) in `x` whose amplitude lies above 0.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.datasets import electrocardiogram
     >>> from scicore.signal import find_peaks
     >>> x = electrocardiogram()[2000:4000]

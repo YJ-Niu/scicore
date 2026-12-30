@@ -187,7 +187,7 @@ def correlate(in1, in2, mode='full', method='auto'):
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
     >>> sig = np.repeat([0., 1., 1., 0., 1., 0., 0., 1.], 128)
@@ -631,7 +631,7 @@ def fftconvolve(in1, in2, mode="full", axes=None):
     >>> sig = rng.standard_normal(1000)
     >>> autocorr = signal.fftconvolve(sig, sig[::-1], mode='full')
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, (ax_orig, ax_mag) = plt.subplots(2, 1)
     >>> ax_orig.plot(sig)
     >>> ax_orig.set_title('White noise')
@@ -902,7 +902,7 @@ def oaconvolve(in1, in2, mode="full", axes=None):
     >>> filt = signal.firwin(512, 0.01)
     >>> fsig = signal.oaconvolve(sig, filt)
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, (ax_orig, ax_mag) = plt.subplots(2, 1)
     >>> ax_orig.plot(sig)
     >>> ax_orig.set_title('White noise')
@@ -1458,7 +1458,7 @@ def convolve(in1, in2, mode='full', method='auto'):
     >>> win = signal.windows.hann(50)
     >>> filtered = signal.convolve(sig, win, mode='same') / sum(win)
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, (ax_orig, ax_win, ax_filt) = plt.subplots(3, 1, sharex=True)
     >>> ax_orig.plot(sig)
     >>> ax_orig.set_title('Original pulse')
@@ -1718,7 +1718,7 @@ def wiener(im, mysize=None, noise=None):
     --------
     >>> from scicore.datasets import face
     >>> from scicore.signal import wiener
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> rng = np.random.default_rng()
     >>> img = rng.random((40, 40))    #Create a random image
@@ -1821,7 +1821,7 @@ def convolve2d(in1, in2, mode='full', boundary='fill', fillvalue=0):
     ...                    [ -3+3j, 0+10j,  +3 +3j]]) # Gx + j*Gy
     >>> grad = signal.convolve2d(ascent, scharr, boundary='symm', mode='same')
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, (ax_orig, ax_mag, ax_ang) = plt.subplots(3, 1, figsize=(6, 15))
     >>> ax_orig.imshow(ascent, cmap='gray')
     >>> ax_orig.set_title('Original')
@@ -1921,7 +1921,7 @@ def correlate2d(in1, in2, mode='full', boundary='fill', fillvalue=0):
     >>> corr = signal.correlate2d(face, template, boundary='symm', mode='same')
     >>> y, x = np.unravel_index(np.argmax(corr), corr.shape)  # find the match
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, (ax_orig, ax_template, ax_corr) = plt.subplots(3, 1,
     ...                                                     figsize=(6, 15))
     >>> ax_orig.imshow(face, cmap='gray')
@@ -2158,7 +2158,7 @@ def lfilter(b, a, x, axis=-1, zi=None):
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
     >>> t = np.linspace(-1, 1, 201)
     >>> x = (np.sin(2*np.pi*0.75*t*(1-t) + 2.1) +
@@ -2514,7 +2514,7 @@ def hilbert(x, N=None, axis=-1):
     apply an amplitude modulation:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.signal import hilbert, chirp
     ...
     >>> duration, fs = 1, 400  # 1 s signal with sampling frequency of 400 Hz
@@ -2878,7 +2878,7 @@ def envelope(z, bp_in: tuple[int | None, int | None] = (1, None), *,
     as well as the existence of some spectral overlapping of ``x_carrier`` and
     ``x_drift``. Hence, they cannot be completely separated by a bandpass filter.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> from scicore.signal.windows import gaussian
     >>> from scicore.signal import envelope
@@ -2927,7 +2927,7 @@ def envelope(z, bp_in: tuple[int | None, int | None] = (1, None), *,
     would have been identical to the left plot. The reason for this is that real-valued
     signals are interpreted as being the real part of a complex-valued analytic signal.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> from scicore.signal.windows import gaussian
     >>> from scicore.signal import envelope
@@ -3760,7 +3760,7 @@ def resample(x, num, t=None, axis=0, window=None, domain='time'):
     periodictiy by showing the first sample of the next cycle of the signal.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.signal import resample
     ...
     >>> n0, n1 = 20, 100  # number of samples
@@ -3793,7 +3793,7 @@ def resample(x, num, t=None, axis=0, window=None, domain='time'):
     spectrum. The blue x's and orange dots depict the FFT values of the signal created
     by the naive approach as well as this function's result.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> from scicore.fft import fftshift, fftfreq, fft, rfft, irfft
     >>> from scicore.signal import resample, resample_poly
@@ -3856,7 +3856,7 @@ def resample(x, num, t=None, axis=0, window=None, domain='time'):
     subplot shows the resulting signals over time whereas the lower subplot depicts the
     resulting one-sided magnitude spectra.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> from scicore.fft import rfftfreq, rfft
     >>> from scicore.signal import resample, resample_poly
@@ -4055,7 +4055,7 @@ def resample_poly(x, up, down, axis=0, window=('kaiser', 5.0),
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> x = np.linspace(0, 10, 20, endpoint=False)
     >>> y = np.cos(-x**2/6.0)
@@ -4281,7 +4281,7 @@ def vectorstrength(events, period):
     phase decreases roughly linearly with jumps of π rad at each
     sidelobe minimum, consistent with an underlying sinc-like function.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> from scicore.signal import vectorstrength
     ...
@@ -4388,7 +4388,7 @@ def detrend(data: np.ndarray, axis: int = -1,
     --------
     The following example detrends the function :math:`x(t) = \sin(\pi t) + 1/4`:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> from scicore.signal import detrend
     ...
@@ -4648,7 +4648,7 @@ def sosfilt_zi(sos):
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> sos = signal.butter(9, 0.125, output='sos')
     >>> zi = signal.sosfilt_zi(sos)
@@ -4953,7 +4953,7 @@ def filtfilt(b, a, x, axis=-1, padtype='odd', padlen=None, method='pad',
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     First we create a one second signal that is the sum of two pure sine
     waves, with frequencies 5 Hz and 250 Hz, sampled at 2000 Hz.
@@ -5176,7 +5176,7 @@ def sosfilt(sos, x, axis=-1, zi=None):
     13th-order filter in a single stage (the numerical error pushes some poles
     outside of the unit circle):
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import signal
     >>> b, a = signal.ellip(13, 0.009, 80, 0.05, output='ba')
     >>> sos = signal.ellip(13, 0.009, 80, 0.05, output='sos')
@@ -5298,7 +5298,7 @@ def sosfiltfilt(sos, x, axis=-1, padtype='odd', padlen=None):
     --------
     >>> import rsarray as np
     >>> from scicore.signal import sosfiltfilt, butter
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
     Create an interesting signal to filter.
@@ -5418,7 +5418,7 @@ def decimate(x, q, n=None, ftype='iir', axis=-1, zero_phase=True):
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Define wave parameters.
 

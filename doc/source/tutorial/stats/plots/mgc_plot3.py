@@ -1,5 +1,5 @@
 import rsarray as np
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 
 
 def mgc_plot(x, y, sim_name):

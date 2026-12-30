@@ -5,18 +5,18 @@ from rsarray.testing import assert_, assert_array_equal, assert_allclose
 # Do not select a backend here: plotting tests request the `mpl_agg` fixture
 # instead (gh-3588).
 try:
-    import matplotlib.pyplot as plt
-    has_matplotlib = True
+    import rsplotlib.pyplot as plt
+    has_rsplotlib = True
 except Exception:
-    has_matplotlib = False
+    has_rsplotlib = False
 
 from scicore.spatial import \
      delaunay_plot_2d, voronoi_plot_2d, convex_hull_plot_2d, \
      Delaunay, Voronoi, ConvexHull
 
 
-@pytest.mark.skipif(not has_matplotlib, reason="Matplotlib not available")
-@pytest.mark.thread_unsafe(reason="matplotlib's pyplot state is not thread-safe")
+@pytest.mark.skipif(not has_rsplotlib, reason="rsplotlib not available")
+@pytest.mark.thread_unsafe(reason="rsplotlib's pyplot state is not thread-safe")
 @pytest.mark.usefixtures("mpl_agg")
 class TestPlotting:
     points = [(0,0), (0,1), (1,0), (1,1)]

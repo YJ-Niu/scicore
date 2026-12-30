@@ -84,7 +84,7 @@ def odd_ext(x, n, axis=-1):
     >>> t = np.linspace(0, 1.5, 100)
     >>> a = 0.9 * np.sin(2 * np.pi * t**2)
     >>> b = odd_ext(a, 40)
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(np.arange(-40, 140), b, 'b', lw=1, label='odd extension')
     >>> plt.plot(np.arange(100), a, 'r', lw=2, label='original')
     >>> plt.legend(loc='best')
@@ -136,7 +136,7 @@ def even_ext(x, n, axis=-1):
     >>> t = np.linspace(0, 1.5, 100)
     >>> a = 0.9 * np.sin(2 * np.pi * t**2)
     >>> b = even_ext(a, 40)
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(np.arange(-40, 140), b, 'b', lw=1, label='even extension')
     >>> plt.plot(np.arange(100), a, 'r', lw=2, label='original')
     >>> plt.legend(loc='best')
@@ -190,7 +190,7 @@ def const_ext(x, n, axis=-1):
     >>> t = np.linspace(0, 1.5, 100)
     >>> a = 0.9 * np.sin(2 * np.pi * t**2)
     >>> b = const_ext(a, 40)
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(np.arange(-40, 140), b, 'b', lw=1, label='constant extension')
     >>> plt.plot(np.arange(100), a, 'r', lw=2, label='original')
     >>> plt.legend(loc='best')

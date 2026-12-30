@@ -114,7 +114,7 @@ def fht(a, dln, mu, offset=0.0, bias=0.0):
     **Identify Bessel component in signal data**
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import fft
     >>> from scicore.special import jv
 
@@ -160,7 +160,7 @@ def fht(a, dln, mu, offset=0.0, bias=0.0):
 
     >>> import rsarray as np
     >>> from scicore import fft
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Parameters for the transform.
 
@@ -265,7 +265,7 @@ def ifht(A, dln, mu, offset=0.0, bias=0.0):
     Examples
     --------
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore import fft
     >>> from scicore.special import jv
 

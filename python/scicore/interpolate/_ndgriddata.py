@@ -67,7 +67,7 @@ class NearestNDInterpolator(NDInterpolatorBase):
 
     >>> from scicore.interpolate import NearestNDInterpolator
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
     >>> x = rng.random(10) - 0.5
     >>> y = rng.random(10) - 0.5
@@ -284,7 +284,7 @@ def griddata(points, values, xi, method='linear', fill_value=np.nan,
     methods to some degree, but for this smooth function the piecewise
     cubic interpolant gives the best results:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.subplot(221)
     >>> plt.imshow(func(grid_x, grid_y).T, extent=(0,1,0,1), origin='lower')
     >>> plt.plot(points[:,0], points[:,1], 'k.', ms=1)

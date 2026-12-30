@@ -62,7 +62,7 @@ It is useful to understand how the parameters affect the shape of the distributi
 .. code-block:: python
 
     import rsarray as np
-    from matplotlib import pyplot as plt
+    from rsplotlib import pyplot as plt
     from scicore import stats
     
     p, a, b, loc, scale = 1, 1, 0, 0, 1

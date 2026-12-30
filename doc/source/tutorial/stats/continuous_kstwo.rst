@@ -85,7 +85,7 @@ For a sample of size 5 drawn from a N(0, 1) distribution:
 
 Plot the Empirical CDF against the target N(0, 1) CDF
 
->>> import matplotlib.pyplot as plt
+>>> import rsplotlib.pyplot as plt
 >>> plt.step(np.concatenate([[-3], x]), ecdfs, where='post', label='Empirical CDF')
 >>> x3 = np.linspace(-3, 3, 100)
 >>> plt.plot(x3, target.cdf(x3), label='CDF for N(0, 1)')

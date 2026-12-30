@@ -1,6 +1,6 @@
 import rsarray as np
 import scicore.signal as signal
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 
 fs = 2  # sampling frequency
 n0, f0_c = 40, 0.5  # number of taps and cut-off frequency for H_0(f)

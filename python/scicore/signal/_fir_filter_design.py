@@ -182,7 +182,7 @@ def kaiserord(ripple, width):
 
     >>> import rsarray as np
     >>> from scicore.signal import kaiserord, firwin, freqz
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fs = 1000.0
     >>> cutoff = 175
     >>> width = 24
@@ -340,7 +340,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
     shows the gain and the lower plot the phase. The vertical dashed line marks the
     corner frequency and the gray background the transition region.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> import scicore.signal as signal
     ...
@@ -380,7 +380,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
     The second example determines the frequency responses of a 30 Hz low-pass filter
     with 40 taps. This time the width of the transition region varies:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> import scicore.signal as signal
     ...
@@ -413,7 +413,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
     a passband ranging form 40 Hz to 60 Hz (denoted by a gray background) with
     different windows:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> import scicore.signal as signal
     ...
@@ -448,7 +448,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
     filter is depicted as a blue continuous line:
 
     >>> from itertools import product
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> import scicore.signal as signal
     ...
@@ -862,7 +862,7 @@ def remez(numtaps, bands, desired, *, weight=None, type='bandpass',
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> fs = 22050   # Sample rate, Hz
 
@@ -1043,7 +1043,7 @@ def firls(numtaps, bands, desired, *, weight=None, fs=None):
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, axs = plt.subplots(2)
     >>> fs = 10.0  # Hz
     >>> desired = (0, 0, 1, 1, 0, 0)
@@ -1305,7 +1305,7 @@ def minimum_phase(h,
 
     >>> import rsarray as np
     >>> from scicore.signal import remez, minimum_phase, freqz, group_delay
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> freq = [0, 0.2, 0.3, 1.0]
     >>> desired = [1, 0]
     >>> h_linear = remez(151, freq, desired, fs=2)
@@ -1522,7 +1522,7 @@ def firwin_2d(hsize, window, *, fc=None, fs=2, circular=False,
     Generate Plots comparing the product of two 1d filters with a circular
     symmetric filter:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> hsize, fc = (50, 50), 0.05
     >>> window = (("kaiser", 5.0), ("kaiser", 5.0))
     >>> filter0_2d = firwin_2d(hsize, window, fc=fc)

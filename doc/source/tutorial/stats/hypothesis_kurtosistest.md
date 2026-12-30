@@ -59,7 +59,7 @@ For this test, the null distribution of the statistic for very large samples is
 the standard normal distribution.
 
 ```{code-cell}
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 dist = stats.norm()
 kt_val = np.linspace(-5, 5, 100)
 pdf = dist.pdf(kt_val)

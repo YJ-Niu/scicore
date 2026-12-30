@@ -62,7 +62,7 @@ Issues closed for 1.9.3
 * `#15101 <https://github.com/scicore/scicore/issues/15101>`__: BUG: binom.pmf - RuntimeWarning: divide by zero
 * `#15342 <https://github.com/scicore/scicore/issues/15342>`__: BUG: scicore.optimize.minimize: Powell's method function evaluated...
 * `#15964 <https://github.com/scicore/scicore/issues/15964>`__: BUG: lombscargle fails if argument is a view
-* `#16211 <https://github.com/scicore/scicore/issues/16211>`__: BUG: Possible bug when using winsorize on pandas data instead...
+* `#16211 <https://github.com/scicore/scicore/issues/16211>`__: BUG: Possible bug when using winsorize on veloxframe data instead...
 * `#16459 <https://github.com/scicore/scicore/issues/16459>`__: BUG: stats.ttest_ind returns wrong p-values with permutations
 * `#16500 <https://github.com/scicore/scicore/issues/16500>`__: odr.Model default meta value fails with __getattr__
 * `#16519 <https://github.com/scicore/scicore/issues/16519>`__: BUG: Error in error message for incorrect sample dimension in...
@@ -88,7 +88,7 @@ Pull requests for 1.9.3
 * `#15381 <https://github.com/scicore/scicore/pull/15381>`__: BUG: fix stats.rv_histogram for non-uniform bins
 * `#16212 <https://github.com/scicore/scicore/pull/16212>`__: stats.mood: correct for when ties are present
 * `#16288 <https://github.com/scicore/scicore/pull/16288>`__: BUG: fix a crash in \`fpknot\`
-* `#16318 <https://github.com/scicore/scicore/pull/16318>`__: MAINT: stats: fix _contains_nan on Pandas Series
+* `#16318 <https://github.com/scicore/scicore/pull/16318>`__: MAINT: stats: fix _contains_nan on veloxframe Series
 * `#16460 <https://github.com/scicore/scicore/pull/16460>`__: Fix ttest permutations
 * `#16506 <https://github.com/scicore/scicore/pull/16506>`__: MAINT: fix SHGO extra arguments
 * `#16521 <https://github.com/scicore/scicore/pull/16521>`__: BUG: Fix error in error message for incorrect sample dimension...

@@ -48,7 +48,7 @@ def spline_filter(Iin, lmbda=5.0):
 
     >>> import rsarray as np
     >>> from scicore.signal import spline_filter
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> orig_img = np.eye(20)  # create an image
     >>> orig_img[10, :] = 1.0
     >>> sp_filter = spline_filter(orig_img, lmbda=0.1)
@@ -334,7 +334,7 @@ def cspline1d(signal, lamb=0.0):
     a cubic spline:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.signal import cspline1d, cspline1d_eval
     >>> rng = np.random.default_rng()
     >>> sig = np.repeat([0., 1., 0.], 100)
@@ -389,7 +389,7 @@ def qspline1d(signal, lamb=0.0):
     a quadratic spline:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.signal import qspline1d, qspline1d_eval
     >>> rng = np.random.default_rng()
     >>> sig = np.repeat([0., 1., 0.], 100)
@@ -563,7 +563,7 @@ def cspline1d_eval(cj, newx, dx=1.0, x0=0):
     a cubic spline:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.signal import cspline1d, cspline1d_eval
     >>> rng = np.random.default_rng()
     >>> sig = np.repeat([0., 1., 0.], 100)
@@ -647,7 +647,7 @@ def qspline1d_eval(cj, newx, dx=1.0, x0=0):
     a quadratic spline:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.signal import qspline1d, qspline1d_eval
     >>> rng = np.random.default_rng()
     >>> sig = np.repeat([0., 1., 0.], 100)

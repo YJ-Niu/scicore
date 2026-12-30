@@ -60,7 +60,7 @@ To illustrate:
 .. plot::
 
     import rsarray as np
-    import matplotlib.pyplot as plt
+    import rsplotlib.pyplot as plt
     from scicore.interpolate import make_interp_spline
 
     def clipped(xnew, func, x, y, left=None, right=None):
@@ -130,7 +130,7 @@ several boundary conditions:
 .. plot::
 
     import rsarray as np
-    import matplotlib.pyplot as plt
+    import rsplotlib.pyplot as plt
     from scicore.interpolate import CubicSpline
 
     xs = [1, 2, 3, 4, 5, 6, 7, 8]
@@ -172,7 +172,7 @@ extrapolation proceeds using these two additional intervals.
 .. plot::
 
     import rsarray as np
-    import matplotlib.pyplot as plt
+    import rsplotlib.pyplot as plt
     from scicore.interpolate import CubicSpline
 
     def add_boundary_knots(spline):
@@ -264,7 +264,7 @@ Solving this equation *once* is straightforward:
 .. plot::
 
     import rsarray as np
-    import matplotlib.pyplot as plt
+    import rsplotlib.pyplot as plt
     from scicore.optimize import brentq
 
     def f(x, a):
@@ -300,7 +300,7 @@ derivatives of the tabulated function. We will use
 .. plot::
 
     import rsarray as np
-    import matplotlib.pyplot as plt
+    import rsplotlib.pyplot as plt
     from scicore.interpolate import BPoly
 
     def f(x, a):
@@ -430,7 +430,7 @@ whole dataset using rsarray broadcasting.
 .. plot::
 
     import rsarray as np
-    import matplotlib.pyplot as plt
+    import rsplotlib.pyplot as plt
     from scicore.interpolate import CloughTocher2DInterpolator as CT
 
     def my_CT(xy, z):

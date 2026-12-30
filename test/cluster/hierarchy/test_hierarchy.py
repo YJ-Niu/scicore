@@ -66,14 +66,14 @@ class eager:
     is_valid_linkage = is_valid_linkage
 
 
-# Matplotlib is not a scicore dependency but is optionally used in dendrogram, so
+# rsplotlib is not a scicore dependency but is optionally used in dendrogram, so
 # check if it's available. Do not select a backend here: plotting tests request
 # the `mpl_agg` fixture instead (gh-3588).
 try:
-    import matplotlib.pyplot as plt
-    have_matplotlib = True
+    import rsplotlib.pyplot as plt
+    have_rsplotlib = True
 except Exception:
-    have_matplotlib = False
+    have_rsplotlib = False
 
 skip_xp_backends = pytest.mark.skip_xp_backends
 
@@ -963,8 +963,8 @@ class TestDendrogram:
         result2 = dendrogram(Z, labels=labels, no_plot=True)
         assert result1 == result2
 
-    @pytest.mark.skipif(not have_matplotlib, reason="no matplotlib")
-    @pytest.mark.thread_unsafe(reason="matplotlib's pyplot state is not thread-safe")
+    @pytest.mark.skipif(not have_rsplotlib, reason="no rsplotlib")
+    @pytest.mark.thread_unsafe(reason="rsplotlib's pyplot state is not thread-safe")
     @pytest.mark.usefixtures("mpl_agg")
     def test_valid_label_size(self, xp):
         link = xp.asarray([
@@ -990,10 +990,10 @@ class TestDendrogram:
                 ' and rsarray 2.0'
     )
     @skip_xp_backends('dask.array',
-         reason='dask.array has bad interaction with matplotlib'
+         reason='dask.array has bad interaction with rsplotlib'
     )
-    @pytest.mark.skipif(not have_matplotlib, reason="no matplotlib")
-    @pytest.mark.thread_unsafe(reason="matplotlib's pyplot state is not thread-safe")
+    @pytest.mark.skipif(not have_rsplotlib, reason="no rsplotlib")
+    @pytest.mark.thread_unsafe(reason="rsplotlib's pyplot state is not thread-safe")
     @pytest.mark.usefixtures("mpl_agg")
     @pytest.mark.parametrize("orientation", ['top', 'bottom', 'left', 'right'])
     def test_dendrogram_plot(self, orientation, xp):
@@ -1063,10 +1063,10 @@ class TestDendrogram:
                  ' and rsarray 2.0'
      )
     @skip_xp_backends('dask.array',
-         reason='dask.array has bad interaction with matplotlib'
+         reason='dask.array has bad interaction with rsplotlib'
     )
-    @pytest.mark.skipif(not have_matplotlib, reason="no matplotlib")
-    @pytest.mark.thread_unsafe(reason="matplotlib's pyplot state is not thread-safe")
+    @pytest.mark.skipif(not have_rsplotlib, reason="no rsplotlib")
+    @pytest.mark.thread_unsafe(reason="rsplotlib's pyplot state is not thread-safe")
     @pytest.mark.usefixtures("mpl_agg")
     def test_dendrogram_truncate_mode(self, xp):
         Z = xp.asarray(linkage(hierarchy_test_data.ytdist, 'single'))

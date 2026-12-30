@@ -260,10 +260,10 @@ class RigidTransform:
     >>> from scicore.spatial.transform import Rotation as R
     >>> import rsarray as np
 
-    The following function can be used to plot transforms with Matplotlib
+    The following function can be used to plot transforms with rsplotlib
     by showing how they transform the standard x, y, z coordinate axes:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> colors = ("#FF6666", "#005533", "#1199EE")  # Colorblind-safe RGB
     >>> def plot_transformed_axes(ax, tf, name=None, scale=1):
     ...     r = tf.rotation

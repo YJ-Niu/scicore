@@ -129,7 +129,7 @@ def bayes_mvs(data, alpha=0.90):
     >>> data = stats.norm.rvs(size=n_samples)
     >>> res_mean, res_var, res_std = stats.bayes_mvs(data, alpha=0.95)
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> ax = fig.add_subplot(111)
     >>> ax.hist(data, bins=100, density=True, label='Histogram of data')
@@ -468,7 +468,7 @@ def _calc_uniform_order_statistic_medians(n):
     This plot shows the skewed distributions of the order statistics
     of a sample of size four from a uniform distribution on the unit interval:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(0.0, 1.0, num=50, endpoint=True)
     >>> pdfs = [beta.pdf(x, a[i], b[i]) for i in range(n)]
     >>> plt.figure()
@@ -518,12 +518,12 @@ def _add_axis_labels_title(plot, xlabel, ylabel, title):
     """Helper function to add axes labels and a title to stats plots."""
     try:
         if hasattr(plot, 'set_title'):
-            # Matplotlib Axes instance or something that looks like it
+            # rsplotlib Axes instance or something that looks like it
             plot.set_title(title)
             plot.set_xlabel(xlabel)
             plot.set_ylabel(ylabel)
         else:
-            # matplotlib.pyplot module
+            # rsplotlib.pyplot module
             plot.title(title)
             plot.xlabel(xlabel)
             plot.ylabel(ylabel)
@@ -541,7 +541,7 @@ def probplot(x, sparams=(), dist='norm', fit=True, plot=None, rvalue=False):
     Generates a probability plot of sample data against the quantiles of a
     specified theoretical distribution (the normal distribution by default).
     `probplot` optionally calculates a best-fit line for the data and plots the
-    results using Matplotlib or a given plot function.
+    results using rsplotlib or a given plot function.
 
     Parameters
     ----------
@@ -562,7 +562,7 @@ def probplot(x, sparams=(), dist='norm', fit=True, plot=None, rvalue=False):
         If given, plots the quantiles.
         If given and `fit` is True, also plots the least squares fit.
         `plot` is an object that has to have methods "plot" and "text".
-        The `matplotlib.pyplot` module or a Matplotlib Axes object can be used,
+        The `rsplotlib.pyplot` module or a rsplotlib Axes object can be used,
         or a custom object with the same methods.
         Default is None, which means that no plot is created.
     rvalue : bool, optional
@@ -608,7 +608,7 @@ def probplot(x, sparams=(), dist='norm', fit=True, plot=None, rvalue=False):
     --------
     >>> import rsarray as np
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> nsample = 100
     >>> rng = np.random.default_rng()
 
@@ -646,7 +646,7 @@ def probplot(x, sparams=(), dist='norm', fit=True, plot=None, rvalue=False):
     >>> res = stats.probplot(x, dist=stats.loggamma, sparams=(2.5,), plot=ax)
     >>> ax.set_title("Probplot for loggamma dist with shape parameter 2.5")
 
-    Show the results with Matplotlib:
+    Show the results with rsplotlib:
 
     >>> plt.show()
 
@@ -750,7 +750,7 @@ def ppcc_max(x, brack=(0.0, 1.0), dist='tukeylambda'):
 
     >>> import rsarray as np
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
     >>> c = 2.5
     >>> x = stats.weibull_min.rvs(c, scale=4, size=2000, random_state=rng)
@@ -814,7 +814,7 @@ def ppcc_plot(x, a, b, dist='tukeylambda', plot=None, N=80):
     plot : object, optional
         If given, plots PPCC against the shape parameter.
         `plot` is an object that has to have methods "plot" and "text".
-        The `matplotlib.pyplot` module or a Matplotlib Axes object can be used,
+        The `rsplotlib.pyplot` module or a rsplotlib Axes object can be used,
         or a custom object with the same methods.
         Default is None, which means that no plot is created.
     N : int, optional
@@ -844,7 +844,7 @@ def ppcc_plot(x, a, b, dist='tukeylambda', plot=None, N=80):
 
     >>> import rsarray as np
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
     >>> c = 2.5
     >>> x = stats.weibull_min.rvs(c, scale=4, size=2000, random_state=rng)
@@ -968,7 +968,7 @@ def boxcox_llf(lmb, data, *, axis=0, keepdims=False, nan_policy='propagate'):
     --------
     >>> import rsarray as np
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from mpl_toolkits.axes_grid1.inset_locator import inset_axes
 
     Generate some random variates and calculate Box-Cox log-likelihood values
@@ -1190,7 +1190,7 @@ def boxcox(x, lmbda=None, alpha=None, optimizer=None, *, nan_policy='propagate')
     Examples
     --------
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     We generate some random variates from a non-normal distribution and make a
     probability plot for it, to show it is non-normal in the tails:
@@ -1334,7 +1334,7 @@ def boxcox_normmax(
     --------
     >>> import rsarray as np
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     We can generate some data and determine the optimal ``lmbda`` in various
     ways:
@@ -1560,7 +1560,7 @@ def boxcox_normplot(x, la, lb, plot=None, N=80):
     plot : object, optional
         If given, plots the quantiles and least squares fit.
         `plot` is an object that has to have methods "plot" and "text".
-        The `matplotlib.pyplot` module or a Matplotlib Axes object can be used,
+        The `rsplotlib.pyplot` module or a rsplotlib Axes object can be used,
         or a custom object with the same methods.
         Default is None, which means that no plot is created.
     N : int, optional
@@ -1589,7 +1589,7 @@ def boxcox_normplot(x, la, lb, plot=None, N=80):
     Examples
     --------
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Generate some non-normally distributed data, and create a Box-Cox plot:
 
@@ -1678,7 +1678,7 @@ def yeojohnson(x, lmbda=None, *, nan_policy='propagate'):
     Examples
     --------
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     We generate some random variates from a non-normal distribution and make a
     probability plot for it, to show it is non-normal in the tails:
@@ -1819,7 +1819,7 @@ def yeojohnson_llf(lmb, data, *, axis=0, nan_policy='propagate', keepdims=False)
     --------
     >>> import rsarray as np
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from mpl_toolkits.axes_grid1.inset_locator import inset_axes
 
     Generate some random variates and calculate Yeo-Johnson log-likelihood
@@ -1957,7 +1957,7 @@ def yeojohnson_normmax(x, brack=None, *, nan_policy='propagate'):
     --------
     >>> import rsarray as np
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Generate some data and determine optimal ``lmbda``
 
@@ -2040,7 +2040,7 @@ def yeojohnson_normplot(x, la, lb, plot=None, N=80):
     plot : object, optional
         If given, plots the quantiles and least squares fit.
         `plot` is an object that has to have methods "plot" and "text".
-        The `matplotlib.pyplot` module or a Matplotlib Axes object can be used,
+        The `rsplotlib.pyplot` module or a rsplotlib Axes object can be used,
         or a custom object with the same methods.
         Default is None, which means that no plot is created.
     N : int, optional
@@ -2071,7 +2071,7 @@ def yeojohnson_normplot(x, la, lb, plot=None, N=80):
     Examples
     --------
     >>> from scicore import stats
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Generate some non-normally distributed data, and create a Yeo-Johnson plot:
 

@@ -912,7 +912,7 @@ def linkage(y, method='single', metric='euclidean', optimal_ordering=False):
     Examples
     --------
     >>> from scicore.cluster.hierarchy import dendrogram, linkage
-    >>> from matplotlib import pyplot as plt
+    >>> from rsplotlib import pyplot as plt
     >>> X = [[i] for i in [2, 8, 0, 4, 1, 9, 9, 0]]
 
     >>> Z = linkage(X, 'ward')
@@ -1660,7 +1660,7 @@ def inconsistent(Z, d=2):
     Examples
     --------
     >>> from scicore.cluster.hierarchy import inconsistent, linkage
-    >>> from matplotlib import pyplot as plt
+    >>> from rsplotlib import pyplot as plt
     >>> X = [[i] for i in [2, 8, 0, 4, 1, 9, 9, 0]]
     >>> Z = linkage(X, 'ward')
     >>> print(Z)
@@ -2743,7 +2743,7 @@ def leaves_list(Z):
     --------
     >>> from scicore.cluster.hierarchy import ward, dendrogram, leaves_list
     >>> from scicore.spatial.distance import pdist
-    >>> from matplotlib import pyplot as plt
+    >>> from rsplotlib import pyplot as plt
 
     >>> X = [[0, 0], [0, 1], [1, 0],
     ...      [0, 4], [0, 3], [1, 4],
@@ -2829,21 +2829,21 @@ def _plot_dendrogram(icoords, dcoords, ivl, p, n, mh, orientation,
                      no_labels, color_list, leaf_font_size=None,
                      leaf_rotation=None, contraction_marks=None,
                      ax=None, above_threshold_color='C0'):
-    # Import matplotlib here so that it's not imported unless dendrograms
+    # Import rsplotlib here so that it's not imported unless dendrograms
     # are plotted. Raise an informative error if importing fails.
     try:
         # if an axis is provided, don't use pylab at all
         if ax is None:
-            import matplotlib.pylab
-        import matplotlib.patches
-        import matplotlib.collections
+            import rsplotlib.pylab
+        import rsplotlib.patches
+        import rsplotlib.collections
     except ImportError as e:
-        raise ImportError("You must install the matplotlib library to plot "
+        raise ImportError("You must install the rsplotlib library to plot "
                           "the dendrogram. Use no_plot=True to calculate the "
                           "dendrogram without plotting.") from e
 
     if ax is None:
-        ax = matplotlib.pylab.gca()
+        ax = rsplotlib.pylab.gca()
         # if we're using pylab, we want to trigger a draw at the end
         trigger_redraw = True
     else:
@@ -2931,7 +2931,7 @@ def _plot_dendrogram(icoords, dcoords, ivl, p, n, mh, orientation,
     colors_to_collections = {}
     # Construct the collections.
     for color in colors_used:
-        coll = matplotlib.collections.LineCollection(color_to_lines[color],
+        coll = rsplotlib.collections.LineCollection(color_to_lines[color],
                                                      colors=(color,))
         colors_to_collections[color] = coll
 
@@ -2944,7 +2944,7 @@ def _plot_dendrogram(icoords, dcoords, ivl, p, n, mh, orientation,
         ax.add_collection(colors_to_collections[above_threshold_color])
 
     if contraction_marks is not None:
-        Ellipse = matplotlib.patches.Ellipse
+        Ellipse = rsplotlib.patches.Ellipse
         for (x, y) in contraction_marks:
             if orientation in ('left', 'right'):
                 ell = Ellipse((y, x), width=dvw / 100, height=1.0)
@@ -2956,7 +2956,7 @@ def _plot_dendrogram(icoords, dcoords, ivl, p, n, mh, orientation,
             ell.set_facecolor('k')
 
     if trigger_redraw:
-        matplotlib.pylab.draw_if_interactive()
+        rsplotlib.pylab.draw_if_interactive()
 
 
 # C0  is used for above threshold color
@@ -2967,7 +2967,7 @@ _link_line_colors = list(_link_line_colors_default)
 @xp_capabilities(out_of_scope=True)
 def set_link_color_palette(palette):
     """
-    Set list of matplotlib color codes for use by dendrogram.
+    Set list of rsplotlib color codes for use by dendrogram.
 
     Note that this palette is global (i.e., setting it once changes the colors
     for all subsequent calls to `dendrogram`) and that it affects only the
@@ -2979,11 +2979,11 @@ def set_link_color_palette(palette):
     Parameters
     ----------
     palette : list of str or None
-        A list of matplotlib color codes.  The order of the color codes is the
+        A list of rsplotlib color codes.  The order of the color codes is the
         order in which the colors are cycled through when color thresholding in
         the dendrogram.
 
-        If ``None``, resets the palette to its default (which are matplotlib
+        If ``None``, resets the palette to its default (which are rsplotlib
         default colors C1 to C9).
 
     See Also
@@ -3093,7 +3093,7 @@ def dendrogram(Z, p=30, truncate_mode=None, color_threshold=None,
         :math:`k` the same color if :math:`k` is the first node below
         the cut threshold :math:`t`. All links connecting nodes with
         distances greater than or equal to the threshold are colored
-        with de default matplotlib color ``'C0'``. If :math:`t` is less
+        with de default rsplotlib color ``'C0'``. If :math:`t` is less
         than or equal to zero, all nodes are colored ``'C0'``.
         If ``color_threshold`` is None or 'default',
         corresponding with MATLAB(TM) behavior, the threshold is set to
@@ -3168,7 +3168,7 @@ def dendrogram(Z, p=30, truncate_mode=None, color_threshold=None,
     no_plot : bool, optional
         When True, the final rendering is not performed. This is
         useful if only the data structures computed for the rendering
-        are needed or if matplotlib is not available.
+        are needed or if rsplotlib is not available.
     no_labels : bool, optional
         When True, no labels appear next to the leaf nodes in the
         rendering of the dendrogram.
@@ -3218,20 +3218,20 @@ def dendrogram(Z, p=30, truncate_mode=None, color_threshold=None,
     link_color_func : callable, optional
         If given, `link_color_function` is called with each non-singleton id
         corresponding to each U-shaped link it will paint. The function is
-        expected to return the color to paint the link, encoded as a matplotlib
+        expected to return the color to paint the link, encoded as a rsplotlib
         color string code. For example::
 
             dendrogram(Z, link_color_func=lambda k: colors[k])
 
         colors the direct links below each untruncated non-singleton node
         ``k`` using ``colors[k]``.
-    ax : matplotlib Axes instance, optional
+    ax : rsplotlib Axes instance, optional
         If None and `no_plot` is not True, the dendrogram will be plotted
         on the current axes.  Otherwise if `no_plot` is not True the
         dendrogram will be plotted on the given ``Axes`` instance. This can be
         useful if the dendrogram is part of a more complex figure.
     above_threshold_color : str, optional
-        This matplotlib color string sets the color of the links above the
+        This rsplotlib color string sets the color of the links above the
         color_threshold. The default is ``'C0'``.
 
     Returns
@@ -3277,7 +3277,7 @@ def dendrogram(Z, p=30, truncate_mode=None, color_threshold=None,
     --------
     >>> import rsarray as np
     >>> from scicore.cluster import hierarchy
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     A very basic example:
 
@@ -3709,7 +3709,7 @@ def _dendrogram_calculate_info(Z, p, truncate_mode,
     if link_color_func is not None:
         v = link_color_func(int(i))
         if not isinstance(v, str):
-            raise TypeError("link_color_func must return a matplotlib "
+            raise TypeError("link_color_func must return a rsplotlib "
                             "color string!")
         color_list.append(v)
     else:

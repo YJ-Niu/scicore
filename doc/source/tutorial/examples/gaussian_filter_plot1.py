@@ -1,4 +1,4 @@
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 import rsarray as np
 from scicore.ndimage import gaussian_filter
 

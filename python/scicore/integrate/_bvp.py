@@ -937,7 +937,7 @@ def solve_bvp(fun, bc, x, y, p=None, S=None, fun_jac=None, bc_jac=None,
     >>> x_plot = np.linspace(0, 1, 100)
     >>> y_plot_a = res_a.sol(x_plot)[0]
     >>> y_plot_b = res_b.sol(x_plot)[0]
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.plot(x_plot, y_plot_a, label='y_a')
     >>> plt.plot(x_plot, y_plot_b, label='y_b')
     >>> plt.legend()

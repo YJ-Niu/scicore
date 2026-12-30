@@ -409,7 +409,7 @@ def jacobi(n, alpha, beta, monic=False):
     Plot of the Jacobi polynomial :math:`P_5^{(\alpha, -0.5)}` for
     different values of :math:`\alpha`:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.arange(-1.0, 1.0, 0.01)
     >>> fig, ax = plt.subplots()
     >>> ax.set_ylim(-2.0, 2.0)
@@ -645,7 +645,7 @@ def sh_jacobi(n, p, q, monic=False):
 
     Plot :math:`G_3^{(p, 1)}` for several values of :math:`p`:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(0, 1, 400)
     >>> fig, ax = plt.subplots()
     >>> for p in [1, 2, 3]:
@@ -888,7 +888,7 @@ def genlaguerre(n, alpha, monic=False):
     This is the plot of the generalized Laguerre polynomials
     :math:`L_3^{(\alpha)}` for some values of :math:`\alpha`:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.arange(-4.0, 12.0, 0.01)
     >>> fig, ax = plt.subplots()
     >>> ax.set_ylim(-5.0, 10.0)
@@ -1082,7 +1082,7 @@ def laguerre(n, monic=False):
 
     This is the plot of the first few Laguerre polynomials :math:`L_n`:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.arange(-1.0, 5.0, 0.01)
     >>> fig, ax = plt.subplots()
     >>> ax.set_ylim(-5.0, 5.0)
@@ -1673,7 +1673,7 @@ def hermite(n, monic=False):
     Examples
     --------
     >>> from scicore import special
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
 
     >>> p_monic = special.hermite(3, monic=True)
@@ -1887,7 +1887,7 @@ def hermitenorm(n, monic=False):
     Examples
     --------
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.special import hermitenorm
 
     >>> p_monic = hermitenorm(3)
@@ -2120,7 +2120,7 @@ def gegenbauer(n, alpha, monic=False):
     --------
     >>> import rsarray as np
     >>> from scicore import special
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     We can initialize a variable ``p`` as a Gegenbauer polynomial using the
     `gegenbauer` function and evaluate at a point ``x = 1``.
@@ -2137,7 +2137,7 @@ def gegenbauer(n, alpha, monic=False):
     >>> x = np.linspace(-3, 3, 400)
     >>> y = p(x)
 
-    We can then visualize ``x, y`` using `matplotlib.pyplot`.
+    We can then visualize ``x, y`` using `rsplotlib.pyplot`.
 
     >>> fig, ax = plt.subplots()
     >>> ax.plot(x, y)
@@ -2322,7 +2322,7 @@ def chebyt(n, monic=False):
     lay exactly on :math:`T_3`:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.linalg import det
     >>> from scicore.special import chebyt
     >>> x = np.arange(-1.0, 1.0, 0.01)
@@ -2542,7 +2542,7 @@ def chebyu(n, monic=False):
     lay exactly on :math:`U_3`:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.linalg import det
     >>> from scicore.special import chebyu
     >>> x = np.arange(-1.0, 1.0, 0.01)
@@ -2751,7 +2751,7 @@ def chebyc(n, monic=False):
 
     Plot :math:`C_n` for several values of :math:`n`:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(-2, 2, 400)
     >>> fig, ax = plt.subplots()
     >>> for n in range(4):
@@ -2949,7 +2949,7 @@ def chebys(n, monic=False):
 
     Plot :math:`S_n` for several values of :math:`n`:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(-2, 2, 400)
     >>> fig, ax = plt.subplots()
     >>> for n in range(4):
@@ -3130,7 +3130,7 @@ def sh_chebyt(n, monic=False):
 
     Plot :math:`T^*_n` for several values of :math:`n`:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(0, 1, 400)
     >>> fig, ax = plt.subplots()
     >>> for n in range(4):
@@ -3309,7 +3309,7 @@ def sh_chebyu(n, monic=False):
 
     Plot :math:`U^*_n` for several values of :math:`n`:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(0, 1, 400)
     >>> fig, ax = plt.subplots()
     >>> for n in range(4):

@@ -184,7 +184,7 @@ def whittaker_henderson(signal, *, lamb="reml", order=2, weights=None):
 
     Let us plot measurements and Whittaker-Henderson smoothing.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = year[0] + np.arange(len(temperature)) / 12
     >>> plt.plot(x, temperature, label="measurement")
     >>> plt.plot(x, res.x, label="WH smooth")

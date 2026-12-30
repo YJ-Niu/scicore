@@ -113,11 +113,11 @@ class FitResult:
     def plot(self, ax=None, *, plot_type="hist"):
         """Visually compare the data against the fitted distribution.
 
-        Available only if `matplotlib` is installed.
+        Available only if `rsplotlib` is installed.
 
         Parameters
         ----------
-        ax : `matplotlib.axes.Axes`
+        ax : `rsplotlib.axes.Axes`
             Axes object to draw the plot onto, otherwise uses the current Axes.
         plot_type : {"hist", "qq", "pp", "cdf"}
             Type of plot to draw. Options include:
@@ -144,22 +144,22 @@ class FitResult:
 
         Returns
         -------
-        ax : `matplotlib.axes.Axes`
-            The matplotlib Axes object on which the plot was drawn.
+        ax : `rsplotlib.axes.Axes`
+            The rsplotlib Axes object on which the plot was drawn.
 
         Examples
         --------
         >>> import rsarray as np
         >>> from scicore import stats
-        >>> import matplotlib.pyplot as plt  # matplotlib must be installed
+        >>> import rsplotlib.pyplot as plt  # rsplotlib must be installed
         >>> rng = np.random.default_rng()
         >>> data = stats.nbinom(5, 0.5).rvs(size=1000, random_state=rng)
         >>> bounds = [(0, 30), (0, 1)]
         >>> res = stats.fit(stats.nbinom, data, bounds)
-        >>> ax = res.plot()  # save matplotlib Axes object
+        >>> ax = res.plot()  # save rsplotlib Axes object
 
-        The `matplotlib.axes.Axes` object can be used to customize the plot.
-        See `matplotlib.axes.Axes` documentation for details.
+        The `rsplotlib.axes.Axes` object can be used to customize the plot.
+        See `rsplotlib.axes.Axes` documentation for details.
 
         >>> ax.set_xlabel('number of trials')  # customize axis label
         >>> ax.get_children()[0].set_linewidth(5)  # customize line widths
@@ -167,9 +167,9 @@ class FitResult:
         >>> plt.show()
         """
         try:
-            import matplotlib  # noqa: F401
+            import rsplotlib  # noqa: F401
         except ModuleNotFoundError as exc:
-            message = "matplotlib must be installed to use method `plot`."
+            message = "rsplotlib must be installed to use method `plot`."
             raise ModuleNotFoundError(message) from exc
 
         plots = {'histogram': self._hist_plot, 'qq': self._qq_plot,
@@ -181,7 +181,7 @@ class FitResult:
         plot = plots[plot_type.lower()]
 
         if ax is None:
-            import matplotlib.pyplot as plt
+            import rsplotlib.pyplot as plt
             ax = plt.gca()
 
         fit_params = np.atleast_1d(self.params)
@@ -189,7 +189,7 @@ class FitResult:
         return plot(ax=ax, fit_params=fit_params)
 
     def _hist_plot(self, ax, fit_params):
-        from matplotlib.ticker import MaxNLocator
+        from rsplotlib.ticker import MaxNLocator
 
         support = self._dist.support(*fit_params)
         lb = support[0] if np.isfinite(support[0]) else min(self._data)
@@ -495,7 +495,7 @@ def fit(dist, data, bounds=None, *, guess=None, method='mle',
     of the distribution (with the shapes fit to the data) over a normalized
     histogram of the data.
 
-    >>> import matplotlib.pyplot as plt  # matplotlib must be installed to plot
+    >>> import rsplotlib.pyplot as plt  # rsplotlib must be installed to plot
     >>> res.plot()
     >>> plt.show()
 
@@ -1081,7 +1081,7 @@ def goodness_of_fit(dist, data, *, known_params=None, fit_params=None,
       params: FitParams(loc=0.0, scale=2.1026719844231243)
      success: True
      message: 'The fit was performed successfully.'
-    >>> import matplotlib.pyplot as plt  # matplotlib must be installed to plot
+    >>> import rsplotlib.pyplot as plt  # rsplotlib must be installed to plot
     >>> res.fit_result.plot()
     >>> plt.show()
 

@@ -98,7 +98,7 @@ the same random state.
 To check that the random variates closely follow the given distribution, we can
 look at its histogram:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> dist = StandardNormal()
     >>> urng = np.random.default_rng()
     >>> rng = NumericalInverseHermite(dist, random_state=urng)

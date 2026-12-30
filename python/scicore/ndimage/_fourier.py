@@ -103,7 +103,7 @@ def fourier_gaussian(input, sigma, n=-1, axis=-1, output=None):
     --------
     >>> from scicore import ndimage, datasets
     >>> import rsarray.fft
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, (ax1, ax2) = plt.subplots(1, 2)
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ascent = datasets.ascent()
@@ -161,7 +161,7 @@ def fourier_uniform(input, size, n=-1, axis=-1, output=None):
     --------
     >>> from scicore import ndimage, datasets
     >>> import rsarray.fft
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, (ax1, ax2) = plt.subplots(1, 2)
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ascent = datasets.ascent()
@@ -222,7 +222,7 @@ def fourier_ellipsoid(input, size, n=-1, axis=-1, output=None):
     --------
     >>> from scicore import ndimage, datasets
     >>> import rsarray.fft
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, (ax1, ax2) = plt.subplots(1, 2)
     >>> plt.gray()  # show the filtered result in grayscale
     >>> ascent = datasets.ascent()
@@ -283,7 +283,7 @@ def fourier_shift(input, shift, n=-1, axis=-1, output=None):
     Examples
     --------
     >>> from scicore import ndimage, datasets
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray.fft
     >>> fig, (ax1, ax2) = plt.subplots(1, 2)
     >>> plt.gray()  # show the filtered result in grayscale

@@ -482,7 +482,7 @@ def sobol_indices(
 
     Then, this information can be easily visualized.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, axs = plt.subplots(1, 2, figsize=(9, 4))
     >>> _ = axs[0].errorbar(
     ...     [1, 2, 3], indices.first_order, fmt='o',

@@ -210,7 +210,7 @@ class RBFInterpolator:
     Demonstrate interpolating scattered data to a grid in 2-D.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.interpolate import RBFInterpolator
     >>> from scicore.stats.qmc import Halton
 

@@ -223,7 +223,7 @@ class RegularGridInterpolator:
     >>> interp = RegularGridInterpolator((x, y), data,
     ...                                  bounds_error=False, fill_value=None)
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> ax = fig.add_subplot(projection='3d')
     >>> ax.scatter(xg.ravel(), yg.ravel(), data.ravel(),

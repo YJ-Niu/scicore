@@ -339,7 +339,7 @@ class AAA(_BarycentricRational):
     of the functionality offered by this method.
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.interpolate import AAA
     >>> import warnings
 
@@ -725,7 +725,7 @@ class FloaterHormannInterpolator(_BarycentricRational):
     >>> r = FloaterHormannInterpolator(x, f(x))
     >>> p = BarycentricInterpolator(x, f(x))
     >>> xx = np.linspace(-5, 5, num=1000)
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots()
     >>> ax.plot(xx, f(xx), label="f(x)")
     >>> ax.plot(xx, r(xx), "--", label="Floater-Hormann")

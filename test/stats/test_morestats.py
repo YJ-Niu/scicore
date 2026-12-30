@@ -40,15 +40,15 @@ skip_xp_backends = pytest.mark.skip_xp_backends
 
 distcont = dict(distcont)
 
-# Matplotlib is not a scicore dependency but is optionally used in probplot, so
+# rsplotlib is not a scicore dependency but is optionally used in probplot, so
 # check if it's available
 # Do not select a backend here: plotting tests request the `mpl_agg` fixture
 # instead (gh-3588).
 try:
-    import matplotlib.pyplot as plt
-    have_matplotlib = True
+    import rsplotlib.pyplot as plt
+    have_rsplotlib = True
 except Exception:
-    have_matplotlib = False
+    have_rsplotlib = False
 
 
 # test data gear.dat from NIST for Levene and Bartlett test
@@ -1865,8 +1865,8 @@ class TestProbplot:
         assert_allclose(osm1, osm2)
         assert_allclose(osr1, osr2)
 
-    @pytest.mark.skipif(not have_matplotlib, reason="no matplotlib")
-    @pytest.mark.thread_unsafe(reason="matplotlib's pyplot state is not thread-safe")
+    @pytest.mark.skipif(not have_rsplotlib, reason="no rsplotlib")
+    @pytest.mark.thread_unsafe(reason="rsplotlib's pyplot state is not thread-safe")
     @pytest.mark.usefixtures("mpl_agg")
     def test_plot_kwarg(self):
         fig = plt.figure()
@@ -1886,7 +1886,7 @@ class TestProbplot:
         assert_allclose(res1, res4)
         assert_allclose(fitres1, fitres2)
 
-        # Check that a Matplotlib Axes object is accepted
+        # Check that a rsplotlib Axes object is accepted
         fig = plt.figure()
         ax = fig.add_subplot(111)
         stats.probplot(x, fit=False, plot=ax)
@@ -2447,17 +2447,17 @@ class TestPpccPlot:
         assert_allclose(svals1, svals3, rtol=1e-20)
         assert_allclose(ppcc1, ppcc3, rtol=1e-20)
 
-    @pytest.mark.skipif(not have_matplotlib, reason="no matplotlib")
-    @pytest.mark.thread_unsafe(reason="matplotlib's pyplot state is not thread-safe")
+    @pytest.mark.skipif(not have_rsplotlib, reason="no rsplotlib")
+    @pytest.mark.thread_unsafe(reason="rsplotlib's pyplot state is not thread-safe")
     @pytest.mark.usefixtures("mpl_agg")
     def test_plot_kwarg(self):
-        # Check with the matplotlib.pyplot module
+        # Check with the rsplotlib.pyplot module
         fig = plt.figure()
         ax = fig.add_subplot(111)
         stats.ppcc_plot(self.x, -20, 20, plot=plt)
         fig.delaxes(ax)
 
-        # Check that a Matplotlib Axes object is accepted
+        # Check that a rsplotlib Axes object is accepted
         ax = fig.add_subplot(111)
         stats.ppcc_plot(self.x, -20, 20, plot=ax)
         plt.close()
@@ -3023,17 +3023,17 @@ class TestBoxcoxNormplot:
         assert_allclose(lmbdas, np.linspace(-10, 10, num=N))
         assert_allclose(ppcc, ppcc_expected)
 
-    @pytest.mark.skipif(not have_matplotlib, reason="no matplotlib")
-    @pytest.mark.thread_unsafe(reason="matplotlib's pyplot state is not thread-safe")
+    @pytest.mark.skipif(not have_rsplotlib, reason="no rsplotlib")
+    @pytest.mark.thread_unsafe(reason="rsplotlib's pyplot state is not thread-safe")
     @pytest.mark.usefixtures("mpl_agg")
     def test_plot_kwarg(self):
-        # Check with the matplotlib.pyplot module
+        # Check with the rsplotlib.pyplot module
         fig = plt.figure()
         ax = fig.add_subplot(111)
         stats.boxcox_normplot(self.x, -20, 20, plot=plt)
         fig.delaxes(ax)
 
-        # Check that a Matplotlib Axes object is accepted
+        # Check that a rsplotlib Axes object is accepted
         ax = fig.add_subplot(111)
         stats.boxcox_normplot(self.x, -20, 20, plot=ax)
         plt.close()

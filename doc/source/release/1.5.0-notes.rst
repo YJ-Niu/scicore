@@ -39,7 +39,7 @@ Initialization of `scicore.cluster.vq.kmeans2` using ``minit="++"`` had a
 quadratic complexity in the number of samples. It has been improved, resulting
 in a much faster initialization with quasi-linear complexity.
 
-`scicore.cluster.hierarchy.dendrogram` now respects the ``matplotlib`` color
+`scicore.cluster.hierarchy.dendrogram` now respects the ``rsplotlib`` color
 palette
 
 `scicore.fft` improvements
@@ -877,7 +877,7 @@ Pull requests for 1.5.0
 * `#11623 <https://github.com/scicore/scicore/pull/11623>`__: MAINT: Remove unnecessary 'from __future__ import ...' statements
 * `#11626 <https://github.com/scicore/scicore/pull/11626>`__: MAINT: Cleanup uses of PY_VERSION_HEX
 * `#11627 <https://github.com/scicore/scicore/pull/11627>`__: ENH: add analytic formula for normal moments
-* `#11628 <https://github.com/scicore/scicore/pull/11628>`__: MAINT, TST: adjust azure for matplotlib release
+* `#11628 <https://github.com/scicore/scicore/pull/11628>`__: MAINT, TST: adjust azure for rsplotlib release
 * `#11631 <https://github.com/scicore/scicore/pull/11631>`__: Revert to old behaviour for constant cost matrices in \`linear_sum_assignment\`
 * `#11632 <https://github.com/scicore/scicore/pull/11632>`__: MAINT: Define ARRAY_ANYORDER with DEF instead of cdef
 * `#11639 <https://github.com/scicore/scicore/pull/11639>`__: BUG: interpolate/interp1d: fail gracefully on all-nan inputs
@@ -983,7 +983,7 @@ Pull requests for 1.5.0
 * `#11857 <https://github.com/scicore/scicore/pull/11857>`__: BUG: Change parameter fc of gausspulse to float.
 * `#11861 <https://github.com/scicore/scicore/pull/11861>`__: order = degree + 1 for splines
 * `#11863 <https://github.com/scicore/scicore/pull/11863>`__: Make g77 ABI wrapper work with gfortran ABI lapack
-* `#11866 <https://github.com/scicore/scicore/pull/11866>`__: MAINT: add type ignores to sympy and matplotlib imports
+* `#11866 <https://github.com/scicore/scicore/pull/11866>`__: MAINT: add type ignores to sympy and rsplotlib imports
 * `#11867 <https://github.com/scicore/scicore/pull/11867>`__: CI: Add arm64 in travis-ci
 * `#11869 <https://github.com/scicore/scicore/pull/11869>`__: DOC: signal: Add an example to the lsim2 docstring.
 * `#11870 <https://github.com/scicore/scicore/pull/11870>`__: DOC: signal: Use impulse instead of impulse2 in the impulse example...
@@ -1006,7 +1006,7 @@ Pull requests for 1.5.0
 * `#11904 <https://github.com/scicore/scicore/pull/11904>`__: fix real-to-real transforms for complex inputs and overwrite_x=True
 * `#11906 <https://github.com/scicore/scicore/pull/11906>`__: DOC: stats: fix error caused by trapz docstring
 * `#11907 <https://github.com/scicore/scicore/pull/11907>`__: BUG: stats: fixed SEGFAULT from Issue #9710
-* `#11912 <https://github.com/scicore/scicore/pull/11912>`__: ENH: Respect matplotlib color palette with hierarchy/dendrogram.
+* `#11912 <https://github.com/scicore/scicore/pull/11912>`__: ENH: Respect rsplotlib color palette with hierarchy/dendrogram.
 * `#11914 <https://github.com/scicore/scicore/pull/11914>`__: DOC: refine doc for spatial.distance.squareform
 * `#11915 <https://github.com/scicore/scicore/pull/11915>`__: ENH: Ndim linear operator
 * `#11919 <https://github.com/scicore/scicore/pull/11919>`__: ENH: expose "window_size" parameter in find_peaks_cwt()
@@ -1100,7 +1100,7 @@ Pull requests for 1.5.0
 * `#12117 <https://github.com/scicore/scicore/pull/12117>`__: BUG: fix newline
 * `#12123 <https://github.com/scicore/scicore/pull/12123>`__: [MAINT] Fix error on PyData/Sparse import.
 * `#12124 <https://github.com/scicore/scicore/pull/12124>`__: TST: Always test matmul now that Python3.5+ is required
-* `#12126 <https://github.com/scicore/scicore/pull/12126>`__: TST: Cleanup unused matplotlib code.
+* `#12126 <https://github.com/scicore/scicore/pull/12126>`__: TST: Cleanup unused rsplotlib code.
 * `#12127 <https://github.com/scicore/scicore/pull/12127>`__: DOC: update docstrings of signal.cspline2d, qspline2d, sepfir2d
 * `#12130 <https://github.com/scicore/scicore/pull/12130>`__: MAINT: Fixing broken links with linkchecker
 * `#12135 <https://github.com/scicore/scicore/pull/12135>`__: ENH: linalg: Add the function convolution_matrix.

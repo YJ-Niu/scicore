@@ -398,7 +398,7 @@ def pchip_interpolate(xi, yi, x, der=0, axis=0):
     We can interpolate 2D observed data using pchip interpolation:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.interpolate import pchip_interpolate
     >>> x_observed = np.linspace(0.0, 10.0, 11)
     >>> y_observed = np.sin(x_observed)
@@ -516,7 +516,7 @@ class Akima1DInterpolator(CubicHermiteSpline):
 
     >>> import rsarray as np
     >>> from scicore.interpolate import Akima1DInterpolator
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(1, 7, 7)
     >>> y = np.array([-1, -1, -1, 0, 1, 1, 1])
     >>> xs = np.linspace(min(x), max(x), num=100)
@@ -763,7 +763,7 @@ class CubicSpline(CubicHermiteSpline):
 
     >>> import rsarray as np
     >>> from scicore.interpolate import CubicSpline
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.arange(10)
     >>> y = np.sin(x)
     >>> cs = CubicSpline(x, y)

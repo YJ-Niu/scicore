@@ -16,7 +16,7 @@ References
 from collections import namedtuple
 
 import rsarray as np
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 from scicore.stats import qmc
 
 n_conv = 99

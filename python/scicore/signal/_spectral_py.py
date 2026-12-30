@@ -175,7 +175,7 @@ def lombscargle(
 
     Now make a plot of the input data:
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, (ax_t, ax_p, ax_n, ax_a) = plt.subplots(4, 1, figsize=(5, 6))
     >>> ax_t.plot(x, y, 'b+')
     >>> ax_t.set_xlabel('Time [s]')
@@ -413,7 +413,7 @@ def periodogram(x, fs=1.0, window='boxcar', nfft=None, detrend='constant',
     --------
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
     Generate a test signal, a 2 Vrms sine wave at 1234 Hz, corrupted by
@@ -596,7 +596,7 @@ def welch(x, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None, nfft=N
     --------
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
     Generate a test signal, a 2 Vrms sine wave at 1234 Hz, corrupted by
@@ -808,7 +808,7 @@ def csd(x, y, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None, nfft=
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
     ...
     ... # Generate two test signals with some common features:
@@ -1067,7 +1067,7 @@ def spectrogram(x, fs=1.0, window=('tukey_periodic', .25), nperseg=None, noverla
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
     Generate a test signal, a 2 Vrms sine wave whose frequency is slowly
@@ -1549,7 +1549,7 @@ def stft(x, fs=1.0, window='hann_periodic', nperseg=256, noverlap=None, nfft=Non
     --------
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
     Generate a test signal, a 2 Vrms sine wave whose frequency is slowly
@@ -1729,7 +1729,7 @@ def istft(Zxx, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None, nfft
     --------
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
     Generate a test signal, a 2 Vrms sine wave at 50Hz corrupted by
@@ -1990,7 +1990,7 @@ def coherence(x, y, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None,
     --------
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
     Generate two test signals with some common features.
@@ -2120,7 +2120,7 @@ def _spectral_helper(x, y, fs=1.0, window='hann', nperseg=None, noverlap=None,
 
     Notes
     -----
-    Adapted from matplotlib.mlab
+    Adapted from rsplotlib.mlab
 
     .. versionadded:: 0.16.0
     """
@@ -2355,7 +2355,7 @@ def _fft_helper(x, win, detrend_func, nperseg, noverlap, nfft, sides):
 
     Notes
     -----
-    Adapted from matplotlib.mlab
+    Adapted from rsplotlib.mlab
 
     .. versionadded:: 0.16.0
     """

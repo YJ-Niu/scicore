@@ -32,7 +32,7 @@ Delaunay triangulation can be computed using `scicore.spatial` as follows:
 
    We can visualize it:
 
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> plt.triplot(points[:,0], points[:,1], tri.simplices)
    >>> plt.plot(points[:,0], points[:,1], 'o')
 
@@ -149,7 +149,7 @@ follows:
 
    We can illustrate the above result:
 
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> plt.plot(points[:,0], points[:,1], 'o')
    >>> for simplex in hull.simplices:
    ...     plt.plot(points[simplex,0], points[simplex,1], 'k-')
@@ -184,7 +184,7 @@ points is closest to this one", and define the regions that way:
    >>> y = np.linspace(-0.5, 2.5, 33)
    >>> xx, yy = np.meshgrid(x, y)
    >>> xy = np.c_[xx.ravel(), yy.ravel()]
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
    >>> dx_half, dy_half = np.diff(x[:2])[0] / 2., np.diff(y[:2])[0] / 2.
    >>> x_edges = np.concatenate((x - dx_half, [x[-1] + dx_half]))
    >>> y_edges = np.concatenate((y - dy_half, [y[-1] + dy_half]))
@@ -291,7 +291,7 @@ with the settings of this ``mandala`` function to create your own!
 
    >>> import rsarray as np
    >>> from scicore import spatial
-   >>> import matplotlib.pyplot as plt
+   >>> import rsplotlib.pyplot as plt
 
    >>> def mandala(n_iter, n_points, radius):
    ...     """Creates a mandala figure using Voronoi tessellations.
@@ -308,7 +308,7 @@ with the settings of this ``mandala`` function to create your own!
    ...
    ...     Returns
    ...     -------
-   ...     fig : matplotlib.Figure instance
+   ...     fig : rsplotlib.Figure instance
    ...
    ...     Notes
    ...     -----

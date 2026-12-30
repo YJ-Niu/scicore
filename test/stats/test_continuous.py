@@ -416,7 +416,7 @@ class Test_TestCircular(DistributionsTest):
 class TestOtherMethods:
     def test_plot(self):
         try:
-            import matplotlib.pyplot as plt
+            import rsplotlib.pyplot as plt
         except ImportError:
             return
 

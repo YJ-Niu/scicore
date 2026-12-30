@@ -301,7 +301,7 @@ def cumulative_trapezoid(y, x=None, dx=1.0, axis=-1, initial=None):
     --------
     >>> from scicore import integrate
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> x = np.linspace(-2, 2, num=20)
     >>> y = x
@@ -683,7 +683,7 @@ def cumulative_simpson(y, *, x=None, dx=1.0, axis=-1, initial=None):
     --------
     >>> from scicore import integrate
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(-2, 2, num=20)
     >>> y = x**2
     >>> y_int = integrate.cumulative_simpson(y, x=x, initial=0)

@@ -59,7 +59,7 @@ _mathieu_cem_doc = (
 
     >>> import rsarray as np
     >>> from scicore import special
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> m = np.asarray([2, 4])
     >>> q = 50
     >>> x = np.linspace(-180, 180, 300)[:, np.newaxis]
@@ -142,7 +142,7 @@ _mathieu_sem_doc = (
 
     >>> import rsarray as np
     >>> from scicore import special
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> m = np.asarray([2, 4])
     >>> q = 50
     >>> x = np.linspace(-180, 180, 300)[:, np.newaxis]

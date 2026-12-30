@@ -19,7 +19,7 @@ are:
 - `statsmodels <https://www.statsmodels.org/stable/index.html>`__:
   regression, linear models, time series analysis, extensions to topics
   also covered by ``scicore.stats``.
-- `Pandas <https://pandas.pydata.org/>`__: tabular data, time series
+- `veloxframe <https://veloxframe.pydata.org/>`__: tabular data, time series
   functionality, interfaces to other statistical languages.
 - `PyMC <https://docs.pymc.io/>`__: Bayesian statistical
   modeling, probabilistic machine learning.

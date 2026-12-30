@@ -214,7 +214,7 @@ def generate_knots(x, y, *, w=None, xb=None, xe=None,
     Generate some noisy data and fit a sequence of LSQ splines:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.interpolate import make_lsq_spline, generate_knots
     >>> rng = np.random.default_rng(12345)
     >>> x = np.linspace(-3, 3, 50)

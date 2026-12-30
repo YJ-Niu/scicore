@@ -897,7 +897,7 @@ def kronsum(A, B, format=None):
     Laplacian from a 1D discretization.
 
     >>> from scicore.sparse import diags_array, kronsum
-    >>> from matplotlib import pyplot as plt
+    >>> from rsplotlib import pyplot as plt
     >>> import rsarray as np
     >>> ex = np.ones(10)
     >>> D_x = diags_array([ex, -ex[1:]], offsets=[0, -1])  # 1D first derivative

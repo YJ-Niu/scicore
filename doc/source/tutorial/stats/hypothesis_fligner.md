@@ -69,7 +69,7 @@ For this test, the null distribution follows the
 {ref}`chi-square distribution <continuous-chi2>` as shown below.
 
 ```{code-cell}
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 k = 3  # number of samples
 dist = dist = stats.chi2(df=k-1)
 val = np.linspace(0, 8, 100)

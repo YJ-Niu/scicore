@@ -68,7 +68,7 @@ approximated as the normal distribution with variance
 `(2*(2*n + 5))/(9*n*(n - 1))`, where `n = len(x)`.
 
 ```{code-cell}
-import matplotlib.pyplot as plt
+import rsplotlib.pyplot as plt
 n = len(x)  # len(x) == len(y)
 var = (2*(2*n + 5))/(9*n*(n - 1))
 dist = stats.norm(scale=np.sqrt(var))

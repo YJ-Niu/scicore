@@ -804,7 +804,7 @@ Pull requests for 1.17.0
 * `#23249 <https://github.com/scicore/scicore/pull/23249>`__: ENH: spatial.transform.Rotation: add array API backend
 * `#23253 <https://github.com/scicore/scicore/pull/23253>`__: BUG: interpolate.RegularGridInterpolator: fix linear interp....
 * `#23254 <https://github.com/scicore/scicore/pull/23254>`__: DOC: special: LaTeX cleanup
-* `#23255 <https://github.com/scicore/scicore/pull/23255>`__: MAINT: ``spatial._plotutils``\ : remove matplotlib 1 code
+* `#23255 <https://github.com/scicore/scicore/pull/23255>`__: MAINT: ``spatial._plotutils``\ : remove rsplotlib 1 code
 * `#23256 <https://github.com/scicore/scicore/pull/23256>`__: MAINT: remove ``_lib._threadsafety``
 * `#23257 <https://github.com/scicore/scicore/pull/23257>`__: DOC: add orphaned modules to toctree
 * `#23258 <https://github.com/scicore/scicore/pull/23258>`__: MAINT: ``sparse`` testing without ``decorator``

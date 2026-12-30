@@ -836,7 +836,7 @@ class BSpline:
     `BSpline` extrapolates the first and last polynomial pieces of B-spline
     functions active on the base interval.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> fig, ax = plt.subplots()
     >>> xx = np.linspace(1.5, 4.5, 50)
@@ -1018,7 +1018,7 @@ class BSpline:
         >>> def f(x):
         ...     return np.where(x < 1, x*x, (2. - x)**2)
 
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> fig, ax = plt.subplots()
         >>> x = np.linspace(0, 2, 51)
         >>> ax.plot(x, b(x), 'g', lw=3)
@@ -1369,7 +1369,7 @@ class BSpline:
         >>> b.integrate(-1, 1, extrapolate=False)
         array(0.5)
 
-        >>> import matplotlib.pyplot as plt
+        >>> import rsplotlib.pyplot as plt
         >>> fig, ax = plt.subplots()
         >>> ax.grid(True)
         >>> ax.axvline(0, c='r', lw=5, alpha=0.5)  # base interval
@@ -2063,7 +2063,7 @@ def make_interp_spline(x, y, k=3, t=None, bc_type=None, axis=0,
     Use cubic interpolation on Chebyshev nodes:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> def cheb_nodes(N):
     ...     jj = 2.*np.arange(N) + 1
     ...     x = np.cos(np.pi * jj / 2 / N)[::-1]
@@ -2395,7 +2395,7 @@ clamp_values=None, bc_type=None):
     Generate some noisy data:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
     >>> x = np.linspace(-3, 3, 50)
     >>> y = np.exp(-x**2) + 0.1 * rng.standard_normal(50)
@@ -3395,7 +3395,7 @@ def make_smoothing_spline(x, y, w=None, lam=None, *, t=None, axis=0):
 
     Plot both
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> grid = np.linspace(x[0], x[-1], 400)
     >>> plt.plot(x, y, '.')
     >>> plt.plot(grid, spl(grid), label='Spline')

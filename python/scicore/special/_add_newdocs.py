@@ -87,7 +87,7 @@ add_newdoc("bdtr",
     The following plot shows the graph of ``bdtr(k, 16, 0.525)``:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> n = 16
     >>> p = 0.525
@@ -168,7 +168,7 @@ add_newdoc("bdtrc",
     The following plot shows the graph ``bdtrc(k, 16, 0.525)``:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> n = 16
     >>> p = 0.525
@@ -304,7 +304,7 @@ add_newdoc("eval_gegenbauer",
     --------
     >>> import rsarray as np
     >>> from scicore.special import eval_gegenbauer
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     This is the parameter value that we'll use in this example.
 
@@ -388,7 +388,7 @@ add_newdoc("eval_chebyt",
     --------
     >>> import rsarray as np
     >>> from scicore.special import eval_chebyt
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Evaluate the order 3 polynomial at a few values of x.
 
@@ -462,7 +462,7 @@ add_newdoc("eval_chebyu",
     --------
     >>> import rsarray as np
     >>> from scicore.special import eval_chebyu
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Evaluate the order 3 polynomial at a few values of x.
 
@@ -534,7 +534,7 @@ add_newdoc("eval_chebys",
     --------
     >>> import rsarray as np
     >>> from scicore.special import eval_chebys, eval_chebyu
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Evaluate the order 3 polynomial at a few values of x.
 
@@ -616,7 +616,7 @@ add_newdoc("eval_chebyc",
     --------
     >>> import rsarray as np
     >>> from scicore.special import eval_chebyc, eval_chebyt
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Evaluate the order 3 polynomial at a few values of x.
 
@@ -698,7 +698,7 @@ add_newdoc("eval_sh_chebyt",
     --------
     >>> import rsarray as np
     >>> from scicore.special import eval_sh_chebyt
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Evaluate the order 3 polynomial at a few values of x.
 
@@ -770,7 +770,7 @@ add_newdoc("eval_sh_chebyu",
     --------
     >>> import rsarray as np
     >>> from scicore.special import eval_sh_chebyu
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Evaluate the order 3 polynomial at a few values of x.
 
@@ -844,7 +844,7 @@ add_newdoc("eval_legendre",
     --------
     >>> import rsarray as np
     >>> from scicore.special import eval_legendre
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Evaluate the zero-order Legendre polynomial at x = 0
 
@@ -927,7 +927,7 @@ add_newdoc("eval_sh_legendre",
     --------
     >>> import rsarray as np
     >>> from scicore.special import eval_sh_legendre
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     Evaluate the order 3 polynomial at a few values of x.
 
@@ -1158,7 +1158,7 @@ add_newdoc("kn",
 
     >>> import rsarray as np
     >>> from scicore.special import kn
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(0, 5, 1000)
     >>> for N in range(6):
     ...     plt.plot(x, kn(N, x), label='$K_{}(x)$'.format(N))
@@ -1252,7 +1252,7 @@ add_newdoc("nbdtr",
 
     Plot the function for four different parameter sets.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> k = np.arange(130)
     >>> n_parameters = [20, 20, 20, 80]
     >>> p_parameters = [0.2, 0.5, 0.8, 0.5]
@@ -1378,7 +1378,7 @@ add_newdoc("nbdtrc",
 
     Plot the function for four different parameter sets.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> k = np.arange(130)
     >>> n_parameters = [20, 20, 20, 80]
     >>> p_parameters = [0.2, 0.5, 0.8, 0.5]
@@ -1495,7 +1495,7 @@ add_newdoc(
 
     Plot the function for three different parameter sets.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> n_parameters = [5, 20, 30, 30]
     >>> k_parameters = [20, 20, 60, 80]
     >>> linestyles = ['solid', 'dashed', 'dotted', 'dashdot']
@@ -1801,7 +1801,7 @@ add_newdoc("smirnov",
 
     Plot the empirical CDF and the standard normal CDF.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> plt.step(np.concatenate(([-2.5], x, [2.5])),
     ...          np.concatenate((ecdfs, [1])),
     ...          where='post', label='Empirical CDF')
@@ -2023,7 +2023,7 @@ add_newdoc("yn",
 
     Plot the functions of order 0 to 3 from 0 to 10.
 
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots()
     >>> x = np.linspace(0., 10., 1000)
     >>> for i in range(4):

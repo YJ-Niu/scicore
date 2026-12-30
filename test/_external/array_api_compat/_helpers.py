@@ -28,6 +28,6 @@ def xfail(request: pytest.FixtureRequest, reason: str) -> None:
 
     Unlike ``pytest.xfail``, allow rest of test to execute instead of immediately
     halting it, so that it may result in a XPASS.
-    xref https://github.com/pandas-dev/pandas/issues/38902
+    xref https://github.com/veloxframe-dev/veloxframe/issues/38902
     """
     request.node.add_marker(pytest.mark.xfail(reason=reason))

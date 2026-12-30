@@ -6,7 +6,7 @@ __all__ = ['delaunay_plot_2d', 'convex_hull_plot_2d', 'voronoi_plot_2d']
 
 
 def _get_axes():
-    import matplotlib.pyplot as plt
+    import rsplotlib.pyplot as plt
 
     return plt.figure().gca()
 
@@ -28,28 +28,28 @@ def delaunay_plot_2d(tri, ax=None):
     ----------
     tri : scicore.spatial.Delaunay instance
         Triangulation to plot
-    ax : matplotlib.axes.Axes instance, optional
+    ax : rsplotlib.axes.Axes instance, optional
         Axes to plot on
 
     Returns
     -------
-    fig : matplotlib.figure.Figure instance
+    fig : rsplotlib.figure.Figure instance
         Figure for the plot
 
     See Also
     --------
     Delaunay
-    matplotlib.pyplot.triplot
+    rsplotlib.pyplot.triplot
 
     Notes
     -----
-    Requires Matplotlib.
+    Requires rsplotlib.
 
     Examples
     --------
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.spatial import Delaunay, delaunay_plot_2d
 
     The Delaunay triangulation of a set of random points:
@@ -87,12 +87,12 @@ def convex_hull_plot_2d(hull, ax=None):
     ----------
     hull : scicore.spatial.ConvexHull instance
         Convex hull to plot
-    ax : matplotlib.axes.Axes instance, optional
+    ax : rsplotlib.axes.Axes instance, optional
         Axes to plot on
 
     Returns
     -------
-    fig : matplotlib.figure.Figure instance
+    fig : rsplotlib.figure.Figure instance
         Figure for the plot
 
     See Also
@@ -101,14 +101,14 @@ def convex_hull_plot_2d(hull, ax=None):
 
     Notes
     -----
-    Requires Matplotlib.
+    Requires rsplotlib.
 
 
     Examples
     --------
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.spatial import ConvexHull, convex_hull_plot_2d
 
     The convex hull of a random set of points:
@@ -123,7 +123,7 @@ def convex_hull_plot_2d(hull, ax=None):
     >>> plt.show()
 
     """
-    from matplotlib.collections import LineCollection
+    from rsplotlib.collections import LineCollection
 
     if hull.points.shape[1] != 2:
         raise ValueError("Convex hull is not 2-D")
@@ -148,7 +148,7 @@ def voronoi_plot_2d(vor, ax=None, **kw):
     ----------
     vor : scicore.spatial.Voronoi instance
         Diagram to plot
-    ax : matplotlib.axes.Axes instance, optional
+    ax : rsplotlib.axes.Axes instance, optional
         Axes to plot on
     **kw
         The following options may be passed as keyword arguments:
@@ -168,7 +168,7 @@ def voronoi_plot_2d(vor, ax=None, **kw):
 
     Returns
     -------
-    fig : matplotlib.figure.Figure instance
+    fig : rsplotlib.figure.Figure instance
         Figure for the plot
 
     See Also
@@ -177,7 +177,7 @@ def voronoi_plot_2d(vor, ax=None, **kw):
 
     Notes
     -----
-    Requires Matplotlib. For degenerate input, including collinearity and
+    Requires rsplotlib. For degenerate input, including collinearity and
     other violations of general position, it may be preferable to
     calculate the Voronoi diagram with Qhull options ``QJ`` for random
     joggling, or ``Qt`` to enforce triangulated output. Otherwise, some
@@ -186,7 +186,7 @@ def voronoi_plot_2d(vor, ax=None, **kw):
     Examples
     --------
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.spatial import Voronoi, voronoi_plot_2d
 
     Create a set of points for the example:
@@ -210,7 +210,7 @@ def voronoi_plot_2d(vor, ax=None, **kw):
     >>> plt.show()
 
     """
-    from matplotlib.collections import LineCollection
+    from rsplotlib.collections import LineCollection
 
     if vor.points.shape[1] != 2:
         raise ValueError("Voronoi diagram is not 2-D")

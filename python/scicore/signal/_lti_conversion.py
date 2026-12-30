@@ -456,7 +456,7 @@ def cont2discrete(system, dt, method="zoh", alpha=None):
     We can transform a continuous state-space system to a discrete one:
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.signal import cont2discrete, lti, dlti, dstep
 
     Define a continuous state-space system.

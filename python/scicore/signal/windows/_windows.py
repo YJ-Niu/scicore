@@ -121,7 +121,7 @@ def general_cosine(M, a, sym=True):
     >>> import rsarray as np
     >>> from scicore.signal.windows import general_cosine
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = general_cosine(1000, HFT90D, sym=False)
     >>> plt.plot(window)
@@ -216,7 +216,7 @@ def boxcar(M, sym=True, *, xp=None, device=None):
     being a 10-term Fourier series approximation of the rect function.
 
     >>> import rsarray as np
-    >>> from matplotlib import pyplot as plt
+    >>> from rsplotlib import pyplot as plt
     >>> from scicore.fft import fft, fftfreq, fftshift
     >>> from scicore.signal.windows import boxcar
     ...
@@ -257,7 +257,7 @@ def boxcar(M, sym=True, *, xp=None, device=None):
     The dashed green line represents the approximate sidelobe height.
 
     >>> import rsarray as np
-    >>> from matplotlib import pyplot as plt
+    >>> from rsplotlib import pyplot as plt
     ...
     >>> f = np.arange(0, 10, 0.01)
     >>> W_abs = abs(np.sinc(f))
@@ -323,7 +323,7 @@ def triang(M, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.triang(51)
     >>> plt.plot(window)
@@ -393,7 +393,7 @@ def parzen(M, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.parzen(51)
     >>> plt.plot(window)
@@ -455,7 +455,7 @@ def bohman(M, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.bohman(51)
     >>> plt.plot(window)
@@ -552,7 +552,7 @@ def blackman(M, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.blackman(51)
     >>> plt.plot(window)
@@ -619,7 +619,7 @@ def nuttall(M, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.nuttall(51)
     >>> plt.plot(window)
@@ -674,7 +674,7 @@ def blackmanharris(M, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.blackmanharris(51)
     >>> plt.plot(window)
@@ -743,7 +743,7 @@ def flattop(M, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.flattop(51)
     >>> plt.plot(window)
@@ -841,7 +841,7 @@ def bartlett(M, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.bartlett(51)
     >>> plt.plot(window)
@@ -979,7 +979,7 @@ def hann(M, sym=True, *, xp=None, device=None):
     window to its continuous-time counterpart.
 
     >>> import rsarray as np
-    >>> from matplotlib import pyplot as plt
+    >>> from rsplotlib import pyplot as plt
     >>> from scicore.fft import fft, fftfreq
     >>> from scicore.signal.windows import hann
     ...
@@ -1080,7 +1080,7 @@ def tukey(M, alpha=0.5, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.tukey(51)
     >>> plt.plot(window)
@@ -1155,7 +1155,7 @@ def barthann(M, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.barthann(51)
     >>> plt.plot(window)
@@ -1252,7 +1252,7 @@ def general_hamming(M, alpha, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore.signal.windows import general_hamming
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> fig1, spatial_plot = plt.subplots()
     >>> spatial_plot.set_title("Generalized Hamming Windows")
@@ -1339,7 +1339,7 @@ def hamming(M, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.hamming(51)
     >>> plt.plot(window)
@@ -1451,7 +1451,7 @@ def kaiser(M, beta, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.kaiser(51, beta=14)
     >>> plt.plot(window)
@@ -1536,7 +1536,7 @@ def kaiser_bessel_derived(M, beta, *, sym=True, xp=None, device=None):
 
     >>> import rsarray as np
     >>> from scicore import signal
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots()
     >>> N = 50
     >>> for alpha in [0.64, 2.55, 7.64, 31.83]:
@@ -1611,7 +1611,7 @@ def gaussian(M, std, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.gaussian(51, std=7)
     >>> plt.plot(window)
@@ -1686,7 +1686,7 @@ def general_gaussian(M, p, sig, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.general_gaussian(51, p=1.5, sig=7)
     >>> plt.plot(window)
@@ -1788,7 +1788,7 @@ def chebwin(M, at, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.chebwin(51, at=100)
     >>> plt.plot(window)
@@ -1891,7 +1891,7 @@ def cosine(M, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.cosine(51)
     >>> plt.plot(window)
@@ -1969,7 +1969,7 @@ def exponential(M, center=None, tau=1., sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> M = 51
     >>> tau = 3.0
@@ -2078,7 +2078,7 @@ def taylor(M, nbar=4, sll=30, norm=True, sym=True, *, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore import signal
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.taylor(51, nbar=20, sll=100, norm=False)
     >>> plt.plot(window)
@@ -2218,7 +2218,7 @@ def dpss(M, NW, Kmax=None, sym=True, norm=None, return_ratios=False,
     `here <https://ccrma.stanford.edu/~jos/sasp/Kaiser_DPSS_Windows_Compared.html>`_):
 
     >>> import rsarray as np
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> from scicore.signal import windows, freqz
     >>> M = 51
     >>> fig, axes = plt.subplots(3, 2, figsize=(5, 7))
@@ -2463,7 +2463,7 @@ def lanczos(M, *, sym=True, xp=None, device=None):
     >>> import rsarray as np
     >>> from scicore.signal.windows import lanczos
     >>> from scicore.fft import fft, fftshift
-    >>> import matplotlib.pyplot as plt
+    >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1)
     >>> window = lanczos(51)
     >>> ax.plot(window)

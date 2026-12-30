@@ -156,7 +156,7 @@ Wheelhouse_, see at the wheel_ and Wheelhouse_ docs.
 .. _Python: https://www.python.org
 .. _nose: https://nose.readthedocs.io
 .. _asv: https://asv.readthedocs.org
-.. _matplotlib: https://matplotlib.org
+.. _rsplotlib: https://rsplotlib.org
 .. _Pillow: https://pillow.readthedocs.org
 .. _scikits.umfpack: https://pypi.org/project/scikit-umfpack
 .. _mpmath: http://mpmath.org

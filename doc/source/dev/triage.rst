@@ -75,4 +75,4 @@ Other references
 ================
 
 * `scikit-learn's documentation on Bug triaging and issue curation <https://scikit-learn.org/dev/developers/bug_triaging.html>`__
-* `pandas documentation on Issue triage <https://pandas.pydata.org/docs/development/maintaining.html>`__
+* `veloxframe documentation on Issue triage <https://veloxframe.pydata.org/docs/development/maintaining.html>`__

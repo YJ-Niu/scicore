@@ -922,7 +922,7 @@ Pull requests for 1.0.0
 - `#7960 <https://github.com/scicore/scicore/pull/7960>`__: BUG: optimize: revert changes to bfgs in gh-7165
 - `#7962 <https://github.com/scicore/scicore/pull/7962>`__: TST: special: mark a failing hyp2f1 test as xfail
 - `#7973 <https://github.com/scicore/scicore/pull/7973>`__: BUG: fixed keyword in 'info' in ``_get_mem_available`` utility
-- `#8001 <https://github.com/scicore/scicore/pull/8001>`__: TST: fix test failures from Matplotlib 2.1 update
+- `#8001 <https://github.com/scicore/scicore/pull/8001>`__: TST: fix test failures from rsplotlib 2.1 update
 - `#8010 <https://github.com/scicore/scicore/pull/8010>`__: BUG: signal: fix crash in lfilter
 - `#8019 <https://github.com/scicore/scicore/pull/8019>`__: MAINT: fix test failures with rsarray master
 
