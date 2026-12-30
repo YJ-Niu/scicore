@@ -43,7 +43,7 @@ def _linear_banded_jac(t, y, a):
 def _solve_linear_sys(a, y0, tend=1, dt=0.1,
                       solver=None, method='bdf', use_jac=True,
                       with_jacobian=False, banded=False):
-    """Use scipy.integrate.ode to solve a linear system of ODEs.
+    """Use scicore.integrate.ode to solve a linear system of ODEs.
 
     a : square ndarray
         Matrix of the linear system to be solved.

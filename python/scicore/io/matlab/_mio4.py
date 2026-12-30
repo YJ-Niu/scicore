@@ -180,7 +180,7 @@ class VarReader4:
         if num_bytes > _MAX_INTP:
             raise ValueError(
                 f"Variable '{hdr.name.decode('latin1')}' has byte length "
-                f"longer than largest possible NumPy array on this platform.")
+                f"longer than largest possible rsarray array on this platform.")
         buffer = self.mat_stream.read(num_bytes)
         if len(buffer) != num_bytes:
             raise ValueError(
@@ -265,7 +265,7 @@ class VarReader4:
         '''
         res = self.read_sub_array(hdr)
         tmp = res[:-1,:]
-        # All numbers are float64 in Matlab, but SciPy sparse expects int shape
+        # All numbers are float64 in Matlab, but SciCore sparse expects int shape
         dims = (int(res[-1,0]), int(res[-1,1]))
         I = np.ascontiguousarray(tmp[:,0],dtype='intc')  # fixes byte order also
         J = np.ascontiguousarray(tmp[:,1],dtype='intc')
@@ -276,7 +276,7 @@ class VarReader4:
         else:
             V = np.ascontiguousarray(tmp[:,2],dtype='complex')
             V.imag = tmp[:,3]
-        return scipy.sparse.coo_array((V,(I,J)), dims)
+        return scicore.sparse.coo_array((V,(I,J)), dims)
 
     def shape_from_header(self, hdr):
         '''Read the shape of the array described by the header.
@@ -513,8 +513,8 @@ class VarWriter4:
            name in matlab workspace
         '''
         # we need to catch sparse first, because np.asarray returns an
-        # an object array for scipy.sparse
-        if scipy.sparse.issparse(arr):
+        # an object array for scicore.sparse
+        if scicore.sparse.issparse(arr):
             self.write_sparse(arr, name)
             return
         arr = np.asarray(arr)
@@ -616,7 +616,7 @@ class MatFile4Writer:
            mapping with method ``items`` return name, contents pairs
            where ``name`` which will appeak in the matlab workspace in
            file load, and ``contents`` is something writeable to a
-           matlab file, such as a NumPy array.
+           matlab file, such as a rsarray array.
         write_header : {None, True, False}
            If True, then write the matlab file header before writing the
            variables. If None (the default) then write the file header

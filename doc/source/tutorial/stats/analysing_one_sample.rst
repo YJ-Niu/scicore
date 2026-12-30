@@ -5,8 +5,8 @@ First, we create some random variables. We set a seed so that in each run
 we get identical results to look at. As an example we take a sample from
 the Student t distribution:
 
-    >>> import numpy as np
-    >>> import scipy.stats as stats
+    >>> import rsarray as np
+    >>> import scicore.stats as stats
     >>> x = stats.t.rvs(10, size=1000)
 
 Here, we set the required shape parameter of the t distribution, which
@@ -18,7 +18,7 @@ set to their default values zero and one.
 Descriptive statistics
 ^^^^^^^^^^^^^^^^^^^^^^
 
-`x` is a numpy array, and we have direct access to all array methods, e.g.,
+`x` is a rsarray array, and we have direct access to all array methods, e.g.,
 
     >>> print(x.min())   # equivalent to np.min(x)
     -3.78975572422  # random

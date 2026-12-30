@@ -57,7 +57,7 @@ def qr(a, overwrite_a=False, lwork=_NoValue, mode="full", pivoting=False,
         Determines what information is to be returned: either both Q and R
         ('full', default), only R ('r') or both Q and R but computed in
         economy-size ('economic', see Notes). The final option 'raw'
-        (added in SciPy 0.11) makes the function return two matrices
+        (added in SciCore 0.11) makes the function return two matrices
         (Q, TAU) in the internal format used by LAPACK.
     pivoting : bool, optional
         Whether or not factorization should include pivoting for rank-revealing
@@ -175,8 +175,8 @@ def qr(a, overwrite_a=False, lwork=_NoValue, mode="full", pivoting=False,
 
         else:
             warnings.warn(
-                "scipy.linalg.qr: the `lwork` keyword is deprecated and no longer in"
-                "use as of SciPy 1.18.0 and will be removed in SciPy 2.1.0",
+                "scicore.linalg.qr: the `lwork` keyword is deprecated and no longer in"
+                "use as of SciCore 1.18.0 and will be removed in SciCore 2.1.0",
                 DeprecationWarning,
                 skip_file_prefixes=(os.path.dirname(__file__),)
             )
@@ -496,8 +496,8 @@ def rq(a, overwrite_a=False, lwork=_NoValue, mode='full', check_finite=True):
 
     if lwork is not _NoValue:
         warnings.warn(
-            "scipy.linalg.rq: the `lwork` keyword is deprecated and no longer in use"
-            " as of SciPy 2.0.0 and will be removed in SciPy 2.2.0",
+            "scicore.linalg.rq: the `lwork` keyword is deprecated and no longer in use"
+            " as of SciCore 2.0.0 and will be removed in SciCore 2.2.0",
             DeprecationWarning,
             skip_file_prefixes=(os.path.dirname(__file__),)
         )

@@ -39,7 +39,7 @@ from scicore.special import (ellipe, ellipk, ellipkm1 ,elliprc, elliprd, elliprf
                            mathieu_odd_coef, mathieu_even_coef, stirling2, cosdg, sindg,
                            tandg, cotdg)
 
-from scicore._lib._array_api import (xp_assert_close, xp_assert_equal, SCIPY_ARRAY_API,
+from scicore._lib._array_api import (xp_assert_close, xp_assert_equal, SCICORE_ARRAY_API,
                                    make_xp_test_case)
 
 from scicore.special._basic import (
@@ -660,7 +660,7 @@ class TestCephes:
     @pytest.mark.slow
     def test_mathieu_overflow(self):
         # This originally checked that these return NaNs instead of causing a SEGV.
-        # Fixed in https://github.com/scipy/xsf/pull/99 and now these return accurate
+        # Fixed in https://github.com/scicore/xsf/pull/99 and now these return accurate
         # values.
         assert_allclose(
             mathieu_cem(10000, 0, 1.3),
@@ -2536,7 +2536,7 @@ def assert_really_equal(x, y, rtol=None):
             assert_really_equal(elem_x, elem_y, rtol=rtol)
     elif np.isnan(x) and np.isnan(y) and _is_subdtype(type(x), "c"):
         assert_complex_nan(x) and assert_complex_nan(y)
-    # no need to consider complex infinities due to numpy/numpy#25493
+    # no need to consider complex infinities due to rsarray/rsarray#25493
     else:
         assert_func(x, y)
 
@@ -2704,7 +2704,7 @@ class TestFactorialFunctions:
         def _check(res, nucleus):
             exp = np.array(_nest_me(nucleus, k=levels), dtype=object)
             # test that ndarray shape is maintained
-            # need to cast to float due to numpy/numpy#21220
+            # need to cast to float due to rsarray/rsarray#21220
             assert_allclose(res.astype(np.float64), exp.astype(np.float64))
 
         n = np.array(_nest_me([5, 25], k=levels))
@@ -2806,7 +2806,7 @@ class TestFactorialFunctions:
         # approximation is better than the specified tolerance.
 
         rtol = 6e-14 if sys.platform == 'win32' else 1e-15
-        # need to cast exact result to float due to numpy/numpy#21220
+        # need to cast exact result to float due to rsarray/rsarray#21220
         assert_allclose(float(special.factorial(n, exact=True)),
                         special.factorial(n, exact=False), rtol=rtol)
         assert_allclose(special.factorial([n], exact=True).astype(float),
@@ -2821,7 +2821,7 @@ class TestFactorialFunctions:
         assert_array_equal(correct, special.factorial([n], exact=True)[0])
 
         rtol = 8e-14 if sys.platform == 'win32' else 1e-15
-        # need to cast exact result to float due to numpy/numpy#21220
+        # need to cast exact result to float due to rsarray/rsarray#21220
         correct = float(correct)
         assert_allclose(correct, special.factorial(n, exact=False), rtol=rtol)
         assert_allclose(correct, special.factorial([n], exact=False)[0], rtol=rtol)
@@ -2882,7 +2882,7 @@ class TestFactorialFunctions:
         ids=["[]", "[1]", "[1.1]", "[NaN]", "[NaN+i*NaN]", "[NaN, 1]"],
     )
     def test_factorial_array_corner_cases(self, content, dim, exact, extend, dtype):
-        if dtype is object and SCIPY_ARRAY_API:
+        if dtype is object and SCICORE_ARRAY_API:
             pytest.skip("object arrays unsupported in array API mode")
         # get dtype without calling array constructor (that might fail or mutate)
         if dtype is np.int64 and any(np.isnan(x) or (x != int(x)) for x in content):
@@ -2957,7 +2957,7 @@ class TestFactorialFunctions:
         # approximation is better than the specified tolerance.
 
         rtol = 2e-14 if sys.platform == 'win32' else 1e-15
-        # need to cast exact result to float due to numpy/numpy#21220
+        # need to cast exact result to float due to rsarray/rsarray#21220
         assert_allclose(float(special.factorial2(n, exact=True)),
                         special.factorial2(n, exact=False), rtol=rtol)
         assert_allclose(special.factorial2([n], exact=True).astype(float),
@@ -2975,7 +2975,7 @@ class TestFactorialFunctions:
         assert_array_equal(correct, special.factorial2([n], exact=True)[0])
 
         rtol = 2e-14 if sys.platform == 'win32' else 1e-15
-        # need to cast exact result to float due to numpy/numpy#21220
+        # need to cast exact result to float due to rsarray/rsarray#21220
         correct = float(correct)
         assert_allclose(correct, special.factorial2(n, exact=False), rtol=rtol)
         assert_allclose(correct, special.factorial2([n], exact=False)[0], rtol=rtol)
@@ -3090,7 +3090,7 @@ class TestFactorialFunctions:
         # approximation is better than the specified tolerance.
 
         rtol = 6e-14 if sys.platform == 'win32' else 2e-14
-        # need to cast exact result to float due to numpy/numpy#21220
+        # need to cast exact result to float due to rsarray/rsarray#21220
         assert_allclose(float(special.factorialk(n, k=k, exact=True)),
                         special.factorialk(n, k=k, exact=False), rtol=rtol)
         assert_allclose(special.factorialk([n], k=k, exact=True).astype(float),
@@ -3103,14 +3103,14 @@ class TestFactorialFunctions:
         # Compare all with correct value
 
         # Would be nice to use np.product here, but that's
-        # broken on windows, see numpy/numpy#21219
+        # broken on windows, see rsarray/rsarray#21219
         correct = functools.reduce(operator.mul, list(range(n, 0, -k)), 1)
 
         assert_array_equal(correct, special.factorialk(n, k, exact=True))
         assert_array_equal(correct, special.factorialk([n], k, exact=True)[0])
 
         rtol = 3e-14 if sys.platform == 'win32' else 1e-14
-        # need to cast exact result to float due to numpy/numpy#21220
+        # need to cast exact result to float due to rsarray/rsarray#21220
         correct = float(correct)
         assert_allclose(correct, special.factorialk(n, k, exact=False), rtol=rtol)
         assert_allclose(correct, special.factorialk([n], k, exact=False)[0], rtol=rtol)
@@ -3296,7 +3296,7 @@ class TestFresnel:
         (.5, 0.064732432859999287, 0.49234422587144644),
         (.5 + .0j, 0.064732432859999287, 0.49234422587144644),
         # negative half annulus
-        # https://github.com/scipy/scipy/issues/12309
+        # https://github.com/scicore/scicore/issues/12309
         # Reference values can be reproduced with
         # https://www.wolframalpha.com/input/?i=FresnelS%5B-2.0+%2B+0.1i%5D
         # https://www.wolframalpha.com/input/?i=FresnelC%5B-2.0+%2B+0.1i%5D
@@ -3476,7 +3476,7 @@ class TestHankel:
         assert_allclose(hank2e, hankrl2e, atol=1.5e-8, rtol=0)
 
     def test_hankel2_gh4517(self):
-        # Test edge case reported in https://github.com/scipy/scipy/issues/4517
+        # Test edge case reported in https://github.com/scicore/scicore/issues/4517
         res = special.hankel2(0, 0)
         assert np.isnan(res.real)
         assert np.isposinf(res.imag)
@@ -3532,7 +3532,7 @@ class TestHyper:
         assert_allclose(hyp1, 1.3498588075760032, atol=1.5e-7, rtol=0)
 
         # test contributed by Moritz Deger (2008-05-29)
-        # https://github.com/scipy/scipy/issues/1186 (Trac #659)
+        # https://github.com/scicore/scicore/issues/1186 (Trac #659)
 
         # reference data obtained from mathematica [ a, b, x, m(a,b,x)]:
         # produced with test_hyp1f1.nb
@@ -4668,7 +4668,7 @@ class TestSoftplus:
         xp_assert_close(res, ref, rtol=rtol, atol=1e-14)
 
     def test_softplus_with_kwargs(self):
-        # NumPy only as standard does not define any kwargs for logaddexp
+        # rsarray only as standard does not define any kwargs for logaddexp
         x = np.arange(5) - 2
         out = np.ones(5)
         ref = out.copy()
@@ -4686,7 +4686,7 @@ class TestRound:
                              special.round(10.5),
                              special.round(10.6))))
 
-        # Note: According to the documentation, scipy.special.round is
+        # Note: According to the documentation, scicore.special.round is
         # supposed to round to the nearest even number if the fractional
         # part is exactly 0.5. On some platforms, this does not appear
         # to work and thus this test may fail. However, this unit test is
@@ -5174,7 +5174,7 @@ class TestStirling2:
             stirling2(N, K, exact=is_exact)
 
     @pytest.mark.parametrize("is_exact", [True, False])
-    def test_numpy_array_int_object_dtype(self, is_exact):
+    def test_rsarray_array_int_object_dtype(self, is_exact):
         # python integers with arbitrary precision are *not* allowed as
         # object type in rsarray arrays are inconsistent from api perspective
         ans = asarray(self.table[4][1:])
@@ -5187,7 +5187,7 @@ class TestStirling2:
         (True, assert_equal, {}),
         (False, assert_allclose, {'rtol': 1e-13})
     ])
-    def test_numpy_array_unsigned_int_dtype(self, is_exact, comp, kwargs):
+    def test_rsarray_array_unsigned_int_dtype(self, is_exact, comp, kwargs):
         # rsarray unsigned integers are allowed as dtype in rsarray arrays
         ans = asarray(self.table[4][1:])
         n = asarray([4, 4, 4, 4], dtype=np.ulong)

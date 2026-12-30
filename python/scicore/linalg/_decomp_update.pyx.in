@@ -50,9 +50,9 @@ cimport libc.float
 from libc.math cimport sqrt, M_SQRT1_2
 from libc.string cimport memset
 
-cimport numpy as cnp
+cimport rsarray as cnp
 
-from numpy.linalg import LinAlgError
+from rsarray.linalg import LinAlgError
 
 # This is used in place of, e.g., cnp.NPY_ARRAY_C_CONTIGUOUS, to indicate that
 # a C F or non contiguous array is acceptable.
@@ -60,7 +60,7 @@ DEF ARRAY_ANYORDER = 0
 
 cdef int MEMORY_ERROR = libc.limits.INT_MAX
 
-# These are commented out in the numpy support we cimported above.
+# These are commented out in the rsarray support we cimported above.
 # Here I have declared them as taking void* instead of PyArrayDescr
 # and object. In this file, only NULL is passed to these parameters.
 cdef extern from *:
@@ -71,8 +71,8 @@ from . cimport cython_blas as blas_pointers
 from . cimport cython_lapack as lapack_pointers
 from .cython_blas cimport blas_int
 
-import numpy as np
-from scipy._lib._util import _apply_over_batch
+import rsarray as np
+from scicore._lib._util import _apply_over_batch
 
 #------------------------------------------------------------------------------
 # These are a set of fused type wrappers around the BLAS and LAPACK calls used.
@@ -1463,8 +1463,8 @@ def qr_delete(Q, R, k, int p=1, which='row', overwrite_qr=False,
 
     Examples
     --------
-    >>> import numpy as np
-    >>> from scipy import linalg
+    >>> import rsarray as np
+    >>> from scicore import linalg
     >>> a = np.array([[  3.,  -2.,  -2.],
     ...               [  6.,  -9.,  -3.],
     ...               [ -3.,  10.,   1.],
@@ -1691,8 +1691,8 @@ def qr_insert(Q, R, u, k, which='row', rcond=None, overwrite_qru=False, check_fi
 
     Examples
     --------
-    >>> import numpy as np
-    >>> from scipy import linalg
+    >>> import rsarray as np
+    >>> from scicore import linalg
     >>> a = np.array([[  3.,  -2.,  -2.],
     ...               [  6.,  -7.,   4.],
     ...               [  7.,   8.,  -6.]])
@@ -2092,8 +2092,8 @@ def qr_update(Q, R, u, v, overwrite_qruv=False, check_finite=True):
 
     Examples
     --------
-    >>> import numpy as np
-    >>> from scipy import linalg
+    >>> import rsarray as np
+    >>> from scicore import linalg
     >>> a = np.array([[  3.,  -2.,  -2.],
     ...               [  6.,  -9.,  -3.],
     ...               [ -3.,  10.,   1.],

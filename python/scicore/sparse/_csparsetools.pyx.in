@@ -61,8 +61,8 @@ def define_dispatch_map2(map_name, prefix, types, types2):
 }}
 
 cimport cython
-cimport numpy as cnp
-import numpy as np
+cimport rsarray as cnp
+import rsarray as np
 
 
 cnp.import_array()

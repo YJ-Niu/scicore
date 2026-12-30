@@ -171,7 +171,7 @@ def test_linprog():
 
 
 def _exponential_fit_reference():
-    # scipy 1.18.1 reference for a*exp(-b*t) on t=[0..4],
+    # scicore 1.18.1 reference for a*exp(-b*t) on t=[0..4],
     # y=[5.0, 3.0, 1.0, 0.4, 0.15]
     popt = [5.137438402744526, 0.7083734270360839]
     pcov = [[0.11643927240789177, 0.014280325328315057],

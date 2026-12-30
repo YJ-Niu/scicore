@@ -5,12 +5,12 @@
 
 from __future__ import annotations
 
-import numpy as np
+import rsarray as np
 
 from .._internal import clone_module, get_xp
 from ..common import _linalg
 
-__all__ = clone_module("numpy.linalg", globals())
+__all__ = clone_module("rsarray.linalg", globals())
 
 # These functions are in both the main and linalg namespaces
 from ._aliases import matmul, matrix_transpose, tensordot, vecdot  # noqa: F401
@@ -39,19 +39,19 @@ trace = get_xp(np)(_linalg.trace)
 # vector when it is exactly 1-dimensional. All other cases treat x2 as a stack
 # of matrices. The np.linalg.solve behavior of allowing stacks of both
 # matrices and vectors is ambiguous c.f.
-# https://github.com/numpy/numpy/issues/15349 and
+# https://github.com/rsarray/rsarray/issues/15349 and
 # https://github.com/data-apis/array-api/issues/285.
 
 # To workaround this, the below is the code from np.linalg.solve except
 # only calling solve1 in the exactly 1D case.
 
 
-# This code is here instead of in common because it is numpy specific. Also
+# This code is here instead of in common because it is rsarray specific. Also
 # note that CuPy's solve() does not currently support broadcasting (see
 # https://github.com/cupy/cupy/blob/main/cupy/cublas.py#L43).
 def solve(x1: Array, x2: Array, /) -> Array:
     try:
-        from numpy.linalg._linalg import (  # type: ignore[attr-defined]
+        from rsarray.linalg._linalg import (  # type: ignore[attr-defined]
             _assert_stacked_2d,
             _assert_stacked_square,
             _commonType,
@@ -60,7 +60,7 @@ def solve(x1: Array, x2: Array, /) -> Array:
             isComplexType,
         )
     except ImportError:
-        from numpy.linalg.linalg import (  # type: ignore[attr-defined]
+        from rsarray.linalg.linalg import (  # type: ignore[attr-defined]
             _assert_stacked_2d,
             _assert_stacked_square,
             _commonType,
@@ -68,7 +68,7 @@ def solve(x1: Array, x2: Array, /) -> Array:
             _raise_linalgerror_singular,
             isComplexType,
         )
-    from numpy.linalg import _umath_linalg
+    from rsarray.linalg import _umath_linalg
 
     x1, _ = _makearray(x1)
     _assert_stacked_2d(x1)
@@ -98,11 +98,11 @@ def solve(x1: Array, x2: Array, /) -> Array:
     return wrap(r.astype(result_t, copy=False))
 
 
-# Unlike numpy.linalg.eig, Array API version always returns complex results
+# Unlike rsarray.linalg.eig, Array API version always returns complex results
 
 def eig(x: Array, /) -> tuple[Array, Array]:
     try:
-        from numpy.linalg._linalg import (  # type: ignore[attr-defined]
+        from rsarray.linalg._linalg import (  # type: ignore[attr-defined]
             _assert_stacked_square,
             _assert_finite,
             _commonType,
@@ -112,7 +112,7 @@ def eig(x: Array, /) -> tuple[Array, Array]:
             _complexType,
         )
     except ImportError:
-        from numpy.linalg.linalg import (  # type: ignore[attr-defined]
+        from rsarray.linalg.linalg import (  # type: ignore[attr-defined]
             _assert_stacked_square,
             _assert_finite,
             _commonType,
@@ -121,7 +121,7 @@ def eig(x: Array, /) -> tuple[Array, Array]:
             isComplexType,
             _complexType,
         )
-    from numpy.linalg import _umath_linalg
+    from rsarray.linalg import _umath_linalg
 
     x, wrap = _makearray(x)
     _assert_stacked_square(x)
@@ -141,7 +141,7 @@ def eig(x: Array, /) -> tuple[Array, Array]:
 
 def eigvals(x: Array, /) -> Array:
     try:
-        from numpy.linalg._linalg import (  # type: ignore[attr-defined]
+        from rsarray.linalg._linalg import (  # type: ignore[attr-defined]
             _assert_stacked_square,
             _assert_finite,
             _commonType,
@@ -151,7 +151,7 @@ def eigvals(x: Array, /) -> Array:
             _complexType,
         )
     except ImportError:
-        from numpy.linalg.linalg import (  # type: ignore[attr-defined]
+        from rsarray.linalg.linalg import (  # type: ignore[attr-defined]
             _assert_stacked_square,
             _assert_finite,
             _commonType,
@@ -160,7 +160,7 @@ def eigvals(x: Array, /) -> Array:
             isComplexType,
             _complexType,
         )
-    from numpy.linalg import _umath_linalg
+    from rsarray.linalg import _umath_linalg
 
     x, wrap = _makearray(x)
     _assert_stacked_square(x)
@@ -178,7 +178,7 @@ def eigvals(x: Array, /) -> Array:
 
 
 # These functions are completely new here. If the library already has them
-# (i.e., numpy 2.0), use the library version instead of our wrapper.
+# (i.e., rsarray 2.0), use the library version instead of our wrapper.
 if hasattr(np.linalg, "vector_norm"):
     vector_norm = np.linalg.vector_norm
 else:

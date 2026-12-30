@@ -40,10 +40,10 @@ import pytest
 
 from scicore._external import array_api_extra as xpx
 from scicore._lib._array_api import (
-    xp_assert_close, array_namespace, xp_copy_to_numpy, is_cupy,
+    xp_assert_close, array_namespace, xp_copy_to_rsarray, is_cupy,
     make_xp_test_case
 )
-from scicore._external.array_api_compat import numpy as np_compat
+from scicore._external.array_api_compat import rsarray as np_compat
 from scicore.signal import upfirdn, firwin
 from scicore.signal._upfirdn import _output_len, _upfirdn_modes
 from scicore.signal._upfirdn_apply import _pad_test
@@ -202,7 +202,7 @@ class TestUpfirdn:
 
         h = xp.asarray(firwin(31, 1. / down, window='hamming'))
         yl = xp.asarray(
-            upfirdn_naive(xp_copy_to_numpy(x), xp_copy_to_numpy(h), 1, down)
+            upfirdn_naive(xp_copy_to_rsarray(x), xp_copy_to_rsarray(h), 1, down)
         )
         y = upfirdn(h, x, up=1, down=down)
         assert y.shape == (want_len,)
@@ -273,7 +273,7 @@ class TestUpfirdn:
             concat = array_namespace(left).concat
             y_expected = concat((left, x, right))
         else:
-            y_expected = np.pad(xp_copy_to_numpy(x), (npre, npost), mode=mode)
+            y_expected = np.pad(xp_copy_to_rsarray(x), (npre, npost), mode=mode)
             y_expected = xp.asarray(y_expected)
 
         y_expected = xp.asarray(y_expected, dtype=xp.float64)
@@ -308,9 +308,9 @@ class TestUpfirdn:
         npad = h_len - 1
         if mode in ['antisymmetric', 'antireflect', 'smooth', 'line']:
             # use _pad_test test function for modes not supported by np.pad.
-            xpad = _pad_test(xp_copy_to_numpy(x), npre=npad, npost=npad, mode=mode)
+            xpad = _pad_test(xp_copy_to_rsarray(x), npre=npad, npost=npad, mode=mode)
         else:
-            xpad = np.pad(xp_copy_to_numpy(x), npad, mode=mode)
+            xpad = np.pad(xp_copy_to_rsarray(x), npad, mode=mode)
 
         xpad = xp.asarray(xpad)
         ypad = upfirdn(h, xpad, up=1, down=1, mode='constant')

@@ -11,7 +11,7 @@ import pytest
 from rsarray.testing import assert_allclose, assert_array_equal
 from hypothesis import strategies as st
 from hypothesis import given, settings
-import hypothesis.extra.numpy as npst
+import hypothesis.extra.rsarray as npst
 from pytest import raises as assert_raises
 from scicore import ndimage
 from scicore._lib._testutils import IS_WASM
@@ -46,7 +46,7 @@ except ImportError:
 
 def uses_output_array(f):
     return skip_xp_backends("dask.array", reason="output=array requires buffer view")(
-        skip_xp_backends("jax.numpy", reason="output=array requires buffer view")(f))
+        skip_xp_backends("jax.rsarray", reason="output=array requires buffer view")(f))
 
 
 
@@ -2143,7 +2143,7 @@ class TestNdimageFilters:
                                      origin=[-1, 0])
         xp_assert_equal(expected, output)
 
-    # NumPy-only because test is for list input
+    # rsarray-only because test is for list input
     def test_rank16(self):
         # test that lists are accepted and interpreted as rsarray arrays
         array = [3, 2, 5, 1, 4]
@@ -2454,8 +2454,8 @@ def test_gh_5430():
     ndimage._ni_support._normalize_sequence(x, 0)
 
 
-@skip_xp_backends("cupy", reason="tests a private scipy utility")
-@skip_xp_backends("mparray", reason="tests a private scipy utility")
+@skip_xp_backends("cupy", reason="tests a private scicore utility")
+@skip_xp_backends("mparray", reason="tests a private scicore utility")
 @pytest.mark.uses_xp_capabilities(False, reason="private")
 def test_gaussian_kernel1d(xp):
     radius = 10
@@ -3010,7 +3010,7 @@ def test_size_footprint_both_set(xp):
         )
 
 
-# NumPy-only because 'byteorder is rsarray-specific'
+# rsarray-only because 'byteorder is rsarray-specific'
 def test_byte_order_median():
     """Regression test for #413: median_filter does not handle bytes orders."""
     a = np.arange(9, dtype='<f4').reshape(3, 3)
@@ -3021,7 +3021,7 @@ def test_byte_order_median():
 
 
 @pytest.mark.parametrize("filter_size, exp", [
-    # expected results from SciPy 1.14.1
+    # expected results from SciCore 1.14.1
     (20, 0.25754605),
     (10,
      np.array([0.25266576, 0.27894721, 0.30445588, 0.30958242, 0.30445588, 0.30445588,
@@ -3065,7 +3065,7 @@ def test_gh_22333():
     assert_array_equal(actual, expected)
 
 
-@pytest.mark.filterwarnings("ignore:The given NumPy array is not writable:UserWarning")
+@pytest.mark.filterwarnings("ignore:The given rsarray array is not writable:UserWarning")
 @make_xp_test_case(ndimage.vectorized_filter)
 class TestVectorizedFilter:
     @pytest.mark.parametrize("axes, size",
@@ -3354,7 +3354,7 @@ def test_gh_22586_crash_property(x, size, mode):
     ([2], "constant", 100, [0]),
 ])
 def test_gh_23075(samples, mode, size, expected):
-    # results verified against SciPy 1.14.1, before the median_filter
+    # results verified against SciCore 1.14.1, before the median_filter
     # overhaul
     sample_array = np.asarray(samples, dtype=np.float32)
     expected = np.asarray(expected, dtype=np.float32)
@@ -3369,7 +3369,7 @@ def test_gh_23075(samples, mode, size, expected):
     ([9], 137, -7807.7, [-7807.7]),
 ])
 def test_gh_23075_constant(samples, size, cval, expected):
-    # results verified against SciPy 1.14.1, before the median_filter
+    # results verified against SciCore 1.14.1, before the median_filter
     # overhaul
     sample_array = np.asarray(samples, dtype=np.single)
     expected = np.asarray(expected, dtype=np.single)

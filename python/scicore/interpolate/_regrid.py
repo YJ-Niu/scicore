@@ -286,7 +286,7 @@ class PackedMatrix:
         return out
 
     def tocsr(self, k, m, len_t):
-        # Inlined from https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/_bsplines.py#L455-L466
+        # Inlined from https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/_bsplines.py#L455-L466
         data = self.a.ravel()
 
         # Convert from per-row offsets to the CSR indices/indptr format
@@ -451,7 +451,7 @@ def _solve_2d_fitpack(Ax, Ay, Q, p,
     w_x = np.ones_like(x_x)
     w_y = np.ones_like(x_y)
 
-    # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpgrre.f#L97-L105
+    # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpgrre.f#L97-L105
     # Build the augmented banded matrix for x:
     #   - If p != -1, stack (Dx / p) under Ax for FITPACK-style smoothing.
     #   - If p == -1, _stack_augmented_fitpack omits the penalty part entirely.
@@ -470,20 +470,20 @@ def _solve_2d_fitpack(Ax, Ay, Q, p,
 
     # If we stacked penalty rows on the x side, the RHS must be padded with zeros
     # to match the augmented row count for the QR reduction call.
-    if p != -1: # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpgrre.f#L97
+    if p != -1: # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpgrre.f#L97
         # Dx.shape[0] is the number of penalty rows; add that many zero rows
         # so Ax_aug and Q have compatible leading dimensions for in-place QR.
-        # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpgrre.f#L110-L118
+        # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpgrre.f#L110-L118
         Q = np.vstack([Q, np.zeros((Dx.shape[0], Q.shape[1]), dtype=float)])
 
-    # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpgrre.f#L106-L175
+    # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpgrre.f#L106-L175
     # Perform in-place banded QR reduction of the x-augmented system:
     # This orthogonalizes/eliminates along x for all RHS columns in Q simultaneously.
     # After this, fpback can do x-direction back-substitution to
     # get c^T (partial coeffs).
     _dierckx.qr_reduce(Ax_aug, offset_aug_x, nc_augx, Q)
 
-    # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpgrre.f#L246-L253
+    # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpgrre.f#L246-L253
     # Back-substitute along x to solve the reduced system:
     #   cT has shape (ncoef_x, num_y_data) in this calling pattern, i.e. per y-column.
     # The API uses:
@@ -502,15 +502,15 @@ def _solve_2d_fitpack(Ax, Ay, Q, p,
     Q = np.ascontiguousarray(T.T)
 
     # If we stacked penalty rows on the y side, pad RHS with zeros to match Ay_aug.
-    if p != -1: # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpgrre.f#L97
-        # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpgrre.f#L110-L118
+    if p != -1: # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpgrre.f#L97
+        # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpgrre.f#L110-L118
         Q = np.vstack([Q, np.zeros((Dy.shape[0], Q.shape[1]), dtype=float)])
 
-    # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpgrre.f#L176-L245
+    # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpgrre.f#L176-L245
     # Perform in-place banded QR reduction along y for all columns of Q.
     _dierckx.qr_reduce(Ay_aug, offset_aug_y, nc_augy, Q)
 
-    # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpgrre.f#L254-L269
+    # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpgrre.f#L254-L269
     # Final back-substitution along y:
     # Returns:
     #   C  : coefficient matrix with shape (nc_y, nc_x)
@@ -612,7 +612,7 @@ class F:
         self.fp = fp
         return fp
 
-# https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpregr.f#L301-L367
+# https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpregr.f#L301-L367
 def _p_search_hit_s(
     Ax, Dx, Ay, Dy, Q, kx,
     tx, x_x, ky, ty, x_y, z, s, fp0, *,
@@ -877,7 +877,7 @@ def _add_knots(x, k, s, t, nmin, nmax,
     # ### c  increase the number of knots. ###
 
     # c  determine the number of knots nplus we are going to add.
-    # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpregr.f#L248-L261
+    # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpregr.f#L248-L261
     if n == nmin:
         nplus = 1
     else:
@@ -886,8 +886,8 @@ def _add_knots(x, k, s, t, nmin, nmax,
         nplus = min(nplus*2, max(npl1, nplus//2, 1))
 
     # actually add knots
-    # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpregr.f#L271-L281
-    # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpregr.f#L288-L295
+    # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpregr.f#L271-L281
+    # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpregr.f#L288-L295
     for j in range(nplus):
         t = add_knot(x, t, k, residuals)
 
@@ -896,16 +896,16 @@ def _add_knots(x, k, s, t, nmin, nmax,
         n = t.shape[0]
         # c  if n = nmax, sinf(x) is an interpolating spline.
         # c  if n=nmax we locate the knots as for interpolation.
-        # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpregr.f#L276-L279
+        # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpregr.f#L276-L279
         if n >= nmax:
-            # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpregr.f#L93-L109
-            # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpregr.f#L114-L131
+            # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpregr.f#L93-L109
+            # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpregr.f#L114-L131
             return _not_a_knot(x, k), nplus
 
         # c  if n=nest we cannot increase the number of knots because of
         # c  the storage capacity limitation.
-        # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpregr.f#L280
-        # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpregr.f#L294
+        # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpregr.f#L280
+        # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpregr.f#L294
         if n >= nest:
             return t, nplus
 
@@ -993,7 +993,7 @@ def _regrid_fitpack(
     nplusx = None
     nplusy = None
 
-    # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpregr.f#L51-L300
+    # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpregr.f#L51-L300
     for _ in range(mpm):
 
         (Ax, Ay, Q) = _build_design_matrices(
@@ -1006,15 +1006,15 @@ def _regrid_fitpack(
                                       ky, ty, y_fit,
                                       Z_fit)
 
-        # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpregr.f#L190
-        # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpregr.f#L224
+        # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpregr.f#L190
+        # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpregr.f#L224
         if len(tx) == nminx and len(ty) == nminy:
             fp0 = fp
 
         if fp < s:
             break
 
-        # https://github.com/scipy/scipy/blob/v1.16.2/scipy/interpolate/fitpack/fpregr.f#L265-L295
+        # https://github.com/scicore/scicore/blob/v1.16.2/scicore/interpolate/fitpack/fpregr.f#L265-L295
         if last_axis == "y":
             tx, nplusx = _add_knots(
                 x_fit, kx, s, tx, nmin=nminx, nmax=nmaxx,

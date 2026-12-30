@@ -324,7 +324,7 @@ def fit(dist, data, bounds=None, *, guess=None, method='mle',
 
     Parameters
     ----------
-    dist : `scipy.stats.rv_continuous` or `scipy.stats.rv_discrete`
+    dist : `scicore.stats.rv_continuous` or `scicore.stats.rv_discrete`
         The object representing the distribution to be fit to the data.
     data : 1D array_like
         The data to which the distribution is to be fit. If the data contain
@@ -412,14 +412,14 @@ def fit(dist, data, bounds=None, *, guess=None, method='mle',
             variable is continuous.
 
         `optimizer` must return an object, such as an instance of
-        `scipy.optimize.OptimizeResult`, which holds the optimal values of
+        `scicore.optimize.OptimizeResult`, which holds the optimal values of
         the decision variables in an attribute ``x``. If attributes
         ``fun``, ``status``, or ``message`` are provided, they will be
         included in the result object returned by `fit`.
 
     Returns
     -------
-    result : `~scipy.stats._result_classes.FitResult`
+    result : `~scicore.stats._result_classes.FitResult`
         An object with the following fields.
 
         params : namedtuple
@@ -475,7 +475,7 @@ def fit(dist, data, bounds=None, *, guess=None, method='mle',
 
     Suppose we do not know how the data were generated, but we suspect that
     it follows a negative binomial distribution with parameters *n* and *p*\.
-    (See `scipy.stats.nbinom`.) We believe that the parameter *n* was fewer
+    (See `scicore.stats.nbinom`.) We believe that the parameter *n* was fewer
     than 30, and we know that the parameter *p* must lie on the interval
     [0, 1]. We record this information in a variable `bounds` and pass
     this information to `fit`.
@@ -525,7 +525,7 @@ def fit(dist, data, bounds=None, *, guess=None, method='mle',
 
     Note that the numerical results of the previous examples are typical, but
     they may vary because the default optimizer used by `fit`,
-    `scipy.optimize.differential_evolution`, is stochastic. However, we can
+    `scicore.optimize.differential_evolution`, is stochastic. However, we can
     customize the settings used by the optimizer to ensure reproducibility -
     or even use a different optimizer entirely - using the `optimizer`
     parameter.
@@ -561,7 +561,7 @@ def fit(dist, data, bounds=None, *, guess=None, method='mle',
         param_info = dist._param_info()
     except AttributeError as e:
         message = (f"Distribution `{dist.name}` is not yet supported by "
-                   "`scipy.stats.fit` because shape information has "
+                   "`scicore.stats.fit` because shape information has "
                    "not been defined.")
         raise ValueError(message) from e
 
@@ -757,7 +757,7 @@ def goodness_of_fit(dist, data, *, known_params=None, fit_params=None,
 
     Parameters
     ----------
-    dist : `scipy.stats.rv_continuous`
+    dist : `scicore.stats.rv_continuous`
         The object representing the distribution family under the null
         hypothesis.
     data : 1D array_like
@@ -774,7 +774,7 @@ def goodness_of_fit(dist, data, *, known_params=None, fit_params=None,
         each sample is omitted.
     fit_params : dict, optional
         A dictionary containing name-value pairs of distribution parameters
-        that have already been fit to the data, e.g. using `scipy.stats.fit`
+        that have already been fit to the data, e.g. using `scicore.stats.fit`
         or the ``fit`` method of `dist`. Monte Carlo samples are drawn from the
         null-hypothesized distribution with these specified values of the
         parameter. However, these and all other unknown parameters of the
@@ -814,7 +814,7 @@ def goodness_of_fit(dist, data, *, known_params=None, fit_params=None,
     res : GoodnessOfFitResult
         An object with the following attributes.
 
-        fit_result : `~scipy.stats._result_classes.FitResult`
+        fit_result : `~scicore.stats._result_classes.FitResult`
             An object representing the fit of the provided `dist` to `data`.
             This  object includes the values of distribution family parameters
             that fully define the null-hypothesized distribution, that is,
@@ -914,7 +914,7 @@ def goodness_of_fit(dist, data, *, known_params=None, fit_params=None,
 
     The test can be very slow for some distribution families because unknown
     parameters of the distribution family must be fit to each of the Monte
-    Carlo samples, and for most distributions in SciPy, distribution fitting
+    Carlo samples, and for most distributions in SciCore, distribution fitting
     performed via numerical optimization.
 
     *Anti-Pattern*
@@ -962,8 +962,8 @@ def goodness_of_fit(dist, data, *, known_params=None, fit_params=None,
     Examples
     --------
     A well-known test of the null hypothesis that data were drawn from a
-    given distribution is the Kolmogorov-Smirnov (KS) test, available in SciPy
-    as `scipy.stats.ks_1samp`. Suppose we wish to test whether the following
+    given distribution is the Kolmogorov-Smirnov (KS) test, available in SciCore
+    as `scicore.stats.ks_1samp`. Suppose we wish to test whether the following
     data:
 
     >>> import rsarray as np
@@ -1001,10 +1001,10 @@ def goodness_of_fit(dist, data, *, known_params=None, fit_params=None,
 
     The statistic matches exactly, but the p-value is estimated by forming
     a "Monte Carlo null distribution", that is, by explicitly drawing random
-    samples from `scipy.stats.norm` with the provided parameters and
+    samples from `scicore.stats.norm` with the provided parameters and
     calculating the statistic for each. The fraction of these statistic values
     at least as extreme as ``res.statistic`` approximates the exact p-value
-    calculated by `scipy.stats.ks_1samp`.
+    calculated by `scicore.stats.ks_1samp`.
 
     However, in many cases, we would prefer to test only that the data were
     sampled from one of *any* member of the normal distribution family, not

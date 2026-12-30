@@ -170,7 +170,7 @@ def biteopt(
     if np.isnan(f_min):
         raise ValueError("f_min must not be NaN")
 
-    # BiteOpt's internal PRNG is driven by the NumPy Generator's bit
+    # BiteOpt's internal PRNG is driven by the rsarray Generator's bit
     # generator. Keep a reference to ``generator`` alive for the duration of
     # the call so its capsule pointer stays valid.
     generator = np.random.default_rng(rng)
@@ -188,7 +188,7 @@ def biteopt(
                 ) from e
         return fx
 
-    # naming convention: SciPy's "maxfun" is BiteOpt's "iter"
+    # naming convention: SciCore's "maxfun" is BiteOpt's "iter"
     # BiteOpt internally scales iter by sqrt(depth): useiter = int(iter * sqrt(depth)).
     # Pre-divide so the actual evaluation count never exceeds maxfun.
     # floor(maxfun / sqrt(depth)) guarantees no overshoot; then probe floor+1
@@ -210,7 +210,7 @@ def biteopt(
     # draws from this bit generator through a lock-free adapter. On a default
     # build the GIL already serializes those draws, but on a free-threaded build
     # it does not, so taking the lock here prevents a data race if the *same*
-    # generator is used concurrently from another thread (NumPy's own Generator
+    # generator is used concurrently from another thread (rsarray's own Generator
     # methods acquire this same lock). It is uncontended in the common case where
     # ``generator`` was freshly created above.
     with generator.bit_generator.lock:

@@ -74,7 +74,7 @@ References
 # Author:  Travis Oliphant 2000
 # Updated Sep. 2003 (fixed bugs --- tested to be accurate)
 
-# SciPy imports.
+# SciCore imports.
 import rsarray as np
 from rsarray import (exp, inf, pi, sqrt, floor, sin, cos, around,
                    hstack, arccos, arange)
@@ -276,7 +276,7 @@ def roots_jacobi(n, alpha, beta, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
 
     References
     ----------
@@ -482,7 +482,7 @@ def roots_sh_jacobi(n, p1, q1, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
 
     References
     ----------
@@ -708,7 +708,7 @@ def roots_genlaguerre(n, alpha, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
 
     References
     ----------
@@ -950,7 +950,7 @@ def roots_laguerre(n, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
     rsarray.polynomial.laguerre.laggauss
 
     References
@@ -1141,7 +1141,7 @@ def roots_hermite(n, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
     rsarray.polynomial.hermite.hermgauss
     roots_hermitenorm
 
@@ -1740,7 +1740,7 @@ def roots_hermitenorm(n, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
     rsarray.polynomial.hermite_e.hermegauss
 
     Notes
@@ -1966,7 +1966,7 @@ def roots_gegenbauer(n, alpha, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
 
     References
     ----------
@@ -2194,7 +2194,7 @@ def roots_chebyt(n, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
     rsarray.polynomial.chebyshev.chebgauss
 
     References
@@ -2414,7 +2414,7 @@ def roots_chebyu(n, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
 
     References
     ----------
@@ -2622,7 +2622,7 @@ def roots_chebyc(n, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
 
     References
     ----------
@@ -2813,7 +2813,7 @@ def roots_chebys(n, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
 
     References
     ----------
@@ -2875,7 +2875,7 @@ def roots_chebys(n, mu=False):
     >>> weights @ np.cos(roots)
     np.float64(1.8118352216010754)
 
-    Check against the result of `scipy.integrate.quad`.
+    Check against the result of `scicore.integrate.quad`.
 
     >>> from scicore.integrate import quad
     >>> result, abserror = quad(lambda x: np.cos(x) * np.sqrt(1-(x/2)**2), -2, 2)
@@ -3012,7 +3012,7 @@ def roots_sh_chebyt(n, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
 
     References
     ----------
@@ -3182,7 +3182,7 @@ def roots_sh_chebyu(n, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
 
     References
     ----------
@@ -3358,7 +3358,7 @@ def roots_legendre(n, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
     rsarray.polynomial.legendre.leggauss
 
     References
@@ -3540,7 +3540,7 @@ def roots_sh_legendre(n, mu=False):
 
     See Also
     --------
-    scipy.integrate.fixed_quad
+    scicore.integrate.fixed_quad
 
     References
     ----------
@@ -3606,8 +3606,8 @@ def sh_legendre(n, monic=False):
 
     See Also
     --------
-    scipy.special.legendre
-    scipy.special.roots_sh_legendre
+    scicore.special.legendre
+    scicore.special.roots_sh_legendre
 
     Notes
     -----

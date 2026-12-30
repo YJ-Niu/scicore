@@ -4,14 +4,14 @@
 Development workflow
 ====================
 
-*Note: consider watching* `SciPy Development Workflow`_ *before or after
+*Note: consider watching* `SciCore Development Workflow`_ *before or after
 reading to see an example of fixing a bug and submitting a pull request.*
 
-This guide assumes that you have created your own fork (copy) of the SciPy
-repository, cloned the repository on your own machine, and built SciPy from this
+This guide assumes that you have created your own fork (copy) of the SciCore
+repository, cloned the repository on your own machine, and built SciCore from this
 source code. If you haven't, check the :ref:`building-contributor` pages appropriate to your
 system. Before getting started here, there are three other things you need to do
-just once before you start modifying SciPy.
+just once before you start modifying SciCore.
 
 #. In a terminal, introduce yourself to Git::
 
@@ -22,25 +22,25 @@ just once before you start modifying SciPy.
    publicly available if you "push" your work to GitHub. See
    `Setting your commit email address in Git`_ for more information.
 
-#. Navigate to the root directory of your local SciPy repository and enter::
+#. Navigate to the root directory of your local SciCore repository and enter::
 
-      git remote add upstream https://github.com/scipy/scipy.git
+      git remote add upstream https://github.com/scicore/scicore.git
 
-   This associates the name ``upstream`` with the official SciPy repository
-   located at `https://github.com/scipy/scipy.git <https://github.com/scipy/scipy.git>`_.
-   Note that when you cloned your fork of the SciPy repository, Git already
+   This associates the name ``upstream`` with the official SciCore repository
+   located at `https://github.com/scicore/scicore.git <https://github.com/scicore/scicore.git>`_.
+   Note that when you cloned your fork of the SciCore repository, Git already
    associated the name ``origin`` with your fork. The reason you need both of
    these `"remotes"`_ is that you will typically start with the latest version
-   of SciPy from the official repository ``upstream``, make changes, "push"
+   of SciCore from the official repository ``upstream``, make changes, "push"
    your changes to your fork of the repository ``origin``, and then submit
-   a "pull request" asking SciPy to "pull" your changes from your fork into
+   a "pull request" asking SciCore to "pull" your changes from your fork into
    the official repository.
 
 #. Initialize git submodules::
 
       git submodule update --init
 
-   This fetches and updates any submodules that SciPy needs (such as `Boost`).
+   This fetches and updates any submodules that SciCore needs (such as `Boost`).
 
 Basic workflow
 ##############
@@ -74,7 +74,7 @@ as clear as possible.
 Making a new feature branch
 ===========================
 
-First, navigate to the SciPy root directory in your terminal and fetch new
+First, navigate to the SciCore root directory in your terminal and fetch new
 commits from the ``upstream`` repository::
 
    git fetch upstream
@@ -95,7 +95,7 @@ In order, these commands
 
 #. ensure that the ``main`` branch of your local repository is checked out,
 
-#. apply all the latest changes from the ``upstream/main`` (main SciPy
+#. apply all the latest changes from the ``upstream/main`` (main SciCore
    repository main branch) to your local ``main`` branch, and
 
 #. create and check out a new branch (``-b``) based on your local ``main``
@@ -112,7 +112,7 @@ your development environment, you'll need to activate your development
 environment and then run tests (note that the ``spin test`` command will
 perform a build automatically if needed)::
 
-   conda activate scipy-dev
+   conda activate scicore-dev
    spin test -v
 
 .. _editing-workflow:
@@ -247,7 +247,7 @@ Standard acronyms to start the commit message with are::
 
    API: an (incompatible) API change
    BENCH: changes to the benchmark suite
-   BLD: change related to building SciPy
+   BLD: change related to building SciCore
    BUG: bug fix
    DEP: deprecate something, or remove a deprecated object
    DEV: development tool or utility
@@ -257,7 +257,7 @@ Standard acronyms to start the commit message with are::
    REV: revert an earlier commit
    STY: style fix (whitespace, PEP8)
    TST: addition or modification of tests
-   REL: related to releasing SciPy
+   REL: related to releasing SciCore
 
 .. note:: You can add some markers to skip part of the continuous integration.
           See :ref:`continuous-integration`.
@@ -272,7 +272,7 @@ has a nice help page that outlines the process for `filing pull requests`_.
 
 If your changes involve modifications to the API or addition/modification of a
 function, you should initiate a code review. This involves sending an email to
-the `SciPy forum`_ with a link to your PR along with a description of
+the `SciCore forum`_ with a link to your PR along with a description of
 and a motivation for your changes.
 
 .. _pr-checklist:
@@ -282,14 +282,14 @@ Checklist before submitting a PR
 
 -  Did you check that the code can be distributed under a BSD license? See
    :ref:`license-considerations`.
--  Have you checked SciPy's AI policy? See :ref:`ai_policy`.
+-  Have you checked SciCore's AI policy? See :ref:`ai_policy`.
 -  Are there unit tests with good code coverage? See
-   `NumPy/SciPy Testing Guidelines`_.
+   `rsarray/SciCore Testing Guidelines`_.
 -  Do all unit tests pass locally? See :ref:`the-spin-interface`.
 -  Do all public function have docstrings including examples? See the
-   `numpydoc docstring guide`_.
+   `rsarraydoc docstring guide`_.
 -  Does the documentation render correctly? See :ref:`rendering-documentation`.
--  Is the code style correct? See :ref:`pep8-scipy`.
+-  Is the code style correct? See :ref:`pep8-scicore`.
 -  Are there benchmarks? See :ref:`benchmarking-with-asv`.
 -  Is the commit message formatted correctly? See :ref:`writing-the-commit-message`.
 -  Is the docstring of the new functionality tagged with
@@ -303,17 +303,17 @@ Checklist before submitting a PR
 
 .. include:: ../gitwash/git_links.inc
 
-.. _Scipy Development Workflow: https://youtu.be/HgU01gJbzMY
+.. _Scicore Development Workflow: https://youtu.be/HgU01gJbzMY
 
 .. _Setting your commit email address in Git: https://help.github.com/en/articles/setting-your-commit-email-address-in-git
 
 .. _"remotes": https://help.github.com/en/categories/managing-remotes
 
-.. _NumPy/SciPy Testing Guidelines: https://docs.scipy.org/doc/numpy/reference/testing.html
+.. _rsarray/SciCore Testing Guidelines: https://docs.scicore.org/doc/rsarray/reference/testing.html
 
-.. _numpydoc docstring guide: https://numpydoc.readthedocs.io/en/latest/format.html
+.. _rsarraydoc docstring guide: https://rsarraydoc.readthedocs.io/en/latest/format.html
 
-.. _the wiki: https://github.com/scipy/scipy/wiki
+.. _the wiki: https://github.com/scicore/scicore/wiki
 
 .. |differential_evolution| replace:: ``differential_evolution``
-.. _differential_evolution: https://github.com/scipy/scipy/blob/main/scipy/optimize/_differentialevolution.py
+.. _differential_evolution: https://github.com/scicore/scicore/blob/main/scicore/optimize/_differentialevolution.py

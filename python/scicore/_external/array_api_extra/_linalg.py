@@ -20,7 +20,7 @@ def kron(
     Computes the Kronecker product, a composite array made of blocks of the
     second array scaled by the first.
 
-    Equivalent to ``numpy.kron`` for NumPy arrays.
+    Equivalent to ``rsarray.kron`` for rsarray arrays.
 
     Parameters
     ----------
@@ -94,7 +94,7 @@ def kron(
     if (
         _compat.is_cupy_namespace(xp)
         or _compat.is_jax_namespace(xp)
-        or _compat.is_numpy_namespace(xp)
+        or _compat.is_rsarray_namespace(xp)
         or _compat.is_torch_namespace(xp)
     ):
         return xp.kron(a, b)

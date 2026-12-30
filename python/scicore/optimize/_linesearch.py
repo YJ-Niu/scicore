@@ -189,13 +189,13 @@ line_search = line_search_wolfe1
 # Pure-Python Wolfe line and scalar searches
 #------------------------------------------------------------------------------
 
-# Note: `line_search_wolfe2` is the public `scipy.optimize.line_search`
+# Note: `line_search_wolfe2` is the public `scicore.optimize.line_search`
 
 @xp_capabilities(
     skip_backends=[
         ("dask.array", "would need lazy_xp_function to avoid dask.compute"),
         (
-            "jax.numpy",
+            "jax.rsarray",
             "would need to convert Python float to sclar arrays and jax control flow "
             "logic (if -> xp.where)"
         ),

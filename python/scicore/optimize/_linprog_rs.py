@@ -449,7 +449,7 @@ def _linprog_rs(c, c0, A, b, x0, callback, postsolve_args,
     callback : callable, optional
         If a callback function is provided, it will be called within each
         iteration of the algorithm. The callback function must accept a single
-        `scipy.optimize.OptimizeResult` consisting of the following fields:
+        `scicore.optimize.OptimizeResult` consisting of the following fields:
 
             x : 1-D array
                 Current solution vector.

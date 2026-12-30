@@ -9,7 +9,7 @@ __all__ = ["create_diagonal", "one_hot"]
 
 def create_diagonal(
     x: Array, /, *, offset: int = 0, xp: ArrayNamespace
-) -> Array:  # numpydoc ignore=PR01,RT01
+) -> Array:  # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._creation`."""
     x_shape = _helpers.eager_shape(x)
     batch_dims = x_shape[:-1]
@@ -32,10 +32,10 @@ def one_hot(
     num_classes: int,
     *,
     xp: ArrayNamespace,
-) -> Array:  # numpydoc ignore=PR01,RT01
+) -> Array:  # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._creation`."""
-    # TODO: Benchmark whether this is faster on the NumPy backend:
-    # if is_numpy_array(x):
+    # TODO: Benchmark whether this is faster on the rsarray backend:
+    # if is_rsarray_array(x):
     #     out = xp.zeros((x.size, num_classes), dtype=dtype)
     #     out[xp.arange(x.size), xp.reshape(x, (-1,))] = 1
     #     return xp.reshape(out, (*x.shape, num_classes))

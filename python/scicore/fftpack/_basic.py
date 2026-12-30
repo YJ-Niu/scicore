@@ -178,7 +178,7 @@ def rfft(x, n=None, axis=-1, overwrite_x=False):
 
     See Also
     --------
-    fft, irfft, scipy.fft.rfft
+    fft, irfft, scicore.fft.rfft
 
     Notes
     -----
@@ -190,7 +190,7 @@ def rfft(x, n=None, axis=-1, overwrite_x=False):
     not supported.
 
     To get an output with a complex datatype, consider using the newer
-    function `scipy.fft.rfft`.
+    function `scicore.fft.rfft`.
 
     Examples
     --------
@@ -234,7 +234,7 @@ def irfft(x, n=None, axis=-1, overwrite_x=False):
 
     See Also
     --------
-    rfft, ifft, scipy.fft.irfft
+    rfft, ifft, scicore.fft.irfft
 
     Notes
     -----
@@ -259,7 +259,7 @@ def irfft(x, n=None, axis=-1, overwrite_x=False):
     For details on input parameters, see `rfft`.
 
     To process (conjugate-symmetric) frequency-domain data with a complex
-    datatype, consider using the newer function `scipy.fft.irfft`.
+    datatype, consider using the newer function `scicore.fft.irfft`.
 
     Examples
     --------
@@ -307,7 +307,7 @@ def fftn(x, shape=None, axes=None, overwrite_x=False):
 
     Returns
     -------
-    y : complex-valued N-D NumPy array
+    y : complex-valued N-D rsarray array
         The (N-D) DFT of the input array.
 
     See Also
@@ -364,7 +364,7 @@ def ifftn(x, shape=None, axes=None, overwrite_x=False):
     >>> np.allclose(y, ifftn(fftn(y)))
     True
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     shape = _good_shape(x, shape, axes)
     return _duccfft.ifftn(x, shape, axes, None, overwrite_x)
 
@@ -393,7 +393,7 @@ def fft2(x, shape=None, axes=(-2,-1), overwrite_x=False):
            [4, 4, 4, 4, 4]])
     >>> np.allclose(y, ifft2(fft2(y)))
     True
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     return fftn(x,shape,axes,overwrite_x)
 
 
@@ -424,5 +424,5 @@ def ifft2(x, shape=None, axes=(-2,-1), overwrite_x=False):
     >>> np.allclose(y, fft2(ifft2(y)))
     True
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     return ifftn(x,shape,axes,overwrite_x)

@@ -1,8 +1,8 @@
 from .common import XPBenchmark, safe_import
 
 with safe_import():
-    from scipy._external.array_api_compat import array_namespace as compat_namespace
-    from scipy._lib._array_api import array_namespace
+    from scicore._external.array_api_compat import array_namespace as compat_namespace
+    from scicore._lib._array_api import array_namespace
 
 
 class ArrayNamespace(XPBenchmark):
@@ -17,7 +17,7 @@ class ArrayNamespace(XPBenchmark):
         self.func(self.x)
 
     def time_array_namespace(self, backend):
-        """scipy wrapper around array_api_compat.array_namespace"""
+        """scicore wrapper around array_api_compat.array_namespace"""
         array_namespace(self.x)
 
     def time_compat_namespace(self, backend):

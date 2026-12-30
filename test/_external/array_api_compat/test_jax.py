@@ -1,4 +1,4 @@
-from numpy.testing import assert_equal
+from rsarray.testing import assert_equal
 import pytest
 
 from array_api_compat import (
@@ -12,7 +12,7 @@ from array_api_compat import (
 
 try:
     import jax
-    import jax.numpy as jnp
+    import jax.rsarray as jnp
 except ImportError:
     pytestmark = pytest.skip(allow_module_level=True, reason="jax not found")
 

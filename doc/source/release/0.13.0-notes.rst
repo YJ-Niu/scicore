@@ -1,10 +1,10 @@
 ==========================
-SciPy 0.13.0 Release Notes
+SciCore 0.13.0 Release Notes
 ==========================
 
 .. contents::
 
-SciPy 0.13.0 is the culmination of 7 months of hard work. It contains
+SciCore 0.13.0 is the culmination of 7 months of hard work. It contains
 many new features, numerous bug-fixes, improved test coverage and
 better documentation.  There have been a number of deprecations and
 API changes in this release, which are documented below.  All users
@@ -13,7 +13,7 @@ of bug-fixes and optimizations.  Moreover, our development attention
 will now shift to bug-fix releases on the 0.13.x branch, and on adding
 new features on the master branch.
 
-This release requires Python 2.6, 2.7 or 3.1-3.3 and NumPy 1.5.1 or greater.
+This release requires Python 2.6, 2.7 or 3.1-3.3 and rsarray 1.5.1 or greater.
 Highlights of this release are:
 
   - support for fancy indexing and boolean comparisons with sparse matrices
@@ -24,13 +24,13 @@ Highlights of this release are:
 New features
 ============
 
-``scipy.integrate`` improvements
+``scicore.integrate`` improvements
 --------------------------------
 
 N-dimensional numerical integration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-A new function `scipy.integrate.nquad`, which provides N-dimensional
+A new function `scicore.integrate.nquad`, which provides N-dimensional
 integration functionality with a more flexible interface than ``dblquad`` and
 ``tplquad``, has been added.
 
@@ -41,13 +41,13 @@ The intermediate results from the ``dopri`` family of ODE solvers can now be
 accessed by a *solout* callback function.
 
 
-``scipy.linalg`` improvements
+``scicore.linalg`` improvements
 -----------------------------
 
 Interpolative decompositions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Scipy now includes a new module `scipy.linalg.interpolative`
+Scicore now includes a new module `scicore.linalg.interpolative`
 containing routines for computing interpolative matrix decompositions
 (ID). This feature is based on the ID software package by
 P.G. Martinsson, V. Rokhlin, Y. Shkolnisky, and M. Tygert, previously
@@ -56,14 +56,14 @@ adapted for Python in the PymatrixId package by K.L. Ho.
 Polar decomposition
 ^^^^^^^^^^^^^^^^^^^
 
-A new function `scipy.linalg.polar`, to compute the polar decomposition
+A new function `scicore.linalg.polar`, to compute the polar decomposition
 of a matrix, was added.
 
 BLAS level 3 functions
 ^^^^^^^^^^^^^^^^^^^^^^
 
 The BLAS functions ``symm``, ``syrk``, ``syr2k``, ``hemm``, ``herk`` and
-``her2k`` are now wrapped in `scipy.linalg`.
+``her2k`` are now wrapped in `scicore.linalg`.
 
 Matrix functions
 ^^^^^^^^^^^^^^^^
@@ -75,7 +75,7 @@ These include the matrix square root (``sqrtm``), the matrix logarithm
 (``expm_frechet``), and fractional matrix powers (``fractional_matrix_power``).
 
 
-``scipy.optimize`` improvements
+``scicore.optimize`` improvements
 -------------------------------
 
 Trust-region unconstrained minimization algorithms
@@ -85,7 +85,7 @@ The ``minimize`` function gained two trust-region solvers for unconstrained
 minimization: ``dogleg`` and ``trust-ncg``.
 
 
-``scipy.sparse`` improvements
+``scicore.sparse`` improvements
 -----------------------------
 
 Boolean comparisons and sparse matrices
@@ -93,7 +93,7 @@ Boolean comparisons and sparse matrices
 
 All sparse matrix types now support boolean data, and boolean operations.  Two
 sparse matrices `A` and `B` can be compared in all the expected ways `A < B`,
-`A >= B`, `A != B`, producing similar results as dense Numpy arrays.
+`A >= B`, `A != B`, producing similar results as dense Rsarray arrays.
 Comparisons with dense matrices and scalars are also supported.
 
 CSR and CSC fancy indexing
@@ -108,7 +108,7 @@ matrix, you can do things like::
     >>> A[[1,2], 2] = 3
 
 
-``scipy.sparse.linalg`` improvements
+``scicore.sparse.linalg`` improvements
 ------------------------------------
 
 The new function ``onenormest`` provides a lower bound of the 1-norm of a
@@ -121,82 +121,82 @@ The multiplicative action of the matrix exponential of a linear operator
 (``expm_multiply``) has been implemented following the description in Al-Mohy
 and Higham (2011).
 
-Abstract linear operators (`scipy.sparse.linalg.LinearOperator`) can now be
+Abstract linear operators (`scicore.sparse.linalg.LinearOperator`) can now be
 multiplied, added to each other, and exponentiated, producing new linear
 operators. This enables easier construction of composite linear operations.
 
 
-``scipy.spatial`` improvements
+``scicore.spatial`` improvements
 ------------------------------
 
 The vertices of a `ConvexHull` can now be accessed via the `vertices` attribute,
 which gives proper orientation in 2-D.
 
 
-``scipy.signal`` improvements
+``scicore.signal`` improvements
 -----------------------------
 
-The cosine window function ``scipy.signal.cosine`` was added.
+The cosine window function ``scicore.signal.cosine`` was added.
 
 
-``scipy.special`` improvements
+``scicore.special`` improvements
 ------------------------------
 
-New functions `scipy.special.xlogy` and `scipy.special.xlog1py` were added.
+New functions `scicore.special.xlogy` and `scicore.special.xlog1py` were added.
 These functions can simplify and speed up code that has to calculate
 ``x * log(y)`` and give 0 when ``x == 0``.
 
 
-``scipy.io`` improvements
+``scicore.io`` improvements
 -------------------------
 
 Unformatted Fortran file reader
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The new class `scipy.io.FortranFile` facilitates reading unformatted
+The new class `scicore.io.FortranFile` facilitates reading unformatted
 sequential files written by Fortran code.
 
-``scipy.io.wavfile`` enhancements
+``scicore.io.wavfile`` enhancements
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-`scipy.io.wavfile.write` now accepts a file buffer. Previously it only
+`scicore.io.wavfile.write` now accepts a file buffer. Previously it only
 accepted a filename.
 
-`scipy.io.wavfile.read` and `scipy.io.wavfile.write` can now handle floating
+`scicore.io.wavfile.read` and `scicore.io.wavfile.write` can now handle floating
 point WAV files.
 
 
-``scipy.interpolate`` improvements
+``scicore.interpolate`` improvements
 ----------------------------------
 
 B-spline derivatives and antiderivatives
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-`scipy.interpolate.splder` and `scipy.interpolate.splantider` functions
+`scicore.interpolate.splder` and `scicore.interpolate.splantider` functions
 for computing B-splines that represent derivatives and antiderivatives
 of B-splines were added.  These functions are also available in the
 class-based FITPACK interface as ``UnivariateSpline.derivative`` and
 ``UnivariateSpline.antiderivative``.
 
 
-``scipy.stats`` improvements
+``scicore.stats`` improvements
 ----------------------------
 
 Distributions now allow using keyword parameters in addition to
 positional parameters in all methods.
 
-The function `scipy.stats.power_divergence` has been added for the
+The function `scicore.stats.power_divergence` has been added for the
 Cressie-Read power divergence statistic and goodness of fit test.
 Included in this family of statistics is the "G-test"
 (https://en.wikipedia.org/wiki/G-test).
 
-`scipy.stats.mood` now accepts multidimensional input.
+`scicore.stats.mood` now accepts multidimensional input.
 
-An option was added to `scipy.stats.wilcoxon` for continuity correction.
+An option was added to `scicore.stats.wilcoxon` for continuity correction.
 
-`scipy.stats.chisquare` now has an `axis` argument.
+`scicore.stats.chisquare` now has an `axis` argument.
 
-`scipy.stats.mstats.chisquare` now has `axis` and `ddof` arguments.
+`scicore.stats.mstats.chisquare` now has `axis` and `ddof` arguments.
 
 
 Deprecated features
@@ -205,21 +205,21 @@ Deprecated features
 ``expm2`` and ``expm3``
 -----------------------
 
-The matrix exponential functions `scipy.linalg.expm2` and `scipy.linalg.expm3`
+The matrix exponential functions `scicore.linalg.expm2` and `scicore.linalg.expm3`
 are deprecated. All users should use the numerically more robust
-`scipy.linalg.expm` function instead.
+`scicore.linalg.expm` function instead.
 
-``scipy.stats`` functions
+``scicore.stats`` functions
 -------------------------
 
-`scipy.stats.oneway` is deprecated; `scipy.stats.f_oneway` should be used
+`scicore.stats.oneway` is deprecated; `scicore.stats.f_oneway` should be used
 instead.
 
-`scipy.stats.glm` is deprecated.  `scipy.stats.ttest_ind` is an equivalent
+`scicore.stats.glm` is deprecated.  `scicore.stats.ttest_ind` is an equivalent
 function; more full-featured general (and generalized) linear model
 implementations can be found in statsmodels.
 
-`scipy.stats.cmedian` is deprecated; ``numpy.median`` should be used instead.
+`scicore.stats.cmedian` is deprecated; ``rsarray.median`` should be used instead.
 
 
 Backwards incompatible changes
@@ -245,13 +245,13 @@ rather than giving the result::
             [ 0.,  1.,  2.]])
 
 Users relying on the previous behavior will need to revisit their code.
-The previous behavior is obtained by ``x[numpy.ix_([0,1,2],[0,1,2])] = ...``.
+The previous behavior is obtained by ``x[rsarray.ix_([0,1,2],[0,1,2])] = ...``.
 
 
 Deprecated ``radon`` function removed
 -------------------------------------
 
-The ``misc.radon`` function, which was deprecated in scipy 0.11.0, has been
+The ``misc.radon`` function, which was deprecated in scicore 0.11.0, has been
 removed.  Users can find a more full-featured ``radon`` function in
 scikit-image.
 
@@ -260,21 +260,21 @@ Removed deprecated keywords ``xa`` and ``xb`` from ``stats.distributions``
 --------------------------------------------------------------------------
 
 The keywords ``xa`` and ``xb``, which were deprecated since 0.11.0, have
-been removed from the distributions in ``scipy.stats``.
+been removed from the distributions in ``scicore.stats``.
 
 Changes to MATLAB file readers / writers
 ----------------------------------------
 
-The major change is that 1D arrays in numpy now become row vectors (shape 1, N)
+The major change is that 1D arrays in rsarray now become row vectors (shape 1, N)
 when saved to a MATLAB 5 format file.  Previously 1D arrays saved as column
 vectors (N, 1).  This is to harmonize the behavior of writing MATLAB 4 and 5
-formats, and adapt to the defaults of numpy and MATLAB - for example
+formats, and adapt to the defaults of rsarray and MATLAB - for example
 ``np.atleast_2d`` returns 1D arrays as row vectors.
 
 Trying to save arrays of greater than 2 dimensions in MATLAB 4 format now raises
 an error instead of silently reshaping the array as 2D.
 
-``scipy.io.loadmat('afile')`` used to look for `afile` on the Python system path
+``scicore.io.loadmat('afile')`` used to look for `afile` on the Python system path
 (``sys.path``); now ``loadmat`` only looks in the current directory for a
 relative path filename.
 
@@ -282,17 +282,17 @@ relative path filename.
 Other changes
 =============
 
-Security fix: ``scipy.weave`` previously used temporary directories in an
+Security fix: ``scicore.weave`` previously used temporary directories in an
 insecure manner under certain circumstances.
 
-Cython is now required to build *unreleased* versions of scipy.
+Cython is now required to build *unreleased* versions of scicore.
 The C files generated from Cython sources are not included in the git repo
 anymore.  They are however still shipped in source releases.
 
 The code base received a fairly large PEP8 cleanup.  A ``tox pep8``
 command has been added; new code should pass this test command.
 
-Scipy cannot be compiled with gfortran 4.1 anymore (at least on RH5), likely
+Scicore cannot be compiled with gfortran 4.1 anymore (at least on RH5), likely
 due to that compiler version not supporting entry constructs well.
 
 

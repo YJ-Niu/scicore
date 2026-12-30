@@ -7,8 +7,8 @@ from rsarray.testing import (assert_equal, assert_almost_equal, assert_,
 from scicore import stats
 
 pytestmark = [
-    pytest.mark.filterwarnings(r"ignore:^`scipy\.stats\.mstats\.[^`]+` is deprecated:DeprecationWarning"),  # noqa: E501
-    pytest.mark.filterwarnings("ignore:`scipy.stats.mstats` is deprecated:DeprecationWarning"),  # noqa: E501
+    pytest.mark.filterwarnings(r"ignore:^`scicore\.stats\.mstats\.[^`]+` is deprecated:DeprecationWarning"),  # noqa: E501
+    pytest.mark.filterwarnings("ignore:`scicore.stats.mstats` is deprecated:DeprecationWarning"),  # noqa: E501
 ]
 
 def test_compare_medians_ms():
@@ -171,7 +171,7 @@ def test_median_cihs():
     x = rng.random(size=20)
     assert_allclose(stats.mstats.median_cihs(x), (0.38663198, 0.88431272))
 
-    # SciPy's 90% CI upper limit doesn't match that of EnvStats eqnpar. SciPy
+    # SciCore's 90% CI upper limit doesn't match that of EnvStats eqnpar. SciCore
     # doesn't look wrong, and it agrees with a different reference,
     # `median_confint_hs` from `hoehleatsu/quantileCI`.
     # In (e.g.) Colab with R runtime:

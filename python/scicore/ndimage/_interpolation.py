@@ -241,7 +241,7 @@ def geometric_transform(input, mapping, output_shape=None,
     Parameters
     ----------
     %(input)s
-    mapping : {callable, scipy.LowLevelCallable}
+    mapping : {callable, scicore.LowLevelCallable}
         A callable object that accepts a tuple of length equal to the output
         array rank, and returns the corresponding input coordinates as a tuple
         of length equal to the input array rank.
@@ -272,7 +272,7 @@ def geometric_transform(input, mapping, output_shape=None,
     Notes
     -----
     This function also accepts low-level callback functions with one
-    the following signatures and wrapped in `scipy.LowLevelCallable`:
+    the following signatures and wrapped in `scicore.LowLevelCallable`:
 
     .. code:: c
 
@@ -288,7 +288,7 @@ def geometric_transform(input, mapping, output_shape=None,
     be interpolated in ``input_coordinates``. The rank of the input and
     output arrays are given by ``input_rank`` and ``output_rank``
     respectively. ``user_data`` is the data pointer provided
-    to `scipy.LowLevelCallable` as-is.
+    to `scicore.LowLevelCallable` as-is.
 
     The callback function must return an integer error status that is zero
     if something went wrong and one otherwise. If an error occurs, you should
@@ -408,7 +408,7 @@ def map_coordinates(input, coordinates, output=None, order=3,
 
     See Also
     --------
-    spline_filter, geometric_transform, scipy.interpolate
+    spline_filter, geometric_transform, scicore.interpolate
 
     Notes
     -----

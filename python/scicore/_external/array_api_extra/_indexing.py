@@ -13,7 +13,7 @@ def diag_indices(
     """
     Return the indices to access the main diagonal of an array.
 
-    Equivalent to :func:`numpy.diag_indices`.
+    Equivalent to :func:`rsarray.diag_indices`.
 
     Parameters
     ----------
@@ -50,7 +50,7 @@ def diag_indices(
         msg = f"`ndim` must be >= 1, got {ndim}"
         raise ValueError(msg)
     if device is None and (
-        _compat.is_numpy_namespace(xp)
+        _compat.is_rsarray_namespace(xp)
         or _compat.is_cupy_namespace(xp)
         or _compat.is_jax_namespace(xp)
     ):
@@ -70,7 +70,7 @@ def tril_indices(
     """
     Return the indices of the lower triangle of an ``(n, m)`` array.
 
-    Equivalent to :func:`numpy.tril_indices` with parameter ``k`` renamed to
+    Equivalent to :func:`rsarray.tril_indices` with parameter ``k`` renamed to
     ``offset`` to match :func:`array_api.linalg.diagonal`'s naming.
 
     Parameters
@@ -79,7 +79,7 @@ def tril_indices(
         The row dimension of the array.
     offset : int, optional
         Diagonal offset; ``0`` (default) is the main diagonal. Corresponds
-        to ``k`` in :func:`numpy.tril_indices`.
+        to ``k`` in :func:`rsarray.tril_indices`.
     m : int, optional
         The column dimension. If ``None`` (default), assumed equal to `n`.
     device : Device, optional
@@ -115,7 +115,7 @@ def tril_indices(
         msg = f"`m` must be non-negative, got {m}"
         raise ValueError(msg)
     if device is None and (
-        _compat.is_numpy_namespace(xp)
+        _compat.is_rsarray_namespace(xp)
         or _compat.is_cupy_namespace(xp)
         or _compat.is_jax_namespace(xp)
         or _compat.is_dask_namespace(xp)
@@ -142,7 +142,7 @@ def triu_indices(
     """
     Return the indices of the upper triangle of an ``(n, m)`` array.
 
-    Equivalent to :func:`numpy.triu_indices` with parameter ``k`` renamed to
+    Equivalent to :func:`rsarray.triu_indices` with parameter ``k`` renamed to
     ``offset`` to match :func:`array_api.linalg.diagonal`'s naming.
 
     Parameters
@@ -151,7 +151,7 @@ def triu_indices(
         The row dimension of the array.
     offset : int, optional
         Diagonal offset; ``0`` (default) is the main diagonal. Corresponds
-        to ``k`` in :func:`numpy.triu_indices`.
+        to ``k`` in :func:`rsarray.triu_indices`.
     m : int, optional
         The column dimension. If ``None`` (default), assumed equal to `n`.
     device : Device, optional
@@ -187,7 +187,7 @@ def triu_indices(
         msg = f"`m` must be non-negative, got {m}"
         raise ValueError(msg)
     if device is None and (
-        _compat.is_numpy_namespace(xp)
+        _compat.is_rsarray_namespace(xp)
         or _compat.is_cupy_namespace(xp)
         or _compat.is_jax_namespace(xp)
         or _compat.is_dask_namespace(xp)
@@ -247,7 +247,7 @@ def unravel_index(
         xp = _compat.array_namespace(indices)
 
     if (
-        _compat.is_numpy_namespace(xp)
+        _compat.is_rsarray_namespace(xp)
         or _compat.is_cupy_namespace(xp)
         or _compat.is_dask_namespace(xp)
         or _compat.is_jax_namespace(xp)

@@ -2,7 +2,7 @@
 # AUTO-GENERATED - do not edit by hand.
 # Re-generate with:  python tools/generate_cython_abi_tests.py linalg
 #
-# Generated against SciPy 2.0.0.dev0+git20260820.ff4d5f1 on 2026-08-25
+# Generated against SciCore 2.0.0.dev0+git20260820.ff4d5f1 on 2026-08-25
 # Python 3.14.6
 # ---------------------------------------------------------------------------
 
@@ -32,7 +32,7 @@ import pytest
 import scicore
 
 CYTHON_BLAS_ILP64 = (
-    scipy.show_config(mode='dicts')['Build Dependencies']['blas']['cython blas ilp64']
+    scicore.show_config(mode='dicts')['Build Dependencies']['blas']['cython blas ilp64']
 )
 
 
@@ -55,7 +55,7 @@ def _extract_capi(module):
     return result
 
 
-_sig_file = importlib.resources.files('scipy.linalg.tests').joinpath(
+_sig_file = importlib.resources.files('scicore.linalg.tests').joinpath(
     'cython_abi_signatures.json'
 )
 with importlib.resources.as_file(_sig_file) as _f:
@@ -68,8 +68,8 @@ with importlib.resources.as_file(_sig_file) as _f:
 )
 def test_cython_blas_abi_stability():
     """No existing cython_blas signature may change or disappear."""
-    expected = _EXPECTED['scipy.linalg.cython_blas']
-    mod = importlib.import_module('scipy.linalg.cython_blas')
+    expected = _EXPECTED['scicore.linalg.cython_blas']
+    mod = importlib.import_module('scicore.linalg.cython_blas')
     actual = _extract_capi(mod)
     errors = []
     for name, expected_sig in expected.items():
@@ -86,7 +86,7 @@ def test_cython_blas_abi_stability():
     if errors:
         joined = '\n'.join(errors)
         pytest.fail(
-            f"scipy.linalg.cython_blas.__pyx_capi__ has {len(errors)} "
+            f"scicore.linalg.cython_blas.__pyx_capi__ has {len(errors)} "
             f"ABI breakage(s):\n{joined}"
         )
 
@@ -97,8 +97,8 @@ def test_cython_blas_abi_stability():
 )
 def test_cython_lapack_abi_stability():
     """No existing cython_lapack signature may change or disappear."""
-    expected = _EXPECTED['scipy.linalg.cython_lapack']
-    mod = importlib.import_module('scipy.linalg.cython_lapack')
+    expected = _EXPECTED['scicore.linalg.cython_lapack']
+    mod = importlib.import_module('scicore.linalg.cython_lapack')
     actual = _extract_capi(mod)
     errors = []
     for name, expected_sig in expected.items():
@@ -115,6 +115,6 @@ def test_cython_lapack_abi_stability():
     if errors:
         joined = '\n'.join(errors)
         pytest.fail(
-            f"scipy.linalg.cython_lapack.__pyx_capi__ has {len(errors)} "
+            f"scicore.linalg.cython_lapack.__pyx_capi__ has {len(errors)} "
             f"ABI breakage(s):\n{joined}"
         )

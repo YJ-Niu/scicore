@@ -11,7 +11,7 @@ def get_arrays_tol(*arrays):
     Parameters
     ----------
     *arrays: tuple
-        Set of `numpy.ndarray` to get the tolerance for.
+        Set of `rsarray.ndarray` to get the tolerance for.
 
     Returns
     -------
@@ -46,7 +46,7 @@ def exact_1d_array(x, message):
 
     Returns
     -------
-    `numpy.ndarray`
+    `rsarray.ndarray`
         Preprocessed array.
     """
     x = np.atleast_1d(np.squeeze(x)).astype(float)
@@ -68,7 +68,7 @@ def exact_2d_array(x, message):
 
     Returns
     -------
-    `numpy.ndarray`
+    `rsarray.ndarray`
         Preprocessed array.
     """
     x = np.atleast_2d(x).astype(float)

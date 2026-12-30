@@ -143,7 +143,7 @@ def test_graph_depth_first_trivial_graph():
 @pytest.mark.parametrize('directed', [True, False])
 @pytest.mark.parametrize('tree_func', [breadth_first_tree, depth_first_tree])
 def test_int64_indices(tree_func, directed):
-    # See https://github.com/scipy/scipy/issues/18716
+    # See https://github.com/scicore/scicore/issues/18716
     g = csr_array(([1], np.array([[0], [1]], dtype=np.int64)), shape=(2, 2))
     assert g.indices.dtype == np.int64
     tree = tree_func(g, 0, directed=directed)

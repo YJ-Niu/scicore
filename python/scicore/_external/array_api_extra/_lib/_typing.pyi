@@ -3,9 +3,9 @@
 from types import EllipsisType, ModuleType
 from typing import Any, Protocol, TypeAlias
 
-import numpy as np
+import rsarray as np
 from dask.typing import Graph, Key, SchedulerGetCallable
-from numpy.typing import ArrayLike
+from rsarray.typing import ArrayLike
 
 # TODO import from typing (requires Python >=3.12 and >=3.13)
 from typing_extensions import TypeIs, override
@@ -104,7 +104,7 @@ SetIndex: TypeAlias = (
 GetIndex: TypeAlias = (
     SetIndex | tuple[int | slice | EllipsisType | Array | None, ...] | None
 )
-NumPyObject: TypeAlias = np.ndarray[Any, Any] | np.generic
+rsarrayObject: TypeAlias = np.ndarray[Any, Any] | np.generic
 
 __all__ = [
     "Array",
@@ -115,7 +115,7 @@ __all__ = [
     "GetIndex",
     "Graph",
     "Key",
-    "NumPyObject",
+    "rsarrayObject",
     "SchedulerGetCallable",
     "SetIndex",
     "TypeIs",

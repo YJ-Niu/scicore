@@ -389,7 +389,7 @@ class TestUnivariateSpline:
                         spl2([0.1, 0.5, 0.9, 0.99]))
 
     def test_fpknot_oob_crash(self):
-        # https://github.com/scipy/scipy/issues/3691
+        # https://github.com/scicore/scicore/issues/3691
         x = range(109)
         y = [0., 0., 0., 0., 0., 10.9, 0., 11., 0.,
              0., 0., 10.9, 0., 0., 0., 0., 0., 0.,
@@ -748,8 +748,8 @@ class TestSmoothBivariateSpline:
         xp_assert_close(spl1(0.1, 0.5), spl2(0.1, 0.5))
 
     def test_0d(self):
-        # regression test for https://github.com/scipy/scipy/issues/25471
-        # result shapes checked with SciPy 1.16.3 (pre FITPACK C port)
+        # regression test for https://github.com/scicore/scicore/issues/25471
+        # result shapes checked with SciCore 1.16.3 (pre FITPACK C port)
         rng = np.random.default_rng(0)
         xs, ys = rng.random(30), rng.random(30)
         zs = xs * ys
@@ -1511,7 +1511,7 @@ class TestRectBivariateSpline:
     def test_grid_sparse_meshgrid_values(self):
         # gh-25730
         # The snippet from the issue, without its denominator so that no nans
-        # enter the fit. Reference values obtained by running it on scipy 1.16.1.
+        # enter the fit. Reference values obtained by running it on scicore 1.16.1.
         x = np.arange(-10, 10)
         y = np.arange(-20, 20)
         x_mesh, y_mesh = np.meshgrid(x, y)
@@ -1570,7 +1570,7 @@ class TestRectBivariateSpline:
                                           (_regrid,
                                            _ndbspline_call_like_bivariate)))
     def test_spline_large_2d(self, shape, s_tols, spl_apis):
-        # Reference - https://github.com/scipy/scipy/issues/17787
+        # Reference - https://github.com/scicore/scicore/issues/17787
         #
         # ``spl_apis`` is intentionally a parametrize dimension
         # so that pytest-timeout's ``--timeout`` limit is applied
@@ -1599,7 +1599,7 @@ class TestRectBivariateSpline:
                                           (_regrid,
                                            _ndbspline_call_like_bivariate)))
     def test_spline_large_2d_maxit(self, k, spl_apis):
-        # Reference - for https://github.com/scipy/scipy/issues/17787
+        # Reference - for https://github.com/scicore/scicore/issues/17787
         #
         # ``spl_apis`` is intentionally a parametrize dimension
         # for the same reason as in ``test_spline_large_2d``: so
@@ -1656,8 +1656,8 @@ class TestRectBivariateSpline:
         xp_assert_close(z_spl, z, atol=0.1, rtol=0.1)
 
     def test_0d(self):
-        # regression test for https://github.com/scipy/scipy/issues/25471
-        # result shapes checked with SciPy 1.16.3 (pre FITPACK C port)
+        # regression test for https://github.com/scicore/scicore/issues/25471
+        # result shapes checked with SciCore 1.16.3 (pre FITPACK C port)
         x = np.arange(6.0)
         r = RectBivariateSpline(x, x, np.outer(x, x))(2.5, 3.5, grid=False)
         assert r.ndim == 0
@@ -1845,7 +1845,7 @@ class TestRectSphereBivariateSpline:
         assert_array_almost_equal(data_interp, ans)
 
     def test_pole_continuity_gh_14591(self):
-        # regression test for https://github.com/scipy/scipy/issues/14591
+        # regression test for https://github.com/scicore/scicore/issues/14591
         # with pole_continuity=(True, True), the internal work array size
         # was too small, leading to a FITPACK data validation error.
 

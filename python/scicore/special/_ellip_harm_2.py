@@ -1,6 +1,6 @@
 """Stub replacement for the deleted Cython ``_ellip_harm_2`` extension.
 
-Provides ellipsoidal harmonic helper functions used by ``scipy.special._ellip_harm``.
+Provides ellipsoidal harmonic helper functions used by ``scicore.special._ellip_harm``.
 This is a stub.
 """
 

@@ -45,7 +45,7 @@ class GaussLegendreQuadrature(FixedRule):
 
     @cached_property
     def nodes_and_weights(self):
-        # constants as NumPy host data; see `_cached_cast` for details
+        # constants as rsarray host data; see `_cached_cast` for details
         nodes, weights = roots_legendre(self.npoints)
 
         return (

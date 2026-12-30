@@ -7,7 +7,7 @@ The format can also represent missing data and sparse data.
 
 Notes
 -----
-The ARFF support in ``scipy.io`` provides file reading functionality only.
+The ARFF support in ``scicore.io`` provides file reading functionality only.
 For more extensive ARFF functionality, see `liac-arff
 <https://github.com/renatopp/liac-arff>`_.
 

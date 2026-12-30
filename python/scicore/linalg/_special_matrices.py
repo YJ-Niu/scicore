@@ -85,7 +85,7 @@ def toeplitz(c, r=None):
 @_apply_over_batch(("c", 1), ("r", 1), signature="(i),(j)->(i,j)")
 def _toeplitz(c, r):
     # Form a 1-D array containing a reversed c followed by r[1:]; row i of the
-    # matrix is the slice vals[n-1-i : n-1-i+m]. scipy builds this with a
+    # matrix is the slice vals[n-1-i : n-1-i+m]. scicore builds this with a
     # negative-stride as_strided view over a *view* slice, but rsarray slicing
     # copies, so the view's storage begins past the elements a negative stride
     # would have to read — build the rows explicitly instead.
@@ -693,7 +693,7 @@ def pascal(n, kind='symmetric', exact=True):
         If `exact` is True, the result is either an array of type
         rsarray.uint64 (if n < 35) or an object array of Python long integers.
         If `exact` is False, the coefficients in the matrix are computed using
-        `scipy.special.comb` with ``exact=False``. The result will be a floating
+        `scicore.special.comb` with ``exact=False``. The result will be a floating
         point array, and the values in the array will not be the exact
         coefficients, but this version is much faster than ``exact=True``.
 
@@ -779,7 +779,7 @@ def invpascal(n, kind='symmetric', exact=True):
         If `exact` is True, the result is either an array of type
         ``rsarray.int64`` (if `n` <= 35) or an object array of Python integers.
         If `exact` is False, the coefficients in the matrix are computed using
-        `scipy.special.comb` with `exact=False`. The result will be a floating
+        `scicore.special.comb` with `exact=False`. The result will be a floating
         point array, and for large `n`, the values in the array will not be the
         exact coefficients.
 
@@ -898,7 +898,7 @@ def dft(n, scale=None):
     -----
     When `scale` is None, multiplying a vector by the matrix returned by
     `dft` is mathematically equivalent to (but much less efficient than)
-    the calculation performed by `scipy.fft.fft`.
+    the calculation performed by `scicore.fft.fft`.
 
     .. versionadded:: 0.14.0
 

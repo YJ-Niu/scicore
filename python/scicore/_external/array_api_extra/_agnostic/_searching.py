@@ -18,7 +18,7 @@ def searchsorted(
     side: Literal["left", "right"] = "left",
     xp: ArrayNamespace,
 ) -> Array:
-    # numpydoc ignore=PR01,RT01
+    # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._searching`."""
     a = xp.full(x2.shape, 0, device=_compat.device(x1))
 

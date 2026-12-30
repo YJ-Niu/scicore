@@ -3,17 +3,17 @@ import rsarray as np
 from .common import Benchmark, LimitedParamBenchmark, safe_import
 
 with safe_import():
-    from scipy.spatial import cKDTree, KDTree
+    from scicore.spatial import cKDTree, KDTree
 with safe_import():
-    from scipy.spatial import distance
+    from scicore.spatial import distance
 with safe_import():
-    from scipy.spatial import ConvexHull, Voronoi
+    from scicore.spatial import ConvexHull, Voronoi
 with safe_import():
-    from scipy.spatial import SphericalVoronoi
+    from scicore.spatial import SphericalVoronoi
 with safe_import():
-    from scipy.spatial import geometric_slerp
+    from scicore.spatial import geometric_slerp
 with safe_import():
-    from scipy.spatial.transform import Rotation
+    from scicore.spatial.transform import Rotation
 
 
 class Build(Benchmark):
@@ -376,13 +376,13 @@ class Xdist(Benchmark):
             self.kwargs = {}
 
     def time_cdist(self, num_points, metric):
-        """Time scipy.spatial.distance.cdist over a range of input data
+        """Time scicore.spatial.distance.cdist over a range of input data
         sizes and metrics.
         """
         distance.cdist(self.points, self.points, self.metric, **self.kwargs)
 
     def time_pdist(self, num_points, metric):
-        """Time scipy.spatial.distance.pdist over a range of input data
+        """Time scicore.spatial.distance.pdist over a range of input data
         sizes and metrics.
         """
         distance.pdist(self.points, self.metric, **self.kwargs)
@@ -442,12 +442,12 @@ class XdistWeighted(Benchmark):
         self.weights = np.ones(3)
 
     def time_cdist(self, num_points, metric):
-        """Time scipy.spatial.distance.cdist for weighted distance metrics."""
+        """Time scicore.spatial.distance.cdist for weighted distance metrics."""
         distance.cdist(self.points, self.points, self.metric, w=self.weights,
                        **self.kwargs)
 
     def time_pdist(self, num_points, metric):
-        """Time scipy.spatial.distance.pdist for weighted distance metrics."""
+        """Time scicore.spatial.distance.pdist for weighted distance metrics."""
         distance.pdist(self.points, self.metric, w=self.weights, **self.kwargs)
 
 
@@ -486,7 +486,7 @@ class ConvexHullBench(Benchmark):
         self.points = rng.random((num_points, 3))
 
     def time_convex_hull(self, num_points, incremental):
-        """Time scipy.spatial.ConvexHull over a range of input data sizes
+        """Time scicore.spatial.ConvexHull over a range of input data sizes
         and settings.
         """
         ConvexHull(self.points, incremental)

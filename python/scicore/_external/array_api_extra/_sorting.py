@@ -63,7 +63,7 @@ def partition(
 
     # Delegate where possible.
     if (
-        _compat.is_numpy_namespace(xp)
+        _compat.is_rsarray_namespace(xp)
         or _compat.is_cupy_namespace(xp)
         or _compat.is_jax_namespace(xp)
     ):
@@ -163,7 +163,7 @@ def argpartition(
 
     # Delegate where possible.
     if (
-        _compat.is_numpy_namespace(xp)
+        _compat.is_rsarray_namespace(xp)
         or _compat.is_cupy_namespace(xp)
         or _compat.is_jax_namespace(xp)
     ):

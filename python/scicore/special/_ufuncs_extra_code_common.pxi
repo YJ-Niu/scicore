@@ -1,5 +1,5 @@
-cimport numpy as np
-from numpy cimport (
+cimport rsarray as np
+from rsarray cimport (
     npy_float, npy_double, npy_longdouble,
     npy_cfloat, npy_cdouble, npy_clongdouble,
     npy_int, npy_long, npy_intp,
@@ -9,7 +9,7 @@ from numpy cimport (
 
 ctypedef double complex double_complex
 
-cdef extern from "numpy/ufuncobject.h":
+cdef extern from "rsarray/ufuncobject.h":
     int PyUFunc_getfperr() nogil
 
 cdef public int wrap_PyUFunc_getfperr() noexcept nogil:

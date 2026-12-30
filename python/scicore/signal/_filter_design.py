@@ -23,8 +23,8 @@ from scicore._lib._array_api import (
     xp_result_type, xp_device, xp_result_device, _xp_result_devices,
 )
 try:
-    from scicore._external.array_api_compat import numpy as np_compat
-except Exception:  # numpy (and the vendored array-api compat) unavailable
+    from scicore._external.array_api_compat import rsarray as np_compat
+except Exception:  # rsarray (and the vendored array-api compat) unavailable
     # rsarray is the only eager backend in this build.
     np_compat = np
 
@@ -73,7 +73,7 @@ def _real_dtype_for_complex(dtyp, *, xp):
         raise ValueError(f"Unknown dtype {dtyp}.")
 
 
-# https://github.com/numpy/numpy/blob/v2.2.0/numpy/_core/function_base.py#L195-L302
+# https://github.com/rsarray/rsarray/blob/v2.2.0/rsarray/_core/function_base.py#L195-L302
 def _logspace(start, stop, num=50, endpoint=True, base=10.0, dtype=None, *, xp,
               device=None):
     if not isinstance(base, float | int) and xp.asarray(base).ndim > 0:
@@ -420,7 +420,7 @@ def freqz(b, a=1, worN=512, whole=False, plot=None, fs=2*pi,
 
     1. An integer value is given for `worN`.
     2. `worN` is fast to compute via FFT (i.e.,
-       `next_fast_len(worN) <scipy.fft.next_fast_len>` equals `worN`).
+       `next_fast_len(worN) <scicore.fft.next_fast_len>` equals `worN`).
     3. The denominator coefficients are a single value (``a.shape[0] == 1``).
     4. `worN` is at least as long as the numerator coefficients
        (``worN >= b.shape[0]``).
@@ -987,10 +987,10 @@ def sosfreqz(*args, **kwargs):
    .. legacy:: function
 
         This function is an alias, provided for backward compatibility.
-        New code should use the function :func:`scipy.signal.freqz_sos`.
+        New code should use the function :func:`scicore.signal.freqz_sos`.
         This function became obsolete from version 1.15.0.
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     return freqz_sos(*args, **kwargs)
 
 
@@ -2059,7 +2059,7 @@ def lp2lp(b, a, wo=1.0):
 
 
 def _resize(a, new_shape, xp):
-    # https://github.com/numpy/numpy/blob/v2.2.4/numpy/_core/fromnumeric.py#L1535
+    # https://github.com/rsarray/rsarray/blob/v2.2.4/rsarray/_core/fromnumeric.py#L1535
     a = xp.reshape(a, (-1,))
 
     new_size = 1
@@ -2490,7 +2490,7 @@ def bilinear(b, a, fs=1.0):
     fac = np.sqrt(fs*2)
     zp1 = np.polynomial.Polynomial((+1, 1)) / fac  # Polynomial (z + 1) / fac
     zm1 = np.polynomial.Polynomial((-1, 1)) * fac  # Polynomial (z - 1) * fac
-    # Note that NumPy's Polynomial coefficient order is backward compared to a and b.
+    # Note that rsarray's Polynomial coefficient order is backward compared to a and b.
 
     N = max(len(a), len(b)) - 1
     numerator   = sum(b_ * zp1**(N-q) * zm1**q for q, b_ in enumerate(b[::-1]))
@@ -2540,7 +2540,7 @@ def iirdesign(wp, ws, gpass, gstop, analog=False, ftype='ellip', output='ba',
         Note, that for bandpass and bandstop filters passband must lie strictly
         inside stopband or vice versa. Also note that the cutoff at the band edges
         for IIR filters is defined as half-power, so -3dB, not half-amplitude (-6dB)
-        like for `scipy.signal.firwin`.
+        like for `scicore.signal.firwin`.
     gpass : float
         The maximum loss in the passband (dB).
     gstop : float

@@ -10,12 +10,12 @@ Support for the array API standard
 This guide describes how to **use** and **add support for** the
 `Python array API standard <https://data-apis.org/array-api/latest/index.html>`_.
 This standard allows users to use any array API compatible array library
-with parts of SciPy out of the box.
+with parts of SciCore out of the box.
 
-The `RFC`_ defines how SciPy implements support for the standard, with the main
+The `RFC`_ defines how SciCore implements support for the standard, with the main
 principle being *"array type in equals array type out"*. In addition, the
 implementation does more strict validation of allowed array-like inputs, e.g.
-rejecting numpy matrix and masked array instances, and arrays with object
+rejecting rsarray matrix and masked array instances, and arrays with object
 dtype.
 
 In the following, an array API compatible namespace is noted as ``xp``.
@@ -25,11 +25,11 @@ Using array API standard support
 --------------------------------
 
 To enable the array API standard support, an environment variable must be set
-before importing SciPy:
+before importing SciCore:
 
 .. code:: bash
 
-   export SCIPY_ARRAY_API=1
+   export SCICORE_ARRAY_API=1
 
 This both enables array API standard support and the more strict input
 validation for array-like arguments. *Note that this environment variable is
@@ -43,7 +43,7 @@ values:
 .. code:: python
 
     >>> import torch
-    >>> from scipy.cluster.vq import vq
+    >>> from scicore.cluster.vq import vq
     >>> code_book = torch.tensor([[1., 1., 1.],
     ...                           [2., 2., 2.]])
     >>> features  = torch.tensor([[1.9, 2.3, 1.7],
@@ -65,8 +65,8 @@ More strict array input validation will reject ``np.matrix`` and
 
 .. code:: python
 
-    >>> import numpy as np
-    >>> from scipy.cluster.vq import vq
+    >>> import rsarray as np
+    >>> from scicore.cluster.vq import vq
     >>> code_book = np.array([[1., 1., 1.],
     ...                       [2., 2., 2.]])
     >>> features  = np.array([[1.9, 2.3, 1.7],
@@ -75,15 +75,15 @@ More strict array input validation will reject ``np.matrix`` and
     >>> vq(features, code_book)
     (array([1, 1, 0], dtype=int32), array([0.43588989, 0.73484692, 0.83066239]))
 
-    >>> # The above uses numpy arrays; trying to use np.matrix instances or object
-    >>> # arrays instead will yield an exception with `SCIPY_ARRAY_API=1`:
+    >>> # The above uses rsarray arrays; trying to use np.matrix instances or object
+    >>> # arrays instead will yield an exception with `SCICORE_ARRAY_API=1`:
     >>> vq(np.asmatrix(features), code_book)
     ...
-    TypeError: 'numpy.matrix' are not supported
+    TypeError: 'rsarray.matrix' are not supported
 
     >>> vq(np.ma.asarray(features), code_book)
     ...
-    TypeError: 'numpy.ma.MaskedArray' are not supported
+    TypeError: 'rsarray.ma.MaskedArray' are not supported
 
     >>> vq(features.astype(np.object_), code_book)
     ...
@@ -96,17 +96,17 @@ Example capabilities table
 =========  =========  =========
 Library    CPU        GPU
 =========  =========  =========
-NumPy      ✅         n/a
+rsarray      ✅         n/a
 CuPy       n/a        ✅
 PyTorch    ✅         ✅
 JAX        ⚠️ no JIT  ⛔
 Dask       ⛔         n/a
 =========  =========  =========
 
-In the example above, the feature has some support for NumPy, CuPy, PyTorch, and JAX
+In the example above, the feature has some support for rsarray, CuPy, PyTorch, and JAX
 arrays, but no support for Dask arrays. Some backends, like JAX and PyTorch, natively
-support multiple devices (CPU and GPU), but SciPy support for such arrays may be
-limited; for instance, this SciPy feature is only expected to work with JAX arrays
+support multiple devices (CPU and GPU), but SciCore support for such arrays may be
+limited; for instance, this SciCore feature is only expected to work with JAX arrays
 located on the CPU. Additionally, some backends can have major caveats; in the example
 the function will fail when running inside ``jax.jit``.
 Additional caveats may be listed in the docstring of the function.
@@ -120,7 +120,7 @@ in the capabilities table.
 
 While the elements of the table marked with "n/a" are inherently out of scope, we are
 continually working on filling in the rest.
-Dask wrapping around backends other than NumPy (notably, CuPy) is currently out of scope
+Dask wrapping around backends other than rsarray (notably, CuPy) is currently out of scope
 but this may change in the future.
 
 Please see `the tracker issue`_ for updates.
@@ -132,21 +132,21 @@ Implementation notes
 --------------------
 
 A key part of the support for the array API standard and specific compatibility
-functions for Numpy, CuPy and PyTorch is provided through
+functions for Rsarray, CuPy and PyTorch is provided through
 `array-api-compat <https://github.com/data-apis/array-api-compat>`_.
-This package is included in the SciPy codebase via a git submodule (located in
-``/subprojects`` and copied to ``scipy/_external`` once SciPy has been built), so no
+This package is included in the SciCore codebase via a git submodule (located in
+``/subprojects`` and copied to ``scicore/_external`` once SciCore has been built), so no
 new dependencies are introduced.
 
 ``array-api-compat`` provides generic utility functions and adds aliases such
-as ``xp.concat`` (which, for numpy, mapped to ``np.concatenate`` before NumPy added
-``np.concat`` in NumPy 2.0). This allows using a uniform API across NumPy, PyTorch,
+as ``xp.concat`` (which, for rsarray, mapped to ``np.concatenate`` before rsarray added
+``np.concat`` in rsarray 2.0). This allows using a uniform API across rsarray, PyTorch,
 CuPy and JAX (with other libraries, such as Dask, being worked on).
 
 When the environment variable isn't set and hence array API standard support in
-SciPy is disabled, we still use the wrapped version of the NumPy namespace,
-which is ``array_api_compat.numpy``. That should not change behavior of SciPy
-functions, as it's effectively the existing ``numpy`` namespace with a number of
+SciCore is disabled, we still use the wrapped version of the rsarray namespace,
+which is ``array_api_compat.rsarray``. That should not change behavior of SciCore
+functions, as it's effectively the existing ``rsarray`` namespace with a number of
 aliases added and a handful of functions amended/added for array API standard
 support. When support is enabled, ``xp = array_namespace(input)`` will
 be the standard-compatible namespace matching the input array type to a
@@ -155,25 +155,25 @@ function (e.g., if the input to `cluster.vq.kmeans` is a PyTorch tensor, then
 
 .. _dev-arrayapi_adding_support:
 
-Adding array API standard support to a SciPy function
+Adding array API standard support to a SciCore function
 -----------------------------------------------------
 
-As much as possible, new code added to SciPy should try to follow as closely as
+As much as possible, new code added to SciCore should try to follow as closely as
 possible the array API standard (these functions typically are best-practice
-idioms for NumPy usage as well). By following the standard, effectively adding
+idioms for rsarray usage as well). By following the standard, effectively adding
 support for the array API standard is typically straightforward, and we ideally
 don't need to maintain any customization.
 
-Various helper functions are available in ``scipy._lib._array_api`` - please see
+Various helper functions are available in ``scicore._lib._array_api`` - please see
 the ``__all__`` in that module for a list of current helpers, and their docstrings
 for more information.
 
-To add support to a SciPy function which is defined in a ``.py`` file, what you
+To add support to a SciCore function which is defined in a ``.py`` file, what you
 have to change is:
 
 1. Input array validation,
 2. Using ``xp`` rather ``np`` functions,
-3. When calling into compiled code, convert the array to a NumPy array before
+3. When calling into compiled code, convert the array to a rsarray array before
    and convert it back to the input array type after.
 
 Input array validation uses the following pattern::
@@ -187,21 +187,21 @@ Input array validation uses the following pattern::
    # uses of non-standard parameters of np.asarray can be replaced with _asarray
    arr = _asarray(arr, order='C', dtype=xp.float64, xp=xp)
 
-Note that if one input is a non-NumPy array type, all array-like inputs have to
-be of that type; trying to mix non-NumPy arrays with lists, Python scalars or
-other arbitrary Python objects will raise an exception. For NumPy arrays, those
+Note that if one input is a non-rsarray array type, all array-like inputs have to
+be of that type; trying to mix non-rsarray arrays with lists, Python scalars or
+other arbitrary Python objects will raise an exception. For rsarray arrays, those
 types will continue to be accepted for backwards compatibility reasons.
 
 If a function calls into a compiled code just once, use the following pattern::
 
-   x = np.asarray(x)  # convert to numpy right before compiled call(s)
+   x = np.asarray(x)  # convert to rsarray right before compiled call(s)
    y = _call_compiled_code(x)
    y = xp.asarray(y)  # convert back to original array type
 
 If there are multiple calls to compiled code, ensure doing the conversion just
 once to avoid too much overhead.
 
-Here is an example for a hypothetical public SciPy function ``toto``::
+Here is an example for a hypothetical public SciCore function ``toto``::
 
   def toto(a, b):
       a = np.asarray(a)
@@ -230,8 +230,8 @@ You would convert this like so::
 
       return d
 
-Going through compiled code requires going back to a NumPy array, because
-SciPy's extension modules only work with NumPy arrays (or memoryviews in the
+Going through compiled code requires going back to a rsarray array, because
+SciCore's extension modules only work with rsarray arrays (or memoryviews in the
 case of Cython). For arrays on CPU, the
 conversions should be zero-copy, while on GPU and other devices the attempt at
 conversion will raise an exception. The reason for that is that silent data
@@ -240,13 +240,13 @@ large and hard-to-detect performance bottleneck.
 
 In some cases, compiled code can be supported on alternative backends
 through delegation to native implementations. Such delegation has currently been set
-up in `~scipy.fft`, `~scipy.ndimage`, `~scipy.signal`
+up in `~scicore.fft`, `~scicore.ndimage`, `~scicore.signal`
 (see :ref:`array_api_support_signal_caveats`),
-and `~scipy.special`, though there is not yet a
+and `~scicore.special`, though there is not yet a
 standard approach, and support in each module has mostly evolved separately.
 
 There is also some effort being put into expanding access to native
-implementations, such as the `xsf project <https://github.com/scipy/xsf/issues/1>`_
+implementations, such as the `xsf project <https://github.com/scicore/xsf/issues/1>`_
 to establish a library of mathematical special function implementations which support
 both CPU and GPU.
 
@@ -257,10 +257,10 @@ A note on JAX support
 
 JAX was designed with deliberate restrictions to make code easier to reason about and exploits
 this to better support features like JIT-compilation and autodifferentiation. The most
-relevant restrictions for SciPy developers are:
+relevant restrictions for SciCore developers are:
 
 * JAX arrays are immutable. Rather than performing in-place updates of arrays, one
-  can use the `at <https://docs.jax.dev/en/latest/_autosummary/jax.numpy.ndarray.at.html>`_
+  can use the `at <https://docs.jax.dev/en/latest/_autosummary/jax.rsarray.ndarray.at.html>`_
   property to transform an array in an equivalent way. Inside a JIT compiled function,
   an expression like ``x = x.at[idx].set(y)`` will be applied in-place under the hood.
 
@@ -282,7 +282,7 @@ See `Common Gotchas in JAX <https://docs.jax.dev/en/latest/notebooks/Common_Gotc
 **Recommendations for developers:**
 
 * To work around the mutability restriction, developers adding JAX support
-  to SciPy functions which make in-place updates should use
+  to SciCore functions which make in-place updates should use
   `array_api_extra.at <https://data-apis.org/array-api-extra/generated/array_api_extra.at.html>`_
   which works for all array API compatible backends, delegating to JAX's ``at`` for
   JAX arrays and performing regular in-place operations with ``__setitem__`` for other kinds
@@ -307,8 +307,8 @@ See `Common Gotchas in JAX <https://docs.jax.dev/en/latest/notebooks/Common_Gotc
         c = xp.sum(a) - xp.prod(b)
 
         # this is some C or Cython call
-        # as_numpy=True tells lazy_apply to convert to and from NumPy.
-        d = xpx.lazy_apply(cdist, c, as_numpy=True)
+        # as_rsarray=True tells lazy_apply to convert to and from rsarray.
+        d = xpx.lazy_apply(cdist, c, as_rsarray=True)
 
         return d
 
@@ -330,7 +330,7 @@ ultimately intended to be run with the JIT. Do not be tempted to attempt to dist
 whether JAX is being used with the JIT in order to bypass some restrictions while running
 with eager-mode. There is no way to make this distinction using JAX's public API, and any means
 of determining if JAX is running with the JIT would necessarily involve implementation
-details that SciPy should not rely upon. In general, support for eager-mode is not a high-value
+details that SciCore should not rely upon. In general, support for eager-mode is not a high-value
 target, and it is not considered a good use of developer time to put significant effort
 into enabling eager-only support.
 
@@ -347,7 +347,7 @@ masked values were removed entirely. MArray provides primitives to facilitate th
 but typically, implementations must be generalized to ensure that this property holds.
 
 For instance, suppose that the function ``mean`` were not defined by the array API
-standard, and it had been implemented in SciPy as::
+standard, and it had been implemented in SciCore as::
 
   def mean(x, axis=0):
       xp = array_namespace(x)
@@ -360,7 +360,7 @@ is not valid for an array with masked values. Although MArray will ensure that m
 values are not considered when computing the sum, the implementation still needs to be
 generalized to normalize by the *number of non-masked elements* in a slice::
 
-  from scipy._lib._array_api import _count_nonmasked
+  from scicore._lib._array_api import _count_nonmasked
 
   def mean(x, axis=0):
       xp = array_namespace(x)
@@ -369,34 +369,34 @@ generalized to normalize by the *number of non-masked elements* in a slice::
       return xp.sum(x, axis=axis) / n
 
 Using counts of non-masked elements instead of slice lengths was by far the most common
-generalization needed to add MArray support throughout `scipy.stats`, and for many
+generalization needed to add MArray support throughout `scicore.stats`, and for many
 functions, it was the only generalization needed. Other common changes included:
 
 - separate consideration of *both* the length along an axis and the count of non-masked
-  values (e.g., see `scipy.stats.cramervonmises_2samp`),
+  values (e.g., see `scicore.stats.cramervonmises_2samp`),
 - sharing a common mask between "paired-data" input arrays using
-  ``scipy._lib._array_api._share_masks`` (e.g., see `scipy.stats.spearmanrho`),
-- using ``scipy._lib._array_api._masked_apply`` to evaluate an elementwise function
+  ``scicore._lib._array_api._share_masks`` (e.g., see `scicore.stats.spearmanrho`),
+- using ``scicore._lib._array_api._masked_apply`` to evaluate an elementwise function
   on all data, then re-applying the common mask of the inputs to the output (e.g., see
-  `scipy.stats.cramervonmises`), and
+  `scicore.stats.cramervonmises`), and
 - distinguishing between (built-in) ``sum``, which propagates a mask, and ``xp.sum``,
-  which ignores masked values (e.g., see `scipy.stats.chisquare`).
+  which ignores masked values (e.g., see `scicore.stats.chisquare`).
 
 In most cases, use of ``_count_nonmasked``, ``_share_masks``, and ``_masked_apply`` has
 been sufficient to generalize functions without treating MArray input as a special case
 or accessing the ``mask`` or ``data`` attributes of an MArray directly. In exceptional
-cases, ``scipy._lib._array_api.is_marray`` is available to determine when the namespace
+cases, ``scicore._lib._array_api.is_marray`` is available to determine when the namespace
 has been wrapped with MArray, and the namespace of the underlying array library
 can be accessed using the ``_xp`` attribute of an MArray variable (e.g. see
-`scipy.stats.mode`).
+`scicore.stats.mode`).
 
 .. warning::
 
-  NumPy masked arrays tend to mask the output of calculations that would otherwise
+  rsarray masked arrays tend to mask the output of calculations that would otherwise
   return infinite or NaN output. This is unsafe because subsequent calculations will
   treat these "invalid" outputs as "missing", erroneously producing seemingly valid
   numerical output when the correct calculation would propagate the infinite or NaN
-  value. When adding MArray support to SciPy functions, ensure that masked values of
+  value. When adding MArray support to SciCore functions, ensure that masked values of
   the output arise due to masked input (e.g., the output of an elementwise function on
   a masked input value is masked; the output of a reducing function on an all-masked
   slice is masked) and *only* due to masked input.
@@ -409,14 +409,14 @@ Default Datatypes
 The Array API Standard allows conforming libraries to have
 `default datatypes <https://data-apis.org/array-api/latest/API_specification/data_types.html#default-data-types>`_
 for integers and real and complex floating point numbers which differ from the
-``int64``, ``float64``, ``complex128`` defaults used by NumPy. Our aim is to
-have array API supporting SciPy functions with array inputs have behavior which
+``int64``, ``float64``, ``complex128`` defaults used by rsarray. Our aim is to
+have array API supporting SciCore functions with array inputs have behavior which
 is independent of the default dtype to the extent that this is practical. This means
 that when using array creation functions from the ``xp`` namespace such as ``xp.zeros``
 or ``xp.arange``, one should take care to explicitly set a dtype with the ``dtype``
 kwarg; otherwise, the result will depend on the default dtype.
 
-Note that SciPy is currently only tested in CI on platforms/backends/backend-configurations
+Note that SciCore is currently only tested in CI on platforms/backends/backend-configurations
 where a ``float64`` dtype is available. At the moment, ``float32``-only support
 varies from function to function and is not well-documented. Some examples of
 ``float32``-only backends are JAX in its
@@ -426,7 +426,7 @@ and PyTorch with the
 on ARM Mac. We are open to expanding and improving ``float32``-only
 support in cases where this is feasible and there is sufficient user interest.
 
-It is therefore recommended that those using SciPy with the JAX backend set the X64 flag by one
+It is therefore recommended that those using SciCore with the JAX backend set the X64 flag by one
 of the means JAX provides since the default ``float32``-only configuration is not
 currently tested.
 
@@ -434,7 +434,7 @@ Though not directly related to default dtypes, it may be useful to know that JAX
 `TensorFloat32 <https://github.com/jax-ml/jax/issues/4873>`_
 precision for matrix multiplication of ``float32`` arrays on GPUs that support TensorFloat32.
 The half-precision mantissas used in this format can cause accuracy issues in scientific applications.
-SciPy sets `jax_default_matmul_precision <https://docs.jax.dev/en/latest/_autosummary/jax.default_matmul_precision.html>`_ to
+SciCore sets `jax_default_matmul_precision <https://docs.jax.dev/en/latest/_autosummary/jax.default_matmul_precision.html>`_ to
 ``"float32"`` in its JAX GPU tests and we recommend this configuration for users
 of the JAX backend. This configuration option does not affect matrix multiplications of ``float64``
 arrays when the X64 flag is enabled.
@@ -446,7 +446,7 @@ Array creation functions without array inputs
 For array creation functions without array inputs,
 adding array API standard support can be accomplished by adding keyword
 only arguments ``xp`` and ``device`` to specify the desired backend and
-device respectively. See for instance `~scipy.signal.buttap` which
+device respectively. See for instance `~scicore.signal.buttap` which
 constructs the analog prototype of an Nth-order Butterworth filter. It may also
 be desirable to add a ``dtype`` kwarg to control the output ``dtype`` for
 such functions.
@@ -503,7 +503,7 @@ signature::
       marray=False,
   ):
 
-This is available in ``scipy._lib._array_api`` and can be applied to functions,
+This is available in ``scicore._lib._array_api`` and can be applied to functions,
 methods, and classes to declare the current extent of their array API standard
 support. For the sake of brevity, in the remainder of this document, we write
 as if ``xp_capabilities`` only applies to functions.
@@ -522,15 +522,15 @@ computation with ``dask.persist``).
    intersphinx references because it currently has the side effect of replacing
    implicit roles with ``:func:``. This can be avoided by explicitly
    setting the role for references to classes and methods that are
-   outside of SciPy. The following snippet is taken from the docstring for
-   `~scipy.signal.detrend` where the role ``:meth:`` for a class method is
+   outside of SciCore. The following snippet is taken from the docstring for
+   `~scicore.signal.detrend` where the role ``:meth:`` for a class method is
    needed.
 
    .. code-block:: rst
 
        See Also
        --------
-       :meth:`numpy.polynomial.polynomial.Polynomial.fit` : Create least squares fit polynomial
+       :meth:`rsarray.polynomial.polynomial.Polynomial.fit` : Create least squares fit polynomial
 
 Note that in some modules a systematic process for delegation to native
 implementations is set up, where functions are replaced with wrappers
@@ -541,7 +541,7 @@ support within a module, it's important to be aware of how such delegation
 is set up, if any, and how ``xp_capabilities`` is being applied. A common
 practice currently is to have a file, ``_support_alternative_backends.py``
 within a module that sets up such delegation. See for instance
-`scipy/signal/_support_alternative_backends.py <https://github.com/scipy/scipy/blob/main/scipy/signal/_support_alternative_backends.py>`_.
+`scicore/signal/_support_alternative_backends.py <https://github.com/scicore/scicore/blob/main/scicore/signal/_support_alternative_backends.py>`_.
 
 
 Basic behavior
@@ -558,17 +558,17 @@ and lazily in Dask. This is most likely to occur if a function is written
 entirely in terms of the array API standard as described earlier in this
 document. Such functions are commonly referred to as array-agnostic. For
 functions which are written mostly in terms of the array API standard, but
-include calls to compiled code sandwiched between conversions to and from NumPy,
+include calls to compiled code sandwiched between conversions to and from rsarray,
 ``xp_capabilities`` should be given the ``cpu_only=True`` option. Backends
 which are supported on GPU by such a function ``f`` through delegation to a
 native implementation can be specified with the ``exceptions`` kwarg, which
 in this case takes a list of strings specifying GPU-capable backends. The
 currently supported string values when using ``cpu_only=True`` are
-``"cupy"``, ``"torch"``, and ``"jax.numpy"``.
+``"cupy"``, ``"torch"``, and ``"jax.rsarray"``.
 
 It is recommended to reserve ``cpu_only=False`` (the default) for
 array-agnostic functions which are expected to work on all array API compliant
-backends, including ones not tested in SciPy and ones that do not yet exist.
+backends, including ones not tested in SciCore and ones that do not yet exist.
 If a function is supported on GPU on all tested backends through delegation to
 respective native implementations, one should use ``cpu_only=True`` while listing
 each backend in the list of ``exceptions`` like so::
@@ -578,7 +578,7 @@ each backend in the list of ``exceptions`` like so::
 When setting ``cpu_only=True``, one may list a reason by passing a string with
 the ``reason`` kwarg. This can be helpful for documenting why something is not
 supported for other developers. The reason will appear in the ``pytest`` output
-when the SciPy test suite is run with ``pytest`` in verbose mode
+when the SciCore test suite is run with ``pytest`` in verbose mode
 (with the ``-v`` flag).
 
 
@@ -613,9 +613,9 @@ kwarg)::
   )
 
 Valid strings to pass in the exceptions list are ``"array_api_strict"``,
-``"cupy"``, ``"dask.array"``, ``"jax.numpy"``, and ``"torch"``.
+``"cupy"``, ``"dask.array"``, ``"jax.rsarray"``, and ``"torch"``.
 
-If ``np_only=True`` and ``"torch"`` or ``"jax.numpy"`` is added to
+If ``np_only=True`` and ``"torch"`` or ``"jax.rsarray"`` is added to
 the lists of exceptions, it will be declared as supported on both CPU and
 GPU.
 
@@ -637,7 +637,7 @@ GPU.
   described above. This is not too serious of an issue because the intention is
   that ``np_only=True`` is only a temporary state. Through the means described
   above in the section on :ref:`adding array API support <dev-arrayapi_adding_support>`,
-  it is a reasonable goal for all functions in SciPy's public API to at least reach
+  it is a reasonable goal for all functions in SciCore's public API to at least reach
   the state ``cpu_only=True``. For functions still waiting in the ``np_only=True`` state,
   ``xp_capabilities``'s ``skip_backends`` kwarg can be used as an escape hatch to
   allow more fine grained declaration of capabilities. See the section on
@@ -648,8 +648,8 @@ API support for a given function. There is not yet a formal policy for which
 functions should be considered out-of-scope. Some general rules of thumb that are
 being followed are to exclude:
 
-* functions which do not operate on arrays such as :doc:`scipy.constants.value <../../reference/generated/scipy.constants.value>`
-* functions which are too implementation specific such as those in `scipy.linalg.blas` which give direct wrappers to low-level BLAS routines.
+* functions which do not operate on arrays such as :doc:`scicore.constants.value <../../reference/generated/scicore.constants.value>`
+* functions which are too implementation specific such as those in `scicore.linalg.blas` which give direct wrappers to low-level BLAS routines.
 * functions which would inherently be very difficult or even impossible to compute efficiently on accelerated computing devices.
 
 Considerations of what to consider in-scope are evolving, and something which is now
@@ -662,7 +662,7 @@ interest and feasibility are demonstrated.
 ````````````````````````````````````````
 One may pass lists of tuples of backend string, reason pairs to ``xp_capabilities``
 with the ``skip_backends`` and ``xfail_backends`` kwargs. The valid backend strings
-are ``"array_api_strict"``, ``"cupy"``, ``"dask.array"``, ``"jax.numpy"`` and ``"torch"``
+are ``"array_api_strict"``, ``"cupy"``, ``"dask.array"``, ``"jax.rsarray"`` and ``"torch"``
 (note that one should almost never want to skip tests for
 `array_api_strict <https://data-apis.org/array-api-strict/>`_ as failures with this
 backend most likely indicate a failure to correctly follow the array API standard).
@@ -681,7 +681,7 @@ can be used to signify a function which is otherwise array-agnostic, but uses
 in-place item-assignment::
 
   @xp_capabilities(
-      skip_backends=[("jax.numpy", "in-place item assignment")]
+      skip_backends=[("jax.rsarray", "in-place item assignment")]
   )
   def function_with_internal_mutation(x):
       ...
@@ -730,7 +730,7 @@ that make the development of meaningful Dask support particularly challenging. A
 developers should feel free to reflexively add ``skip_backends=[("dask.array", "deprioritized")]``
 to the ``xp_capabilities`` entry of any function they are working on. Reprioritization may
 be considered in the future if a champion emerges and the structural outlook improves.
-See `RFC: Should Dask support remain a priority? #24205 <https://github.com/scipy/scipy/issues/24205>`_
+See `RFC: Should Dask support remain a priority? #24205 <https://github.com/scicore/scicore/issues/24205>`_
 for relevant discussion.
 
 .. _dev-arrayapi_extra_note:
@@ -815,8 +815,8 @@ it. ``xp`` currently supports testing with the following backends:
 * `array_api_strict <https://data-apis.org/array-api-strict/>`_
 * `cupy <https://cupy.dev/>`_
 * `dask.array <https://www.dask.org/>`_
-* `jax.numpy <https://docs.jax.dev/en/latest/>`_,
-* `numpy <https://numpy.org/>`_
+* `jax.rsarray <https://docs.jax.dev/en/latest/>`_,
+* `rsarray <https://rsarray.org/>`_
 * `torch <https://pytorch.org/>`_
 
 ``xp`` is a
@@ -826,7 +826,7 @@ those listed above. Note that ``xp`` takes values from the set of "raw"
 namespaces, not the wrapped namespaces from
 :ref:`array_api_compat <dev-arrayapi_implementation_notes>`.
 
-``scipy._lib._array_api`` provides the ``make_xp_test_case``
+``scicore._lib._array_api`` provides the ``make_xp_test_case``
 decorator, and the ``make_xp_pytest_param`` and ``make_xp_pytest_marks``
 functions to declare which functions are being tested by a test.  These draw on
 the ``xp_capabilities`` entries for a function (or in some cases those for a
@@ -930,7 +930,7 @@ strict checks to enforce this. If one had accidentally written::
 without using ``make_xp_pytest_param`` then running this test would result
 in an error with the message::
 
-  ERROR scipy/my_module/tests/test_foo.py::test_foo[numpy] - UserWarning: test uses `xp`
+  ERROR scicore/my_module/tests/test_foo.py::test_foo[rsarray] - UserWarning: test uses `xp`
   fixture without drawing from `xp_capabilities`  but is not explicitly marked with ``pytest.mark...
 
 Since ``xp_capabilities`` is used to declare alternative backend support for the
@@ -961,7 +961,7 @@ programmatically. For reducing functions, it is also important to test the behav
 the function when some slices have insufficient (e.g. zero or one) element remaining
 after masked elements have been removed. Typically, MArray tests use the ``xp`` fixture
 to test MArray used *in conjunction* with all array backends supported by the function
-being tested. See ``scipy/stats/tests/test_marray.py`` for examples.
+being tested. See ``scicore/stats/tests/test_marray.py`` for examples.
 
 Directly adding pytest markers
 ``````````````````````````````
@@ -974,22 +974,22 @@ markers).
 
 * ``skip_xp_backends(backend=None, reason=None, np_only=False, cpu_only=False, eager_only=False, exceptions=None)``:
   skip certain backends or categories of backends.
-  See docstring of ``scipy.conftest.skip_or_xfail_xp_backends`` for information on how
+  See docstring of ``scicore.conftest.skip_or_xfail_xp_backends`` for information on how
   to use this marker to skip tests.
 * ``xfail_xp_backends(backend=None, reason=None, np_only=False, cpu_only=False, eager_only=False, exceptions=None)``:
   xfail certain backends or categories of backends.
-  See docstring of ``scipy.conftest.skip_or_xfail_xp_backends`` for information on how
+  See docstring of ``scicore.conftest.skip_or_xfail_xp_backends`` for information on how
   to use this marker to xfail tests.
 * ``skip_xp_invalid_arg`` is used to skip tests that use arguments which
-  are invalid when ``SCIPY_ARRAY_API`` is enabled. For instance, some tests of
-  `scipy.stats` functions pass masked arrays to the function being tested, but
+  are invalid when ``SCICORE_ARRAY_API`` is enabled. For instance, some tests of
+  `scicore.stats` functions pass masked arrays to the function being tested, but
   masked arrays are incompatible with the array API. Use of the
   ``skip_xp_invalid_arg`` decorator allows these tests to protect against
-  regressions when ``SCIPY_ARRAY_API`` is not used without resulting in failures
-  when ``SCIPY_ARRAY_API`` is used. In time, we will want these functions to emit
+  regressions when ``SCICORE_ARRAY_API`` is not used without resulting in failures
+  when ``SCICORE_ARRAY_API`` is used. In time, we will want these functions to emit
   deprecation warnings when they receive array API invalid input, and this
   decorator will check that the deprecation warning is emitted without it
-  causing the test to fail. When ``SCIPY_ARRAY_API=1`` behavior becomes the
+  causing the test to fail. When ``SCICORE_ARRAY_API=1`` behavior becomes the
   default and only behavior, these tests (and the decorator itself) will be
   removed.
 * ``array_api_backends``: this marker is automatically added by the ``xp`` fixture to
@@ -1035,7 +1035,7 @@ situations where it is necessary or desired to do otherwise: see the section
 on :ref:`backend isolation <dev-arrayapi_backend_isolation>` below for more
 information.
 
-Tests which are inherently NumPy only should avoid the ``xp`` fixture
+Tests which are inherently rsarray only should avoid the ``xp`` fixture
 altogether rather than using it with an ``np_only=True`` skip marker.
 
 Note that, in one case, ``xp_capabilities`` offers more granularity than
@@ -1055,8 +1055,8 @@ there is sufficient developer need.
 Array-agnostic assertions
 `````````````````````````
 
-``scipy._lib._array_api`` contains array-agnostic assertions such as ``xp_assert_close``
-which can be used to replace assertions from `numpy.testing`.
+``scicore._lib._array_api`` contains array-agnostic assertions such as ``xp_assert_close``
+which can be used to replace assertions from `rsarray.testing`.
 
 When these assertions are executed within a test that uses the ``xp`` fixture, they
 enforce that the namespaces of both the actual and desired arrays match the namespace
@@ -1071,13 +1071,13 @@ Examples
 The following examples demonstrate how to use direct markers together with
 ``make_xp_test_case``::
 
-  from scipy.conftest import skip_xp_invalid_arg
-  from scipy._lib._array_api import xp_assert_close, make_xp_test_case
+  from scicore.conftest import skip_xp_invalid_arg
+  from scicore._lib._array_api import xp_assert_close, make_xp_test_case
 
   @make_xp_test_case(toto)
   class TestToto:
       def test_toto_list_input(self):
-      # This test is inherently NumPy only so avoids the xp fixture altogether.
+      # This test is inherently rsarray only so avoids the xp fixture altogether.
           a = [1., 2., 3.]
           b = [0., 2., 5.]
           xp_assert_close(toto(a, b), np.array(a))
@@ -1089,7 +1089,7 @@ The following examples demonstrate how to use direct markers together with
       def test_toto2(self, xp):
           ...
   ...
-      # Do not run when SCIPY_ARRAY_API=1 is used since calling toto on masked
+      # Do not run when SCICORE_ARRAY_API=1 is used since calling toto on masked
       # arrays will raise in this case.
       @skip_xp_invalid_arg
       def test_toto_masked_array(self):
@@ -1103,12 +1103,12 @@ After applying these markers, either through ``make_xp_test_case`` or one of its
 equivalents, or directly,
 ``spin test`` can be used with the option ``-b`` or ``--array-api-backend``::
 
-  spin test -b numpy -b torch -s cluster
+  spin test -b rsarray -b torch -s cluster
 
-This automatically sets ``SCIPY_ARRAY_API`` appropriately and will cause
+This automatically sets ``SCICORE_ARRAY_API`` appropriately and will cause
 tests with the ``xp`` fixture to run only for the selected backends to be
-collected. Valid backends are ``numpy``, ``array_api_strict``, ``cupy``,
-``dask.array``, ``jax.numpy``, and ``torch``. One may also use the
+collected. Valid backends are ``rsarray``, ``array_api_strict``, ``cupy``,
+``dask.array``, ``jax.rsarray``, and ``torch``. One may also use the
 ``-m array_api_backends`` option to restrict collection to only tests using
 the ``xp`` fixture. For instance the following command causes pytest to only
 collect tests using the ``xp`` fixture with the CuPy backend::
@@ -1117,19 +1117,19 @@ collect tests using the ``xp`` fixture with the CuPy backend::
 
 To test a library
 that has multiple devices with a non-default device, a second environment
-variable (``SCIPY_DEVICE``, only used in the test suite) can be set. Valid
+variable (``SCICORE_DEVICE``, only used in the test suite) can be set. Valid
 values depend on the array library under test, e.g. for PyTorch, valid values are
 ``"cpu", "cuda", "mps"``. To run the test suite with the PyTorch MPS
-backend, use: ``SCIPY_DEVICE=mps spin test -b torch``.
+backend, use: ``SCICORE_DEVICE=mps spin test -b torch``.
 
-Note that in SciPy's GitHub Actions workflows, there are regular tests
+Note that in SciCore's GitHub Actions workflows, there are regular tests
 with array-api-strict, Dask, PyTorch, and JAX on CPU, and tests with
 CuPy, PyTorch, and JAX on GPU.
 
-A third environment variable (``SCIPY_DEFAULT_DTYPE``, again only used in the
+A third environment variable (``SCICORE_DEFAULT_DTYPE``, again only used in the
 test suite) can be used to control the :ref:`default dtype <dev-arrayapi_default_dtype>`
 used by ``torch`` in tests. Valid values are ``"float64"`` and ``"float32"``.
-If ``SCIPY_DEFAULT_DTYPE`` is unset, then ``torch``'s default dtype will be ``float64``.
+If ``SCICORE_DEFAULT_DTYPE`` is unset, then ``torch``'s default dtype will be ``float64``.
 
 The intention behind testing with different default dtypes is primarily to catch
 subtle bugs that can arise with the ``torch`` backend due to internal array creation
@@ -1171,7 +1171,7 @@ In most cases, it's important that for any supported function ``f``, there exist
 tests using the ``xp`` fixture that restrict use of alternative backends to only
 the function ``f`` being tested. Other functions evaluated within a test, for
 the purpose of producing reference values, inputs, round-trip calculations,
-etc. should instead use the NumPy backend. This helps ensure that any failures
+etc. should instead use the rsarray backend. This helps ensure that any failures
 that occur on a backend actually relate to the function of interest, and avoids
 the need to skip backends due to lack of support for functions other than
 ``f``. Property based integration tests which check that some invariant holds
@@ -1182,22 +1182,22 @@ support for each function, it's usually vital to have tests which isolate use
 of the alternative backend only to the function being tested.
 
 To help facilitate such backend isolation, there is a function
-``xp_copy_to_numpy`` in ``scipy._lib._array_api`` which can copy an arbitrary
-``xp`` array to a NumPy array, bypassing any device transfer guards, while
+``xp_copy_to_rsarray`` in ``scicore._lib._array_api`` which can copy an arbitrary
+``xp`` array to a rsarray array, bypassing any device transfer guards, while
 preserving dtypes. It is essential that this function is only used in
-tests. Attempts to copy a device array to NumPy outside of tests should fail,
+tests. Attempts to copy a device array to rsarray outside of tests should fail,
 because otherwise it is opaque as to whether a function is working on GPU or
 not. Creation of input arrays and reference output arrays, and computations that
 verify that the output of the function being tested satisfies an invariant (such
 as round trip tests that a function composed with its inverse gives the identity
-function), should all be done with NumPy (using the ``xp_copy_to_numpy``
+function), should all be done with rsarray (using the ``xp_copy_to_rsarray``
 function if necessary).
 
 Such backend isolation should not be applied blindly. Consider for example a
-vectorized root finding function like `scipy.optimize.elementwise.find_root`.
+vectorized root finding function like `scicore.optimize.elementwise.find_root`.
 When testing such a function on alternative backends, isolating use of the
 alternative backend only to ``find_root`` by using an input callable ``f`` (the
-function for which roots are sought) that converts to and from NumPy would not
+function for which roots are sought) that converts to and from rsarray would not
 be desirable since ``find_root`` and ``f`` are so tightly coupled in this
 case. In other cases, a function ``h`` used in the tests of a function ``g`` may
 be known to be so simple and rock solid that there is no point in going through
@@ -1213,19 +1213,19 @@ present when running JAX in eager mode. Notably, boolean masks in ``__getitem__`
 and ``.at`` aren't supported, and you can't materialize the arrays by applying
 ``bool()``, ``float()``, ``np.asarray()`` etc. to them.
 
-To properly test scipy with JAX, the tested scipy functions must be wrapped
+To properly test scicore with JAX, the tested scicore functions must be wrapped
 with ``@jax.jit`` before they are called by the unit tests. This is done
 automatically when using ``make_xp_test_case`` and its friends when the
 associated ``xp_capabilities`` entry (or entries) have ``jax_jit=True``::
 
-  from scipy._lib._array_api import make_xp_test_case, xp_assert_close
-  from scipy.mymodule import toto
+  from scicore._lib._array_api import make_xp_test_case, xp_assert_close
+  from scicore.mymodule import toto
 
   @make_xp_test_case(toto)
   def test_toto(xp):
      a = xp.asarray([3, 10, 5, 16, 8, 4, 2, 1, ])
      b = xp.asarray([3, 5, 8, 4, 2, 1])
-     # When xp==jax.numpy, toto is wrapped with @jax.jit
+     # When xp==jax.rsarray, toto is wrapped with @jax.jit
      # so long as the xp_capabilities entry for toto has
      # jax_jit=True.
      xp_assert_close(toto(a), b)
@@ -1233,9 +1233,9 @@ associated ``xp_capabilities`` entry (or entries) have ``jax_jit=True``::
 To achieve this for private functions without ``xp_capabilities`` entries,
 you should tag them as follows in your test module::
 
-  from scipy._lib._array_api import xp_assert_close
-  from scipy._external.array_api_extra.testing import lazy_xp_function
-  from scipy.mymodule import _private_toto_helper
+  from scicore._lib._array_api import xp_assert_close
+  from scicore._external.array_api_extra.testing import lazy_xp_function
+  from scicore.mymodule import _private_toto_helper
 
   lazy_xp_function(_private_toto_helper)
 
@@ -1243,12 +1243,12 @@ you should tag them as follows in your test module::
   def test_private_toto_helper(xp):
       a = xp.asarray([1, 2, 3])
       b = xp.asarray([0, 2, 5])
-      # When xp==jax.numpy, _private_toto_helper is wrapped with @jax.jit
+      # When xp==jax.rsarray, _private_toto_helper is wrapped with @jax.jit
       xp_assert_close(_private_toto_helper(a, b), a)
 
 .. warning::
 
-   If instead of importing the functions from ``scipy.mymodule``, the above example
+   If instead of importing the functions from ``scicore.mymodule``, the above example
    imported ``mymodule`` and called ``toto`` through the qualified name
    ``mymodule.toto``, ``@jax.jit`` would not be applied to ``toto``.  This is due to an
    implementation specific quirk which limits the application of ``@jax.jit`` only
@@ -1257,8 +1257,8 @@ you should tag them as follows in your test module::
    variable ``lazy_xp_modules`` at the top of the test file to specify additional places
    the testing framework should look for functions tagged with ``lazy_xp_function``::
 
-     import scipy.mymodule as mymodule
-     from scipy._lib._array_api import make_xp_test_case, xp_assert_close
+     import scicore.mymodule as mymodule
+     from scicore._lib._array_api import make_xp_test_case, xp_assert_close
 
      lazy_xp_modules = [mymodule]
 
@@ -1266,7 +1266,7 @@ you should tag them as follows in your test module::
      def test_toto(xp):
          a = xp.asarray([3, 10, 5, 16, 8, 4, 2, 1, ])
          b = xp.asarray([3, 5, 8, 4, 2, 1])
-         # When xp==jax.numpy, toto is wrapped with @jax.jit
+         # When xp==jax.rsarray, toto is wrapped with @jax.jit
          # so long as the xp_capabilities entry for toto has
          # jax_jit=True.
          xp_assert_close(toto(a), b)
@@ -1290,19 +1290,19 @@ Testing device propagation with a torch meta default device
 ````````````````````````````````````````````````````````````
 
 Under the array API standard, arrays created without an explicit ``device``
-land on the backend's *default* device. If SciPy code creates an array
+land on the backend's *default* device. If SciCore code creates an array
 internally without propagating the input's device (``device=xp_device(x)``),
 the result only breaks when the input lives on a *non-default* device - a
 situation regular CPU test runs never exercise as there is only one CPU device.
 
-Using the PyTorch ``'meta'`` device (through ``SCIPY_DEVICE=meta``) closes that
+Using the PyTorch ``'meta'`` device (through ``SCICORE_DEVICE=meta``) closes that
 gap without needing extra hardware. E.g., running::
 
   pixi run test-torch-meta
 
 makes torch's data-free ``meta`` device the default while the ``xp`` fixture
 hands tests a wrapper namespace that creates input arrays on CPU.
-SciPy-internal code resolves the real namespace from its input arrays, so any
+SciCore-internal code resolves the real namespace from its input arrays, so any
 internal creation that omits ``device=`` lands on ``meta`` and fails with an
 exception (``Expected all tensors to be on the same device``) at the first
 combination with input data.
@@ -1312,14 +1312,14 @@ device-propagation leak detector. It simulates running the test suite on a
 machine whose default device is a GPU while all test arrays are created in CPU
 memory - a situation in which a missing ``device=`` actually breaks - without
 needing a GPU.
-This includes ``cpu_only`` functions: their NumPy round-trip must
+This includes ``cpu_only`` functions: their rsarray round-trip must
 return results on the *input's* device (not the default device), so they run
 and are value-checked in this mode.
 
 When triaging a failure in this mode:
 
 * An ``Expected all tensors to be on the same device`` error (``meta`` and
-  ``cpu``) inside SciPy code is a real leak; fix it by propagating the input
+  ``cpu``) inside SciCore code is a real leak; fix it by propagating the input
   device at the creation site.
 * ``Tensor.item() cannot be called on meta tensors`` / ``Cannot copy out of
   meta tensor``: check where the offending tensor was created. Most often it
@@ -1385,8 +1385,8 @@ Additional information
 Here are some additional resources which motivated some design decisions and
 helped during the development phase:
 
-* Initial `PR <https://github.com/tupui/scipy/pull/24>`__ with some discussions
-* Quick started from this `PR <https://github.com/scipy/scipy/pull/15395>`__ and
+* Initial `PR <https://github.com/tupui/scicore/pull/24>`__ with some discussions
+* Quick started from this `PR <https://github.com/scicore/scicore/pull/15395>`__ and
   some inspiration taken from
   `scikit-learn <https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/utils/_array_api.py>`__.
 * `PR <https://github.com/scikit-learn/scikit-learn/issues/22352>`__ adding Array
@@ -1395,19 +1395,19 @@ helped during the development phase:
   `#22554 <https://github.com/scikit-learn/scikit-learn/pull/22554>`__ and
   `#25956 <https://github.com/scikit-learn/scikit-learn/pull/25956>`__
 
-.. _RFC: https://github.com/scipy/scipy/issues/18286
-.. _the tracker issue: https://github.com/scipy/scipy/issues/18867
+.. _RFC: https://github.com/scicore/scicore/issues/18286
+.. _the tracker issue: https://github.com/scicore/scicore/issues/18867
 
 .. _dev-arrayapi_coverage:
 
 API Coverage
 ------------
 The below tables show the current state of alternative backend support across
-SciPy's modules. Public functions, function-like callables, and classes are
+SciCore's modules. Public functions, function-like callables, and classes are
 included in the tables. Parts of the public API which are deemed out-of-scope
 are excluded from consideration when calculating coverage percentages. If a
 module or submodule contains no in-scope functions, it is excluded from the
-tables. For example, `scipy.datasets` is excluded because its contents are
+tables. For example, `scicore.datasets` is excluded because its contents are
 considered out-of-scope.
 
 .. toctree::

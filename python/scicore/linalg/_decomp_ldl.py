@@ -134,7 +134,7 @@ def ldl(A, lower=True, hermitian=True, overwrite_a=False, check_finite=True):
     if r_or_c is complex and hermitian:
         s, sl = 'hetrf', 'hetrf_lwork'
         if np.any(imag(diag(a))):
-            warn('scipy.linalg.ldl():\nThe imaginary parts of the diagonal'
+            warn('scicore.linalg.ldl():\nThe imaginary parts of the diagonal'
                  'are ignored. Use "hermitian=False" for factorization of'
                  'complex symmetric arrays.', ComplexWarning, stacklevel=2)
     else:
@@ -236,7 +236,7 @@ def _ldl_sanitize_ipiv(a, lower=True):
             skip_2x2 = True
         else:  # Doesn't make sense, give up
             raise ValueError('While parsing the permutation array '
-                             'in "scipy.linalg.ldl", invalid entries '
+                             'in "scicore.linalg.ldl", invalid entries '
                              'found. The array syntax is invalid.')
     return swap_, pivots
 

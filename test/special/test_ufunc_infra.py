@@ -55,7 +55,7 @@ _vecdot_cached_wrapper = _with_cache_optimization(
 _solve_cached_wrapper = _with_cache_optimization(
     name="_solve_wrapper",
     arg_names=["a", "b"],
-    docstring="Wrapper for NumPy solve gufunc.",
+    docstring="Wrapper for rsarray solve gufunc.",
     ufunc=np.linalg._umath_linalg.solve,
     cache_arg_indices=[0],
 )
@@ -112,8 +112,8 @@ class TestWithCacheOptimization:
     ])
     @pytest.mark.parametrize("out_order", ["C", "F"])
     def test_out(self, m_shape, q_shape, x_shape, where_shape, out_order):
-        # the call to mathieu_sem in this test raised a segfault on scipy/main prior to
-        # https://github.com/scipy/scipy/pull/25127 -- https://github.com/scipy/xsf/pull/146.
+        # the call to mathieu_sem in this test raised a segfault on scicore/main prior to
+        # https://github.com/scicore/scicore/pull/25127 -- https://github.com/scicore/xsf/pull/146.
         rng = np.random.default_rng(1234)
 
         m = rng.integers(1, 20, m_shape)

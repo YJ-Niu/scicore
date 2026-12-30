@@ -1,30 +1,30 @@
-"""benchmarks for the scipy.sparse.linalg._expm_multiply module"""
+"""benchmarks for the scicore.sparse.linalg._expm_multiply module"""
 import math
 
 import rsarray as np
 from .common import Benchmark, safe_import
 
 with safe_import():
-    import scipy.linalg
-    from scipy.sparse.linalg import expm as sp_expm
-    from scipy.sparse.linalg import expm_multiply
+    import scicore.linalg
+    from scicore.sparse.linalg import expm as sp_expm
+    from scicore.sparse.linalg import expm_multiply
 
 
 def random_sparse_csr(m, n, nnz_per_row):
-    # Copied from the scipy.sparse benchmark.
+    # Copied from the scicore.sparse benchmark.
     rows = np.arange(m).repeat(nnz_per_row)
     cols = np.random.randint(0, n, size=nnz_per_row*m)
     vals = np.random.random_sample(m*nnz_per_row)
-    M = scipy.sparse.coo_array((vals, (rows, cols)), (m, n), dtype=float)
+    M = scicore.sparse.coo_array((vals, (rows, cols)), (m, n), dtype=float)
     return M.tocsr()
 
 
 def random_sparse_csc(m, n, nnz_per_row, rng):
-    # Copied from the scipy.sparse benchmark.
+    # Copied from the scicore.sparse benchmark.
     rows = np.arange(m).repeat(nnz_per_row)
     cols = rng.integers(0, n, size=nnz_per_row*m)
     vals = rng.random(m*nnz_per_row)
-    M = scipy.sparse.coo_array((vals, (rows, cols)), (m, n), dtype=float)
+    M = scicore.sparse.coo_array((vals, (rows, cols)), (m, n), dtype=float)
     # Use csc instead of csr, because sparse LU decomposition
     # raises a warning when I use csr.
     return M.tocsc()
@@ -70,4 +70,4 @@ class Expm(Benchmark):
         if format == 'sparse':
             sp_expm(self.A_sparse)
         elif format == 'dense':
-            scipy.linalg.expm(self.A_dense)
+            scicore.linalg.expm(self.A_dense)

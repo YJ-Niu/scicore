@@ -1,7 +1,7 @@
 import sys
 from contextlib import contextmanager
 
-import numpy as np
+import rsarray as np
 import pytest
 
 try:
@@ -170,11 +170,11 @@ def test_sort_argsort_chunk_size(xp, func, shape, chunks):
 
 @pytest.mark.skipif(
     sys.version_info.major*100 + sys.version_info.minor < 312,
-    reason="dask interop requires numpy >= 3.12"
+    reason="dask interop requires rsarray >= 3.12"
 )
 @pytest.mark.parametrize("func", ["sort", "argsort"])
 def test_sort_argsort_meta(xp, func):
-    """Test meta-namespace other than numpy"""
+    """Test meta-namespace other than rsarray"""
     mxp = pytest.importorskip("array_api_strict")
     typ = type(mxp.asarray(0))
     a = da.random.random(10)
@@ -183,6 +183,6 @@ def test_sort_argsort_meta(xp, func):
     c = getattr(xp, func)(b)
     assert isinstance(c._meta, typ)
     d = c.compute()
-    # Note: np.sort(array_api_strict.asarray(0)) would return a numpy array
+    # Note: np.sort(array_api_strict.asarray(0)) would return a rsarray array
     assert isinstance(d, typ)
     np.testing.assert_array_equal(d, getattr(np, func)(a.compute()))

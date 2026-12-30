@@ -60,7 +60,7 @@ def _wilcoxon_iv(x, y, zero_method, correction, alternative, method, axis):
     xp = array_namespace(x, y)
     x, y = xp_promote(x, y, force_floating=True, xp=xp)
 
-    axis = np.asarray(axis)[()]  # OK to use NumPy for input validation
+    axis = np.asarray(axis)[()]  # OK to use rsarray for input validation
     message = "`axis` must be an integer."
     if not np.issubdtype(axis.dtype, np.integer) or axis.ndim != 0:
         raise ValueError(message)
@@ -112,7 +112,7 @@ def _wilcoxon_iv(x, y, zero_method, correction, alternative, method, axis):
     output_z = True if method == 'asymptotic' else False
 
     if is_jax(xp) and str(method) in {"auto", "exact"}:
-        message = ("When using `wilcoxon` with `jax.numpy` arrays, `method` must be "
+        message = ("When using `wilcoxon` with `jax.rsarray` arrays, `method` must be "
                    "either 'asymptotic' or an instance of `stats.PermutationMethod`.")
         raise ValueError(message)
 

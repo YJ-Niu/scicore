@@ -1,6 +1,6 @@
 """Stub replacement for the deleted Cython ``_ansari_swilk_statistics`` extension.
 
-Provides Ansari-Bradley statistic helpers used by ``scipy.stats``.
+Provides Ansari-Bradley statistic helpers used by ``scicore.stats``.
 This is a stub: real implementations should be ported to Rust under
 ``rust/src/``.
 """

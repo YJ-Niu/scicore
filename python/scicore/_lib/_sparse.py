@@ -38,5 +38,5 @@ def issparse(x):
     False
     >>> issparse(5)
     False
-    """  # numpydoc ignore=SS03
+    """  # rsarraydoc ignore=SS03
     return isinstance(x, SparseABC)

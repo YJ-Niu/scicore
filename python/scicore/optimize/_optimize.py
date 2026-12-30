@@ -135,7 +135,7 @@ class OptimizeResult(_RichResult):
     hess_inv : object
         Inverse of the objective function's Hessian; may be an approximation.
         Not available for all solvers. The type of this attribute may be
-        either np.ndarray or scipy.sparse.linalg.LinearOperator.
+        either np.ndarray or scicore.sparse.linalg.LinearOperator.
     nfev, njev, nhev : int
         Number of evaluations of the objective functions and of its
         Jacobian and Hessian.
@@ -157,7 +157,7 @@ class OptimizeResult(_RichResult):
 
 
 class OptimizeWarning(UserWarning):
-    """General warning for :mod:`scipy.optimize`."""
+    """General warning for :mod:`scicore.optimize`."""
     pass
 
 def _check_positive_definite(Hk):
@@ -179,7 +179,7 @@ def _check_unknown_options(unknown_options):
     if unknown_options:
         msg = ", ".join(map(str, unknown_options.keys()))
         # Stack level 4: this is called from _minimize_*, which is
-        # called from another function in SciPy. Level 4 is the first
+        # called from another function in SciCore. Level 4 is the first
         # level in user code.
         warnings.warn(f"Unknown solver options: {msg}", OptimizeWarning, stacklevel=4)
 
@@ -1630,7 +1630,7 @@ def fmin_cg(f, x0, fprime=None, args=(), gtol=1e-5, norm=np.inf,
 
     See Also
     --------
-    minimize : common interface to all `scipy.optimize` algorithms for
+    minimize : common interface to all `scicore.optimize` algorithms for
                unconstrained and constrained minimization of multivariate
                functions. It provides an alternative way to call
                ``fmin_cg``, by specifying ``method='CG'``.
@@ -1975,10 +1975,10 @@ def fmin_ncg(f, x0, fprime, fhess_p=None, fhess=None, args=(), avextol=1e-5,
     Newton-CG methods are also called truncated Newton methods. This
     function differs from scicore.optimize.fmin_tnc because
 
-    1. scipy.optimize.fmin_ncg is written purely in Python using NumPy
-        and scipy while scipy.optimize.fmin_tnc calls a C function.
-    2. scipy.optimize.fmin_ncg is only for unconstrained minimization
-        while scipy.optimize.fmin_tnc is for unconstrained minimization
+    1. scicore.optimize.fmin_ncg is written purely in Python using rsarray
+        and scicore while scicore.optimize.fmin_tnc calls a C function.
+    2. scicore.optimize.fmin_ncg is only for unconstrained minimization
+        while scicore.optimize.fmin_tnc is for unconstrained minimization
         or box constrained minimization. (Box constraints give
         lower and upper bounds for each variable separately.)
 
@@ -2647,7 +2647,7 @@ def brent(func, args=(), brack=None, tol=1.48e-8, full_output=0, maxiter=500):
         Either a triple ``(xa, xb, xc)`` satisfying ``xa < xb < xc`` and
         ``func(xb) < func(xa) and  func(xb) < func(xc)``, or a pair
         ``(xa, xb)`` to be used as initial points for a downhill bracket search
-        (see `scipy.optimize.bracket`).
+        (see `scicore.optimize.bracket`).
         The minimizer ``x`` will not necessarily satisfy ``xa <= x <= xb``.
     tol : float, optional
         Relative error in solution `xopt` acceptable for convergence.
@@ -2679,7 +2679,7 @@ def brent(func, args=(), brack=None, tol=1.48e-8, full_output=0, maxiter=500):
     convergence of golden section method.
 
     Does not ensure that the minimum lies in the range specified by
-    `brack`. See `scipy.optimize.fminbound`.
+    `brack`. See `scicore.optimize.fminbound`.
 
     Examples
     --------
@@ -2788,7 +2788,7 @@ def golden(func, args=(), brack=None, tol=_epsilon,
         Either a triple ``(xa, xb, xc)`` where ``xa < xb < xc`` and
         ``func(xb) < func(xa) and  func(xb) < func(xc)``, or a pair (xa, xb)
         to be used as initial points for a downhill bracket search (see
-        `scipy.optimize.bracket`).
+        `scicore.optimize.bracket`).
         The minimizer ``x`` will not necessarily satisfy ``xa <= x <= xb``.
     tol : float, optional
         x tolerance stop criterion
@@ -3135,10 +3135,10 @@ def _recover_from_bracket_error(solver, fun, bracket, args, **options):
     # incorrect without warning/error if the original bracket is invalid.
     # gh-14858 noticed the problem, and the following is the desired
     # behavior:
-    # - `scipy.optimize.bracket`, `scipy.optimize.brent`, and
-    #   `scipy.optimize.golden` should raise an error if the bracket is
+    # - `scicore.optimize.bracket`, `scicore.optimize.brent`, and
+    #   `scicore.optimize.golden` should raise an error if the bracket is
     #   invalid, as opposed to silently returning garbage
-    # - `scipy.optimize.minimize_scalar` should return with `success=False`
+    # - `scicore.optimize.minimize_scalar` should return with `success=False`
     #   and other information
     # The changes that would be required to achieve this the traditional
     # way (`return`ing all the required information from bracket all the way
@@ -3450,7 +3450,7 @@ def _minimize_powell(func, x0, args=(), callback=None, bounds=None,
         derivatives (`fun`, `jac` and `hess` functions).
     method : str or callable, optional
         The present documentation is specific to ``method='powell'``, but other
-        options are available. See documentation for `scipy.optimize.minimize`.
+        options are available. See documentation for `scicore.optimize.minimize`.
     bounds : sequence or `Bounds`, optional
         Bounds on decision variables. There are two ways to specify the bounds:
 
@@ -3693,7 +3693,7 @@ def brute(func, ranges, args=(), Ns=20, full_output=0, finish=fmin,
     minimum of the function.
 
     The function is evaluated everywhere in the range with the datatype of the
-    first call to the function, as enforced by the ``vectorize`` NumPy
+    first call to the function, as enforced by the ``vectorize`` rsarray
     function. The value and type of the function evaluation returned when
     ``full_output=True`` are affected in addition by the ``finish`` argument
     (see Notes).
@@ -3988,7 +3988,7 @@ def show_options(solver=None, method=None, disp=True):
     -----
     The solver-specific methods are:
 
-    `scipy.optimize.minimize`
+    `scicore.optimize.minimize`
 
     - :ref:`Nelder-Mead <optimize.minimize-neldermead>`
     - :ref:`Powell      <optimize.minimize-powell>`
@@ -4003,7 +4003,7 @@ def show_options(solver=None, method=None, disp=True):
     - :ref:`dogleg      <optimize.minimize-dogleg>`
     - :ref:`trust-ncg   <optimize.minimize-trustncg>`
 
-    `scipy.optimize.root`
+    `scicore.optimize.root`
 
     - :ref:`hybr              <optimize.root-hybr>`
     - :ref:`lm                <optimize.root-lm>`
@@ -4016,13 +4016,13 @@ def show_options(solver=None, method=None, disp=True):
     - :ref:`krylov            <optimize.root-krylov>`
     - :ref:`df-sane           <optimize.root-dfsane>`
 
-    `scipy.optimize.minimize_scalar`
+    `scicore.optimize.minimize_scalar`
 
     - :ref:`brent       <optimize.minimize_scalar-brent>`
     - :ref:`golden      <optimize.minimize_scalar-golden>`
     - :ref:`bounded     <optimize.minimize_scalar-bounded>`
 
-    `scipy.optimize.root_scalar`
+    `scicore.optimize.root_scalar`
 
     - :ref:`bisect  <optimize.root_scalar-bisect>`
     - :ref:`brentq  <optimize.root_scalar-brentq>`
@@ -4033,7 +4033,7 @@ def show_options(solver=None, method=None, disp=True):
     - :ref:`secant  <optimize.root_scalar-secant>`
     - :ref:`halley  <optimize.root_scalar-halley>`
 
-    `scipy.optimize.linprog`
+    `scicore.optimize.linprog`
 
     - :ref:`simplex           <optimize.linprog-simplex>`
     - :ref:`interior-point    <optimize.linprog-interior-point>`
@@ -4042,7 +4042,7 @@ def show_options(solver=None, method=None, disp=True):
     - :ref:`highs-ds          <optimize.linprog-highs-ds>`
     - :ref:`highs-ipm         <optimize.linprog-highs-ipm>`
 
-    `scipy.optimize.quadratic_assignment`
+    `scicore.optimize.quadratic_assignment`
 
     - :ref:`faq             <optimize.qap-faq>`
     - :ref:`2opt            <optimize.qap-2opt>`
@@ -4070,65 +4070,65 @@ def show_options(solver=None, method=None, disp=True):
 
     doc_routines = {
         'minimize': (
-            ('bfgs', 'scipy.optimize._optimize._minimize_bfgs'),
-            ('cg', 'scipy.optimize._optimize._minimize_cg'),
-            ('cobyla', 'scipy.optimize._cobyla_py._minimize_cobyla'),
-            ('cobyqa', 'scipy.optimize._cobyqa_py._minimize_cobyqa'),
-            ('dogleg', 'scipy.optimize._trustregion_dogleg._minimize_dogleg'),
-            ('l-bfgs-b', 'scipy.optimize._lbfgsb_py._minimize_lbfgsb'),
-            ('nelder-mead', 'scipy.optimize._optimize._minimize_neldermead'),
-            ('newton-cg', 'scipy.optimize._optimize._minimize_newtoncg'),
-            ('powell', 'scipy.optimize._optimize._minimize_powell'),
-            ('slsqp', 'scipy.optimize._slsqp_py._minimize_slsqp'),
-            ('tnc', 'scipy.optimize._tnc._minimize_tnc'),
+            ('bfgs', 'scicore.optimize._optimize._minimize_bfgs'),
+            ('cg', 'scicore.optimize._optimize._minimize_cg'),
+            ('cobyla', 'scicore.optimize._cobyla_py._minimize_cobyla'),
+            ('cobyqa', 'scicore.optimize._cobyqa_py._minimize_cobyqa'),
+            ('dogleg', 'scicore.optimize._trustregion_dogleg._minimize_dogleg'),
+            ('l-bfgs-b', 'scicore.optimize._lbfgsb_py._minimize_lbfgsb'),
+            ('nelder-mead', 'scicore.optimize._optimize._minimize_neldermead'),
+            ('newton-cg', 'scicore.optimize._optimize._minimize_newtoncg'),
+            ('powell', 'scicore.optimize._optimize._minimize_powell'),
+            ('slsqp', 'scicore.optimize._slsqp_py._minimize_slsqp'),
+            ('tnc', 'scicore.optimize._tnc._minimize_tnc'),
             ('trust-ncg',
-             'scipy.optimize._trustregion_ncg._minimize_trust_ncg'),
+             'scicore.optimize._trustregion_ncg._minimize_trust_ncg'),
             ('trust-constr',
-             'scipy.optimize._trustregion_constr.'
+             'scicore.optimize._trustregion_constr.'
              '_minimize_trustregion_constr'),
             ('trust-exact',
-             'scipy.optimize._trustregion_exact._minimize_trustregion_exact'),
+             'scicore.optimize._trustregion_exact._minimize_trustregion_exact'),
             ('trust-krylov',
-             'scipy.optimize._trustregion_krylov._minimize_trust_krylov'),
+             'scicore.optimize._trustregion_krylov._minimize_trust_krylov'),
         ),
         'root': (
-            ('hybr', 'scipy.optimize._minpack_py._root_hybr'),
-            ('lm', 'scipy.optimize._root._root_leastsq'),
-            ('broyden1', 'scipy.optimize._root._root_broyden1_doc'),
-            ('broyden2', 'scipy.optimize._root._root_broyden2_doc'),
-            ('anderson', 'scipy.optimize._root._root_anderson_doc'),
-            ('diagbroyden', 'scipy.optimize._root._root_diagbroyden_doc'),
-            ('excitingmixing', 'scipy.optimize._root._root_excitingmixing_doc'),
-            ('linearmixing', 'scipy.optimize._root._root_linearmixing_doc'),
-            ('krylov', 'scipy.optimize._root._root_krylov_doc'),
-            ('df-sane', 'scipy.optimize._spectral._root_df_sane'),
+            ('hybr', 'scicore.optimize._minpack_py._root_hybr'),
+            ('lm', 'scicore.optimize._root._root_leastsq'),
+            ('broyden1', 'scicore.optimize._root._root_broyden1_doc'),
+            ('broyden2', 'scicore.optimize._root._root_broyden2_doc'),
+            ('anderson', 'scicore.optimize._root._root_anderson_doc'),
+            ('diagbroyden', 'scicore.optimize._root._root_diagbroyden_doc'),
+            ('excitingmixing', 'scicore.optimize._root._root_excitingmixing_doc'),
+            ('linearmixing', 'scicore.optimize._root._root_linearmixing_doc'),
+            ('krylov', 'scicore.optimize._root._root_krylov_doc'),
+            ('df-sane', 'scicore.optimize._spectral._root_df_sane'),
         ),
         'root_scalar': (
-            ('bisect', 'scipy.optimize._root_scalar._root_scalar_bisect_doc'),
-            ('brentq', 'scipy.optimize._root_scalar._root_scalar_brentq_doc'),
-            ('brenth', 'scipy.optimize._root_scalar._root_scalar_brenth_doc'),
-            ('ridder', 'scipy.optimize._root_scalar._root_scalar_ridder_doc'),
-            ('toms748', 'scipy.optimize._root_scalar._root_scalar_toms748_doc'),
-            ('secant', 'scipy.optimize._root_scalar._root_scalar_secant_doc'),
-            ('newton', 'scipy.optimize._root_scalar._root_scalar_newton_doc'),
-            ('halley', 'scipy.optimize._root_scalar._root_scalar_halley_doc'),
+            ('bisect', 'scicore.optimize._root_scalar._root_scalar_bisect_doc'),
+            ('brentq', 'scicore.optimize._root_scalar._root_scalar_brentq_doc'),
+            ('brenth', 'scicore.optimize._root_scalar._root_scalar_brenth_doc'),
+            ('ridder', 'scicore.optimize._root_scalar._root_scalar_ridder_doc'),
+            ('toms748', 'scicore.optimize._root_scalar._root_scalar_toms748_doc'),
+            ('secant', 'scicore.optimize._root_scalar._root_scalar_secant_doc'),
+            ('newton', 'scicore.optimize._root_scalar._root_scalar_newton_doc'),
+            ('halley', 'scicore.optimize._root_scalar._root_scalar_halley_doc'),
         ),
         'linprog': (
-            ('simplex', 'scipy.optimize._linprog._linprog_simplex_doc'),
-            ('interior-point', 'scipy.optimize._linprog._linprog_ip_doc'),
-            ('revised simplex', 'scipy.optimize._linprog._linprog_rs_doc'),
-            ('highs-ipm', 'scipy.optimize._linprog._linprog_highs_ipm_doc'),
-            ('highs-ds', 'scipy.optimize._linprog._linprog_highs_ds_doc'),
-            ('highs', 'scipy.optimize._linprog._linprog_highs_doc'),
+            ('simplex', 'scicore.optimize._linprog._linprog_simplex_doc'),
+            ('interior-point', 'scicore.optimize._linprog._linprog_ip_doc'),
+            ('revised simplex', 'scicore.optimize._linprog._linprog_rs_doc'),
+            ('highs-ipm', 'scicore.optimize._linprog._linprog_highs_ipm_doc'),
+            ('highs-ds', 'scicore.optimize._linprog._linprog_highs_ds_doc'),
+            ('highs', 'scicore.optimize._linprog._linprog_highs_doc'),
         ),
         'quadratic_assignment': (
-            ('faq', 'scipy.optimize._qap._quadratic_assignment_faq'),
-            ('2opt', 'scipy.optimize._qap._quadratic_assignment_2opt'),
+            ('faq', 'scicore.optimize._qap._quadratic_assignment_faq'),
+            ('2opt', 'scicore.optimize._qap._quadratic_assignment_2opt'),
         ),
         'minimize_scalar': (
-            ('brent', 'scipy.optimize._optimize._minimize_scalar_brent'),
-            ('bounded', 'scipy.optimize._optimize._minimize_scalar_bounded'),
-            ('golden', 'scipy.optimize._optimize._minimize_scalar_golden'),
+            ('brent', 'scicore.optimize._optimize._minimize_scalar_brent'),
+            ('bounded', 'scicore.optimize._optimize._minimize_scalar_bounded'),
+            ('golden', 'scicore.optimize._optimize._minimize_scalar_golden'),
         ),
     }
 

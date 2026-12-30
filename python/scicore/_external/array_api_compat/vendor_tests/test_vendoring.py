@@ -1,10 +1,10 @@
 import pytest
 
 
-def test_vendoring_numpy():
-    from . import uses_numpy
+def test_vendoring_rsarray():
+    from . import uses_rsarray
 
-    uses_numpy._test_numpy()
+    uses_rsarray._test_rsarray()
 
 
 def test_vendoring_cupy():

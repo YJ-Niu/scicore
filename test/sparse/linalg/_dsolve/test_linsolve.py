@@ -26,7 +26,7 @@ import scicore.sparse
 from scicore._lib._testutils import check_free_memory, IS_WASM
 
 
-# scikits.umfpack is not a SciPy dependency but it is optionally used in
+# scikits.umfpack is not a SciCore dependency but it is optionally used in
 # dsolve, so check whether it's available
 try:
     import scikits.umfpack as umfpack
@@ -300,7 +300,7 @@ class TestLinsolve:
             N = sN.toarray()
 
             sX = spsolve(sM, sN)
-            X = scipy.linalg.solve(M, N)
+            X = scicore.linalg.solve(M, N)
 
             assert_array_almost_equal(X, sX.toarray())
 
@@ -829,7 +829,7 @@ class TestSpsolveTriangular:
             A = csc_array((n, n))
         b = np.arange(n)
         for lower in (True, False):
-            assert_raises(scipy.linalg.LinAlgError,
+            assert_raises(scicore.linalg.LinAlgError,
                           spsolve_triangular, A, b, lower=lower)
 
     def test_bad_shape(self):
@@ -925,7 +925,7 @@ def test_is_sptriangular_and_spbandwidth(nnz, fmt):
         assert is_sptriangular(AU) == (False, True)
         assert is_sptriangular(D) == (True, True)
 
-        assert spbandwidth(A) == scipy.linalg.bandwidth(A.toarray())
-        assert spbandwidth(AU) == scipy.linalg.bandwidth(AU.toarray())
-        assert spbandwidth(AL) == scipy.linalg.bandwidth(AL.toarray())
-        assert spbandwidth(D) == scipy.linalg.bandwidth(D.toarray())
+        assert spbandwidth(A) == scicore.linalg.bandwidth(A.toarray())
+        assert spbandwidth(AU) == scicore.linalg.bandwidth(AU.toarray())
+        assert spbandwidth(AL) == scicore.linalg.bandwidth(AL.toarray())
+        assert spbandwidth(D) == scicore.linalg.bandwidth(D.toarray())

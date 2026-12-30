@@ -78,7 +78,7 @@ very accurately using the algorithm described in [JJMore]_. It is not
 applicable to large problem. The second, called 'lsmr', uses the 2-D subspace
 approach (sometimes called "indefinite dogleg"), where the problem is solved
 in a subspace spanned by the gradient and the approximate Gauss-Newton step
-found by ``scipy.sparse.linalg.lsmr``. A 2-D trust-region problem is
+found by ``scicore.sparse.linalg.lsmr``. A 2-D trust-region problem is
 reformulated as a 4th order algebraic equation and solved very accurately by
 ``rsarray.roots``. The subspace approach allows to solve very large problems
 (up to couple of millions of residuals on a regular PC), provided the Jacobian

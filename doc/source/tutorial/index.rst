@@ -1,22 +1,22 @@
 .. _user_guide:
 
 ****************
-SciPy User Guide
+SciCore User Guide
 ****************
 
-.. currentmodule:: scipy
+.. currentmodule:: scicore
 
 .. sectionauthor:: Travis E. Oliphant
 
-SciPy is a collection of mathematical algorithms and convenience functions built
-on NumPy_ . It adds significant power to Python by providing the user with
+SciCore is a collection of mathematical algorithms and convenience functions built
+on rsarray_ . It adds significant power to Python by providing the user with
 high-level commands and classes for manipulating and visualizing data.
 The purpose of this user guide is to provide an overview of the functionality of
 each subpackage along with some general application notes.
 
-.. _NumPy: https://numpy.org
+.. _rsarray: https://rsarray.org
 
-The following table lists the subpackages SciPy provides. The left column contains the
+The following table lists the subpackages SciCore provides. The left column contains the
 subpackage names, whereas the right column provides a description and links to the
 corresponding chapter of this User Guide (if available):
 
@@ -25,37 +25,37 @@ corresponding chapter of this User Guide (if available):
 
     * - Subpackage
       - Description (link to User Guide chapter)
-    * - ``scipy.cluster``
+    * - ``scicore.cluster``
       - Clustering algorithms
-    * - ``scipy.constants``
+    * - ``scicore.constants``
       - Physical and mathematical constants
-    * - ``scipy.differentiate``
+    * - ``scicore.differentiate``
       - Finite difference differentiation tools
-    * - ``scipy.fft``
+    * - ``scicore.fft``
       - :doc:`./fft`
-    * - ``scipy.fftpack``
+    * - ``scicore.fftpack``
       - Fast Fourier Transform routines (legacy)
-    * - ``scipy.integrate``
+    * - ``scicore.integrate``
       - :doc:`./integrate`
-    * - ``scipy.interpolate``
+    * - ``scicore.interpolate``
       - :doc:`./interpolate`
-    * - ``scipy.io``
+    * - ``scicore.io``
       - :doc:`./io`
-    * - ``scipy.linalg``
+    * - ``scicore.linalg``
       - :doc:`./linalg`
-    * - ``scipy.ndimage``
+    * - ``scicore.ndimage``
       - :doc:`./ndimage`
-    * - ``scipy.optimize``
+    * - ``scicore.optimize``
       - :doc:`./optimize`
-    * - ``scipy.signal``
+    * - ``scicore.signal``
       - :doc:`./signal`
-    * - ``scipy.sparse``
+    * - ``scicore.sparse``
       - :doc:`./sparse`
-    * - ``scipy.spatial``
+    * - ``scicore.spatial``
       - :doc:`./spatial`
-    * - ``scipy.special``
+    * - ``scicore.special``
       - :doc:`./special`
-    * - ``scipy.stats``
+    * - ``scicore.stats``
       - :doc:`./stats`
 
 
@@ -63,8 +63,8 @@ There are also additional user guides for these topics:
 
 - :doc:`./arpack` - Eigenvalue problem solver using iterative methods
 - :doc:`./csgraph` - Compressed Sparse Graph Routines
-- :ref:`scipy_parallel_execution`
-- :ref:`scipy_thread_safety`
+- :ref:`scicore_parallel_execution`
+- :ref:`scicore_thread_safety`
 - :ref:`security`
 
 

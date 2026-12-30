@@ -19,7 +19,7 @@ def cov(
     fweights: Array | None = None,
     aweights: Array | None = None,
     xp: ArrayNamespace,
-) -> Array:  # numpydoc ignore=PR01,RT01
+) -> Array:  # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._statistical`."""
     # NB: no `xp.asarray(m)` here. The delegation layer already guarantees `m`
     # is an array (it calls `array_namespace(m)` and reads `m.ndim`), and on
@@ -110,7 +110,7 @@ def cov(
     return xp.squeeze(c, axis=axes)
 
 
-def nanmin(  # numpydoc ignore=PR01,RT01
+def nanmin(  # rsarraydoc ignore=PR01,RT01
     a: Array,
     /,
     *,
@@ -127,7 +127,7 @@ def nanmin(  # numpydoc ignore=PR01,RT01
     return x
 
 
-def nanmax(  # numpydoc ignore=PR01,RT01
+def nanmax(  # rsarraydoc ignore=PR01,RT01
     a: Array,
     /,
     *,
@@ -144,7 +144,7 @@ def nanmax(  # numpydoc ignore=PR01,RT01
     return x
 
 
-def nansum(  # numpydoc ignore=PR01,RT01
+def nansum(  # rsarraydoc ignore=PR01,RT01
     a: Array,
     /,
     *,
@@ -156,7 +156,7 @@ def nansum(  # numpydoc ignore=PR01,RT01
     return xp.sum(xp.where(mask, xp.zeros_like(a), a), axis=axis)
 
 
-def nanmean(  # numpydoc ignore=PR01,RT01
+def nanmean(  # rsarraydoc ignore=PR01,RT01
     a: Array,
     /,
     *,

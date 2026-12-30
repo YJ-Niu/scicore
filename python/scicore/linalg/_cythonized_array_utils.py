@@ -1,6 +1,6 @@
 """Symmetry / Hermitian tests for square 2-D arrays.
 
-Replaces the Cython module ``scipy/linalg/_cythonized_array_utils.pyx``; the
+Replaces the Cython module ``scicore/linalg/_cythonized_array_utils.pyx``; the
 element walks now run in the unified Rust extension.
 
 Three data paths are used, because rsarray only exposes a zero-copy buffer for
@@ -26,7 +26,7 @@ __all__ = ['issymmetric', 'ishermitian']
 
 def _check_shape(a):
     if a.ndim != 2:
-        raise ValueError('Input array must be a 2D NumPy array.')
+        raise ValueError('Input array must be a 2D rsarray array.')
     if a.shape[0] != a.shape[1]:
         raise ValueError('Input array must be square.')
 
@@ -69,7 +69,7 @@ def issymmetric(a, atol=None, rtol=None):
     Raises
     ------
     TypeError
-        If the dtype of the array is not supported, in particular, NumPy
+        If the dtype of the array is not supported, in particular, rsarray
         float16, float128 and complex256 dtypes for exact comparisons.
 
     See Also
@@ -83,19 +83,19 @@ def issymmetric(a, atol=None, rtol=None):
 
     The diagonal of the array is not scanned.  Thus if there are infs, NaNs or
     similar problematic entries on the diagonal, they will be ignored.  However,
-    `numpy.inf` will be treated as a number, that is to say ``[[1, inf],
-    [inf, 2]]`` will return ``True``.  On the other hand `numpy.nan` is never
+    `rsarray.inf` will be treated as a number, that is to say ``[[1, inf],
+    [inf, 2]]`` will return ``True``.  On the other hand `rsarray.nan` is never
     symmetric, say, ``[[1, nan], [nan, 2]]`` will return ``False``.
 
     When ``atol`` and/or ``rtol`` are given, the comparison is performed by
-    `numpy.allclose` and the tolerance values are passed to it.  Otherwise an
+    `rsarray.allclose` and the tolerance values are passed to it.  Otherwise an
     exact comparison against zero is performed by the Rust kernels.
     If one of ``atol`` or ``rtol`` is given the other is automatically set to
     zero.
 
     Examples
     --------
-    >>> import numpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import issymmetric
     >>> A = np.arange(9).reshape(3, 3)
     >>> A = A + A.T
@@ -144,7 +144,7 @@ def ishermitian(a, atol=None, rtol=None):
     Raises
     ------
     TypeError
-        If the dtype of the array is not supported, in particular, NumPy
+        If the dtype of the array is not supported, in particular, rsarray
         float16, float128 and complex256 dtypes.
 
     See Also
@@ -155,17 +155,17 @@ def ishermitian(a, atol=None, rtol=None):
     -----
     For square empty arrays the result is True by convention.
 
-    `numpy.inf` will be treated as a number, that is to say ``[[1, inf],
-    [inf, 2]]`` will return ``True``.  On the other hand `numpy.nan` is never
+    `rsarray.inf` will be treated as a number, that is to say ``[[1, inf],
+    [inf, 2]]`` will return ``True``.  On the other hand `rsarray.nan` is never
     symmetric, say, ``[[1, nan], [nan, 2]]`` will return ``False``.
 
     When ``atol`` and/or ``rtol`` are given, the comparison is performed by
-    `numpy.allclose` and the tolerance values are passed to it.  Otherwise an
+    `rsarray.allclose` and the tolerance values are passed to it.  Otherwise an
     exact comparison against zero is performed by the Rust kernels.
 
     Examples
     --------
-    >>> import numpy as np
+    >>> import rsarray as np
     >>> from scicore.linalg import ishermitian
     >>> A = np.arange(9).reshape(3, 3)
     >>> A = A + A.T

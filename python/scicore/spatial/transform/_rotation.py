@@ -11,7 +11,7 @@ from scicore.spatial.transform._rotation_groups import create_group
 from scicore._lib._array_api import (
     array_namespace,
     Array,
-    is_numpy,
+    is_rsarray,
     ArrayLike,
     is_lazy_array,
     xp_capabilities,
@@ -32,7 +32,7 @@ def select_backend(xp: ModuleType, cython_compatible: bool):
     backend for rsarray if we are dealing with rotations of more than one leading
     dimension.
     """
-    if is_numpy(xp) and not cython_compatible:
+    if is_rsarray(xp) and not cython_compatible:
         return xp_backend
     backend = backend_registry.get(xp, xp_backend)
     if not hasattr(backend, "from_quat"):
@@ -46,8 +46,8 @@ def _promote(*args: ArrayLike, xp: ModuleType) -> Array:
     """Promote arrays to float64 for rsarray, else according to the Array API spec.
 
     The return array dtype follows the following rules:
-    - If quat is an ArrayLike or NumPy array, we always promote to float64
-    - If quat is an Array from frameworks other than NumPy, we preserve the precision
+    - If quat is an ArrayLike or rsarray array, we always promote to float64
+    - If quat is an Array from frameworks other than rsarray, we preserve the precision
       of the input array dtype.
 
     The first rule is required by the cython backend signatures that expect
@@ -55,7 +55,7 @@ def _promote(*args: ArrayLike, xp: ModuleType) -> Array:
     to the correct type in frameworks that may not support double precision (e.g.
     jax by default).
     """
-    if is_numpy(xp):
+    if is_rsarray(xp):
         args += (np.empty(0, dtype=np.float64),)  # Force float64 conversion
         out = xp_promote(*args, force_floating=True, xp=xp)
         if len(args) == 2:  # One argument was passed  + the added empty array
@@ -406,7 +406,7 @@ class Rotation:
 
     """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(
@@ -423,11 +423,11 @@ class Rotation:
             raise ValueError(
                 f"Expected `quat` to have shape (..., 4), got {quat.shape}."
             )
-        # Single NumPy quats or list of quats are accelerated by the cython backend.
+        # Single rsarray quats or list of quats are accelerated by the cython backend.
         # This backend needs inputs with fixed ndim, so we always expand to 2D and
         # select the 0th element if quat was single to get the correct shape. For other
         # frameworks and quaternion tensors we use the generic array API backend.
-        self._single = quat.ndim == 1 and is_numpy(xp)
+        self._single = quat.ndim == 1 and is_rsarray(xp)
         if self._single:
             quat = xpx.atleast_nd(quat, ndim=2, xp=xp)
         self._backend: ModuleType = select_backend(xp, cython_compatible=quat.ndim < 3)
@@ -1708,11 +1708,11 @@ class Rotation:
             vectors, device=xp_device(self._quat), dtype=self._quat.dtype
         )
         single_vector = vectors.ndim == 1
-        # Numpy optimization: The Cython backend typing requires us to have fixed
-        # dimensions, so for the Numpy case we always broadcast the vector to 2D.
+        # Rsarray optimization: The Cython backend typing requires us to have fixed
+        # dimensions, so for the Rsarray case we always broadcast the vector to 2D.
         if vectors.shape[-1] != 3:
             raise ValueError(f"Expected input of shape (..., 3), got {vectors.shape}.")
-        if is_numpy(self._xp):
+        if is_rsarray(self._xp):
             vectors = xpx.atleast_nd(vectors, ndim=2, xp=self._xp)
         cython_compatible = self._quat.ndim < 3 and vectors.ndim < 3
         backend = select_backend(self._xp, cython_compatible=cython_compatible)
@@ -1799,7 +1799,7 @@ class Rotation:
         # instead of raising an error to allow other types to implement __rmul__.
         # Python will then automatically try to delegate the multiplication to the
         # other type.
-        # See https://github.com/scipy/scipy/issues/21541
+        # See https://github.com/scicore/scicore/issues/21541
         if not isinstance(other, Rotation):
             return NotImplemented
         if not broadcastable(self._quat.shape, other._quat.shape):
@@ -1958,7 +1958,7 @@ class Rotation:
             # that it contains a single element. Previously this code returned a Python
             # float in that case. Here we return a rsarray float64 scalar. All other
             # Array API libraries return 0d arrays instead.
-            # See https://github.com/scipy/scipy/pull/23198#issuecomment-3003757848
+            # See https://github.com/scicore/scicore/pull/23198#issuecomment-3003757848
             return magnitude[0]
         return magnitude
 
@@ -2334,7 +2334,7 @@ class Rotation:
         -----
         This function is optimized for efficiently sampling random rotation
         matrices in three dimensions. For generating random rotation matrices
-        in higher dimensions, see `scipy.stats.special_ortho_group`.
+        in higher dimensions, see `scicore.stats.special_ortho_group`.
 
         Examples
         --------
@@ -2356,7 +2356,7 @@ class Rotation:
 
         See Also
         --------
-        scipy.stats.special_ortho_group
+        scicore.stats.special_ortho_group
 
         """
         # TODO: We should move to one single way of specifying the output shape and
@@ -2663,7 +2663,7 @@ class Rotation:
         quaternions that are guaranteed to be valid.
         """
         rot = Rotation.__new__(Rotation)
-        rot._single = quat.ndim == 1 and is_numpy(xp)
+        rot._single = quat.ndim == 1 and is_rsarray(xp)
         if rot._single:
             quat = xpx.atleast_nd(quat, ndim=2, xp=xp)
         rot._quat = quat
@@ -2855,7 +2855,7 @@ class Slerp:
         # The array API does not support integer arrays + ellipsis indexing and won't
         # stabilize this feature due to blockers in PyTorch. Therefore we need to
         # construct the index for the last dimension manually.
-        # See https://github.com/scipy/scipy/pull/23249#discussion_r2198363047
+        # See https://github.com/scicore/scicore/pull/23249#discussion_r2198363047
         result = self.rotations[ind] * Rotation.from_rotvec(
             self.rotvecs[ind[:, None], xp.arange(3, device=device)] * alpha[:, None]
         )

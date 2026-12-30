@@ -49,7 +49,7 @@ class Test_MinMaxMixin1D:
             with pytest.raises(ValueError, match="axis out of range"):
                 X.max(axis=axis)
 
-    def test_numpy_minmax(self, spcreator):
+    def test_rsarray_minmax(self, spcreator):
         dat = np.array([0, 1, 2])
         datsp = spcreator(dat)
         assert_array_equal(np.min(datsp), np.min(dat))

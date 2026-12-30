@@ -67,7 +67,7 @@ class TestCholesky:
     @pytest.mark.xslow
     def test_int_overflow(self):
        # regression test for
-       # https://github.com/scipy/scipy/issues/17436
+       # https://github.com/scicore/scicore/issues/17436
        # the problem was an int overflow in zeroing out
        # the unused triangular part
        n = 47_000

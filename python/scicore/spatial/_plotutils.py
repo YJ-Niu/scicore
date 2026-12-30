@@ -26,7 +26,7 @@ def delaunay_plot_2d(tri, ax=None):
 
     Parameters
     ----------
-    tri : scipy.spatial.Delaunay instance
+    tri : scicore.spatial.Delaunay instance
         Triangulation to plot
     ax : matplotlib.axes.Axes instance, optional
         Axes to plot on
@@ -85,7 +85,7 @@ def convex_hull_plot_2d(hull, ax=None):
 
     Parameters
     ----------
-    hull : scipy.spatial.ConvexHull instance
+    hull : scicore.spatial.ConvexHull instance
         Convex hull to plot
     ax : matplotlib.axes.Axes instance, optional
         Axes to plot on
@@ -146,7 +146,7 @@ def voronoi_plot_2d(vor, ax=None, **kw):
 
     Parameters
     ----------
-    vor : scipy.spatial.Voronoi instance
+    vor : scicore.spatial.Voronoi instance
         Diagram to plot
     ax : matplotlib.axes.Axes instance, optional
         Axes to plot on

@@ -1,5 +1,5 @@
-The file scipy/spatial/qhull_misc.c contains a function
-"qh_new_qhull_scipy" derived from Qhull sources, via the following
+The file scicore/spatial/qhull_misc.c contains a function
+"qh_new_qhull_scicore" derived from Qhull sources, via the following
 patch:
 
 --- a/subprojects/qhull_r/libqhull_r/user_r.c

@@ -1,8 +1,8 @@
 """
-Spatial Transformations (:mod:`scipy.spatial.transform`)
+Spatial Transformations (:mod:`scicore.spatial.transform`)
 ========================================================
 
-.. currentmodule:: scipy.spatial.transform
+.. currentmodule:: scicore.spatial.transform
 
 This package implements various spatial transformations. For now, rotations
 and rigid transforms (rotations and translations) are supported.

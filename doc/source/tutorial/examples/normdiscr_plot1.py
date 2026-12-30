@@ -1,6 +1,6 @@
-import numpy as np
+import rsarray as np
 import matplotlib.pyplot as plt
-from scipy import stats
+from scicore import stats
 
 npoints = 20  # number of integer support points of the distribution minus 1
 npointsh = npoints // 2

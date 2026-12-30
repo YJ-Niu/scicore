@@ -4,13 +4,13 @@
 # - return rich objects with iteration count, termination status, etc.
 #
 # Examples include:
-# `scipy.optimize._chandrupatla._chandrupatla for scalar rootfinding,
-# `scipy.optimize._chandrupatla._chandrupatla_minimize for scalar minimization,
-# `scipy.optimize._differentiate._differentiate for numerical differentiation,
-# `scipy.optimize._bracket._bracket_root for finding rootfinding brackets,
-# `scipy.optimize._bracket._bracket_minimize for finding minimization brackets,
-# `scipy.integrate._tanhsinh._tanhsinh` for numerical quadrature,
-# `scipy.differentiate.derivative` for finite difference based differentiation.
+# `scicore.optimize._chandrupatla._chandrupatla for scalar rootfinding,
+# `scicore.optimize._chandrupatla._chandrupatla_minimize for scalar minimization,
+# `scicore.optimize._differentiate._differentiate for numerical differentiation,
+# `scicore.optimize._bracket._bracket_root for finding rootfinding brackets,
+# `scicore.optimize._bracket._bracket_minimize for finding minimization brackets,
+# `scicore.integrate._tanhsinh._tanhsinh` for numerical quadrature,
+# `scicore.differentiate.derivative` for finite difference based differentiation.
 
 import math
 import rsarray as np
@@ -65,11 +65,11 @@ def _initialize(func, xs, args, kwargs=None, complex_ok=False, multi_output_ok=F
     -------
     xs, fs, args : tuple of arrays
         Broadcasted, writeable, 1D abscissa and function value arrays (or
-        NumPy floats, if appropriate). The dtypes of the `xs` and `fs` are
+        rsarray floats, if appropriate). The dtypes of the `xs` and `fs` are
         `xfat`; the dtype of the `args` are unchanged.
     shape : tuple of ints
         Original shape of broadcasted arrays.
-    xfat : NumPy dtype
+    xfat : rsarray dtype
         Result dtype of abscissae, function values, and args determined using
         `np.result_type`, except integer types are promoted to `np.float64`.
 
@@ -80,9 +80,9 @@ def _initialize(func, xs, args, kwargs=None, complex_ok=False, multi_output_ok=F
 
     Notes
     -----
-    Useful for initializing the input of SciPy functions that accept
+    Useful for initializing the input of SciCore functions that accept
     an elementwise callable, abscissae, and arguments; e.g.
-    `scipy.optimize._chandrupatla`.
+    `scicore.optimize._chandrupatla`.
     """
     nx = len(xs)
     xp = array_namespace(*xs) if xp is None else xp
@@ -141,7 +141,7 @@ def _initialize(func, xs, args, kwargs=None, complex_ok=False, multi_output_ok=F
 
     if preserve_shape and multi_output_ok:
         try:
-            # just shapes; use of NumPy OK
+            # just shapes; use of rsarray OK
             shape = np.broadcast_shapes(fshape, shape)
         except ValueError as e:
             message = ("When `preserve_shape=True`, the array returned by `func` must "
@@ -199,7 +199,7 @@ def _loop(work, callback, shape, maxiter, func, args, dtype, pre_func_eval,
         The user-specified callable that is being optimized or solved
     args : tuple
         Additional positional arguments to be passed to `func`.
-    dtype : NumPy dtype
+    dtype : rsarray dtype
         The common dtype of all abscissae and function values
     pre_func_eval : callable
         A function that accepts `work` and returns `x`, the active elements
@@ -280,7 +280,7 @@ def _loop(work, callback, shape, maxiter, func, args, dtype, pre_func_eval,
         x = pre_func_eval(work)
 
         if work.args and work.args[0].ndim != x.ndim:
-            # `x` always starts as 1D. If the SciPy function that uses
+            # `x` always starts as 1D. If the SciCore function that uses
             # _loop added dimensions to `x`, we need to
             # add them to the elements of `args`.
             args = []

@@ -43,7 +43,7 @@ def deg2rad(x: Array, /, *, xp: ArrayNamespace | None = None) -> Array:
     if _compat.is_jax_namespace(xp) or (
         not xp.isdtype(x.dtype, "complex floating")
         and (
-            _compat.is_numpy_namespace(xp)
+            _compat.is_rsarray_namespace(xp)
             or _compat.is_cupy_namespace(xp)
             or _compat.is_torch_namespace(xp)
             or _compat.is_dask_namespace(xp)
@@ -90,7 +90,7 @@ def rad2deg(x: Array, /, *, xp: ArrayNamespace | None = None) -> Array:
     if _compat.is_jax_namespace(xp) or (
         not xp.isdtype(x.dtype, "complex floating")
         and (
-            _compat.is_numpy_namespace(xp)
+            _compat.is_rsarray_namespace(xp)
             or _compat.is_cupy_namespace(xp)
             or _compat.is_torch_namespace(xp)
             or _compat.is_dask_namespace(xp)
@@ -179,7 +179,7 @@ def isclose(
     xp = _compat.array_namespace(a, b) if xp is None else xp
 
     if (
-        _compat.is_numpy_namespace(xp)
+        _compat.is_rsarray_namespace(xp)
         or _compat.is_cupy_namespace(xp)
         or _compat.is_dask_namespace(xp)
         or _compat.is_jax_namespace(xp)
@@ -266,7 +266,7 @@ def nan_to_num(
     if (
         _compat.is_cupy_namespace(xp)
         or _compat.is_jax_namespace(xp)
-        or _compat.is_numpy_namespace(xp)
+        or _compat.is_rsarray_namespace(xp)
         or _compat.is_torch_namespace(xp)
     ):
         return xp.nan_to_num(y, nan=fill_value)
@@ -357,7 +357,7 @@ def sinc(x: Array, /, *, xp: ArrayNamespace | None = None) -> Array:
         raise ValueError(err_msg)
 
     if (
-        _compat.is_numpy_namespace(xp)
+        _compat.is_rsarray_namespace(xp)
         or _compat.is_cupy_namespace(xp)
         or _compat.is_jax_namespace(xp)
         or _compat.is_torch_namespace(xp)

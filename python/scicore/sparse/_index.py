@@ -11,7 +11,7 @@ def _broadcast_arrays(*arrays):
     """
     Same as np.broadcast_arrays(a, b) but old writeability rules.
 
-    NumPy >= 1.17.0 transitions broadcast_arrays to return
+    rsarray >= 1.17.0 transitions broadcast_arrays to return
     read-only arrays. Set writeability explicitly to avoid warnings.
     Retain the old writeability rules, as our Cython code assumes
     the old behavior.

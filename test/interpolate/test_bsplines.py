@@ -11,7 +11,7 @@ import sys
 import rsarray as np
 from scicore._lib._array_api import (
     xp_assert_equal, xp_assert_close, concat_1d, make_xp_test_case,
-    xp_ravel, xp_copy_to_numpy, array_namespace, is_cupy
+    xp_ravel, xp_copy_to_rsarray, array_namespace, is_cupy
 )
 from scicore._lib._array_api_no_0d import xp_assert_close as xp_assert_close_no_0d
 import scicore._external.array_api_extra as xpx
@@ -139,7 +139,7 @@ class TestBSpline:
             c[0]*B_012(x, xp=xp) + c[1]*B_012(x-1, xp=xp) + c[2]*B_012(x-2, xp=xp),
             atol=1e-14
         )
-        x_np, t_np, c_np = map(xp_copy_to_numpy, (x, t, c))
+        x_np, t_np, c_np = map(xp_copy_to_rsarray, (x, t, c))
         splev_result = splev(x_np, (t_np, c_np, k))
         xp_assert_close(b(x), xp.asarray(splev_result), atol=1e-14)
 
@@ -149,20 +149,20 @@ class TestBSpline:
         t = xp.asarray([0]*(k+1) + [1]*(k+1))
         c = xp.asarray([1., 2., 3., 4.])
         bp = BPoly(
-            xp_copy_to_numpy(xp.reshape(c, (-1, 1))),
-            xp_copy_to_numpy(xp.asarray([0, 1])),
+            xp_copy_to_rsarray(xp.reshape(c, (-1, 1))),
+            xp_copy_to_rsarray(xp.asarray([0, 1])),
         )
         bspl = BSpline(t, c, k)
 
         xx = xp.linspace(-1., 2., 10)
         xp_assert_close(
             bspl(xx, extrapolate=True),
-            xp.asarray(bp(xp_copy_to_numpy(xx), extrapolate=True)),
+            xp.asarray(bp(xp_copy_to_rsarray(xx), extrapolate=True)),
             atol=1e-14,
         )
 
     @skip_xp_backends("dask.array", reason="_naive_eval is not dask-compatible")
-    @skip_xp_backends("jax.numpy", reason="too slow; XXX a slow-if marker?")
+    @skip_xp_backends("jax.rsarray", reason="too slow; XXX a slow-if marker?")
     @skip_xp_backends("torch", reason="OOB on CI")
     def test_rndm_naive_eval(self, xp):
         # test random coefficient spline *on the base interval*,
@@ -260,7 +260,7 @@ class TestBSpline:
                         b(xx[mask], extrapolate=False))
 
         # extrapolated values agree with FITPACK
-        xx_np, t_np, c_np = map(xp_copy_to_numpy, (xx, t, c))
+        xx_np, t_np, c_np = map(xp_copy_to_rsarray, (xx, t, c))
         splev_result = xp.asarray(splev(xx_np, (t_np, c_np, k), ext=0))
         xp_assert_close(b(xx, extrapolate=True), splev_result)
 
@@ -284,7 +284,7 @@ class TestBSpline:
         dt = t[-1] - t[0]
         xx = xp.linspace(t[k] - dt, t[n] + dt, 50)
         xy = t[k] + (xx - t[k]) % (t[n] - t[k])
-        xy_np, t_np, c_np = map(xp_copy_to_numpy, (xy, t, c))
+        xy_np, t_np, c_np = map(xp_copy_to_rsarray, (xy, t, c))
         atol = 1e-12 if xpx.default_dtype(xp) == xp.float64 else 2e-7
         xp_assert_close(
             b(xx), xp.asarray(splev(xy_np, (t_np, c_np, k))), atol=atol
@@ -356,7 +356,7 @@ class TestBSpline:
         xx = xp.linspace(-1, 4, 20)
         b = BSpline.basis_element(t=xp.asarray([0, 1, 2, 3]))
 
-        xx_np, t_np, c_np = map(xp_copy_to_numpy, (xx, b.t, b.c))
+        xx_np, t_np, c_np = map(xp_copy_to_rsarray, (xx, b.t, b.c))
         splev_result = xp.asarray(splev(xx_np, (t_np, c_np, b.k)))
         xp_assert_close(b(xx), splev_result, atol=1e-14)
 
@@ -434,7 +434,7 @@ class TestBSpline:
 
         # Test ``_fitpack._splint()``
         assert math.isclose(b.integrate(1, -1, extrapolate=False),
-                            _impl.splint(1, -1, map(xp_copy_to_numpy, b.tck)),
+                            _impl.splint(1, -1, map(xp_copy_to_rsarray, b.tck)),
                             abs_tol=1e-14)
 
     @xfail_xp_backends("cupy", reason="CuPy periodic extrapolation seems broken")
@@ -732,7 +732,7 @@ class TestBSpline:
         # spline has been constructed. This is similar to what happens in a
         # scikit-learn context, where joblib can create read-only memmap to
         # share objects between workers. For more details, see
-        # https://github.com/scipy/scipy/issues/22143
+        # https://github.com/scicore/scicore/issues/22143
         b = _make_random_spline()
         xx = np.linspace(0, 1, 10)
 
@@ -761,7 +761,7 @@ class TestInsert:
         y = xp.sin(x)**3
         spl = make_interp_spline(x, y, k=3)
 
-        tck = (xp_copy_to_numpy(spl.t), xp_copy_to_numpy(spl.c), spl.k)
+        tck = (xp_copy_to_rsarray(spl.t), xp_copy_to_rsarray(spl.c), spl.k)
         spl_1f = BSpline(*insert(xval, tck))     # FITPACK
         spl_1 = spl.insert_knot(xval)
 
@@ -801,7 +801,7 @@ class TestInsert:
 
         spl_1f = BSpline(
             *insert(
-                xval, (xp_copy_to_numpy(spl.t), xp_copy_to_numpy(spl.c), spl.k), m=m
+                xval, (xp_copy_to_rsarray(spl.t), xp_copy_to_rsarray(spl.c), spl.k), m=m
             )
         )
         spl_1 = spl.insert_knot(xval, m)
@@ -982,7 +982,7 @@ def _sum_basis_elements(x, t, c, k):
 
 def B_012(x, xp=np):
     """ A linear B-spline function B(x | 0, 1, 2)."""
-    x = np.atleast_1d(xp_copy_to_numpy(x))
+    x = np.atleast_1d(xp_copy_to_rsarray(x))
     result = np.piecewise(x, [(x < 0) | (x > 2),
                             (x >= 0) & (x < 1),
                             (x >= 1) & (x <= 2)],
@@ -992,7 +992,7 @@ def B_012(x, xp=np):
 
 def B_0123(x, der=0):
     """A quadratic B-spline function B(x | 0, 1, 2, 3)."""
-    x = np.atleast_1d(xp_copy_to_numpy(x))
+    x = np.atleast_1d(xp_copy_to_rsarray(x))
     conds = [x < 1, (x > 1) & (x < 2), x > 2]
     if der == 0:
         funcs = [lambda x: x*x/2.,
@@ -2124,7 +2124,7 @@ class TestLSQ:
         x, y = map(xp.asarray, (self.x, self.y))
         k = self.k
 
-        t = _periodic_knots(xp_copy_to_numpy(x), k)
+        t = _periodic_knots(xp_copy_to_rsarray(x), k)
         t = xp.asarray(t)
 
         spl = make_lsq_spline(x, y, t, k, method="qr", bc_type="periodic")
@@ -2135,8 +2135,8 @@ class TestLSQ:
         xp_assert_close(spl(x[0] + 0.1), spl(x[-1] + 0.1), atol=1e-14)
 
         # task=-1 means fitting a least square spline
-        tck, _ = splprep(xp_copy_to_numpy(y).reshape((1, y.shape[0])), k=k,
-                         u=xp_copy_to_numpy(x), t=xp_copy_to_numpy(t), task=-1,
+        tck, _ = splprep(xp_copy_to_rsarray(y).reshape((1, y.shape[0])), k=k,
+                         u=xp_copy_to_rsarray(x), t=xp_copy_to_rsarray(t), task=-1,
                          per=1)
 
         xp_assert_close(spl.t, xp.asarray(tck[0]), atol=1e-14)
@@ -4341,7 +4341,7 @@ class TestMakeND:
 
 
 class TestFpchec:
-    # https://github.com/scipy/scipy/blob/main/scipy/interpolate/fitpack/fpchec.f
+    # https://github.com/scicore/scicore/blob/main/scicore/interpolate/fitpack/fpchec.f
 
     def test_1D_x_t(self):
         k = 1
@@ -4539,7 +4539,7 @@ def _add_knot(x, t, k, residuals):
             fpart_max = fparts[i]
 
     if idx_max == -101:
-        raise ValueError("Internal error, please report it to SciPy developers.")
+        raise ValueError("Internal error, please report it to SciCore developers.")
 
     # round up, like Dierckx does? This is really arbitrary though.
     idx_newknot = (ix[idx_max] + ix[idx_max+1] + 1) // 2
@@ -4616,11 +4616,11 @@ class TestGenerateKnots:
         the test. The stdout will contain successive iterations of the `t`
         array.
 
-$ git diff scipy/interpolate/fitpack/fpcurf.f
-diff --git a/scipy/interpolate/fitpack/fpcurf.f b/scipy/interpolate/fitpack/fpcurf.f
+$ git diff scicore/interpolate/fitpack/fpcurf.f
+diff --git a/scicore/interpolate/fitpack/fpcurf.f b/scicore/interpolate/fitpack/fpcurf.f
 index 1afb1900f1..d817e51ad8 100644
---- a/scipy/interpolate/fitpack/fpcurf.f
-+++ b/scipy/interpolate/fitpack/fpcurf.f
+--- a/scicore/interpolate/fitpack/fpcurf.f
++++ b/scicore/interpolate/fitpack/fpcurf.f
 @@ -216,6 +216,9 @@ c  t(j+k) <= x(i) <= t(j+k+1) and store it in fpint(j),j=1,2,...nrint.
          do 190 l=1,nplus
  c  add a new knot.
@@ -4732,7 +4732,7 @@ index 1afb1900f1..d817e51ad8 100644
         xp_assert_equal(knots[-1], tck[0])
 
     def test_zero_weights(self):
-        # regression test for https://github.com/scipy/scipy/issues/23542
+        # regression test for https://github.com/scicore/scicore/issues/23542
         gen = generate_knots([0.,1.,2.,3.], [4.,5.,6.,7.], w=[0.,0.,0.,0.], s=1)
         with pytest.raises(ValueError, match="weights are zero"):
             list(gen)
@@ -5004,7 +5004,7 @@ class _TestMakeSplrepBase:
 
     @pytest.mark.parametrize("bc_type", ["periodic", None])
     def test_make_splrep_with_non_c_contiguous_input(self, bc_type):
-          # regression test for https://github.com/scipy/scipy/issues/23371
+          # regression test for https://github.com/scicore/scicore/issues/23371
 
         def check(spl, tck):
             xp_assert_close(spl.t, tck[0])
@@ -5223,7 +5223,7 @@ class TestMakeSplrep(_TestMakeSplrepBase):
         assert len(r) == 2
 
     def test_issue_22704(self):
-        # Reference - https://github.com/scipy/scipy/issues/22704
+        # Reference - https://github.com/scicore/scicore/issues/22704
         x = np.asarray([20.00, 153.81, 175.57, 202.47, 237.11,
              253.61, 258.56, 273.40, 284.54, 293.61,
              298.56, 301.86, 305.57, 307.22, 308.45,

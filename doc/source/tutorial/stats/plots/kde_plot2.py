@@ -1,6 +1,6 @@
-import numpy as np
+import rsarray as np
 import matplotlib.pyplot as plt
-from scipy import stats
+from scicore import stats
 
 x1 = np.array([-7, -5, 1, 4, 5], dtype=float)
 x_eval = np.linspace(-10, 10, num=200)

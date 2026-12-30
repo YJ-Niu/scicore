@@ -7,7 +7,7 @@ from scicore.sparse import csc_array, vstack, issparse
 from ._highspy._highs_wrapper import _highs_wrapper
 from ._constraints import LinearConstraint, Bounds
 from ._optimize import OptimizeResult
-from ._linprog_highs import _highs_to_scipy_status_message
+from ._linprog_highs import _highs_to_scicore_status_message
 
 
 def _constraints_to_components(constraints):
@@ -26,7 +26,7 @@ def _constraints_to_components(constraints):
     """
     message = ("`constraints` (or each element within `constraints`) must be "
                "convertible into an instance of "
-               "`scipy.optimize.LinearConstraint`.")
+               "`scicore.optimize.LinearConstraint`.")
     As = []
     b_ls = []
     b_us = []
@@ -104,7 +104,7 @@ def _milp_iv(c, integrality, bounds, constraints, options):
         bounds = Bounds(0, np.inf)
     elif not isinstance(bounds, Bounds):
         message = ("`bounds` must be convertible into an instance of "
-                   "`scipy.optimize.Bounds`.")
+                   "`scicore.optimize.Bounds`.")
         try:
             bounds = Bounds(*bounds)
         except TypeError as exc:
@@ -127,7 +127,7 @@ def _milp_iv(c, integrality, bounds, constraints, options):
     except ValueError as exc:
         message = ("`constraints` (or each element within `constraints`) must "
                    "be convertible into an instance of "
-                   "`scipy.optimize.LinearConstraint`.")
+                   "`scicore.optimize.LinearConstraint`.")
         raise ValueError(message) from exc
 
     if A.shape != (b_l.size, c.size):
@@ -209,13 +209,13 @@ def milp(c, *, integrality=None, bounds=None, constraints=None, options=None):
         By default, all variables are continuous. `integrality` is converted
         to an array of integers before the problem is solved.
 
-    bounds : scipy.optimize.Bounds, optional
+    bounds : scicore.optimize.Bounds, optional
         Bounds on the decision variables. Lower and upper bounds are converted
         to double precision arrays before the problem is solved. The
         ``keep_feasible`` parameter of the `Bounds` object is ignored. If
         not specified, all decision variables are constrained to be
         non-negative.
-    constraints : sequence of scipy.optimize.LinearConstraint, optional
+    constraints : sequence of scicore.optimize.LinearConstraint, optional
         Linear constraints of the optimization problem. Arguments may be
         one of the following:
 
@@ -226,7 +226,7 @@ def milp(c, *, integrality=None, bounds=None, constraints=None, options=None):
 
         Before the problem is solved, all values are converted to double
         precision, and the matrices of constraint coefficients are converted to
-        instances of `scipy.sparse.csc_array`. The ``keep_feasible`` parameter
+        instances of `scicore.sparse.csc_array`. The ``keep_feasible`` parameter
         of `LinearConstraint` objects is ignored.
     options : dict, optional
         A dictionary of solver options. The following keys are recognized.
@@ -253,7 +253,7 @@ def milp(c, *, integrality=None, bounds=None, constraints=None, options=None):
     Returns
     -------
     res : OptimizeResult
-        An instance of :class:`scipy.optimize.OptimizeResult`. The object
+        An instance of :class:`scicore.optimize.OptimizeResult`. The object
         is guaranteed to have the following attributes.
 
         status : int
@@ -329,7 +329,7 @@ def milp(c, *, integrality=None, bounds=None, constraints=None, options=None):
 
     Because there is no lower limit on these constraints, we have defined a
     variable ``b_l`` full of values representing negative infinity. This may
-    be unfamiliar to users of `scipy.optimize.linprog`, which only accepts
+    be unfamiliar to users of `scicore.optimize.linprog`, which only accepts
     "less than" (or "upper bound") inequality constraints of the form
     ``A_ub @ x <= b_u``. By accepting both ``b_l`` and ``b_u`` of constraints
     ``b_l <= A_ub @ x <= b_u``, `milp` makes it easy to specify "greater than"
@@ -377,10 +377,10 @@ def milp(c, *, integrality=None, bounds=None, constraints=None, options=None):
 
     res = {}
 
-    # Convert to scipy-style status and message
+    # Convert to scicore-style status and message
     highs_status = highs_res.get('status', None)
     highs_message = highs_res.get('message', None)
-    status, message = _highs_to_scipy_status_message(highs_status,
+    status, message = _highs_to_scicore_status_message(highs_status,
                                                      highs_message)
     res['status'] = status
     res['message'] = message

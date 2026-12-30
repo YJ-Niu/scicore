@@ -30,4 +30,4 @@ Defined over :math:`x\in\left[-\frac{\pi}{4},\frac{\pi}{4}\right]`.
 
      l_{\mathbf{x}}\left(\cdot\right)=-N\overline{\log\left[\cos\left(2\mathbf{x}\right)\right]}
 
-Implementation: `scipy.stats.anglit`
+Implementation: `scicore.stats.anglit`

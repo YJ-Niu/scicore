@@ -18,4 +18,4 @@ In the limiting case of :math:`n = 1`, the beta-negative binomial distribution r
 
     f(k; a, b) = \frac{B(a + 1, b + k)}{B(a, b)}
 
-Implementation: `scipy.stats.betanbinom`
+Implementation: `scicore.stats.betanbinom`

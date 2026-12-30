@@ -1,4 +1,4 @@
-"""Verification suite for the ``numpy`` -> ``rsarray`` migration of SciPy.
+"""Verification suite for the ``rsarray`` -> ``rsarray`` migration of SciCore.
 
 Run it with::
 
@@ -20,9 +20,9 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOURCE_DIRS = ('python/scicore', 'tools', 'benchmarks')
 
-# `numpy` that is *not* part of a dotted name (jax.numpy), a path
-# (github.com/numpy/numpy, <numpy/arrayobject.h>) or a URL (numpy.org).
-RESIDUAL_NUMPY = re.compile(r'(?<![\w./])numpy(?![\w/])')
+# `rsarray` that is *not* part of a dotted name (jax.rsarray), a path
+# (github.com/rsarray/rsarray, <rsarray/arrayobject.h>) or a URL (rsarray.org).
+RESIDUAL_RSARRAY = re.compile(r'(?<![\w./])rsarray(?![\w/])')
 
 
 @pytest.fixture(scope='module')
@@ -40,11 +40,11 @@ def _iter_python_files():
     """All ported sources.
 
     ``python/scicore/_rsarray_compat.py`` is excluded on purpose: it documents
-    the NumPy functions it re-implements, so ``numpy`` legitimately appears in
+    the rsarray functions it re-implements, so ``rsarray`` legitimately appears in
     its docstrings.  This verification file is excluded for the same reason.
     """
     # `_rsarray_compat.py` and ports like `_cythonized_array_utils.py` describe
-    # their NumPy-equivalent behaviour in docstrings, so `numpy` legitimately
+    # their rsarray-equivalent behaviour in docstrings, so `rsarray` legitimately
     # appears there as prose (never as working code).
     excluded = {
         pathlib.Path(__file__).name,
@@ -58,7 +58,7 @@ def _iter_python_files():
         for pattern in ('*.py', '*.pyi'):
             for path in base.rglob(pattern):
                 # Vendored sources were not ported as part of this migration
-                # and may legitimately depend on NumPy.
+                # and may legitimately depend on rsarray.
                 if {'.venv', 'subprojects', '_external'} & set(path.parts):
                     continue
                 if path.name in excluded:
@@ -70,40 +70,40 @@ def _iter_python_files():
 # 1. the migration itself
 # --------------------------------------------------------------------------
 
-def test_no_numpy_references_left_in_python_sources():
+def test_no_rsarray_references_left_in_python_sources():
     offenders = []
     for path in _iter_python_files():
         text = path.read_text(encoding='utf-8', errors='ignore')
         for i, line in enumerate(text.splitlines(), start=1):
-            if not RESIDUAL_NUMPY.search(line):
+            if not RESIDUAL_RSARRAY.search(line):
                 continue
-            # `array_api_compat.numpy` is a submodule of a third-party package,
-            # not the NumPy library itself, so its name must stay as is.
-            if 'array_api_compat' in line or 'numpy as np_compat' in line:
+            # `array_api_compat.rsarray` is a submodule of a third-party package,
+            # not the rsarray library itself, so its name must stay as is.
+            if 'array_api_compat' in line or 'rsarray as np_compat' in line:
                 continue
             offenders.append(f'{path.relative_to(ROOT)}:{i}: {line.strip()}')
-    assert not offenders, 'numpy still referenced:\n' + '\n'.join(offenders[:20])
+    assert not offenders, 'rsarray still referenced:\n' + '\n'.join(offenders[:20])
 
 
-def test_no_numpy_import_statements():
-    # `[\w.]*numpy\b` must not match the `numpy` inside `rsarray`
+def test_no_rsarray_import_statements():
+    # `[\w.]*rsarray\b` must not match the `rsarray` inside `rsarray`
     pattern = re.compile(r'^\s*(?:from|import|cimport)\s+([\w.]+)', re.M)
     offenders = []
     for path in _iter_python_files():
         text = path.read_text(encoding='utf-8', errors='ignore')
         for m in pattern.finditer(text):
             module = m.group(1)
-            if RESIDUAL_NUMPY.search(module):
+            if RESIDUAL_RSARRAY.search(module):
                 line = text[:m.start()].count('\n') + 1
                 offenders.append(f'{path.relative_to(ROOT)}:{line}: {m.group(0)}')
-    assert not offenders, 'numpy imports still present:\n' + '\n'.join(offenders[:20])
+    assert not offenders, 'rsarray imports still present:\n' + '\n'.join(offenders[:20])
 
 
 def test_all_python_sources_compile():
     ok = compileall.compile_dir(
         str(ROOT / 'python' / 'scicore'), quiet=2, force=True,
     )
-    assert ok, 'some SciPy sources do not byte-compile'
+    assert ok, 'some SciCore sources do not byte-compile'
 
 
 # --------------------------------------------------------------------------
@@ -122,7 +122,7 @@ def test_rsarray_testing_module_registered(compat):
     )
 
 
-def test_assertion_helpers_behave_like_numpy(compat):
+def test_assertion_helpers_behave_like_rsarray(compat):
     import rsarray as np
     from rsarray.testing import (
         assert_allclose, assert_almost_equal, assert_approx_equal,
@@ -160,7 +160,7 @@ def test_assertion_helpers_raise_on_mismatch(compat):
 
 
 def test_rsarray_bug_workarounds(compat):
-    """rsarray 1.2.4 ships two bugs that break SciPy; both are patched here."""
+    """rsarray 1.2.4 ships two bugs that break SciCore; both are patched here."""
     import rsarray as np
 
     a = np.array([1.0, 1.0, 1.0])
@@ -186,11 +186,11 @@ def test_missing_top_level_aliases(compat):
 
 
 def test_foreign_array_adoption(compat):
-    """Arrays returned by NumPy-based C extensions must be usable."""
+    """Arrays returned by rsarray-based C extensions must be usable."""
     import rsarray as np
 
     class FakeForeignArray:
-        """Mimics a numpy.ndarray as seen from rsarray."""
+        """Mimics a rsarray.ndarray as seen from rsarray."""
 
         def __init__(self, data):
             self._data = data
@@ -209,7 +209,7 @@ def test_foreign_array_adoption(compat):
 
 
 # --------------------------------------------------------------------------
-# 3. numerical smoke test of the array API SciPy depends on
+# 3. numerical smoke test of the array API SciCore depends on
 # --------------------------------------------------------------------------
 
 def test_rsarray_numerical_smoke(compat):

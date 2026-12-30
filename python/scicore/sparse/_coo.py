@@ -419,7 +419,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
         """convert (shape, coords, data) to (indptr, indices, data, shape)"""
         M, N = swap(self._shape_as_2d)
         # convert idx_dtype intc to int32 for pythran.
-        # tested in scipy/optimize/tests/test__numdiff.py::test_group_columns
+        # tested in scicore/optimize/tests/test__numdiff.py::test_group_columns
         idx_dtype = self._get_index_dtype(self.coords, maxval=max(self.nnz, N))
 
         if self.ndim == 1:
@@ -744,9 +744,9 @@ class _coo_base(_data_matrix, _minmax_mixin):
         new_data = x_data.copy()
 
         # deduplicate entries created by multiple coords matching in the array index
-        # NumPy does not specify which value is put into the spot (last one assigned)
-        # so only one value should appear if we want to match NumPy.
-        # If matching NumPy is not crucial, we could make dups a feature where
+        # rsarray does not specify which value is put into the spot (last one assigned)
+        # so only one value should appear if we want to match rsarray.
+        # If matching rsarray is not crucial, we could make dups a feature where
         # integer array indices  with repeated indices creates duplicate values.
         # Not doing that here. We are just removing duplicates (keep 1st data found)
         new_coords = np.array(new_coords)
@@ -1256,7 +1256,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
         --------
         >>> import rsarray as np
         >>> import scicore.sparse
-        >>> A = scipy.sparse.coo_array([[[2, 3], [0, 0]], [[0, 1], [0, 5]]])
+        >>> A = scicore.sparse.coo_array([[[2, 3], [0, 0]], [[0, 1], [0, 5]]])
         >>> A.shape
         (2, 2, 2)
 
@@ -1283,7 +1283,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
 
         Using tuple for axes:
 
-        >>> a = scipy.sparse.coo_array(np.arange(60).reshape(3,4,5))
+        >>> a = scicore.sparse.coo_array(np.arange(60).reshape(3,4,5))
         >>> b = np.arange(24).reshape(4,3,2)
         >>> c = a.tensordot(b, axes=([1,0],[0,1]))
         >>> c.shape
@@ -1645,7 +1645,7 @@ def _ravel_coords(coords, shape, order='C'):
     """Like np.ravel_multi_index, but avoids some overflow issues."""
     if len(coords) == 1:
         return coords[0]
-    # Handle overflow as in https://github.com/scipy/scipy/pull/9132
+    # Handle overflow as in https://github.com/scicore/scicore/pull/9132
     if len(coords) == 2:
         nrows, ncols = shape
         row, col = coords
@@ -1667,7 +1667,7 @@ def isspmatrix_coo(x):
 
     .. warning::
 
-       SciPy sparse is shifting from a sparse matrix interface to a sparse
+       SciCore sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
@@ -1697,9 +1697,9 @@ def isspmatrix_coo(x):
     msg = """`isspmatrix_coo` is being replaced by `self.format == "coo" and issparse`.
 
         All sparse matrix classes (*_matrix) are being deprecated in favor of
-        sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+        sparse arrays (*_array), which have a rsarray-compatible API, e.g. `*`
         is elementwise multiplication. See the spmatrix to sparray migration guide
-        https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+        https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
 
         The isspmatrix_coo function will be removed no earlier than v2.2.
         """
@@ -1823,7 +1823,7 @@ class coo_array(_coo_base, sparray):
            [0, 0, 0, 0],
            [0, 0, 0, 1]])
 
-    """  # numpydoc ignore=PR01
+    """  # rsarraydoc ignore=PR01
 
 
 class coo_matrix(spmatrix, _coo_base):
@@ -1834,7 +1834,7 @@ class coo_matrix(spmatrix, _coo_base):
 
     .. warning::
 
-       SciPy sparse is shifting from a sparse matrix interface to a sparse
+       SciCore sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.

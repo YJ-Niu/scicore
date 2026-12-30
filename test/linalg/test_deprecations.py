@@ -4,7 +4,7 @@ import rsarray as np
 import scicore.linalg as linalg
 import pytest
 
-from scicore._lib._array_api import SCIPY_ARRAY_API
+from scicore._lib._array_api import SCICORE_ARRAY_API
 
 #
 # When the deprecation expires
@@ -17,7 +17,7 @@ from scicore._lib._array_api import SCIPY_ARRAY_API
 _skip_names = [
     # not functions
     'LinAlgError', 'LinAlgWarning',
-    # do not touch the low-level `scipy.linalg.{blas,lapack}`
+    # do not touch the low-level `scicore.linalg.{blas,lapack}`
     'get_lapack_funcs', 'get_blas_funcs', 'find_best_blas_type',
     # qr_update skip for now
     'qr_update', 'qr_insert', 'qr_delete',
@@ -69,7 +69,7 @@ _skip_dict = {
 }
 
 
-# these raise if SCIPY_ARRAY_API env var is defined
+# these raise if SCICORE_ARRAY_API env var is defined
 _array_api_skip_dict = {
     'cho_factor' : 'mM',
     'cho_solve' : 'mM',
@@ -109,7 +109,7 @@ _array_api_skip_dict = {
 }
 
 
-if SCIPY_ARRAY_API:
+if SCICORE_ARRAY_API:
     #_skip_dict.update(**_array_api_skip_dict)
     for key, val in _array_api_skip_dict.items():
         if key in _skip_dict:

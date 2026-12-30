@@ -9,7 +9,7 @@ import scicore.sparse.linalg
 from scicore.sparse.linalg._onenormest import _onenormest_core
 
 
-class MatrixProductOperator(scipy.sparse.linalg.LinearOperator):
+class MatrixProductOperator(scicore.sparse.linalg.LinearOperator):
     """
     This is purely for onenormest testing.
     """
@@ -53,10 +53,10 @@ class TestOnenormest:
         nmult_list = []
         nresample_list = []
         for i in range(nsamples):
-            A = scipy.linalg.inv(np.random.randn(n, n))
+            A = scicore.linalg.inv(np.random.randn(n, n))
             est, v, w, nmults, nresamples = _onenormest_core(A, A.T, t, itmax)
             observed.append(est)
-            expected.append(scipy.linalg.norm(A, 1))
+            expected.append(scicore.linalg.norm(A, 1))
             nmult_list.append(nmults)
             nresample_list.append(nresamples)
         observed = np.array(observed, dtype=float)
@@ -96,7 +96,7 @@ class TestOnenormest:
             A = np.random.randint(-1, 2, size=(n, n))
             est, v, w, nmults, nresamples = _onenormest_core(A, A.T, t, itmax)
             observed.append(est)
-            expected.append(scipy.linalg.norm(A, 1))
+            expected.append(scicore.linalg.norm(A, 1))
             nmult_list.append(nmults)
             nresample_list.append(nresamples)
         observed = np.array(observed, dtype=float)
@@ -124,19 +124,19 @@ class TestOnenormest:
         n = 100
         itmax = 5
         alpha = 1 - 1e-6
-        A = -scipy.linalg.inv(np.identity(n) + alpha*np.eye(n, k=1))
+        A = -scicore.linalg.inv(np.identity(n) + alpha*np.eye(n, k=1))
         first_col = np.array([1] + [0]*(n-1))
         first_row = np.array([(-alpha)**i for i in range(n)])
-        B = -scipy.linalg.toeplitz(first_col, first_row)
+        B = -scicore.linalg.toeplitz(first_col, first_row)
         assert_allclose(A, B)
         est, v, w, nmults, nresamples = _onenormest_core(B, B.T, t, itmax)
-        exact_value = scipy.linalg.norm(B, 1)
+        exact_value = scicore.linalg.norm(B, 1)
         underest_ratio = est / exact_value
         assert_allclose(underest_ratio, 0.05, rtol=1e-4)
         assert_equal(nmults, 11)
         assert_equal(nresamples, 0)
         # check the non-underscored version of onenormest
-        est_plain = scipy.sparse.linalg.onenormest(B, t=t, itmax=itmax)
+        est_plain = scicore.sparse.linalg.onenormest(B, t=t, itmax=itmax)
         assert_allclose(est, est_plain)
 
     @pytest.mark.xslow
@@ -157,10 +157,10 @@ class TestOnenormest:
         nresample_list = []
         for i in range(nsamples):
             A_inv = np.random.rand(n, n) + 1j * np.random.rand(n, n)
-            A = scipy.linalg.inv(A_inv)
+            A = scicore.linalg.inv(A_inv)
             est, v, w, nmults, nresamples = _onenormest_core(A, A.T, t, itmax)
             observed.append(est)
-            expected.append(scipy.linalg.norm(A, 1))
+            expected.append(scicore.linalg.norm(A, 1))
             nmult_list.append(nmults)
             nresample_list.append(nresamples)
         observed = np.array(observed, dtype=float)
@@ -188,7 +188,7 @@ class TestOnenormest:
     def _help_product_norm_slow(self, A, B):
         # for profiling
         C = np.dot(A, B)
-        return scipy.linalg.norm(C, 1)
+        return scicore.linalg.norm(C, 1)
 
     def _help_product_norm_fast(self, A, B):
         # for profiling
@@ -217,12 +217,12 @@ class TestOnenormest:
 
     def test_returns(self):
         np.random.seed(1234)
-        A = scipy.sparse.random_array((50, 50), density=0.1)
+        A = scicore.sparse.random_array((50, 50), density=0.1)
 
-        s0 = scipy.linalg.norm(A.toarray(), 1)
-        s1, v = scipy.sparse.linalg.onenormest(A, compute_v=True)
-        s2, w = scipy.sparse.linalg.onenormest(A, compute_w=True)
-        s3, v2, w2 = scipy.sparse.linalg.onenormest(A, compute_w=True, compute_v=True)
+        s0 = scicore.linalg.norm(A.toarray(), 1)
+        s1, v = scicore.sparse.linalg.onenormest(A, compute_v=True)
+        s2, w = scicore.sparse.linalg.onenormest(A, compute_w=True)
+        s3, v2, w2 = scicore.sparse.linalg.onenormest(A, compute_w=True, compute_v=True)
 
         assert_allclose(s1, s0, rtol=1e-9)
         assert_allclose(np.linalg.norm(A.dot(v), 1), s0*np.linalg.norm(v, 1), rtol=1e-9)

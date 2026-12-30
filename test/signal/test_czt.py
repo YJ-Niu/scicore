@@ -206,7 +206,7 @@ def test_czt_points_errors(m):
 
 @pytest.mark.parametrize('size', [0, -5, 3.5, 4.0])
 def test_nonsense_size(size):
-    # Numpy and Scipy fft() give ValueError for 0 output size, so we do, too
+    # Rsarray and Scicore fft() give ValueError for 0 output size, so we do, too
     with pytest.raises(ValueError, match='Invalid number of CZT'):
         CZT(size, 3)
     with pytest.raises(ValueError, match='Invalid number of CZT'):

@@ -297,7 +297,7 @@ def _is_fast_size(n, primes):
 
 
 def good_size(n, real=False):
-    """Smallest fast FFT length >= ``n`` (cf. ``scipy.fft.next_fast_len``)."""
+    """Smallest fast FFT length >= ``n`` (cf. ``scicore.fft.next_fast_len``)."""
     n = int(n)
     if n < 1:
         raise ValueError(f'next_fast_len requires positive input, got {n}')
@@ -309,7 +309,7 @@ def good_size(n, real=False):
 
 
 def prev_good_size(n, real=False):
-    """Largest fast FFT length <= ``n`` (cf. ``scipy.fft.prev_fast_len``)."""
+    """Largest fast FFT length <= ``n`` (cf. ``scicore.fft.prev_fast_len``)."""
     n = int(n)
     if n < 1:
         raise ValueError(f'prev_fast_len requires positive input, got {n}')

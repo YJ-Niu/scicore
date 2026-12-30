@@ -31,7 +31,7 @@ def cauchy_geometry(const, grad, curv, xl, xu, delta, debug):
     ----------
     const : float
         Constant :math:`c` as shown above.
-    grad : `numpy.ndarray`, shape (n,)
+    grad : `rsarray.ndarray`, shape (n,)
         Gradient :math:`g` as shown above.
     curv : callable
         Curvature of :math:`H` along any vector.
@@ -39,9 +39,9 @@ def cauchy_geometry(const, grad, curv, xl, xu, delta, debug):
             ``curv(s) -> float``
 
         returns :math:`s^{\mathsf{T}} H s`.
-    xl : `numpy.ndarray`, shape (n,)
+    xl : `rsarray.ndarray`, shape (n,)
         Lower bounds :math:`l` as shown above.
-    xu : `numpy.ndarray`, shape (n,)
+    xu : `rsarray.ndarray`, shape (n,)
         Upper bounds :math:`u` as shown above.
     delta : float
         Trust-region radius :math:`\Delta` as shown above.
@@ -50,7 +50,7 @@ def cauchy_geometry(const, grad, curv, xl, xu, delta, debug):
 
     Returns
     -------
-    `numpy.ndarray`, shape (n,)
+    `rsarray.ndarray`, shape (n,)
         Approximate solution :math:`s`.
 
     Notes
@@ -125,7 +125,7 @@ def spider_geometry(const, grad, curv, xpt, xl, xu, delta, debug):
     ----------
     const : float
         Constant :math:`c` as shown above.
-    grad : `numpy.ndarray`, shape (n,)
+    grad : `rsarray.ndarray`, shape (n,)
         Gradient :math:`g` as shown above.
     curv : callable
         Curvature of :math:`H` along any vector.
@@ -133,12 +133,12 @@ def spider_geometry(const, grad, curv, xpt, xl, xu, delta, debug):
             ``curv(s) -> float``
 
         returns :math:`s^{\mathsf{T}} H s`.
-    xpt : `numpy.ndarray`, shape (n, npt)
+    xpt : `rsarray.ndarray`, shape (n, npt)
         Points defining the straight lines. The straight lines considered are
         the ones passing through the origin and the points in `xpt`.
-    xl : `numpy.ndarray`, shape (n,)
+    xl : `rsarray.ndarray`, shape (n,)
         Lower bounds :math:`l` as shown above.
-    xu : `numpy.ndarray`, shape (n,)
+    xu : `rsarray.ndarray`, shape (n,)
         Upper bounds :math:`u` as shown above.
     delta : float
         Trust-region radius :math:`\Delta` as shown above.
@@ -147,7 +147,7 @@ def spider_geometry(const, grad, curv, xpt, xl, xu, delta, debug):
 
     Returns
     -------
-    `numpy.ndarray`, shape (n,)
+    `rsarray.ndarray`, shape (n,)
         Approximate solution :math:`s`.
 
     Notes

@@ -1,10 +1,10 @@
 ==========================
-SciPy 0.11.0 Release Notes
+SciCore 0.11.0 Release Notes
 ==========================
 
 .. contents::
 
-SciPy 0.11.0 is the culmination of 8 months of hard work. It contains
+SciCore 0.11.0 is the culmination of 8 months of hard work. It contains
 many new features, numerous bug-fixes, improved test coverage and
 better documentation.  Highlights of this release are:
 
@@ -18,17 +18,17 @@ number of bug-fixes and optimizations.  Our development attention will now
 shift to bug-fix releases on the 0.11.x branch, and on adding new features on
 the master branch.
 
-This release requires Python 2.4-2.7 or 3.1-3.2 and NumPy 1.5.1 or greater.
+This release requires Python 2.4-2.7 or 3.1-3.2 and rsarray 1.5.1 or greater.
 
 
 New features
 ============
 
-.. currentmodule:: scipy.sparse.csgraph
+.. currentmodule:: scicore.sparse.csgraph
 
 Sparse Graph Submodule
 ----------------------
-The new submodule :mod:`scipy.sparse.csgraph` implements a number of efficient
+The new submodule :mod:`scicore.sparse.csgraph` implements a number of efficient
 graph algorithms for graphs stored as sparse adjacency matrices.  Available
 routines are:
 
@@ -48,7 +48,7 @@ routines are:
      tree of a graph
 
 
-``scipy.optimize`` improvements
+``scicore.optimize`` improvements
 -------------------------------
 
 The optimize module has received a lot of attention this release.  In addition
@@ -65,16 +65,16 @@ following improvements were made:
 Unified interfaces to minimizers
 ````````````````````````````````
 
-.. currentmodule:: scipy.optimize
+.. currentmodule:: scicore.optimize
 
-Two new functions ``scipy.optimize.minimize`` and
-``scipy.optimize.minimize_scalar`` were added to provide a common interface
+Two new functions ``scicore.optimize.minimize`` and
+``scicore.optimize.minimize_scalar`` were added to provide a common interface
 to minimizers of multivariate and univariate functions respectively.
-For multivariate functions, ``scipy.optimize.minimize`` provides an
+For multivariate functions, ``scicore.optimize.minimize`` provides an
 interface to methods for unconstrained optimization (`fmin`, `fmin_powell`,
 `fmin_cg`, `fmin_ncg`, `fmin_bfgs` and `anneal`) or constrained
 optimization (`fmin_l_bfgs_b`, `fmin_tnc`, `fmin_cobyla` and `fmin_slsqp`).
-For univariate functions, ``scipy.optimize.minimize_scalar`` provides an
+For univariate functions, ``scicore.optimize.minimize_scalar`` provides an
 interface to methods for unconstrained and bounded optimization (`brent`,
 `golden`, `fminbound`).
 This allows for easier comparing and switching between solvers.
@@ -82,49 +82,49 @@ This allows for easier comparing and switching between solvers.
 Unified interface to root finding algorithms
 ````````````````````````````````````````````
 
-The new function ``scipy.optimize.root`` provides a common interface to
+The new function ``scicore.optimize.root`` provides a common interface to
 root finding algorithms for multivariate functions, embedding `fsolve`,
 `leastsq` and ``nonlin`` solvers.
 
 
-``scipy.linalg`` improvements
+``scicore.linalg`` improvements
 -----------------------------
 
 New matrix equation solvers
 ```````````````````````````
 
-Solvers for the Sylvester equation (``scipy.linalg.solve_sylvester``, discrete
-and continuous Lyapunov equations (``scipy.linalg.solve_lyapunov``,
-``scipy.linalg.solve_discrete_lyapunov``) and discrete and continuous algebraic
-Riccati equations (``scipy.linalg.solve_continuous_are``,
-``scipy.linalg.solve_discrete_are``) have been added to ``scipy.linalg``.
+Solvers for the Sylvester equation (``scicore.linalg.solve_sylvester``, discrete
+and continuous Lyapunov equations (``scicore.linalg.solve_lyapunov``,
+``scicore.linalg.solve_discrete_lyapunov``) and discrete and continuous algebraic
+Riccati equations (``scicore.linalg.solve_continuous_are``,
+``scicore.linalg.solve_discrete_are``) have been added to ``scicore.linalg``.
 These solvers are often used in the field of linear control theory.
 
 QZ and QR Decomposition
 ````````````````````````
 
 It is now possible to calculate the QZ, or Generalized Schur, decomposition
-using ``scipy.linalg.qz``. This function wraps the LAPACK routines sgges,
+using ``scicore.linalg.qz``. This function wraps the LAPACK routines sgges,
 dgges, cgges, and zgges.
 
-The function ``scipy.linalg.qr_multiply``, which allows efficient computation
+The function ``scicore.linalg.qr_multiply``, which allows efficient computation
 of the matrix product of Q (from a QR decomposition) and a vector, has been
 added.
 
 Pascal matrices
 ```````````````
 
-A function for creating Pascal matrices, ``scipy.linalg.pascal``, was added.
+A function for creating Pascal matrices, ``scicore.linalg.pascal``, was added.
 
 
 Sparse matrix construction and operations
 -----------------------------------------
 
-Two new functions, ``scipy.sparse.diags`` and ``scipy.sparse.block_diag``, were
+Two new functions, ``scicore.sparse.diags`` and ``scicore.sparse.block_diag``, were
 added to easily construct diagonal and block-diagonal sparse matrices
 respectively.
 
-``scipy.sparse.csc_matrix`` and ``csr_matrix`` now support the operations
+``scicore.sparse.csc_matrix`` and ``csr_matrix`` now support the operations
 ``sin``, ``tan``, ``arcsin``, ``arctan``, ``sinh``, ``tanh``, ``arcsinh``,
 ``arctanh``, ``rint``, ``sign``, ``expm1``, ``log1p``, ``deg2rad``, ``rad2deg``,
 ``floor``, ``ceil`` and ``trunc``.  Previously, these operations had to be
@@ -135,59 +135,59 @@ LSMR iterative solver
 ---------------------
 
 LSMR, an iterative method for solving (sparse) linear and linear
-least-squares systems, was added as ``scipy.sparse.linalg.lsmr``.
+least-squares systems, was added as ``scicore.sparse.linalg.lsmr``.
 
 
 Discrete Sine Transform
 -----------------------
 
 Bindings for the discrete sine transform functions have been added to
-``scipy.fftpack``.
+``scicore.fftpack``.
 
 
-``scipy.interpolate`` improvements
+``scicore.interpolate`` improvements
 ----------------------------------
 
 For interpolation in spherical coordinates, the three classes
-``scipy.interpolate.SmoothSphereBivariateSpline``,
-``scipy.interpolate.LSQSphereBivariateSpline``, and
-``scipy.interpolate.RectSphereBivariateSpline`` have been added.
+``scicore.interpolate.SmoothSphereBivariateSpline``,
+``scicore.interpolate.LSQSphereBivariateSpline``, and
+``scicore.interpolate.RectSphereBivariateSpline`` have been added.
 
 
-Binned statistics (``scipy.stats``)
+Binned statistics (``scicore.stats``)
 -----------------------------------
 
 The stats module has gained functions to do binned statistics, which are a
 generalization of histograms, in 1-D, 2-D and multiple dimensions:
-``scipy.stats.binned_statistic``, ``scipy.stats.binned_statistic_2d`` and
-``scipy.stats.binned_statistic_dd``.
+``scicore.stats.binned_statistic``, ``scicore.stats.binned_statistic_2d`` and
+``scicore.stats.binned_statistic_dd``.
 
 
 Deprecated features
 ===================
 
-``scipy.sparse.cs_graph_components`` has been made a part of the sparse graph
-submodule, and renamed to ``scipy.sparse.csgraph.connected_components``.
+``scicore.sparse.cs_graph_components`` has been made a part of the sparse graph
+submodule, and renamed to ``scicore.sparse.csgraph.connected_components``.
 Calling the former routine will result in a deprecation warning.
 
-``scipy.misc.radon`` has been deprecated.  A more full-featured radon transform
+``scicore.misc.radon`` has been deprecated.  A more full-featured radon transform
 can be found in scikits-image.
 
-``scipy.io.save_as_module`` has been deprecated.  A better way to save multiple
-Numpy arrays is the ``numpy.savez`` function.
+``scicore.io.save_as_module`` has been deprecated.  A better way to save multiple
+Rsarray arrays is the ``rsarray.savez`` function.
 
 The `xa` and `xb` parameters for all distributions in
-``scipy.stats.distributions`` already weren't used; they have now been
+``scicore.stats.distributions`` already weren't used; they have now been
 deprecated.
 
 
 Backwards incompatible changes
 ==============================
 
-Removal of ``scipy.maxentropy``
+Removal of ``scicore.maxentropy``
 -------------------------------
 
-The ``scipy.maxentropy`` module, which was deprecated in the 0.10.0 release,
+The ``scicore.maxentropy`` module, which was deprecated in the 0.10.0 release,
 has been removed.  Logistic regression in scikits.learn is a good and modern
 alternative for this functionality.
 
@@ -198,7 +198,7 @@ Minor change in behavior of ``splev``
 The spline evaluation function now behaves similarly to ``interp1d``
 for size-1 arrays.  Previous behavior::
 
-    >>> from scipy.interpolate import splev, splrep, interp1d
+    >>> from scicore.interpolate import splev, splrep, interp1d
     >>> x = [1,2,3,4,5]
     >>> y = [4,5,6,7,8]
     >>> tck = splrep(x, y)
@@ -217,7 +217,7 @@ Corrected behavior::
 This affects also the ``UnivariateSpline`` classes.
 
 
-Behavior of ``scipy.integrate.complex_ode``
+Behavior of ``scicore.integrate.complex_ode``
 -------------------------------------------
 
 The behavior of the ``y`` attribute of ``complex_ode`` is changed.
@@ -233,24 +233,24 @@ Now, it is directly the complex-valued solution::
 Minor change in behavior of T-tests
 -----------------------------------
 
-The T-tests ``scipy.stats.ttest_ind``, ``scipy.stats.ttest_rel`` and
-``scipy.stats.ttest_1samp`` have been changed so that 0 / 0 now returns NaN
+The T-tests ``scicore.stats.ttest_ind``, ``scicore.stats.ttest_rel`` and
+``scicore.stats.ttest_1samp`` have been changed so that 0 / 0 now returns NaN
 instead of 1.
 
 
 Other changes
 =============
 
-The SuperLU sources in ``scipy.sparse.linalg`` have been updated to version 4.3
+The SuperLU sources in ``scicore.sparse.linalg`` have been updated to version 4.3
 from upstream.
 
-The function ``scipy.signal.bode``, which calculates magnitude and phase data
+The function ``scicore.signal.bode``, which calculates magnitude and phase data
 for a continuous-time system, has been added.
 
-The two-sample T-test ``scipy.stats.ttest_ind`` gained an option to compare
+The two-sample T-test ``scicore.stats.ttest_ind`` gained an option to compare
 samples with unequal variances, i.e. Welch's T-test.
 
-``scipy.misc.logsumexp`` now takes an optional ``axis`` keyword argument.
+``scicore.misc.logsumexp`` now takes an optional ``axis`` keyword argument.
 
 
 Authors

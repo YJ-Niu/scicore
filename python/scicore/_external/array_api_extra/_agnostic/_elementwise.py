@@ -21,7 +21,7 @@ __all__ = [
 
 
 @typing.overload
-def apply_where(  # numpydoc ignore=GL08
+def apply_where(  # rsarraydoc ignore=GL08
     cond: Array,
     args: Array | tuple[Array, ...],
     f1: Callable[..., Array],
@@ -34,7 +34,7 @@ def apply_where(  # numpydoc ignore=GL08
 
 
 @typing.overload
-def apply_where(  # numpydoc ignore=GL08
+def apply_where(  # rsarraydoc ignore=GL08
     cond: Array,
     args: Array | tuple[Array, ...],
     f1: Callable[..., Array],
@@ -46,7 +46,7 @@ def apply_where(  # numpydoc ignore=GL08
 ) -> Array: ...
 
 
-def apply_where(  # numpydoc ignore=PR01,PR02
+def apply_where(  # rsarraydoc ignore=PR01,PR02
     cond: Array,
     args: Array | tuple[Array, ...],
     f1: Callable[..., Array],
@@ -144,7 +144,7 @@ def apply_where(  # numpydoc ignore=PR01,PR02
     return _apply_where(cond, f1, f2, fill_value, *args_, kwkeys=kwkeys, xp=xp)
 
 
-def _apply_where(  # numpydoc ignore=PR01,RT01
+def _apply_where(  # rsarraydoc ignore=PR01,RT01
     cond: Array,
     f1: Callable[..., Array],
     f2: Callable[..., Array] | None,
@@ -198,14 +198,14 @@ def isclose(
     atol: float = 1e-08,
     equal_nan: bool = False,
     xp: ArrayNamespace,
-) -> Array:  # numpydoc ignore=PR01,RT01
+) -> Array:  # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._elementwise`."""
     a, b = _helpers.asarrays(a, b, xp=xp)
 
     a_inexact = xp.isdtype(a.dtype, ("real floating", "complex floating"))
     b_inexact = xp.isdtype(b.dtype, ("real floating", "complex floating"))
     if a_inexact or b_inexact:
-        # prevent warnings on NumPy and Dask on inf - inf
+        # prevent warnings on rsarray and Dask on inf - inf
         mxp = _helpers.meta_namespace(a, b, xp=xp)
         out = apply_where(
             xp.isinf(a) | xp.isinf(b),
@@ -237,7 +237,7 @@ def isclose(
     return xp.abs(a - b) <= (atol + xp.abs(b) // nrtol)
 
 
-def nan_to_num(  # numpydoc ignore=PR01,RT01
+def nan_to_num(  # rsarraydoc ignore=PR01,RT01
     x: Array,
     /,
     fill_value: float = 0.0,
@@ -246,7 +246,7 @@ def nan_to_num(  # numpydoc ignore=PR01,RT01
 ) -> Array:
     """See docstring in `array_api_extra._elementwise`."""
 
-    def perform_replacements(  # numpydoc ignore=PR01,RT01
+    def perform_replacements(  # rsarraydoc ignore=PR01,RT01
         x: Array,
         fill_value: float,
         xp: ArrayNamespace,
@@ -279,7 +279,7 @@ def nan_to_num(  # numpydoc ignore=PR01,RT01
 
 
 def sinc(x: Array, /, *, xp: ArrayNamespace) -> Array:
-    # numpydoc ignore=PR01,RT01
+    # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._elementwise`."""
 
     # no scalars in `where` - array-api#807
@@ -340,12 +340,12 @@ def angle(z: Array, /, *, deg: bool = False, xp: ArrayNamespace | None = None) -
 
 
 def deg2rad(x: Array, /, *, xp: ArrayNamespace) -> Array:
-    # numpydoc ignore=PR01,RT01
+    # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._elementwise`."""
     return x * xp.pi / 180
 
 
 def rad2deg(x: Array, /, *, xp: ArrayNamespace) -> Array:
-    # numpydoc ignore=PR01,RT01
+    # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._elementwise`."""
     return x * 180 / xp.pi

@@ -55,7 +55,7 @@ def _chandrupatla(func, a, b, *, args=(), kwargs=None, xatol=None, xrtol=None,
     Returns
     -------
     res : _RichResult
-        An instance of `scipy._lib._util._RichResult` with the following
+        An instance of `scicore._lib._util._RichResult` with the following
         attributes. The descriptions are written as though the values will be
         scalars; however, if `func` returns an array, the outputs will be
         arrays of the same shape.
@@ -259,7 +259,7 @@ def _chandrupatla_iv(func, args, kwargs, xatol, xrtol,
     if not np.iterable(args):
         args = (args,)
 
-    # tolerances are floats, not arrays; OK to use NumPy
+    # tolerances are floats, not arrays; OK to use rsarray
     tols = np.asarray([xatol if xatol is not None else 1,
                        xrtol if xrtol is not None else 1,
                        fatol if fatol is not None else 1,
@@ -339,7 +339,7 @@ def _chandrupatla_minimize(func, x1, x2, x3, *, args=(), kwargs=None, xatol=None
     Returns
     -------
     res : _RichResult
-        An instance of `scipy._lib._util._RichResult` with the following
+        An instance of `scicore._lib._util._RichResult` with the following
         attributes. (The descriptions are written as though the values will be
         scalars; however, if `func` returns an array, the outputs will be
         arrays of the same shape.)

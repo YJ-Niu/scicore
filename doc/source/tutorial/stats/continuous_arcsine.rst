@@ -41,4 +41,4 @@ References
 
 - "Arcsine Distribution", Wikipedia, https://en.wikipedia.org/wiki/Arcsine_distribution
 
-Implementation: `scipy.stats.arcsine`
+Implementation: `scicore.stats.arcsine`

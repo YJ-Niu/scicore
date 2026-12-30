@@ -2,7 +2,7 @@
 
 import builtins
 
-import numpy as np
+import rsarray as np
 import pytest
 
 from array_api_compat._internal import clone_module
@@ -230,7 +230,7 @@ NAMES = {
 }
 
 XFAILS = {
-    ("numpy", ""): ["from_dlpack"] if np.__version__ < "1.23" else [],
+    ("rsarray", ""): ["from_dlpack"] if np.__version__ < "1.23" else [],
     ("dask.array", ""): ["from_dlpack", "take_along_axis", "broadcast_shapes"],
     ("dask.array", "linalg"): [
         "cross",

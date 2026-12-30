@@ -163,7 +163,7 @@ def test_toeplitz():
 
 
 def test_hankel():
-    # scipy.linalg.hankel: c is the first COLUMN, r the last ROW
+    # scicore.linalg.hankel: c is the first COLUMN, r the last ROW
     # (default r = zeros). Documented: hankel([1,17,99]) ->
     # [[1,17,99],[17,99,0],[99,0,0]]
     h = sla.hankel(np.array([1.0, 2.0, 3.0]))

@@ -1,9 +1,9 @@
 """
 =============================================
-Integration and ODEs (:mod:`scipy.integrate`)
+Integration and ODEs (:mod:`scicore.integrate`)
 =============================================
 
-.. currentmodule:: scipy.integrate
+.. currentmodule:: scicore.integrate
 
 Integrating functions, given function object
 ============================================
@@ -40,7 +40,7 @@ Integrating functions, given fixed samples
 
 .. seealso::
 
-   :mod:`scipy.special` for orthogonal polynomials (special) for Gaussian
+   :mod:`scicore.special` for orthogonal polynomials (special) for Gaussian
    quadrature roots and weights for other weighting factors and regions.
 
 Summation
@@ -75,7 +75,7 @@ The solvers are implemented as individual classes, which can be used directly
 Old API
 -------
 
-These are the routines developed earlier for SciPy. They wrap older solvers
+These are the routines developed earlier for SciCore. They wrap older solvers
 implemented in Fortran (mostly ODEPACK). While the interface to them is not
 particularly convenient and certain features are missing compared to the new
 API, the solvers themselves are of good quality and work fast as compiled

@@ -5,13 +5,13 @@ from scicore import stats
 from scicore.stats._quantile import (_xp_searchsorted, _estimated_cdf_methods,
     _estimated_cdf_discontinuous_methods, _estimated_cdf_continuous_methods)
 from scicore._lib._array_api import (
-    is_numpy,
+    is_rsarray,
     is_torch,
     is_jax,
     is_cupy,
     is_array_api_strict,
     make_xp_test_case,
-    SCIPY_ARRAY_API,
+    SCICORE_ARRAY_API,
     xp_size,
     xp_copy,
 )
@@ -21,8 +21,8 @@ import scicore._external.array_api_extra as xpx
 from scicore.stats._axis_nan_policy import _broadcast_arrays
 
 pytestmark = [
-    pytest.mark.filterwarnings(r"ignore:^`scipy\.stats\.mstats\.[^`]+` is deprecated:DeprecationWarning"),  # noqa: E501
-    pytest.mark.filterwarnings("ignore:`scipy.stats.mstats` is deprecated:DeprecationWarning"),  # noqa: E501
+    pytest.mark.filterwarnings(r"ignore:^`scicore\.stats\.mstats\.[^`]+` is deprecated:DeprecationWarning"),  # noqa: E501
+    pytest.mark.filterwarnings("ignore:`scicore.stats.mstats` is deprecated:DeprecationWarning"),  # noqa: E501
 ]
 
 skip_xp_backends = pytest.mark.skip_xp_backends
@@ -190,7 +190,7 @@ class TestQuantile:
 
     @pytest.mark.filterwarnings("ignore:torch.searchsorted:UserWarning")
     @skip_xp_backends(cpu_only=True, reason="PyTorch doesn't have `betainc`.",
-                      exceptions=['cupy', 'jax.numpy'])
+                      exceptions=['cupy', 'jax.rsarray'])
     @pytest.mark.parametrize('axis', [0, 1])
     @pytest.mark.parametrize('keepdims', [False, True])
     @pytest.mark.parametrize('nan_policy', ['omit', 'propagate', 'marray'])
@@ -217,7 +217,7 @@ class TestQuantile:
         # inject p = 0 and p = 1 to test edge cases
         # Currently would fail with CuPy/JAX (cupy/cupy#8934, jax-ml/jax#21900);
         # remove the `if` when those are resolved.
-        if is_numpy(xp):
+        if is_rsarray(xp):
             p0 = p.ravel()
             p0[1] = 0.
             p0[-2] = 1.
@@ -231,8 +231,8 @@ class TestQuantile:
             weights, x_rep = None, x
 
         if nan_policy == 'marray':
-            if not SCIPY_ARRAY_API:
-                pytest.skip("MArray is only available if SCIPY_ARRAY_API=1")
+            if not SCICORE_ARRAY_API:
+                pytest.skip("MArray is only available if SCICORE_ARRAY_API=1")
             if weights is not None:
                 pytest.skip("MArray is not yet compatible with weights")
             marray = pytest.importorskip('marray')
@@ -270,7 +270,7 @@ class TestQuantile:
           {'axis': None, 'keepdims': True}),
          # Known issue:
          # ([1, 2, 3], 0.5, 2., {'weights': [0, 0, 0]})
-         # See https://github.com/scipy/scipy/pull/23941#issuecomment-3503554361
+         # See https://github.com/scicore/scicore/pull/23941#issuecomment-3503554361
          ])
     def test_edge_cases(self, x, p, ref, kwargs, xp):
         default_dtype = xpx.default_dtype(xp)
@@ -297,7 +297,7 @@ class TestQuantile:
         # test that values of discontinuous estimators are correct when
         # p*n + m - 1 is integral.
         if method == 'closest_observation' and np.__version__ < '2.0.1':
-            pytest.skip('Bug in np.quantile (numpy/numpy#26656) fixed in 2.0.1')
+            pytest.skip('Bug in np.quantile (rsarray/rsarray#26656) fixed in 2.0.1')
         x = np.arange(8., dtype=np.float64)
         p = np.arange(0, 1.03125, 0.03125)
         res = stats.quantile(xp.asarray(x), xp.asarray(p), method=method)
@@ -305,9 +305,9 @@ class TestQuantile:
         xp_assert_equal(res, xp.asarray(ref, dtype=xp.float64))
 
     @pytest.mark.parametrize('zero_weights', [False, True])
-    def test_weights_against_numpy(self, zero_weights, xp):
+    def test_weights_against_rsarray(self, zero_weights, xp):
         if np.__version__ < "2.1.3" and zero_weights:
-            pytest.skip('`Bug in np.quantile (numpy/numpy#27563) fixed in 2.1.3')
+            pytest.skip('`Bug in np.quantile (rsarray/rsarray#27563) fixed in 2.1.3')
         dtype = xpx.default_dtype(xp)
         rng = np.random.default_rng(85468924398205602)
         method = 'inverted_cdf'
@@ -373,7 +373,7 @@ class TestQuantile:
         xp_assert_close(res, ref)
 
     @skip_xp_backends(cpu_only=True, reason="PyTorch doesn't have `betainc`.",
-                      exceptions=['cupy', 'jax.numpy'])
+                      exceptions=['cupy', 'jax.rsarray'])
     def test_all_nan_harrell_davis_gh24707(self, xp):
         # While working on gh-24707, there was a case in which if *all* elements of one
         # slice were NaN, only some elements of another slice were NaN, and
@@ -589,8 +589,8 @@ class TestEstimatedCDF:
         dtype = getattr(xp, dtype)
 
         if nan_policy == 'marray':
-            if not SCIPY_ARRAY_API:
-                pytest.skip("MArray is only available if SCIPY_ARRAY_API=1")
+            if not SCICORE_ARRAY_API:
+                pytest.skip("MArray is only available if SCICORE_ARRAY_API=1")
             marray = pytest.importorskip('marray')
             kwargs = dict(axis=axis, keepdims=keepdims, method=meth)
             mxp = marray._get_namespace(xp)
@@ -671,8 +671,8 @@ class TestEstimatedCDF:
         elif nan_policy == 'marray':
             if is_jax(xp):
                 pytest.skip("JAX currently incompatible with `marray`")
-            if not SCIPY_ARRAY_API:
-                pytest.skip("MArray is only available if SCIPY_ARRAY_API=1")
+            if not SCICORE_ARRAY_API:
+                pytest.skip("MArray is only available if SCICORE_ARRAY_API=1")
             marray = pytest.importorskip('marray')
             mxp = marray._get_namespace(xp)
             mask = (x > 0.)
@@ -700,8 +700,8 @@ class TestEstimatedCDF:
             x = xpx.at(x)[:].set(xp.nan)
             kwargs = {'nan_policy': 'omit'}
         elif nan_policy == 'marray':
-            if not SCIPY_ARRAY_API:
-                pytest.skip("MArray is only available if SCIPY_ARRAY_API=1")
+            if not SCICORE_ARRAY_API:
+                pytest.skip("MArray is only available if SCICORE_ARRAY_API=1")
             if is_jax(xp):
                 pytest.skip("JAX currently incompatible with `marray`")
             marray = pytest.importorskip('marray')
@@ -759,7 +759,7 @@ class TestEstimatedCDF:
         res = stats.estimated_cdf(x, y, **kwargs)
         xp_assert_close(res, ref, rtol=1e-15)
 
-    @pytest.mark.skip_xp_backends('jax.numpy', reason="-1e-45 is not less than 0?")
+    @pytest.mark.skip_xp_backends('jax.rsarray', reason="-1e-45 is not less than 0?")
     @pytest.mark.parametrize('method', _estimated_cdf_discontinuous_methods.keys())
     def test_transition(self, method, xp):
         # test that values of discontinuous estimators are as expected around

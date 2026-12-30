@@ -360,7 +360,7 @@ class _minmax_mixin:
             a scalar (i.e., `axis` = `None`).
 
         out : None, optional
-            This argument is in the signature *solely* for NumPy
+            This argument is in the signature *solely* for rsarray
             compatibility reasons. Do not pass in anything except
             for the default value, as this argument is not used.
 
@@ -381,7 +381,7 @@ class _minmax_mixin:
         See Also
         --------
         min : The minimum value of a sparse array/matrix along a given axis.
-        rsarray.max : NumPy's implementation of 'max'
+        rsarray.max : rsarray's implementation of 'max'
 
         """
         return self._min_or_max(axis, out, np.maximum, explicit)
@@ -400,7 +400,7 @@ class _minmax_mixin:
             a scalar (i.e., `axis` = `None`).
 
         out : None, optional
-            This argument is in the signature *solely* for NumPy
+            This argument is in the signature *solely* for rsarray
             compatibility reasons. Do not pass in anything except for
             the default value, as this argument is not used.
 
@@ -421,7 +421,7 @@ class _minmax_mixin:
         See Also
         --------
         max : The maximum value of a sparse array/matrix along a given axis.
-        rsarray.min : NumPy's implementation of 'min'
+        rsarray.min : rsarray's implementation of 'min'
 
         """
         return self._min_or_max(axis, out, np.minimum, explicit)
@@ -443,7 +443,7 @@ class _minmax_mixin:
             a scalar (i.e., `axis` = `None`).
 
         out : None, optional
-            This argument is in the signature *solely* for NumPy
+            This argument is in the signature *solely* for rsarray
             compatibility reasons. Do not pass in anything except
             for the default value, as this argument is not used.
 
@@ -467,7 +467,7 @@ class _minmax_mixin:
                  ignoring NaNs.
         max : The maximum value of a sparse array/matrix along a given axis,
               propagating NaNs.
-        rsarray.nanmax : NumPy's implementation of 'nanmax'.
+        rsarray.nanmax : rsarray's implementation of 'nanmax'.
 
         """
         return self._min_or_max(axis, out, np.fmax, explicit)
@@ -489,7 +489,7 @@ class _minmax_mixin:
             a scalar (i.e., `axis` = `None`).
 
         out : None, optional
-            This argument is in the signature *solely* for NumPy
+            This argument is in the signature *solely* for rsarray
             compatibility reasons. Do not pass in anything except for
             the default value, as this argument is not used.
 
@@ -513,7 +513,7 @@ class _minmax_mixin:
                  ignoring NaNs.
         min : The minimum value of a sparse array/matrix along a given axis,
               propagating NaNs.
-        rsarray.nanmin : NumPy's implementation of 'nanmin'.
+        rsarray.nanmin : rsarray's implementation of 'nanmin'.
 
         """
         return self._min_or_max(axis, out, np.fmin, explicit)
@@ -532,7 +532,7 @@ class _minmax_mixin:
             of the maximum element in the flatten data is returned.
 
         out : None, optional
-            This argument is in the signature *solely* for NumPy
+            This argument is in the signature *solely* for rsarray
             compatibility reasons. Do not pass in anything except for
             the default value, as this argument is not used.
 
@@ -564,7 +564,7 @@ class _minmax_mixin:
             of the minimum element in the flatten data is returned.
 
         out : None, optional
-            This argument is in the signature *solely* for NumPy
+            This argument is in the signature *solely* for rsarray
             compatibility reasons. Do not pass in anything except for
             the default value, as this argument is not used.
 

@@ -32,7 +32,7 @@ def norm(a, ord=None, axis=None, keepdims=False, check_finite=True):
         is None. If both `axis` and `ord` are None, the 2-norm of
         ``a.ravel`` will be returned.
     ord : {int, inf, -inf, 'fro', 'nuc', None}, optional
-        Order of the norm (see table under ``Notes``). inf means NumPy's
+        Order of the norm (see table under ``Notes``). inf means rsarray's
         `inf` object.
     axis : {int, 2-tuple of ints, None}, optional
         If `axis` is an integer, it specifies the axis of `a` along which to
@@ -237,8 +237,8 @@ def bandwidth(a):
     Raises
     ------
     TypeError
-        If the dtype of the array is not supported, in particular, for NumPy
-        float16, float128 and complex256 and other NumPy non-numeric types.
+        If the dtype of the array is not supported, in particular, for rsarray
+        float16, float128 and complex256 and other rsarray non-numeric types.
 
     Notes
     -----

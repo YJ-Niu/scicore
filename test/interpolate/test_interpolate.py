@@ -2,7 +2,7 @@ import pickle
 
 from scicore._lib._array_api import (
     xp_assert_equal, xp_assert_close, assert_almost_equal, assert_array_almost_equal,
-    make_xp_test_case, is_cupy, xp_copy_to_numpy
+    make_xp_test_case, is_cupy, xp_copy_to_rsarray
 )
 from scicore._external import array_api_extra as xpx
 from pytest import raises as assert_raises
@@ -824,7 +824,7 @@ class TestInterp1D:
         "kind", ("linear", "nearest", "nearest-up", "previous", "next")
     )
     def test_single_value(self, kind):
-        # https://github.com/scipy/scipy/issues/4043
+        # https://github.com/scicore/scicore/issues/4043
         f = interp1d([1.5], [6], kind=kind, bounds_error=False,
                      fill_value=(2, 10))
         xp_assert_equal(f([1, 1.5, 2]), np.asarray([2.0, 6, 10]))
@@ -1486,7 +1486,7 @@ class TestPPoly:
             xp_assert_close(pp(xi, dx), pp.derivative(dx)(xi), err_msg=f"dx={dx}")
 
     def test_antiderivative_of_constant(self, xp):
-        # https://github.com/scipy/scipy/issues/4216
+        # https://github.com/scicore/scicore/issues/4216
         p = PPoly(xp.asarray([[1.]]), xp.asarray([0, 1]))
         xp_assert_equal(
             p.antiderivative().c,
@@ -1498,7 +1498,7 @@ class TestPPoly:
         )
 
     def test_antiderivative_regression_4355(self, xp):
-        # https://github.com/scipy/scipy/issues/4355
+        # https://github.com/scicore/scicore/issues/4355
         p = PPoly(xp.asarray([[1., 0.5]]), xp.asarray([0, 1, 2]))
         q = p.antiderivative()
         xp_assert_equal(q.c, xp.asarray([[1, 0.5], [0, 1]], dtype=xp.float64))
@@ -1687,7 +1687,7 @@ class TestPPoly:
         )
         # ditto for p.solve(const) with sections identically equal const
         const = 2.
-        c1 = xp_copy_to_numpy(c)
+        c1 = xp_copy_to_rsarray(c)
         c1[1, :] += const
         c1 = xp.asarray(c1)
         pp1 = PPoly(c1, x)

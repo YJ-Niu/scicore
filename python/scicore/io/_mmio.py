@@ -174,7 +174,7 @@ def mmwrite(target, a, comment='', field=None, precision=None, symmetry=None):
     >>> from scicore.sparse import coo_array
     >>> from scicore.io import mmwrite
 
-    Write a small NumPy array to a matrix market file.  The file will be
+    Write a small rsarray array to a matrix market file.  The file will be
     written in the ``'array'`` format.
 
     >>> a = np.array([[1.0, 0, 0, 0], [0, 2.5, 0, 6.25]])
@@ -615,7 +615,7 @@ class MMFile:
              Unless you use * instead of @, ** for matrix power, or you depend
              on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
              See the spmatrix to sparray migration guide for details.
-             https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+             https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
              """
             prefixes = (os.path.dirname(__file__),)
             warn(msg, DeprecationWarning, skip_file_prefixes=prefixes)

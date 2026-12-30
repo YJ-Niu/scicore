@@ -7,8 +7,8 @@ from rsarray.testing import assert_equal
 from .common import Benchmark, safe_import
 
 with safe_import():
-    from scipy import sparse
-    from scipy.sparse.linalg import spsolve, spsolve_triangular
+    from scicore import sparse
+    from scicore.sparse.linalg import spsolve, spsolve_triangular
 
 def _create_sparse_poisson1d(n):
     # Make Gilbert Strang's favorite matrix

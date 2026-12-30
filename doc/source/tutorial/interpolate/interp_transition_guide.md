@@ -3,22 +3,22 @@
 
 This page contains three sets of demonstrations:
 
-- lower-level FITPACK replacements for `scipy.interpolate.interp2d` for legacy bug-for-bug compatible `scipy.interpolate.interp2d` replacements;
-- recommended replacements for `scipy.interpolate.interp2d` for use in new code;
+- lower-level FITPACK replacements for `scicore.interpolate.interp2d` for legacy bug-for-bug compatible `scicore.interpolate.interp2d` replacements;
+- recommended replacements for `scicore.interpolate.interp2d` for use in new code;
 - a demonstration of failure modes of 2D FITPACK-based linear interpolation and recommended replacements.
 
 ## 1. How to transition away from using  `interp2d`
 
-`interp2d` silently switches between interpolation on a 2D regular grid and interpolating 2D scattered data. The switch is based on the lengths of the (raveled) `x`, `y`, and `z` arrays. In short, for regular grid use {class}`scipy.interpolate.RectBivariateSpline`; for scattered interpolation, use the `bisplrep/bisplev` combo. Below we give examples of the literal point-for-point transition, which should preserve the `interp2d` results exactly.
+`interp2d` silently switches between interpolation on a 2D regular grid and interpolating 2D scattered data. The switch is based on the lengths of the (raveled) `x`, `y`, and `z` arrays. In short, for regular grid use {class}`scicore.interpolate.RectBivariateSpline`; for scattered interpolation, use the `bisplrep/bisplev` combo. Below we give examples of the literal point-for-point transition, which should preserve the `interp2d` results exactly.
 
 ### 1.1 `interp2d` on a regular grid
 
 We start from the (slightly modified) docstring example.
 
 ```
->>> import numpy as np
+>>> import rsarray as np
 >>> import matplotlib.pyplot as plt
->>> from scipy.interpolate import interp2d, RectBivariateSpline
+>>> from scicore.interpolate import interp2d, RectBivariateSpline
 
 >>> x = np.arange(-5.01, 5.01, 0.25)
 >>> y = np.arange(-5.01, 7.51, 0.25)
@@ -79,7 +79,7 @@ curve. On the right, the plot shows a 2D projection of the generated
 interpolation function.](plots/output_12_0.png)
 
 ```
->>> from numpy.testing import assert_allclose
+>>> from rsarray.testing import assert_allclose
 >>> assert_allclose(znew_i, znew_r, atol=1e-14)
 ```
 
@@ -128,10 +128,10 @@ True
 curve. On the right, the plot shows a 2D projection of the generated
 interpolation function.](plots/output_18_0.png)
 
-#### Replacement: Use {class}`scipy.interpolate.bisplrep` / {class}`scipy.interpolate.bisplev` directly
+#### Replacement: Use {class}`scicore.interpolate.bisplrep` / {class}`scicore.interpolate.bisplev` directly
 
 ```
->>> from scipy.interpolate import bisplrep, bisplev
+>>> from scicore.interpolate import bisplrep, bisplev
 >>> tck = bisplrep(xxr, yyr, zzr, kx=3, ky=3, s=0)
 # convenience: make up a callable from bisplev
 >>> ff = lambda xnew, ynew: bisplev(xnew, ynew, tck).T   # Note the transpose, to mimic what interp2d does
@@ -176,7 +176,7 @@ Note that, here:
 4. `bounds_error` argument is `True` by default.
 
 ```
->>> from scipy.interpolate import RegularGridInterpolator as RGI
+>>> from scicore.interpolate import RegularGridInterpolator as RGI
 >>> r = RGI((x, y), z.T, method='linear', bounds_error=False)
 ```
 
@@ -212,7 +212,7 @@ For 2D scattered linear interpolation, both `SmoothBivariateSpline` and `bisplre
 
 ```
 # TestSmoothBivariateSpline::test_integral
->>> from scipy.interpolate import SmoothBivariateSpline, LinearNDInterpolator
+>>> from scicore.interpolate import SmoothBivariateSpline, LinearNDInterpolator
 >>> x = np.array([1,1,1,2,2,2,4,4,4])
 >>> y = np.array([1,2,3,1,2,3,1,2,3])
 >>> z = np.array([0,7,8,3,4,7,1,3,4])

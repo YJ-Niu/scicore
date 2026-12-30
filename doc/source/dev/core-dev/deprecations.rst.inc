@@ -5,13 +5,13 @@ Deprecations
 
 There are various reasons for wanting to remove existing functionality: it's
 buggy, the API isn't understandable, it's superseded by functionality with
-better performance, it needs to be moved to another SciPy submodule, etc.
+better performance, it needs to be moved to another SciCore submodule, etc.
 
 In general, it's not a good idea to remove something without warning users about
 that removal first.  Therefore, this is what should be done before removing
 something from the public API:
 
-#. Propose to deprecate the functionality on the scipy-dev forum and get
+#. Propose to deprecate the functionality on the scicore-dev forum and get
    agreement that that's OK.
 #. Add a ``DeprecationWarning`` for it, which states that the functionality was
    deprecated, and in which release. For Cython APIs, see
@@ -26,5 +26,5 @@ When introducing the warning, also ensure that those warnings are filtered out
 when running the test suite so they don't pollute the output.
 
 It's possible that there is reason to want to ignore this deprecation policy
-for a particular deprecation; this can always be discussed on the scipy-dev
+for a particular deprecation; this can always be discussed on the scicore-dev
 forum.

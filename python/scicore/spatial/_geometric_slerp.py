@@ -83,7 +83,7 @@ def geometric_slerp(
 
     See Also
     --------
-    scipy.spatial.transform.Slerp : 3-D Slerp that works with quaternions
+    scicore.spatial.transform.Slerp : 3-D Slerp that works with quaternions
 
     Notes
     -----

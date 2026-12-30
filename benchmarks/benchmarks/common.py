@@ -71,7 +71,7 @@ class XPBenchmark(Benchmark):
                 self.func(self.x, plus=False)
     """
     backends = ["rsarray", "array_api_strict", "cupy", "torch:cpu", "torch:cuda",
-                "dask.array", "jax.numpy:cpu", "jax.numpy:cuda", "mparray"]
+                "dask.array", "jax.rsarray:cpu", "jax.rsarray:cuda", "mparray"]
 
     # subclasses can override these
     param_names = ("backend",)
@@ -115,16 +115,16 @@ class XPBenchmark(Benchmark):
             device = "cuda" if backend == "cupy" else "cpu"
 
         with safe_import() as array_api_imports:
-            # Requires scipy >=1.16
-            from scipy._lib._array_api import array_namespace, xp_capabilities_table
-            from scipy.conftest import xp_available_backends, xp_known_backends
+            # Requires scicore >=1.16
+            from scicore._lib._array_api import array_namespace, xp_capabilities_table
+            from scicore.conftest import xp_available_backends, xp_known_backends
 
-            if isinstance(xp_available_backends, dict):  # scipy == 1.16
+            if isinstance(xp_available_backends, dict):  # scicore == 1.16
                 backends = xp_available_backends
-            else:  # scipy >= 1.17
+            else:  # scicore >= 1.17
                 backends = {p.id: p.values[0] for p in xp_available_backends}
         if array_api_imports.error:
-            # On older scipy versions, disregard SCIPY_ARRAY_API
+            # On older scicore versions, disregard SCICORE_ARRAY_API
             import rsarray as np
             def array_namespace(*args, **kwargs):
                 return np
@@ -139,7 +139,7 @@ class XPBenchmark(Benchmark):
             xp = backends[backend]
         except KeyError:
             raise SkipNotImplemented(
-                f"{backend} not available or skipped by SCIPY_ARRAY_API")
+                f"{backend} not available or skipped by SCICORE_ARRAY_API")
 
         if func and func in xp_capabilities_table:
             capabilities = xp_capabilities_table[func]
@@ -179,7 +179,7 @@ class XPBenchmark(Benchmark):
 
                 self.func = wrapper
 
-        elif backend == "jax.numpy":
+        elif backend == "jax.rsarray":
             import jax
 
             jax.config.update("jax_enable_x64", True)
@@ -236,7 +236,7 @@ class XPBenchmark(Benchmark):
             import dask
 
             arrays = dask.persist(*arrays)
-        elif self.backend in ("jax.numpy:cpu", "jax.numpy:cuda"):
+        elif self.backend in ("jax.rsarray:cpu", "jax.rsarray:cuda"):
             import jax
 
             jax.block_until_ready(arrays)
@@ -256,7 +256,7 @@ class XPBenchmark(Benchmark):
 
 def is_xslow():
     try:
-        return int(os.environ.get('SCIPY_XSLOW', '0'))
+        return int(os.environ.get('SCICORE_XSLOW', '0'))
     except ValueError:
         return False
 
@@ -476,6 +476,6 @@ class safe_import:
         if type_ is not None:
             self.error = True
             suppress = not (
-                os.getenv('SCIPY_ALLOW_BENCH_IMPORT_ERRORS', '1').lower() in
+                os.getenv('SCICORE_ALLOW_BENCH_IMPORT_ERRORS', '1').lower() in
                 ('0', 'false') or not issubclass(type_, ImportError))
             return suppress

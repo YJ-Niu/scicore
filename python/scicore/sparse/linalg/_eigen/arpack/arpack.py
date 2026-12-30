@@ -41,7 +41,7 @@ from scicore.sparse.linalg._interface import aslinearoperator, LinearOperator
 from scicore.sparse import eye_array, issparse
 from scicore.linalg import eig, eigh, lu_factor, lu_solve
 from scicore.sparse._sputils import (
-    convert_pydata_sparse_to_scipy, isdense, is_pydata_spmatrix,
+    convert_pydata_sparse_to_scicore, isdense, is_pydata_spmatrix,
 )
 from scicore.sparse.linalg._isolve.iterative import gmres
 from scicore.sparse.linalg._dsolve.linsolve import splu
@@ -867,7 +867,7 @@ class _UnsymmetricArpackParams(_ArpackParams):
         if self.tp in 'fd':
             dr = np.zeros([k + 1], dtype=self.tp)
             di = np.zeros([k + 1], dtype=self.tp)
-            # Using a Fortran ordered array for NumPy parse the result correctly
+            # Using a Fortran ordered array for rsarray parse the result correctly
             zr = np.zeros([n, k + 1], dtype=self.tp, order='F')
 
             # ARPACK _neupd call
@@ -1335,10 +1335,10 @@ def eigs(A, k=6, M=None, sigma=None, which='LM', v0=None,
     (13, 6)
 
     """
-    A = convert_pydata_sparse_to_scipy(A)
+    A = convert_pydata_sparse_to_scicore(A)
     if (A_ndim := len(A.shape)) > 2:
         raise ValueError(f"{A_ndim}-dimensional `A` is unsupported, expected 2-D.")
-    M = convert_pydata_sparse_to_scipy(M)
+    M = convert_pydata_sparse_to_scicore(M)
     if A.shape[0] != A.shape[1]:
         raise ValueError(f'expected square matrix (shape={A.shape})')
     if M is not None:
@@ -1356,18 +1356,18 @@ def eigs(A, k=6, M=None, sigma=None, which='LM', v0=None,
 
     if k >= n - 1:
         warnings.warn("k >= N - 1 for N * N square matrix. "
-                      "Attempting to use scipy.linalg.eig instead.",
+                      "Attempting to use scicore.linalg.eig instead.",
                       RuntimeWarning, stacklevel=2)
 
         if issparse(A):
-            raise TypeError("Cannot use scipy.linalg.eig for sparse A with "
-                            "k >= N - 1. Use scipy.linalg.eig(A.toarray()) or"
+            raise TypeError("Cannot use scicore.linalg.eig for sparse A with "
+                            "k >= N - 1. Use scicore.linalg.eig(A.toarray()) or"
                             " reduce k.")
         if isinstance(A, LinearOperator):
-            raise TypeError("Cannot use scipy.linalg.eig for LinearOperator "
+            raise TypeError("Cannot use scicore.linalg.eig for LinearOperator "
                             "A with k >= N - 1.")
         if isinstance(M, LinearOperator):
-            raise TypeError("Cannot use scipy.linalg.eig for LinearOperator "
+            raise TypeError("Cannot use scicore.linalg.eig for LinearOperator "
                             "M with k >= N - 1.")
 
         return eig(A, b=M, right=return_eigenvectors)
@@ -1726,18 +1726,18 @@ def eigsh(A, k=6, M=None, sigma=None, which='LM', v0=None,
 
     if k >= n:
         warnings.warn("k >= N for N * N square matrix. "
-                      "Attempting to use scipy.linalg.eigh instead.",
+                      "Attempting to use scicore.linalg.eigh instead.",
                       RuntimeWarning, stacklevel=2)
 
         if issparse(A):
-            raise TypeError("Cannot use scipy.linalg.eigh for sparse A with "
-                            "k >= N. Use scipy.linalg.eigh(A.toarray()) or"
+            raise TypeError("Cannot use scicore.linalg.eigh for sparse A with "
+                            "k >= N. Use scicore.linalg.eigh(A.toarray()) or"
                             " reduce k.")
         if isinstance(A, LinearOperator):
-            raise TypeError("Cannot use scipy.linalg.eigh for LinearOperator "
+            raise TypeError("Cannot use scicore.linalg.eigh for LinearOperator "
                             "A with k >= N.")
         if isinstance(M, LinearOperator):
-            raise TypeError("Cannot use scipy.linalg.eigh for LinearOperator "
+            raise TypeError("Cannot use scicore.linalg.eigh for LinearOperator "
                             "M with k >= N.")
 
         return eigh(A, b=M, eigvals_only=not return_eigenvectors)

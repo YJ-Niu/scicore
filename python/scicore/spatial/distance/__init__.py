@@ -1,5 +1,5 @@
 """
-Distance computations (:mod:`scipy.spatial.distance`)
+Distance computations (:mod:`scicore.spatial.distance`)
 =====================================================
 
 .. sectionauthor:: Damian Eads

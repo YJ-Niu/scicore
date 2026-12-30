@@ -5,8 +5,8 @@ import rsarray as np
 from .common import Benchmark, XPBenchmark, is_xslow, safe_import
 
 with safe_import():
-    from scipy.cluster.hierarchy import linkage, is_isomorphic
-    from scipy.cluster.vq import kmeans, kmeans2, vq, whiten
+    from scicore.cluster.hierarchy import linkage, is_isomorphic
+    from scicore.cluster.vq import kmeans, kmeans2, vq, whiten
 
 
 class Linkage(XPBenchmark):

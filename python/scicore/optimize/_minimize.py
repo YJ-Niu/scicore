@@ -364,7 +364,7 @@ def minimize(fun, x0, args=(), method=None, jac=None, hess=None,
     trust-region algorithm for constrained optimization. It switches
     between two implementations depending on the problem definition.
     It is the most versatile constrained minimization algorithm
-    implemented in SciPy and the most appropriate for large-scale problems.
+    implemented in SciCore and the most appropriate for large-scale problems.
     For equality constrained problems it is an implementation of Byrd-Omojokun
     Trust-Region SQP method described in [17]_ and in [5]_, p. 549. When
     inequality constraints are imposed as well, it switches to the trust-region
@@ -414,7 +414,7 @@ def minimize(fun, x0, args=(), method=None, jac=None, hess=None,
     **Custom minimizers**
 
     It may be useful to pass a custom minimization method, for example
-    when using a frontend to this method such as `scipy.optimize.basinhopping`
+    when using a frontend to this method such as `scicore.optimize.basinhopping`
     or a different library.  You can simply pass a callable as the ``method``
     parameter.
 
@@ -430,7 +430,7 @@ def minimize(fun, x0, args=(), method=None, jac=None, hess=None,
     The provided `method` callable must be able to accept (and possibly ignore)
     arbitrary parameters; the set of parameters accepted by `minimize` may
     expand in future versions and then these parameters will be passed to
-    the method.  You can find an example in the scipy.optimize tutorial.
+    the method.  You can find an example in the scicore.optimize tutorial.
 
     References
     ----------
@@ -497,7 +497,7 @@ def minimize(fun, x0, args=(), method=None, jac=None, hess=None,
     --------
     Let us consider the problem of minimizing the Rosenbrock function. This
     function (and its respective derivatives) is implemented in `rosen`
-    (resp. `rosen_der`, `rosen_hess`) in the `scipy.optimize`.
+    (resp. `rosen_der`, `rosen_hess`) in the `scicore.optimize`.
 
     >>> from scicore.optimize import minimize, rosen, rosen_der
 
@@ -852,7 +852,7 @@ def minimize_scalar(fun, bracket=None, bounds=None, args=(),
         Either a triple ``(xa, xb, xc)`` satisfying ``xa < xb < xc`` and
         ``func(xb) < func(xa) and  func(xb) < func(xc)``, or a pair
         ``(xa, xb)`` to be used as initial points for a downhill bracket search
-        (see `scipy.optimize.bracket`).
+        (see `scicore.optimize.bracket`).
         The minimizer ``res.x`` will not necessarily satisfy
         ``xa <= res.x <= xb``.
     bounds : sequence, optional
@@ -921,7 +921,7 @@ def minimize_scalar(fun, bracket=None, bounds=None, args=(),
 
     Note that the Brent and Golden methods do not guarantee success unless a
     valid ``bracket`` triple is provided. If a three-point bracket cannot be
-    found, consider `scipy.optimize.minimize`. Also, all methods are intended
+    found, consider `scicore.optimize.minimize`. Also, all methods are intended
     only for local minimization. When the function of interest has more than
     one local minimum, consider :ref:`global_optimization`.
 
@@ -940,7 +940,7 @@ def minimize_scalar(fun, bracket=None, bounds=None, args=(),
     The provided `method` callable must be able to accept (and possibly ignore)
     arbitrary parameters; the set of parameters accepted by `minimize` may
     expand in future versions and then these parameters will be passed to
-    the method. You can find an example in the scipy.optimize tutorial.
+    the method. You can find an example in the scicore.optimize tutorial.
 
     .. versionadded:: 0.11.0
 

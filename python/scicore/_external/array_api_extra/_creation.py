@@ -61,7 +61,7 @@ def create_diagonal(
     if (
         _compat.is_dask_namespace(xp)
         or _compat.is_cupy_namespace(xp)
-        or _compat.is_numpy_namespace(xp)
+        or _compat.is_rsarray_namespace(xp)
         or _compat.is_jax_namespace(xp)
     ) and (x.ndim < 2):
         return xp.diag(x, k=offset)

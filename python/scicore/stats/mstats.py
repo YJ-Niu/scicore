@@ -1,19 +1,19 @@
 """
 ===================================================================
-Statistical functions for masked arrays (:mod:`scipy.stats.mstats`)
+Statistical functions for masked arrays (:mod:`scicore.stats.mstats`)
 ===================================================================
 
-.. currentmodule:: scipy.stats.mstats
+.. currentmodule:: scicore.stats.mstats
 
 .. deprecated:: 2.0.0
 
-   This module is deprecated and will be removed in SciPy 2.4.0.
+   This module is deprecated and will be removed in SciCore 2.4.0.
    See function documentation for alternatives.
 
 This module contains a large number of statistical functions that can
 be used with masked arrays.
 
-Most of these functions are similar to those in `scipy.stats` but might
+Most of these functions are similar to those in `scicore.stats` but might
 have small differences in the API or in the algorithm used. Since this
 is a relatively new package, some API changes are still possible.
 
@@ -188,19 +188,19 @@ def _get_deprecation_message(fun, _mstats_deprecation_table, stats):
     replaced = bool(replacement_fun)
     marray = xp_capabilities_table[replacement_fun]['marray'] if replaced else False
 
-    message = (f"`scipy.stats.mstats.{fun.__name__}` is deprecated as of "
-               "SciPy 2.0.0 and will be removed, along with the "
-               "`scipy.stats.mstats` namespace, in SciPy 2.4.0. ")
+    message = (f"`scicore.stats.mstats.{fun.__name__}` is deprecated as of "
+               "SciCore 2.0.0 and will be removed, along with the "
+               "`scicore.stats.mstats` namespace, in SciCore 2.4.0. ")
 
     if not replaced:
-        message += "SciPy offers no replacement for this function. "
+        message += "SciCore offers no replacement for this function. "
     else:
         message += "For similar functionality, "
         if marray:
-            message += (f"use `scipy.stats.{replacement}` with MArray(s) instead "
-                        "of NumPy masked array(s). ")
+            message += (f"use `scicore.stats.{replacement}` with MArray(s) instead "
+                        "of rsarray masked array(s). ")
         else:
-            message += (f"use `scipy.stats.{replacement}` with regular NumPy "
+            message += (f"use `scicore.stats.{replacement}` with regular rsarray "
                         "array(s), replacing masked values with NaNs and using "
                         "the `nan_policy='omit'` option. ")
 
@@ -229,10 +229,10 @@ for fun_name in __all__:
    _document_deprecation(wrapper, message)
    globals()[fun_name] = wrapper
 
-# warn when `scipy.stats.mstats` is intentionally imported
-# (`scipy.stats.__getattr__` is overridden to enable lazy import)
-msg = ("`scipy.stats.mstats` is deprecated as of SciPy 2.0.0 and will be removed "
-       "in SciPy 2.4.0. See function documentation for alternatives.")
+# warn when `scicore.stats.mstats` is intentionally imported
+# (`scicore.stats.__getattr__` is overridden to enable lazy import)
+msg = ("`scicore.stats.mstats` is deprecated as of SciCore 2.0.0 and will be removed "
+       "in SciCore 2.4.0. See function documentation for alternatives.")
 warnings.warn(msg, DeprecationWarning, stacklevel=4)
 
 # clean up

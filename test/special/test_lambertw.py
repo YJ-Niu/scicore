@@ -1,7 +1,7 @@
 #
 # Tests for the lambertw function,
 # Adapted from the MPMath tests [1] by Yosef Meller, mellerf@netvision.net.il
-# Distributed under the same license as SciPy itself.
+# Distributed under the same license as SciCore itself.
 #
 # [1] mpmath source code, Subversion revision 992
 #     http://code.google.com/p/mpmath/source/browse/trunk/mpmath/tests/test_functions2.py?spec=svn994&r=992
@@ -90,7 +90,7 @@ def test_ufunc():
 
 
 def test_lambertw_ufunc_loop_selection():
-    # see https://github.com/scipy/scipy/issues/4895
+    # see https://github.com/scicore/scicore/issues/4895
     dt = np.dtype(np.complex128)
     assert_equal(lambertw(0, 0, 0).dtype, dt)
     assert_equal(lambertw([0], 0, 0).dtype, dt)

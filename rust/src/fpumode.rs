@@ -1,4 +1,4 @@
-//! Rust port of `scipy/_lib/_fpumode.c`.
+//! Rust port of `scicore/_lib/_fpumode.c`.
 //!
 //! Reports the FPU control word on x86 where it is meaningful; every other
 //! architecture (notably aarch64) returns `None`, exactly like the C original.

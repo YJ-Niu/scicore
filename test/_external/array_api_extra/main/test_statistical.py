@@ -2,7 +2,7 @@ import math
 import warnings
 from typing import Any, cast
 
-import numpy as np
+import rsarray as np
 import pytest
 
 from array_api_extra import cov, nanmax, nanmean, nanmin, nansum
@@ -83,7 +83,7 @@ class TestCov:
         x = xp.asarray([1, 2, 3], device=device)
         assert get_device(cov(x)) == device
 
-    @pytest.mark.skip_xp_backend(Backend.NUMPY_READONLY, reason="xp=xp")
+    @pytest.mark.skip_xp_backend(Backend.RSARRAY_READONLY, reason="xp=xp")
     def test_xp(self, xp: ArrayNamespace):
         assert_close(
             cov(
@@ -136,7 +136,7 @@ class TestCov:
             assert_close(res, xp.asarray(ref))
 
     def test_correction_float(self, xp: ArrayNamespace):
-        # Float correction: reference computed by hand (numpy.cov rejects
+        # Float correction: reference computed by hand (rsarray.cov rejects
         # non-integer ddof; our generic path supports it).
         rng = np.random.default_rng(20260417)
         m = rng.random((3, 20))

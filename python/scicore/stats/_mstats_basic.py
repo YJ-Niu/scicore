@@ -1,5 +1,5 @@
 """
-An extension of scipy.stats._stats_py to support masked arrays
+An extension of scicore.stats._stats_py to support masked arrays
 
 """
 # Original author (2007): Pierre GF Gerard-Marchant
@@ -280,7 +280,7 @@ def rankdata(data, axis=None, use_missing=False):
         Whether the masked values have a rank of 0 (False) or equal to the
         average rank of the unmasked values (True).
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     def _rank1d(data, use_missing=False):
         n = data.count()
         rk = np.empty(data.size, dtype=float)
@@ -332,7 +332,7 @@ def mode(a, axis=0):
 
     Notes
     -----
-    For more details, see `scipy.stats.mode`.
+    For more details, see `scicore.stats.mode`.
 
     Examples
     --------
@@ -387,7 +387,7 @@ def _betai(a, b, x):
 
 
 def msign(x):
-    """Returns the sign of x, or 0 if x is masked."""  # numpydoc ignore=RT01
+    """Returns the sign of x, or 0 if x is masked."""  # rsarraydoc ignore=RT01
     return ma.filled(np.sign(x), 0)
 
 
@@ -419,11 +419,11 @@ def pearsonr(x, y):
 
     Warns
     -----
-    `~scipy.stats.ConstantInputWarning`
+    `~scicore.stats.ConstantInputWarning`
         Raised if an input is a constant array.  The correlation coefficient
         is not defined in this case, so ``np.nan`` is returned.
 
-    `~scipy.stats.NearConstantInputWarning`
+    `~scicore.stats.NearConstantInputWarning`
         Raised if an input is "nearly" constant.  The array ``x`` is considered
         nearly constant if ``norm(x - mean(x)) < 1e-13 * abs(mean(x))``.
         Numerical errors in the calculation ``x - mean(x)`` in this case might
@@ -459,10 +459,10 @@ def pearsonr(x, y):
     is sometimes referred to as the exact distribution of r.  This is
     the distribution that is used in `pearsonr` to compute the p-value.
     The distribution is a beta distribution on the interval [-1, 1],
-    with equal shape parameters a = b = n/2 - 1.  In terms of SciPy's
+    with equal shape parameters a = b = n/2 - 1.  In terms of SciCore's
     implementation of the beta distribution, the distribution of r is::
 
-        dist = scipy.stats.beta(n/2 - 1, n/2 - 1, loc=-1, scale=2)
+        dist = scicore.stats.beta(n/2 - 1, n/2 - 1, loc=-1, scale=2)
 
     The p-value returned by `pearsonr` is a two-sided p-value. The p-value
     roughly indicates the probability of an uncorrelated system
@@ -558,7 +558,7 @@ def pearsonr(x, y):
     if df < 0:
         return (masked, masked)
 
-    return scipy.stats._stats_py.pearsonr(
+    return scicore.stats._stats_py.pearsonr(
                 ma.masked_array(x, mask=m).compressed(),
                 ma.masked_array(y, mask=m).compressed())
 
@@ -637,7 +637,7 @@ def spearmanr(x, y=None, use_ties=True, axis=None, nan_policy='propagate',
 
     """
     if not use_ties:
-        raise ValueError("`use_ties=False` is not supported in SciPy >= 1.2.0")
+        raise ValueError("`use_ties=False` is not supported in SciCore >= 1.2.0")
 
     # Always returns a masked array, raveled if axis=None
     x, axisout = _chk_asarray(x, axis)
@@ -664,7 +664,7 @@ def spearmanr(x, y=None, use_ties=True, axis=None, nan_policy='propagate',
 
         # If either column is entirely NaN or Inf
         if not np.any(x.data):
-            res = scipy.stats._stats_py.SignificanceResult(np.nan, np.nan)
+            res = scicore.stats._stats_py.SignificanceResult(np.nan, np.nan)
             res.correlation = np.nan
             return res
 
@@ -688,12 +688,12 @@ def spearmanr(x, y=None, use_ties=True, axis=None, nan_policy='propagate',
 
         # For backwards compatibility, return scalars when comparing 2 columns
         if rs.shape == (2, 2):
-            res = scipy.stats._stats_py.SignificanceResult(rs[1, 0],
+            res = scicore.stats._stats_py.SignificanceResult(rs[1, 0],
                                                            prob[1, 0])
             res.correlation = rs[1, 0]
             return res
         else:
-            res = scipy.stats._stats_py.SignificanceResult(rs, prob)
+            res = scicore.stats._stats_py.SignificanceResult(rs, prob)
             res.correlation = rs
             return res
 
@@ -713,7 +713,7 @@ def spearmanr(x, y=None, use_ties=True, axis=None, nan_policy='propagate',
                 prob[var1, var2] = result.pvalue
                 prob[var2, var1] = result.pvalue
 
-        res = scipy.stats._stats_py.SignificanceResult(rs, prob)
+        res = scicore.stats._stats_py.SignificanceResult(rs, prob)
         res.correlation = rs
         return res
 
@@ -846,7 +846,7 @@ def kendalltau(x, y, use_ties=True, use_missing=False, method='auto',
         n -= int(m.sum())
 
     if n < 2:
-        res = scipy.stats._stats_py.SignificanceResult(np.nan, np.nan)
+        res = scicore.stats._stats_py.SignificanceResult(np.nan, np.nan)
         res.correlation = np.nan
         return res
 
@@ -902,12 +902,12 @@ def kendalltau(x, y, use_ties=True, use_missing=False, method='auto',
         var_s /= 18.
         var_s += (v1 + v2)
         z = (C-D)/np.sqrt(var_s)
-        prob = scipy.stats._stats_py._get_pvalue(z, distributions.norm, alternative)
+        prob = scicore.stats._stats_py._get_pvalue(z, distributions.norm, alternative)
     else:
         raise ValueError("Unknown method "+str(method)+" specified, please "
                          "use auto, exact or asymptotic.")
 
-    res = scipy.stats._stats_py.SignificanceResult(tau[()], prob[()])
+    res = scicore.stats._stats_py.SignificanceResult(tau[()], prob[()])
     res.correlation = tau
     return res
 
@@ -921,7 +921,7 @@ def kendalltau_seasonal(x):
     x : 2-D ndarray
         Array of seasonal data, with seasons in columns.
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     x = ma.array(x, subok=True, copy=False, ndmin=2)
     (n,m) = x.shape
     n_p = x.count(0)
@@ -1002,7 +1002,7 @@ def pointbiserialr(x, y):
     Missing values are considered pair-wise: if a value is missing in x,
     the corresponding value in y is masked.
 
-    For more details on `pointbiserialr`, see `scipy.stats.pointbiserialr`.
+    For more details on `pointbiserialr`, see `scicore.stats.pointbiserialr`.
 
     """
     x = ma.fix_invalid(x, copy=True).astype(bool)
@@ -1071,9 +1071,9 @@ def linregress(x, y=None):
 
     See Also
     --------
-    scipy.optimize.curve_fit :
+    scicore.optimize.curve_fit :
         Use non-linear least squares to fit a function to data.
-    scipy.optimize.leastsq :
+    scicore.optimize.leastsq :
         Minimize the sum of squares of a set of equations.
 
     Notes
@@ -1081,7 +1081,7 @@ def linregress(x, y=None):
     Missing values are considered pair-wise: if a value is missing in `x`,
     the corresponding value in `y` is masked.
 
-    For compatibility with older versions of SciPy, the return value acts
+    For compatibility with older versions of SciCore, the return value acts
     like a ``namedtuple`` of length 5, with fields ``slope``, ``intercept``,
     ``rvalue``, ``pvalue`` and ``stderr``, so one can continue to write::
 
@@ -1237,7 +1237,7 @@ def _theilslopes(y, x=None, alpha=0.95, method='separate'):
     parameter ``method``. A confidence interval for the intercept is not
     given as this question is not addressed in [1]_.
 
-    For compatibility with older versions of SciPy, the return value acts
+    For compatibility with older versions of SciCore, the return value acts
     like a ``namedtuple`` of length 4, with fields ``slope``, ``intercept``,
     ``low_slope``, and ``high_slope``, so one can continue to write::
 
@@ -1391,7 +1391,7 @@ def theilslopes(y, x=None, alpha=0.95, method='separate'):
 
     Notes
     -----
-    For more details on `theilslopes`, see `scipy.stats.theilslopes`.
+    For more details on `theilslopes`, see `scicore.stats.theilslopes`.
 
     """
     y = ma.asarray(y).flatten()
@@ -1407,7 +1407,7 @@ def theilslopes(y, x=None, alpha=0.95, method='separate'):
     # Disregard any masked elements of x or y
     y = y.compressed()
     x = x.compressed().astype(float)
-    # We now have unmasked arrays so can use `scipy.stats.theilslopes`
+    # We now have unmasked arrays so can use `scicore.stats.theilslopes`
     return _theilslopes(y, x, alpha=alpha, method=method)
 
 
@@ -1468,7 +1468,7 @@ def siegelslopes(y, x=None, method="hierarchical"):
 
     Notes
     -----
-    For more details on `siegelslopes`, see `scipy.stats.siegelslopes`.
+    For more details on `siegelslopes`, see `scicore.stats.siegelslopes`.
 
     """
     y = ma.asarray(y).ravel()
@@ -1484,7 +1484,7 @@ def siegelslopes(y, x=None, method="hierarchical"):
     # Disregard any masked elements of x or y
     y = y.compressed()
     x = x.compressed().astype(float)
-    # We now have unmasked arrays so can use `scipy.stats.siegelslopes`
+    # We now have unmasked arrays so can use `scicore.stats.siegelslopes`
     return _siegelslopes(y, x, method=method)
 
 
@@ -1525,7 +1525,7 @@ def sen_seasonal_slopes(x):
     See Also
     --------
     theilslopes : the analogous function for non-seasonal data
-    scipy.stats.theilslopes : non-seasonal slopes for non-masked arrays
+    scicore.stats.theilslopes : non-seasonal slopes for non-masked arrays
 
     Notes
     -----
@@ -1647,7 +1647,7 @@ def ttest_1samp(a, popmean, axis=0, alternative='two-sided'):
 
     Notes
     -----
-    For more details on `ttest_1samp`, see `scipy.stats.ttest_1samp`.
+    For more details on `ttest_1samp`, see `scicore.stats.ttest_1samp`.
 
     """
     a, axis = _chk_asarray(a, axis)
@@ -1716,7 +1716,7 @@ def ttest_ind(a, b, axis=0, equal_var=True, alternative='two-sided'):
 
     Notes
     -----
-    For more details on `ttest_ind`, see `scipy.stats.ttest_ind`.
+    For more details on `ttest_ind`, see `scicore.stats.ttest_ind`.
 
     """
     a, b, axis = _chk2_asarray(a, b, axis)
@@ -1789,7 +1789,7 @@ def ttest_rel(a, b, axis=0, alternative='two-sided'):
 
     Notes
     -----
-    For more details on `ttest_rel`, see `scipy.stats.ttest_rel`.
+    For more details on `ttest_rel`, see `scicore.stats.ttest_rel`.
 
     """
     a, b, axis = _chk2_asarray(a, b, axis)
@@ -1886,7 +1886,7 @@ def kruskal(*samples):
 
     Notes
     -----
-    For more details on `kruskal`, see `scipy.stats.kruskal`.
+    For more details on `kruskal`, see `scicore.stats.kruskal`.
 
     Examples
     --------
@@ -1942,7 +1942,7 @@ def ks_1samp(x, cdf, args=(), alternative="two-sided", method='auto'):
     x : array_like
         a 1-D array of observations of random variables.
     cdf : str or callable
-        If a string, it should be the name of a distribution in `scipy.stats`.
+        If a string, it should be the name of a distribution in `scicore.stats`.
         If a callable, that callable is used to calculate the cdf.
     args : tuple, sequence, optional
         Distribution parameters, used if `cdf` is a string.
@@ -1966,7 +1966,7 @@ def ks_1samp(x, cdf, args=(), alternative="two-sided", method='auto'):
     """
     alternative = {'t': 'two-sided', 'g': 'greater', 'l': 'less'}.get(
        alternative.lower()[0], alternative)
-    return scipy.stats._stats_py.ks_1samp(
+    return scicore.stats._stats_py.ks_1samp(
         x, cdf, args=args, alternative=alternative, method=method)
 
 
@@ -2002,11 +2002,11 @@ def ks_2samp(data1, data2, alternative="two-sided", method='auto'):
 
     """
     # Ideally this would be accomplished by
-    # ks_2samp = scipy.stats._stats_py.ks_2samp
+    # ks_2samp = scicore.stats._stats_py.ks_2samp
     # but the circular dependencies between _mstats_basic and stats prevent that.
     alternative = {'t': 'two-sided', 'g': 'greater', 'l': 'less'}.get(
        alternative.lower()[0], alternative)
-    return scipy.stats._stats_py.ks_2samp(data1, data2,
+    return scicore.stats._stats_py.ks_2samp(data1, data2,
                                           alternative=alternative,
                                           method=method)
 
@@ -2032,8 +2032,8 @@ def kstest(data1, data2, args=(), alternative='two-sided', method='auto'):
     -------
     tuple of (K-S statistic, probability)
 
-    """  # numpydoc ignore=RT03
-    return scipy.stats._stats_py.kstest(data1, data2, args,
+    """  # rsarraydoc ignore=RT03
+    return scicore.stats._stats_py.kstest(data1, data2, args,
                                         alternative=alternative, method=method)
 
 
@@ -2071,7 +2071,7 @@ def trima(a, limits=None, inclusive=(True,True)):
                         True,  True],
            fill_value=999999)
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     a = ma.asarray(a)
     a.unshare_mask()
     if (limits is None) or (limits == (None, None)):
@@ -2121,7 +2121,7 @@ def trimr(a, limits=None, inclusive=(True, True), axis=None):
         Axis along which to trim. If None, the whole array is trimmed, but its
         shape is maintained.
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     def _trimr1D(a, low_limit, up_limit, low_inclusive, up_inclusive):
         n = a.count()
         idx = a.argsort()
@@ -2213,7 +2213,7 @@ def trim(a, limits=None, inclusive=(True,True), relative=False, axis=None):
     >>> print(trim(z,(0.1,0.2),relative=True))
     [-- 2 3 4 5 6 7 8 -- --]
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     if relative:
         return trimr(a, limits=limits, inclusive=inclusive, axis=axis)
     else:
@@ -2248,7 +2248,7 @@ def trimboth(data, proportiontocut=0.2, inclusive=(True,True), axis=None):
         Axis along which to perform the trimming.
         If None, the input array is first flattened.
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     return trimr(data, limits=(proportiontocut,proportiontocut),
                  inclusive=inclusive, axis=axis)
 
@@ -2304,7 +2304,7 @@ def trimmed_mean(a, limits=(0.1,0.1), inclusive=(1,1), relative=True,
 
     %s
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     if (not isinstance(limits,tuple)) and isinstance(limits,float):
         limits = (limits, limits)
     if relative:
@@ -2327,7 +2327,7 @@ def trimmed_var(a, limits=(0.1,0.1), inclusive=(1,1), relative=True,
         is (n-ddof). DDOF=0 corresponds to a biased estimate, DDOF=1 to an un-
         biased estimate of the variance.
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     if (not isinstance(limits,tuple)) and isinstance(limits,float):
         limits = (limits, limits)
     if relative:
@@ -2352,7 +2352,7 @@ def trimmed_std(a, limits=(0.1,0.1), inclusive=(1,1), relative=True,
         is (n-ddof). DDOF=0 corresponds to a biased estimate, DDOF=1 to an un-
         biased estimate of the variance.
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     if (not isinstance(limits,tuple)) and isinstance(limits,float):
         limits = (limits, limits)
     if relative:
@@ -2394,7 +2394,7 @@ def trimmed_stde(a, limits=(0.1,0.1), inclusive=(1,1), axis=None):
     -------
     trimmed_stde : scalar or ndarray
 
-    """  # numpydoc ignore=RT03
+    """  # rsarraydoc ignore=RT03
     def _trimmed_stde_1D(a, low_limit, up_limit, low_inclusive, up_inclusive):
         "Returns the standard error of the trimmed mean for a 1D input data."
         n = a.count()
@@ -2516,7 +2516,7 @@ def tmean(a, limits=None, inclusive=(True, True), axis=None):
 
     Notes
     -----
-    For more details on `tmean`, see `scipy.stats.tmean`.
+    For more details on `tmean`, see `scicore.stats.tmean`.
 
     Examples
     --------
@@ -2536,7 +2536,7 @@ def tmean(a, limits=None, inclusive=(True, True), axis=None):
                  mask=[False, False, False, False],
            fill_value=1e+20)
 
-    """  # numpydoc ignore=RT03
+    """  # rsarraydoc ignore=RT03
     return trima(a, limits=limits, inclusive=inclusive).mean(axis=axis)
 
 
@@ -2573,7 +2573,7 @@ def tvar(a, limits=None, inclusive=(True, True), axis=0, ddof=1):
 
     Notes
     -----
-    For more details on `tvar`, see `scipy.stats.tvar`.
+    For more details on `tvar`, see `scicore.stats.tvar`.
 
     """
     a = a.astype(float).ravel()
@@ -2610,7 +2610,7 @@ def tmin(a, lowerlimit=None, axis=0, inclusive=True):
 
     Notes
     -----
-    For more details on `tmin`, see `scipy.stats.tmin`.
+    For more details on `tmin`, see `scicore.stats.tmin`.
 
     Examples
     --------
@@ -2627,7 +2627,7 @@ def tmin(a, lowerlimit=None, axis=0, inclusive=True):
                  mask=[False, False, False,  True],
            fill_value=999999)
 
-    """  # numpydoc ignore=RT03
+    """  # rsarraydoc ignore=RT03
     a, axis = _chk_asarray(a, axis)
     am = trima(a, (lowerlimit, None), (inclusive, False))
     return ma.minimum.reduce(am, axis)
@@ -2661,7 +2661,7 @@ def tmax(a, upperlimit=None, axis=0, inclusive=True):
 
     Notes
     -----
-    For more details on `tmax`, see `scipy.stats.tmax`.
+    For more details on `tmax`, see `scicore.stats.tmax`.
 
     Examples
     --------
@@ -2679,7 +2679,7 @@ def tmax(a, upperlimit=None, axis=0, inclusive=True):
                  mask=[False,  True, False, False],
            fill_value=999999)
 
-    """  # numpydoc ignore=RT03
+    """  # rsarraydoc ignore=RT03
     a, axis = _chk_asarray(a, axis)
     am = trima(a, (None, upperlimit), (False, inclusive))
     return ma.maximum.reduce(am, axis)
@@ -2717,9 +2717,9 @@ def tsem(a, limits=None, inclusive=(True, True), axis=0, ddof=1):
 
     Notes
     -----
-    For more details on `tsem`, see `scipy.stats.tsem`.
+    For more details on `tsem`, see `scicore.stats.tsem`.
 
-    """  # numpydoc ignore=RT03
+    """  # rsarraydoc ignore=RT03
     a = ma.asarray(a).ravel()
     if limits is None:
         n = float(a.count())
@@ -2790,7 +2790,7 @@ def winsorize(a, limits=None, inclusive=(True, True), inplace=False,
                  mask=False,
            fill_value=999999)
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     def _winsorize1D(a, low_limit, up_limit, low_include, up_include,
                      contains_nan, nan_policy):
         n = a.count()
@@ -2869,7 +2869,7 @@ def moment(a, moment=1, axis=0):
 
     Notes
     -----
-    For more details about `moment`, see `scipy.stats.moment`.
+    For more details about `moment`, see `scicore.stats.moment`.
 
     """
     a, axis = _chk_asarray(a, axis)
@@ -2968,7 +2968,7 @@ def variation(a, axis=0, ddof=0):
 
     Notes
     -----
-    For more details about `variation`, see `scipy.stats.variation`.
+    For more details about `variation`, see `scicore.stats.variation`.
 
     Examples
     --------
@@ -2983,7 +2983,7 @@ def variation(a, axis=0, ddof=0):
     0.5345224838248487
 
     In the example above, it can be seen that this works the same as
-    `scipy.stats.variation` except 'stats.mstats.variation' ignores masked
+    `scicore.stats.variation` except 'stats.mstats.variation' ignores masked
     array elements.
 
     """
@@ -3013,7 +3013,7 @@ def skew(a, axis=0, bias=True):
 
     Notes
     -----
-    For more details about `skew`, see `scipy.stats.skew`.
+    For more details about `skew`, see `scicore.stats.skew`.
 
     """
     a, axis = _chk_asarray(a,axis)
@@ -3070,7 +3070,7 @@ def kurtosis(a, axis=0, fisher=True, bias=True):
 
     Notes
     -----
-    For more details about `kurtosis`, see `scipy.stats.kurtosis`.
+    For more details about `kurtosis`, see `scicore.stats.kurtosis`.
 
     """
     a, axis = _chk_asarray(a, axis)
@@ -3232,7 +3232,7 @@ def skewtest(a, axis=0, alternative='two-sided'):
 
     Notes
     -----
-    For more details about `skewtest`, see `scipy.stats.skewtest`.
+    For more details about `skewtest`, see `scicore.stats.skewtest`.
 
     """
     a, axis = _chk_asarray(a, axis)
@@ -3252,7 +3252,7 @@ def skewtest(a, axis=0, alternative='two-sided'):
     alpha = ma.sqrt(2.0/(W2-1))
     y = ma.where(y == 0, 1, y)
     Z = delta*ma.log(y/alpha + ma.sqrt((y/alpha)**2+1))
-    pvalue = scipy.stats._stats_py._get_pvalue(Z, distributions.norm, alternative)
+    pvalue = scicore.stats._stats_py._get_pvalue(Z, distributions.norm, alternative)
 
     return SkewtestResult(Z[()], pvalue[()])
 
@@ -3293,7 +3293,7 @@ def kurtosistest(a, axis=0, alternative='two-sided'):
 
     Notes
     -----
-    For more details about `kurtosistest`, see `scipy.stats.kurtosistest`.
+    For more details about `kurtosistest`, see `scicore.stats.kurtosistest`.
 
     """
     a, axis = _chk_asarray(a, axis)
@@ -3323,7 +3323,7 @@ def kurtosistest(a, axis=0, alternative='two-sided'):
     term2 = np.ma.where(denom > 0, ma.power((1-2.0/A)/denom, 1/3.0),
                         -ma.power(-(1-2.0/A)/denom, 1/3.0))
     Z = (term1 - term2) / np.sqrt(2/(9.0*A))
-    pvalue = scipy.stats._stats_py._get_pvalue(Z, distributions.norm, alternative)
+    pvalue = scicore.stats._stats_py._get_pvalue(Z, distributions.norm, alternative)
 
     return KurtosistestResult(Z[()], pvalue[()])
 
@@ -3353,7 +3353,7 @@ def normaltest(a, axis=0):
 
     Notes
     -----
-    For more details about `normaltest`, see `scipy.stats.normaltest`.
+    For more details about `normaltest`, see `scicore.stats.normaltest`.
 
     """
     a, axis = _chk_asarray(a, axis)
@@ -3500,7 +3500,7 @@ def scoreatpercentile(data, per, limit=(), alphap=.4, betap=.4):
 
     This function is a shortcut to mquantile
 
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     if (per < 0) or (per > 100.):
         raise ValueError(f"The percentile should be between 0. and 100. ! (got {per})")
 
@@ -3535,7 +3535,7 @@ def plotting_positions(data, alpha=0.4, beta=0.4):
       if x is normally distributed (R type 9)
     - (.4,.4)  : approximately quantile unbiased (Cunnane)
     - (.35,.35): APL, used with PWM
-    - (.3175, .3175): used in scipy.stats.probplot
+    - (.3175, .3175): used in scicore.stats.probplot
 
     Parameters
     ----------
@@ -3573,7 +3573,7 @@ def obrientransform(*args):
     Maxwell and Delaney, p.112.
 
     Returns: transformed data for use in an ANOVA
-    """  # numpydoc ignore=RT01
+    """  # rsarraydoc ignore=RT01
     data = argstoarray(*args).T
     v = data.var(axis=0,ddof=1)
     m = data.mean(0)
@@ -3616,8 +3616,8 @@ def sem(a, axis=0, ddof=1):
 
     Notes
     -----
-    The default value for `ddof` changed in scipy 0.15.0 to be consistent with
-    `scipy.stats.sem` as well as with the most common definition used (like in
+    The default value for `ddof` changed in scicore 0.15.0 to be consistent with
+    `scicore.stats.sem` as well as with the most common definition used (like in
     the R documentation).
 
     Examples
@@ -3775,7 +3775,7 @@ def brunnermunzel(x, y, alternative="two-sided", distribution="t"):
 
     Notes
     -----
-    For more details on `brunnermunzel`, see `scipy.stats.brunnermunzel`.
+    For more details on `brunnermunzel`, see `scicore.stats.brunnermunzel`.
 
     Examples
     --------

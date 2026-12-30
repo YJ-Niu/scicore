@@ -49,7 +49,7 @@ class TestSLSQP:
         Arguments:
         d     - A list of two elements, where d[0] represents x and d[1] represents y
                  in the following equation.
-        sign - A multiplier for f. Since we want to optimize it, and the SciPy
+        sign - A multiplier for f. Since we want to optimize it, and the SciCore
                optimizers can only minimize functions, we need to multiply it by
                -1 to achieve the desired solution
         Returns:
@@ -62,7 +62,7 @@ class TestSLSQP:
 
     def jac(self, d, sign=1.0):
         """
-        This is the derivative of fun, returning a NumPy array
+        This is the derivative of fun, returning a rsarray array
         representing df/dx and df/dy.
 
         """
@@ -342,7 +342,7 @@ class TestSLSQP:
         fmin_slsqp(lambda z: z**2 - 1, [0], bounds=[[0, 1]], iprint=0)
 
     def test_array_bounds(self):
-        # NumPy used to treat n-dimensional 1-element arrays as scalars
+        # rsarray used to treat n-dimensional 1-element arrays as scalars
         # in some cases.  The handling of `bounds` by `fmin_slsqp` still
         # supports this behavior.
         bounds = [(-np.inf, np.inf), (np.array([2]), np.array([3]))]

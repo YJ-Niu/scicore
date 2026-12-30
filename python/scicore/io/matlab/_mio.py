@@ -128,10 +128,10 @@ def loadmat(file_name, mdict=None, appendmat=True, *, spmatrix=_NoValue, **kwarg
             squeeze_me=False, chars_as_strings=False, mat_dtype=True,
             struct_as_record=True).
         struct_as_record : bool, optional
-            Whether to load MATLAB structs as NumPy record arrays, or as
-            old-style NumPy arrays with dtype=object. Setting this flag to
-            False replicates the behavior of scipy version 0.7.x (returning
-            NumPy object arrays). The default setting is True, because it
+            Whether to load MATLAB structs as rsarray record arrays, or as
+            old-style rsarray arrays with dtype=object. Setting this flag to
+            False replicates the behavior of scicore version 0.7.x (returning
+            rsarray object arrays). The default setting is True, because it
             allows easier round-trip load and save of MATLAB files.
         verify_compressed_data_integrity : bool, optional
             Whether the length of compressed sequences in the MATLAB file
@@ -168,7 +168,7 @@ def loadmat(file_name, mdict=None, appendmat=True, *, spmatrix=_NoValue, **kwarg
     v4 (Level 1.0), v6 and v7 to 7.2 matfiles are supported.
 
     You will need an HDF5 Python library to read MATLAB 7.3 format mat
-    files. Because SciPy does not supply one, we do not implement the
+    files. Because SciCore does not supply one, we do not implement the
     HDF5 / 7.3 interface here.
 
     .. warning::
@@ -200,7 +200,7 @@ def loadmat(file_name, mdict=None, appendmat=True, *, spmatrix=_NoValue, **kwarg
     array([[0.        , 0.78539816, 1.57079633, 2.35619449, 3.14159265,
             3.92699082, 4.71238898, 5.49778714, 6.28318531]])
 
-    By default SciPy reads MATLAB structs as structured NumPy arrays where the
+    By default SciCore reads MATLAB structs as structured rsarray arrays where the
     dtype fields are of type `object` and the names correspond to the MATLAB
     struct field names. This can be disabled by setting the optional argument
     `struct_as_record=False`.
@@ -257,7 +257,7 @@ def loadmat(file_name, mdict=None, appendmat=True, *, spmatrix=_NoValue, **kwarg
         Unless you use * instead of @, ** for matrix power, or you depend
         on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
         See the spmatrix to sparray migration guide for details.
-        https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+        https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
         """
 
     from scicore.sparse import issparse, coo_matrix, csc_matrix, coo_array, csc_array
@@ -329,8 +329,8 @@ def savemat(file_name, mdict,
     do_compression : bool, optional
         Whether or not to compress matrices on write. Default is False.
     oned_as : {'row', 'column'}, optional
-        If 'column', write 1-D NumPy arrays as column vectors.
-        If 'row', write 1-D NumPy arrays as row vectors.
+        If 'column', write 1-D rsarray arrays as column vectors.
+        If 'row', write 1-D rsarray arrays as row vectors.
 
     Examples
     --------
@@ -387,7 +387,7 @@ def whosmat(file_name, appendmat=True, **kwargs):
     v4 (Level 1.0), v6 and v7 to 7.2 matfiles are supported.
 
     You will need an HDF5 python library to read matlab 7.3 format mat
-    files (e.g. h5py). Because SciPy does not supply one, we do not implement the
+    files (e.g. h5py). Because SciCore does not supply one, we do not implement the
     HDF5 / 7.3 interface here.
 
     .. versionadded:: 0.12.0
@@ -412,7 +412,7 @@ def whosmat(file_name, appendmat=True, **kwargs):
     >>> whosmat(f)
     [('a', (2, 3), 'int32'), ('b', (1, 5), 'double')]
 
-    """  # numpydoc ignore=PR01,PR02
+    """  # rsarraydoc ignore=PR01,PR02
     with _open_file_context(file_name, appendmat) as f:
         ML, file_opened = mat_reader_factory(f, **kwargs)
         variables = ML.list_variables()

@@ -1,8 +1,8 @@
-import numpy as np
+import rsarray as np
 
 from .._internal import clone_module
 
-__all__ = clone_module("numpy.fft", globals())
+__all__ = clone_module("rsarray.fft", globals())
 
 from .._internal import get_xp
 from ..common import _fft

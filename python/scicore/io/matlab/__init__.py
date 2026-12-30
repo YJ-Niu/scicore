@@ -1,8 +1,8 @@
 """
-MATLAB® file utilities (:mod:`scipy.io.matlab`)
+MATLAB® file utilities (:mod:`scicore.io.matlab`)
 ===============================================
 
-.. currentmodule:: scipy.io.matlab
+.. currentmodule:: scicore.io.matlab
 
 This submodule is meant to provide lower-level file utilities related to reading
 and writing MATLAB files.
@@ -27,7 +27,7 @@ and writing MATLAB files.
    MatlabOpaque - Class for a MATLAB opaque matrix
    MatlabFunction - Class for a MATLAB function object
 
-The following utilities that live in the :mod:`scipy.io`
+The following utilities that live in the :mod:`scicore.io`
 namespace also exist in this namespace:
 
 .. autosummary::

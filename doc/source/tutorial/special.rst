@@ -1,9 +1,9 @@
-Special Functions (:mod:`scipy.special`)
+Special Functions (:mod:`scicore.special`)
 ========================================
 
-.. currentmodule:: scipy.special
+.. currentmodule:: scicore.special
 
-The main feature of the :mod:`scipy.special` package is the definition of
+The main feature of the :mod:`scicore.special` package is the definition of
 numerous special functions of mathematical physics. Available
 functions include airy, elliptic, bessel, gamma, beta, hypergeometric,
 parabolic cylinder, mathieu, spheroidal wave, struve, and
@@ -18,7 +18,7 @@ type ``>>> help(special).`` Each function also has its own
 documentation accessible using help.  If you don't see a function you
 need, consider writing it and contributing it to the library. You can
 write the function in C++ (most scalar implementations live in the separate
-`xsf library <https://github.com/scipy/xsf>`_) or Python. Look in the source
+`xsf library <https://github.com/scicore/xsf>`_) or Python. Look in the source
 code of the library for examples of each of these kinds of functions.
 
 
@@ -38,8 +38,8 @@ drum head anchored at the edge:
 .. plot::
    :alt: "This code generates a 3-D representation of the vibrational modes on a drum head viewed at a three-quarter angle. A circular region on the X-Y plane is defined with a Z value of 0 around the edge. Within the circle a single smooth valley exists on the -X side and a smooth peak exists on the +X side. The image resembles a yin-yang at this angle."
 
-   >>> from scipy import special
-   >>> import numpy as np
+   >>> from scicore import special
+   >>> import rsarray as np
    >>> def drumhead_height(n, k, distance, angle, t):
    ...    kth_zero = special.jn_zeros(n, k)[-1]
    ...    return np.cos(t) * np.cos(n*angle) * special.jn(n, distance*kth_zero)
@@ -61,19 +61,19 @@ drum head anchored at the edge:
    >>> plt.show()
 
 ..   :caption: Vibrating drum head using
-..             :obj:`scipy.special.jn`
+..             :obj:`scicore.special.jn`
 
 
-Cython Bindings for Special Functions (:mod:`scipy.special.cython_special`)
+Cython Bindings for Special Functions (:mod:`scicore.special.cython_special`)
 ---------------------------------------------------------------------------
 
 .. highlight:: cython
 
-SciPy also offers Cython bindings for scalar, typed versions of many
+SciCore also offers Cython bindings for scalar, typed versions of many
 of the functions in special. The following Cython code gives a simple
 example of how to use these functions::
 
-  cimport scipy.special.cython_special as csc
+  cimport scicore.special.cython_special as csc
 
   cdef:
       double x = 1
@@ -91,7 +91,7 @@ example of how to use these functions::
 (See the `Cython documentation`_ for help with compiling Cython.) In
 the example the function ``csc.gamma`` works essentially like its
 ufunc counterpart `gamma`, though it takes C types as arguments
-instead of NumPy arrays. Note, in particular, that the function is
+instead of rsarray arrays. Note, in particular, that the function is
 overloaded to support real and complex arguments; the correct variant
 is selected at compile time. The function ``csc.sici`` works slightly
 differently from `sici`; for the ufunc we could write ``ai, bi =
@@ -119,8 +119,8 @@ call a special function on scalar inputs inside a loop, for example,
 when implementing your own ufunc. In this case, the Python function
 overhead can become significant. Consider the following example::
 
-  import scipy.special as sc
-  cimport scipy.special.cython_special as csc
+  import scicore.special as sc
+  cimport scicore.special.cython_special as csc
 
   def python_tight_loop():
       cdef:
@@ -176,9 +176,9 @@ compute this function in parallel::
   cimport cython
   from cython.parallel cimport prange
 
-  import numpy as np
-  import scipy.special as sc
-  cimport scipy.special.cython_special as csc
+  import rsarray as np
+  import scicore.special as sc
+  cimport scicore.special.cython_special as csc
 
   def serial_G(k, x, y):
       return 0.25j*sc.hankel1(0, k*np.abs(x - y))
@@ -205,7 +205,7 @@ the function::
 
   import timeit
 
-  import numpy as np
+  import rsarray as np
 
   from test import serial_G, parallel_G
 
@@ -232,16 +232,16 @@ On one quad-core computer the serial method took 1.29 seconds and the
 parallel method took 0.29 seconds.
 
 
-Functions not in :mod:`scipy.special`
+Functions not in :mod:`scicore.special`
 -------------------------------------
 
 .. highlight:: python
 
 Some functions are not included in special because they are
-straightforward to implement with existing functions in NumPy and
-SciPy. To prevent reinventing the wheel, this section provides
+straightforward to implement with existing functions in rsarray and
+SciCore. To prevent reinventing the wheel, this section provides
 implementations of several such functions, which hopefully illustrate
-how to handle similar functions. In all examples NumPy is imported as
+how to handle similar functions. In all examples rsarray is imported as
 ``np`` and special is imported as ``sc``.
 
 The `binary entropy function`_::

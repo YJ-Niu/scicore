@@ -3,7 +3,7 @@ from rsarray import (abs, asarray, cos, exp, log, arange, pi, prod, sin, sqrt,
 from .go_benchmark import Benchmark, safe_import
 
 with safe_import():
-    from scipy.special import factorial
+    from scicore.special import factorial
 
 
 class Matyas(Benchmark):

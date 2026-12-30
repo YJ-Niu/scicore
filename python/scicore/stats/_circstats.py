@@ -394,7 +394,7 @@ def circmean(samples, high=2*pi, low=0, axis=None, nan_policy='propagate'):
     """
     xp = array_namespace(samples)
     samples, high, low = _circfuncs_common_input_validation(samples, high, low, xp=xp)
-    # Needed for non-NumPy arrays to get appropriate NaN result
+    # Needed for non-rsarray arrays to get appropriate NaN result
     # Apparently atan2(0, 0) is 0, even though it is mathematically undefined
     if xp_size(samples) == 0:
         return xp.mean(samples, axis=axis)

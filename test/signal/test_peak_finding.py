@@ -639,7 +639,7 @@ class TestPeakWidths:
 
 def test_unpack_condition_args():
     """
-    Verify parsing of condition arguments for `scipy.signal.find_peaks` function.
+    Verify parsing of condition arguments for `scicore.signal.find_peaks` function.
     """
     x = np.arange(10)
     amin_true = x

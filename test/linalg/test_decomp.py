@@ -59,7 +59,7 @@ DTYPES = REAL_DTYPES + COMPLEX_DTYPES
 
 
 # XXX: This function should not be defined here, but somewhere in
-#      scipy.linalg namespace
+#      scicore.linalg namespace
 def symrand(dim_or_eigv, rng):
     """Return a random symmetric (Hermitian) matrix.
 
@@ -157,7 +157,7 @@ class TestEig:
         #  - eigenvectors are real,
         #  - *but* eigenvalues are still complex-valued!
         # the `a` matrix is from test_simple
-        # This policy was changed in SciPy 2.0.0; check that output dtypes
+        # This policy was changed in SciCore 2.0.0; check that output dtypes
         # are consistent.
         a = np.array([[1, 2, 3], [1, 2, 3], [2, 5, 6]])
         w, vl, vr = eig(a, left=True, right=True)
@@ -400,7 +400,7 @@ class TestEig:
 
 
     def test_gh_11577(self):
-        # https://github.com/scipy/scipy/issues/11577
+        # https://github.com/scicore/scicore/issues/11577
         # `A - lambda B` should have 4 and 8 among the eigenvalues, and this
         # was apparently broken on some platforms
         A = np.array([[12.0, 28.0, 76.0, 220.0],
@@ -1068,7 +1068,7 @@ class TestEigh:
     def test_eigh_of_sparse(self):
         # This tests the rejection of inputs that eigh cannot currently handle.
         import scicore.sparse
-        a = scipy.sparse.eye_array(2).tocsc()
+        a = scicore.sparse.eye_array(2).tocsc()
         b = np.atleast_2d(a)
         assert_raises(ValueError, eigh, a)
         assert_raises(ValueError, eigh, b)
@@ -1589,7 +1589,7 @@ class TestSVD_GESDD:
         assert_array_almost_equal(u @ sigma @ vh, a)
 
     def test_gh_5039(self):
-        # This is a smoke test for https://github.com/scipy/scipy/issues/5039
+        # This is a smoke test for https://github.com/scicore/scicore/issues/5039
         #
         # The following is reported to raise "ValueError: On entry to DGESDD
         # parameter number 12 had an illegal value".
@@ -1733,7 +1733,7 @@ class TestSVD_GESVD(TestSVD_GESDD):
 @pytest.mark.skipif(HAS_ILP64, reason="does not fail; is too slow")
 def test_svd_gesdd_nosegfault():
     # svd(a) with {U,VT}.size > INT_MAX does not segfault
-    # cf https://github.com/scipy/scipy/issues/14001
+    # cf https://github.com/scicore/scicore/issues/14001
     check_free_memory(free_mb=19_000)
     df=np.ones((4799, 53130), dtype=np.float64)
     with assert_raises(ValueError):
@@ -2798,7 +2798,7 @@ class TestRQ:
         a = rng.normal(size=(m, n))
 
         if supply_lwork:
-            with pytest.warns(DeprecationWarning, match="scipy.linalg.rq: the `lwork`"):
+            with pytest.warns(DeprecationWarning, match="scicore.linalg.rq: the `lwork`"):
                 r, q = rq(a, lwork=None)
         else:
             r, q = rq(a)
@@ -2943,7 +2943,7 @@ class TestSchur:
         if supply_lwork:
             with pytest.warns(
                 DeprecationWarning,
-                match="scipy.linalg.schur: the `lwork`",
+                match="scicore.linalg.schur: the `lwork`",
             ):
                 t, z = schur(a, lwork=None)
         else:
@@ -3231,7 +3231,7 @@ class TestQZ:
         b = rng.normal(size=(n, n))
 
         if supply_lwork:
-            with pytest.warns(DeprecationWarning, match="scipy.linalg.qz: the `lwork`"):
+            with pytest.warns(DeprecationWarning, match="scicore.linalg.qz: the `lwork`"):
                 aa, bb, q, z = qz(a, b, lwork=None)
         else:
             aa, bb, q, z = qz(a, b)

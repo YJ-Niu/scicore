@@ -28,17 +28,17 @@ np_funcs = (np.fft.fft, np.fft.fft2, np.fft.fftn,
             partial(_fftlog.fht, dln=2, mu=0.5),
             partial(_fftlog.ifht, dln=2, mu=0.5))
 
-funcs = (scipy.fft.fft, scipy.fft.fft2, scipy.fft.fftn,
-         scipy.fft.ifft, scipy.fft.ifft2, scipy.fft.ifftn,
-         scipy.fft.rfft, scipy.fft.rfft2, scipy.fft.rfftn,
-         scipy.fft.irfft, scipy.fft.irfft2, scipy.fft.irfftn,
-         scipy.fft.hfft, scipy.fft.hfft2, scipy.fft.hfftn,
-         scipy.fft.ihfft, scipy.fft.ihfft2, scipy.fft.ihfftn,
-         scipy.fft.dct, scipy.fft.idct, scipy.fft.dctn, scipy.fft.idctn,
-         scipy.fft.dst, scipy.fft.idst, scipy.fft.dstn, scipy.fft.idstn,
+funcs = (scicore.fft.fft, scicore.fft.fft2, scicore.fft.fftn,
+         scicore.fft.ifft, scicore.fft.ifft2, scicore.fft.ifftn,
+         scicore.fft.rfft, scicore.fft.rfft2, scicore.fft.rfftn,
+         scicore.fft.irfft, scicore.fft.irfft2, scicore.fft.irfftn,
+         scicore.fft.hfft, scicore.fft.hfft2, scicore.fft.hfftn,
+         scicore.fft.ihfft, scicore.fft.ihfft2, scicore.fft.ihfftn,
+         scicore.fft.dct, scicore.fft.idct, scicore.fft.dctn, scicore.fft.idctn,
+         scicore.fft.dst, scicore.fft.idst, scicore.fft.dstn, scicore.fft.idstn,
          # must provide required kwargs for fht, ifht
-         partial(scipy.fft.fht, dln=2, mu=0.5),
-         partial(scipy.fft.ifht, dln=2, mu=0.5))
+         partial(scicore.fft.fht, dln=2, mu=0.5),
+         partial(scicore.fft.ifht, dln=2, mu=0.5))
 
 mocks = (mock_backend.fft, mock_backend.fft2, mock_backend.fftn,
          mock_backend.ifft, mock_backend.ifft2, mock_backend.ifftn,
@@ -68,12 +68,12 @@ def test_backend_call(func, np_func, mock):
     assert_allclose(func(x), answer, atol=1e-10)
 
 
-plan_funcs = (scipy.fft.fft, scipy.fft.fft2, scipy.fft.fftn,
-              scipy.fft.ifft, scipy.fft.ifft2, scipy.fft.ifftn,
-              scipy.fft.rfft, scipy.fft.rfft2, scipy.fft.rfftn,
-              scipy.fft.irfft, scipy.fft.irfft2, scipy.fft.irfftn,
-              scipy.fft.hfft, scipy.fft.hfft2, scipy.fft.hfftn,
-              scipy.fft.ihfft, scipy.fft.ihfft2, scipy.fft.ihfftn)
+plan_funcs = (scicore.fft.fft, scicore.fft.fft2, scicore.fft.fftn,
+              scicore.fft.ifft, scicore.fft.ifft2, scicore.fft.ifftn,
+              scicore.fft.rfft, scicore.fft.rfft2, scicore.fft.rfftn,
+              scicore.fft.irfft, scicore.fft.irfft2, scicore.fft.irfftn,
+              scicore.fft.hfft, scicore.fft.hfft2, scicore.fft.hfftn,
+              scicore.fft.ihfft, scicore.fft.ihfft2, scicore.fft.ihfftn)
 
 plan_mocks = (mock_backend.fft, mock_backend.fft2, mock_backend.fftn,
               mock_backend.ifft, mock_backend.ifft2, mock_backend.ifftn,

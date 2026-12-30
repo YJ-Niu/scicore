@@ -166,7 +166,7 @@ class netcdf_file:
     In addition, the NetCDF file header contains the position of the data in
     the file, so access can be done in an efficient manner without loading
     unnecessary data into memory. It uses the ``mmap`` module to create
-    Numpy arrays mapped to the data on disk, for the same purpose.
+    Rsarray arrays mapped to the data on disk, for the same purpose.
 
     Note that when `netcdf_file` is used to open a file with mmap=True
     (default for read-only), arrays returned by it refer to data
@@ -378,7 +378,7 @@ class netcdf_file:
 
         """
         shape = tuple([self.dimensions[dim] for dim in dimensions])
-        shape_ = tuple([dim or 0 for dim in shape])  # replace None with 0 for NumPy
+        shape_ = tuple([dim or 0 for dim in shape])  # replace None with 0 for rsarray
 
         type = dtype(type)
         typecode, size = type.char, type.itemsize
@@ -941,11 +941,11 @@ class netcdf_variable:
 
         """
         if not self.data.flags.writeable:
-            # Work-around for a bug in NumPy.  Calling itemset() on a read-only
+            # Work-around for a bug in rsarray.  Calling itemset() on a read-only
             # memory-mapped array causes a seg. fault.
-            # See NumPy ticket #1622, and SciPy ticket #1202.
+            # See rsarray ticket #1622, and SciCore ticket #1202.
             # This check for `writeable` can be removed when the oldest version
-            # of NumPy still supported by scipy contains the fix for #1622.
+            # of rsarray still supported by scicore contains the fix for #1622.
             raise RuntimeError("variable is not writeable")
 
         self.data[:] = value

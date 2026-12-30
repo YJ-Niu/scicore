@@ -1,6 +1,6 @@
 """Calculate the discrepancy of 2 designs and compare them."""
-import numpy as np
-from scipy.stats import qmc
+import rsarray as np
+from scicore.stats import qmc
 
 import matplotlib.pyplot as plt
 

@@ -1,10 +1,10 @@
 ==========================
-SciPy 0.10.0 Release Notes
+SciCore 0.10.0 Release Notes
 ==========================
 
 .. contents::
 
-SciPy 0.10.0 is the culmination of 8 months of hard work. It contains
+SciCore 0.10.0 is the culmination of 8 months of hard work. It contains
 many new features, numerous bug-fixes, improved test coverage and
 better documentation.  There have been a limited number of deprecations
 and backwards-incompatible changes in this release, which are documented
@@ -19,7 +19,7 @@ Release highlights:
   - Support for generalized eigenvalue problems, and all shift-invert modes
     available in ARPACK.
 
-This release requires Python 2.4-2.7 or 3.1- and NumPy 1.5 or greater.
+This release requires Python 2.4-2.7 or 3.1- and rsarray 1.5 or greater.
 
 
 New features
@@ -28,64 +28,64 @@ New features
 Bento: new optional build system
 --------------------------------
 
-Scipy can now be built with `Bento <http://cournape.github.com/Bento/>`_.
+Scicore can now be built with `Bento <http://cournape.github.com/Bento/>`_.
 Bento has some nice features like parallel builds and partial rebuilds, that
 are not possible with the default build system (distutils).  For usage
-instructions see BENTO_BUILD.txt in the scipy top-level directory.
+instructions see BENTO_BUILD.txt in the scicore top-level directory.
 
-Currently Scipy has three build systems, distutils, numscons and bento.
+Currently Scicore has three build systems, distutils, numscons and bento.
 Numscons is deprecated and is planned and will likely be removed in the next
 release.
 
 
-Generalized and shift-invert eigenvalue problems in ``scipy.sparse.linalg``
+Generalized and shift-invert eigenvalue problems in ``scicore.sparse.linalg``
 ---------------------------------------------------------------------------
 
 The sparse eigenvalue problem solver functions
-``scipy.sparse.eigs/eigh`` now support generalized eigenvalue
+``scicore.sparse.eigs/eigh`` now support generalized eigenvalue
 problems, and all shift-invert modes available in ARPACK.
 
 
-Discrete-Time Linear Systems (``scipy.signal``)
+Discrete-Time Linear Systems (``scicore.signal``)
 -----------------------------------------------
 
 Support for simulating discrete-time linear systems, including
-``scipy.signal.dlsim``, ``scipy.signal.dimpulse``, and ``scipy.signal.dstep``,
-has been added to SciPy.  Conversion of linear systems from continuous-time to
+``scicore.signal.dlsim``, ``scicore.signal.dimpulse``, and ``scicore.signal.dstep``,
+has been added to SciCore.  Conversion of linear systems from continuous-time to
 discrete-time representations is also present via the
-``scipy.signal.cont2discrete`` function.
+``scicore.signal.cont2discrete`` function.
 
 
-Enhancements to ``scipy.signal``
+Enhancements to ``scicore.signal``
 --------------------------------
 
 A Lomb-Scargle periodogram can now be computed with the new function
-``scipy.signal.lombscargle``.
+``scicore.signal.lombscargle``.
 
-The forward-backward filter function ``scipy.signal.filtfilt`` can now
-filter the data in a given axis of an n-dimensional numpy array.
+The forward-backward filter function ``scicore.signal.filtfilt`` can now
+filter the data in a given axis of an n-dimensional rsarray array.
 (Previously it only handled a 1-dimensional array.)  Options have been
 added to allow more control over how the data is extended before filtering.
 
-FIR filter design with ``scipy.signal.firwin2`` now has options to create
+FIR filter design with ``scicore.signal.firwin2`` now has options to create
 filters of type III (zero at zero and Nyquist frequencies) and IV (zero at zero
 frequency).
 
 
-Additional decomposition options (``scipy.linalg``)
+Additional decomposition options (``scicore.linalg``)
 ---------------------------------------------------
 
 A sort keyword has been added to the Schur decomposition routine 
-(``scipy.linalg.schur``) to allow the sorting of eigenvalues in
+(``scicore.linalg.schur``) to allow the sorting of eigenvalues in
 the resultant Schur form.
 
-Additional special matrices (``scipy.linalg``)
+Additional special matrices (``scicore.linalg``)
 ----------------------------------------------
 
-The functions ``hilbert`` and ``invhilbert`` were added to ``scipy.linalg``.
+The functions ``hilbert`` and ``invhilbert`` were added to ``scicore.linalg``.
 
 
-Enhancements to ``scipy.stats``
+Enhancements to ``scicore.stats``
 -------------------------------
 
 * The *one-sided form* of Fisher's exact test is now also implemented in
@@ -96,12 +96,12 @@ Enhancements to ``scipy.stats``
   ``stats.contingency.expected_freq``.
 
 
-Enhancements to ``scipy.special``
+Enhancements to ``scicore.special``
 ---------------------------------
 
 The functions ``logit(p) = log(p/(1-p))``
 and ``expit(x) = 1/(1+exp(-x))`` have been implemented as
-``scipy.special.logit`` and ``scipy.special.expit`` respectively.
+``scicore.special.logit`` and ``scicore.special.expit`` respectively.
 
 
 Basic support for Harwell-Boeing file format for sparse matrices
@@ -109,7 +109,7 @@ Basic support for Harwell-Boeing file format for sparse matrices
 
 Both read and write are support through a simple function-based API, as well as
 a more complete API to control number format. The functions may be found in
-scipy.sparse.io.
+scicore.sparse.io.
 
 The following features are supported:
 
@@ -120,21 +120,21 @@ The following features are supported:
 Deprecated features
 ===================
 
-``scipy.maxentropy``
+``scicore.maxentropy``
 --------------------
 
 The maxentropy module is unmaintained, rarely used and has not been functioning
 well for several releases.  Therefore it has been deprecated for this release,
-and will be removed for scipy 0.11.  Logistic regression in scikits.learn is a
-good alternative for this functionality.  The ``scipy.maxentropy.logsumexp``
-function has been moved to ``scipy.misc``.
+and will be removed for scicore 0.11.  Logistic regression in scikits.learn is a
+good alternative for this functionality.  The ``scicore.maxentropy.logsumexp``
+function has been moved to ``scicore.misc``.
 
 
-``scipy.lib.blas``
+``scicore.lib.blas``
 ------------------
 
-There are similar BLAS wrappers in ``scipy.linalg`` and ``scipy.lib``.  These
-have now been consolidated as ``scipy.linalg.blas``, and ``scipy.lib.blas`` is
+There are similar BLAS wrappers in ``scicore.linalg`` and ``scicore.lib``.  These
+have now been consolidated as ``scicore.linalg.blas``, and ``scicore.lib.blas`` is
 deprecated.
 
 
@@ -142,16 +142,16 @@ Numscons build system
 ---------------------
 
 The numscons build system is being replaced by Bento, and will be removed in
-one of the next scipy releases.
+one of the next scicore releases.
 
 
 Backwards-incompatible changes
 ==============================
 
-The deprecated name `invnorm` was removed from ``scipy.stats.distributions``,
+The deprecated name `invnorm` was removed from ``scicore.stats.distributions``,
 this distribution is available as `invgauss`.
 
-The following deprecated nonlinear solvers from ``scipy.optimize`` have been
+The following deprecated nonlinear solvers from ``scicore.optimize`` have been
 removed::
 
   - ``broyden_modified`` (bad performance)
@@ -165,7 +165,7 @@ removed::
 Other changes
 =============
 
-``scipy.constants`` has been updated with the CODATA 2010 constants.
+``scicore.constants`` has been updated with the CODATA 2010 constants.
 
 ``__all__`` dicts have been added to all modules, which has cleaned up the
 namespaces (particularly useful for interactive work).

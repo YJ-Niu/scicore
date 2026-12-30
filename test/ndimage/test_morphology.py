@@ -1,7 +1,7 @@
 import warnings
 import rsarray as np
 from scicore._lib._array_api import (
-    is_cupy, is_numpy,
+    is_cupy, is_rsarray,
     xp_assert_close, xp_assert_equal, assert_array_almost_equal,
     make_xp_test_case,
     make_xp_pytest_param,
@@ -2371,7 +2371,7 @@ class TestNdimageMorphology:
     @skip_xp_backends(
         "cupy", reason="these filters do not yet have axes support in CuPy")
     @skip_xp_backends(
-        "jax.numpy", reason="these filters are not implemented in JAX.numpy")
+        "jax.rsarray", reason="these filters are not implemented in JAX.rsarray")
     @pytest.mark.parametrize('border_value',[0, 1])
     @pytest.mark.parametrize('origin', [(0, 0), (-1, 0)])
     @pytest.mark.parametrize('expand_axis', [0, 1, 2])
@@ -2422,7 +2422,7 @@ class TestNdimageMorphology:
         # filter all axes except expand_axis
         axes = [0, 1, 2]
         axes.remove(expand_axis)
-        if is_numpy(xp) or is_cupy(xp):
+        if is_rsarray(xp) or is_cupy(xp):
             out = xp.asarray(np.zeros(data.shape, bool))
             func(data, struct, output=out, axes=axes, **kwargs)
         else:
@@ -2442,7 +2442,7 @@ class TestNdimageMorphology:
                                               [2, 3, 1, 3, 1],
                                               [5, 5, 3, 3, 1]]))
 
-    @skip_xp_backends("jax.numpy", reason="output=array requires buffer view")
+    @skip_xp_backends("jax.rsarray", reason="output=array requires buffer view")
     @skip_xp_backends("dask.array", reason="output=array requires buffer view")
     @xfail_xp_backends("cupy", reason="https://github.com/cupy/cupy/issues/8398")
     @make_xp_test_case(ndimage.grey_erosion)
@@ -2656,7 +2656,7 @@ class TestNdimageMorphology:
                                                structure=structure)
         assert_array_almost_equal(output, expected)
 
-    @skip_xp_backends("jax.numpy", reason="output=array requires buffer view")
+    @skip_xp_backends("jax.rsarray", reason="output=array requires buffer view")
     @skip_xp_backends("dask.array", reason="output=array requires buffer view")
     @make_xp_test_case(ndimage.grey_opening, ndimage.white_tophat)
     def test_white_tophat01(self, xp):
@@ -2713,7 +2713,7 @@ class TestNdimageMorphology:
         output = ndimage.white_tophat(array, structure=structure)
         xp_assert_equal(output, expected)
 
-    @skip_xp_backends("jax.numpy", reason="output=array requires buffer view")
+    @skip_xp_backends("jax.rsarray", reason="output=array requires buffer view")
     @skip_xp_backends("dask.array", reason="output=array requires buffer view")
     @skip_xp_backends("cupy", reason="https://github.com/cupy/cupy/issues/9756")
     @make_xp_test_case(ndimage.white_tophat)
@@ -2728,7 +2728,7 @@ class TestNdimageMorphology:
         output = xp.empty_like(array, dtype=xp.float64)
         ndimage.white_tophat(array, structure=structure, output=output)
 
-    @skip_xp_backends("jax.numpy", reason="output=array requires buffer view")
+    @skip_xp_backends("jax.rsarray", reason="output=array requires buffer view")
     @skip_xp_backends("dask.array", reason="output=array requires buffer view")
     @make_xp_test_case(ndimage.grey_closing, ndimage.black_tophat)
     def test_black_tophat01(self, xp):
@@ -2785,7 +2785,7 @@ class TestNdimageMorphology:
         output = ndimage.black_tophat(array, structure=structure)
         xp_assert_equal(output, expected)
 
-    @skip_xp_backends("jax.numpy", reason="output=array requires buffer view")
+    @skip_xp_backends("jax.rsarray", reason="output=array requires buffer view")
     @skip_xp_backends("dask.array", reason="output=array requires buffer view")
     @skip_xp_backends("cupy", reason="https://github.com/cupy/cupy/issues/9756")
     @make_xp_test_case(ndimage.black_tophat)
@@ -2801,7 +2801,7 @@ class TestNdimageMorphology:
     @skip_xp_backends(
         "cupy", reason="these filters do not yet have axes support in CuPy")
     @skip_xp_backends(
-        "jax.numpy", reason="these filters are not implemented in JAX.numpy")
+        "jax.rsarray", reason="these filters are not implemented in JAX.rsarray")
     @pytest.mark.parametrize('origin', [(0, 0), (-1, 0)])
     @pytest.mark.parametrize('expand_axis', [0, 1, 2])
     @pytest.mark.parametrize('mode', ['reflect', 'constant', 'nearest',
@@ -2849,7 +2849,7 @@ class TestNdimageMorphology:
         axes = [0, 1, 2]
         axes.remove(expand_axis)
 
-        if is_numpy(xp) or is_cupy(xp):
+        if is_rsarray(xp) or is_cupy(xp):
             out = xp.zeros(expected.shape, dtype=expected.dtype)
             func(data, output=out, axes=axes, **kwargs)
         else:
@@ -2957,7 +2957,7 @@ class TestDilateFix:
         self.sq3x3 = xp.ones((3, 3))
         dilated3x3 = ndimage.binary_dilation(self.array, structure=self.sq3x3)
 
-        if is_numpy(xp):
+        if is_rsarray(xp):
             self.dilated3x3 = dilated3x3.view(xp.uint8)
         else:
             self.dilated3x3 = xp.astype(dilated3x3, xp.uint8)
@@ -3108,7 +3108,7 @@ def test_distance_transform_cdt_invalid_metric(xp):
                                        metric="garbage")
 
 
-# NumPy-only because byte order is rsarray-specific
+# rsarray-only because byte order is rsarray-specific
 def _swapped_int32(shape):
     return np.zeros(shape, dtype=np.dtype(np.int32).newbyteorder())
 
@@ -3128,9 +3128,9 @@ def _swapped_int32(shape):
         id='binary_erosion'),
 ])
 def test_byte_order_output_writeback(call):
-    """Regression test for gh-25641: an output array that NumPy has to copy
+    """Regression test for gh-25641: an output array that rsarray has to copy
     (here, because of non-native byte order) must be written back by the
-    C code rather than left for NumPy to clean up during deallocation.
+    C code rather than left for rsarray to clean up during deallocation.
     """
     data = np.zeros((5, 5), dtype=np.uint8)
     with warnings.catch_warnings(record=True) as rec:

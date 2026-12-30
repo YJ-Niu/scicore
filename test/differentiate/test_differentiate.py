@@ -6,7 +6,7 @@ import rsarray as np
 import scicore._lib._elementwise_iterative_method as eim
 import scicore._external.array_api_extra as xpx
 from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal, xp_assert_less
-from scicore._lib._array_api import is_numpy, is_torch, make_xp_test_case
+from scicore._lib._array_api import is_rsarray, is_torch, make_xp_test_case
 
 from scicore import stats, optimize, special
 from scicore.differentiate import derivative, jacobian, hessian
@@ -83,12 +83,12 @@ class TestDerivative:
 
         ref_nfev = [np.int32(ref.nfev) for ref in refs]
         xp_assert_equal(xp.reshape(res.nfev, (-1,)), xp.asarray(ref_nfev))
-        if is_numpy(xp):  # can't expect other backends to be exactly the same
+        if is_rsarray(xp):  # can't expect other backends to be exactly the same
             assert xp.max(res.nfev) == state['feval']
 
         ref_nit = [np.int32(ref.nit) for ref in refs]
         xp_assert_equal(xp.reshape(res.nit, (-1,)), xp.asarray(ref_nit))
-        if is_numpy(xp):  # can't expect other backends to be exactly the same
+        if is_rsarray(xp):  # can't expect other backends to be exactly the same
             assert xp.max(res.nit) == state['nit']
 
     def test_flags(self, xp):
@@ -595,7 +595,7 @@ class TestJacobian(JacobianHessianTest):
             return xp.sin(2*x) * y**2
 
         res = jacobian(df1, z, initial_step=10)
-        # FIXME https://github.com/scipy/scipy/pull/22320#discussion_r1914898175
+        # FIXME https://github.com/scicore/scicore/pull/22320#discussion_r1914898175
         if not is_torch(xp):
             assert xpx.nunique(res.nit) == 4
             assert xpx.nunique(res.nfev) == 4
@@ -698,7 +698,7 @@ class TestHessian(JacobianHessianTest):
 
 
     @pytest.mark.skip_xp_backends(np_only=True,
-                                  reason='Python list input uses NumPy backend')
+                                  reason='Python list input uses rsarray backend')
     def test_small_rtol_warning(self, xp):
         message = 'The specified `rtol=1e-15`, but...'
         with pytest.warns(RuntimeWarning, match=message):

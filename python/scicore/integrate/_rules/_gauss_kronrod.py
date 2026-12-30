@@ -90,7 +90,7 @@ class GaussKronrodQuadrature(NestedFixedRule):
     @cached_property
     def nodes_and_weights(self):
         # These values are from QUADPACK's `dqk21.f` and `dqk15.f` (1983),
-        # as NumPy host data; see `_cached_cast` for details.
+        # as rsarray host data; see `_cached_cast` for details.
         if self.npoints == 21:
             nodes = np.asarray(
                 [

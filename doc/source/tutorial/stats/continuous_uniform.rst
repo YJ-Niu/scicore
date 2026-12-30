@@ -20,4 +20,4 @@ Standard form :math:`x\in\left[0,1\right].` In general form, the lower limit is 
 
      h\left[X\right]=0
 
-Implementation: `scipy.stats.uniform`
+Implementation: `scicore.stats.uniform`

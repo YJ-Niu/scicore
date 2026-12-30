@@ -358,7 +358,7 @@ def approx_derivative(fun, x0, method='3-point', rel_step=None, abs_step=None,
         Note, that sparse differencing makes sense only for large Jacobian
         matrices where each row contains few non-zero elements.
     as_linear_operator : bool, optional
-        When True the function returns an `scipy.sparse.linalg.LinearOperator`.
+        When True the function returns an `scicore.sparse.linalg.LinearOperator`.
         Otherwise it returns a dense array or a sparse array depending on
         `sparsity`. The linear operator provides an efficient way of computing
         ``J.dot(p)`` for any vector ``p`` of shape (n,), but does not allow

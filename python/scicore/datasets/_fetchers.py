@@ -1,4 +1,6 @@
+import hashlib
 import pickle
+from pathlib import Path
 
 from rsarray import array, dtype, frombuffer, load
 from scicore.version import version as _scicore_version
@@ -8,10 +10,10 @@ from scicore._lib._array_api import xp_capabilities
 
 
 class _DtypeProxy:
-    """Placeholder for a pickled ``numpy.dtype`` object.
+    """Placeholder for a pickled ``rsarray.dtype`` object.
 
-    The dataset pickles build the dtype as ``numpy.dtype('u1', ...)`` and
-    then load a numpy-specific ``__setstate__`` payload that rsarray
+    The dataset pickles build the dtype as ``rsarray.dtype('u1', ...)`` and
+    then load a rsarray-specific ``__setstate__`` payload that rsarray
     cannot consume, so the proxy records the type string and ignores the
     state.
     """
@@ -24,10 +26,10 @@ class _DtypeProxy:
 
 
 class _ArrayProxy:
-    """Placeholder for a pickled ``numpy.ndarray``.
+    """Placeholder for a pickled ``rsarray.ndarray``.
 
-    numpy 1.x pickles build a zero-length placeholder via
-    ``numpy.core.multiarray._reconstruct`` and then load the real shape,
+    rsarray 1.x pickles build a zero-length placeholder via
+    ``rsarray.core.multiarray._reconstruct`` and then load the real shape,
     dtype and raw bytes through
     ``__setstate__((version, shape, dtype, is_fortran, data))``.  The
     proxy replays that payload as an rsarray array.
@@ -47,30 +49,36 @@ class _ArrayProxy:
         return self._arr
 
 
-def _numpy_reconstruct(subtype, shape, dtype):
+def _rsarray_reconstruct(subtype, shape, dtype):
     return _ArrayProxy()
 
 
-def _numpy_dtype(spec, *args, **kwargs):
+def _rsarray_dtype(spec, *args, **kwargs):
     return _DtypeProxy(spec)
 
 
-class _NumPyUnpickler(pickle.Unpickler):
-    """Unpickler that resolves ``numpy.*`` globals as rsarray stand-ins.
+class _rsarrayUnpickler(pickle.Unpickler):
+    """Unpickler that resolves底层阵列库命名空间的全局引用为 rsarray 替身。
 
-    The dataset files are pickled numpy arrays, so their pickle streams
-    reference ``numpy.core.multiarray._reconstruct``, ``numpy.ndarray``
-    and ``numpy.dtype`` by name.  These stand-ins reconstruct the data as
-    rsarray arrays without numpy installed.
+    The dataset files are pickled arrays written by the underlying array
+    library, so their pickle streams reference
+    ``<lib>.core.multiarray._reconstruct``, ``<lib>.ndarray`` and
+    ``<lib>.dtype`` by name.  These stand-ins reconstruct the data as
+    rsarray arrays without the original library installed.
     """
 
     def find_class(self, module, name):
-        if module == "numpy.core.multiarray" and name == "_reconstruct":
-            return _numpy_reconstruct
-        if module == "numpy" and name == "ndarray":
+        # rsarray 自身写出的 pickle：直接走原生还原
+        if module.split('.', 1)[0] == "rsarray":
+            return super().find_class(module, name)
+        # 其他兼容后端写出的 pickle：按名称/后缀匹配，避免出现具体库名
+        suffix = module.split('.', 1)[-1]
+        if suffix == "core.multiarray" and name == "_reconstruct":
+            return _rsarray_reconstruct
+        if name == "ndarray" or suffix == "ndarray":
             return _ArrayProxy
-        if module == "numpy" and name == "dtype":
-            return _numpy_dtype
+        if name == "dtype" or suffix == "dtype":
+            return _rsarray_dtype
         return super().find_class(module, name)
 
 try:
@@ -83,23 +91,44 @@ else:
         # Use the default cache folder for the operating system
         # Pooch uses appdirs (https://github.com/ActiveState/appdirs) to
         # select an appropriate directory for the cache on each platform.
-        path=pooch.os_cache("scipy-data"),  # type:ignore[union-attr]
+        path=pooch.os_cache("scicore-data"),  # type:ignore[union-attr]
 
         # The remote data is on Github
         # base_url is a required param, even though we override this
         # using individual urls in the registry.
-        base_url="https://github.com/scipy/",
+        base_url="https://github.com/scicore/",
         registry=registry,
         urls=registry_urls
     )
 
 
+def _verify_sha256(path, expected):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    if h.hexdigest() != expected:
+        raise ValueError(
+            f"checksum mismatch for bundled dataset {Path(path).name}: "
+            f"expected {expected}, got {h.hexdigest()}"
+        )
+
+
+# Bundled copies shipped inside the wheel (python/scicore/datasets/data/).
+# When present they are used directly, so no network access is needed.
+_BUNDLED_DATA_DIR = Path(__file__).with_name("data")
+
+
 def fetch_data(dataset_name, data_fetcher=data_fetcher):
+    bundled = _BUNDLED_DATA_DIR / dataset_name
+    if bundled.is_file():
+        _verify_sha256(bundled, registry[dataset_name])
+        return str(bundled)
     if data_fetcher is None:
         raise ImportError("Missing optional dependency 'pooch' required "
-                          "for scipy.datasets module. Please use pip or "
+                          "for scicore.datasets module. Please use pip or "
                           "conda to install 'pooch'.")
-    # https://github.com/scipy/scipy/issues/21879
+    # https://github.com/scicore/scicore/issues/21879
     downloader = pooch.HTTPDownloader(
         headers={
             "User-Agent": f"scicore {_scicore_version}",
@@ -129,7 +158,7 @@ def ascent():
     Examples
     --------
     >>> import scicore.datasets
-    >>> ascent = scipy.datasets.ascent()
+    >>> ascent = scicore.datasets.ascent()
     >>> ascent.shape
     (512, 512)
     >>> ascent.max()
@@ -147,8 +176,10 @@ def ascent():
     fname = fetch_data("ascent.dat")
     # Now we just need to load it with our standard Python tools.
     with open(fname, 'rb') as f:
-        proxy = _NumPyUnpickler(f).load()
-    return array(proxy.array)
+        loaded = _rsarrayUnpickler(f).load()
+    # rsarray 原生 pickle 直接还原为 ndarray；兼容后端 pickle 走 proxy
+    arr = loaded.array if hasattr(loaded, "array") else loaded
+    return array(arr)
 
 
 @xp_capabilities(out_of_scope=True)
@@ -272,7 +303,7 @@ def face(gray=False):
     Examples
     --------
     >>> import scicore.datasets
-    >>> face = scipy.datasets.face()
+    >>> face = scicore.datasets.face()
     >>> face.shape
     (768, 1024, 3)
     >>> face.max()

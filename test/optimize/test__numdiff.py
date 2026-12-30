@@ -239,7 +239,7 @@ class TestApproxDerivativesDense:
             [-x[1] * np.sin(x[0] * x[1]), -x[0] * np.sin(x[0] * x[1])]
         ])
 
-    def jac_non_numpy(self, x):
+    def jac_non_rsarray(self, x):
         # x can be a scalar or an array [val].
         # Cast to true scalar before handing over to math.exp
         xp = np.asarray(x).item()
@@ -474,17 +474,17 @@ class TestApproxDerivativesDense:
         assert_allclose(jac_diff_2, jac_true, rtol=1e-6)
         assert_allclose(jac_diff_3, jac_true, rtol=1e-9)
 
-    def test_non_numpy(self):
+    def test_non_rsarray(self):
         x0 = 1.0
-        jac_true = self.jac_non_numpy(x0)
-        jac_diff_2 = approx_derivative(self.jac_non_numpy, x0,
+        jac_true = self.jac_non_rsarray(x0)
+        jac_diff_2 = approx_derivative(self.jac_non_rsarray, x0,
                                        method='2-point')
-        jac_diff_3 = approx_derivative(self.jac_non_numpy, x0)
+        jac_diff_3 = approx_derivative(self.jac_non_rsarray, x0)
         assert_allclose(jac_diff_2, jac_true, rtol=1e-6)
         assert_allclose(jac_diff_3, jac_true, rtol=1e-8)
 
         # math.exp cannot handle complex arguments, hence this raises
-        assert_raises(TypeError, approx_derivative, self.jac_non_numpy, x0,
+        assert_raises(TypeError, approx_derivative, self.jac_non_rsarray, x0,
                       **dict(method='cs'))
 
     def test_fp(self):

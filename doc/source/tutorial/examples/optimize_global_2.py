@@ -1,4 +1,4 @@
-import numpy as np
+import rsarray as np
 import matplotlib.pyplot as plt
 
 def eggholder(x):

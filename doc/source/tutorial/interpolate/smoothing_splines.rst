@@ -1,6 +1,6 @@
 .. _tutorial-interpolate_fitpack:
 
-.. currentmodule:: scipy.interpolate
+.. currentmodule:: scicore.interpolate
 
 =================
 Smoothing splines
@@ -14,7 +14,7 @@ through a given set of data points. This may be not appropriate if the data is
 noisy: we may instead want to construct a smooth curve, :math:`g(x)`, 
 which *approximates* the input data without passing through each point exactly.
 
-To this end, `scipy.interpolate` allows constructing *smoothing splines* that
+To this end, `scicore.interpolate` allows constructing *smoothing splines* that
 balance how close the resulting curve, :math:`g(x)`, is to the data, and 
 the smoothness of :math:`g(x)`. Mathematically, the task is to solve
 a penalized least-squares problem, where the penalty controls the smoothness of
@@ -92,8 +92,8 @@ sine curve with some noise:
 
 .. plot::
 
-   >>> import numpy as np
-   >>> from scipy.interpolate import make_smoothing_spline
+   >>> import rsarray as np
+   >>> from scicore.interpolate import make_smoothing_spline
 
    Generate some noisy data:
 
@@ -144,8 +144,8 @@ the boundary knots to a vector of interior knots:
     :context:
     :nofigs:
 
-    >>> import numpy as np
-    >>> from scipy.interpolate import make_smoothing_spline
+    >>> import rsarray as np
+    >>> from scicore.interpolate import make_smoothing_spline
     >>> import matplotlib.pyplot as plt
     >>>
     >>> def clamped_knots(interior):
@@ -206,7 +206,7 @@ the knots at quantiles of ``x``:
 Both knot vectors have the same size and differ only in placement. The
 quantile based knots follow the density of the data, which is why that
 curve traces the local structure on the dense left side better. Note the
-``method='nearest'`` argument, with it, `numpy.quantile` returns actual
+``method='nearest'`` argument, with it, `rsarray.quantile` returns actual
 elements of ``x``, so the knots are members of the data sites. Having knots
 at data sites is a convenience, not a requirement, the knots may be placed
 away from the data sites just as well.
@@ -405,7 +405,7 @@ examples.
 Smoothing splines with automatic knot selection
 -----------------------------------------------
 
-As an addition to `make_smoothing_spline`, SciPy provides an alternative, in the
+As an addition to `make_smoothing_spline`, SciCore provides an alternative, in the
 form of `make_splrep` and `make_splprep` routines. The former constructs spline
 functions and the latter is for parametric spline curves in :math:`d > 1` dimensions.
 
@@ -499,8 +499,8 @@ step. In pseudocode::
 The iterative procedure of constructing a knot vector is available through the
 generator function `generate_knots`. To illustrate:
 
->>> import numpy as np
->>> from scipy.interpolate import generate_knots
+>>> import rsarray as np
+>>> from scicore.interpolate import generate_knots
 >>> x = np.arange(7)
 >>> y = x**4
 >>> list(generate_knots(x, y, s=1))   # default is cubic splines, k=3
@@ -539,8 +539,8 @@ We now illustrate `make_splrep` results, using the same toy dataset as in the pr
 
 .. plot::
 
-   >>> import numpy as np
-   >>> from scipy.interpolate import make_splrep
+   >>> import rsarray as np
+   >>> from scicore.interpolate import make_splrep
 
    Generate some noisy data
 
@@ -638,8 +638,8 @@ a folium of Descartes *plus* some noise.
 
 .. plot::
 
-   >>> import numpy as np
-   >>> from scipy.interpolate import make_splprep
+   >>> import rsarray as np
+   >>> from scicore.interpolate import make_splprep
    >>> th = np.linspace(-0.2, np.pi/2 + 0.2, 21)
    >>> r = 3 * np.sin(th) * np.cos(th) / (np.sin(th)**3 + np.cos(th)**3)
    >>> x, y = r * np.cos(th), r * np.sin(th)
@@ -702,7 +702,7 @@ Legacy routines for spline smoothing in 1-D
 -------------------------------------------
 
 In addition to smoothing splines constructors we discussed in the previous sections,
-`scipy.interpolate` provides direct interfaces for routines from the venerable FITPACK
+`scicore.interpolate` provides direct interfaces for routines from the venerable FITPACK
 Fortran library authored by P. Dierckx.
 
 .. note::
@@ -711,7 +711,7 @@ Fortran library authored by P. Dierckx.
     plan to deprecate or remove them, we recommend that new code uses more modern
     alternatives, `make_smoothing_spline`, `make_splrep` or `make_splprep`, instead.
 
-For historical reasons, `scipy.interpolate` provides two equivalent interfaces
+For historical reasons, `scicore.interpolate` provides two equivalent interfaces
 for FITPACK, an interface and an object-oriented interface. While equivalent, these interfaces
 have different defaults. Below we discuss them in turn, starting from the
 functional interface.
@@ -782,8 +782,8 @@ synthetic noisy data
 
 .. plot::
 
-   >>> import numpy as np
-   >>> from scipy.interpolate import splrep, BSpline
+   >>> import rsarray as np
+   >>> from scicore.interpolate import splrep, BSpline
 
    Generate some noisy data
 
@@ -832,9 +832,9 @@ example that follows.
 .. plot::
    :alt: " "
 
-   >>> import numpy as np
+   >>> import rsarray as np
    >>> import matplotlib.pyplot as plt
-   >>> from scipy import interpolate
+   >>> from scicore import interpolate
 
    Cubic spline
 
@@ -978,9 +978,9 @@ spline.
 .. plot::
    :alt: " "
 
-   >>> import numpy as np
+   >>> import rsarray as np
    >>> import matplotlib.pyplot as plt
-   >>> from scipy import interpolate
+   >>> from scicore import interpolate
 
    InterpolatedUnivariateSpline
 
@@ -1124,24 +1124,24 @@ derivative in the :math:`x` and :math:`y` direction, respectively.
 .. note::
     It is important to note that 2-D interpolation should not
     be used to find the spline representation of images. The algorithm
-    used is not amenable to large numbers of input points. `scipy.signal`
-    and `scipy.ndimage` contain more appropriate algorithms for finding
+    used is not amenable to large numbers of input points. `scicore.signal`
+    and `scicore.ndimage` contain more appropriate algorithms for finding
     the spline representation of an image. 
 
 The 2-D interpolation commands are intended for use when interpolating a 2-D
 function as shown in the example that follows. This
-example uses the :obj:`mgrid <numpy.mgrid>` command in NumPy which is
+example uses the :obj:`mgrid <rsarray.mgrid>` command in rsarray which is
 useful for defining a "mesh-grid" in many dimensions. (See also the
-:obj:`ogrid <numpy.ogrid>` command if the full-mesh is not
+:obj:`ogrid <rsarray.ogrid>` command if the full-mesh is not
 needed). The number of output arguments and the number of dimensions
 of each argument is determined by the number of indexing objects
-passed in :obj:`mgrid <numpy.mgrid>`.
+passed in :obj:`mgrid <rsarray.mgrid>`.
 
 .. plot::
    :alt: " "
 
-   >>> import numpy as np
-   >>> from scipy import interpolate
+   >>> import rsarray as np
+   >>> from scicore import interpolate
    >>> import matplotlib.pyplot as plt
 
    Define function over a sparse 20x20 grid
@@ -1193,9 +1193,9 @@ We illustrate the effect of the smoothing factor using the following example:
 
 .. plot::
 
-    import numpy as np
+    import rsarray as np
     import matplotlib.pyplot as plt
-    from scipy.interpolate import SmoothBivariateSpline
+    from scicore.interpolate import SmoothBivariateSpline
 
     import warnings
     warnings.simplefilter('ignore')
@@ -1276,9 +1276,9 @@ to always specify ``s`` explicitly.
 
 .. plot::
 
-    import numpy as np
+    import rsarray as np
     import matplotlib.pyplot as plt
-    from scipy.interpolate import RectBivariateSpline
+    from scicore.interpolate import RectBivariateSpline
 
     x = np.arange(-5.01, 5.01, 0.25)        # the grid is an outer product
     y = np.arange(-5.01, 7.51, 0.25)        # of x and y arrays

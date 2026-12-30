@@ -58,7 +58,7 @@ class Covariance:
 
     """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self):
@@ -147,7 +147,7 @@ class Covariance:
             The square, symmetric, positive definite covariance matrix. If not
             provided, this may need to be calculated (e.g. to evaluate the
             cumulative distribution function of
-            `scipy.stats.multivariate_normal`) by inverting `precision`.
+            `scicore.stats.multivariate_normal`) by inverting `precision`.
 
         Returns
         -------
@@ -275,7 +275,7 @@ class Covariance:
         ----------
         eigendecomposition : sequence
             A sequence (nominally a tuple) containing the eigenvalue and
-            eigenvector arrays as computed by `scipy.linalg.eigh` or
+            eigenvector arrays as computed by `scicore.linalg.eigh` or
             `rsarray.linalg.eigh`.
 
         Returns

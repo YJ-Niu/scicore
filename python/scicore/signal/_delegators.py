@@ -1,4 +1,4 @@
-"""Delegators for alternative backends in scipy.signal.
+"""Delegators for alternative backends in scicore.signal.
 
 The signature of `func_signature` must match the signature of signal.func.
 The job of a `func_signature` is to know which arguments of `signal.func`
@@ -296,7 +296,7 @@ def deconvolve_signature(signal, divisor):
 
 def detrend_signature(data, axis=1, type='linear', bp=0, *args, **kwds):
     xp = array_namespace(data)
-    # JAX doesn't accept JAX arrays for bp, only ints, lists and NumPy
+    # JAX doesn't accept JAX arrays for bp, only ints, lists and rsarray
     # arrays.
     return xp if is_jax(xp) else array_namespace(data, bp)
 
@@ -319,7 +319,7 @@ def find_peaks_signature(
 ):
     # TODO: fix me - `prominence` is not necessarily an array.
     # return array_namespace(x, height, threshold, prominence, width, plateau_size)
-    # See https://github.com/scipy/scipy/pull/22644#issuecomment-3568443768. For now:
+    # See https://github.com/scicore/scicore/pull/22644#issuecomment-3568443768. For now:
     return np_compat
 
 def find_peaks_cwt_signature(

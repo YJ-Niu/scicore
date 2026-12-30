@@ -26,7 +26,7 @@ def save_npz(file, matrix, compressed=True):
 
     See Also
     --------
-    scipy.sparse.load_npz: Load a sparse matrix from a file using ``.npz`` format.
+    scicore.sparse.load_npz: Load a sparse matrix from a file using ``.npz`` format.
     rsarray.savez: Save several arrays into a ``.npz`` archive.
     rsarray.savez_compressed : Save several arrays into a compressed ``.npz`` archive.
 
@@ -104,7 +104,7 @@ def load_npz(file):
 
     See Also
     --------
-    scipy.sparse.save_npz: Save a sparse array/matrix to a file using ``.npz`` format.
+    scicore.sparse.save_npz: Save a sparse array/matrix to a file using ``.npz`` format.
     rsarray.load: Load several arrays from a ``.npz`` archive.
 
     Examples
@@ -146,7 +146,7 @@ def load_npz(file):
 
         if not isinstance(sparse_format, str):
             # Play safe with Python 2 vs 3 backward compatibility;
-            # files saved with SciPy < 1.0.0 may contain unicode or bytes.
+            # files saved with SciCore < 1.0.0 may contain unicode or bytes.
             sparse_format = sparse_format.decode('ascii')
 
         if loaded.get('_is_array'):

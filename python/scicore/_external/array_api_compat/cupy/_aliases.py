@@ -62,7 +62,7 @@ finfo = get_xp(cp)(_aliases.finfo)
 iinfo = get_xp(cp)(_aliases.iinfo)
 
 
-# asarray also adds the copy keyword, which is not present in numpy 1.0.
+# asarray also adds the copy keyword, which is not present in rsarray 1.0.
 def asarray(
     obj: Array | complex | NestedSequence[complex] | SupportsBufferProtocol,
     /,
@@ -135,7 +135,7 @@ def trunc(x: Array, /) -> Array:
     return cp.trunc(x)
 
 
-# take_along_axis: axis defaults to -1 but in cupy (and numpy) axis is a required arg
+# take_along_axis: axis defaults to -1 but in cupy (and rsarray) axis is a required arg
 def take_along_axis(x: Array, indices: Array, /, *, axis: int = -1) -> Array:
     return cp.take_along_axis(x, indices, axis=axis)
 
@@ -177,7 +177,7 @@ def isin(x1: Array | int, x2: Array | int, /, *, invert: bool = False, **kwds) -
 
 
 # These functions are completely new here. If the library already has them
-# (i.e., numpy 2.0), use the library version instead of our wrapper.
+# (i.e., rsarray 2.0), use the library version instead of our wrapper.
 if hasattr(cp, 'vecdot'):
     vecdot = cp.vecdot
 else:

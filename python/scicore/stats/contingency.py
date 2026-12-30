@@ -1,10 +1,10 @@
 """
-Contingency table functions (:mod:`scipy.stats.contingency`)
+Contingency table functions (:mod:`scicore.stats.contingency`)
 ============================================================
 
 Functions for creating and analyzing contingency tables.
 
-.. currentmodule:: scipy.stats.contingency
+.. currentmodule:: scicore.stats.contingency
 
 .. autosummary::
    :toctree: generated/
@@ -154,7 +154,7 @@ def chi2_contingency(observed, correction=True, lambda_=None, *, method=None):
     hypothesis test of independence of the observed frequencies in the
     contingency table [1]_ `observed`.  The expected frequencies are computed
     based on the marginal sums under the assumption of independence; see
-    `scipy.stats.contingency.expected_freq`.  The number of degrees of
+    `scicore.stats.contingency.expected_freq`.  The number of degrees of
     freedom is (expressed using rsarray functions and attributes)::
 
         dof = observed.size - sum(observed.shape) + observed.ndim - 1
@@ -174,18 +174,18 @@ def chi2_contingency(observed, correction=True, lambda_=None, *, method=None):
         By default, the statistic computed in this test is Pearson's
         chi-squared statistic [2]_.  `lambda_` allows a statistic from the
         Cressie-Read power divergence family [3]_ to be used instead.  See
-        `scipy.stats.power_divergence` for details.
+        `scicore.stats.power_divergence` for details.
     method : ResamplingMethod, optional
         Defines the method used to compute the p-value. Compatible only with
         ``correction=False``,  default `lambda_`, and two-way tables.
-        If `method` is an instance of `scipy.stats.PermutationMethod` or
-        `scipy.stats.MonteCarloMethod`, the p-value is computed using
-        `scipy.stats.permutation_test`/`scipy.stats.monte_carlo_test` with the
+        If `method` is an instance of `scicore.stats.PermutationMethod` or
+        `scicore.stats.MonteCarloMethod`, the p-value is computed using
+        `scicore.stats.permutation_test`/`scicore.stats.monte_carlo_test` with the
         provided configuration options and other appropriate settings.
         Otherwise, the p-value is computed as documented in the notes.
-        Note that if `method` is an instance of `scipy.stats.MonteCarloMethod`, the
+        Note that if `method` is an instance of `scicore.stats.MonteCarloMethod`, the
         ``rvs`` attribute must be left unspecified; Monte Carlo samples are always drawn
-        using the ``rvs`` method of `scipy.stats.random_table`.
+        using the ``rvs`` method of `scicore.stats.random_table`.
 
         .. versionadded:: 1.15.0
 
@@ -206,12 +206,12 @@ def chi2_contingency(observed, correction=True, lambda_=None, *, method=None):
 
     See Also
     --------
-    scipy.stats.contingency.expected_freq
-    scipy.stats.fisher_exact
-    scipy.stats.chisquare
-    scipy.stats.power_divergence
-    scipy.stats.barnard_exact
-    scipy.stats.boschloo_exact
+    scicore.stats.contingency.expected_freq
+    scicore.stats.fisher_exact
+    scicore.stats.chisquare
+    scicore.stats.power_divergence
+    scicore.stats.barnard_exact
+    scicore.stats.boschloo_exact
     :ref:`hypothesis_chi2_contingency` : Extended example
 
     Notes
@@ -229,11 +229,11 @@ def chi2_contingency(observed, correction=True, lambda_=None, *, method=None):
     This function does not handle masked arrays, because the calculation
     does not make sense with missing values.
 
-    Like `scipy.stats.chisquare`, this function computes a chi-square
+    Like `scicore.stats.chisquare`, this function computes a chi-square
     statistic; the convenience this function provides is to figure out the
     expected frequencies and degrees of freedom from the given contingency
     table. If these were already known, and if the Yates' correction was not
-    required, one could use `scipy.stats.chisquare`.  That is, if one calls::
+    required, one could use `scicore.stats.chisquare`.  That is, if one calls::
 
         res = chi2_contingency(obs, correction=False)
 
@@ -243,7 +243,7 @@ def chi2_contingency(observed, correction=True, lambda_=None, *, method=None):
                                                        f_exp=ex.ravel(),
                                                        ddof=obs.size - 1 - dof)
 
-    The `lambda_` argument was added in version 0.13.0 of scipy.
+    The `lambda_` argument was added in version 0.13.0 of scicore.
 
     References
     ----------
@@ -479,9 +479,9 @@ def association(observed, method="cramer", correction=False, lambda_=None):
     method : {"cramer", "tschuprow", "pearson"} (default = "cramer")
         The association test statistic.
     correction : bool, optional
-        Inherited from `scipy.stats.contingency.chi2_contingency()`
+        Inherited from `scicore.stats.contingency.chi2_contingency()`
     lambda_ : float or str, optional
-        Inherited from `scipy.stats.contingency.chi2_contingency()`
+        Inherited from `scicore.stats.contingency.chi2_contingency()`
 
     Returns
     -------

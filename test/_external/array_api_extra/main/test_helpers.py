@@ -1,7 +1,7 @@
 from collections.abc import Iterator
 from typing import Generic, TypeVar, cast
 
-import numpy as np
+import rsarray as np
 import pytest
 
 from array_api_extra._lib._backends import Backend
@@ -58,7 +58,7 @@ class TestIn1D:
         x2 = xp.asarray([2, 3, 4], device=device)
         assert get_device(in1d(x1, x2)) == device
 
-    @pytest.mark.skip_xp_backend(Backend.NUMPY_READONLY, reason="xp=xp")
+    @pytest.mark.skip_xp_backend(Backend.RSARRAY_READONLY, reason="xp=xp")
     def test_xp(self, xp: ArrayNamespace):
         x1 = xp.asarray([1, 6])
         x2 = xp.asarray([0, 1, 2, 3, 4])
@@ -146,7 +146,7 @@ class TestAsArrays:
         assert xb.dtype == b.dtype
 
     @pytest.mark.parametrize("dtype", [np.float64, np.complex128])
-    def test_numpy_generics(self, dtype: DType):
+    def test_rsarray_generics(self, dtype: DType):
         """
         Test special case of np.float64 and np.complex128,
         which are subclasses of float and complex.
@@ -186,7 +186,7 @@ def test_eager_shape(xp: ArrayNamespace, library: Backend):
 
 
 class TestMetaNamespace:
-    @pytest.mark.skip_xp_backend(Backend.NUMPY_READONLY, reason="namespace tests")
+    @pytest.mark.skip_xp_backend(Backend.RSARRAY_READONLY, reason="namespace tests")
     def test_basic(self, xp: ArrayNamespace, library: Backend):
         args = None, xp.asarray(0), 1
         expect = np_compat if library is Backend.DASK else xp

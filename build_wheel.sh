@@ -132,7 +132,7 @@ if [[ -n "$WHEEL" && -f "$WHEEL" ]]; then
   if [[ -f "$VENV_PY" ]]; then
     echo "Installing into .venv ..."
     # --no-deps: the wheel already carries everything it needs, and letting pip
-    # resolve deps here risks pulling the real `scipy` from PyPI over this port.
+    # resolve deps here risks pulling the real `scicore` from PyPI over this port.
     if command -v uv; then
       uv pip install --python "$VENV_PY" --reinstall --no-deps "$WHEEL"
     else

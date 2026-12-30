@@ -1,12 +1,12 @@
-//! Dense double-precision LAPACK kernels for `scipy.linalg._flapack`.
+//! Dense double-precision LAPACK kernels for `scicore.linalg._flapack`.
 //!
-//! SciPy's wrappers force every input to Fortran order before handing it to
+//! SciCore's wrappers force every input to Fortran order before handing it to
 //! LAPACK.  rsarray is row-major, so each kernel transposes its input into
 //! column-major on the way in and back on the way out.  That costs `O(n^2)`
 //! against LAPACK's `O(n^3)`, which is negligible and keeps the index
 //! arithmetic obvious.
 //!
-//! Porting order follows what the rest of `scipy.linalg` actually needs first:
+//! Porting order follows what the rest of `scicore.linalg` actually needs first:
 //! the LU family (`getrf`, `getrs`, `getri`) underpins `lu`, `solve` and `inv`.
 
 use pyo3::exceptions::PyValueError;
@@ -377,7 +377,7 @@ fn leading_dim(rows: usize) -> i32 {
 /// getrf(a_bytes, m, n) -> (lu_bytes, pivots, info)
 ///
 /// LU factorisation `A = P L U` with partial pivoting.  `pivots` is returned
-/// **0-based**, matching SciPy's convention; LAPACK itself is 1-based.
+/// **0-based**, matching SciCore's convention; LAPACK itself is 1-based.
 #[pyfunction]
 fn getrf_f64<'py>(
     py: Python<'py>,
@@ -410,7 +410,7 @@ fn getrf_f64<'py>(
     }
 
     for p in pivots.iter_mut() {
-        *p -= 1; // SciPy hands 0-based permutation indices back to Python
+        *p -= 1; // SciCore hands 0-based permutation indices back to Python
     }
 
     let lu = PyBytes::new(py, &to_bytes(&transpose(&a_cm, n, m)));
@@ -419,7 +419,7 @@ fn getrf_f64<'py>(
 
 /// getrs(lu_bytes, n, pivots, b_bytes, nrhs, trans) -> (x_bytes, info)
 ///
-/// Solves `op(A) x = b` from the `getrf` factorisation; `trans` is SciPy's
+/// Solves `op(A) x = b` from the `getrf` factorisation; `trans` is SciCore's
 /// 0 = N / 1 = T / 2 = C.
 #[pyfunction]
 fn getrs_f64<'py>(
@@ -457,7 +457,7 @@ fn getrs_f64<'py>(
         return Err(PyValueError::new_err("pivots length must match n"));
     }
 
-    // The factorisation is used as-is for `trans == 0`.  SciPy's caller always
+    // The factorisation is used as-is for `trans == 0`.  SciCore's caller always
     // supplies the LU of A itself, so the row-major -> column-major transpose is
     // all that differs from the Fortran layout LAPACK wants.
     let lu_cm = transpose(&lu_row, n, n);
@@ -502,7 +502,7 @@ fn getri_f64<'py>(
     if pivots.len() != n {
         return Err(PyValueError::new_err("pivots length must match n"));
     }
-    // The inverse needs an n-by-n workspace; the caller's hint (SciPy asks
+    // The inverse needs an n-by-n workspace; the caller's hint (SciCore asks
     // for 3*n by default) may be smaller, so allocate the maximum of the two.
     let lwork_eff = lwork.max(n * n).max(1);
     let lwork_i = i32::try_from(lwork_eff)

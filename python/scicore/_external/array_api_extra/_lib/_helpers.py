@@ -46,12 +46,12 @@ __all__ = [
 
 def deprecated(
     msg: str, stacklevel: int = 2
-) -> Callable[[Callable[P, T]], Callable[P, T]]:  # numpydoc ignore=PR01,RT01
+) -> Callable[[Callable[P, T]], Callable[P, T]]:  # rsarraydoc ignore=PR01,RT01
     """Deprecate a function by emitting a warning on use."""
 
-    def decorate(func: Callable[P, T]) -> Callable[P, T]:  # numpydoc ignore=GL08
+    def decorate(func: Callable[P, T]) -> Callable[P, T]:  # rsarraydoc ignore=GL08
         @functools.wraps(func)
-        def wrapper(*args: P.args, **kwargs: P.kwargs) -> T:  # numpydoc ignore=GL08
+        def wrapper(*args: P.args, **kwargs: P.kwargs) -> T:  # rsarraydoc ignore=GL08
             warnings.warn(
                 msg,
                 category=DeprecationWarning,
@@ -72,7 +72,7 @@ def in1d(
     assume_unique: bool = False,
     invert: bool = False,
     xp: ArrayNamespace | None = None,
-) -> Array:  # numpydoc ignore=PR01,RT01
+) -> Array:  # rsarraydoc ignore=PR01,RT01
     """
     Check whether each element of an array is also present in a second array.
 
@@ -80,8 +80,8 @@ def in1d(
     where an element of `x1` is in `x2` and False otherwise.
 
     This function has been adapted using the original implementation
-    present in numpy:
-    https://github.com/numpy/numpy/blob/v1.26.0/numpy/lib/arraysetops.py#L524-L758
+    present in rsarray:
+    https://github.com/rsarray/rsarray/blob/v1.26.0/rsarray/lib/arraysetops.py#L524-L758
     """
     if xp is None:
         xp = _compat.array_namespace(x1, x2)
@@ -126,12 +126,12 @@ def in1d(
     return xp.take(ret, rev_idx, axis=0)
 
 
-def is_python_scalar(x: object) -> TypeIs[complex]:  # numpydoc ignore=PR01,RT01
+def is_python_scalar(x: object) -> TypeIs[complex]:  # rsarraydoc ignore=PR01,RT01
     """Return True if `x` is a Python scalar, False otherwise."""
     # isinstance(x, float) returns True for np.float64
     # isinstance(x, complex) returns True for np.complex128
     # bool is a subclass of int
-    return isinstance(x, int | float | complex) and not _compat.is_numpy_array(x)
+    return isinstance(x, int | float | complex) and not _compat.is_rsarray_array(x)
 
 
 def asarrays(
@@ -216,7 +216,7 @@ def ndindex(*x: int) -> Generator[tuple[int, ...]]:
     index of the array. At each iteration a tuple of indices is returned, the last
     dimension is iterated over first.
 
-    This has an identical API to numpy.ndindex.
+    This has an identical API to rsarray.ndindex.
 
     Parameters
     ----------
@@ -402,7 +402,7 @@ def pickle_flatten(
     instances: list[T] = []
     rest: list[object] = []
 
-    class Pickler(pickle.Pickler):  # numpydoc ignore=GL08
+    class Pickler(pickle.Pickler):  # rsarraydoc ignore=GL08
         """
         Use the `pickle.Pickler.persistent_id` hook to extract objects.
         """
@@ -410,7 +410,7 @@ def pickle_flatten(
         @override
         def persistent_id(
             self, obj: object
-        ) -> Literal[0, 1] | None:  # numpydoc ignore=GL08
+        ) -> Literal[0, 1] | None:  # rsarraydoc ignore=GL08
             if isinstance(obj, cls):
                 instances.append(obj)
                 return 0
@@ -471,11 +471,11 @@ def pickle_unflatten(instances: Iterable[object], rest: FlattenRest) -> Any:
     iters = iter(instances), iter(rest)
     pik = typing.cast(bytes, next(iters[1]))
 
-    class Unpickler(pickle.Unpickler):  # numpydoc ignore=GL08
+    class Unpickler(pickle.Unpickler):  # rsarraydoc ignore=GL08
         """Mirror of the overridden Pickler in pickle_flatten."""
 
         @override
-        def persistent_load(self, pid: Literal[0, 1]) -> object:  # numpydoc ignore=GL08
+        def persistent_load(self, pid: Literal[0, 1]) -> object:  # rsarraydoc ignore=GL08
             try:
                 return next(iters[pid])
             except StopIteration as e:
@@ -486,7 +486,7 @@ def pickle_unflatten(instances: Iterable[object], rest: FlattenRest) -> Any:
     return Unpickler(f).load()
 
 
-class _AutoJITWrapper(Generic[T]):  # numpydoc ignore=PR01
+class _AutoJITWrapper(Generic[T]):  # rsarraydoc ignore=PR01
     """
     Helper of :func:`jax_autojit`.
 
@@ -499,7 +499,7 @@ class _AutoJITWrapper(Generic[T]):  # numpydoc ignore=PR01
     _registered: ClassVar[bool] = False
     __slots__: tuple[str, ...] = ("_is_iter", "_obj")
 
-    def __init__(self, obj: T) -> None:  # numpydoc ignore=GL08
+    def __init__(self, obj: T) -> None:  # rsarraydoc ignore=GL08
         self._register()
         if isinstance(obj, Iterator):
             self._obj = list(obj)
@@ -509,12 +509,12 @@ class _AutoJITWrapper(Generic[T]):  # numpydoc ignore=PR01
             self._is_iter = False
 
     @property
-    def obj(self) -> T:  # numpydoc ignore=RT01
+    def obj(self) -> T:  # rsarraydoc ignore=RT01
         """Return wrapped object."""
         return iter(self._obj) if self._is_iter else self._obj
 
     @classmethod
-    def _register(cls) -> None:  # numpydoc ignore=SS06
+    def _register(cls) -> None:  # rsarraydoc ignore=SS06
         """
         Register upon first use instead of at import time, to avoid
         globally importing JAX.
@@ -532,7 +532,7 @@ class _AutoJITWrapper(Generic[T]):  # numpydoc ignore=PR01
 
 def jax_autojit(
     func: Callable[P, T],
-) -> Callable[P, T]:  # numpydoc ignore=PR01,RT01,SS03
+) -> Callable[P, T]:  # rsarraydoc ignore=PR01,RT01,SS03
     """
     Wrap `func` with ``jax.jit``, with the following differences:
 
@@ -577,7 +577,7 @@ def jax_autojit(
     import jax
 
     @jax.jit  # type: ignore[untyped-decorator]  # pyright: ignore[reportUntypedFunctionDecorator]
-    def inner(  # numpydoc ignore=GL08
+    def inner(  # rsarraydoc ignore=GL08
         wargs: _AutoJITWrapper[Any],
     ) -> _AutoJITWrapper[T]:
         args, kwargs = wargs.obj
@@ -585,7 +585,7 @@ def jax_autojit(
         return _AutoJITWrapper(res)
 
     @functools.wraps(func)
-    def outer(*args: P.args, **kwargs: P.kwargs) -> T:  # numpydoc ignore=GL08
+    def outer(*args: P.args, **kwargs: P.kwargs) -> T:  # rsarraydoc ignore=GL08
         wargs = _AutoJITWrapper((args, kwargs))
         return inner(wargs).obj
 
@@ -595,7 +595,7 @@ def jax_autojit(
 def normalize_pad_width(
     pad_width: int | tuple[int, int] | Sequence[tuple[int, int]],
     ndim: int,
-) -> list[tuple[int, int]]:  # numpydoc ignore=PR01,RT01
+) -> list[tuple[int, int]]:  # rsarraydoc ignore=PR01,RT01
     """Normalize `pad_width` to a list of `ndim` (before, after) pairs of ints."""
     if isinstance(pad_width, int):
         return [(pad_width, pad_width)] * ndim
@@ -608,7 +608,7 @@ def normalize_pad_width(
     return typing.cast(list[tuple[int, int]], list(pad_width))
 
 
-def is_jax_jit_enabled(xp: ArrayNamespace) -> bool:  # numpydoc ignore=PR01,RT01
+def is_jax_jit_enabled(xp: ArrayNamespace) -> bool:  # rsarraydoc ignore=PR01,RT01
     """Return True if this function is being called inside ``jax.jit``."""
     import jax  # pylint: disable=import-outside-toplevel
 
@@ -619,6 +619,6 @@ def is_jax_jit_enabled(xp: ArrayNamespace) -> bool:  # numpydoc ignore=PR01,RT01
         return True
 
 
-def is_mparray_namespace(xp: ArrayNamespace) -> bool:  # numpydoc ignore=PR01,RT01
+def is_mparray_namespace(xp: ArrayNamespace) -> bool:  # rsarraydoc ignore=PR01,RT01
     """Return True if the argument is the MPArray namespace."""
     return xp.__name__ == "mparray"

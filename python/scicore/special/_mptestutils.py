@@ -180,7 +180,7 @@ def get_args(argspec, n):
 
 
 class MpmathData:
-    def __init__(self, scipy_func, mpmath_func, arg_spec, name=None,
+    def __init__(self, scicore_func, mpmath_func, arg_spec, name=None,
                  dps=None, prec=None, n=None, rtol=1e-7, atol=1e-300,
                  ignore_inf_sign=False, distinguish_nan_and_inf=True,
                  nan_ok=True, param_filter=None):
@@ -190,13 +190,13 @@ class MpmathData:
         # set
         if n is None:
             try:
-                is_xslow = int(os.environ.get('SCIPY_XSLOW', '0'))
+                is_xslow = int(os.environ.get('SCICORE_XSLOW', '0'))
             except ValueError:
                 is_xslow = False
 
             n = 5000 if is_xslow else 500
 
-        self.scipy_func = scipy_func
+        self.scicore_func = scicore_func
         self.mpmath_func = mpmath_func
         self.arg_spec = arg_spec
         self.dps = dps
@@ -215,7 +215,7 @@ class MpmathData:
         self.ignore_inf_sign = ignore_inf_sign
         self.distinguish_nan_and_inf = distinguish_nan_and_inf
         if not name or name == '<lambda>':
-            name = getattr(scipy_func, '__name__', None)
+            name = getattr(scicore_func, '__name__', None)
         if not name or name == '<lambda>':
             name = getattr(mpmath_func, '__name__', None)
         self.name = name
@@ -261,7 +261,7 @@ class MpmathData:
 
                 try:
                     assert_func_equal(
-                        self.scipy_func,
+                        self.scicore_func,
                         lambda *a: pytype(self.mpmath_func(*map(mptype, a))),
                         argarr,
                         vectorized=False,

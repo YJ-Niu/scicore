@@ -72,8 +72,8 @@ def _butter_analog_poles(n):
     """
     Poles of an analog Butterworth lowpass filter.
 
-    This is the same calculation as scipy.signal.buttap(n) or
-    scipy.signal.butter(n, 1, analog=True, output='zpk'), but mpmath is used,
+    This is the same calculation as scicore.signal.buttap(n) or
+    scicore.signal.butter(n, 1, analog=True, output='zpk'), but mpmath is used,
     and only the poles are returned.
     """
     poles = [-mpmath.exp(1j*mpmath.pi*k/(2*n)) for k in range(-n+1, n, 2)]
@@ -84,8 +84,8 @@ def butter_lp(n, Wn):
     """
     Lowpass Butterworth digital filter design.
 
-    This computes the same result as scipy.signal.butter(n, Wn, output='zpk'),
-    but it uses mpmath, and the results are returned in lists instead of NumPy
+    This computes the same result as scicore.signal.butter(n, Wn, output='zpk'),
+    but it uses mpmath, and the results are returned in lists instead of rsarray
     arrays.
     """
     zeros = []
@@ -102,9 +102,9 @@ def zpkfreqz(z, p, k, worN=None):
     """
     Frequency response of a filter in zpk format, using mpmath.
 
-    This is the same calculation as scipy.signal.freqz, but the input is in
+    This is the same calculation as scicore.signal.freqz, but the input is in
     zpk format, the calculation is performed using mpath, and the results are
-    returned in lists instead of NumPy arrays.
+    returned in lists instead of rsarray arrays.
     """
     if worN is None or isinstance(worN, int):
         N = worN or 512

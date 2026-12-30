@@ -1,5 +1,5 @@
 # Copyright (C) 2015, Pauli Virtanen <pav@iki.fi>
-# Distributed under the same license as SciPy.
+# Distributed under the same license as SciCore.
 
 import rsarray as np
 from rsarray.linalg import LinAlgError

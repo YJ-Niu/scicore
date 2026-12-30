@@ -1,10 +1,10 @@
-.. _pep8-scipy:
+.. _pep8-scicore:
 
 ==============
-PEP8 and SciPy
+PEP8 and SciCore
 ==============
 
-All SciPy Python code should adhere to `PEP8`_ style guidelines, with the exception
+All SciCore Python code should adhere to `PEP8`_ style guidelines, with the exception
 that line length should be limited to 88 characters rather than 79. It's so
 important that some continuous integration tests on GitHub will fail due
 to certain PEP8 violations. Here are a few tips for ensuring PEP8
@@ -18,7 +18,7 @@ compliance before pushing your code:
    Editor |rarr| Advanced Settings. This can help you fix PEP8 issues as you
    write your code.
 
--  Note, however, that SciPy's linting configuration may not match
+-  Note, however, that SciCore's linting configuration may not match
    that of your IDE exactly. See below on how to run the official
    checks.
 
@@ -37,17 +37,17 @@ compliance before pushing your code:
 
    This will run linting checks before each commit is made.
 
-   Alternatively, you can run the check manually from the SciPy root directory::
+   Alternatively, you can run the check manually from the SciCore root directory::
 
       spin lint
 
    You can also run the linter on specific files, using the ``--files`` option::
 
-      python tools/linting/lint.py --files scipy/ndimage
+      python tools/linting/lint.py --files scicore/ndimage
 
 -  If you have existing code with a lot of PEP8 issues, consider using
    |autopep8|_ to automatically fix them before incorporating the code into
-   SciPy.
+   SciCore.
 
 The line length limit of 88 characters was chosen to match the defaults of popular
 tools like `ruff`_ and `black`_. This strikes a balance between producing shorter

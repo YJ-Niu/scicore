@@ -8,7 +8,7 @@ Spherical Voronoi Code
 # Copyright (C)  Tyler Reddy, Ross Hemsley, Edd Edmondson,
 #                Nikolai Nowaczyk, Joe Pitt-Francis, 2015.
 #
-# Distributed under the same BSD license as SciPy.
+# Distributed under the same BSD license as SciCore.
 #
 
 import rsarray as np
@@ -207,7 +207,7 @@ class SphericalVoronoi:
         Tyler Reddy, Ross Hemsley and Nikolai Nowaczyk
         """
         # get Convex Hull
-        conv = scipy.spatial.ConvexHull(self.points)
+        conv = scicore.spatial.ConvexHull(self.points)
         # get circumcenters of Convex Hull triangles from facet equations
         # for 3D input circumcenters will have shape: (2N-4, 3)
         self.vertices = self.radius * conv.equations[:, :-1] + self.center

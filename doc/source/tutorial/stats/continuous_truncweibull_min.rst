@@ -22,4 +22,4 @@ Defined for :math:`a<x<=b` and :math:`c>0`.
 
 where :math:`\gamma\left(\right)` is the lower incomplete gamma function.
 
-Implementation: `scipy.stats.truncweibull_min`
+Implementation: `scicore.stats.truncweibull_min`

@@ -1,8 +1,8 @@
 """
-Sparse linear algebra (:mod:`scipy.sparse.linalg`)
+Sparse linear algebra (:mod:`scicore.sparse.linalg`)
 ==================================================
 
-.. currentmodule:: scipy.sparse.linalg
+.. currentmodule:: scicore.sparse.linalg
 
 Abstract linear operators
 -------------------------

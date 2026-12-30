@@ -1442,7 +1442,7 @@ class TestMultivariateNormalQMC:
 
     @pytest.mark.xfail(
         IS_WASM,
-        reason="NumPy's Cholesky reports a non-positive-definite matrix"
+        reason="rsarray's Cholesky reports a non-positive-definite matrix"
         " via floating-point exception modes, which WASM does not support,"
         " see https://github.com/pyodide/pyodide#4859"
     )

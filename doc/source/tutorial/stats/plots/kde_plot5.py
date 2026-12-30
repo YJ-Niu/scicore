@@ -1,5 +1,5 @@
-import numpy as np
-from scipy import stats
+import rsarray as np
+from scicore import stats
 import matplotlib.pyplot as plt
 
 

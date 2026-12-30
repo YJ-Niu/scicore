@@ -54,7 +54,7 @@ def solve_event_equation(event, sol, t_old, t):
 
     The equation is ``event(t, y(t)) = 0``, here ``y(t)`` is known from an
     ODE solver using some sort of interpolation. It is solved by
-    `scipy.optimize.brentq` with xtol=atol=4*EPS.
+    `scicore.optimize.brentq` with xtol=atol=4*EPS.
 
     Parameters
     ----------
@@ -355,7 +355,7 @@ def solve_ivp(fun, t_span, y0, method='RK45', t_eval=None, dense_output=False,
             Jacobian in the packed format: the returned array must have ``n``
             columns and ``uband + lband + 1`` rows in which Jacobian diagonals are
             written. Specifically ``jac_packed[uband + i - j , j] = jac[i, j]``.
-            The same format is used in `scipy.linalg.solve_banded` (check for an
+            The same format is used in `scicore.linalg.solve_banded` (check for an
             illustration).  These parameters can be also used with ``jac=None`` to
             reduce the number of Jacobian elements estimated by finite differences.
         min_step : float, optional

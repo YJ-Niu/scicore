@@ -3,6 +3,6 @@
 root(method='diagbroyden')
 --------------------------------------------
 
-.. scipy-optimize:function:: scipy.optimize.root
-   :impl: scipy.optimize._root._root_diagbroyden_doc
+.. scicore-optimize:function:: scicore.optimize.root
+   :impl: scicore.optimize._root._root_diagbroyden_doc
    :method: diagbroyden

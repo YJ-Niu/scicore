@@ -4,9 +4,9 @@ import rsarray as np
 from .common import Benchmark, require_memory, safe_import, is_xslow
 
 with safe_import():
-    import scipy.stats as stats
+    import scicore.stats as stats
 with safe_import():
-    from scipy.stats._distr_params import distcont, distdiscrete
+    from scicore.stats._distr_params import distcont, distdiscrete
 
 try:  # builtin lib
     from itertools import compress
@@ -356,7 +356,7 @@ class PDFPeakMemory(Benchmark):
         if not is_xslow():
             raise NotImplementedError("skipped - environment is not xslow. "
                                       "To enable this benchmark, set the "
-                                      "environment variable SCIPY_XSLOW=1")
+                                      "environment variable SCICORE_XSLOW=1")
 
         if dist_name in self.slow_dists:
             raise NotImplementedError("skipped - dist is too slow.")
@@ -372,7 +372,7 @@ class Distribution(Benchmark):
     # though there is a new version of this benchmark that runs all the
     # distributions, at the time of writing there was odd behavior on
     # the asv for this benchmark, so it is retained.
-    # https://pv.github.io/scipy-bench/#stats.Distribution.time_distribution
+    # https://pv.github.io/scicore-bench/#stats.Distribution.time_distribution
 
     param_names = ['distribution', 'properties']
     params = [

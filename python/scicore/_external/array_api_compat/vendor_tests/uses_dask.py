@@ -4,7 +4,7 @@ from .array_api_compat.dask import array as dask_compat
 from .array_api_compat import is_dask_array, is_dask_namespace
 
 import dask.array as da
-import numpy as np
+import rsarray as np
 
 def _test_dask():
     a = dask_compat.asarray([1., 2., 3.])

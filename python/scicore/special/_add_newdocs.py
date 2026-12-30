@@ -4,7 +4,7 @@
 # called from rsarray.lib, but in this file add_newdoc puts the
 # docstrings in a dictionary. This dictionary is used in
 # _generate_pyx.py to generate the docstrings for the ufuncs in
-# scipy.special at the C level when the ufuncs are created at compile
+# scicore.special at the C level when the ufuncs are created at compile
 # time.
 
 docdict: dict[str, str] = {}
@@ -1049,7 +1049,7 @@ add_newdoc("fdtridfd",
     fdtr : F distribution cumulative distribution function
     fdtrc : F distribution survival function
     fdtri : F distribution quantile function
-    scipy.stats.f : F distribution
+    scicore.stats.f : F distribution
 
     Examples
     --------
@@ -1070,7 +1070,7 @@ add_newdoc("fdtridfd",
 
 '''
 commented out as fdtridfn seems to have bugs and is not in functions.json
-see: https://github.com/scipy/scipy/pull/15622#discussion_r811440983
+see: https://github.com/scicore/scicore/pull/15622#discussion_r811440983
 
 add_newdoc(
     "fdtridfn",
@@ -1211,7 +1211,7 @@ add_newdoc("nbdtr",
     --------
     nbdtrc : Negative binomial survival function
     nbdtrik : Negative binomial quantile function
-    scipy.stats.nbinom : Negative binomial distribution
+    scicore.stats.nbinom : Negative binomial distribution
 
     Notes
     -----
@@ -1227,8 +1227,8 @@ add_newdoc("nbdtr",
     Wrapper for the Cephes [1]_ routine `nbdtr`.
 
     The negative binomial distribution is also available as
-    `scipy.stats.nbinom`. Using `nbdtr` directly can improve performance
-    compared to the ``cdf`` method of `scipy.stats.nbinom` (see last example).
+    `scicore.stats.nbinom`. Using `nbdtr` directly can improve performance
+    compared to the ``cdf`` method of `scicore.stats.nbinom` (see last example).
 
     References
     ----------
@@ -1245,7 +1245,7 @@ add_newdoc("nbdtr",
     0.940765380859375
 
     Compute the function for ``n=10`` and ``p=0.5`` at several points by
-    providing a NumPy array or list for `k`.
+    providing a rsarray array or list for `k`.
 
     >>> nbdtr([5, 10, 15], 10, 0.5)
     array([0.15087891, 0.58809853, 0.88523853])
@@ -1271,8 +1271,8 @@ add_newdoc("nbdtr",
     >>> plt.show()
 
     The negative binomial distribution is also available as
-    `scipy.stats.nbinom`. Using `nbdtr` directly can be much faster than
-    calling the ``cdf`` method of `scipy.stats.nbinom`, especially for small
+    `scicore.stats.nbinom`. Using `nbdtr` directly can be much faster than
+    calling the ``cdf`` method of `scicore.stats.nbinom`, especially for small
     arrays or individual values. To get the same results one must use the
     following parametrization: ``nbinom(n, p).cdf(k)=nbdtr(k, n, p)``.
 
@@ -1337,7 +1337,7 @@ add_newdoc("nbdtrc",
     --------
     nbdtr : Negative binomial cumulative distribution function
     nbdtrik : Negative binomial percentile function
-    scipy.stats.nbinom : Negative binomial distribution
+    scicore.stats.nbinom : Negative binomial distribution
 
     Notes
     -----
@@ -1353,8 +1353,8 @@ add_newdoc("nbdtrc",
     Wrapper for the Cephes [1]_ routine `nbdtrc`.
 
     The negative binomial distribution is also available as
-    `scipy.stats.nbinom`. Using `nbdtrc` directly can improve performance
-    compared to the ``sf`` method of `scipy.stats.nbinom` (see last example).
+    `scicore.stats.nbinom`. Using `nbdtrc` directly can improve performance
+    compared to the ``sf`` method of `scicore.stats.nbinom` (see last example).
 
     References
     ----------
@@ -1371,7 +1371,7 @@ add_newdoc("nbdtrc",
     0.059234619140624986
 
     Compute the function for ``n=10`` and ``p=0.5`` at several points by
-    providing a NumPy array or list for `k`.
+    providing a rsarray array or list for `k`.
 
     >>> nbdtrc([5, 10, 15], 10, 0.5)
     array([0.84912109, 0.41190147, 0.11476147])
@@ -1397,8 +1397,8 @@ add_newdoc("nbdtrc",
     >>> plt.show()
 
     The negative binomial distribution is also available as
-    `scipy.stats.nbinom`. Using `nbdtrc` directly can be much faster than
-    calling the ``sf`` method of `scipy.stats.nbinom`, especially for small
+    `scicore.stats.nbinom`. Using `nbdtrc` directly can be much faster than
+    calling the ``sf`` method of `scicore.stats.nbinom`, especially for small
     arrays or individual values. To get the same results one must use the
     following parametrization: ``nbinom(n, p).sf(k)=nbdtrc(k, n, p)``.
 
@@ -1455,18 +1455,18 @@ add_newdoc(
     --------
     nbdtr : Cumulative distribution function of the negative binomial.
     nbdtrc : Negative binomial survival function.
-    scipy.stats.nbinom : negative binomial distribution.
+    scicore.stats.nbinom : negative binomial distribution.
     nbdtrik : Inverse with respect to `k` of `nbdtr(k, n, p)`.
     nbdtrin : Inverse with respect to `n` of `nbdtr(k, n, p)`.
-    scipy.stats.nbinom : Negative binomial distribution
+    scicore.stats.nbinom : Negative binomial distribution
 
     Notes
     -----
     Wrapper for the Cephes [1]_ routine `nbdtri`.
 
     The negative binomial distribution is also available as
-    `scipy.stats.nbinom`. Using `nbdtri` directly can improve performance
-    compared to the ``ppf`` method of `scipy.stats.nbinom`.
+    `scicore.stats.nbinom`. Using `nbdtri` directly can improve performance
+    compared to the ``ppf`` method of `scicore.stats.nbinom`.
 
     References
     ----------
@@ -1487,7 +1487,7 @@ add_newdoc(
     0.20000000000000004
 
     Compute the function for ``k=10`` and ``n=5`` at several points by
-    providing a NumPy array or list for `y`.
+    providing a rsarray array or list for `y`.
 
     >>> y = np.array([0.1, 0.4, 0.8])
     >>> nbdtri(3, 5, y)
@@ -1738,16 +1738,16 @@ add_newdoc("smirnov",
     See Also
     --------
     smirnovi : The Inverse Survival Function for the distribution
-    scipy.stats.ksone : Provides the functionality as a continuous distribution
+    scicore.stats.ksone : Provides the functionality as a continuous distribution
     kolmogorov, kolmogi : Functions for the two-sided distribution
 
     Notes
     -----
-    `smirnov` is used by `scipy.stats.kstest` in the application of the
+    `smirnov` is used by `scicore.stats.kstest` in the application of the
     Kolmogorov-Smirnov Goodness of Fit test. For historical reasons this
-    function is exposed in `scipy.special`, but the recommended way to achieve
+    function is exposed in `scicore.special`, but the recommended way to achieve
     the most accurate CDF/SF/PDF/PPF/ISF computations is to use the
-    `scipy.stats.ksone` distribution.
+    `scicore.stats.ksone` distribution.
 
     Examples
     --------
@@ -1847,15 +1847,15 @@ add_newdoc("smirnovi",
     See Also
     --------
     smirnov : The Survival Function (SF) for the distribution
-    scipy.stats.ksone : Provides the functionality as a continuous distribution
+    scicore.stats.ksone : Provides the functionality as a continuous distribution
     kolmogorov, kolmogi : Functions for the two-sided distribution
-    scipy.stats.kstwobign : Two-sided Kolmogorov-Smirnov distribution, large n
+    scicore.stats.kstwobign : Two-sided Kolmogorov-Smirnov distribution, large n
 
     Notes
     -----
-    For historical reasons this function is exposed in `scipy.special`, but the
+    For historical reasons this function is exposed in `scicore.special`, but the
     recommended way to achieve the most accurate CDF/SF/PDF/PPF/ISF computations is to
-    use the `scipy.stats.ksone` distribution.
+    use the `scicore.stats.ksone` distribution.
 
     Examples
     --------
@@ -1922,7 +1922,7 @@ add_newdoc("stdtridf",
     --------
     stdtr : Student t CDF
     stdtrit : inverse of stdtr with respect to `t`
-    scipy.stats.t : Student t distribution
+    scicore.stats.t : Student t distribution
 
     Examples
     --------
@@ -1996,7 +1996,7 @@ add_newdoc("yn",
     (0.08825696421567697, -0.7812128213002888, -1.6506826068162546)
 
     The evaluation for different orders can be carried out in one call by
-    providing a list or NumPy array as argument for the `v` parameter:
+    providing a list or rsarray array as argument for the `v` parameter:
 
     >>> yn([0, 1, 2], 1.)
     array([ 0.08825696, -0.78121282, -1.65068261])

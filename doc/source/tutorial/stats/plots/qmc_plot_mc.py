@@ -1,5 +1,5 @@
 """Multiple MC to show how it can be bad."""
-import numpy as np
+import rsarray as np
 
 import matplotlib.pyplot as plt
 

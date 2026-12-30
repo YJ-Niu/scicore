@@ -1,7 +1,7 @@
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ccolumn_bmod.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ccolumn_bmod.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ccolumn_bmod.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ccolumn_bmod.c
 index 030ddc10e4..fcab94f197 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ccolumn_bmod.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ccolumn_bmod.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ccolumn_bmod.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ccolumn_bmod.c
 @@ -67,7 +67,7 @@ ccolumn_bmod (
           ftcs2 = _cptofcd("N", strlen("N")),
           ftcs3 = _cptofcd("U", strlen("U"));
@@ -22,10 +22,10 @@ index 030ddc10e4..fcab94f197 100644
      int          jcolp1, jsupno, k, ksub, krep, krep_ind, ksupno;
      int_t        lptr, kfnz, isub, irow, i;
      int_t        no_zeros, new_next, ufirst, nextlu;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/cgsrfs.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/cgsrfs.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/cgsrfs.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/cgsrfs.c
 index c8e40dda83..4d632a2b5b 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/cgsrfs.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/cgsrfs.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/cgsrfs.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/cgsrfs.c
 @@ -148,7 +148,7 @@ cgsrfs(trans_t trans, SuperMatrix *A, SuperMatrix *L, SuperMatrix *U,
  #define ITMAX 5
      
@@ -45,10 +45,10 @@ index c8e40dda83..4d632a2b5b 100644
  	    if (kase == 0) break;
  
  	    if (kase == 1) {
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/cgstrs.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/cgstrs.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/cgstrs.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/cgstrs.c
 index ba319acde4..afb3338c93 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/cgstrs.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/cgstrs.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/cgstrs.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/cgstrs.c
 @@ -108,9 +108,9 @@ cgstrs (trans_t trans, SuperMatrix *L, SuperMatrix *U,
      SCformat *Lstore;
      NCformat *Ustore;
@@ -61,10 +61,10 @@ index ba319acde4..afb3338c93 100644
      singlecomplex   *work, *rhs_work, *soln;
      flops_t  solve_ops;
      void cprint_soln(int n, int nrhs, const singlecomplex *soln);
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/clacon2.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/clacon2.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/clacon2.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/clacon2.c
 index 0485fd1d47..125df1bac3 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/clacon2.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/clacon2.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/clacon2.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/clacon2.c
 @@ -90,7 +90,8 @@ int
  clacon2_(int *n, singlecomplex *v, singlecomplex *x, float *est, int *kase, int isave[3])
  {
@@ -140,10 +140,10 @@ index 0485fd1d47..125df1bac3 100644
  #endif
  	*est = temp;
      }
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/cpanel_bmod.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/cpanel_bmod.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/cpanel_bmod.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/cpanel_bmod.c
 index 033756a52d..ffbeff18a5 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/cpanel_bmod.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/cpanel_bmod.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/cpanel_bmod.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/cpanel_bmod.c
 @@ -79,17 +79,18 @@ cpanel_bmod (
           ftcs2 = _cptofcd("N", strlen("N")),
           ftcs3 = _cptofcd("U", strlen("U"));
@@ -167,10 +167,10 @@ index 033756a52d..ffbeff18a5 100644
      int_t        lptr;	      /* Points to the row subscripts of a supernode */
      int          kfnz, irow, no_zeros; 
      register int isub, isub1, i;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/csnode_bmod.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/csnode_bmod.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/csnode_bmod.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/csnode_bmod.c
 index 1dffacaceb..bc9ca483bd 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/csnode_bmod.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/csnode_bmod.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/csnode_bmod.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/csnode_bmod.c
 @@ -54,12 +54,12 @@ csnode_bmod (
  	 ftcs2 = _cptofcd("N", strlen("N")),
  	 ftcs3 = _cptofcd("U", strlen("U"));
@@ -186,10 +186,10 @@ index 1dffacaceb..bc9ca483bd 100644
      int_t   isub, irow;
      int_t   ufirst, nextlu;
      int_t   *lsub, *xlsub;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/csp_blas2.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/csp_blas2.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/csp_blas2.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/csp_blas2.c
 index be964fedac..2586ffb566 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/csp_blas2.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/csp_blas2.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/csp_blas2.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/csp_blas2.c
 @@ -94,12 +94,14 @@ sp_ctrsv(char *uplo, char *trans, char *diag, SuperMatrix *L,
      SCformat *Lstore;
      NCformat *Ustore;
@@ -208,10 +208,10 @@ index be964fedac..2586ffb566 100644
      int_t luptr, istart, i, k, iptr;
      singlecomplex *work;
      flops_t solve_ops;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dcolumn_bmod.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dcolumn_bmod.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dcolumn_bmod.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dcolumn_bmod.c
 index 8bcf0e420c..4819fed5fa 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dcolumn_bmod.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dcolumn_bmod.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dcolumn_bmod.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dcolumn_bmod.c
 @@ -67,7 +67,7 @@ dcolumn_bmod (
           ftcs2 = _cptofcd("N", strlen("N")),
           ftcs3 = _cptofcd("U", strlen("U"));
@@ -232,10 +232,10 @@ index 8bcf0e420c..4819fed5fa 100644
      int          jcolp1, jsupno, k, ksub, krep, krep_ind, ksupno;
      int_t        lptr, kfnz, isub, irow, i;
      int_t        no_zeros, new_next, ufirst, nextlu;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dgsrfs.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dgsrfs.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dgsrfs.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dgsrfs.c
 index 2bc537ccc7..f3d7dbbc9f 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dgsrfs.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dgsrfs.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dgsrfs.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dgsrfs.c
 @@ -148,7 +148,7 @@ dgsrfs(trans_t trans, SuperMatrix *A, SuperMatrix *L, SuperMatrix *U,
  #define ITMAX 5
      
@@ -255,10 +255,10 @@ index 2bc537ccc7..f3d7dbbc9f 100644
  		    &iwork[A->nrow], &ferr[j], &kase, isave);
  	    if (kase == 0) break;
  
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dgstrs.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dgstrs.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dgstrs.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dgstrs.c
 index 6f550c8a8b..8a2082dda2 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dgstrs.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dgstrs.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dgstrs.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dgstrs.c
 @@ -107,9 +107,9 @@ dgstrs (trans_t trans, SuperMatrix *L, SuperMatrix *U,
      SCformat *Lstore;
      NCformat *Ustore;
@@ -271,10 +271,10 @@ index 6f550c8a8b..8a2082dda2 100644
      double   *work, *rhs_work, *soln;
      flops_t  solve_ops;
      void dprint_soln(int n, int nrhs, const double *soln);
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dlacon2.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dlacon2.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dlacon2.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dlacon2.c
 index 17ad950768..028662f0d6 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dlacon2.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dlacon2.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dlacon2.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dlacon2.c
 @@ -89,7 +89,7 @@ int
  dlacon2_(int *n, double *v, double *x, int *isgn, double *est, int *kase, int isave[3])
  {
@@ -363,10 +363,10 @@ index 17ad950768..028662f0d6 100644
  #endif
  	*est = temp;
      }
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dpanel_bmod.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dpanel_bmod.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dpanel_bmod.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dpanel_bmod.c
 index 38580d0903..210619c661 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dpanel_bmod.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dpanel_bmod.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dpanel_bmod.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dpanel_bmod.c
 @@ -79,17 +79,18 @@ dpanel_bmod (
           ftcs2 = _cptofcd("N", strlen("N")),
           ftcs3 = _cptofcd("U", strlen("U"));
@@ -390,10 +390,10 @@ index 38580d0903..210619c661 100644
      int_t        lptr;	      /* Points to the row subscripts of a supernode */
      int          kfnz, irow, no_zeros; 
      register int isub, isub1, i;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dsnode_bmod.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dsnode_bmod.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dsnode_bmod.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dsnode_bmod.c
 index e3cff55aba..62bd196347 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dsnode_bmod.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dsnode_bmod.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dsnode_bmod.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dsnode_bmod.c
 @@ -54,11 +54,11 @@ dsnode_bmod (
  	 ftcs2 = _cptofcd("N", strlen("N")),
  	 ftcs3 = _cptofcd("U", strlen("U"));
@@ -408,10 +408,10 @@ index e3cff55aba..62bd196347 100644
      int_t   isub, irow;
      int_t   ufirst, nextlu;
      int_t   *lsub, *xlsub;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dsp_blas2.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dsp_blas2.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dsp_blas2.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dsp_blas2.c
 index d8135df597..6bd4abfee7 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dsp_blas2.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/dsp_blas2.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dsp_blas2.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/dsp_blas2.c
 @@ -94,10 +94,12 @@ sp_dtrsv(char *uplo, char *trans, char *diag, SuperMatrix *L,
      SCformat *Lstore;
      NCformat *Ustore;
@@ -428,10 +428,10 @@ index d8135df597..6bd4abfee7 100644
      int_t luptr, istart, i, k, iptr;
      double *work;
      flops_t solve_ops;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ccopy_to_ucol.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ccopy_to_ucol.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ccopy_to_ucol.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ccopy_to_ucol.c
 index 80f248a6e1..54780830f1 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ccopy_to_ucol.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ccopy_to_ucol.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ccopy_to_ucol.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ccopy_to_ucol.c
 @@ -26,7 +26,7 @@ at the top-level directory.
  int num_drop_U;
  #endif
@@ -455,10 +455,10 @@ index 80f248a6e1..54780830f1 100644
  
      xsup    = Glu->xsup;
      supno   = Glu->supno;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_cdrop_row.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_cdrop_row.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_cdrop_row.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_cdrop_row.c
 index 125cac1eb3..823defad20 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_cdrop_row.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_cdrop_row.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_cdrop_row.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_cdrop_row.c
 @@ -23,14 +23,14 @@ at the top-level directory.
  #include <stdlib.h>
  #include "slu_cdefs.h"
@@ -511,10 +511,10 @@ index 125cac1eb3..823defad20 100644
  		scopy_(&len, swork, &i_1, swork2, &i_1);
  		tol = sqselect(len, swork2, quota - n);
  #if 0
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_dcopy_to_ucol.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_dcopy_to_ucol.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_dcopy_to_ucol.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_dcopy_to_ucol.c
 index b1cf76b6f2..4ce0688d78 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_dcopy_to_ucol.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_dcopy_to_ucol.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_dcopy_to_ucol.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_dcopy_to_ucol.c
 @@ -26,7 +26,7 @@ at the top-level directory.
  int num_drop_U;
  #endif
@@ -538,10 +538,10 @@ index b1cf76b6f2..4ce0688d78 100644
  
      xsup    = Glu->xsup;
      supno   = Glu->supno;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ddrop_row.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ddrop_row.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ddrop_row.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ddrop_row.c
 index 41e9db519f..6da784556e 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ddrop_row.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ddrop_row.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ddrop_row.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_ddrop_row.c
 @@ -23,13 +23,13 @@ at the top-level directory.
  #include <stdlib.h>
  #include "slu_ddefs.h"
@@ -592,10 +592,10 @@ index 41e9db519f..6da784556e 100644
  		dcopy_(&len, dwork, &i_1, dwork2, &i_1);
  		tol = dqselect(len, dwork2, quota - n);
  #if 0
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_scopy_to_ucol.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_scopy_to_ucol.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_scopy_to_ucol.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_scopy_to_ucol.c
 index 04a5984b41..fbae396c6e 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_scopy_to_ucol.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_scopy_to_ucol.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_scopy_to_ucol.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_scopy_to_ucol.c
 @@ -26,7 +26,7 @@ at the top-level directory.
  int num_drop_U;
  #endif
@@ -619,10 +619,10 @@ index 04a5984b41..fbae396c6e 100644
  
      xsup    = Glu->xsup;
      supno   = Glu->supno;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_sdrop_row.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_sdrop_row.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_sdrop_row.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_sdrop_row.c
 index 749cb00a4e..c67f38246b 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_sdrop_row.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_sdrop_row.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_sdrop_row.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_sdrop_row.c
 @@ -23,13 +23,13 @@ at the top-level directory.
  #include <stdlib.h>
  #include "slu_sdefs.h"
@@ -673,10 +673,10 @@ index 749cb00a4e..c67f38246b 100644
  		scopy_(&len, swork, &i_1, swork2, &i_1);
  		tol = sqselect(len, swork2, quota - n);
  #if 0
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zcopy_to_ucol.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zcopy_to_ucol.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zcopy_to_ucol.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zcopy_to_ucol.c
 index 2c4f0c7438..26ff208f32 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zcopy_to_ucol.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zcopy_to_ucol.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zcopy_to_ucol.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zcopy_to_ucol.c
 @@ -26,7 +26,7 @@ at the top-level directory.
  int num_drop_U;
  #endif
@@ -700,10 +700,10 @@ index 2c4f0c7438..26ff208f32 100644
  
      xsup    = Glu->xsup;
      supno   = Glu->supno;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zdrop_row.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zdrop_row.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zdrop_row.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zdrop_row.c
 index cdf0825801..ed7176a1be 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zdrop_row.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zdrop_row.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zdrop_row.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ilu_zdrop_row.c
 @@ -23,14 +23,14 @@ at the top-level directory.
  #include <stdlib.h>
  #include "slu_zdefs.h"
@@ -756,10 +756,10 @@ index cdf0825801..ed7176a1be 100644
  		dcopy_(&len, dwork, &i_1, dwork2, &i_1);
  		tol = dqselect(len, dwork2, quota - n);
  #if 0
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/scolumn_bmod.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/scolumn_bmod.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/scolumn_bmod.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/scolumn_bmod.c
 index 4381e10c89..ef3d067369 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/scolumn_bmod.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/scolumn_bmod.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/scolumn_bmod.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/scolumn_bmod.c
 @@ -67,7 +67,7 @@ scolumn_bmod (
           ftcs2 = _cptofcd("N", strlen("N")),
           ftcs3 = _cptofcd("U", strlen("U"));
@@ -780,10 +780,10 @@ index 4381e10c89..ef3d067369 100644
      int          jcolp1, jsupno, k, ksub, krep, krep_ind, ksupno;
      int_t        lptr, kfnz, isub, irow, i;
      int_t        no_zeros, new_next, ufirst, nextlu;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/sgsrfs.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/sgsrfs.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/sgsrfs.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/sgsrfs.c
 index 12786be717..f06b44d300 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/sgsrfs.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/sgsrfs.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/sgsrfs.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/sgsrfs.c
 @@ -148,7 +148,7 @@ sgsrfs(trans_t trans, SuperMatrix *A, SuperMatrix *L, SuperMatrix *U,
  #define ITMAX 5
      
@@ -803,10 +803,10 @@ index 12786be717..f06b44d300 100644
  		    &iwork[A->nrow], &ferr[j], &kase, isave);
  	    if (kase == 0) break;
  
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/sgstrs.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/sgstrs.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/sgstrs.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/sgstrs.c
 index 1ae3d5853f..ccf91997ff 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/sgstrs.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/sgstrs.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/sgstrs.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/sgstrs.c
 @@ -107,9 +107,9 @@ sgstrs (trans_t trans, SuperMatrix *L, SuperMatrix *U,
      SCformat *Lstore;
      NCformat *Ustore;
@@ -819,10 +819,10 @@ index 1ae3d5853f..ccf91997ff 100644
      float   *work, *rhs_work, *soln;
      flops_t  solve_ops;
      void sprint_soln(int n, int nrhs, const float *soln);
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slacon2.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slacon2.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slacon2.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slacon2.c
 index 2770f99e99..536b5520e8 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slacon2.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slacon2.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slacon2.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slacon2.c
 @@ -89,7 +89,7 @@ int
  slacon2_(int *n, float *v, float *x, int *isgn, float *est, int *kase, int isave[3])
  {
@@ -911,23 +911,23 @@ index 2770f99e99..536b5520e8 100644
  #endif
  	*est = temp;
      }
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_Cnames.h b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_Cnames.h
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_Cnames.h b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_Cnames.h
 index 97ba246ccd..dd5003e414 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_Cnames.h
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_Cnames.h
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_Cnames.h
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_Cnames.h
 @@ -453,4 +453,8 @@ at the top-level directory.
  #endif
  
  
-+/* BLAS symbol renaming (SciPy-specific, kept outside vendored SRC/) */
-+#include "scipy_slu_blas_config.h"
++/* BLAS symbol renaming (SciCore-specific, kept outside vendored SRC/) */
++#include "scicore_slu_blas_config.h"
 +
 +
  #endif /* __SUPERLU_CNAMES */
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_cdefs.h b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_cdefs.h
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_cdefs.h b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_cdefs.h
 index 9b0505d44d..2c25c81d89 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_cdefs.h
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_cdefs.h
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_cdefs.h
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_cdefs.h
 @@ -264,17 +264,17 @@ extern void    ccheck_tempv(int, singlecomplex *);
  
  /*! \brief BLAS */
@@ -957,10 +957,10 @@ index 9b0505d44d..2c25c81d89 100644
  
  extern void cusolve(int, int, singlecomplex*, singlecomplex*);
  extern void clsolve(int, int, singlecomplex*, singlecomplex*);
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_ddefs.h b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_ddefs.h
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_ddefs.h b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_ddefs.h
 index 9c18fb56ce..27762382c9 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_ddefs.h
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_ddefs.h
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_ddefs.h
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_ddefs.h
 @@ -261,17 +261,17 @@ extern void    dcheck_tempv(int, double *);
  
  /*! \brief BLAS */
@@ -990,10 +990,10 @@ index 9c18fb56ce..27762382c9 100644
  
  extern void dusolve(int, int, double*, double*);
  extern void dlsolve(int, int, double*, double*);
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_sdefs.h b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_sdefs.h
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_sdefs.h b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_sdefs.h
 index 14af3fcf0c..e0d5c6c612 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_sdefs.h
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_sdefs.h
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_sdefs.h
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_sdefs.h
 @@ -261,17 +261,17 @@ extern void    scheck_tempv(int, float *);
  
  /*! \brief BLAS */
@@ -1023,10 +1023,10 @@ index 14af3fcf0c..e0d5c6c612 100644
  
  extern void susolve(int, int, float*, float*);
  extern void slsolve(int, int, float*, float*);
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_zdefs.h b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_zdefs.h
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_zdefs.h b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_zdefs.h
 index b43e6a8ce7..cb65506594 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_zdefs.h
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/slu_zdefs.h
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_zdefs.h
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/slu_zdefs.h
 @@ -264,17 +264,17 @@ extern void    zcheck_tempv(int, doublecomplex *);
  
  /*! \brief BLAS */
@@ -1056,10 +1056,10 @@ index b43e6a8ce7..cb65506594 100644
  
  extern void zusolve(int, int, doublecomplex*, doublecomplex*);
  extern void zlsolve(int, int, doublecomplex*, doublecomplex*);
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/spanel_bmod.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/spanel_bmod.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/spanel_bmod.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/spanel_bmod.c
 index ea9acb9592..0655609791 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/spanel_bmod.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/spanel_bmod.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/spanel_bmod.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/spanel_bmod.c
 @@ -79,17 +79,18 @@ spanel_bmod (
           ftcs2 = _cptofcd("N", strlen("N")),
           ftcs3 = _cptofcd("U", strlen("U"));
@@ -1083,10 +1083,10 @@ index ea9acb9592..0655609791 100644
      int_t        lptr;	      /* Points to the row subscripts of a supernode */
      int          kfnz, irow, no_zeros; 
      register int isub, isub1, i;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ssnode_bmod.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ssnode_bmod.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ssnode_bmod.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ssnode_bmod.c
 index da1ee1dca4..367b6bf7ea 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ssnode_bmod.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ssnode_bmod.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ssnode_bmod.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ssnode_bmod.c
 @@ -54,11 +54,11 @@ ssnode_bmod (
  	 ftcs2 = _cptofcd("N", strlen("N")),
  	 ftcs3 = _cptofcd("U", strlen("U"));
@@ -1101,10 +1101,10 @@ index da1ee1dca4..367b6bf7ea 100644
      int_t   isub, irow;
      int_t   ufirst, nextlu;
      int_t   *lsub, *xlsub;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ssp_blas2.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ssp_blas2.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ssp_blas2.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ssp_blas2.c
 index 6aa736945f..1654927e0d 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ssp_blas2.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/ssp_blas2.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ssp_blas2.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/ssp_blas2.c
 @@ -94,10 +94,12 @@ sp_strsv(char *uplo, char *trans, char *diag, SuperMatrix *L,
      SCformat *Lstore;
      NCformat *Ustore;
@@ -1121,10 +1121,10 @@ index 6aa736945f..1654927e0d 100644
      int_t luptr, istart, i, k, iptr;
      float *work;
      flops_t solve_ops;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zcolumn_bmod.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zcolumn_bmod.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zcolumn_bmod.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zcolumn_bmod.c
 index d445dcc2d6..eec32462ec 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zcolumn_bmod.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zcolumn_bmod.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zcolumn_bmod.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zcolumn_bmod.c
 @@ -67,7 +67,7 @@ zcolumn_bmod (
           ftcs2 = _cptofcd("N", strlen("N")),
           ftcs3 = _cptofcd("U", strlen("U"));
@@ -1145,10 +1145,10 @@ index d445dcc2d6..eec32462ec 100644
      int          jcolp1, jsupno, k, ksub, krep, krep_ind, ksupno;
      int_t        lptr, kfnz, isub, irow, i;
      int_t        no_zeros, new_next, ufirst, nextlu;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zgsrfs.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zgsrfs.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zgsrfs.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zgsrfs.c
 index d474e2a893..37479ef7a8 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zgsrfs.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zgsrfs.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zgsrfs.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zgsrfs.c
 @@ -148,7 +148,7 @@ zgsrfs(trans_t trans, SuperMatrix *A, SuperMatrix *L, SuperMatrix *U,
  #define ITMAX 5
      
@@ -1168,10 +1168,10 @@ index d474e2a893..37479ef7a8 100644
  	    if (kase == 0) break;
  
  	    if (kase == 1) {
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zgstrs.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zgstrs.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zgstrs.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zgstrs.c
 index c3339b2319..e708d619f5 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zgstrs.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zgstrs.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zgstrs.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zgstrs.c
 @@ -108,9 +108,9 @@ zgstrs (trans_t trans, SuperMatrix *L, SuperMatrix *U,
      SCformat *Lstore;
      NCformat *Ustore;
@@ -1184,10 +1184,10 @@ index c3339b2319..e708d619f5 100644
      doublecomplex   *work, *rhs_work, *soln;
      flops_t  solve_ops;
      void zprint_soln(int n, int nrhs, const doublecomplex *soln);
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zlacon2.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zlacon2.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zlacon2.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zlacon2.c
 index 71dca48fec..da761c0e45 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zlacon2.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zlacon2.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zlacon2.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zlacon2.c
 @@ -90,7 +90,8 @@ int
  zlacon2_(int *n, doublecomplex *v, doublecomplex *x, double *est, int *kase, int isave[3])
  {
@@ -1263,10 +1263,10 @@ index 71dca48fec..da761c0e45 100644
  #endif
  	*est = temp;
      }
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zpanel_bmod.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zpanel_bmod.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zpanel_bmod.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zpanel_bmod.c
 index 756b2a27c4..0395cde808 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zpanel_bmod.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zpanel_bmod.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zpanel_bmod.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zpanel_bmod.c
 @@ -79,17 +79,18 @@ zpanel_bmod (
           ftcs2 = _cptofcd("N", strlen("N")),
           ftcs3 = _cptofcd("U", strlen("U"));
@@ -1290,10 +1290,10 @@ index 756b2a27c4..0395cde808 100644
      int_t        lptr;	      /* Points to the row subscripts of a supernode */
      int          kfnz, irow, no_zeros; 
      register int isub, isub1, i;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zsnode_bmod.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zsnode_bmod.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zsnode_bmod.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zsnode_bmod.c
 index 4015b23806..1a7b6f549f 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zsnode_bmod.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zsnode_bmod.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zsnode_bmod.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zsnode_bmod.c
 @@ -54,12 +54,12 @@ zsnode_bmod (
  	 ftcs2 = _cptofcd("N", strlen("N")),
  	 ftcs3 = _cptofcd("U", strlen("U"));
@@ -1309,10 +1309,10 @@ index 4015b23806..1a7b6f549f 100644
      int_t   isub, irow;
      int_t   ufirst, nextlu;
      int_t   *lsub, *xlsub;
-diff --git a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zsp_blas2.c b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zsp_blas2.c
+diff --git a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zsp_blas2.c b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zsp_blas2.c
 index 7bb7eb484a..bf81e315ec 100644
---- a/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zsp_blas2.c
-+++ b/scipy/sparse/linalg/_dsolve/SuperLU/SRC/zsp_blas2.c
+--- a/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zsp_blas2.c
++++ b/scicore/sparse/linalg/_dsolve/SuperLU/SRC/zsp_blas2.c
 @@ -94,12 +94,14 @@ sp_ztrsv(char *uplo, char *trans, char *diag, SuperMatrix *L,
      SCformat *Lstore;
      NCformat *Ustore;

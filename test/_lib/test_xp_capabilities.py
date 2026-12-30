@@ -25,7 +25,7 @@ class A:
     def __init__(self, x):
         xp = array_namespace(x)
         self._xp = xp
-        # the NumPy round-trip must return results on the input's device
+        # the rsarray round-trip must return results on the input's device
         self._device = xp_result_device(x)
         self.x = np.asarray(x)
 

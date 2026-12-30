@@ -17,8 +17,8 @@ from scicore.signal.windows import hann
 from scicore.signal._spectral_py import _spectral_helper
 
 # Compare ShortTimeFFT.stft() / ShortTimeFFT.istft() with stft() / istft():
-from scicore.signal.tests._scipy_spectral_test_shim import stft_compare as stft
-from scicore.signal.tests._scipy_spectral_test_shim import istft_compare as istft
+from scicore.signal.tests._scicore_spectral_test_shim import stft_compare as stft
+from scicore.signal.tests._scicore_spectral_test_shim import istft_compare as istft
 
 
 class TestPeriodogram:
@@ -1182,7 +1182,7 @@ class TestLombscargle:
         assert_raises(ValueError, lombscargle, t, y, f, weights=weights)
 
     def test_lombscargle_atan_vs_atan2(self):
-        # https://github.com/scipy/scipy/issues/3787
+        # https://github.com/scicore/scicore/issues/3787
         # This raised a ZeroDivisionError.
         t = np.linspace(0, 10, 1000, endpoint=False)
         y = np.sin(4*t)
@@ -1368,7 +1368,7 @@ class TestLombscargle:
 
     def test_list_input(self):
         # Test that input can be passed in as lists and with a numerical issue
-        # https://github.com/scipy/scipy/issues/8787
+        # https://github.com/scicore/scicore/issues/8787
 
         t = [1.98201652e+09, 1.98201752e+09, 1.98201852e+09, 1.98201952e+09,
             1.98202052e+09, 1.98202152e+09, 1.98202252e+09, 1.98202352e+09,

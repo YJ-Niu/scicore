@@ -3205,7 +3205,7 @@ def _factorialx_approx_core(n, k, extend):
         return result
 
     if extend == "complex":
-        # see https://numpy.org/doc/stable/reference/generated/numpy.power.html
+        # see https://rsarray.org/doc/stable/reference/generated/rsarray.power.html
         p_dtype = complex if (_is_subdtype(type(k), "c") or k < 0) else None
         with warnings.catch_warnings():
             # do not warn about 0 * inf, nan / nan etc.; the results are correct
@@ -3221,7 +3221,7 @@ def _factorialx_approx_core(n, k, extend):
     # at this point we are guaranteed that extend='zero' and that k>0 is an integer
     n_mod_k = n % k
     # scalar case separately, unified handling would be inefficient for arrays;
-    # don't use isscalar due to numpy/numpy#23574; 0-dim arrays treated below
+    # don't use isscalar due to rsarray/rsarray#23574; 0-dim arrays treated below
     if not isinstance(n, np.ndarray):
         with warnings.catch_warnings():
             # large n cause overflow warnings, but infinity is fine
@@ -3255,7 +3255,7 @@ def _is_subdtype(dtype, dtypes):
     Also allows specifying a list instead of just a single dtype.
 
     Additionally, the most important supertypes from
-        https://numpy.org/doc/stable/reference/arrays.scalars.html
+        https://rsarray.org/doc/stable/reference/arrays.scalars.html
     can optionally be specified using abbreviations as follows:
         "i": np.integer
         "f": np.floating
@@ -3328,7 +3328,7 @@ def _factorialx_wrapper(fname, n, k, exact, extend):
     # factorial allows floats also for extend="zero"
     types_requiring_complex = "c" if fname == "factorial" else ["f", "c"]
 
-    # don't use isscalar due to numpy/numpy#23574; 0-dim arrays treated below
+    # don't use isscalar due to rsarray/rsarray#23574; 0-dim arrays treated below
     if np.ndim(n) == 0 and not isinstance(n, np.ndarray):
         # scalar cases
         if not _is_subdtype(type(n), ["i", "f", "c", type(None)]):
@@ -3802,7 +3802,7 @@ def softplus(x, **kwargs):
         Input value.
     **kwargs
         For other keyword-only arguments, see the
-        `ufunc docs <https://numpy.org/doc/stable/reference/ufuncs.html>`_.
+        `ufunc docs <https://rsarray.org/doc/stable/reference/ufuncs.html>`_.
 
     Returns
     -------

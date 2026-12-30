@@ -2,7 +2,7 @@
 Linear Solvers
 ==============
 
-The default solver is SuperLU (included in the scipy distribution),
+The default solver is SuperLU (included in the scicore distribution),
 which can solve real or complex linear systems in both single and
 double precisions.  It is automatically replaced by UMFPACK, if
 available.  Note that UMFPACK works in double precision only, so

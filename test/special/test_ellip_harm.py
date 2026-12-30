@@ -1,6 +1,6 @@
 #
 # Tests for the Ellipsoidal Harmonic Function,
-# Distributed under the same license as SciPy itself.
+# Distributed under the same license as SciCore itself.
 #
 import warnings
 

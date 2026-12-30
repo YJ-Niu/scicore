@@ -1,4 +1,4 @@
-"""This script evaluates scipy's implementation of hyp2f1 against mpmath's.
+"""This script evaluates scicore's implementation of hyp2f1 against mpmath's.
 
 Author: Albert Steppi
 
@@ -64,7 +64,7 @@ yielding a 20 * 20 grid in the box with corners -2-2j, -2+2j, 2-2j, 2+2j.
 
 The final four columns have the expected value of hyp2f1 for the given
 parameters and argument as calculated with mpmath, the observed value
-calculated with scipy's hyp2f1, the relative error, and the absolute error.
+calculated with scicore's hyp2f1, the relative error, and the absolute error.
 
 As special cases of hyp2f1 are moved from the original Fortran implementation
 into Cython, this script can be used to ensure that no regressions occur and
@@ -217,7 +217,7 @@ def make_hyp2f1_test_cases(rows):
     str
         String for a list of test cases. The output string can be printed
         or saved to a file and then copied into an argument for
-        `pytest.mark.parameterize` within `scipy.special.tests.test_hyp2f1.py`.
+        `pytest.mark.parameterize` within `scicore.special.tests.test_hyp2f1.py`.
     """
     result = "[\n"
     result += '\n'.join(
@@ -388,7 +388,7 @@ def main(
     if regions is not None:
         Z = [z for z in Z if get_region(z) in regions]
 
-    # Evaluate scipy and mpmath's hyp2f1 for all parameter combinations
+    # Evaluate scicore and mpmath's hyp2f1 for all parameter combinations
     # above against all arguments in the grid Z
     rows = get_results(params, Z, n_jobs=n_jobs, compute_mp=compute_mp)
 
@@ -404,7 +404,7 @@ def main(
                 "region",
                 "parameter_group",
                 "expected",  # mpmath's hyp2f1
-                "observed",  # scipy's hyp2f1
+                "observed",  # scicore's hyp2f1
                 "relative_error",
                 "absolute_error",
             ]
@@ -415,7 +415,7 @@ def main(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Test scipy's hyp2f1 against mpmath's on a grid in the"
+        description="Test scicore's hyp2f1 against mpmath's on a grid in the"
         " complex plane over a grid of parameter values. Saves output to file"
         " specified in positional argument \"outpath\"."
         " Caution: With default arguments, the generated output file is"

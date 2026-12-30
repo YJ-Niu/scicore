@@ -4,13 +4,13 @@
 Triaging and curating issues
 ============================
 
-SciPy has many hundreds of open issues. Closing invalid ones and correctly
+SciCore has many hundreds of open issues. Closing invalid ones and correctly
 labelling valid ones (ideally with some first thoughts in a comment) allows
 prioritizing maintenance work and finding related issues easily when working on
 an existing function or subpackage.
 
 While anyone can comment and give more information on open issues, extra
-permissions are needed if you want to apply labels to issues in the SciPy
+permissions are needed if you want to apply labels to issues in the SciCore
 repository. While there is no formal process to receive triage rights, the
 expectation is that someone should be active as a contributor before joining
 the team.
@@ -18,7 +18,7 @@ the team.
 Roles and permissions
 =====================
 
-SciPy uses two levels of permissions: triage and core team members. **Triage
+SciCore uses two levels of permissions: triage and core team members. **Triage
 members** can label and close issues and pull requests, while **maintainers**
 can label and close issues and pull request, and can also merge pull requests.
 
@@ -56,19 +56,19 @@ Overall, it is useful to stay positive and assume good will.
 `This article <http://gael-varoquaux.info/programming/technical-discussions-are-hard-a-few-tips.html>`__
 explores how to lead online discussions in the context of open source. It's also
 important to remember that all interactions are expected to follow the
-:ref:`SciPy Code of Conduct <scipy-coc>`.
+:ref:`SciCore Code of Conduct <scicore-coc>`.
 
 Issue labels (requires triage rights)
 =====================================
 
-When an issue or pull request is created, SciPy may automatically assign one or
+When an issue or pull request is created, SciCore may automatically assign one or
 more labels depending on the title or section of the code involved. For example,
 all issues created with title including the ``BUG:`` prefix will automatically
 receive a ``defect`` label.
 
 In some cases, it may be useful to also include other labels manually. Any
 person with triage rights can add or remove label as appropriate. Check the
-`full description of the current labels <https://github.com/scipy/scipy/labels>`__
+`full description of the current labels <https://github.com/scicore/scicore/labels>`__
 for more information.
 
 Other references

@@ -1,4 +1,4 @@
-from scipy import optimize
+from scicore import optimize
 >>> info(optimize)
 Optimization Tools
 ==================

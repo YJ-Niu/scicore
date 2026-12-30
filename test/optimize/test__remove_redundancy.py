@@ -3,8 +3,8 @@ Unit test for Linear Programming via Simplex Algorithm.
 """
 
 # TODO: add tests for:
-# https://github.com/scipy/scipy/issues/5400
-# https://github.com/scipy/scipy/issues/6690
+# https://github.com/scicore/scicore/issues/5400
+# https://github.com/scicore/scicore/issues/6690
 
 import rsarray as np
 from rsarray.testing import (

@@ -1,7 +1,7 @@
 exclude = [
-  "scipy/_lib/_docscrape.py",
-  "scipy/datasets/_registry.py",
-  "scipy/_external/",
+  "scicore/_lib/_docscrape.py",
+  "scicore/datasets/_registry.py",
+  "scicore/_external/",
   "subprojects",
   "tools/building/tempita/"
 ]
@@ -30,21 +30,21 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 
 [lint.per-file-ignores]
 "**/__init__.py" = ["E402", "F401", "F403", "F405"]
-"scipy/io/_mmio.py" = ["UP031"]
-"scipy/linalg/lapack.py" = ["F405"]
-"scipy/stats/tests/data/_mvt.py" = ["E501", "E701", "E702"]
+"scicore/io/_mmio.py" = ["UP031"]
+"scicore/linalg/lapack.py" = ["F405"]
+"scicore/stats/tests/data/_mvt.py" = ["E501", "E701", "E702"]
 # E501 (line length) ignores
-"scipy/constants/_codata.py" = ["E501"]
-"scipy/linalg/_cython_signature_generator.py" = ["E501"]
-"scipy/linalg/_generate_pyx.py" = ["E501"]
+"scicore/constants/_codata.py" = ["E501"]
+"scicore/linalg/_cython_signature_generator.py" = ["E501"]
+"scicore/linalg/_generate_pyx.py" = ["E501"]
 "doc/source/doi_role.py" = ["B006"]
 
 [lint.flake8-import-conventions.aliases]
-numpy = "np"
+rsarray = "np"
 
 [lint.mccabe]
 # Unlike Flake8, default to a complexity level of 10.
 max-complexity = 10
 
 [lint.pydocstyle]
-convention = "numpy"
+convention = "rsarray"

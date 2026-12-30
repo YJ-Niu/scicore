@@ -1,9 +1,9 @@
 """
 ======================================================
-Random Number Generators (:mod:`scipy.stats.sampling`)
+Random Number Generators (:mod:`scicore.stats.sampling`)
 ======================================================
 
-.. currentmodule:: scipy.stats.sampling
+.. currentmodule:: scicore.stats.sampling
 
 This module contains a collection of random number generators to sample
 from univariate continuous and discrete distributions. It uses the
@@ -35,7 +35,7 @@ For discrete distributions
    DiscreteAliasUrn
    DiscreteGuideTable
 
-Warnings / Errors used in :mod:`scipy.stats.sampling`
+Warnings / Errors used in :mod:`scicore.stats.sampling`
 -----------------------------------------------------
 
 .. autosummary::
@@ -48,7 +48,7 @@ Generators for pre-defined distributions
 ========================================
 
 To easily apply the above methods for some of the continuous distributions
-in :mod:`scipy.stats`, the following functionality can be used:
+in :mod:`scicore.stats`, the following functionality can be used:
 
 .. autosummary::
    :toctree: generated/

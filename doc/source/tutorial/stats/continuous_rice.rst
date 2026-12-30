@@ -18,4 +18,4 @@ where :math:`I_{0}(y)` is the modified Bessel function of the first kind of orde
 
      \mu_{n}^{\prime}=\sqrt{2^{n}}\Gamma\left(1+\frac{n}{2}\right)\,_{1}F_{1}\left(-\frac{n}{2};1;-\frac{b^{2}}{2}\right)
 
-Implementation: `scipy.stats.rice`
+Implementation: `scicore.stats.rice`

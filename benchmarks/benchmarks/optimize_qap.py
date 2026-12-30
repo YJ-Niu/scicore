@@ -3,7 +3,7 @@ from .common import Benchmark, safe_import
 import os
 
 with safe_import():
-    from scipy.optimize import quadratic_assignment
+    from scicore.optimize import quadratic_assignment
 
 
 # XXX this should probably have an is_xslow with selected tests.

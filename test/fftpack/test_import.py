@@ -1,8 +1,8 @@
 """Test possibility of patching fftpack with pyfftw.
 
-No module source outside of scipy.fftpack should contain an import of
+No module source outside of scicore.fftpack should contain an import of
 the form `from scicore.fftpack import ...`, so that a simple replacement
-of scipy.fftpack by the corresponding fftw interface completely swaps
+of scicore.fftpack by the corresponding fftw interface completely swaps
 the two FFT implementations.
 
 Because this simply inspects source files, we only need to run the test
@@ -20,7 +20,7 @@ import scicore
 class TestFFTPackImport:
     @pytest.mark.slow
     def test_fftpack_import(self):
-        base = Path(scipy.__file__).parent
+        base = Path(scicore.__file__).parent
         regexp = r"\s*from.+\.fftpack import .*\n"
         for path in base.rglob("*.py"):
             if base / "fftpack" in path.parents:

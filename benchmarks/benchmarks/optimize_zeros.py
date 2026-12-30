@@ -5,8 +5,8 @@ from .common import Benchmark, safe_import
 
 # Import testing parameters
 with safe_import():
-    from scipy.optimize._tstutils import methods, mstrings, functions, fstrings
-from scipy.optimize import newton  # newton predates benchmarks
+    from scicore.optimize._tstutils import methods, mstrings, functions, fstrings
+from scicore.optimize import newton  # newton predates benchmarks
 
 
 class Zeros(Benchmark):

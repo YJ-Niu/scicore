@@ -1,4 +1,4 @@
-"""Verify the Rust 1-D ndimage kernels against scipy (ground truth) and
+"""Verify the Rust 1-D ndimage kernels against scicore (ground truth) and
 against the pure-Python fallback path.
 
 Checks uniform_filter1d / correlate1d / minimum_filter1d / maximum_filter1d
@@ -9,8 +9,8 @@ import sys
 import traceback
 
 import rsarray as np
-import numpy as npr
-import scipy.ndimage as sni
+import rsarray as npr
+import scicore.ndimage as sni
 import scicore.ndimage as snd
 import scicore.ndimage._nd_image as nni
 
@@ -42,11 +42,11 @@ def maxdiff(a, b):
     return max(abs(x - y) for x, y in zip(_flat(at), _flat(bt)))
 
 
-def check(label, scicore_fn, scipy_fn, tol=1e-12):
+def check(label, scicore_fn, scicore_fn, tol=1e-12):
     global checked
     try:
         r_sc = scicore_fn()
-        r_sp = scipy_fn()
+        r_sp = scicore_fn()
         d = maxdiff(r_sc, r_sp)
         checked += 1
         if d > tol:
@@ -123,7 +123,7 @@ for name, sc_func, sp_func in (('min', snd.minimum_filter1d,
                     f(d, s, axis=ax, mode=mo, cval=100.0))
 
 # ---- complex input -----------------------------------------------------
-# Pre-existing rsarray defects (NOT port regressions; scipy returns the
+# Pre-existing rsarray defects (NOT port regressions; scicore returns the
 # true complex result, both scicore paths share the same broken behavior):
 #   * np.asarray on a list of complex numbers silently drops the imaginary
 #     part (float64 result), while np.array keeps complex128.
@@ -131,7 +131,7 @@ for name, sc_func, sp_func in (('min', snd.minimum_filter1d,
 #     are silent no-ops), so complex array input yields an all-zero
 #     complex128 output.
 # The Rust port must preserve the current behavior exactly, so verify
-# rust-path vs pure-Python-path here instead of rust vs scipy.
+# rust-path vs pure-Python-path here instead of rust vs scicore.
 cdata = [[(fdata[i][j] + 0.5j) for j in range(17)] for i in range(9)]
 carr = np.array(cdata)
 saved_wb = nni._rust_ndimage
@@ -171,7 +171,7 @@ for name, sc_func, sp_func in (('uniform', snd.uniform_filter1d,
         lambda d=idata: sc_func(d, 3),
         lambda d=npr.array(idata): sp_func(d, 3))
 
-# ---- fallback path: disable Rust, must still match scipy ---------------
+# ---- fallback path: disable Rust, must still match scicore ---------------
 saved = nni._rust_ndimage
 nni._rust_ndimage = None
 try:

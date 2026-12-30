@@ -9,7 +9,7 @@ from rsarray.testing import (assert_equal, assert_array_almost_equal,
                            assert_array_almost_equal_nulp)
 import pytest
 from scicore._lib._array_api import (
-    is_numpy,
+    is_rsarray,
     make_xp_test_case,
     np_compat,
     xp_assert_close,
@@ -266,7 +266,7 @@ class TestLineSearch:
                     f, fprime, x, p, g0, f0, old_f, amax=smax)
             assert_equal(self.fcount.c, fc+gc)
             params = dict(check_dtype=False)
-            params["nulp"] = 50 if is_numpy(xp) else 100
+            params["nulp"] = 50 if is_rsarray(xp) else 100
             xp_assert_close_nulp(ofv, f(x), **params)
             xp_assert_close_nulp(fv, f(x + s*p), **params)
             if gv is not None:

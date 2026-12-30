@@ -36,7 +36,7 @@ def odeint(func, y0, t, args=(), Dfun=None, col_deriv=0, full_output=0,
     """
     Integrate a system of ordinary differential equations.
 
-    .. note:: For new code, use `scipy.integrate.solve_ivp` to solve a
+    .. note:: For new code, use `scicore.integrate.solve_ivp` to solve a
               differential equation.
 
     Solve a system of ordinary differential equations using lsoda from the
@@ -51,8 +51,8 @@ def odeint(func, y0, t, args=(), Dfun=None, col_deriv=0, full_output=0,
 
     .. note:: By default, the required order of the first two arguments of
               `func` are in the opposite order of the arguments in the system
-              definition function used by the `scipy.integrate.ode` class and
-              the function `scipy.integrate.solve_ivp`. To use a function with
+              definition function used by the `scicore.integrate.ode` class and
+              the function `scicore.integrate.solve_ivp`. To use a function with
               the signature ``func(t, y, ...)``, the argument `tfirst` must be
               set to ``True``.
 

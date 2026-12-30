@@ -9,7 +9,7 @@ from rsarray import inf
 import pytest
 from rsarray.testing import assert_allclose, assert_equal
 from hypothesis import strategies, given
-import hypothesis.extra.numpy as npst
+import hypothesis.extra.rsarray as npst
 
 from scicore import special
 from scicore import stats
@@ -544,7 +544,7 @@ def check_sample_shape_NaNs(dist, fname, sample_shape, result_shape, rng):
         np.testing.assert_equal(res.dtype, dist._dtype)
 
         if full_shape == ():
-            # NumPy random makes a distinction between a 0d array and a scalar.
+            # rsarray random makes a distinction between a 0d array and a scalar.
             # In stats, we consistently turn 0d arrays into scalars, so
             # maintain that behavior here. (With Array API arrays, this will
             # change.)
@@ -1348,7 +1348,7 @@ class TestMakeDistribution:
                 'johnsonsb', 'kappa4', 'ksone', 'kstwo', 'kstwobign', 'norminvgauss',
                 'powerlognorm', 'powernorm', 'recipinvgauss', 'studentized_range',
                 'vonmises_line'}  # continuous
-        if not int(os.environ.get('SCIPY_XSLOW', '0')) and distname in slow:
+        if not int(os.environ.get('SCICORE_XSLOW', '0')) and distname in slow:
             pytest.skip('Skipping as XSLOW')
 
         if distname in {              # skip these distributions
@@ -1532,7 +1532,7 @@ class TestMakeDistribution:
         assert not X.lmoment(method='formula') == X.lmoment(method='quadrature_icdf')
 
     # pdf and cdf formulas below can warn on boundary of support in some cases.
-    # See https://github.com/scipy/scipy/pull/22560#discussion_r1962763840.
+    # See https://github.com/scicore/scicore/pull/22560#discussion_r1962763840.
     @pytest.mark.slow
     @pytest.mark.filterwarnings("ignore::RuntimeWarning")
     @pytest.mark.parametrize("c", [-1, 0, 1, np.asarray([-2.1, -1., 0., 1., 2.1])])

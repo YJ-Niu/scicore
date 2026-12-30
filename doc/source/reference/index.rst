@@ -1,4 +1,4 @@
-.. _scipy-api:
+.. _scicore-api:
 
 *************
 API Reference
@@ -11,31 +11,31 @@ API Reference
    :caption: API Reference
    :hidden:
 
-   scipy.cluster <cluster>
-   scipy.constants <constants>
-   scipy.datasets <datasets>
-   scipy.differentiate <differentiate>
-   scipy.fft <fft>
-   scipy.fftpack <fftpack>
-   scipy.integrate <integrate>
-   scipy.interpolate <interpolate>
-   scipy.io <io>
-   scipy.linalg <linalg>
-   scipy.ndimage <ndimage>
-   scipy.optimize <optimize>
-   scipy.signal <signal>
-   scipy.sparse <sparse>
-   scipy.spatial <spatial>
-   scipy.special <special>
-   scipy.stats <stats>
+   scicore.cluster <cluster>
+   scicore.constants <constants>
+   scicore.datasets <datasets>
+   scicore.differentiate <differentiate>
+   scicore.fft <fft>
+   scicore.fftpack <fftpack>
+   scicore.integrate <integrate>
+   scicore.interpolate <interpolate>
+   scicore.io <io>
+   scicore.linalg <linalg>
+   scicore.ndimage <ndimage>
+   scicore.optimize <optimize>
+   scicore.signal <signal>
+   scicore.sparse <sparse>
+   scicore.spatial <spatial>
+   scicore.special <special>
+   scicore.stats <stats>
 
-SciPy's functionality is organized into :ref:`submodules <submodule_list>`, whereas
-the :ref:`main namespace <main_namespace>` (``scipy``) only has a few utility functions.
-In SciPy, most functions and classes are self-contained and are straightforward to use,
+SciCore's functionality is organized into :ref:`submodules <submodule_list>`, whereas
+the :ref:`main namespace <main_namespace>` (``scicore``) only has a few utility functions.
+In SciCore, most functions and classes are self-contained and are straightforward to use,
 e.g.:
 
->>> from scipy.constants import speed_of_light
->>> from scipy.signal.windows import hann
+>>> from scicore.constants import speed_of_light
+>>> from scicore.signal.windows import hann
 ...
 >>> print(f"{speed_of_light} m/s is quite fast.")
 299792458.0 m/s is quite fast.
@@ -44,8 +44,8 @@ array([0.  , 0.25, 0.75, 1.  , 0.75, 0.25, 0.  ])
 
 The remainder of this page contains the list of :ref:`submodules <submodule_list>`,
 followed by the content of the :ref:`main namespace <main_namespace>`. The :ref:`design
-conventions for SciPy submodules <design_conventions_modules>` are part of the
-:ref:`scipy-development`.
+conventions for SciCore submodules <design_conventions_modules>` are part of the
+:ref:`scicore-development`.
 
 
 .. _submodule_list:
@@ -55,90 +55,90 @@ Submodules
 The public submodules have the following structure:
 
 +---+---+-------------------------------------------------------------------+
-| :ref:`scipy <main_namespace>` Main namespace                              |
+| :ref:`scicore <main_namespace>` Main namespace                              |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.cluster` Clustering algorithms                                 |
+|   | `scicore.cluster` Clustering algorithms                                 |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.cluster.hierarchy` Hierarchical clustering                 |
+|   |   | `scicore.cluster.hierarchy` Hierarchical clustering                 |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.cluster.vq` K-means clustering and vector quantization     |
+|   |   | `scicore.cluster.vq` K-means clustering and vector quantization     |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.constants` Physical and mathematical constants                 |
+|   | `scicore.constants` Physical and mathematical constants                 |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.datasets` Datasets                                             |
+|   | `scicore.datasets` Datasets                                             |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.differentiate` Finite Difference Differentiation               |
+|   | `scicore.differentiate` Finite Difference Differentiation               |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.fft` Discrete Fourier transforms                               |
+|   | `scicore.fft` Discrete Fourier transforms                               |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.fftpack` Legacy discrete Fourier transforms                    |
+|   | `scicore.fftpack` Legacy discrete Fourier transforms                    |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.integrate` Integration and ODEs                                |
+|   | `scicore.integrate` Integration and ODEs                                |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.interpolate` Interpolation                                     |
+|   | `scicore.interpolate` Interpolation                                     |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.io` Input and output                                           |
+|   | `scicore.io` Input and output                                           |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.io.arff` ARFF files                                        |
+|   |   | `scicore.io.arff` ARFF files                                        |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.io.matlab` MATLAB® files                                   |
+|   |   | `scicore.io.matlab` MATLAB® files                                   |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.io.wavfile` WAV sound files                                |
+|   |   | `scicore.io.wavfile` WAV sound files                                |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.linalg` Linear algebra                                         |
+|   | `scicore.linalg` Linear algebra                                         |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.linalg.blas` Low-level BLAS functions                      |
+|   |   | `scicore.linalg.blas` Low-level BLAS functions                      |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.linalg.cython_blas` BLAS Functions for Cython              |
+|   |   | `scicore.linalg.cython_blas` BLAS Functions for Cython              |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.linalg.interpolative` Interpolative matrix decomposition   |
+|   |   | `scicore.linalg.interpolative` Interpolative matrix decomposition   |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.linalg.lapack` Low-level LAPACK functions                  |
+|   |   | `scicore.linalg.lapack` Low-level LAPACK functions                  |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.linalg.cython_lapack` LAPACK functions for Cython          |
+|   |   | `scicore.linalg.cython_lapack` LAPACK functions for Cython          |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.ndimage` Multidimensional image processing                     |
+|   | `scicore.ndimage` Multidimensional image processing                     |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.optimize` Optimization and root finding                        |
+|   | `scicore.optimize` Optimization and root finding                        |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.optimize.cython_optimize` Cython optimize root finding API |
+|   |   | `scicore.optimize.cython_optimize` Cython optimize root finding API |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.optimize.elementwise` Elementwise Scalar Optimization      |
+|   |   | `scicore.optimize.elementwise` Elementwise Scalar Optimization      |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.signal` Signal processing                                      |
+|   | `scicore.signal` Signal processing                                      |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.signal.windows` Window functions                           |
+|   |   | `scicore.signal.windows` Window functions                           |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.sparse` Sparse linear algebra                                  |
+|   | `scicore.sparse` Sparse linear algebra                                  |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.sparse.csgraph` Compressed sparse graph routines           |
+|   |   | `scicore.sparse.csgraph` Compressed sparse graph routines           |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.sparse.linalg` Sparse linear algebra                       |
+|   |   | `scicore.sparse.linalg` Sparse linear algebra                       |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.spatial` Spatial algorithms and data structures                |
+|   | `scicore.spatial` Spatial algorithms and data structures                |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.spatial.distance` Distance computations                    |
+|   |   | `scicore.spatial.distance` Distance computations                    |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.spatial.transform` Spatial Transformations                 |
+|   |   | `scicore.spatial.transform` Spatial Transformations                 |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.special` Special functions                                     |
+|   | `scicore.special` Special functions                                     |
 +---+---+-------------------------------------------------------------------+
-|   | `scipy.stats` Statistical functions                                   |
+|   | `scicore.stats` Statistical functions                                   |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.stats.contingency` Contingency table functions             |
+|   |   | `scicore.stats.contingency` Contingency table functions             |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.stats.mstats` Statistical functions for masked arrays      |
+|   |   | `scicore.stats.mstats` Statistical functions for masked arrays      |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.stats.qmc` Quasi-Monte Carlo submodule                     |
+|   |   | `scicore.stats.qmc` Quasi-Monte Carlo submodule                     |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scipy.stats.sampling` Random Number Generators                   |
+|   |   | `scicore.stats.sampling` Random Number Generators                   |
 +---+---+-------------------------------------------------------------------+
 
 
 .. _main_namespace:
 
-Main namespace (``scipy``)
+Main namespace (``scicore``)
 =============================
 
-.. automodule:: scipy
+.. automodule:: scicore
     :exclude-members: LowLevelCallable, show_config

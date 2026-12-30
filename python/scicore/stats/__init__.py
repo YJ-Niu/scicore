@@ -2,10 +2,10 @@
 .. _statsrefmanual:
 
 ==========================================
-Statistical functions (:mod:`scipy.stats`)
+Statistical functions (:mod:`scicore.stats`)
 ==========================================
 
-.. currentmodule:: scipy.stats
+.. currentmodule:: scicore.stats
 
 This module contains a large number of probability distributions,
 summary and frequency statistics, correlation functions and statistical
@@ -13,12 +13,12 @@ tests, masked statistics, kernel density estimation, quasi-Monte Carlo
 functionality, and more.
 
 Statistics is a very large area, and there are topics that are out of scope
-for SciPy and are covered by other packages. Some of the most important ones
+for SciCore and are covered by other packages. Some of the most important ones
 are:
 
 - `statsmodels <https://www.statsmodels.org/stable/index.html>`__:
   regression, linear models, time series analysis, extensions to topics
-  also covered by ``scipy.stats``.
+  also covered by ``scicore.stats``.
 - `Pandas <https://pandas.pydata.org/>`__: tabular data, time series
   functionality, interfaces to other statistical languages.
 - `PyMC <https://docs.pymc.io/>`__: Bayesian statistical
@@ -195,7 +195,7 @@ Multivariate distributions
    vonmises_fisher        -- Von Mises-Fisher distribution
    matrix_t               -- Matrix variate t distribution
 
-`scipy.stats.multivariate_normal` methods accept instances
+`scicore.stats.multivariate_normal` methods accept instances
 of the following class to represent the covariance.
 
 .. autosummary::
@@ -296,7 +296,7 @@ Frequency statistics
 
 Hypothesis Tests and related functions
 ======================================
-SciPy has many functions for performing hypothesis tests that return a
+SciCore has many functions for performing hypothesis tests that return a
 test statistic and a p-value, and several of them return confidence intervals
 and/or other related information.
 
@@ -369,7 +369,7 @@ coordinates of multivariate observations.
    spearmanr
 
 These association tests and are to work with samples in the form of contingency
-tables. Supporting functions are available in `scipy.stats.contingency`.
+tables. Supporting functions are available in `scicore.stats.contingency`.
 
 .. autosummary::
    :toctree: generated/
@@ -568,7 +568,7 @@ Univariate and multivariate kernel density estimation
 
    gaussian_kde
 
-Warnings / Errors used in :mod:`scipy.stats`
+Warnings / Errors used in :mod:`scicore.stats`
 --------------------------------------------
 
 .. autosummary::
@@ -579,7 +579,7 @@ Warnings / Errors used in :mod:`scipy.stats`
    NearConstantInputWarning
    FitError
 
-Result classes used in :mod:`scipy.stats`
+Result classes used in :mod:`scicore.stats`
 -----------------------------------------
 
 .. warning::

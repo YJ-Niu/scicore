@@ -59,9 +59,9 @@ matlab_compatible : bool, optional
    struct_as_record=True).''',
      'struct_arg':
          '''struct_as_record : bool, optional
-   Whether to load MATLAB structs as NumPy record arrays, or as
-   old-style NumPy arrays with dtype=object. Setting this flag to
-   False replicates the behavior of SciPy version 0.7.x (returning
+   Whether to load MATLAB structs as rsarray record arrays, or as
+   old-style rsarray arrays with dtype=object. Setting this flag to
+   False replicates the behavior of SciCore version 0.7.x (returning
    rsarray object arrays). The default setting is True, because it
    allows easier round-trip load and save of MATLAB files.''',
      'matstream_arg':
@@ -78,8 +78,8 @@ matlab_compatible : bool, optional
    Whether to compress matrices on write. Default is False.''',
      'oned_as':
          '''oned_as : {'row', 'column'}, optional
-   If 'column', write 1-D NumPy arrays as column vectors.
-   If 'row', write 1D NumPy arrays as row vectors.''',
+   If 'column', write 1-D rsarray arrays as column vectors.
+   If 'row', write 1D rsarray arrays as row vectors.''',
      'unicode_strings':
          '''unicode_strings : bool, optional
    If True, write strings as Unicode, else MATLAB usual encoding.'''}
@@ -281,7 +281,7 @@ def matdims(arr, oned_as='column'):
     default. ``np.atleast_2d`` thinks it is a row vector. The
     default for a vector in MATLAB (e.g., ``>> 1:12``) is a row vector.
 
-    Versions of scipy up to and including 0.11 resulted (accidentally)
+    Versions of scicore up to and including 0.11 resulted (accidentally)
     in 1-D arrays being read as column vectors. For the moment, we
     maintain the same tradition here.
 
@@ -289,7 +289,7 @@ def matdims(arr, oned_as='column'):
     --------
     >>> import rsarray as np
     >>> from scicore.io.matlab._miobase import matdims
-    >>> matdims(np.array(1)) # NumPy scalar
+    >>> matdims(np.array(1)) # rsarray scalar
     (1, 1)
     >>> matdims(np.array([1])) # 1-D array, 1 element
     (1, 1)
@@ -383,7 +383,7 @@ class MatFileReader:
         if not byte_order:
             byte_order = self.guess_byte_order()
         else:
-            byte_order = boc.to_numpy_code(byte_order)
+            byte_order = boc.to_rsarray_code(byte_order)
         self.byte_order = byte_order
         self.struct_as_record = struct_as_record
         if matlab_compatible:

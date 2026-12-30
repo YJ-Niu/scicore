@@ -3,7 +3,7 @@
 #Copyright (c) 2002 Travis Oliphant all rights reserved
 #Oliphant.Travis@altavista.net
 #Permission to use, modify, and distribute this software is given under the
-#terms of the SciPy (BSD style) license.  See LICENSE.txt that came with
+#terms of the SciCore (BSD style) license.  See LICENSE.txt that came with
 #this distribution for specifics.
 
 I hope that this packages grows into a set of widely useful 1-D, 2-D,
@@ -52,9 +52,9 @@ medfilt     (implements an N-D median filter)
 
 
 All of these methods operate on arbitrary Python sequence objects (even
-NumPy arrays of objects).
+rsarray arrays of objects).
 
-Due to popular request I have also included the numpyio module as part of
+Due to popular request I have also included the rsarrayio module as part of
 this package.  It compiles along with the sigtools code.
 
 ----------------------------------------

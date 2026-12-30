@@ -15,7 +15,7 @@ from ilp64_test_package._consumer import (
 
 
 class TestBlasIntSize:
-    def test_blas_int_matches_scipy(self):
+    def test_blas_int_matches_scicore(self):
         expected = cython_blas._blas_int_size()
         assert consumer_blas_int_size() == expected
 

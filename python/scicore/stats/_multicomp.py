@@ -25,7 +25,7 @@ __all__ = [
 
 @dataclass
 class DunnettResult:
-    """Result object returned by `scipy.stats.dunnett`.
+    """Result object returned by `scicore.stats.dunnett`.
 
     Attributes
     ----------
@@ -54,7 +54,7 @@ class DunnettResult:
 
     @classmethod
     def __class_getitem__(cls, arg, /):
-        # generic type compatibility with scipy-stubs
+        # generic type compatibility with scicore-stubs
         from types import GenericAlias
         return GenericAlias(cls, arg)
 
@@ -237,7 +237,7 @@ def dunnett(
 
     Returns
     -------
-    res : `~scipy.stats._result_classes.DunnettResult`
+    res : `~scicore.stats._result_classes.DunnettResult`
         An object containing attributes:
 
         statistic : float ndarray

@@ -1,9 +1,9 @@
 import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
-import numpy as np
+import rsarray as np
 
-from scipy import signal
-from scipy.fft import rfft, rfftfreq
+from scicore import signal
+from scicore.fft import rfft, rfftfreq
 
 # Create input signal:
 n = 50

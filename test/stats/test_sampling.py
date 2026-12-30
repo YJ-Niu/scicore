@@ -164,7 +164,7 @@ def test_bad_domain(domain, err, msg, method, kwargs):
 def test_random_state(method, kwargs):
     Method = getattr(stats.sampling, method)
 
-    # simple seed that works for any version of NumPy
+    # simple seed that works for any version of rsarray
     seed = 123
     rng1 = Method(**kwargs, random_state=seed)
     rng2 = Method(**kwargs, random_state=seed)
@@ -179,7 +179,7 @@ def test_random_state(method, kwargs):
     rvs2 = rng2.rvs(100)
     assert_equal(rvs1, rvs2)
 
-    # Generator seed for new NumPy
+    # Generator seed for new rsarray
     # when a RandomState is given, it should take the bitgen_t
     # member of the class and create a Generator instance.
     seed1 = np.random.RandomState(np.random.MT19937(123))
@@ -274,8 +274,8 @@ def test_rvs_size(size):
         assert rng.rvs(size).shape == size
 
 
-def test_with_scipy_distribution():
-    # test if the setup works with SciPy's rv_frozen distributions
+def test_with_scicore_distribution():
+    # test if the setup works with SciCore's rv_frozen distributions
     dist = stats.norm()
     urng = np.random.default_rng(0)
     rng = NumericalInverseHermite(dist, random_state=urng)
@@ -369,7 +369,7 @@ class TestQRVS:
             gen = Method(StandardNormal())
             gen.qrvs(qmc_engine=0)
 
-        # issues with QMCEngines and old NumPy
+        # issues with QMCEngines and old rsarray
         Method = getattr(stats.sampling, method)
         gen = Method(StandardNormal())
 
@@ -612,7 +612,7 @@ class TestTransformedDensityRejection:
         # accurate.
         rng = TransformedDensityRejection(StandardNormal(),
                                           max_squeeze_hat_ratio=0.9999)
-        # Older versions of NumPy throw RuntimeWarnings for comparisons
+        # Older versions of rsarray throw RuntimeWarnings for comparisons
         # with nan.
         with warnings.catch_warnings():
             msg = "invalid value encountered in "
@@ -831,7 +831,7 @@ class TestNumericalInversePolynomial:
 
     @pytest.mark.xslow
     @pytest.mark.parametrize("distname, params", distcont)
-    def test_basic_all_scipy_dists(self, distname, params):
+    def test_basic_all_scicore_dists(self, distname, params):
 
         very_slow_dists = ['anglit', 'gausshyper', 'kappa4',
                            'ksone', 'kstwo', 'levy_l',
@@ -905,7 +905,7 @@ class TestNumericalInversePolynomial:
     def test_ppf(self, u):
         dist = StandardNormal()
         rng = NumericalInversePolynomial(dist, u_resolution=1e-14)
-        # Older versions of NumPy throw RuntimeWarnings for comparisons
+        # Older versions of rsarray throw RuntimeWarnings for comparisons
         # with nan.
         with warnings.catch_warnings():
             msg = "invalid value encountered in "
@@ -926,7 +926,7 @@ class TestNumericalInversePolynomial:
     def test_cdf(self, x):
         dist = StandardNormal()
         rng = NumericalInversePolynomial(dist, u_resolution=1e-14)
-        # Older versions of NumPy throw RuntimeWarnings for comparisons
+        # Older versions of rsarray throw RuntimeWarnings for comparisons
         # with nan.
         with warnings.catch_warnings():
             msg = "invalid value encountered in "
@@ -1089,7 +1089,7 @@ class TestNumericalInverseHermite:
         with pytest.raises(err, match=msg):
             NumericalInverseHermite(StandardNormal(), domain=domain)
 
-    def basic_test_all_scipy_dists(self, distname, shapes):
+    def basic_test_all_scicore_dists(self, distname, shapes):
         slow_dists = {'ksone', 'kstwo', 'levy_stable', 'skewnorm'}
         fail_dists = {'beta', 'gausshyper', 'geninvgauss', 'ncf', 'nct',
                       'norminvgauss', 'genhyperbolic', 'studentized_range',
@@ -1099,7 +1099,7 @@ class TestNumericalInverseHermite:
             pytest.skip("Distribution is too slow")
         if distname in fail_dists:
             # specific reasons documented in gh-13319
-            # https://github.com/scipy/scipy/pull/13319#discussion_r626188955
+            # https://github.com/scicore/scicore/pull/13319#discussion_r626188955
             pytest.xfail("Fails - usually due to inaccurate CDF/PDF")
 
         rng = np.random.default_rng(0)
@@ -1117,16 +1117,16 @@ class TestNumericalInverseHermite:
     @pytest.mark.filterwarnings('ignore::RuntimeWarning')
     @pytest.mark.xslow
     @pytest.mark.parametrize(("distname", "shapes"), distcont)
-    def test_basic_all_scipy_dists(self, distname, shapes):
+    def test_basic_all_scicore_dists(self, distname, shapes):
         # if distname == "truncnorm":
         #     pytest.skip("Tested separately")
-        self.basic_test_all_scipy_dists(distname, shapes)
+        self.basic_test_all_scicore_dists(distname, shapes)
 
     @pytest.mark.fail_slow(5)
     @pytest.mark.filterwarnings('ignore::RuntimeWarning')
     @pytest.mark.parallel_threads_limit(4)  # Very slow
     def test_basic_truncnorm_gh17155(self):
-        self.basic_test_all_scipy_dists("truncnorm", (0.1, 2))
+        self.basic_test_all_scicore_dists("truncnorm", (0.1, 2))
 
     def test_input_validation(self):
         match = r"`order` must be either 1, 3, or 5."
@@ -1166,7 +1166,7 @@ class TestNumericalInverseHermite:
 
     def test_inaccurate_CDF(self):
         # CDF function with inaccurate tail cannot be inverted; see gh-13319
-        # https://github.com/scipy/scipy/pull/13319#discussion_r626188955
+        # https://github.com/scicore/scicore/pull/13319#discussion_r626188955
         shapes = (2.3098496451481823, 0.6268795430096368)
         match = ("98 : one or more intervals very short; possibly due to "
                  "numerical problems with a pole or very flat tail")
@@ -1206,7 +1206,7 @@ class TestNumericalInverseHermite:
     def test_ppf(self, u):
         dist = StandardNormal()
         rng = NumericalInverseHermite(dist, u_resolution=1e-12)
-        # Older versions of NumPy throw RuntimeWarnings for comparisons
+        # Older versions of rsarray throw RuntimeWarnings for comparisons
         # with nan.
         with warnings.catch_warnings():
             msg = "invalid value encountered in "
@@ -1309,7 +1309,7 @@ class TestDiscreteGuideTable:
         dist = stats.binom(n, p)
         rng = DiscreteGuideTable(dist, random_state=42)
 
-        # Older versions of NumPy throw RuntimeWarnings for comparisons
+        # Older versions of rsarray throw RuntimeWarnings for comparisons
         # with nan.
         with warnings.catch_warnings():
             msg = "invalid value encountered in "

@@ -76,7 +76,7 @@ from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
 @pytest.fixture(params=_METRICS_NAMES, scope="session")
 def metric(request):
     """
-    Fixture for all metrics in scipy.spatial.distance
+    Fixture for all metrics in scicore.spatial.distance
     """
     return request.param
 
@@ -629,7 +629,7 @@ class TestCdist:
             xp_assert_close(y1, y3, rtol=eps)
 
     def test_cdist_calling_conventions(self, metric):
-        # Ensures that specifying the metric with a str or scipy function
+        # Ensures that specifying the metric with a str or scicore function
         # gives the same behaviour (i.e. same result or same exception).
         # NOTE: The correctness should be checked within each metric tests.
         for eo_name in self.rnd_eo_names:
@@ -1399,7 +1399,7 @@ class TestPdist:
             xp_assert_close(y1, y3, rtol=eps)
 
     def test_pdist_calling_conventions(self, metric):
-        # Ensures that specifying the metric with a str or scipy function
+        # Ensures that specifying the metric with a str or scicore function
         # gives the same behaviour (i.e. same result or same exception).
         # NOTE: The correctness should be checked within each metric tests.
         # NOTE: Extra args should be checked with a dedicated test
@@ -2215,7 +2215,7 @@ def test_immutable_input(metric):
         pytest.skip("not applicable")
     x = np.arange(10, dtype=np.float64)
     x.setflags(write=False)
-    getattr(scipy.spatial.distance, metric)(x, x, w=x)
+    getattr(scicore.spatial.distance, metric)(x, x, w=x)
 
 
 def test_gh_23109():

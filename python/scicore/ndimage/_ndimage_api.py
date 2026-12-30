@@ -12,5 +12,5 @@ from ._interpolation import *   # noqa: F403
 from ._measurements import *   # noqa: F403
 from ._morphology import *   # noqa: F403
 
-# '@' due to pytest bug, scipy/scipy#22236
+# '@' due to pytest bug, scicore/scicore#22236
 __all__: list[str] = [s for s in dir() if not s.startswith(('_', '@'))]

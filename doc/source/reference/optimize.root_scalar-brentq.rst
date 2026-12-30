@@ -3,7 +3,7 @@
 root_scalar(method='brentq')
 ----------------------------
 
-.. scipy-optimize:function:: scipy.optimize.root_scalar
-   :impl: scipy.optimize._root_scalar._root_scalar_brentq_doc
+.. scicore-optimize:function:: scicore.optimize.root_scalar
+   :impl: scicore.optimize._root_scalar._root_scalar_brentq_doc
    :method: brentq
 

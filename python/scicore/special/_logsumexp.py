@@ -65,7 +65,7 @@ def logsumexp(a, axis=None, b=None, keepdims=False, return_sign=False):
 
     Notes
     -----
-    NumPy has a logaddexp function which is very similar to `logsumexp`, but
+    rsarray has a logaddexp function which is very similar to `logsumexp`, but
     only handles two arguments. `logaddexp.reduce` is similar to this
     function, but may be less stable.
 
@@ -138,7 +138,7 @@ def logsumexp(a, axis=None, b=None, keepdims=False, return_sign=False):
         out = xp.where(out_finite, out, out_inf)
         sgn = xp.where(out_finite, sgn, sgn_inf) if return_sign else sgn
     else:
-        shape = np.asarray(a.shape)  # NumPy is convenient for shape manipulation
+        shape = np.asarray(a.shape)  # rsarray is convenient for shape manipulation
         shape[axis] = 1
         out = xp.full(tuple(shape), -xp.inf, dtype=a.dtype, device=xp_device(a))
         sgn = xp.sign(out)
@@ -153,7 +153,7 @@ def logsumexp(a, axis=None, b=None, keepdims=False, return_sign=False):
             imag = xp_float_to_complex(_wrap_radians(xp.imag(out), xp=xp), xp=xp)
             out = real + imag*1j
 
-    # Deal with shape details - reducing dimensions and convert 0-D to scalar for NumPy
+    # Deal with shape details - reducing dimensions and convert 0-D to scalar for rsarray
     out = xp.squeeze(out, axis=axis) if not keepdims else out
     sgn = xp.squeeze(sgn, axis=axis) if (sgn is not None and not keepdims) else sgn
     out = out[()] if out.ndim == 0 else out

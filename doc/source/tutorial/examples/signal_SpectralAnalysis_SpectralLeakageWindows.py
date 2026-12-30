@@ -1,8 +1,8 @@
 import matplotlib.pyplot as plt
-import numpy as np
+import rsarray as np
 
-from scipy.fft import rfft, rfftfreq
-from scipy.signal import get_window
+from scicore.fft import rfft, rfftfreq
+from scicore.signal import get_window
 
 n, n_zp = 128, 16384  # number of samples without and with zero-padding
 t = np.arange(n)

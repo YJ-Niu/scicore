@@ -1,6 +1,6 @@
-"""Double-precision dense LAPACK interface used by `scipy.linalg.lapack`.
+"""Double-precision dense LAPACK interface used by `scicore.linalg.lapack`.
 
-Replaces the C++ extension built from ``scipy/linalg/src/lapack/lapack_*.cpp``.
+Replaces the C++ extension built from ``scicore/linalg/src/lapack/lapack_*.cpp``.
 The LU family comes first because `lu`, `solve` and `inv` all sit on top of it.
 
 Calling conventions mirror the wrappers they replace:
@@ -10,7 +10,7 @@ Calling conventions mirror the wrappers they replace:
     dgetri(lu, piv, lwork=None, overwrite_lu=0)    -> (inv, info)
     dgetri_lwork(n)                                -> (work, info)
 
-`piv` is **0-based** (SciPy's convention) even though LAPACK itself is 1-based;
+`piv` is **0-based** (SciCore's convention) even though LAPACK itself is 1-based;
 the conversion happens in Rust.
 
 Argument conversion lives in Python because it needs rsarray; the arithmetic
@@ -19,7 +19,7 @@ runs in Rust via the unified extension.
 Only the double-precision real routines are offered.  rsarray stores every
 array as float64 and rejects complex arrays outright, so ``s-``, ``c-`` and
 ``z-`` variants have no data they could operate on -- see the note in
-``scipy.linalg._fblas``.
+``scicore.linalg._fblas``.
 """
 
 import rsarray as np
@@ -98,7 +98,7 @@ def dgetri(lu, piv, lwork=None, overwrite_lu=0):
 
     if lwork is None:
         # The inverse needs an n-by-n workspace; ask the backend for the
-        # optimal size rather than guessing (SciPy's own wrapper queries
+        # optimal size rather than guessing (SciCore's own wrapper queries
         # dgetri_lwork the same way).
         lwork = int(dgetri_lwork(n)[0])
     else:

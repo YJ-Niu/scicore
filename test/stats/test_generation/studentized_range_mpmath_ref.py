@@ -1,6 +1,6 @@
 # To run this script, run
 # `python studentized_range_mpmath_ref.py`
-# in the "scipy/stats/tests/" directory
+# in the "scicore/stats/tests/" directory
 
 # This script generates a JSON file "./data/studentized_range_mpmath_ref.json"
 # that is used to compare the accuracy of `studentized_range` functions against

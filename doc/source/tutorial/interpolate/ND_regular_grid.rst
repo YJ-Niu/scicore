@@ -1,6 +1,6 @@
 .. _tutorial-interpolate_regular_grid_interpolator:
 
-.. currentmodule:: scipy.interpolate
+.. currentmodule:: scicore.interpolate
 
 =====================================================================================
 Multivariate data interpolation on a regular grid (:class:`RegularGridInterpolator`)
@@ -20,9 +20,9 @@ using each method.
 
 .. plot::
 
-   >>> import numpy as np
+   >>> import rsarray as np
    >>> import matplotlib.pyplot as plt
-   >>> from scipy.interpolate import RegularGridInterpolator
+   >>> from scicore.interpolate import RegularGridInterpolator
 
    Suppose we want to interpolate this 2-D function.
 
@@ -71,7 +71,7 @@ the `interpn` convenience function offers the equivalent functionality.
 
 Specifically, these two forms give identical results:
 
-    >>> from scipy.interpolate import interpn
+    >>> from scicore.interpolate import interpn
     >>> rgi = RegularGridInterpolator(fit_points, values)
     >>> result_rgi = rgi(test_points)
 
@@ -120,7 +120,7 @@ In accordance with how :ref:`1D interpolators
 interpret multidimensional arrays <tutorial-interpolate_batching>`, the interpretation is
 that the first :math:`N` dimensions of the ``values`` arrays are data dimensions
 (i.e. they correspond to the points defined by the ``grid`` argument), and the *trailing*
-dimensions are batch axes. Note that this disagrees with the usual NumPy broadcasting
+dimensions are batch axes. Note that this disagrees with the usual rsarray broadcasting
 conventions, where broadcasting proceeds along the *leading* dimensions.
 
 To illustrate:
@@ -169,14 +169,14 @@ Uniformly spaced data
 
 If you are dealing with data on Cartesian grids with integer coordinates, e.g.
 resampling image data, these routines may not be the optimal choice. Consider
-using `scipy.ndimage.map_coordinates` instead.
+using `scicore.ndimage.map_coordinates` instead.
 
 For floating-point data on grids with equal spacing, ``map_coordinates`` can
 be easily wrapped into a `RegularGridInterpolator` look-alike. The following is
 a bare-bones example originating from `the Johannes Buchner's
 'regulargrid' package <https://github.com/JohannesBuchner/regulargrid/>`_::
 
-    from scipy.ndimage import map_coordinates
+    from scicore.ndimage import map_coordinates
 
     class CartesianGridInterpolator:
         def __init__(self, points, values, method='linear'):
@@ -221,7 +221,7 @@ This wrapper can be used as a(n almost) drop-in replacement for the
 Note that the example above uses the ``map_coordinates`` boundary conditions.
 Thus, results of the ``cubic`` and ``quintic`` interpolations may differ from
 those of the ``RegularGridInterpolator``. 
-Refer to `scipy.ndimage.map_coordinates` documentation for more details on
+Refer to `scicore.ndimage.map_coordinates` documentation for more details on
 boundary conditions and other additional arguments.
 Finally, we note that this simplified example assumes that the input data is
 given in the ascending order.

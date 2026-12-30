@@ -25,4 +25,4 @@ for :math:`k \in 0, 1, 2, ..., n`, where the binomial coefficients are defined a
 
 The cumulative distribution, survivor function, hazard function, cumulative hazard function, inverse distribution function, moment generating function, and characteristic function on the support of :math:`k` are mathematically intractable.
 
-Implementation: `scipy.stats.nhypergeom`
+Implementation: `scicore.stats.nhypergeom`

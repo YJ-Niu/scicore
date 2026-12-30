@@ -162,7 +162,7 @@ def differential_evolution(func, bounds, args=(), strategy='best1bin',
             callback accepts the ``intermediate_result`` keyword.
 
     polish : {bool, callable}, optional
-        If True (default), then `scipy.optimize.minimize` with the `L-BFGS-B`
+        If True (default), then `scicore.optimize.minimize` with the `L-BFGS-B`
         method is used to polish the best population member at the end, which
         can improve the minimization slightly. If a constrained problem is
         being studied then the `trust-constr` method is used instead. For large
@@ -209,7 +209,7 @@ def differential_evolution(func, bounds, args=(), strategy='best1bin',
         the parameter space. 'sobol' will enforce an initial population
         size which is calculated as the next power of 2 after
         ``popsize * (N - N_equal)``. 'halton' has no requirements but is a bit
-        less efficient. See `scipy.stats.qmc` for more details.
+        less efficient. See `scicore.stats.qmc` for more details.
 
         'random' initializes the population randomly - this has the drawback
         that clustering can occur, preventing the whole of parameter space
@@ -409,7 +409,7 @@ def differential_evolution(func, bounds, args=(), strategy='best1bin',
     Examples
     --------
     Let us consider the problem of minimizing the Rosenbrock function. This
-    function is implemented in `rosen` in `scipy.optimize`.
+    function is implemented in `rosen` in `scicore.optimize`.
 
     >>> import rsarray as np
     >>> from scicore.optimize import rosen, differential_evolution
@@ -681,7 +681,7 @@ class DifferentialEvolutionSolver:
             callback accepts the ``intermediate_result`` keyword.
 
     polish : {bool, callable}, optional
-        If True (default), then `scipy.optimize.minimize` with the `L-BFGS-B`
+        If True (default), then `scicore.optimize.minimize` with the `L-BFGS-B`
         method is used to polish the best population member at the end, which
         can improve the minimization slightly. If a constrained problem is
         being studied then the `trust-constr` method is used instead. For large
@@ -719,7 +719,7 @@ class DifferentialEvolutionSolver:
         the parameter space. 'sobol' will enforce an initial population
         size which is calculated as the next power of 2 after
         ``popsize * (N - N_equal)``. 'halton' has no requirements but is a bit
-        less efficient. See `scipy.stats.qmc` for more details.
+        less efficient. See `scicore.stats.qmc` for more details.
 
         'random' initializes the population randomly - this has the drawback
         that clustering can occur, preventing the whole of parameter space

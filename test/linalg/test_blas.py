@@ -1147,7 +1147,7 @@ def test_trsm(f, dtype):
                    reason="gh-16930")
 def test_gh_169309():
     x = np.repeat(10, 9)
-    actual = scipy.linalg.blas.dnrm2(x, 5, 3, -1)
+    actual = scicore.linalg.blas.dnrm2(x, 5, 3, -1)
     expected = math.sqrt(500)
     assert_allclose(actual, expected)
 
@@ -1159,6 +1159,6 @@ def test_dnrm2_neg_incx():
     # negative incx (new in LAPACK 3.10)
     x = np.repeat(10, 9)
     incx = -1
-    dnrm2 = scipy.linalg.blas.get_blas_funcs('nrm2', (x,), ilp64='preferred')
+    dnrm2 = scicore.linalg.blas.get_blas_funcs('nrm2', (x,), ilp64='preferred')
     with assert_raises(FBLAS_ERROR):
         dnrm2(x, 5, 3, incx)

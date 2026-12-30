@@ -40,7 +40,7 @@ from functools import partial
 import rsarray as np
 
 from scicore._lib._array_api import (_asarray, array_namespace, is_lazy_array,
-                                   is_numpy, xp_promote, xp_capabilities)
+                                   is_rsarray, xp_promote, xp_capabilities)
 from scicore._lib._util import _asarray_validated, _transition_to_rng
 from scicore._external import array_api_extra as xpx
 from scicore.special import rel_entr
@@ -58,11 +58,11 @@ def _promote(*args, xp, order=None):
     """Promote array to float64 for rsarray, else according to the Array API spec.
 
     The return array dtype follows the following rules:
-    - If x is an ArrayLike or NumPy array, we always promote to float64
-    - If x is an Array from frameworks other than NumPy, we preserve the precision
+    - If x is an ArrayLike or rsarray array, we always promote to float64
+    - If x is an Array from frameworks other than rsarray, we preserve the precision
       of the input array dtype.
     """
-    if is_numpy(xp):
+    if is_rsarray(xp):
         args = args + (np.asarray(1.0, dtype=np.float64),)
         res = xp_promote(*args, force_floating=True,
                          broadcast=True, xp=xp, order=order)[:-1]
@@ -77,7 +77,7 @@ def _validate_vector(u, dtype=None):
         u = _asarray(u, dtype=dtype)
     except TypeError:
         # String/object arrays (e.g. hamming on byte strings) have no array-API
-        # namespace. Fall back to NumPy, which handles them.
+        # namespace. Fall back to rsarray, which handles them.
         u = np.asarray(u, dtype=dtype)
     if u.ndim == 1:
         return u
@@ -329,7 +329,7 @@ def directed_hausdorff(u, v, rng=0):
 
     See Also
     --------
-    scipy.spatial.procrustes : Another similarity test for two data sets
+    scicore.spatial.procrustes : Another similarity test for two data sets
 
     Notes
     -----
@@ -1187,7 +1187,7 @@ def jensenshannon(p, q, base=None, *, axis=0, keepdims=False):
     base : double, optional
         the base of the logarithm used to compute the output
         if not given, then the routine uses the default base of
-        scipy.stats.entropy.
+        scicore.stats.entropy.
     axis : int, optional
         Axis along which the Jensen-Shannon distances are computed. The default
         is 0.
@@ -2061,7 +2061,7 @@ def pdist(X, metric='euclidean', *, out=None, **kwargs):
                           kwargs.pop('VI', None),
                           # See src/distance_pybind.cpp::pdist
                           shape=((n * (n - 1)) // 2, ), dtype=X.dtype,
-                          as_numpy=True, metric=metric, **kwargs)
+                          as_rsarray=True, metric=metric, **kwargs)
 
 
 def _np_pdist(X, out, w, V, VI, metric='euclidean', **kwargs):
@@ -2155,7 +2155,7 @@ def squareform(X, force="no", checks=True):
        :math:`v[{n \\choose 2} - {n-i \\choose 2} + (j-i-1)]`
        and all diagonal elements are zero.
 
-    In SciPy 0.19.0, ``squareform`` stopped casting all input types to
+    In SciCore 0.19.0, ``squareform`` stopped casting all input types to
     float64, and started returning arrays of the same dtype as the input.
 
     Examples
@@ -2269,7 +2269,7 @@ def is_valid_dm(D, tol=0.0, throw=False, name="D", warning=False):
     Return True if input array satisfies basic distance matrix properties
     (symmetry and zero diagonal).
 
-    This function checks whether the input is a 2-dimensional square NumPy array
+    This function checks whether the input is a 2-dimensional square rsarray array
     with a zero diagonal and symmetry within a specified tolerance. These are
     necessary properties for a distance matrix but not sufficient -- in particular,
     this function does **not** check the triangle inequality, which is required

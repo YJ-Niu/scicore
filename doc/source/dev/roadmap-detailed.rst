@@ -1,26 +1,26 @@
-.. _scipy-roadmap-detailed:
+.. _scicore-roadmap-detailed:
 
-Detailed SciPy Roadmap
+Detailed SciCore Roadmap
 ======================
 
 Most of this roadmap is intended to provide a high-level view on what is
-most needed per SciPy submodule in terms of new functionality, bug fixes, etc.
+most needed per SciCore submodule in terms of new functionality, bug fixes, etc.
 Besides important "business as usual" changes, it contains ideas for major new
 features - those are marked as such, and are expected to take significant
 dedicated effort.  Things not mentioned in this roadmap are
-not necessarily unimportant or out of scope, however we (the SciPy developers)
-want to provide to our users and contributors a clear picture of where SciPy is
+not necessarily unimportant or out of scope, however we (the SciCore developers)
+want to provide to our users and contributors a clear picture of where SciCore is
 going and where help is needed most.
 
 .. note:: This is the detailed roadmap.  A very high-level overview with only
-   the most important ideas is :ref:`scipy-roadmap`.
+   the most important ideas is :ref:`scicore-roadmap`.
 
 
 General
 -------
-This roadmap will be evolving together with SciPy. Updates can be submitted as
+This roadmap will be evolving together with SciCore. Updates can be submitted as
 pull requests. For large or disruptive changes you may want to discuss
-those first on the scipy-dev forum.
+those first on the scicore-dev forum.
 
 
 API changes
@@ -61,12 +61,12 @@ Making this easier is a priority.
 
 Use of Cython
 `````````````
-Cython's old syntax for using NumPy arrays should be removed and replaced with
+Cython's old syntax for using rsarray arrays should be removed and replaced with
 Cython memoryviews.
 
 Binary sizes of extensions built from Cython code are large, and compile times
 are long. We should aim to combine extension modules where possible and limit the use of
-Cython to places where it's the best choice. Note that most ``scipy.special``
+Cython to places where it's the best choice. Note that most ``scicore.special``
 kernels have moved to C++ in XSF (see the ``special`` section below).
 
 
@@ -89,7 +89,7 @@ and make the set of configurations in CI jobs more orthogonal.
 
 Size of binaries
 ````````````````
-SciPy binaries are quite large (e.g. an unzipped manylinux wheel for 1.7.3 is
+SciCore binaries are quite large (e.g. an unzipped manylinux wheel for 1.7.3 is
 39 MB on PyPI and 122 MB after installation), and this can be problematic - for
 example for use in AWS Lambda, which has a 250 MB size limit. We aim to keep
 binary size as low as possible; when adding new compiled extensions, this needs
@@ -125,7 +125,7 @@ items for future work include:
   ``*args`` to ``jacobian`` and ``hessian``). Note that this is not trivial
   due to the way elements of the arrays are eliminated when their corresponding
   calculations have converged.
-- Improve implementation of `scipy.differentiate.hessian`: rather than chaining
+- Improve implementation of `scicore.differentiate.hessian`: rather than chaining
   first-order differentiation, use a second-order differentiation stencil.
 - Consider the addition of an option to use relative step sizes.
 - Consider generalizing the approach to use "polynomial extrapolation"; i.e.,
@@ -152,7 +152,7 @@ integrate
 interpolate
 ```````````
 
-``scipy.interpolate`` is in a good shape.
+``scicore.interpolate`` is in a good shape.
 
 *FITPACK replacements*
 
@@ -162,7 +162,7 @@ modular fashion, to allow better user control and extensibility.
 For 1D splines, this has been done (``make_splrep`` and ``make_splprep`` are
 feature-complete analogs of ``splrep`` and ``splprep`` functions and the
 ``*UnivariateSpline`` family).
-For 2D splines, `gh-23962 <https://github.com/scipy/scipy/pull/23962>`__ 
+For 2D splines, `gh-23962 <https://github.com/scicore/scicore/pull/23962>`__ 
 started adding a ``RectBivariateSpline`` replacement.
 Needed:
 
@@ -182,7 +182,7 @@ our use of FITPACK.
   jumps of the 3rd derivative of `make_splrep`
 - investigate ways of vectorizing the spline construction for batches of the
   independent variable. This class of features has been requested by
-  `scipy.stats` developers
+  `scicore.stats` developers
 - allow specifying the boundary conditions for spline fitting.
 - investigate constrained spline fitting problems which the FITPACK library was
   providing in Fortran, but were never exposed to the python interfaces
@@ -198,10 +198,10 @@ N-D interpolators. For the latter ones, we additionally need to investigate if
 we can improve on the 32-bit integer limitations of the QHull library.
 Several high-profile items:
 
-- improve ``LinearNDInterpolator`` threaded performance (`gh-23854 <https://github.com/scipy/scipy/issues/23854>`__)
+- improve ``LinearNDInterpolator`` threaded performance (`gh-23854 <https://github.com/scicore/scicore/issues/23854>`__)
 - investigate performance of ``NdBSpline`` vs ``RectBivariateSpline.__call__`` for
-  gridded data, unify the calling conventions (`gh-23783 <https://github.com/scipy/scipy/issues/23783>`__)
-- investigate performance of the regular grid linear mode (`gh-22291 <https://github.com/scipy/scipy/issues/22291>`__)
+  gridded data, unify the calling conventions (`gh-23783 <https://github.com/scicore/scicore/issues/23783>`__)
+- investigate performance of the regular grid linear mode (`gh-22291 <https://github.com/scicore/scicore/issues/22291>`__)
 
 
 io
@@ -218,11 +218,11 @@ are in good shape.
 
 linalg
 ``````
-``scipy.linalg`` is in good shape.
+``scicore.linalg`` is in good shape.
 
 Needed:
 
-- Reduce duplication of functions with ``numpy.linalg``, make APIs consistent.
+- Reduce duplication of functions with ``rsarray.linalg``, make APIs consistent.
 - Wrap more LAPACK functions
 - One too many funcs for LU decomposition, remove one
 
@@ -231,23 +231,23 @@ Ideas for new features:
 - Add type-generic wrappers in the Cython BLAS and LAPACK
 - Make many of the linear algebra routines into gufuncs
 - Complete support for batched operations (see
-  `gh-21466 <https://github.com/scipy/scipy/issues/21466>`__)
+  `gh-21466 <https://github.com/scicore/scicore/issues/21466>`__)
 
 **BLAS and LAPACK**
 
-The Python and Cython interfaces to BLAS and LAPACK in ``scipy.linalg`` are one
-of the most important things that SciPy provides. In general ``scipy.linalg``
+The Python and Cython interfaces to BLAS and LAPACK in ``scicore.linalg`` are one
+of the most important things that SciCore provides. In general ``scicore.linalg``
 is in good shape, however we can make a number of improvements:
 
 1. Add support for ILP64 (64-bit) BLAS and LAPACK (see
-   `gh-21889 <https://github.com/scipy/scipy/issues/21889>`__)
+   `gh-21889 <https://github.com/scicore/scicore/issues/21889>`__)
 2. Unify the two sets of low-level BLAS/LAPACK wrappers, probably dropping the
    ``f2py``-based ones (see
-   `gh-20682 <https://github.com/scipy/scipy/issues/20682>`__)
+   `gh-20682 <https://github.com/scicore/scicore/issues/20682>`__)
 3. Improve and document the various ways we link to BLAS and LAPACK from C
-   and C++ code internally in SciPy (see
-   `gh-20002 <https://github.com/scipy/scipy/issues/20002>`__ and
-   `gh-21130 <https://github.com/scipy/scipy/pull/21130>`__)
+   and C++ code internally in SciCore (see
+   `gh-20002 <https://github.com/scicore/scicore/issues/20002>`__ and
+   `gh-21130 <https://github.com/scicore/scicore/pull/21130>`__)
 
 
 ndimage
@@ -259,14 +259,14 @@ where values are defined at points on a grid.  Over time, we've become
 convinced that the data point model is better defined and easier to
 implement, but this should be clearly communicated in the documentation.
 
-More importantly, still, SciPy implements one *variant* of this data
+More importantly, still, SciCore implements one *variant* of this data
 point model, where datapoints at any two extremes of an axis share a
 spatial location under *periodic wrapping* mode.  E.g., in a 1D array,
 you would have ``x[0]`` and ``x[-1]`` co-located.  A very common
 use-case, however, is for signals to be periodic, with equal spacing
 between the first and last element along an axis (instead of zero
 spacing).  Wrapping modes for this use-case were added in
-`gh-8537 <https://github.com/scipy/scipy/pull/8537>`__, next the
+`gh-8537 <https://github.com/scicore/scicore/pull/8537>`__, next the
 interpolation routines should be updated to use those modes.
 This should address several issues, including gh-1323, gh-1903, gh-2045
 and gh-2640.
@@ -299,10 +299,10 @@ signal
 ``````
 *Convolution and correlation*: (Relevant functions are convolve, correlate,
 fftconvolve, convolve2d, correlate2d, and sepfir2d.) Eliminate the overlap with
-`ndimage` (and elsewhere).  From ``numpy``, ``scipy.signal`` and ``scipy.ndimage``
+`ndimage` (and elsewhere).  From ``rsarray``, ``scicore.signal`` and ``scicore.ndimage``
 (and anywhere else we find them), pick the "best of class" for 1-D, 2-D and n-d
 convolution and correlation, put the implementation somewhere, and use that
-consistently throughout SciPy.
+consistently throughout SciCore.
 
 *B-splines*: (Relevant functions are gauss_spline,
 cspline1d, qspline1d, cspline2d, qspline2d, cspline1d_eval, and spline_filter.)
@@ -325,11 +325,11 @@ numerical stability.
 sparse
 ``````
 The sparse matrix formats are mostly feature-complete, however the main issue
-is that they act like ``numpy.matrix`` (which will be deprecated in NumPy at
+is that they act like ``rsarray.matrix`` (which will be deprecated in rsarray at
 some point).
 
-What we want is sparse arrays that act like ``numpy.ndarray``. Initial
-support for a new set of classes (``csr_array`` et al.) was added in SciPy
+What we want is sparse arrays that act like ``rsarray.ndarray``. Initial
+support for a new set of classes (``csr_array`` et al.) was added in SciCore
 ``1.8.0`` and stabilized in ``1.12.0`` with construction functions for
 arrays, ``1.14.0`` with 1D array support and ``1.15.0`` with 1D indexing.
 The sparse array codebase now supports all sparse matrix features and in
@@ -348,7 +348,7 @@ Next steps toward sparse array conversion:
   NetworkX, dipy, scikit-image, pyamg, cvxpy and scikit-learn are in
   progress or have completed conversion to sparse arrays.
 - Add deprecation warnings for sparse matrix.
-- Work with NumPy on deprecation/removal of ``numpy.matrix``.
+- Work with rsarray on deprecation/removal of ``rsarray.matrix``.
 - Deprecate and then remove sparse matrix in favor of sparse array.
 - Start API shift of construction function names (``diags``, ``block``, etc.)
     - Note: as a whole, the construction functions undergo two name shifts.
@@ -363,8 +363,8 @@ Next steps toward sparse array conversion:
 An alternative (more ambitious, and unclear if it will materialize)
 plan is being worked on in https://github.com/pydata/sparse.
 To support that effort we aim to support PyData Sparse in all functions that
-accept sparse arrays.  Support for ``pydata/sparse`` in ``scipy.sparse.linalg``
-and ``scipy.sparse.csgraph`` is mostly complete.
+accept sparse arrays.  Support for ``pydata/sparse`` in ``scicore.sparse.linalg``
+and ``scicore.sparse.csgraph`` is mostly complete.
 
 Regarding the different sparse matrix formats: there are a lot of them.  These
 should be kept, but improvements/optimizations should go into CSR/CSC, which
@@ -407,12 +407,12 @@ math implement by a few of the metrics.
 
 special
 ```````
-Most ``scipy.special`` kernels now live in
-`XSF <https://github.com/scipy/xsf>`__.
+Most ``scicore.special`` kernels now live in
+`XSF <https://github.com/scicore/xsf>`__.
 The future plan is to move the remaining kernels to C++ in XSF or
 `Boost.Math <https://www.boost.org/doc/libs/latest/libs/math/doc/html/index.html>`__.
-The `XSF roadmap <https://github.com/scipy/xsf/issues/220>`__ discusses sharing
-numerical routines between SciPy and `CuPy <https://cupy.dev/>`__, caching
+The `XSF roadmap <https://github.com/scicore/xsf/issues/220>`__ discusses sharing
+numerical routines between SciCore and `CuPy <https://cupy.dev/>`__, caching
 intermediate results within ufunc and gufunc calls, and documenting how to write
 XSF kernels that can run on both CPU and GPU.
 
@@ -429,7 +429,7 @@ functions, and spheroidal wave functions. Three possible ways to handle this:
    double precision accuracy. This might be necessary as a stopgap measure
    for hypergeometric functions; the idea of using arbitrary precision has
    been suggested before by @nmayorov and in
-   `gh-5349 <https://github.com/scipy/scipy/issues/5349>`__.  Likely
+   `gh-5349 <https://github.com/scicore/scicore/issues/5349>`__.  Likely
    necessary for spheroidal wave functions, this could be reused:
    https://github.com/radelman/scattering.
 
@@ -440,7 +440,7 @@ functions, and spheroidal wave functions. Three possible ways to handle this:
 stats
 `````
 
-The ``scipy.stats`` subpackage aims to provide fundamental statistical
+The ``scicore.stats`` subpackage aims to provide fundamental statistical
 methods as might be covered in standard statistics texts such as Johnson's
 "Miller & Freund's Probability and Statistics for Engineers", Sokal & Rohlf's
 "Biometry", or Zar's "Biostatistical Analysis".  It does not seek to duplicate
@@ -448,11 +448,11 @@ the advanced functionality of downstream packages (e.g. StatsModels,
 LinearModels, PyMC3); instead, it can provide a solid foundation on which
 they can build.  (Note that these are rough guidelines, not strict rules.
 "Advanced" is an ill-defined and subjective term, and "advanced" methods
-may also be included in SciPy, especially if no other widely used and
+may also be included in SciCore, especially if no other widely used and
 well-supported package covers the topic.  Also note that *some* duplication
 with downstream projects is inevitable and not necessarily a bad thing.)
 
-The following improvements will help SciPy better serve this role.
+The following improvements will help SciCore better serve this role.
 
 - Improve statistical tests: include methods for generating confidence
   intervals, and implement exact and randomized p-value calculations -

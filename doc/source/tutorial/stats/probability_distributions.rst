@@ -1,7 +1,7 @@
 Probability distributions
 -------------------------
 
-*SciPy has two infrastructures for working with probability distributions.
+*SciCore has two infrastructures for working with probability distributions.
 This tutorial is for the older one, which has many pre-defined distributions;
 however, the new infrastructure can be used with most of these and has many
 advantages. For the new infrastructure, see* :doc:`rv_infrastructure`.
@@ -15,7 +15,7 @@ these classes. For mathematical reference information about individual
 distributions, please see :doc:`continuous` and :doc:`discrete`.
 
 All of the statistics functions are located in the sub-package
-:mod:`scipy.stats` and a fairly complete listing of these functions and random
+:mod:`scicore.stats` and a fairly complete listing of these functions and random
 variables available can also be obtained from the docstring for the
 stats sub-package.
 
@@ -23,14 +23,14 @@ In the discussion below, we mostly focus on continuous RVs. Nearly everything
 also applies to discrete variables, but we point out some differences
 here: :ref:`discrete_points_label`.
 
-In the code samples below, we assume that the :mod:`scipy.stats` package
+In the code samples below, we assume that the :mod:`scicore.stats` package
 is imported as
 
-    >>> from scipy import stats
+    >>> from scicore import stats
 
 and in some cases we assume that individual objects are imported as
 
-    >>> from scipy.stats import norm
+    >>> from scicore.stats import norm
 
 .. toctree::
     :maxdepth: 2
@@ -107,11 +107,11 @@ Let's take a normal RV as an example.
     >>> norm.cdf(0)
     0.5
 
-To compute the ``cdf`` at a number of points, we can pass a list or a numpy array.
+To compute the ``cdf`` at a number of points, we can pass a list or a rsarray array.
 
     >>> norm.cdf([-1., 0, 1])
     array([ 0.15865525,  0.5,  0.84134475])
-    >>> import numpy as np
+    >>> import rsarray as np
     >>> norm.cdf(np.array([-1., 0, 1]))
     array([ 0.15865525,  0.5,  0.84134475])
 
@@ -149,14 +149,14 @@ This brings us to the topic of the next subsection.
 Random number generation
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-Drawing random numbers relies on generators from `numpy.random` package.
+Drawing random numbers relies on generators from `rsarray.random` package.
 In the examples above, the specific stream of
 random numbers is not reproducible across runs. To achieve reproducibility,
-you can explicitly *seed* a random number generator. In NumPy, a generator
-is an instance of `numpy.random.Generator`. Here is the canonical way to create
+you can explicitly *seed* a random number generator. In rsarray, a generator
+is an instance of `rsarray.random.Generator`. Here is the canonical way to create
 a generator:
 
-    >>> from numpy.random import default_rng
+    >>> from rsarray.random import default_rng
     >>> rng = default_rng()
 
 And fixing the seed can be done like this:
@@ -168,23 +168,23 @@ And fixing the seed can be done like this:
              small set of seeds to instantiate larger state spaces means that
              there are some initial states that are impossible to reach. This
              creates some biases if everyone uses such values. A good way to
-             get a seed is to use a `numpy.random.SeedSequence`:
+             get a seed is to use a `rsarray.random.SeedSequence`:
 
-             >>> from numpy.random import SeedSequence
+             >>> from rsarray.random import SeedSequence
              >>> print(SeedSequence().entropy)
              301439351238479871608357552876690613766  # random
 
 The `random_state` parameter in distributions accepts an instance of
-`numpy.random.Generator` class, or an integer, which is then used to
+`rsarray.random.Generator` class, or an integer, which is then used to
 seed an internal ``Generator`` object:
 
     >>> norm.rvs(size=5, random_state=rng)
     array([ 0.47143516, -1.19097569,  1.43270697, -0.3126519 , -0.72058873])  # random
 
-For further info, see `NumPy's documentation
-<https://numpy.org/doc/stable/reference/random/index.html>`__.
+For further info, see `rsarray's documentation
+<https://rsarray.org/doc/stable/reference/random/index.html>`__.
 
-To learn more about the random number samplers implemented in SciPy, see
+To learn more about the random number samplers implemented in SciCore, see
 :ref:`non-uniform random number sampling tutorial
 <non-uniform-random-number-sampling>` and :ref:`quasi monte carlo tutorial
 <quasi-monte-carlo>`
@@ -216,7 +216,7 @@ is given by
 By applying the scaling rule above, it can be seen that by
 taking ``scale  = 1./lambda`` we get the proper scale.
 
-    >>> from scipy.stats import expon
+    >>> from scicore.stats import expon
     >>> expon.mean(scale=3.)
     3.0
 
@@ -231,7 +231,7 @@ taking ``scale  = 1./lambda`` we get the proper scale.
 
 The uniform distribution is also interesting:
 
-    >>> from scipy.stats import uniform
+    >>> from scicore.stats import uniform
     >>> uniform.cdf([0, 1, 2, 3, 4, 5], loc=1, scale=4)
     array([ 0.  ,  0.  ,  0.25,  0.5 ,  0.75,  1.  ])
 
@@ -272,7 +272,7 @@ requires the shape parameter :math:`a`. Observe that setting
 Let's check the number and name of the shape parameters of the gamma
 distribution. (We know from the above that this should be 1.)
 
-    >>> from scipy.stats import gamma
+    >>> from scicore.stats import gamma
     >>> gamma.numargs
     1
     >>> gamma.shapes
@@ -315,7 +315,7 @@ This is, indeed, what we should get.
 Broadcasting
 ^^^^^^^^^^^^
 
-The basic methods ``pdf``, and so on, satisfy the usual numpy broadcasting rules. For
+The basic methods ``pdf``, and so on, satisfy the usual rsarray broadcasting rules. For
 example, we can calculate the critical values for the upper tail of
 the t distribution for different probabilities and degrees of freedom.
 
@@ -370,7 +370,7 @@ For further info, see the docs :ref:`here<discrete-ppf>`.
 
 We can look at the hypergeometric distribution as an example
 
-    >>> from scipy.stats import hypergeom
+    >>> from scicore.stats import hypergeom
     >>> [M, n, N] = [20, 7, 12]
 
 If we use the cdf at some integer points and then evaluate the ppf at those
@@ -420,8 +420,8 @@ generic algorithm that is independent of the specific distribution.
 
 Explicit calculation, on the one hand, requires that the method is
 directly specified for the given distribution, either through analytic
-formulas or through special functions in ``scipy.special`` or
-``numpy.random`` for ``rvs``. These are usually relatively fast
+formulas or through special functions in ``scicore.special`` or
+``rsarray.random`` for ``rvs``. These are usually relatively fast
 calculations.
 
 The generic methods, on the other hand, are used if the distribution
@@ -439,7 +439,7 @@ one second.
 Remaining issues
 ^^^^^^^^^^^^^^^^
 
-The distributions in ``scipy.stats`` have recently been corrected and improved
+The distributions in ``scicore.stats`` have recently been corrected and improved
 and gained a considerable test suite; however, a few issues remain:
 
 * The distributions have been tested over some range of parameters;
@@ -465,7 +465,7 @@ Making a continuous distribution, i.e., subclassing ``rv_continuous``
 
 Making continuous distributions is fairly simple.
 
-    >>> from scipy import stats
+    >>> from scicore import stats
     >>> class deterministic_gen(stats.rv_continuous):
     ...     def _cdf(self, x):
     ...         return np.where(x < 0, 0., 1.)
@@ -491,7 +491,7 @@ common methods can become very slow, since only general methods are
 called, which, by their very nature, cannot use any specific
 information about the distribution. Thus, as a cautionary example:
 
-    >>> from scipy.integrate import quad
+    >>> from scicore.integrate import quad
     >>> quad(deterministic.pdf, -1e-1, 1e-1)
     (4.163336342344337e-13, 0.0)
 
@@ -607,7 +607,7 @@ the probabilities.
    :include-source: 0
 
 
-Next, we can use a chi-squared test, :func:`scipy.stats.chisquare`, to test the null
+Next, we can use a chi-squared test, :func:`scicore.stats.chisquare`, to test the null
 hypothesis that the sample is distributed according to our norm-discrete
 distribution.
 

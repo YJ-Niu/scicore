@@ -1,6 +1,6 @@
 """Low-level callback helpers.
 
-Replaces the Cython module ``scipy/_lib/_ccallback_c.pyx``: the PyCapsule
+Replaces the Cython module ``scicore/_lib/_ccallback_c.pyx``: the PyCapsule
 machinery and the C-ABI test callables now live in the unified Rust extension,
 while the ``ctypes`` declarations stay in Python because they are pure glue.
 """

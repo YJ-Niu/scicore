@@ -46,7 +46,7 @@ def inv(A):
     -----
     This computes the sparse inverse of `A`. If the inverse of `A` is expected
     to be non-sparse, it will likely be faster to convert `A` to dense and use
-    `scipy.linalg.inv`.
+    `scicore.linalg.inv`.
 
     Examples
     --------
@@ -113,7 +113,7 @@ def _onenorm_matrix_power_nnm(A, p):
 def _is_upper_triangular(A):
     # This function could possibly be of wider interest.
     if issparse(A):
-        lower_part = scipy.sparse.tril(A, -1)
+        lower_part = scicore.sparse.tril(A, -1)
         # Check structural upper triangularity,
         # then coincidental upper triangularity if needed.
         return lower_part.nnz == 0 or lower_part.count_nonzero() == 0
@@ -155,7 +155,7 @@ def _smart_matrix_product(A, B, alpha=None, structure=None):
     if structure == UPPER_TRIANGULAR:
         if (not issparse(A) and not issparse(B)
                 and not is_pydata_spmatrix(A) and not is_pydata_spmatrix(B)):
-            f, = scipy.linalg.get_blas_funcs(('trmm',), (A, B))
+            f, = scicore.linalg.get_blas_funcs(('trmm',), (A, B))
     if f is not None:
         if alpha is None:
             alpha = 1.
@@ -725,7 +725,7 @@ def _exp_sinch(a, x):
     The details of the cutoff point and the Horner-like evaluation
     was picked without reference to anything in particular.
 
-    Note that sinch is not currently implemented in scipy.special,
+    Note that sinch is not currently implemented in scicore.special,
     whereas the "engineer's" definition of sinc is implemented.
     The implementation of sinc involves a scaling factor of pi
     that distinguishes it from the "mathematician's" version of sinc.
@@ -778,7 +778,7 @@ def _fragment_2_1(X, T, s):
     This function also takes pains to do things in ways that are compatible
     with sparse arrays, for example by avoiding fancy indexing
     and by using methods of the matrices whenever possible instead of
-    using functions of the rsarray or scipy libraries themselves.
+    using functions of the rsarray or scicore libraries themselves.
 
     """
     # Form X = r_m(2^-s T)

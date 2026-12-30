@@ -74,7 +74,7 @@ def _eigvalsh_to_eps(spectrum, cond=None, rcond=None):
     This is for compatibility across various linear algebra functions
     that should agree about whether or not a Hermitian matrix is numerically
     singular and what is its numerical matrix rank.
-    This is designed to be compatible with scipy.linalg.pinvh.
+    This is designed to be compatible with scicore.linalg.pinvh.
 
     Parameters
     ----------
@@ -176,7 +176,7 @@ class _PSD:
     that gives mutually compatible results.
     All of the functions are computed with a common understanding as to
     which of the eigenvalues are to be considered negligibly small.
-    The functions are designed to coordinate with scipy.linalg.pinvh()
+    The functions are designed to coordinate with scicore.linalg.pinvh()
     but not necessarily with np.linalg.det() or with np.linalg.matrix_rank().
 
     Parameters
@@ -201,7 +201,7 @@ class _PSD:
 
     Notes
     -----
-    The arguments are similar to those of scipy.linalg.pinvh().
+    The arguments are similar to those of scicore.linalg.pinvh().
 
     """
 
@@ -212,7 +212,7 @@ class _PSD:
         # Compute the symmetric eigendecomposition.
         # Note that eigh takes care of array conversion, chkfinite,
         # and assertion that the matrix is square.
-        s, u = scipy.linalg.eigh(M, lower=lower, check_finite=check_finite)
+        s, u = scicore.linalg.eigh(M, lower=lower, check_finite=check_finite)
 
         eps = _eigvalsh_to_eps(s, cond, rcond)
         if np.min(s) < -eps:
@@ -294,7 +294,7 @@ class multi_rv_frozen:
     multivariate distributions.
     """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(types.GenericAlias)
 
     @property
@@ -378,7 +378,7 @@ class multivariate_normal_gen(multi_rv_generic):
     %(_mvn_doc_callparams_note)s
 
     The covariance matrix `cov` may be an instance of a subclass of
-    `Covariance`, e.g. `scipy.stats.CovViaPrecision`. If so, `allow_singular`
+    `Covariance`, e.g. `scicore.stats.CovViaPrecision`. If so, `allow_singular`
     is ignored.
 
     Otherwise, `cov` must be a symmetric positive semidefinite
@@ -398,7 +398,7 @@ class multivariate_normal_gen(multi_rv_generic):
 
     where :math:`\mu` is the mean, :math:`\Sigma` the covariance matrix,
     :math:`k` the rank of :math:`\Sigma`. In case of singular :math:`\Sigma`,
-    SciPy extends this definition according to [1]_.
+    SciCore extends this definition according to [1]_.
 
     .. versionadded:: 0.14.0
 
@@ -911,7 +911,7 @@ class multivariate_normal_gen(multi_rv_generic):
                 raise ValueError(msg)
             # validate positive semidefiniteness
             # a trimmed down copy from _PSD
-            s, u = scipy.linalg.eigh(fix_cov, lower=True, check_finite=True)
+            s, u = scicore.linalg.eigh(fix_cov, lower=True, check_finite=True)
             eps = _eigvalsh_to_eps(s)
             if np.min(s) < -eps:
                 msg = "`fix_cov` must be symmetric positive semidefinite."
@@ -999,7 +999,7 @@ class multivariate_normal_frozen(multi_rv_frozen):
         >>> r.cov
         array([[1.]])
 
-        """ # numpy/numpydoc#87  # noqa: E501
+        """ # rsarray/rsarraydoc#87  # noqa: E501
         self._dist = multivariate_normal_gen(seed)
         self.dim, self.mean, self.cov_object = (
             self._dist._process_parameters(mean, cov, allow_singular))
@@ -1417,12 +1417,12 @@ class matrix_normal_gen(multi_rv_generic):
         size = int(size)
         dims, mean, rowcov, colcov = self._process_parameters(mean, rowcov,
                                                               colcov)
-        rowchol = scipy.linalg.cholesky(rowcov, lower=True)
-        colchol = scipy.linalg.cholesky(colcov, lower=True)
+        rowchol = scicore.linalg.cholesky(rowcov, lower=True)
+        colchol = scicore.linalg.cholesky(colcov, lower=True)
         random_state = self._get_random_state(random_state)
         # We aren't generating standard normal variates with size=(size,
         # dims[0], dims[1]) directly to ensure random variates remain backwards
-        # compatible. See https://github.com/scipy/scipy/pull/12312 for more
+        # compatible. See https://github.com/scicore/scicore/pull/12312 for more
         # details.
         std_norm = random_state.standard_normal(
             size=(dims[1], size, dims[0])
@@ -1899,8 +1899,8 @@ class matrix_t_gen(multi_rv_generic):
         _, logdet = np.linalg.slogdet(det_arg)
         log_d_mn = -((df + m + n - 1) / 2) * logdet
         log_f_mn = (
-            scipy.special.multigammaln((df + m + n - 1) / 2, n)
-            - scipy.special.multigammaln((df + n - 1) / 2, n)
+            scicore.special.multigammaln((df + m + n - 1) / 2, n)
+            - scicore.special.multigammaln((df + n - 1) / 2, n)
             - (m * n / 2) * _LOG_PI
             - (n / 2) * logdetrow_spread
             - (m / 2) * logdetcol_spread
@@ -2052,15 +2052,15 @@ class matrix_t_gen(multi_rv_generic):
             mean, row_spread, col_spread, df
         )
         random_state = self._get_random_state(random_state)
-        # see scipy.stats.matrix_normal.rvs
+        # see scicore.stats.matrix_normal.rvs
         std_norm = random_state.standard_normal(
             size=(dims[1], size, dims[0])
         ).transpose(1, 2, 0)
         if dims[0] <= dims[1]:
             rowchol = _cholesky_invwishart_rvs(df, row_spread, size, random_state)
-            colchol = scipy.linalg.cholesky(col_spread, lower=True)[np.newaxis, ...]
+            colchol = scicore.linalg.cholesky(col_spread, lower=True)[np.newaxis, ...]
         else:
-            rowchol = scipy.linalg.cholesky(row_spread, lower=True)[np.newaxis, ...]
+            rowchol = scicore.linalg.cholesky(row_spread, lower=True)[np.newaxis, ...]
             colchol = _cholesky_invwishart_rvs(df, col_spread, size, random_state)
         t_raw = np.einsum("ijp,ipq,ikq->ijk", rowchol, std_norm, colchol, optimize=True)
         t_centered = mean[np.newaxis, ...] + t_raw
@@ -2155,12 +2155,12 @@ def _cholesky_invwishart_rvs(
     occurs in the scope of this function.
     """
     df_iw = df + scale.shape[0] - 1
-    iw_samples = scipy.stats.invwishart.rvs(df_iw, scale, size, random_state)
+    iw_samples = scicore.stats.invwishart.rvs(df_iw, scale, size, random_state)
     if size == 1:
         iw_samples = iw_samples[np.newaxis, ...]
     chol_samples = np.empty_like(iw_samples)
     for idx in range(size):
-        chol_samples[idx] = scipy.linalg.cholesky(
+        chol_samples[idx] = scicore.linalg.cholesky(
             iw_samples[idx], lower=True, check_finite=False
         ).reshape(iw_samples.shape[1:])
     return chol_samples.reshape((size, *scale.shape))
@@ -2517,8 +2517,8 @@ class dirichlet_gen(multi_rv_generic):
         lnB = _lnB(alpha)
         K = alpha.shape[0]
 
-        out = lnB + (alpha0 - K) * scipy.special.psi(alpha0) - np.sum(
-            (alpha - 1) * scipy.special.psi(alpha))
+        out = lnB + (alpha0 - K) * scicore.special.psi(alpha0) - np.sum(
+            (alpha - 1) * scicore.special.psi(alpha))
         return _squeeze_output(out)
 
     def rvs(self, alpha, size=1, random_state=None):
@@ -2644,7 +2644,7 @@ class wishart_gen(multi_rv_generic):
 
     Raises
     ------
-    scipy.linalg.LinAlgError
+    scicore.linalg.LinAlgError
         If the scale matrix `scale` is not positive definite.
 
     See Also
@@ -2852,7 +2852,7 @@ class wishart_gen(multi_rv_generic):
         tr_scale_inv_x = np.empty(x.shape[-1])
         for i in range(x.shape[-1]):
             _, log_det_x[i] = self._cholesky_logdet(x[:, :, i])
-            scale_inv_x[:, :, i] = scipy.linalg.cho_solve((C, True), x[:, :, i])
+            scale_inv_x[:, :, i] = scicore.linalg.cho_solve((C, True), x[:, :, i])
             tr_scale_inv_x[i] = scale_inv_x[:, :, i].trace()
 
         # Log PDF
@@ -3145,7 +3145,7 @@ class wishart_gen(multi_rv_generic):
         dim, df, scale = self._process_parameters(df, scale)
 
         # Cholesky decomposition of scale
-        C = scipy.linalg.cholesky(scale, lower=True)
+        C = scicore.linalg.cholesky(scale, lower=True)
 
         out = self._rvs(n, shape, dim, df, C, random_state)
 
@@ -3221,7 +3221,7 @@ class wishart_gen(multi_rv_generic):
         ``np.linalg.slogdet(scale)``.  It is ~2x faster though.
 
         """
-        c_decomp = scipy.linalg.cholesky(scale, lower=True)
+        c_decomp = scicore.linalg.cholesky(scale, lower=True)
         logdet = 2 * np.sum(np.log(c_decomp.diagonal()))
         return c_decomp, logdet
 
@@ -3324,7 +3324,7 @@ class invwishart_gen(wishart_gen):
 
     Raises
     ------
-    scipy.linalg.LinAlgError
+    scicore.linalg.LinAlgError
         If the scale matrix `scale` is not positive definite.
 
     See Also
@@ -3756,7 +3756,7 @@ class invwishart_gen(wishart_gen):
         dim, df, scale = self._process_parameters(df, scale)
 
         # Cholesky decomposition of scale
-        C = scipy.linalg.cholesky(scale, lower=True)
+        C = scicore.linalg.cholesky(scale, lower=True)
 
         out = self._rvs(n, shape, dim, df, C, random_state)
 
@@ -3806,7 +3806,7 @@ class invwishart_frozen(multi_rv_frozen):
         )
 
         # Get the determinant via Cholesky factorization
-        self.C = scipy.linalg.cholesky(self.scale, lower=True)
+        self.C = scicore.linalg.cholesky(self.scale, lower=True)
         self.log_det_scale = 2 * np.sum(np.log(self.C.diagonal()))
 
     def logpdf(self, x):
@@ -3907,9 +3907,9 @@ class multinomial_gen(multi_rv_generic):
 
     See Also
     --------
-    scipy.stats.binom : The binomial distribution.
+    scicore.stats.binom : The binomial distribution.
     rsarray.random.Generator.multinomial : Sampling from the multinomial distribution.
-    scipy.stats.multivariate_hypergeom :
+    scicore.stats.multivariate_hypergeom :
         The multivariate hypergeometric distribution.
 
     Notes
@@ -4307,7 +4307,7 @@ class special_ortho_group_gen(multi_rv_generic):
 
     See Also
     --------
-    ortho_group, scipy.spatial.transform.Rotation.random
+    ortho_group, scicore.spatial.transform.Rotation.random
 
     Notes
     -----
@@ -4317,7 +4317,7 @@ class special_ortho_group_gen(multi_rv_generic):
     `ortho_group`, then adjusts the matrix to ensure that the determinant is +1.
 
     For a random rotation in three dimensions, see
-    `scipy.spatial.transform.Rotation.random`.
+    `scicore.spatial.transform.Rotation.random`.
 
     Examples
     --------
@@ -4331,7 +4331,7 @@ class special_ortho_group_gen(multi_rv_generic):
            [ -2.86852790e-16,  -1.46845020e-16,   1.00000000e+00]])
 
     >>> import scicore.linalg
-    >>> scipy.linalg.det(x)
+    >>> scicore.linalg.det(x)
     1.0
 
     This generates one random matrix from SO(3). It is orthogonal and
@@ -4415,7 +4415,7 @@ class special_ortho_group_frozen(multi_rv_frozen):
         >>> g = special_ortho_group(5)
         >>> x = g.rvs()
 
-        """ # numpy/numpydoc#87  # noqa: E501
+        """ # rsarray/rsarraydoc#87  # noqa: E501
         self._dist = special_ortho_group_gen(seed)
         self.dim = self._dist._process_parameters(dim)
 
@@ -4477,7 +4477,7 @@ class ortho_group_gen(multi_rv_generic):
            [ -2.86852790e-16,  -1.46845020e-16,   1.00000000e+00]])
 
     >>> import scicore.linalg
-    >>> np.fabs(scipy.linalg.det(x))
+    >>> np.fabs(scicore.linalg.det(x))
     1.0
 
     This generates one random matrix from O(3). It is orthogonal and
@@ -4571,7 +4571,7 @@ class ortho_group_frozen(multi_rv_frozen):
         >>> g = ortho_group(5)
         >>> x = g.rvs()
 
-        """ # numpy/numpydoc#87  # noqa: E501
+        """ # rsarray/rsarraydoc#87  # noqa: E501
         self._dist = ortho_group_gen(seed)
         self.dim = self._dist._process_parameters(dim)
 
@@ -4652,7 +4652,7 @@ class random_correlation_gen(multi_rv_generic):
            [ 0.03130519,  0.20334736,  1.        ,  0.02694275],
            [ 0.4946965 ,  0.04039817,  0.02694275,  1.        ]])
     >>> import scicore.linalg
-    >>> e, v = scipy.linalg.eigh(x)
+    >>> e, v = scicore.linalg.eigh(x)
     >>> e
     array([ 0.5,  0.8,  1.2,  1.5])
     """
@@ -4840,7 +4840,7 @@ class random_correlation_frozen(multi_rv_frozen):
         rvs : ndarray or scalar
             Random size N-dimensional matrices, dimension (size, dim, dim),
             each having eigenvalues eigs.
-        """ # numpy/numpydoc#87  # noqa: E501
+        """ # rsarray/rsarraydoc#87  # noqa: E501
 
         self._dist = random_correlation_gen(seed)
         self.tol = tol
@@ -4992,7 +4992,7 @@ class unitary_group_frozen(multi_rv_frozen):
         >>> x = unitary_group(3)
         >>> x.rvs()
 
-        """ # numpy/numpydoc#87  # noqa: E501
+        """ # rsarray/rsarraydoc#87  # noqa: E501
         self._dist = unitary_group_gen(seed)
         self.dim = self._dist._process_parameters(dim)
 
@@ -5674,8 +5674,8 @@ class multivariate_hypergeom_gen(multi_rv_generic):
 
     See Also
     --------
-    scipy.stats.hypergeom : The hypergeometric distribution.
-    scipy.stats.multinomial : The multinomial distribution.
+    scicore.stats.hypergeom : The hypergeometric distribution.
+    scicore.stats.multinomial : The multinomial distribution.
 
     Notes
     -----
@@ -6019,7 +6019,7 @@ class multivariate_hypergeom_gen(multi_rv_generic):
         -----
         %(_doc_callparams_note)s
 
-        Also note that NumPy's `multivariate_hypergeometric` sampler is not
+        Also note that rsarray's `multivariate_hypergeometric` sampler is not
         used as it doesn't support broadcasting.
         """
         M, m, n, _, _, _ = self._process_parameters(m, n)
@@ -6036,7 +6036,7 @@ class multivariate_hypergeom_gen(multi_rv_generic):
         rem = M
 
         # This sampler has been taken from rsarray gh-13794
-        # https://github.com/numpy/numpy/pull/13794
+        # https://github.com/rsarray/rsarray/pull/13794
         for c in range(m.shape[-1] - 1):
             rem = rem - m[..., c]
             n0mask = n == 0
@@ -6745,7 +6745,7 @@ def _dirichlet_multinomial_check_parameters(alpha, n, x=None):
 
     if x is not None:
         # Ensure that `x` and `alpha` are arrays. If the shapes are
-        # incompatible, NumPy will raise an appropriate error.
+        # incompatible, rsarray will raise an appropriate error.
         try:
             x, alpha = np.broadcast_arrays(x, alpha)
         except ValueError as e:
@@ -6800,8 +6800,8 @@ class dirichlet_multinomial_gen(multi_rv_generic):
 
     See Also
     --------
-    scipy.stats.dirichlet : The dirichlet distribution.
-    scipy.stats.multinomial : The multinomial distribution.
+    scicore.stats.dirichlet : The dirichlet distribution.
+    scicore.stats.multinomial : The multinomial distribution.
 
     References
     ----------
@@ -6869,7 +6869,7 @@ class dirichlet_multinomial_gen(multi_rv_generic):
     >>> dirichlet_multinomial.cov(alpha, n).shape  # both covariance matrices
     (2, 3, 3)
 
-    Broadcasting according to standard NumPy conventions is supported. Here,
+    Broadcasting according to standard rsarray conventions is supported. Here,
     we have four sets of concentration parameters (each a two element vector)
     for each of three numbers of trials (each a scalar).
 
@@ -7065,7 +7065,7 @@ class vonmises_fisher_gen(multi_rv_generic):
 
     See Also
     --------
-    scipy.stats.vonmises : Von-Mises Fisher distribution in 2D on a circle
+    scicore.stats.vonmises : Von-Mises Fisher distribution in 2D on a circle
     uniform_direction : uniform distribution on the surface of a hypersphere
 
     Notes
@@ -7267,7 +7267,7 @@ class vonmises_fisher_gen(multi_rv_generic):
             raise ValueError("For 'kappa=0' the von Mises-Fisher distribution "
                              "becomes the uniform distribution on the sphere "
                              "surface. Consider using "
-                             "'scipy.stats.uniform_direction' instead.")
+                             "'scicore.stats.uniform_direction' instead.")
         dim = mu.size
 
         return dim, mu, kappa

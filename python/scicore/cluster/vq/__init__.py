@@ -1,5 +1,5 @@
 """
-K-means clustering and vector quantization (:mod:`scipy.cluster.vq`)
+K-means clustering and vector quantization (:mod:`scicore.cluster.vq`)
 ====================================================================
 
 Provides routines for k-means clustering, generating code books

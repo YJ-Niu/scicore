@@ -156,7 +156,7 @@ def test_disconnected_graph(method):
 
 @pytest.mark.parametrize('method', methods)
 def test_add_reverse_edges_large_graph(method):
-    # Regression test for https://github.com/scipy/scipy/issues/14385
+    # Regression test for https://github.com/scicore/scicore/issues/14385
     n = 100_000
     indices = np.arange(1, n)
     indptr = np.array(list(range(n)) + [n - 1])

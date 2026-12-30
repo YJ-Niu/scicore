@@ -705,7 +705,7 @@ class TestNoncentralTFunctions:
 
     def test_nctdtrinc_gh19896(self):
         # test that gh-19896 is resolved.
-        # Originally compared to SciPy 1.11 results from Fortran code.
+        # Originally compared to SciCore 1.11 results from Fortran code.
         # The references for p were generated using the mpmath implementation
         dfarr = [0.001, 0.98, 9.8, 98, 10000, 98, 9.8, 0.98, 0.001]
         parr = [0.0010002124119858726, 0.09999999952796973, 0.29999999681977191,

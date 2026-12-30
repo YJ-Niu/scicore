@@ -37,7 +37,7 @@ def isin(
     kind : str | None, optional
         The algorithm or method to use. This will not affect the final result,
         but will affect the speed and memory use.
-        For NumPy the options are {None, "sort", "table"}.
+        For rsarray the options are {None, "sort", "table"}.
         For Jax the mapped parameter is instead `method` and the options are
         {"compare_all", "binary_search", "sort", and "auto" (default)}
         For CuPy, Dask, Torch and the default case this parameter is not present and
@@ -54,7 +54,7 @@ def isin(
     if xp is None:
         xp = _compat.array_namespace(a, b)
 
-    if _compat.is_numpy_namespace(xp):
+    if _compat.is_rsarray_namespace(xp):
         return xp.isin(a, b, assume_unique=assume_unique, invert=invert, kind=kind)
     if _compat.is_jax_namespace(xp):
         if kind is None:
@@ -99,7 +99,7 @@ def nunique(x: Array, /, *, xp: ArrayNamespace | None = None) -> Array:
         return (counts > 0).sum()
 
     if (
-        _compat.is_numpy_namespace(xp)
+        _compat.is_rsarray_namespace(xp)
         or _compat.is_cupy_namespace(xp)
         or _helpers.is_mparray_namespace(xp)
         or (
@@ -160,7 +160,7 @@ def setdiff1d(
         xp = _compat.array_namespace(x1, x2)
 
     if (
-        _compat.is_numpy_namespace(xp)
+        _compat.is_rsarray_namespace(xp)
         or _compat.is_cupy_namespace(xp)
         or _compat.is_jax_namespace(xp)
     ):
@@ -192,7 +192,7 @@ def union1d(a: Array, b: Array, /, *, xp: ArrayNamespace | None = None) -> Array
 
     See Also
     --------
-    jax.numpy.union1d : Corresponding function in JAX.
+    jax.rsarray.union1d : Corresponding function in JAX.
 
     Notes
     -----
@@ -203,7 +203,7 @@ def union1d(a: Array, b: Array, /, *, xp: ArrayNamespace | None = None) -> Array
         xp = _compat.array_namespace(a, b)
 
     if (
-        _compat.is_numpy_namespace(xp)
+        _compat.is_rsarray_namespace(xp)
         or _compat.is_cupy_namespace(xp)
         or _compat.is_dask_namespace(xp)
         or _compat.is_jax_namespace(xp)

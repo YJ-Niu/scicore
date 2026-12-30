@@ -7,7 +7,7 @@
 
 These pages describe a general git_ and github_ workflow.
 
-This is not a comprehensive git_ reference. It's tailored to working with SciPy
+This is not a comprehensive git_ reference. It's tailored to working with SciCore
 and using the github_ hosting service. You may well find better or quicker ways
 of getting stuff done with git_, but these should get you started.
 

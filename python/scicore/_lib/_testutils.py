@@ -70,8 +70,8 @@ class PytestTester:
     """
     Run tests for this namespace
 
-    ``scipy.test()`` runs tests for all of SciPy, with the default settings.
-    When used from a submodule (e.g., ``scipy.cluster.test()``, only the tests
+    ``scicore.test()`` runs tests for all of SciCore, with the default settings.
+    When used from a submodule (e.g., ``scicore.cluster.test()``, only the tests
     for that namespace are run.
 
     Parameters
@@ -236,13 +236,13 @@ def check_free_memory(free_mb):
     import pytest
 
     try:
-        mem_free = _parse_size(os.environ['SCIPY_AVAILABLE_MEM'])
-        msg = '{} MB memory required, but environment SCIPY_AVAILABLE_MEM={}'.format(
-            free_mb, os.environ['SCIPY_AVAILABLE_MEM'])
+        mem_free = _parse_size(os.environ['SCICORE_AVAILABLE_MEM'])
+        msg = '{} MB memory required, but environment SCICORE_AVAILABLE_MEM={}'.format(
+            free_mb, os.environ['SCICORE_AVAILABLE_MEM'])
     except KeyError:
         mem_free = _get_mem_available()
         if mem_free is None:
-            pytest.skip("Could not determine available memory; set SCIPY_AVAILABLE_MEM "
+            pytest.skip("Could not determine available memory; set SCICORE_AVAILABLE_MEM "
                         "variable to free memory in MB to run the test.")
         msg = f'{free_mb} MB memory required, but {mem_free/1e6} MB available'
 

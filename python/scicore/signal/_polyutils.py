@@ -8,7 +8,7 @@ To distinguish the two sets, the "new-style" routine names start with `npp_`
 import warnings
 import scicore._external.array_api_extra as xpx
 from scicore._lib._array_api import (
-    xp_promote, xp_size, xp_device, is_numpy
+    xp_promote, xp_size, xp_device, is_rsarray
 )
 
 from rsarray.exceptions import RankWarning
@@ -52,7 +52,7 @@ def polyroots(coef, *, xp):
         return xp.asarray(np.linalg.eigvals(np.asarray(a)))
 
 
-# https://github.com/numpy/numpy/blob/v2.1.0/numpy/lib/_function_base_impl.py#L1874-L1925
+# https://github.com/rsarray/rsarray/blob/v2.1.0/rsarray/lib/_function_base_impl.py#L1874-L1925
 def _trim_zeros(filt, trim='fb'):
     first = 0
     trim = trim.upper()
@@ -72,9 +72,9 @@ def _trim_zeros(filt, trim='fb'):
     return filt[first:last]
 
 
-# For rsarray arrays, use scipy.linalg.lstsq;
+# For rsarray arrays, use scicore.linalg.lstsq;
 # For other backends,
-#   - use xp.linalg.lstsq, if available (cupy, torch, jax.numpy);
+#   - use xp.linalg.lstsq, if available (cupy, torch, jax.rsarray);
 #   - otherwise manually compute pseudoinverse via SVD factorization
 def _lstsq(a, b, xp=None, rcond=None):
     a, b = xp_promote(a, b, force_floating=True, xp=xp)
@@ -82,11 +82,11 @@ def _lstsq(a, b, xp=None, rcond=None):
     if rcond is None:
         rcond = xp.finfo(a.dtype).eps
 
-    if is_numpy(xp):
+    if is_rsarray(xp):
         from scicore.linalg import lstsq as s_lstsq
         return s_lstsq(a, b, cond=rcond)
     elif lstsq_func := getattr(xp.linalg, "lstsq", None):
-        # cupy, torch, jax.numpy all have xp.linalg.lstsq
+        # cupy, torch, jax.rsarray all have xp.linalg.lstsq
         return lstsq_func(a, b, rcond=rcond)
     else:
         # unknown array library: LSQ solve via pseudoinverse
@@ -108,7 +108,7 @@ def _lstsq(a, b, xp=None, rcond=None):
 # ### Old-style routines ###
 
 
-# https://github.com/numpy/numpy/blob/v2.2.0/numpy/lib/_polynomial_impl.py#L1232
+# https://github.com/rsarray/rsarray/blob/v2.2.0/rsarray/lib/_polynomial_impl.py#L1232
 def _poly1d(c_or_r, *, xp):
     """ Constructor of np.poly1d object from an array of coefficients (r=False)
     """
@@ -121,7 +121,7 @@ def _poly1d(c_or_r, *, xp):
     return c_or_r
 
 
-# https://github.com/numpy/numpy/blob/v2.2.0/numpy/lib/_polynomial_impl.py#L702-L779
+# https://github.com/rsarray/rsarray/blob/v2.2.0/rsarray/lib/_polynomial_impl.py#L702-L779
 def polyval(p, x, *, xp):
     """ Old-style polynomial, `np.polyval`
     """
@@ -136,7 +136,7 @@ def polyval(p, x, *, xp):
     return y
 
 
-# https://github.com/numpy/numpy/blob/v2.2.0/numpy/lib/_polynomial_impl.py#L34-L157
+# https://github.com/rsarray/rsarray/blob/v2.2.0/rsarray/lib/_polynomial_impl.py#L34-L157
 def poly(seq_of_zeros, *, xp):
     # Only reproduce the 1D variant of np.poly
     seq_of_zeros = xp.asarray(seq_of_zeros)
@@ -166,7 +166,7 @@ def poly(seq_of_zeros, *, xp):
     return a
 
 
-# https://github.com/numpy/numpy/blob/v2.2.0/numpy/lib/_polynomial_impl.py#L912
+# https://github.com/rsarray/rsarray/blob/v2.2.0/rsarray/lib/_polynomial_impl.py#L912
 def polymul(a1, a2, *, xp):
     a1, a2 = _poly1d(a1, xp=xp), _poly1d(a2, xp=xp)
 
@@ -179,7 +179,7 @@ def polymul(a1, a2, *, xp):
     return val
 
 
-# https://github.com/numpy/numpy/blob/v2.3.3/numpy/lib/_polynomial_impl.py#L459
+# https://github.com/rsarray/rsarray/blob/v2.3.3/rsarray/lib/_polynomial_impl.py#L459
 def polyfit(x, y, deg, *, xp, rcond=None):
     # only reproduce the variant with full=False, w=None, cov=False
     order = int(deg) + 1
@@ -225,7 +225,7 @@ def polyfit(x, y, deg, *, xp, rcond=None):
 # ### New-style routines ###
 
 
-# https://github.com/numpy/numpy/blob/v2.2.0/numpy/polynomial/polynomial.py#L663
+# https://github.com/rsarray/rsarray/blob/v2.2.0/rsarray/polynomial/polynomial.py#L663
 def npp_polyval(x, c, *, xp, tensor=True):
     if xp.isdtype(c.dtype, 'integral'):
         c = xp.astype(c, xpx.default_dtype(xp))
@@ -242,7 +242,7 @@ def npp_polyval(x, c, *, xp, tensor=True):
     return c0
 
 
-# https://github.com/numpy/numpy/blob/v2.2.0/numpy/polynomial/polynomial.py#L758-L842
+# https://github.com/rsarray/rsarray/blob/v2.2.0/rsarray/polynomial/polynomial.py#L758-L842
 def npp_polyvalfromroots(x, r, *, xp, tensor=True):
     r = xpx.atleast_nd(r, ndim=1, xp=xp)
     # if r.dtype.char in '?bBhHiIlLqQpP':

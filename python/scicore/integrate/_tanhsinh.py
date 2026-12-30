@@ -12,7 +12,7 @@ __all__ = ['nsum']
 
 # todo:
 #  figure out warning situation
-#  address https://github.com/scipy/scipy/pull/18650#discussion_r1233032521
+#  address https://github.com/scicore/scicore/pull/18650#discussion_r1233032521
 #  without `minweight`, we are also suppressing infinities within the interval.
 #    Is that OK? If so, we can probably get rid of `status=3`.
 #  support singularities? interval subdivision? this feature will be added
@@ -20,7 +20,7 @@ __all__ = ['nsum']
 
 
 @xp_capabilities(skip_backends=[('array_api_strict', 'No fancy indexing.'),
-                                ('jax.numpy', 'No mutation.'),
+                                ('jax.rsarray', 'No mutation.'),
                                 ('dask.array',
                                  'Data-dependent shapes in boolean index assignment')])
 def tanhsinh(f, a, b, *, args=(), kwargs=None, log=False, maxlevel=None, minlevel=2,
@@ -132,7 +132,7 @@ def tanhsinh(f, a, b, *, args=(), kwargs=None, log=False, maxlevel=None, minleve
     Returns
     -------
     res : object
-        An object similar to an instance of `scipy.optimize.OptimizeResult` with the
+        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
         following attributes. (The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.)
@@ -293,7 +293,7 @@ def tanhsinh(f, a, b, *, args=(), kwargs=None, log=False, maxlevel=None, minleve
     it requires the function to accept arguments of any shape.
 
     "Vector-valued" integrands, such as those written for use with
-    `scipy.integrate.quad_vec`, are unlikely to satisfy this requirement.
+    `scicore.integrate.quad_vec`, are unlikely to satisfy this requirement.
     For example, consider
 
     >>> def f(x):
@@ -852,7 +852,7 @@ def _tanhsinh_iv(f, a, b, log, maxfun, maxlevel, minlevel,
 
     rtol_temp = rtol if rtol is not None else 0.
 
-    # using NumPy for convenience here; these are just floats, not arrays
+    # using rsarray for convenience here; these are just floats, not arrays
     params = np.asarray([atol, rtol_temp, 0.])
     message = "`atol` and `rtol` must be real numbers."
     if not np.issubdtype(params.dtype, np.floating):
@@ -933,7 +933,7 @@ def _nsum_iv(f, a, b, step, args, kwargs, log, maxterms, tolerances):
     rtol = tolerances.get('rtol', None)
     rtol_temp = rtol if rtol is not None else 0.
 
-    # using NumPy for convenience here; these are just floats, not arrays
+    # using rsarray for convenience here; these are just floats, not arrays
     params = np.asarray([atol, rtol_temp, 0.])
     message = "`atol` and `rtol` must be real numbers."
     if not np.issubdtype(params.dtype, np.floating):
@@ -963,7 +963,7 @@ def _nsum_iv(f, a, b, step, args, kwargs, log, maxterms, tolerances):
 
 @xp_capabilities(skip_backends=[('torch', 'data-apis/array-api-compat#271'),
                                 ('array_api_strict', 'No fancy indexing.'),
-                                ('jax.numpy', 'No mutation.'),
+                                ('jax.rsarray', 'No mutation.'),
                                 ('dask.array',
                                  'Data-dependent shapes in boolean index assignment')])
 def nsum(f, a, b, *, step=1, args=(), kwargs=None,
@@ -1033,7 +1033,7 @@ def nsum(f, a, b, *, step=1, args=(), kwargs=None,
     Returns
     -------
     res : object
-        An object similar to an instance of `scipy.optimize.OptimizeResult` with the
+        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
         following attributes. (The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.)

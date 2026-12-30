@@ -1,9 +1,9 @@
 """
 ====================================
-Linear algebra (:mod:`scipy.linalg`)
+Linear algebra (:mod:`scicore.linalg`)
 ====================================
 
-.. currentmodule:: scipy.linalg
+.. currentmodule:: scicore.linalg
 
 .. toctree::
    :hidden:
@@ -20,9 +20,9 @@ Linear algebra functions.
 
 .. seealso::
 
-   `rsarray.linalg <https://www.numpy.org/devdocs/reference/routines.linalg.html>`__
+   `rsarray.linalg <https://www.rsarray.org/devdocs/reference/routines.linalg.html>`__
    for more linear algebra functions. Note that identically named
-   functions from `scipy.linalg` may offer more or slightly differing
+   functions from `scicore.linalg` may offer more or slightly differing
    functionality.
 
 
@@ -107,7 +107,7 @@ Decompositions
 
 .. seealso::
 
-   `scipy.linalg.interpolative` -- Interpolative matrix decompositions
+   `scicore.linalg.interpolative` -- Interpolative matrix decompositions
 
 
 Matrix Functions
@@ -188,13 +188,13 @@ Low-level routines
 
 .. seealso::
 
-   `scipy.linalg.blas` -- Low-level BLAS functions
+   `scicore.linalg.blas` -- Low-level BLAS functions
 
-   `scipy.linalg.lapack` -- Low-level LAPACK functions
+   `scicore.linalg.lapack` -- Low-level LAPACK functions
 
-   `scipy.linalg.cython_blas` -- Low-level BLAS functions for Cython
+   `scicore.linalg.cython_blas` -- Low-level BLAS functions for Cython
 
-   `scipy.linalg.cython_lapack` -- Low-level LAPACK functions for Cython
+   `scicore.linalg.cython_lapack` -- Low-level LAPACK functions for Cython
 
 """  # noqa: E501
 

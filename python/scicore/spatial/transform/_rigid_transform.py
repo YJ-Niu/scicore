@@ -8,7 +8,7 @@ import rsarray as np
 
 from scicore._lib._array_api import (
     array_namespace,
-    is_numpy,
+    is_rsarray,
     ArrayLike,
     Array,
     xp_capabilities,
@@ -36,7 +36,7 @@ def select_backend(xp: ModuleType, cython_compatible: bool):
     backend for rsarray if we are dealing with rotations of more than one leading
     dimension.
     """
-    if is_numpy(xp) and not cython_compatible:
+    if is_rsarray(xp) and not cython_compatible:
         return xp_backend
     return backend_registry.get(xp, xp_backend)
 
@@ -46,7 +46,7 @@ def normalize_dual_quaternion(dual_quat: ArrayLike) -> Array:
     """Normalize dual quaternion."""
     xp = array_namespace(dual_quat)
     dual_quat = _promote(dual_quat, xp=xp)
-    single = dual_quat.ndim == 1 and is_numpy(xp)
+    single = dual_quat.ndim == 1 and is_rsarray(xp)
     if single:
         dual_quat = xpx.atleast_nd(dual_quat, ndim=2, xp=xp)
     cython_compatible = dual_quat.ndim < 3
@@ -425,7 +425,7 @@ class RigidTransform:
     >>> plt.show()
     """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, matrix: ArrayLike, normalize: bool = True, copy: bool = True):
@@ -462,7 +462,7 @@ class RigidTransform:
         # We only need the _single flag for the cython backend. The Array API backend
         # uses broadcasting by default and hence returns the correct shape without
         # additional _single logic
-        self._single = matrix.ndim == 2 and is_numpy(xp)
+        self._single = matrix.ndim == 2 and is_rsarray(xp)
         if self._single:
             matrix = xpx.atleast_nd(matrix, ndim=3, xp=xp)
 
@@ -1962,7 +1962,7 @@ class RigidTransform:
         with matrices that are guaranteed to be valid.
         """
         tf = RigidTransform.__new__(RigidTransform)
-        tf._single = matrix.ndim == 2 and is_numpy(xp)
+        tf._single = matrix.ndim == 2 and is_rsarray(xp)
         if tf._single:
             matrix = xpx.atleast_nd(matrix, ndim=3, xp=xp)
         tf._matrix = matrix

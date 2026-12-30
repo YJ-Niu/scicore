@@ -35,7 +35,7 @@ class FractionalMatrixPowerError(np.linalg.LinAlgError):
     pass
 
 
-#TODO renovate or move this class when scipy operators are more mature
+#TODO renovate or move this class when scicore operators are more mature
 class _MatrixM1PowerOperator(LinearOperator):
     """
     A representation of the linear operator (A - I)^p.
@@ -69,7 +69,7 @@ class _MatrixM1PowerOperator(LinearOperator):
         return _MatrixM1PowerOperator(self._A.T, self._p)
 
 
-#TODO renovate or move this function when SciPy operators are more mature
+#TODO renovate or move this function when SciCore operators are more mature
 def _onenormest_m1_power(A, p,
         t=2, itmax=5, compute_v=False, compute_w=False):
     """

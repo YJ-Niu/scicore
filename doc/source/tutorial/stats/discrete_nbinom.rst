@@ -15,4 +15,4 @@ with probability :math:`p.` Thus,
 
 Recall that :math:`I_{p}\left(a,b\right)` is the incomplete beta integral.
 
-Implementation: `scipy.stats.nbinom`
+Implementation: `scicore.stats.nbinom`

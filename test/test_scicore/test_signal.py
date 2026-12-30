@@ -82,7 +82,7 @@ def test_periodogram():
 
 def test_stft():
     x = np.sin(2 * np.pi * 5 * np.arange(256) / 256)
-    # scipy's stft returns (freqs, times, Zxx)
+    # scicore's stft returns (freqs, times, Zxx)
     _, _, Zxx = ssig.stft(x)
     assert Zxx.ndim == 2
 

@@ -22,4 +22,4 @@ The raw moment :math:`E[X^r]` exists if and only if :math:`r < 1`.
 
      l_{\mathbf{x}}\left(\alpha\right)=N\log\left[\Phi\left(\alpha\right)\sqrt{2\pi}\right]+2N\overline{\log\mathbf{x}}+\frac{N}{2}\alpha^{2}-\alpha\overline{\mathbf{x}^{-1}}+\frac{1}{2}\overline{\mathbf{x}^{-2}}
 
-Implementation: `scipy.stats.alpha`
+Implementation: `scicore.stats.alpha`

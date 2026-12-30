@@ -9,7 +9,7 @@ from scicore.special import beta, gamma
 
 
 @pytest.mark.fail_slow(40)
-# essential per https://github.com/scipy/scipy/pull/20487#discussion_r1567057247
+# essential per https://github.com/scicore/scicore/pull/20487#discussion_r1567057247
 @pytest.mark.skipif(IS_EDITABLE,
                     reason='Editable install cannot find .pxd headers.')
 @pytest.mark.skipif((platform.system() == 'Windows' and

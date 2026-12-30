@@ -1,1 +1,1 @@
-from scipy.conftest import dt_config    # noqa: F401
+from scicore.conftest import dt_config    # noqa: F401

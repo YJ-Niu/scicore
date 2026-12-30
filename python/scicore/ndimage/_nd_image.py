@@ -1,6 +1,6 @@
 """Pure-rsarray reimplementation of the deleted C ``_nd_image`` extension.
 
-The functions below are faithful ports of the scipy.ndimage C core
+The functions below are faithful ports of the scicore.ndimage C core
 (``ni_filters.c``, ``ni_interpolation.c``, ``ni_morphology.c``,
 ``ni_splines.c``, ``ni_support.c``) onto :mod:`rsarray`.  They provide
 the n-dimensional image processing routines used by
@@ -116,12 +116,12 @@ def _normalize_origin(origin, ndim):
 
 # ---------------------------------------------------------------------------
 # boundary extension
-# (scipy ni_support.c NI_InitFilterOffsets / NI_ExtendLine semantics)
+# (scicore ni_support.c NI_InitFilterOffsets / NI_ExtendLine semantics)
 # ---------------------------------------------------------------------------
 def _boundary_index(cc, n, mode):
     """Map a possibly out-of-range integer index ``cc`` into ``[0, n)``.
 
-    Implements the per-axis boundary conditions of the scipy C core
+    Implements the per-axis boundary conditions of the scicore C core
     (integer form).  Returns ``None`` when the index is outside the array
     and the extension mode is constant (caller substitutes ``cval``).
     """
@@ -134,15 +134,15 @@ def _boundary_index(cc, n, mode):
     if 0 <= cc < n:
         return cc
     if mode == _MODE_REFLECT:
-        # scipy reflect: abcddcba|abcd|dcbaabcd (edge duplicated,
+        # scicore reflect: abcddcba|abcd|dcbaabcd (edge duplicated,
         # period 2*n) — ni_support.c NI_ExtendLine NI_EXTEND_REFLECT.
-        # NOTE: the scipy docs ASCII patterns for reflect/mirror are
+        # NOTE: the scicore docs ASCII patterns for reflect/mirror are
         # swapped relative to the C implementation; follow the C code.
         sz2 = 2 * n
         t = cc % sz2
         return t if t < n else sz2 - 1 - t
     if mode == _MODE_MIRROR:
-        # scipy mirror: cbabcdcb|abcd|cbabcdcb (edge not duplicated,
+        # scicore mirror: cbabcdcb|abcd|cbabcdcb (edge not duplicated,
         # period 2*(n-1)) — ni_support.c NI_ExtendLine NI_EXTEND_MIRROR.
         sz2 = 2 * n - 2
         t = cc % sz2
@@ -162,7 +162,7 @@ def _line_value(line, k, n, mode, cval):
 
 
 # ---------------------------------------------------------------------------
-# 1-D filters (scipy ni_filters.c)
+# 1-D filters (scicore ni_filters.c)
 # ---------------------------------------------------------------------------
 def correlate1d(input, weights, axis, output, mode, cval, origin=0):
     """Correlate the lines of ``input`` along ``axis`` with ``weights``."""
@@ -259,7 +259,7 @@ def min_or_max_filter1d(input, size, axis, output, mode, cval, origin=0,
 
 
 # ---------------------------------------------------------------------------
-# n-D filters with a footprint (scipy ni_filters.c NI_Correlate /
+# n-D filters with a footprint (scicore ni_filters.c NI_Correlate /
 # NI_MinOrMaxFilter)
 # ---------------------------------------------------------------------------
 def correlate(input, weights, output, mode, cval, origin=0):
@@ -350,7 +350,7 @@ def min_or_max_filter(input, footprint, structure, output, mode, cval,
 
 
 # ---------------------------------------------------------------------------
-# spline filter machinery (scipy ni_splines.c)
+# spline filter machinery (scicore ni_splines.c)
 # ---------------------------------------------------------------------------
 _SPLINE_POLES = {
     2: [-0.171572875253809902396622551580603843],
@@ -493,7 +493,7 @@ def spline_filter1d(input, order, axis, output, mode):
 
 
 # ---------------------------------------------------------------------------
-# geometric transforms (scipy ni_interpolation.c)
+# geometric transforms (scicore ni_interpolation.c)
 # ---------------------------------------------------------------------------
 def _map_coordinate(val, n, mode):
     """Map a (possibly fractional) coordinate outside [0, n) per boundary
@@ -559,7 +559,7 @@ def _map_coordinate(val, n, mode):
 
 def _spline_boundary_mode(mode):
     # Modes without an analytic prefilter use mirror extension for the
-    # spline footprint (scipy _get_spline_boundary_mode).
+    # spline footprint (scicore _get_spline_boundary_mode).
     if mode in (_MODE_CONSTANT, _MODE_WRAP):
         return _MODE_MIRROR
     return mode
@@ -735,7 +735,7 @@ def zoom_shift(input, zoom, shift, output, order, mode, cval, nprepad,
 
 
 # ---------------------------------------------------------------------------
-# binary morphology (scipy ni_morphology.c NI_BinaryErosion / 2)
+# binary morphology (scicore ni_morphology.c NI_BinaryErosion / 2)
 # ---------------------------------------------------------------------------
 def _structure_deltas(structure, origins):
     """Multi-index deltas of the true structure positions."""
@@ -754,7 +754,7 @@ def binary_erosion(input, structure, mask, output, bdr_value, origins,
                    invert, cit, flag):
     """Single binary erosion pass.
 
-    ``flag == 0``: fill ``output`` (scipy returns nothing).
+    ``flag == 0``: fill ``output`` (scicore returns nothing).
     ``flag == 1``: fill ``output`` and return ``(changed, coords)`` where
     ``coords`` is the list of multi-indices whose value changed.
     """
@@ -808,7 +808,7 @@ def binary_erosion(input, structure, mask, output, bdr_value, origins,
 def binary_erosion2(array, structure, mask, niter, origins, invert,
                     coordinate_list):
     """Iterated erosion on the coordinates changed by the previous pass
-    (scipy NI_BinaryErosion2).  ``array`` is modified in place."""
+    (scicore NI_BinaryErosion2).  ``array`` is modified in place."""
     origins = _normalize_origin(origins, array.ndim)
     deltas = _structure_deltas(structure, origins)
     a_shape = list(array.shape)
@@ -821,7 +821,7 @@ def binary_erosion2(array, structure, mask, niter, origins, invert,
     def set_false(p):
         _set_elem(array, p, (1 if invert else 0))
 
-    # scipy: non-mask pixels are erased up front (their original values are
+    # scicore: non-mask pixels are erased up front (their original values are
     # stashed in the mask array) and restored after the erosion loop.
     if mask is not None:
         saved = {}
@@ -899,7 +899,7 @@ def rank_filter(input, rank, footprint, output, mode, cval, origin=0):
 
 def generic_filter1d(input, function, filter_size, axis, output, mode, cval,
                      origin=0, extra_arguments=(), extra_keywords=None):
-    """1-D generic filter along ``axis`` (scipy ni_filters.c
+    """1-D generic filter along ``axis`` (scicore ni_filters.c
     NI_GenericFilter1D).  ``function`` is called once per line as
     ``function(input_line, output_line, *extra_arguments,
     **extra_keywords)``: ``input_line`` is the line extended to
@@ -942,7 +942,7 @@ def generic_filter1d(input, function, filter_size, axis, output, mode, cval,
 
 def generic_filter(input, function, footprint, output, mode, cval, origins,
                    extra_arguments=(), extra_keywords=None):
-    """N-D generic filter (scipy ni_filters.c NI_GenericFilter).
+    """N-D generic filter (scicore ni_filters.c NI_GenericFilter).
     ``function`` is called once per pixel as
     ``function(buffer, *extra_arguments, **extra_keywords)`` where
     ``buffer`` is the 1-D array of the (boundary-extended) footprint
@@ -994,7 +994,7 @@ def generic_filter(input, function, footprint, output, mode, cval, origins,
 
 
 # ---------------------------------------------------------------------------
-# fourier filters (port of the scipy ``ni_fourier.c`` core)
+# fourier filters (port of the scicore ``ni_fourier.c`` core)
 # ---------------------------------------------------------------------------
 
 _FOURIER_GAUSSIAN = 0
@@ -1129,7 +1129,7 @@ def fourier_shift(input, shifts, n, axis, output):
 
 
 def find_objects(input, max_label):
-    """Bounding-box slices for labels 1..max_label (scipy semantics: the
+    """Bounding-box slices for labels 1..max_label (scicore semantics: the
     label ``l`` is at index ``l-1``; a missing label yields ``None``)."""
     shape = list(input.shape)
     ndim = input.ndim
@@ -1170,7 +1170,7 @@ def value_indices(arr, ignoreIsNone, ignore_value_arr):
 
 
 def watershed_ift(input, markers, structure, output):
-    """Image foresting transform watershed (scipy ni_measurements.c
+    """Image foresting transform watershed (scicore ni_measurements.c
     NI_WatershedIFT): a multi-source Dijkstra over the structure
     neighbourhood.  The IFT cost of a pixel is the minimum, over all
     paths from any marker, of the sum of the input values of the pixels
@@ -1268,7 +1268,7 @@ convolve = correlate
 
 
 # ---------------------------------------------------------------------------
-# exact distance transform (scipy ``distance_transform_bf``)
+# exact distance transform (scicore ``distance_transform_bf``)
 # ---------------------------------------------------------------------------
 
 _DT_INF = float('inf')
@@ -1406,7 +1406,7 @@ def _dt_axis_transform(vals, ids, shape, ax, scale, transform):
 def distance_transform_bf(input, metric, sampling, distances, features):
     """Exact distance transform: distance to the nearest background pixel.
 
-    Mirrors the scipy C entry point.  ``input`` is the wrapper-encoded
+    Mirrors the scicore C entry point.  ``input`` is the wrapper-encoded
     array (interior foreground 1, boundary foreground 0, background -1);
     entries < 0 are the distance sources.  metric: 1 = euclidean,
     2 = city block (L1), 3 = chessboard (L-inf).  ``distances`` (float64

@@ -16,7 +16,7 @@ def get_submodule_paths():
                            submodule_paths]
     # super-directories
     submodule_paths.append(os.path.join(root_directory, 'subprojects'))
-    submodule_paths.append(os.path.join(root_directory, 'scipy/_external'))
+    submodule_paths.append(os.path.join(root_directory, 'scicore/_external'))
     return submodule_paths
 
 

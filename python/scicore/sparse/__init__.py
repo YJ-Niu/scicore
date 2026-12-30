@@ -1,9 +1,9 @@
 r"""
 ===================================
-Sparse arrays (:mod:`scipy.sparse`)
+Sparse arrays (:mod:`scicore.sparse`)
 ===================================
 
-.. currentmodule:: scipy.sparse
+.. currentmodule:: scicore.sparse
 
 .. toctree::
    :hidden:
@@ -13,11 +13,11 @@ Sparse arrays (:mod:`scipy.sparse`)
    sparse.migration_to_sparray
    sparse.spmatrix_api
 
-SciPy 2-D sparse array package for numeric data.
+SciCore 2-D sparse array package for numeric data.
 
 .. warning::
 
-   SciPy sparse is shifting from a sparse matrix interface to a sparse
+   SciCore sparse is shifting from a sparse matrix interface to a sparse
    array interface. In the next few releases we expect to deprecate the
    sparse matrix interface. For documentation of the matrix
    interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
@@ -136,17 +136,17 @@ There are seven available sparse array types:
 
 To construct an array efficiently, use any of `coo_array`,
 `dok_array` or `lil_array`. They each support basic slicing
-and fancy indexing with a similar syntax to NumPy arrays.
+and fancy indexing with a similar syntax to rsarray arrays.
 The COO format is recommended and other formats use it under the hood to
 allow efficient construction using data values and coordinate arrays.
 
-Despite their similarity to NumPy arrays, it is **strongly discouraged**
-to use NumPy functions directly on these arrays because NumPy typically
+Despite their similarity to rsarray arrays, it is **strongly discouraged**
+to use rsarray functions directly on these arrays because rsarray typically
 treats them as generic Python objects rather than arrays, leading to
-unexpected (and incorrect) results. If you are tempted to apply a NumPy
-function to these arrays, check if SciPy has its own implementation
+unexpected (and incorrect) results. If you are tempted to apply a rsarray
+function to these arrays, check if SciCore has its own implementation
 for the given sparse array class and, if not, **convert the sparse array
-to a NumPy array** (e.g., using the `toarray` method of the class)
+to a rsarray array** (e.g., using the `toarray` method of the class)
 before applying the method.
 
 All conversions among the CSR, CSC, and COO formats are efficient,

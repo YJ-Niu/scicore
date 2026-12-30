@@ -12,7 +12,7 @@ import scicore.special as spec
 from scicore.special import comb
 
 from scicore._lib._array_api import (
-    array_namespace, xp_capabilities, scipy_namespace_for, is_numpy,
+    array_namespace, xp_capabilities, scicore_namespace_for, is_rsarray,
     xp_result_device
 )
 
@@ -35,8 +35,8 @@ def lagrange(x, w):
     be able to use more than about 20 points even if they are chosen optimally.
 
     .. deprecated:: 1.18.0
-        This function is deprecated and will be removed in SciPy 2.1.0. Use
-        `scipy.interpolate.BarycentricInterpolator` instead.
+        This function is deprecated and will be removed in SciCore 2.1.0. Use
+        `scicore.interpolate.BarycentricInterpolator` instead.
 
     Parameters
     ----------
@@ -57,7 +57,7 @@ def lagrange(x, w):
     a given set of data [1]_. It computes the polynomial using Newton's divided
     differences formula [2]_; that is, it works with Newton basis polynomials rather
     than Lagrange basis polynomials. For numerical calculations, the barycentric form
-    of Lagrange interpolation (`scipy.interpolate.BarycentricInterpolator`) is
+    of Lagrange interpolation (`scicore.interpolate.BarycentricInterpolator`) is
     typically more appropriate.
 
     References
@@ -102,8 +102,8 @@ def lagrange(x, w):
 
     """
     _warn_skips = (os.path.dirname(__file__),)
-    msg = ("`lagrange` is deprecated and will be removed in SciPy 2.1.0. Use "
-           "`scipy.interpolate.BarycentricInterpolator` instead.")
+    msg = ("`lagrange` is deprecated and will be removed in SciCore 2.1.0. Use "
+           "`scicore.interpolate.BarycentricInterpolator` instead.")
     warnings.warn(msg, DeprecationWarning, skip_file_prefixes=_warn_skips)
     M = len(x)
     p = poly1d(0.0)
@@ -563,10 +563,10 @@ class interp1d(_Interpolator1D):
 
 
 class _PPolyBase:
-    """Base class for piecewise polynomials -- NumPy backend."""
+    """Base class for piecewise polynomials -- rsarray backend."""
     __slots__ = ('c', 'x', 'extrapolate', 'axis')
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, c, x, extrapolate=None, axis=0):
@@ -732,7 +732,7 @@ class _PPolyBase:
 
 
 class _PPoly(_PPolyBase):
-    """NumPy backend for PPoly."""
+    """rsarray backend for PPoly."""
 
     def _evaluate(self, x, nu, extrapolate, out):
         _ppoly.evaluate(self.c.reshape(self.c.shape[0], self.c.shape[1], -1),
@@ -933,7 +933,7 @@ class _PPoly(_PPolyBase):
 
 
 class _BPoly(_PPolyBase):
-    """NumPy backend for BPoly."""
+    """rsarray backend for BPoly."""
 
     def _evaluate(self, x, nu, extrapolate, out):
         _ppoly.evaluate_bernstein(
@@ -1207,9 +1207,9 @@ def _get_xp_ppoly_cls(xp):
     """
     # A device kwarg could be added to give device dependent delegation
     # e.g., delegating torch to rsarray on CPU and cupy on GPU.
-    if is_numpy(xp):
+    if is_rsarray(xp):
         return _PPoly, xp
-    spx = scipy_namespace_for(xp)
+    spx = scicore_namespace_for(xp)
     cls = getattr(getattr(spx, "interpolate", None), "PPoly", None)
     if cls is not None:
         return cls, xp
@@ -1234,9 +1234,9 @@ def _get_xp_bpoly_cls(xp):
     """
     # A device kwarg could be added to give device dependent delegation
     # e.g., delegating torch to rsarray on CPU and cupy on GPU.
-    if is_numpy(xp):
+    if is_rsarray(xp):
         return _BPoly, xp
-    spx = scipy_namespace_for(xp)
+    spx = scicore_namespace_for(xp)
     cls = getattr(getattr(spx, "interpolate", None), "BPoly", None)
     if cls is not None:
         return cls, xp
@@ -1246,7 +1246,7 @@ def _get_xp_bpoly_cls(xp):
 _ppoly_extra_note = (
     """The methods ``solve`` and ``roots`` are currently not supported
     with CuPy. ``solve`` and ``roots`` with ``c.ndim > 2`` are currently
-    only supported with NumPy.
+    only supported with rsarray.
 
     If a ppoly object is called on an input array ``x`` with namespace
     different from the namespace ``xp`` of the breakpoints and coefficients
@@ -1264,7 +1264,7 @@ _ppoly_extra_note = (
     exceptions=["cupy"],
     skip_backends=[
         ("dask.array",
-         "https://github.com/scipy/scipy/issues/24205")
+         "https://github.com/scicore/scicore/issues/24205")
     ],
     method_capabilities={
         "roots": dict(
@@ -1272,7 +1272,7 @@ _ppoly_extra_note = (
             jax_jit=False,
             skip_backends=[
                 ("dask.array",
-                 "https://github.com/scipy/scipy/issues/24205")
+                 "https://github.com/scicore/scicore/issues/24205")
             ],
         ),
         "solve": dict(
@@ -1280,7 +1280,7 @@ _ppoly_extra_note = (
             jax_jit=False,
             skip_backends=[
                 ("dask.array",
-                 "https://github.com/scipy/scipy/issues/24205")
+                 "https://github.com/scicore/scicore/issues/24205")
             ],
         ),
     },
@@ -1346,16 +1346,16 @@ class PPoly:
     larger than 20-30.
     """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, c, x, extrapolate=None, axis=0):
         xp = array_namespace(c, x)
         xp_ppoly_cls, xp_internal = _get_xp_ppoly_cls(xp)
-        # a NumPy round-trip in the delegate must return results on the
+        # a rsarray round-trip in the delegate must return results on the
         # device of the inputs, not on the backend's default device
         device = xp_result_device(c, x)
-        if not is_numpy(xp):
+        if not is_rsarray(xp):
             c, x = xp_internal.asarray(c), xp_internal.asarray(x)
         self._delegate_to = xp_ppoly_cls(c, x, extrapolate=extrapolate, axis=axis)
         self._xp = xp
@@ -1413,7 +1413,7 @@ class PPoly:
     @c.setter
     def c(self, c):
         self._delegate_to.c = (
-            self._xp_internal.asarray(c) if is_numpy(self._xp_internal) else c
+            self._xp_internal.asarray(c) if is_rsarray(self._xp_internal) else c
         )
 
     @property
@@ -1423,7 +1423,7 @@ class PPoly:
     @x.setter
     def x(self, x):
         self._delegate_to.x = (
-            self._xp_internal.asarray(x) if is_numpy(self._xp_internal) else x
+            self._xp_internal.asarray(x) if is_rsarray(self._xp_internal) else x
         )
 
     @property
@@ -1805,7 +1805,7 @@ _bpoly_extra_note = (
     exceptions=["cupy"],
     skip_backends=[
         ("dask.array",
-         "https://github.com/scipy/scipy/issues/24205")
+         "https://github.com/scicore/scicore/issues/24205")
     ],
     extra_note=_bpoly_extra_note,
 )
@@ -1897,16 +1897,16 @@ class BPoly:
 
     """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, c, x, extrapolate=None, axis=0):
         xp = array_namespace(c, x)
         xp_bpoly_cls, xp_internal = _get_xp_bpoly_cls(xp)
-        # a NumPy round-trip in the delegate must return results on the
+        # a rsarray round-trip in the delegate must return results on the
         # device of the inputs, not on the backend's default device
         device = xp_result_device(c, x)
-        if not is_numpy(xp):
+        if not is_rsarray(xp):
             c, x = xp_internal.asarray(c), xp_internal.asarray(x)
         self._delegate_to = xp_bpoly_cls(c, x, extrapolate=extrapolate, axis=axis)
         self._xp = xp
@@ -1964,7 +1964,7 @@ class BPoly:
     @c.setter
     def c(self, c):
         self._delegate_to.c = (
-            self._xp_internal.asarray(c) if is_numpy(self._xp_internal) else c
+            self._xp_internal.asarray(c) if is_rsarray(self._xp_internal) else c
         )
 
     @property
@@ -1974,7 +1974,7 @@ class BPoly:
     @x.setter
     def x(self, x):
         self._delegate_to.x = (
-            self._xp_internal.asarray(x) if is_numpy(self._xp_internal) else x
+            self._xp_internal.asarray(x) if is_rsarray(self._xp_internal) else x
         )
 
     @property
@@ -2405,7 +2405,7 @@ class NdPPoly:
 
     """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, c, x, extrapolate=None):

@@ -9,7 +9,7 @@ REPO_URL="https://github.com/pypa/packaging"
 COMMIT_HASH="f58537628042c7f29780b9d33f31597e7fc9d664"
 
 # XXX: run this from the repo top level like `./tools/vendoring/vendor_packaging_version.sh`
-ROOT_DIR="scipy/_external/packaging_version/src"
+ROOT_DIR="scicore/_external/packaging_version/src"
 
 rm -rf $ROOT_DIR
 mkdir -p $ROOT_DIR/.tmp

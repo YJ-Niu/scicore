@@ -1,3 +1,3 @@
-[submodule "doc/source/_static/scipy-mathjax"]
-	path = doc/source/_static/scipy-mathjax
-	url = https://github.com/scipy/scipy-mathjax.git
+[submodule "doc/source/_static/scicore-mathjax"]
+	path = doc/source/_static/scicore-mathjax
+	url = https://github.com/scicore/scicore-mathjax.git

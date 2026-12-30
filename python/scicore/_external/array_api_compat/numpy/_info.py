@@ -9,8 +9,8 @@ more details.
 """
 from __future__ import annotations
 
-from numpy import bool_ as bool
-from numpy import (
+from rsarray import bool_ as bool
+from rsarray import (
     complex64,
     complex128,
     dtype,
@@ -33,7 +33,7 @@ from ._typing import Device, DType
 
 class __array_namespace_info__:
     """
-    Get the array API inspection namespace for NumPy.
+    Get the array API inspection namespace for rsarray.
 
     The array API inspection namespace defines the following functions:
 
@@ -50,20 +50,20 @@ class __array_namespace_info__:
     Returns
     -------
     info : ModuleType
-        The array API inspection namespace for NumPy.
+        The array API inspection namespace for rsarray.
 
     Examples
     --------
     >>> info = np.__array_namespace_info__()
     >>> info.default_dtypes()
-    {'real floating': numpy.float64,
-     'complex floating': numpy.complex128,
-     'integral': numpy.int64,
-     'indexing': numpy.int64}
+    {'real floating': rsarray.float64,
+     'complex floating': rsarray.complex128,
+     'integral': rsarray.int64,
+     'indexing': rsarray.int64}
 
     """
 
-    __module__ = 'numpy'
+    __module__ = 'rsarray'
 
     def capabilities(self):
         """
@@ -72,11 +72,11 @@ class __array_namespace_info__:
         The resulting dictionary has the following keys:
 
         - **"boolean indexing"**: boolean indicating whether an array library
-          supports boolean indexing. Always ``True`` for NumPy.
+          supports boolean indexing. Always ``True`` for rsarray.
 
         - **"data-dependent shapes"**: boolean indicating whether an array
           library supports data-dependent output shapes. Always ``True`` for
-          NumPy.
+          rsarray.
 
         See
         https://data-apis.org/array-api/latest/API_specification/generated/array_api.info.capabilities.html
@@ -111,9 +111,9 @@ class __array_namespace_info__:
 
     def default_device(self):
         """
-        The default device used for new NumPy arrays.
+        The default device used for new rsarray arrays.
 
-        For NumPy, this always returns ``'cpu'``.
+        For rsarray, this always returns ``'cpu'``.
 
         See Also
         --------
@@ -125,7 +125,7 @@ class __array_namespace_info__:
         Returns
         -------
         device : Device
-            The default device used for new NumPy arrays.
+            The default device used for new rsarray arrays.
 
         Examples
         --------
@@ -142,25 +142,25 @@ class __array_namespace_info__:
         device: Device | None = None,
     ) -> DefaultDTypes:
         """
-        The default data types used for new NumPy arrays.
+        The default data types used for new rsarray arrays.
 
-        For NumPy, this always returns the following dictionary:
+        For rsarray, this always returns the following dictionary:
 
-        - **"real floating"**: ``numpy.float64``
-        - **"complex floating"**: ``numpy.complex128``
-        - **"integral"**: ``numpy.intp``
-        - **"indexing"**: ``numpy.intp``
+        - **"real floating"**: ``rsarray.float64``
+        - **"complex floating"**: ``rsarray.complex128``
+        - **"integral"**: ``rsarray.intp``
+        - **"indexing"**: ``rsarray.intp``
 
         Parameters
         ----------
         device : str, optional
-            The device to get the default data types for. For NumPy, only
+            The device to get the default data types for. For rsarray, only
             ``'cpu'`` is allowed.
 
         Returns
         -------
         dtypes : dict
-            A dictionary describing the default data types used for new NumPy
+            A dictionary describing the default data types used for new rsarray
             arrays.
 
         See Also
@@ -174,10 +174,10 @@ class __array_namespace_info__:
         --------
         >>> info = np.__array_namespace_info__()
         >>> info.default_dtypes()
-        {'real floating': numpy.float64,
-         'complex floating': numpy.complex128,
-         'integral': numpy.int64,
-         'indexing': numpy.int64}
+        {'real floating': rsarray.float64,
+         'complex floating': rsarray.complex128,
+         'integral': rsarray.int64,
+         'indexing': rsarray.int64}
 
         """
         if device not in ["cpu", None]:
@@ -199,7 +199,7 @@ class __array_namespace_info__:
         kind: str | tuple[str, ...] | None = None,
     ) -> dict[str, DType]:
         """
-        The array API data types supported by NumPy.
+        The array API data types supported by rsarray.
 
         Note that this function only returns data types that are defined by
         the array API.
@@ -207,7 +207,7 @@ class __array_namespace_info__:
         Parameters
         ----------
         device : str, optional
-            The device to get the data types for. For NumPy, only ``'cpu'`` is
+            The device to get the data types for. For rsarray, only ``'cpu'`` is
             allowed.
         kind : str or tuple of str, optional
             The kind of data types to return. If ``None``, all data types are
@@ -233,7 +233,7 @@ class __array_namespace_info__:
         -------
         dtypes : dict
             A dictionary mapping the names of data types to the corresponding
-            NumPy data types.
+            rsarray data types.
 
         See Also
         --------
@@ -246,10 +246,10 @@ class __array_namespace_info__:
         --------
         >>> info = np.__array_namespace_info__()
         >>> info.dtypes(kind='signed integer')
-        {'int8': numpy.int8,
-         'int16': numpy.int16,
-         'int32': numpy.int32,
-         'int64': numpy.int64}
+        {'int8': rsarray.int8,
+         'int16': rsarray.int16,
+         'int32': rsarray.int32,
+         'int64': rsarray.int64}
 
         """
         if device not in ["cpu", None]:
@@ -334,14 +334,14 @@ class __array_namespace_info__:
 
     def devices(self) -> tuple[Device]:
         """
-        The devices supported by NumPy.
+        The devices supported by rsarray.
 
-        For NumPy, this always returns ``['cpu']``.
+        For rsarray, this always returns ``['cpu']``.
 
         Returns
         -------
         devices : list[Device]
-            The devices supported by NumPy.
+            The devices supported by rsarray.
 
         See Also
         --------

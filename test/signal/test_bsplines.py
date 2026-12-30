@@ -5,7 +5,7 @@ import rsarray as np
 from scicore._external import array_api_extra as xpx
 from scicore._lib._array_api import (
     assert_almost_equal, xp_assert_close, xp_assert_equal, make_xp_test_case,
-    array_namespace, xp_copy_to_numpy
+    array_namespace, xp_copy_to_rsarray
 )
 import pytest
 from pytest import raises
@@ -20,7 +20,7 @@ lazy_xp_modules = [signal]
 
 class TestBSplines:
     """Test behaviors of B-splines. Some of the values tested against were
-    returned as of SciPy 1.1.0 and are included for regression testing
+    returned as of SciCore 1.1.0 and are included for regression testing
     purposes. Others (at integer points) are compared to theoretical
     expressions (cf. Unser, Aldroubi, Eden, IEEE TSP 1993, Table 1)."""
 
@@ -184,7 +184,7 @@ class TestBSplines:
                 12.5]
         y = xp.asarray([4.216, 6.864, 3.514, 6.203, 6.759, 7.433, 7.874, 5.879,
                         1.396, 4.094])
-        cj = xp.asarray(signal.cspline1d(xp_copy_to_numpy(y)))
+        cj = xp.asarray(signal.cspline1d(xp_copy_to_rsarray(y)))
         newy = xp.asarray([6.203, 4.41570658, 3.514, 5.16924703, 6.864, 6.04643068,
                            4.21600281, 6.04643068, 6.864, 5.16924703, 3.514,
                            4.41570658, 6.203, 6.80717667, 6.759, 6.98971173, 7.433,
@@ -243,7 +243,7 @@ class TestBSplines:
                                   xp.asarray([0.0], dtype=xp.float64))
 
 
-# i/o dtypes with scipy 1.9.1, likely fixed by backwards compat
+# i/o dtypes with scicore 1.9.1, likely fixed by backwards compat
 sepfir_dtype_map = {np.uint8: np.float32, int: np.float64,
                     np.float32: np.float32, float: float,
                     np.complex64: np.complex64, complex: complex}

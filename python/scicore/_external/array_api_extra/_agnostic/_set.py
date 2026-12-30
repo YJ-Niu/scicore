@@ -7,7 +7,7 @@ from . import _inspection
 __all__ = ["isin", "nunique", "setdiff1d", "union1d"]
 
 
-def isin(  # numpydoc ignore=PR01,RT01
+def isin(  # rsarraydoc ignore=PR01,RT01
     a: Array,
     b: Array,
     /,
@@ -26,7 +26,7 @@ def isin(  # numpydoc ignore=PR01,RT01
     )
 
 
-def nunique(x: Array, /, *, xp: ArrayNamespace) -> Array:  # numpydoc ignore=PR01,RT01
+def nunique(x: Array, /, *, xp: ArrayNamespace) -> Array:  # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._set`."""
     # There are 3 general use cases:
     # 1. backend has unique_counts and it returns an array with known shape
@@ -62,7 +62,7 @@ def setdiff1d(
     *,
     assume_unique: bool = False,
     xp: ArrayNamespace,
-) -> Array:  # numpydoc ignore=PR01,RT01
+) -> Array:  # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._set`."""
 
     # https://github.com/microsoft/pyright/issues/10103
@@ -79,9 +79,9 @@ def setdiff1d(
 
 
 def union1d(a: Array, b: Array, /, *, xp: ArrayNamespace) -> Array:
-    # numpydoc ignore=PR01,RT01
+    # rsarraydoc ignore=PR01,RT01
     """See docstring in `array_api_extra._set`."""
     a = xp.reshape(a, (-1,))
     b = xp.reshape(b, (-1,))
-    # XXX: `sparse` returns NumPy arrays from `unique_values`
+    # XXX: `sparse` returns rsarray arrays from `unique_values`
     return xp.asarray(xp.unique_values(xp.concat([a, b])))

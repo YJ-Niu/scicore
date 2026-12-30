@@ -215,7 +215,7 @@ def solve(a, b, lower=False, overwrite_a=False,
 
     # backwards compatibility
     if np.issubdtype(a1.dtype, np.complexfloating) and transposed:
-        raise NotImplementedError('scipy.linalg.solve can currently '
+        raise NotImplementedError('scicore.linalg.solve can currently '
                                   'not solve a^T x = b or a^H x = b '
                                   'for complex matrices.')
 
@@ -866,7 +866,7 @@ def solve_circulant(c, b, singular='raise', tol=None,
     -----
     For a 1-D vector `c` with length `m`, and an array `b` with shape ``(m, ...)``,
     ``solve_circulant(c, b)`` returns the same result as ``solve(circulant(c), b)``
-    where `solve` and `circulant` are from `scipy.linalg`.
+    where `solve` and `circulant` are from `scicore.linalg`.
 
     .. versionadded:: 0.16.0
 
@@ -880,7 +880,7 @@ def solve_circulant(c, b, singular='raise', tol=None,
     >>> solve_circulant(c, b)
     array([ 0.75, -0.25,  0.25])
 
-    Compare that result to solving the system with `scipy.linalg.solve`:
+    Compare that result to solving the system with `scicore.linalg.solve`:
 
     >>> solve(circulant(c), b)
     array([ 0.75, -0.25,  0.25])
@@ -896,7 +896,7 @@ def solve_circulant(c, b, singular='raise', tol=None,
     >>> solve_circulant(c, b, singular='lstsq')
     array([ 0.25,  1.25,  2.25,  1.25])
 
-    Compare to `scipy.linalg.lstsq`:
+    Compare to `scicore.linalg.lstsq`:
 
     >>> x, resid, rnk, s = lstsq(circulant(c), b)
     >>> x
@@ -1322,7 +1322,7 @@ def lstsq(a, b, cond=None, overwrite_a=False, overwrite_b=False,
 
     See Also
     --------
-    scipy.optimize.nnls : linear least squares with non-negativity constraint
+    scicore.optimize.nnls : linear least squares with non-negativity constraint
 
     Notes
     -----
@@ -1989,9 +1989,9 @@ def matmul_toeplitz(c_or_cr, x, check_finite=False, workers=None):
         Disabling may give a performance gain, but may result in problems
         (result entirely NaNs) if the inputs do contain infinities or NaNs.
     workers : int, optional
-        To pass to scipy.fft.fft and ifft. Maximum number of workers to use
+        To pass to scicore.fft.fft and ifft. Maximum number of workers to use
         for parallel computation. If negative, the value wraps around from
-        ``os.cpu_count()``. See scipy.fft.fft for more details.
+        ``os.cpu_count()``. See scicore.fft.fft for more details.
 
     Returns
     -------
@@ -2010,7 +2010,7 @@ def matmul_toeplitz(c_or_cr, x, check_finite=False, workers=None):
     to efficiently calculate the matrix-matrix product.
 
     Because the computation is based on the FFT, integer inputs will
-    result in floating point outputs.  This is unlike NumPy's `matmul`,
+    result in floating point outputs.  This is unlike rsarray's `matmul`,
     which preserves the data type of the input.
 
     This is partly based on the implementation that can be found in [1]_,

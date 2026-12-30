@@ -36,10 +36,10 @@ class __array_namespace_info__:
     --------
     >>> info = xp.__array_namespace_info__()
     >>> info.default_dtypes()
-    {'real floating': numpy.float64,
-     'complex floating': numpy.complex128,
-     'integral': numpy.int64,
-     'indexing': numpy.int64}
+    {'real floating': rsarray.float64,
+     'complex floating': rsarray.complex128,
+     'integral': rsarray.int64,
+     'indexing': rsarray.int64}
 
     """
 
@@ -299,10 +299,10 @@ class __array_namespace_info__:
         --------
         >>> info = xp.__array_namespace_info__()
         >>> info.dtypes(kind='signed integer')
-        {'int8': numpy.int8,
-         'int16': numpy.int16,
-         'int32': numpy.int32,
-         'int64': numpy.int64}
+        {'int8': rsarray.int8,
+         'int16': rsarray.int16,
+         'int32': rsarray.int32,
+         'int64': rsarray.int64}
 
         """
         res = self._dtypes(kind)

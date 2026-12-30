@@ -4,14 +4,14 @@
     BASED ON WILKINSON'S STATISTICS QUIZ
     https://www.stanford.edu/~clint/bench/wilk.txt
 
-    Additional tests by a host of SciPy developers.
+    Additional tests by a host of SciCore developers.
 """
 import math
 import os
 import warnings
 from collections import namedtuple
 from itertools import product
-import hypothesis.extra.numpy as npst
+import hypothesis.extra.rsarray as npst
 import hypothesis
 import contextlib
 
@@ -39,8 +39,8 @@ from scicore.stats._stats_py import (_chk_asarray, _moment,
 from scicore._lib._util import AxisError
 from scicore.conftest import skip_xp_invalid_arg
 from scicore._lib._array_api import (array_namespace, eager_warns, is_lazy_array,
-                                   is_numpy, is_torch, xp_size,
-                                   SCIPY_ARRAY_API, make_xp_test_case, xp_ravel,
+                                   is_rsarray, is_torch, xp_size,
+                                   SCICORE_ARRAY_API, make_xp_test_case, xp_ravel,
                                    xp_swapaxes, xp_result_type, is_jax, is_cupy,
                                    xp_copy, xp_promote, make_xp_pytest_param,
                                    is_array_api_strict)
@@ -48,7 +48,7 @@ from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal, xp_a
 import scicore._external.array_api_extra as xpx
 from scicore._lib._util import _apply_over_batch
 
-pytestmark = pytest.mark.filterwarnings("ignore:Support for NumPy masked arrays is deprecated:DeprecationWarning")  # noqa: E501
+pytestmark = pytest.mark.filterwarnings("ignore:Support for rsarray masked arrays is deprecated:DeprecationWarning")  # noqa: E501
 
 lazy_xp_modules = [stats]
 skip_xp_backends = pytest.mark.skip_xp_backends
@@ -195,7 +195,7 @@ class TestTrimmedStats:
         xp_assert_equal(res, xp.asarray([np.nan, 4, 8, 12]))
 
     @pytest.mark.parametrize('tfun', [stats.tmin, stats.tmax])
-    def test_tmin_tmax_scalar_input(self, tfun):  # scalar inputs are NumPy only
+    def test_tmin_tmax_scalar_input(self, tfun):  # scalar inputs are rsarray only
         assert_equal(tfun(4), 4)
 
     @skip_xp_backends(eager_only=True, reason="lazy -> reduced nan_policy capabilities")
@@ -422,7 +422,7 @@ class TestPearsonr:
 
     def test_constant_input(self, xp):
         # Zero variance input
-        # See https://github.com/scipy/scipy/issues/3728
+        # See https://github.com/scicore/scicore/issues/3728
         x = xp.asarray([0.667, 0.667, 0.667])
         y = xp.asarray([0.123, 0.456, 0.789])
         msg = "An input array is constant"
@@ -447,7 +447,7 @@ class TestPearsonr:
     def test_very_small_input_values(self, xp):
         # Very small values in an input.  A naive implementation will
         # suffer from underflow.
-        # See https://github.com/scipy/scipy/issues/9353
+        # See https://github.com/scicore/scicore/issues/9353
         x = xp.asarray([0.004434375, 0.004756007, 0.003911996, 0.0038005, 0.003409971],
                        dtype=xp.float64)
         y = xp.asarray([2.48e-188, 7.41e-181, 4.09e-208, 2.08e-223, 2.66e-245],
@@ -462,7 +462,7 @@ class TestPearsonr:
     def test_very_large_input_values(self, xp):
         # Very large values in an input.  A naive implementation will
         # suffer from overflow.
-        # See https://github.com/scipy/scipy/issues/8980
+        # See https://github.com/scicore/scicore/issues/8980
         x = 1e90*xp.asarray([0, 0, 0, 1, 1, 1, 1], dtype=xp.float64)
         y = 1e90*xp.arange(7, dtype=xp.float64)
 
@@ -490,7 +490,7 @@ class TestPearsonr:
     @pytest.mark.filterwarnings("ignore:divide by zero encountered:RuntimeWarning:dask")
     def test_length_two_pos1(self, xp):
         # Inputs with length 2.
-        # See https://github.com/scipy/scipy/issues/7730
+        # See https://github.com/scicore/scicore/issues/7730
         x = xp.asarray([1., 2.])
         y = xp.asarray([3., 5.])
         res = stats.pearsonr(x, y)
@@ -506,7 +506,7 @@ class TestPearsonr:
     @pytest.mark.filterwarnings("ignore:divide by zero encountered:RuntimeWarning:dask")
     def test_length_two_neg1(self, xp):
         # Inputs with length 2.
-        # See https://github.com/scipy/scipy/issues/7730
+        # See https://github.com/scicore/scicore/issues/7730
         x = xp.asarray([2., 1.])
         y = xp.asarray([3., 5.])
         res = stats.pearsonr(x, y)
@@ -521,8 +521,8 @@ class TestPearsonr:
     @pytest.mark.filterwarnings("ignore:invalid value encountered in divide")
     def test_length_two_constant_input(self, xp):
         # Zero variance input
-        # See https://github.com/scipy/scipy/issues/3728
-        # and https://github.com/scipy/scipy/issues/7730
+        # See https://github.com/scicore/scicore/issues/3728
+        # and https://github.com/scicore/scicore/issues/7730
         x = xp.asarray([0.667, 0.667])
         y = xp.asarray([0.123, 0.456])
         msg = "An input array is constant"
@@ -705,8 +705,8 @@ class TestPearsonr:
         with pytest.raises(ValueError, match=message):
             stats.pearsonr(x, xp.ones((3, 5)), axis=1)
 
-        message = '`method` must be `None` if arguments are not NumPy arrays.'
-        if not is_numpy(xp):
+        message = '`method` must be `None` if arguments are not rsarray arrays.'
+        if not is_rsarray(xp):
             x = xp.arange(10)
             with pytest.raises(ValueError, match=message):
                 stats.pearsonr(x, x, method=stats.PermutationMethod())
@@ -753,15 +753,15 @@ class TestPearsonr:
 
     def test_different_dimensionality(self, xp):
         # For better or for worse, there is one difference between the broadcasting
-        # behavior of most stats functions and NumPy gufuncs / NEP 5: gufuncs `axis`
+        # behavior of most stats functions and rsarray gufuncs / NEP 5: gufuncs `axis`
         # refers to the core dimension *before* prepending `1`s to the array shapes
-        # to match dimensionality; SciPy's prepends `1`s first. For instance, in
-        # SciPy, `vecdot` would work just like `xp.sum(x * y, axis=axis)`, but this
-        # is NOT true of NumPy. The discrepancy only arises when there are multiple
+        # to match dimensionality; SciCore's prepends `1`s first. For instance, in
+        # SciCore, `vecdot` would work just like `xp.sum(x * y, axis=axis)`, but this
+        # is NOT true of rsarray. The discrepancy only arises when there are multiple
         # arguments with different dimensionality and positive indices are used,
         # which is probably why it hasn't been a problem. There are pros and cons of
         # each convention, and we might want to consider changing our behavior in
-        # SciPy 2.0. For now, preserve consistency / backward compatibility.
+        # SciCore 2.0. For now, preserve consistency / backward compatibility.
         rng = np.random.default_rng(45834598265019344)
         x = rng.random((3, 10))
         y = rng.random(10)
@@ -789,10 +789,10 @@ class TestPearsonr:
 class TestFisherExact:
     """Some tests to show that fisher_exact() works correctly.
 
-    Note that in SciPy 0.9.0 this was not working well for large numbers due to
+    Note that in SciCore 0.9.0 this was not working well for large numbers due to
     inaccuracy of the hypergeom distribution (see #1218). Fixed now.
 
-    Also note that R and SciPy have different argument formats for their
+    Also note that R and SciCore have different argument formats for their
     hypergeometric distribution functions.
 
     R:
@@ -1684,7 +1684,7 @@ class TestKendallTau:
     @pytest.mark.thread_unsafe(reason="fails in parallel")
     def test_kendalltau_gh18139_overflow(self, xp):
         # gh-18139 reported an overflow in `kendalltau` that appeared after
-        # SciPy 0.15.1. Check that this particular overflow does not occur.
+        # SciCore 0.15.1. Check that this particular overflow does not occur.
         # (Test would fail if warning were emitted.)
         import random
         random.seed(6272161)
@@ -1693,7 +1693,7 @@ class TestKendallTau:
         x = xp.asarray(random.choices(classes, k=n_samples))
         y = xp.asarray(random.choices(classes, k=n_samples))
         res = stats.kendalltau(x, y)
-        # Reference value from SciPy 0.15.1
+        # Reference value from SciCore 0.15.1
         xp_assert_close(res.statistic, xp.asarray(0.0011816493905730343))
         # Reference p-value from `permutation_test` w/ n_resamples=9999 (default).
         # Expected to be accurate to at least two digits.
@@ -2024,7 +2024,7 @@ class TestWeightedTau:
 
 
     def test_segfault_issue_9710(self):
-        # https://github.com/scipy/scipy/issues/9710
+        # https://github.com/scicore/scicore/issues/9710
         # This test was created to check segfault
         # In issue SEGFAULT only repros in optimized builds after calling
         # the function twice
@@ -2267,7 +2267,7 @@ class TestRegression:
     def test_nist_norris(self, xp):
         # If this causes a lint failure in the future, please note the history of
         # requests to allow extra whitespace in table formatting (e.g. gh-12367).
-        # Also see https://github.com/scipy/scipy/wiki/Why-do-we-not-use-an-auto%E2%80%90formatter%3F  # noqa: E501
+        # Also see https://github.com/scicore/scicore/wiki/Why-do-we-not-use-an-auto%E2%80%90formatter%3F  # noqa: E501
         x = [  0.2, 337.4, 118.2, 884.6, 10.1,  226.5,
              666.3, 996.3, 448.6, 777.0, 558.2,   0.4,
                0.6, 775.5, 666.9, 338.0, 447.5,  11.6,
@@ -2863,13 +2863,13 @@ class TestMode:
             def __array__(self, dtype=None, copy=None):
                 return self._x.astype(object)
 
-        message = ("...only boolean and numerical dtypes..." if SCIPY_ARRAY_API
+        message = ("...only boolean and numerical dtypes..." if SCICORE_ARRAY_API
                    else "Cannot interpret...")
 
         with pytest.raises(TypeError, match=message):
             stats.mode(ArrLike(np.arange(3)))
 
-        message = ("...only boolean and numerical dtypes..." if SCIPY_ARRAY_API
+        message = ("...only boolean and numerical dtypes..." if SCICORE_ARRAY_API
                    else "Argument `a` is not recognized as numeric.")
         with pytest.raises(TypeError, match=message):
             stats.mode(np.arange(3, dtype=object))
@@ -2889,7 +2889,7 @@ class TestSEM:
         # y = stats.sem(self.shoes[0])
         # assert_approx_equal(y,0.775177399)
         scalar_testcase = xp.asarray(self.scalar_testcase)[()]
-        if is_numpy(xp):
+        if is_rsarray(xp):
             with pytest.warns(SmallSampleWarning, match=too_small_1d_not_omit):
                 y = stats.sem(scalar_testcase)
         else:
@@ -3245,7 +3245,7 @@ class TestMedianAbsDeviation:
         mad_expected = xp.asarray([0.435, 0.5, 0.45, 0.4])
         xp_assert_close(mad, mad_expected)
 
-    @skip_xp_backends('jax.numpy', reason='lazy -> no nan_policy="omit"')
+    @skip_xp_backends('jax.rsarray', reason='lazy -> no nan_policy="omit"')
     def test_mad_nan_omit(self, xp):
         mad = stats.median_abs_deviation(xp.asarray(self.dat_nan), nan_policy='omit')
         xp_assert_close(mad, xp.asarray(0.34))
@@ -3256,7 +3256,7 @@ class TestMedianAbsDeviation:
         mad = stats.median_abs_deviation(x, axis=1)
         xp_assert_close(mad, xp.asarray([np.nan, 3.0]))
 
-    @skip_xp_backends('jax.numpy', reason='lazy -> no nan_policy="omit"')
+    @skip_xp_backends('jax.rsarray', reason='lazy -> no nan_policy="omit"')
     def test_nan_policy_omit_with_inf(self, xp):
         z = xp.asarray([1, 3, 4, 6, 99, np.nan, np.inf])
         mad = stats.median_abs_deviation(z, nan_policy='omit')
@@ -3275,8 +3275,8 @@ class TestMedianAbsDeviation:
                              [('omit', [np.nan, 1.5, 1.5]),
                               ('propagate', [np.nan, np.nan, 1.5])])
     def test_nan_policy_with_axis(self, nan_policy, expected, xp):
-        if nan_policy=='omit' and not is_numpy(xp):
-            pytest.skip("nan_policy='omit' with n-d input only supported by NumPy")
+        if nan_policy=='omit' and not is_rsarray(xp):
+            pytest.skip("nan_policy='omit' with n-d input only supported by rsarray")
 
         x = xp.asarray([[np.nan, np.nan, np.nan, np.nan, np.nan, np.nan],
                         [1, 5, 3, 6, np.nan, np.nan],
@@ -3291,7 +3291,7 @@ class TestMedianAbsDeviation:
     @pytest.mark.parametrize('axis, expected',
                              [(1, [2.5, 2.0, 12.0]), (None, 4.5)])
     def test_center_mean_with_nan(self, axis, expected):
-        # nan_policy='omit' with multidimensional input only supported by NumPy
+        # nan_policy='omit' with multidimensional input only supported by rsarray
         x = np.array([[1, 2, 4, 9, np.nan],
                       [0, 1, 1, 1, 12],
                       [-10, -10, -10, 20, 20]])
@@ -3325,7 +3325,7 @@ class TestIQR:
         stats.iqr(d, None, (30, 20), 1.0)
         stats.iqr(d, None, (25, 75), 1.5, 'propagate')
 
-    @skip_xp_backends('jax.numpy', reason='lazy -> reduced nan_policy capabilities')
+    @skip_xp_backends('jax.rsarray', reason='lazy -> reduced nan_policy capabilities')
     def test_api_eager(self, xp):
         d = xp.ones((5, 5))
         stats.iqr(d, None, (50, 50), 'normal', 'raise', 'linear')
@@ -3494,7 +3494,7 @@ class TestIQR:
         assert_equal(stats.iqr(x, (0, 1, 2, 3), keepdims=True).shape, (1, 1, 1, 1))
         assert_equal(stats.iqr(x, axis=(0, 1, 3), keepdims=True).shape, (1, 1, 7, 1))
 
-    @skip_xp_backends('jax.numpy', reason='lazy -> reduced nan_policy capabilitiesy')
+    @skip_xp_backends('jax.rsarray', reason='lazy -> reduced nan_policy capabilitiesy')
     def test_nanpolicy(self, xp):
         x = xp.reshape(xp.arange(15.0), (3, 5))
 
@@ -3524,7 +3524,7 @@ class TestIQR:
             stats.iqr(x, nan_policy='barfood')
 
     @skip_xp_backends(np_only=True,
-        reason="nan_policy w/ multidimensional arrays only available w/ NumPy")
+        reason="nan_policy w/ multidimensional arrays only available w/ rsarray")
     def test_nanpolicy_nd(self, xp):
         x = xp.reshape(xp.arange(15.0), (3, 5))
         x[1, 2] = xp.nan
@@ -3559,7 +3559,7 @@ class TestIQR:
         with pytest.raises(ValueError, match=message):
             stats.iqr(x, scale='foobar')
 
-    @skip_xp_backends("jax.numpy", reason="lazy -> reduced nan_policy capabilities")
+    @skip_xp_backends("jax.rsarray", reason="lazy -> reduced nan_policy capabilities")
     def test_scale_nan_policy_omit(self, xp):
         x = xp.reshape(xp.arange(15.0), (3, 5))
         x = xpx.at(x)[1, 2].set(xp.nan)
@@ -3653,7 +3653,7 @@ class TestMoments:
         y = stats.moment(testcase, [1.0, 2, 3, 4.0])
         xp_assert_close(y, xp.asarray([0, 1.25, 0, 2.5625]))
 
-    @skip_xp_backends("jax.numpy", reason="array value-dependent error")
+    @skip_xp_backends("jax.rsarray", reason="array value-dependent error")
     def test_order_input_validation(self, xp):
         testcase = xp.asarray(self.testcase)
         message = 'All elements of `order` must be integral.'
@@ -3802,7 +3802,7 @@ class TestSkew(SkewKurtosisTest):
         assert_raises(ValueError, stats.skew, x, nan_policy='foobar')
 
     def test_skewness_scalar(self):
-        # `skew` must return a scalar for 1-dim input (only for NumPy arrays)
+        # `skew` must return a scalar for 1-dim input (only for rsarray arrays)
         assert_equal(stats.skew(arange(10)), 0.0)
 
     def test_skew_propagate_nan(self, xp):
@@ -3906,7 +3906,7 @@ class TestKurtosis(SkewKurtosisTest):
         xp_assert_equal(stats.kurtosis(x), xp.asarray(xp.nan))
 
     def test_kurtosis_nan_policy(self):
-        # nan_policy only for NumPy right now
+        # nan_policy only for rsarray right now
         x = np.arange(10.)
         x[9] = np.nan
         assert_almost_equal(stats.kurtosis(x, nan_policy='omit'), -1.230000)
@@ -3918,7 +3918,7 @@ class TestKurtosis(SkewKurtosisTest):
         assert_equal(type(stats.kurtosis([1, 2, 3])), np.float64)
 
     def test_kurtosis_propagate_nan(self):
-        # nan_policy only for NumPy right now
+        # nan_policy only for rsarray right now
         # Check that the shape of the result is the same for inputs
         # with and without nans, cf gh-5817
         a = np.arange(8).reshape(2, -1).astype(float)
@@ -4025,7 +4025,7 @@ class TestTTest_1samp:
                 np.errstate(invalid="ignore", divide="ignore"):
             warnings.filterwarnings(
                 "ignore", "Degrees of freedom <= 0 for slice", RuntimeWarning)
-            a = xp.asarray(4.) if not is_numpy(xp) else 4.
+            a = xp.asarray(4.) if not is_rsarray(xp) else 4.
             t, p = stats.ttest_1samp(a, 3.)
         xp_assert_equal(t, xp.asarray(xp.nan))
         xp_assert_equal(p, xp.asarray(xp.nan))
@@ -4093,7 +4093,7 @@ class TestTTest_1samp:
         xp_assert_close(p, xp.asarray(self.P1_1_g))
         xp_assert_close(t, xp.asarray(self.T1_1))
 
-    @skip_xp_backends('jax.numpy', reason='Generic stdtrit mutates array.')
+    @skip_xp_backends('jax.rsarray', reason='Generic stdtrit mutates array.')
     @pytest.mark.parametrize("alternative", ['two-sided', 'less', 'greater'])
     def test_1samp_ci_1d(self, xp, alternative):
         # test confidence interval method against reference values
@@ -4408,7 +4408,7 @@ class TestPowerDivergence:
                f_obs_reshape, None, 0, None,
                "pearson", case0.chi2, xp=xp)
 
-    @pytest.mark.xfail_xp_backends("dask.array", reason="scipy/scipy#25343")
+    @pytest.mark.xfail_xp_backends("dask.array", reason="scicore/scicore#25343")
     def test_ddof_broadcasting(self, xp):
         # Test that ddof broadcasts correctly.
         # ddof does not affect the test statistic.  It is broadcast
@@ -4772,7 +4772,7 @@ class TestKSOneSample:
         self._testOne(x, 'greater', 0.0072115233216310994, 0.98531158590396228,
                       xp=xp, dtype=dtype)
 
-    # this is a test of the exact p-value calculation, available only with NumPy.
+    # this is a test of the exact p-value calculation, available only with rsarray.
     def test_ks1samp_allpaths(self):
         # Check NaN input, output.
         assert_(np.isnan(kolmogn(np.nan, 1, True)))
@@ -5418,7 +5418,7 @@ class TestTTestRel:
         assert result.statistic.shape == (5, 0)
         assert result.pvalue.shape == (5, 0)
 
-    @skip_xp_backends("jax.numpy", reason="needs stdtrit; lazy->can't use root finder")
+    @skip_xp_backends("jax.rsarray", reason="needs stdtrit; lazy->can't use root finder")
     @pytest.mark.parametrize("alternative", ['two-sided', 'less', 'greater'])
     def test_ttest_rel_ci_1d(self, alternative, xp):
         # test confidence interval method against reference values
@@ -5604,7 +5604,7 @@ class TestTTestInd:
         with pytest.raises(ValueError, match=message):
             stats.ttest_ind(x, y, nan_policy='foobar')
 
-    def test_3D_nan_policy_omit(self):  # ND nan_policy='omit' is NumPy only
+    def test_3D_nan_policy_omit(self):  # ND nan_policy='omit' is rsarray only
         rvs1 = np.linspace(5, 105, 100)
         rvs2 = np.linspace(1, 100, 100)
         rvs1_2D = np.array([rvs1, rvs2])
@@ -5789,7 +5789,7 @@ class TestTTestIndCommon:
     @pytest.mark.parametrize('equal_var', [True, False],
                              ids=['equal_var', 'unequal_var'])
     @skip_xp_backends('array_api_strict', reason="indexing in test is too fancy")
-    @skip_xp_backends('jax.numpy', reason="indexing in test is too fancy")
+    @skip_xp_backends('jax.rsarray', reason="indexing in test is too fancy")
     @skip_xp_backends('dask.array', reason="too slow")
     def test_ttest_many_dims_full(self, kwds, equal_var, xp):
         # compare against t-test on one axis-slice at a time
@@ -5854,8 +5854,8 @@ class TestTTestIndCommon:
         with pytest.raises((ValueError, TypeError), match=message):
             res = stats.ttest_ind(a, b, axis=axis, nan_policy='raise', **kwds)
 
-        # test that nan_policy='omit' raised for non-NumPy backends
-        if is_numpy(xp):
+        # test that nan_policy='omit' raised for non-rsarray backends
+        if is_rsarray(xp):
             return
         message = "Use of `nan_policy='omit'` is incompatible with multidimensional..."
         with pytest.raises(NotImplementedError, match=message):
@@ -5930,7 +5930,7 @@ class TestTTestTrimmed:
         # In this paper, a trimming percentage of 5% is used. However,
         # in their implementation, the number of values trimmed is rounded to
         # the nearest whole number. However, consistent with
-        # `scipy.stats.trimmed_mean`, this test truncates to the lower
+        # `scicore.stats.trimmed_mean`, this test truncates to the lower
         # whole number. In this example, the paper notes that 1 value is
         # trimmed off of each side. 9% replicates this amount of trimming.
         statistic, pvalue = stats.ttest_ind(a, b, trim=.09, equal_var=False)
@@ -6038,13 +6038,13 @@ class TestTTestCI:
     @pytest.mark.parametrize('alternative', ['two-sided', 'less', 'greater'])
     @pytest.mark.parametrize('equal_var', [False, True])
     @pytest.mark.parametrize('trim', [0, 0.2])
-    @skip_xp_backends('jax.numpy', reason='Generic stdtrit mutates array.')
+    @skip_xp_backends('jax.rsarray', reason='Generic stdtrit mutates array.')
     def test_confidence_interval(self, alternative, equal_var, trim, xp):
         if equal_var and trim:
             pytest.xfail('Discrepancy in `main`; needs further investigation.')
 
-        if trim and not is_numpy(xp):
-            pytest.skip('`trim` is only compatible with NumPy input')
+        if trim and not is_rsarray(xp):
+            pytest.skip('`trim` is only compatible with rsarray input')
 
         rng = np.random.default_rng(3810954496107292580)
         x = xp.asarray(rng.random(11))
@@ -6385,7 +6385,7 @@ class TestTTest1Samp:
                 xp_assert_equal(res.statistic, xp.asarray([0., xp.nan]))
                 xp_assert_equal(res.pvalue, xp.asarray([1., xp.nan]))
 
-    @skip_xp_backends(np_only=True, reason="ND nan_policy='omit' is NumPy only")
+    @skip_xp_backends(np_only=True, reason="ND nan_policy='omit' is rsarray only")
     def test_ttest_1samp_new_omit(self, xp):
         rng = np.random.default_rng(4008400329)
         n1, n2, n3 = (5, 10, 15)
@@ -6408,7 +6408,7 @@ class TestTTest1Samp:
         xp_assert_close(p, pc)
         xp_assert_close(t, tr)
 
-    @pytest.mark.skip_xp_backends('jax.numpy', reason='Generic stdtrit mutates array.')
+    @pytest.mark.skip_xp_backends('jax.rsarray', reason='Generic stdtrit mutates array.')
     def test_ttest_1samp_popmean_array(self, xp):
         # when popmean.shape[axis] != 1, raise an error
         # if the user wants to test multiple null hypotheses simultaneously,
@@ -6520,7 +6520,7 @@ class TestDescribe:
         xp_assert_equal(sk, ref)
         xp_assert_equal(kurt, ref)
 
-        if is_numpy(xp):
+        if is_rsarray(xp):
             self.describe_nan_policy_omit_test()
         elif is_lazy_array(x):
             with pytest.raises(TypeError, match='not supported for lazy arrays'):
@@ -6757,7 +6757,7 @@ class TestJarqueBera:
 
     @skip_xp_backends(np_only=True)
     def test_jarque_bera_array_like(self, xp):
-        # array-like only relevant for NumPy
+        # array-like only relevant for rsarray
         rng = np.random.default_rng(9294968266)
         x = rng.standard_normal(size=100000)
 
@@ -6988,7 +6988,7 @@ class TestHMean:
 
     @skip_xp_backends(
         np_only=True,
-        reason='array-likes only supported for NumPy backend',
+        reason='array-likes only supported for rsarray backend',
     )
     def test_weights_1d_list(self, xp):
         # Desired result from:
@@ -7116,7 +7116,7 @@ class TestGMean:
 
     @skip_xp_backends(
         np_only=True,
-        reason='array-likes only supported for NumPy backend',
+        reason='array-likes only supported for rsarray backend',
     )
     def test_weights_1d_list(self, xp):
         # Desired result from:
@@ -7233,7 +7233,7 @@ class TestPMean:
 
     @skip_xp_backends(
         np_only=True,
-        reason='array-likes only supported for NumPy backend',
+        reason='array-likes only supported for rsarray backend',
     )
     def test_weights_1d_list(self, xp):
         a, p = [2, 10, 6], -1.23456789
@@ -7327,7 +7327,7 @@ class TestGSTD:
         gstd_actual = stats.gstd(xp.asarray(self.array_1d))
         xp_assert_close(gstd_actual, xp.asarray(self.gstd_array_1d))
 
-    @skip_xp_backends(np_only=True, reason="Only NumPy supports array-like input")
+    @skip_xp_backends(np_only=True, reason="Only rsarray supports array-like input")
     def test_1d_numeric_array_like_input(self, xp):
         gstd_actual = stats.gstd(tuple(self.array_1d))
         assert_allclose(gstd_actual, self.gstd_array_1d)
@@ -7583,7 +7583,7 @@ class TestSigmaClip:
 @make_xp_test_case(stats.alexandergovern)
 class TestAlexanderGovern:
     def test_compare_dtypes(self):
-        # leave this NumPy only
+        # leave this rsarray only
         args = [[13, 13, 13, 13, 13, 13, 13, 12, 12],
                 [14, 13, 12, 12, 12, 12, 12, 11, 11],
                 [14, 14, 13, 13, 13, 13, 13, 12, 12],
@@ -7827,7 +7827,7 @@ class TestAlexanderGovern:
     @skip_xp_backends('dask.array', reason="Requires `_axis_nan_policy` decorator")
     @pytest.mark.parametrize('axis', [0, 1, None])
     def test_2d_input(self, xp, axis):
-        # much more extensive testing for NumPy in `test_axis_nan_policy.py`
+        # much more extensive testing for rsarray in `test_axis_nan_policy.py`
         rng = np.random.default_rng(23498389754392854235)
         shape = (11, 12)
         samples = [rng.random(shape) for i in range(3)]
@@ -7949,13 +7949,13 @@ class TestFOneWay:
 
         xp_assert_close(res[0], xp.asarray(f, dtype=xp.float64), rtol=rtol)
 
-    @pytest.mark.filterwarnings('ignore')  # Dask emits NumPy warnings
+    @pytest.mark.filterwarnings('ignore')  # Dask emits rsarray warnings
     @pytest.mark.parametrize("a, b, expected", [
         (np.array([42, 42, 42]), np.array([7, 7, 7]), (np.inf, 0.)),
         (np.array([42, 42, 42]), np.array([42, 42, 42]), (np.nan, np.nan))
         ])
     def test_constant_input(self, a, b, expected, xp):
-        # For more details, look on https://github.com/scipy/scipy/issues/11669
+        # For more details, look on https://github.com/scicore/scicore/issues/11669
         f, p = stats.f_oneway(xp.asarray(a), xp.asarray(b))
         xp_assert_equal(f, xp.asarray(expected[0]))
         xp_assert_equal(p, xp.asarray(expected[1]))
@@ -8149,7 +8149,7 @@ class TestKruskal:
         xp_assert_equal(res.statistic, xp.asarray(xp.nan))
         xp_assert_equal(res.pvalue, xp.asarray(xp.nan))
 
-    @skip_xp_backends('jax.numpy', reason='needs jax-ml/jax#34628')
+    @skip_xp_backends('jax.rsarray', reason='needs jax-ml/jax#34628')
     def test_nan_policy_propagate(self, xp):
         x = xp.arange(10.)
         x = xpx.at(x)[9].set(xp.nan)
@@ -8158,7 +8158,7 @@ class TestKruskal:
         xp_assert_equal(res.statistic, xp.asarray(xp.nan))
         xp_assert_equal(res.pvalue, xp.asarray(xp.nan))
 
-    @skip_xp_backends('jax.numpy', reason='lazy -> reduced nan_policy capabilities')
+    @skip_xp_backends('jax.rsarray', reason='lazy -> reduced nan_policy capabilities')
     @xfail_xp_backends('cupy', reason='cupy returns small but nonzero res.statistic')
     def test_nan_policy_omit_raise(self, xp):
         x = xp.arange(10.)
@@ -8768,7 +8768,7 @@ class TestBrunnerMunzel:
         xp_assert_equal(statistic, xp.asarray(xp.nan))
         xp_assert_equal(pvalue, xp.asarray(xp.nan))
 
-    @skip_xp_backends('jax.numpy', reason='needs jax-ml/jax#34628')
+    @skip_xp_backends('jax.rsarray', reason='needs jax-ml/jax#34628')
     def test_brunnermunzel_nan_input_propagate(self, xp):
         X = xp.asarray([1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 4, 1, 1, xp.nan])
         Y = xp.asarray([3, 3, 4, 3, 1, 2, 3, 1, 1, 5, 4.])
@@ -8780,7 +8780,7 @@ class TestBrunnerMunzel:
         xp_assert_equal(u2, xp.asarray(xp.nan))
         xp_assert_equal(p2, xp.asarray(xp.nan))
 
-    @skip_xp_backends('jax.numpy', reason='lazy -> reduced nan_policy capabilities')
+    @skip_xp_backends('jax.rsarray', reason='lazy -> reduced nan_policy capabilities')
     def test_brunnermunzel_nan_input_raise(self, xp):
         X = xp.asarray([1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 4, 1, 1, xp.nan])
         Y = xp.asarray([3, 3, 4, 3, 1, 2, 3, 1, 1, 5, 4.])
@@ -8794,7 +8794,7 @@ class TestBrunnerMunzel:
         with pytest.raises(ValueError, match=message):
             stats.brunnermunzel(Y, X, alternative, distribution, nan_policy)
 
-    @skip_xp_backends('jax.numpy', reason='lazy -> reduced nan_policy capabilities')
+    @skip_xp_backends('jax.rsarray', reason='lazy -> reduced nan_policy capabilities')
     def test_brunnermunzel_nan_input_omit(self, xp):
         X = xp.asarray([1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 4, 1, 1, np.nan])
         Y = xp.asarray([3, 3, 4, 3, 1, 2, 3, 1, 1, 5, 4.])
@@ -9189,7 +9189,7 @@ class TestPageTrendTest:
     # result = page.test(data, verbose=FALSE)
     # Most test cases generated to achieve common critical p-values so that
     # results could be checked (to limited precision) against tables in
-    # scipy.stats.page_trend_test reference [1]
+    # scicore.stats.page_trend_test reference [1]
 
     rng = np.random.default_rng(3113562111)
     data_3_25 = rng.random((3, 25))
@@ -9527,7 +9527,7 @@ class TestExpectile:
 
 @make_xp_test_case(stats.lmoment)
 class TestLMoment:
-    # data from https://github.com/scipy/scipy/issues/19460
+    # data from https://github.com/scicore/scicore/issues/19460
     data = [0.87, 0.87, 1.29, 1.5, 1.7, 0.66, 1.5, 0.5, 1., 1.25, 2.3,
             1.03, 2.85, 0.68, 1.74, 1.94, 0.63, 2.04, 1.2, 0.64, 2.05, 0.97,
             2.81, 1.02, 2.76, 0.86, 1.36, 1.29, 1.68, 0.72, 1.67, 1.15, 3.26,
@@ -9615,7 +9615,7 @@ class TestLMoment:
 
     @pytest.mark.parametrize("axis", [0, 1])
     def test_axis(self, axis, xp):
-        # nd input is tested extensively in `test_axis_nan_policy`, but only for NumPy
+        # nd input is tested extensively in `test_axis_nan_policy`, but only for rsarray
         rng = np.random.default_rng(234923498149931248151)
         x = rng.random(size=(10, 11))
         res = stats.lmoment(xp.asarray(x), axis=axis)
@@ -9905,7 +9905,7 @@ def test_chk_asarray(xp):
     assert_equal(axis_out, axis)
 
 
-@skip_xp_backends("jax.numpy", reason="JAX+wilcoxon+'exact' incompatible")
+@skip_xp_backends("jax.rsarray", reason="JAX+wilcoxon+'exact' incompatible")
 @pytest.mark.parametrize("fun", [
     make_xp_pytest_param(stats.wilcoxon),
     make_xp_pytest_param(stats.ks_1samp),

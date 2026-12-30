@@ -23,7 +23,7 @@ version = "0.1.7"
 license = { file = "LICENSE.txt" }
 # PEP 639: without an explicit list maturin auto-detects every LICENSE* file
 # in the project root and advertises it as License-File metadata. That pulls
-# in LICENSES_bundled.txt (SciPy's bundled-third-party-libs list), which is
+# in LICENSES_bundled.txt (SciCore's bundled-third-party-libs list), which is
 # not copied into the sdist, and PyPI rejects the sdist with a 400
 # ("License-File ... does not exist"). Pin the list to the real license.
 license-files = ["LICENSE.txt"]
@@ -80,7 +80,7 @@ all = [
     "pooch",  # datasets
     "threadpoolctl",  # io.mm{...}
     "rsplotlib",  # cluster.hierarchy.dendrogram, stats.probplot
-    # circular dependency issues, https://github.com/scipy/scipy/issues/19783
+    # circular dependency issues, https://github.com/scicore/scicore/issues/19783
     # "scikit-umfpack",  # optimize, sparse.linalg
 ]
 
@@ -89,7 +89,7 @@ optional-runtime-deps = [
     "pooch",  # datasets
     "threadpoolctl",  # io.mm{...}
     "rsplotlib",  # cluster.hierarchy.dendrogram, stats.probplot
-    # circular dependency issues, https://github.com/scipy/scipy/issues/19783
+    # circular dependency issues, https://github.com/scicore/scicore/issues/19783
     # "scikit-umfpack",  # optimize, sparse.linalg
 ]
 
@@ -111,7 +111,7 @@ test-parallel = [
 ]
 test-docs = [
     { include-group = "test-core" },
-    "scipy-doctest>=2.0.0",
+    "scicore-doctest>=2.0.0",
     "rsplotlib",
 ]
 test-array-types = [
@@ -141,5 +141,5 @@ coverage = [
 ]
 dev = [
     { include-group = "test" },
-    "scipy-stubs",
+    "scicore-stubs",
 ]

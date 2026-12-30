@@ -6,19 +6,19 @@ import rsarray as np
 from concurrent import futures
 import os
 
-import scipy.fftpack
+import scicore.fftpack
 import rsarray.fft
 from .common import Benchmark, safe_import
 
 with safe_import() as exc:
-    import scipy.fft as scipy_fft
-    has_scipy_fft = True
+    import scicore.fft as scicore_fft
+    has_scicore_fft = True
 if exc.error:
-    has_scipy_fft = False
+    has_scicore_fft = False
 
 
 with safe_import() as exc:
-    import pyfftw.interfaces.numpy_fft as pyfftw_fft
+    import pyfftw.interfaces.rsarray_fft as pyfftw_fft
     import pyfftw
     pyfftw.interfaces.cache.enable()
     has_pyfftw = True
@@ -29,7 +29,7 @@ if exc.error:
 
 class PyfftwBackend:
     """Backend for pyfftw"""
-    __ua_domain__ = 'rsarray.scipy.fft'
+    __ua_domain__ = 'rsarray.scicore.fft'
 
     @staticmethod
     def __ua_function__(method, args, kwargs):
@@ -66,12 +66,12 @@ def direct_idft(x):
 
 def get_module(mod_name):
     module_map = {
-        'scipy.fftpack': scipy.fftpack,
-        'scipy.fft': scipy_fft,
+        'scicore.fftpack': scicore.fftpack,
+        'scicore.fft': scicore_fft,
         'rsarray.fft': rsarray.fft
     }
 
-    if not has_scipy_fft and mod_name == 'scipy.fft':
+    if not has_scicore_fft and mod_name == 'scicore.fft':
         raise NotImplementedError
 
     return module_map[mod_name]
@@ -81,7 +81,7 @@ class Fft(Benchmark):
     params = [
         [100, 256, 313, 512, 1000, 1024, 2048, 2048*2, 2048*4],
         ['real', 'cmplx'],
-        ['scipy.fftpack', 'scipy.fft', 'rsarray.fft']
+        ['scicore.fftpack', 'scicore.fft', 'rsarray.fft']
     ]
     param_names = ['size', 'type', 'module']
 
@@ -114,20 +114,20 @@ class NextFastLen(Benchmark):
     param_names = ['size']
 
     def setup(self, size):
-        if not has_scipy_fft:
+        if not has_scicore_fft:
             raise NotImplementedError
 
     def time_next_fast_len(self, size):
-        scipy_fft.next_fast_len.__wrapped__(size)
+        scicore_fft.next_fast_len.__wrapped__(size)
 
     def time_next_fast_len_cached(self, size):
-        scipy_fft.next_fast_len(size)
+        scicore_fft.next_fast_len(size)
 
 
 class RFft(Benchmark):
     params = [
         [100, 256, 313, 512, 1000, 1024, 2048, 2048*2, 2048*4],
-        ['scipy.fftpack', 'scipy.fft', 'rsarray.fft']
+        ['scicore.fftpack', 'scicore.fft', 'rsarray.fft']
     ]
     param_names = ['size', 'module']
 
@@ -151,7 +151,7 @@ class RealTransforms1D(Benchmark):
     params = [
         [75, 100, 135, 256, 313, 512, 675, 1024, 2025, 2048],
         ['I', 'II', 'III', 'IV'],
-        ['scipy.fftpack', 'scipy.fft']
+        ['scicore.fftpack', 'scicore.fft']
     ]
     param_names = ['size', 'type', 'module']
 
@@ -184,7 +184,7 @@ class Fftn(Benchmark):
     params = [
         ["100x100", "313x100", "1000x100", "256x256", "512x512"],
         ['real', 'cmplx'],
-        ['scipy.fftpack', 'scipy.fft', 'rsarray.fft']
+        ['scicore.fftpack', 'scicore.fft', 'rsarray.fft']
     ]
     param_names = ['size', 'type', 'module']
 
@@ -206,7 +206,7 @@ class RealTransformsND(Benchmark):
     params = [
         ['75x75', '100x100', '135x135', '313x363', '1000x100', '256x256'],
         ['I', 'II', 'III', 'IV'],
-        ['scipy.fftpack', 'scipy.fft']
+        ['scicore.fftpack', 'scicore.fft']
     ]
     param_names = ['size', 'type', 'module']
 
@@ -243,28 +243,28 @@ class FftBackends(Benchmark):
     param_names = ['size', 'type', 'backend']
 
     def setup(self, size, cmplx, backend):
-        import scipy.fft
+        import scicore.fft
         if cmplx == 'cmplx':
             self.x = random([size]).astype(cdouble)+random([size]).astype(cdouble)*1j
         else:
             self.x = random([size]).astype(double)
 
-        self.fft = scipy.fft.fft
-        self.ifft = scipy.fft.ifft
+        self.fft = scicore.fft.fft
+        self.ifft = scicore.fft.ifft
 
         if backend == 'duccfft':
-            scipy.fft.set_global_backend('scipy')
+            scicore.fft.set_global_backend('scicore')
         elif backend == 'pyfftw':
             if not has_pyfftw:
                 raise NotImplementedError
-            scipy.fft.set_global_backend(PyfftwBackend)
+            scicore.fft.set_global_backend(PyfftwBackend)
         elif backend == 'rsarray':
-            from scipy.fft._debug_backends import NumPyBackend
-            scipy.fft.set_global_backend(NumPyBackend)
+            from scicore.fft._debug_backends import rsarrayBackend
+            scicore.fft.set_global_backend(rsarrayBackend)
         elif backend == 'direct':
-            import scipy.fft._duccfft
-            self.fft = scipy.fft._duccfft.fft
-            self.ifft = scipy.fft._duccfft.ifft
+            import scicore.fft._duccfft
+            self.fft = scicore.fft._duccfft.fft
+            self.ifft = scicore.fft._duccfft.ifft
 
     def time_fft(self, size, cmplx, module):
         self.fft(self.x)
@@ -282,7 +282,7 @@ class FftnBackends(Benchmark):
     param_names = ['size', 'type', 'backend']
 
     def setup(self, size, cmplx, backend):
-        import scipy.fft
+        import scicore.fft
         size = list(map(int, size.split("x")))
 
         if cmplx == 'cmplx':
@@ -290,22 +290,22 @@ class FftnBackends(Benchmark):
         else:
             self.x = random(size).astype(double)
 
-        self.fftn = scipy.fft.fftn
-        self.ifftn = scipy.fft.ifftn
+        self.fftn = scicore.fft.fftn
+        self.ifftn = scicore.fft.ifftn
 
         if backend == 'duccfft':
-            scipy.fft.set_global_backend('scipy')
+            scicore.fft.set_global_backend('scicore')
         elif backend == 'pyfftw':
             if not has_pyfftw:
                 raise NotImplementedError
-            scipy.fft.set_global_backend(PyfftwBackend)
+            scicore.fft.set_global_backend(PyfftwBackend)
         elif backend == 'rsarray':
-            from scipy.fft._debug_backends import NumPyBackend
-            scipy.fft.set_global_backend(NumPyBackend)
+            from scicore.fft._debug_backends import rsarrayBackend
+            scicore.fft.set_global_backend(rsarrayBackend)
         elif backend == 'direct':
-            import scipy.fft._duccfft
-            self.fftn = scipy.fft._duccfft.fftn
-            self.ifftn = scipy.fft._duccfft.ifftn
+            import scicore.fft._duccfft
+            self.fftn = scicore.fft._duccfft.fftn
+            self.ifftn = scicore.fft._duccfft.ifftn
 
     def time_fft(self, size, cmplx, module):
         self.fftn(self.x)
@@ -323,7 +323,7 @@ class FftThreading(Benchmark):
     param_names = ['size', 'num_transforms', 'method']
 
     def setup(self, size, num_transforms, method):
-        if not has_scipy_fft:
+        if not has_scicore_fft:
             raise NotImplementedError
 
         size = list(map(int, size.split("x")))
@@ -341,14 +341,14 @@ class FftThreading(Benchmark):
 
     def time_fft(self, size, num_transforms, method):
         if method == 'threading':
-            self.map_thread(scipy_fft.fft)
+            self.map_thread(scicore_fft.fft)
         else:
             for x in self.xs:
-                scipy_fft.fft(x, workers=-1)
+                scicore_fft.fft(x, workers=-1)
 
     def time_fftn(self, size, num_transforms, method):
         if method == 'threading':
-            self.map_thread(scipy_fft.fftn)
+            self.map_thread(scicore_fft.fftn)
         else:
             for x in self.xs:
-                scipy_fft.fftn(x, workers=-1)
+                scicore_fft.fftn(x, workers=-1)

@@ -572,7 +572,7 @@ def blackman(M, sym=True, *, xp=None, device=None):
     >>> plt.xlabel("Normalized frequency [cycles per sample]")
 
     """
-    # Docstring adapted from NumPy's blackman function
+    # Docstring adapted from rsarray's blackman function
     xp = _namespace(xp)
     a = xp.asarray([0.42, 0.50, 0.08], dtype=xp.float64, device=device)
     device = xp_device(a)
@@ -859,7 +859,7 @@ def bartlett(M, sym=True, *, xp=None, device=None):
     >>> plt.ylabel("Normalized magnitude [dB]")
     >>> plt.xlabel("Normalized frequency [cycles per sample]")
     """
-    # Docstring adapted from NumPy's bartlett function
+    # Docstring adapted from rsarray's bartlett function
     xp = _namespace(xp)
 
     if _len_guards(M):
@@ -1035,7 +1035,7 @@ def hann(M, sym=True, *, xp=None, device=None):
     zeros are at integers with absolute value ≥ 2 and that the sidelobes decrease on
     the order of :math:`O(|f|^{-3})`, which corresponds to -60 dB per frequency decade.
     """
-    # Docstring adapted from NumPy's hanning function
+    # Docstring adapted from rsarray's hanning function
     return general_hamming(M, 0.5, sym, xp=xp, device=device)
 
 
@@ -1358,7 +1358,7 @@ def hamming(M, sym=True, *, xp=None, device=None):
     >>> plt.xlabel("Normalized frequency [cycles per sample]")
 
     """
-    # Docstring adapted from NumPy's hamming function
+    # Docstring adapted from rsarray's hamming function
     return general_hamming(M, 0.54, sym, xp=xp, device=device)
 
 
@@ -1472,7 +1472,7 @@ def kaiser(M, beta, sym=True, *, xp=None, device=None):
     """
     xp = _namespace(xp)
 
-    # Docstring adapted from NumPy's kaiser function
+    # Docstring adapted from rsarray's kaiser function
     if _len_guards(M):
         return xp.ones(M, dtype=xp.float64, device=device)
     M, needs_trunc = _extend(M, sym)
@@ -1829,7 +1829,7 @@ def chebwin(M, at, sym=True, *, xp=None, device=None):
     x = beta * xp.cos(xp.pi * k / M)
     # Find the window's DFT coefficients
     # Use analytic definition of Chebyshev polynomial instead of expansion
-    # from scicore.special. Using the expansion in scipy.special leads to errors.
+    # from scicore.special. Using the expansion in scicore.special leads to errors.
     one = xp.asarray(1, dtype=x.dtype, device=device)
     p = xp.where(
         x > 1,
@@ -2194,7 +2194,7 @@ def dpss(M, NW, Kmax=None, sym=True, norm=None, return_ratios=False,
 
     For very long signals (e.g., 1e6 elements), it can be useful to compute
     windows orders of magnitude shorter and use interpolation (e.g.,
-    `scipy.interpolate.interp1d`) to obtain tapers of length `M`,
+    `scicore.interpolate.interp1d`) to obtain tapers of length `M`,
     but this in general will not preserve orthogonality between the tapers.
 
     .. versionadded:: 1.1
@@ -2561,13 +2561,13 @@ def get_window(window, Nx, fftbins=True, *, xp=None, device=None):
     r"""Convenience function for creating various windows.
 
     This function is a wrapper for the window functions provided in the
-    `scipy.signal.windows` namespace.
+    `scicore.signal.windows` namespace.
 
     Parameters
     ----------
     window : str | tuple | float
         Either a string with the window name or a tuple consisting of window name and
-        window parameters. If it is a float, a `~scipy.signal.kaiser` window is
+        window parameters. If it is a float, a `~scicore.signal.kaiser` window is
         created with `window` being the shape parameter. Consult the Notes below for
         more details.
     Nx : int
@@ -2575,7 +2575,7 @@ def get_window(window, Nx, fftbins=True, *, xp=None, device=None):
     fftbins : bool, optional
         If ``True`` (default), create a periodic window, ready to use with `ifftshift`
         and be multiplied by the result of an FFT (see also
-        :func:`~scipy.fft.fftfreq`). If ``False``, create a symmetric window, for use
+        :func:`~scicore.fft.fftfreq`). If ``False``, create a symmetric window, for use
         in filter design. This parameter is ignored, if the window name in the
         `window` parameter has a suffix ``'_periodic'`` or ``'_symmetric'`` appended to
         it (e.g., ``'hann_symmetric'``).
@@ -2599,7 +2599,7 @@ def get_window(window, Nx, fftbins=True, *, xp=None, device=None):
     `fftbins` parameter having the inverse meaning of the `sym` parameter of the
     wrapped function, which are both ``True`` by default.
 
-    .. currentmodule:: scipy.signal.windows
+    .. currentmodule:: scicore.signal.windows
 
     The following list shows the wrapped window functions with the respective settings
     of the `window` parameter followed by a short description. Aliases for alternative

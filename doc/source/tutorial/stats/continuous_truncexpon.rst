@@ -19,4 +19,4 @@ This is an exponential distribution defined only over a certain region :math:`0\
 
      h\left[X\right]=\log\left(e^{B}-1\right)+\frac{1+e^{B}\left(B-1\right)}{1-e^{B}}.
 
-Implementation: `scipy.stats.truncexpon`
+Implementation: `scicore.stats.truncexpon`

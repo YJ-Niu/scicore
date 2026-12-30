@@ -36,11 +36,11 @@ def test_pytest_report_header(monkeypatch):
     from scicore._lib._pytest_header import TEST_ENV_VARS, environment_report_header
     for name in TEST_ENV_VARS:
         monkeypatch.delenv(name, raising=False)
-    monkeypatch.setenv("SCIPY_DEFAULT_DTYPE", "float32")
+    monkeypatch.setenv("SCICORE_DEFAULT_DTYPE", "float32")
 
     header = environment_report_header()
     assert header == (
-        "SciPy test environment: SCIPY_ARRAY_API=<unset>, SCIPY_DEVICE=<unset>, "
-        "SCIPY_DEFAULT_DTYPE=float32, SCIPY_XSLOW=<unset>, "
-        "SCIPY_HYPOTHESIS_PROFILE=<unset>, SCIPY_AVAILABLE_MEM=<unset>"
+        "SciCore test environment: SCICORE_ARRAY_API=<unset>, SCICORE_DEVICE=<unset>, "
+        "SCICORE_DEFAULT_DTYPE=float32, SCICORE_XSLOW=<unset>, "
+        "SCICORE_HYPOTHESIS_PROFILE=<unset>, SCICORE_AVAILABLE_MEM=<unset>"
     )

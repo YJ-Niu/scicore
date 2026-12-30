@@ -5,7 +5,7 @@ from .._lib._typing import Array, ArrayNamespace
 __all__ = ["argpartition", "partition"]
 
 
-def partition(  # numpydoc ignore=PR01,RT01
+def partition(  # rsarraydoc ignore=PR01,RT01
     x: Array,
     kth: int,  # noqa: ARG001
     /,
@@ -17,7 +17,7 @@ def partition(  # numpydoc ignore=PR01,RT01
     return xp.sort(x, axis=axis, stable=False)
 
 
-def argpartition(  # numpydoc ignore=PR01,RT01
+def argpartition(  # rsarraydoc ignore=PR01,RT01
     x: Array,
     kth: int,  # noqa: ARG001
     /,

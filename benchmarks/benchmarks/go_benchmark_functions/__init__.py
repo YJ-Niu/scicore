@@ -4,8 +4,8 @@
 ==============================================================================
 
 This module provides a comprehensive set of problems for benchmarking global
-optimization routines, such as scipy.optimize.basinhopping, or
-scipy.optimize.differential_evolution.  The purpose is to see whether a given
+optimization routines, such as scicore.optimize.basinhopping, or
+scicore.optimize.differential_evolution.  The purpose is to see whether a given
 optimization routine can find the global minimum, and how many function
 evaluations it requires to do so.
 The range of problems is extensive, with a range of difficulty. The problems are

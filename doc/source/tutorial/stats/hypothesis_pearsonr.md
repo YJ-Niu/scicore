@@ -29,7 +29,7 @@ Consider the following data from [^1], which studied the relationship between fr
 The `x` and `y` arrays below record measurements of the two compounds. The observations are paired: each free proline measurement was taken from the same liver as the total collagen measurement at the same index.
 
 ```{code-cell} ipython3
-import numpy as np
+import rsarray as np
 # total collagen (mg/g dry weight of liver)
 x = np.array([7.1, 7.1, 7.2, 8.3, 9.4, 10.5, 11.4])
 # free proline (μ mole/g dry weight of liver)
@@ -45,10 +45,10 @@ ax.set_ylabel("free proline (μ mole/g)")
 plt.show()
 ```
 
-These data were analyzed in [^2] using Spearman’s correlation coefficient, a statistic sensitive to monotonic correlation between the samples. Here, we will analyze the data using Pearson's correlation coefficient (`{class}`scipy.stats.pearsonr`) which is sensitive to linear correlation.
+These data were analyzed in [^2] using Spearman’s correlation coefficient, a statistic sensitive to monotonic correlation between the samples. Here, we will analyze the data using Pearson's correlation coefficient (`{class}`scicore.stats.pearsonr`) which is sensitive to linear correlation.
 
 ```{code-cell} ipython3
-from scipy import stats
+from scicore import stats
 res = stats.pearsonr(x, y)
 res.statistic
 ```

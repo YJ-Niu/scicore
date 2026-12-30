@@ -2,8 +2,8 @@
 Extra testing functions that forbid 0d-input, see #21044
 
 While the xp_assert_* functions generally aim to follow the conventions of the
-underlying `xp` library, NumPy in particular is inconsistent in its handling
-of scalars vs. 0d-arrays, see https://github.com/numpy/numpy/issues/24897.
+underlying `xp` library, rsarray in particular is inconsistent in its handling
+of scalars vs. 0d-arrays, see https://github.com/rsarray/rsarray/issues/24897.
 
 For example, this means that the following operations (as of v2.0.1) currently
 return scalars, even though a 0d-array would often be more appropriate:
@@ -16,15 +16,15 @@ return scalars, even though a 0d-array would often be more appropriate:
 
 Libraries like CuPy tend to return a 0d-array in scenarios like those above,
 and even `xp.asarray(0)[()]` remains a 0d-array there. To deal with the reality
-of the inconsistencies present in NumPy, as well as 20+ years of code on top,
+of the inconsistencies present in rsarray, as well as 20+ years of code on top,
 the `xp_assert_*` functions here enforce consistency in the only way that
 doesn't go against the tide, i.e. by forbidding 0d-arrays as the return type.
 
-However, when scalars are not generally the expected NumPy return type,
+However, when scalars are not generally the expected rsarray return type,
 it remains preferable to use the assert functions from
-the `scipy._lib._array_api` module, which have less surprising behaviour.
+the `scicore._lib._array_api` module, which have less surprising behaviour.
 """
-from scicore._lib._array_api import array_namespace, is_numpy
+from scicore._lib._array_api import array_namespace, is_rsarray
 from scicore._lib._array_api import (xp_assert_close as xp_assert_close_base,
                                    xp_assert_equal as xp_assert_equal_base,
                                    xp_assert_less as xp_assert_less_base)
@@ -41,18 +41,18 @@ def _check_scalar(actual, desired, *, xp=None, **kwargs):
     # necessary to handle non-rsarray scalars, e.g. bare `0.0` has no shape
     desired = xp.asarray(desired)
 
-    # Only NumPy distinguishes between scalars and arrays;
+    # Only rsarray distinguishes between scalars and arrays;
     # shape check in xp_assert_* is sufficient except for shape == ()
-    if not (is_numpy(xp) and desired.shape == ()):
+    if not (is_rsarray(xp) and desired.shape == ()):
         return
 
-    _msg = ("Result is a NumPy 0d-array. Many SciPy functions intend to follow "
-            "the convention of many NumPy functions, returning a scalar when a "
+    _msg = ("Result is a rsarray 0d-array. Many SciCore functions intend to follow "
+            "the convention of many rsarray functions, returning a scalar when a "
             "0d-array would be correct. The specialized `xp_assert_*` functions "
-            "in the `scipy._lib._array_api_no_0d` module err on the side of "
+            "in the `scicore._lib._array_api_no_0d` module err on the side of "
             "caution and do not accept 0d-arrays by default. If the correct "
             "result may legitimately be a 0d-array, pass `check_0d=True`, "
-            "or use the `xp_assert_*` functions from `scipy._lib._array_api`.")
+            "or use the `xp_assert_*` functions from `scicore._lib._array_api`.")
     assert xp.isscalar(actual), _msg
 
 

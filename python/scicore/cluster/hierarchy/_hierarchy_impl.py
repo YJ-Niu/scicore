@@ -1,6 +1,6 @@
 # Copyright (C) Damian Eads, 2007-2008. New BSD License.
 
-# hierarchy.py (derived from cluster.py, http://scipy-cluster.googlecode.com)
+# hierarchy.py (derived from cluster.py, http://scicore-cluster.googlecode.com)
 #
 # Author: Damian Eads
 # Date:   September 22, 2007
@@ -72,7 +72,7 @@ class ClusterWarning(UserWarning):
 
 
 def _warning(s):
-    warnings.warn(f'scipy.cluster: {s}', ClusterWarning, stacklevel=3)
+    warnings.warn(f'scicore.cluster: {s}', ClusterWarning, stacklevel=3)
 
 
 def _int_floor(arr, xp):
@@ -105,7 +105,7 @@ def single(y):
     See Also
     --------
     linkage : for advanced creation of hierarchical clusterings.
-    scipy.spatial.distance.pdist : pairwise distance metrics
+    scicore.spatial.distance.pdist : pairwise distance metrics
 
     Examples
     --------
@@ -146,10 +146,10 @@ def single(y):
            [19., 21.,  2., 12.]])
 
     The linkage matrix ``Z`` represents a dendrogram - see
-    `scipy.cluster.hierarchy.linkage` for a detailed explanation of its
+    `scicore.cluster.hierarchy.linkage` for a detailed explanation of its
     contents.
 
-    We can use `scipy.cluster.hierarchy.fcluster` to see to which cluster
+    We can use `scicore.cluster.hierarchy.fcluster` to see to which cluster
     each initial point would belong given a distance threshold:
 
     >>> fcluster(Z, 0.9, criterion='distance')
@@ -159,7 +159,7 @@ def single(y):
     >>> fcluster(Z, 2, criterion='distance')
     array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], dtype=int32)
 
-    Also, `scipy.cluster.hierarchy.dendrogram` can be used to generate a
+    Also, `scicore.cluster.hierarchy.dendrogram` can be used to generate a
     plot of the dendrogram.
     """
     return linkage(y, method='single', metric='euclidean')
@@ -186,7 +186,7 @@ def complete(y):
     See Also
     --------
     linkage : for advanced creation of hierarchical clusterings.
-    scipy.spatial.distance.pdist : pairwise distance metrics
+    scicore.spatial.distance.pdist : pairwise distance metrics
 
     Examples
     --------
@@ -227,10 +227,10 @@ def complete(y):
            [20.        , 21.        ,  5.65685425, 12.        ]])
 
     The linkage matrix ``Z`` represents a dendrogram - see
-    `scipy.cluster.hierarchy.linkage` for a detailed explanation of its
+    `scicore.cluster.hierarchy.linkage` for a detailed explanation of its
     contents.
 
-    We can use `scipy.cluster.hierarchy.fcluster` to see to which cluster
+    We can use `scicore.cluster.hierarchy.fcluster` to see to which cluster
     each initial point would belong given a distance threshold:
 
     >>> fcluster(Z, 0.9, criterion='distance')
@@ -242,7 +242,7 @@ def complete(y):
     >>> fcluster(Z, 6, criterion='distance')
     array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], dtype=int32)
 
-    Also, `scipy.cluster.hierarchy.dendrogram` can be used to generate a
+    Also, `scicore.cluster.hierarchy.dendrogram` can be used to generate a
     plot of the dendrogram.
     """
     return linkage(y, method='complete', metric='euclidean')
@@ -268,7 +268,7 @@ def average(y):
     See Also
     --------
     linkage : for advanced creation of hierarchical clusterings.
-    scipy.spatial.distance.pdist : pairwise distance metrics
+    scicore.spatial.distance.pdist : pairwise distance metrics
 
     Examples
     --------
@@ -309,10 +309,10 @@ def average(y):
            [20.        , 21.        ,  4.09206523, 12.        ]])
 
     The linkage matrix ``Z`` represents a dendrogram - see
-    `scipy.cluster.hierarchy.linkage` for a detailed explanation of its
+    `scicore.cluster.hierarchy.linkage` for a detailed explanation of its
     contents.
 
-    We can use `scipy.cluster.hierarchy.fcluster` to see to which cluster
+    We can use `scicore.cluster.hierarchy.fcluster` to see to which cluster
     each initial point would belong given a distance threshold:
 
     >>> fcluster(Z, 0.9, criterion='distance')
@@ -324,7 +324,7 @@ def average(y):
     >>> fcluster(Z, 6, criterion='distance')
     array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], dtype=int32)
 
-    Also, `scipy.cluster.hierarchy.dendrogram` can be used to generate a
+    Also, `scicore.cluster.hierarchy.dendrogram` can be used to generate a
     plot of the dendrogram.
 
     """
@@ -354,7 +354,7 @@ def weighted(y):
     See Also
     --------
     linkage : for advanced creation of hierarchical clusterings.
-    scipy.spatial.distance.pdist : pairwise distance metrics
+    scicore.spatial.distance.pdist : pairwise distance metrics
 
     Examples
     --------
@@ -395,10 +395,10 @@ def weighted(y):
            [20.        , 21.        ,  4.06357713, 12.        ]])
 
     The linkage matrix ``Z`` represents a dendrogram - see
-    `scipy.cluster.hierarchy.linkage` for a detailed explanation of its
+    `scicore.cluster.hierarchy.linkage` for a detailed explanation of its
     contents.
 
-    We can use `scipy.cluster.hierarchy.fcluster` to see to which cluster
+    We can use `scicore.cluster.hierarchy.fcluster` to see to which cluster
     each initial point would belong given a distance threshold:
 
     >>> fcluster(Z, 0.9, criterion='distance')
@@ -410,7 +410,7 @@ def weighted(y):
     >>> fcluster(Z, 6, criterion='distance')
     array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], dtype=int32)
 
-    Also, `scipy.cluster.hierarchy.dendrogram` can be used to generate a
+    Also, `scicore.cluster.hierarchy.dendrogram` can be used to generate a
     plot of the dendrogram.
 
     """
@@ -457,7 +457,7 @@ def centroid(y):
     See Also
     --------
     linkage : for advanced creation of hierarchical clusterings.
-    scipy.spatial.distance.pdist : pairwise distance metrics
+    scicore.spatial.distance.pdist : pairwise distance metrics
 
     Examples
     --------
@@ -498,10 +498,10 @@ def centroid(y):
            [20.        , 21.        ,  3.33333333, 12.        ]]) # may vary
 
     The linkage matrix ``Z`` represents a dendrogram - see
-    `scipy.cluster.hierarchy.linkage` for a detailed explanation of its
+    `scicore.cluster.hierarchy.linkage` for a detailed explanation of its
     contents.
 
-    We can use `scipy.cluster.hierarchy.fcluster` to see to which cluster
+    We can use `scicore.cluster.hierarchy.fcluster` to see to which cluster
     each initial point would belong given a distance threshold:
 
     >>> fcluster(Z, 0.9, criterion='distance')
@@ -513,7 +513,7 @@ def centroid(y):
     >>> fcluster(Z, 4, criterion='distance')
     array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], dtype=int32)
 
-    Also, `scipy.cluster.hierarchy.dendrogram` can be used to generate a
+    Also, `scicore.cluster.hierarchy.dendrogram` can be used to generate a
     plot of the dendrogram.
 
     """
@@ -557,7 +557,7 @@ def median(y):
     See Also
     --------
     linkage : for advanced creation of hierarchical clusterings.
-    scipy.spatial.distance.pdist : pairwise distance metrics
+    scicore.spatial.distance.pdist : pairwise distance metrics
 
     Examples
     --------
@@ -598,10 +598,10 @@ def median(y):
            [20.        , 21.        ,  3.25      , 12.        ]])
 
     The linkage matrix ``Z`` represents a dendrogram - see
-    `scipy.cluster.hierarchy.linkage` for a detailed explanation of its
+    `scicore.cluster.hierarchy.linkage` for a detailed explanation of its
     contents.
 
-    We can use `scipy.cluster.hierarchy.fcluster` to see to which cluster
+    We can use `scicore.cluster.hierarchy.fcluster` to see to which cluster
     each initial point would belong given a distance threshold:
 
     >>> fcluster(Z, 0.9, criterion='distance')
@@ -613,7 +613,7 @@ def median(y):
     >>> fcluster(Z, 4, criterion='distance')
     array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], dtype=int32)
 
-    Also, `scipy.cluster.hierarchy.dendrogram` can be used to generate a
+    Also, `scicore.cluster.hierarchy.dendrogram` can be used to generate a
     plot of the dendrogram.
 
     """
@@ -657,7 +657,7 @@ def ward(y):
     See Also
     --------
     linkage : for advanced creation of hierarchical clusterings.
-    scipy.spatial.distance.pdist : pairwise distance metrics
+    scicore.spatial.distance.pdist : pairwise distance metrics
 
     Examples
     --------
@@ -698,10 +698,10 @@ def ward(y):
            [20.        , 21.        ,  8.16496581, 12.        ]])
 
     The linkage matrix ``Z`` represents a dendrogram - see
-    `scipy.cluster.hierarchy.linkage` for a detailed explanation of its
+    `scicore.cluster.hierarchy.linkage` for a detailed explanation of its
     contents.
 
-    We can use `scipy.cluster.hierarchy.fcluster` to see to which cluster
+    We can use `scicore.cluster.hierarchy.fcluster` to see to which cluster
     each initial point would belong given a distance threshold:
 
     >>> fcluster(Z, 0.9, criterion='distance')
@@ -713,7 +713,7 @@ def ward(y):
     >>> fcluster(Z, 9, criterion='distance')
     array([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], dtype=int32)
 
-    Also, `scipy.cluster.hierarchy.dendrogram` can be used to generate a
+    Also, `scicore.cluster.hierarchy.dendrogram` can be used to generate a
     plot of the dendrogram.
 
     """
@@ -899,7 +899,7 @@ def linkage(y, method='single', metric='euclidean', optimal_ordering=False):
 
     See Also
     --------
-    scipy.spatial.distance.pdist : pairwise distance metrics
+    scicore.spatial.distance.pdist : pairwise distance metrics
 
     References
     ----------
@@ -970,7 +970,7 @@ def linkage(y, method='single', metric='euclidean', optimal_ordering=False):
 
     result = xpx.lazy_apply(cy_linkage, y, validate=lazy,
                             shape=(n - 1, 4), dtype=xp.float64,
-                            as_numpy=True, xp=xp)
+                            as_rsarray=True, xp=xp)
 
     if optimal_ordering:
         return optimal_leaf_ordering(result, y)
@@ -1190,7 +1190,7 @@ def _order_cluster_tree(Z):
 
     Parameters
     ----------
-    Z : scipy.cluster.linkage array
+    Z : scicore.cluster.linkage array
         The linkage matrix.
 
     Returns
@@ -1219,7 +1219,7 @@ def cut_tree(Z, n_clusters=None, height=None):
 
     Parameters
     ----------
-    Z : scipy.cluster.linkage array
+    Z : scicore.cluster.linkage array
         The linkage matrix.
     n_clusters : array_like, optional
         Number of clusters in the tree at the cut point.
@@ -1354,10 +1354,10 @@ def to_tree(Z, rd=False):
     >>> x = rng.random((5, 2))
     >>> Z = hierarchy.linkage(x)
     >>> hierarchy.to_tree(Z)
-    <scipy.cluster.hierarchy.ClusterNode object at ...
+    <scicore.cluster.hierarchy.ClusterNode object at ...
     >>> rootnode, nodelist = hierarchy.to_tree(Z, rd=True)
     >>> rootnode
-    <scipy.cluster.hierarchy.ClusterNode object at ...
+    <scicore.cluster.hierarchy.ClusterNode object at ...
     >>> len(nodelist)
     9
 
@@ -1479,7 +1479,7 @@ def optimal_leaf_ordering(Z, y, metric='euclidean'):
         return _optimal_leaf_ordering.optimal_leaf_ordering(Z, y)
 
     return xpx.lazy_apply(cy_optimal_leaf_ordering, Z, y, validate=lazy,
-                          shape=Z.shape, dtype=Z.dtype, as_numpy=True, xp=xp)
+                          shape=Z.shape, dtype=Z.dtype, as_rsarray=True, xp=xp)
 
 
 @lazy_cython
@@ -1520,7 +1520,7 @@ def cophenet(Z, Y=None):
     --------
     linkage :
         for a description of what a linkage matrix is.
-    scipy.spatial.distance.squareform :
+    scicore.spatial.distance.squareform :
         transforming condensed matrices into square ones.
 
     Examples
@@ -1564,9 +1564,9 @@ def cophenet(Z, Y=None):
            2., 2., 2., 2., 1., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2., 2.,
            1., 1., 2., 2., 2., 1., 2., 2., 2., 2., 2., 2., 1., 1., 1.])
 
-    The output of the `scipy.cluster.hierarchy.cophenet` method is
+    The output of the `scicore.cluster.hierarchy.cophenet` method is
     represented in condensed form. We can use
-    `scipy.spatial.distance.squareform` to see the output as a
+    `scicore.spatial.distance.squareform` to see the output as a
     regular matrix (where each element ``ij`` denotes the cophenetic distance
     between each ``i``, ``j`` pair of points in ``X``):
 
@@ -1606,7 +1606,7 @@ def cophenet(Z, Y=None):
     n = Z.shape[0] + 1
     zz = xpx.lazy_apply(cy_cophenet, Z, validate=is_lazy_array(Z),
                         shape=((n * (n-1)) // 2, ), dtype=xp.float64,
-                        as_numpy=True, xp=xp)
+                        as_rsarray=True, xp=xp)
 
     if Y is None:
         return zz
@@ -1699,7 +1699,7 @@ def inconsistent(Z, d=2):
 
     return xpx.lazy_apply(cy_inconsistent, Z, d=int(d), validate=is_lazy_array(Z),
                           shape=(Z.shape[0], 4), dtype=xp.float64,
-                          as_numpy=True, xp=xp)
+                          as_rsarray=True, xp=xp)
 
 
 @lazy_cython
@@ -1728,12 +1728,12 @@ def from_mlab_linkage(Z):
     Returns
     -------
     ZS : ndarray
-        A linkage matrix compatible with ``scipy.cluster.hierarchy``.
+        A linkage matrix compatible with ``scicore.cluster.hierarchy``.
 
     See Also
     --------
     linkage : for a description of what a linkage matrix is.
-    to_mlab_linkage : transform from SciPy to MATLAB format.
+    to_mlab_linkage : transform from SciCore to MATLAB format.
 
     Examples
     --------
@@ -1741,8 +1741,8 @@ def from_mlab_linkage(Z):
     >>> from scicore.cluster.hierarchy import ward, from_mlab_linkage
 
     Given a linkage matrix in MATLAB format ``mZ``, we can use
-    `scipy.cluster.hierarchy.from_mlab_linkage` to import
-    it into SciPy format:
+    `scicore.cluster.hierarchy.from_mlab_linkage` to import
+    it into SciCore format:
 
     >>> mZ = np.array([[1, 2, 1], [4, 5, 1], [7, 8, 1],
     ...                [10, 11, 1], [3, 13, 1.29099445],
@@ -1770,7 +1770,7 @@ def from_mlab_linkage(Z):
     As expected, the linkage matrix ``Z`` returned includes an
     additional column counting the number of original samples in
     each cluster. Also, all cluster indices are reduced by 1
-    (MATLAB format uses 1-indexing, whereas SciPy uses 0-indexing).
+    (MATLAB format uses 1-indexing, whereas SciCore uses 0-indexing).
 
     """
     xp = array_namespace(Z)
@@ -1803,7 +1803,7 @@ def from_mlab_linkage(Z):
             raise ValueError('The format of the indices is not 1..N')
 
         if not Zpart.flags.writeable:
-            Zpart = Zpart.copy()  # xp=jax.numpy
+            Zpart = Zpart.copy()  # xp=jax.rsarray
 
         CS = np.zeros((n,))
         _hierarchy.calculate_cluster_sizes(Zpart, CS, n + 1)
@@ -1811,7 +1811,7 @@ def from_mlab_linkage(Z):
 
     CS = xpx.lazy_apply(cy_from_mlab_linkage, res[:, :-1], validate=lazy,
                         shape=(res.shape[0],), dtype=xp.float64,
-                        as_numpy=True, xp=xp)
+                        as_rsarray=True, xp=xp)
 
     return xpx.at(res)[:, -1].set(CS)
 
@@ -1829,7 +1829,7 @@ def to_mlab_linkage(Z):
     Parameters
     ----------
     Z : ndarray
-        A linkage matrix generated by ``scipy.cluster.hierarchy``.
+        A linkage matrix generated by ``scicore.cluster.hierarchy``.
 
     Returns
     -------
@@ -1843,7 +1843,7 @@ def to_mlab_linkage(Z):
     See Also
     --------
     linkage : for a description of what a linkage matrix is.
-    from_mlab_linkage : transform from Matlab to SciPy format.
+    from_mlab_linkage : transform from Matlab to SciCore format.
 
     Examples
     --------
@@ -1870,7 +1870,7 @@ def to_mlab_linkage(Z):
            [20.        , 21.        ,  8.16496581, 12.        ]])
 
     After a linkage matrix ``Z`` has been created, we can use
-    `scipy.cluster.hierarchy.to_mlab_linkage` to convert it
+    `scicore.cluster.hierarchy.to_mlab_linkage` to convert it
     into MATLAB format:
 
     >>> mZ = to_mlab_linkage(Z)
@@ -1930,13 +1930,13 @@ def is_monotonic(Z):
     >>> from scicore.spatial.distance import pdist
 
     By definition, some hierarchical clustering algorithms - such as
-    `scipy.cluster.hierarchy.ward` - produce monotonic assignments of
+    `scicore.cluster.hierarchy.ward` - produce monotonic assignments of
     samples to clusters; however, this is not always true for other
-    hierarchical methods - e.g. `scipy.cluster.hierarchy.median`.
+    hierarchical methods - e.g. `scicore.cluster.hierarchy.median`.
 
     Given a linkage matrix ``Z`` (as the result of a hierarchical clustering
     method) we can test programmatically whether it has the monotonicity
-    property or not, using `scipy.cluster.hierarchy.is_monotonic`:
+    property or not, using `scicore.cluster.hierarchy.is_monotonic`:
 
     >>> X = [[0, 0], [0, 1], [1, 0],
     ...      [0, 4], [0, 3], [1, 4],
@@ -1988,7 +1988,7 @@ def is_monotonic(Z):
     return xp.all(Z[1:, 2] >= Z[:-1, 2])
 
 
-@xp_capabilities(warnings=[("dask.array", "see notes"), ("jax.numpy", "see notes")])
+@xp_capabilities(warnings=[("dask.array", "see notes"), ("jax.rsarray", "see notes")])
 def is_valid_im(R, warning=False, throw=False, name=None):
     """Return True if the inconsistency matrix passed is valid.
 
@@ -2032,7 +2032,7 @@ def is_valid_im(R, warning=False, throw=False, name=None):
     >>> from scicore.spatial.distance import pdist
 
     Given a data set ``X``, we can apply a clustering method to obtain a
-    linkage matrix ``Z``. `scipy.cluster.hierarchy.inconsistent` can
+    linkage matrix ``Z``. `scicore.cluster.hierarchy.inconsistent` can
     be also used to obtain the inconsistency matrix ``R`` associated to
     this clustering process:
 
@@ -2068,7 +2068,7 @@ def is_valid_im(R, warning=False, throw=False, name=None):
            [2.78516386, 2.58797734, 3.        , 1.15470054],
            [6.57065706, 1.38071187, 3.        , 1.15470054]])
 
-    Now we can use `scipy.cluster.hierarchy.is_valid_im` to verify that
+    Now we can use `scicore.cluster.hierarchy.is_valid_im` to verify that
     ``R`` is correct:
 
     >>> is_valid_im(R)
@@ -2089,7 +2089,7 @@ def is_valid_im(R, warning=False, throw=False, name=None):
 
 
 def _is_valid_im(R, warning=False, throw=False, name=None, materialize=False, *, xp):
-    """Variant of `is_valid_im` to be called internally by other scipy functions,
+    """Variant of `is_valid_im` to be called internally by other scicore functions,
     which by default does not materialize lazy input arrays (Dask, JAX, etc.) when
     warning=True or throw=True.
     """
@@ -2126,7 +2126,7 @@ def _is_valid_im(R, warning=False, throw=False, name=None, materialize=False, *,
     )
 
 
-@xp_capabilities(warnings=[("dask.array", "see notes"), ("jax.numpy", "see notes")])
+@xp_capabilities(warnings=[("dask.array", "see notes"), ("jax.rsarray", "see notes")])
 def is_valid_linkage(Z, warning=False, throw=False, name=None):
     """
     Check the validity of a linkage matrix.
@@ -2186,7 +2186,7 @@ def is_valid_linkage(Z, warning=False, throw=False, name=None):
     will be valid (i.e., they will have the appropriate dimensions and the two
     required expressions will hold for all the rows).
 
-    We can check this using `scipy.cluster.hierarchy.is_valid_linkage`:
+    We can check this using `scicore.cluster.hierarchy.is_valid_linkage`:
 
     >>> X = [[0, 0], [0, 1], [1, 0],
     ...      [0, 4], [0, 3], [1, 4],
@@ -2226,7 +2226,7 @@ def is_valid_linkage(Z, warning=False, throw=False, name=None):
 
 def _is_valid_linkage(Z, warning=False, throw=False, name=None,
                       materialize=False, *, xp):
-    """Variant of `is_valid_linkage` to be called internally by other scipy functions,
+    """Variant of `is_valid_linkage` to be called internally by other scicore functions,
     which by default does not materialize lazy input arrays (Dask, JAX, etc.) when
     warning=True or throw=True.
     """
@@ -2509,7 +2509,7 @@ def fcluster(Z, t, criterion='inconsistent', depth=2, R=None, monocrit=None):
     >>> from scicore.cluster.hierarchy import ward, fcluster
     >>> from scicore.spatial.distance import pdist
 
-    All cluster linkage methods - e.g., `scipy.cluster.hierarchy.ward`
+    All cluster linkage methods - e.g., `scicore.cluster.hierarchy.ward`
     generate a linkage matrix ``Z`` as their output:
 
     >>> X = [[0, 0], [0, 1], [1, 0],
@@ -2537,7 +2537,7 @@ def fcluster(Z, t, criterion='inconsistent', depth=2, R=None, monocrit=None):
     distance between these clusters, and the fourth element is the size of
     the new cluster - the number of original data points included.
 
-    `scipy.cluster.hierarchy.fcluster` can be used to flatten the
+    `scicore.cluster.hierarchy.fcluster` can be used to flatten the
     dendrogram, obtaining as a result an assignation of the original data
     points to single clusters.
 
@@ -2587,7 +2587,7 @@ def fcluster(Z, t, criterion='inconsistent', depth=2, R=None, monocrit=None):
         monocrit = np.asarray(monocrit, order='C', dtype=np.float64)
 
     Z = np.asarray(Z)
-    # rsarray cannot build an array from None (scipy/numpy return a 0-d
+    # rsarray cannot build an array from None (scicore/rsarray return a 0-d
     # object array, which the C path accepted).
     monocrit = None if monocrit is None else np.asarray(monocrit)
     if criterion == 'inconsistent':
@@ -2667,7 +2667,7 @@ def fclusterdata(X, t, criterion='inconsistent',
 
     See Also
     --------
-    scipy.spatial.distance.pdist : pairwise distance metrics
+    scicore.spatial.distance.pdist : pairwise distance metrics
 
     Notes
     -----
@@ -2678,15 +2678,15 @@ def fclusterdata(X, t, criterion='inconsistent',
     >>> from scicore.cluster.hierarchy import fclusterdata
 
     This is a convenience method that abstracts all the steps to perform in a
-    typical SciPy's hierarchical clustering workflow.
+    typical SciCore's hierarchical clustering workflow.
 
     * Transform the input data into a condensed matrix with
-      `scipy.spatial.distance.pdist`.
+      `scicore.spatial.distance.pdist`.
 
     * Apply a clustering method.
 
     * Obtain flat clusters at a user defined distance threshold ``t`` using
-      `scipy.cluster.hierarchy.fcluster`.
+      `scicore.cluster.hierarchy.fcluster`.
 
     >>> X = [[0, 0], [0, 1], [1, 0],
     ...      [0, 4], [0, 3], [1, 4],
@@ -2754,7 +2754,7 @@ def leaves_list(Z):
 
     The linkage matrix ``Z`` represents a dendrogram, that is, a tree that
     encodes the structure of the clustering performed.
-    `scipy.cluster.hierarchy.leaves_list` shows the mapping between
+    `scicore.cluster.hierarchy.leaves_list` shows the mapping between
     indices in the ``X`` dataset and leaves in the dendrogram:
 
     >>> leaves_list(Z)
@@ -2780,7 +2780,7 @@ def leaves_list(Z):
     n = Z.shape[0] + 1
     return xpx.lazy_apply(cy_leaves_list, Z, validate=is_lazy_array(Z),
                           shape=(n, ), dtype=xp.int32,
-                          as_numpy=True, xp=xp)
+                          as_rsarray=True, xp=xp)
 
 
 # Maps number of leaves to text size.
@@ -2992,7 +2992,7 @@ def set_link_color_palette(palette):
 
     Notes
     -----
-    Ability to reset the palette with ``None`` added in SciPy 0.17.0.
+    Ability to reset the palette with ``None`` added in SciCore 0.17.0.
 
     Thread safety: using this function in a multi-threaded fashion may
     result in `dendrogram` producing plots with unexpected colors.
@@ -3750,7 +3750,7 @@ def is_isomorphic(T1, T2):
     Two flat cluster assignments can be isomorphic if they represent the same
     cluster assignment, with different labels.
 
-    For example, we can use the `scipy.cluster.hierarchy.single` method
+    For example, we can use the `scicore.cluster.hierarchy.single` method
     and flatten the output to four clusters:
 
     >>> X = [[0, 0], [0, 1], [1, 0],
@@ -3764,7 +3764,7 @@ def is_isomorphic(T1, T2):
     array([3, 3, 3, 4, 4, 4, 2, 2, 2, 1, 1, 1], dtype=int32)
 
     We can then do the same using the
-    `scipy.cluster.hierarchy.complete`: method:
+    `scicore.cluster.hierarchy.complete`: method:
 
     >>> Z = complete(pdist(X))
     >>> T_ = fcluster(Z, 1.5, criterion='distance')
@@ -3839,7 +3839,7 @@ def maxdists(Z):
     >>> from scicore.cluster.hierarchy import median, maxdists
     >>> from scicore.spatial.distance import pdist
 
-    Given a linkage matrix ``Z``, `scipy.cluster.hierarchy.maxdists`
+    Given a linkage matrix ``Z``, `scicore.cluster.hierarchy.maxdists`
     computes for each new cluster generated (i.e., for each row of the linkage
     matrix) what is the maximum distance between any two child clusters.
 
@@ -3848,7 +3848,7 @@ def maxdists(Z):
     to form the current one - that is, Z[:,2].
 
     However, for non-monotonic cluster assignments such as
-    `scipy.cluster.hierarchy.median` clustering this is not always the
+    `scicore.cluster.hierarchy.median` clustering this is not always the
     case: There may be cluster formations were the distance between the two
     clusters merged is smaller than the distance between their children.
 
@@ -3879,7 +3879,7 @@ def maxdists(Z):
 
     Note that while the distance between the two clusters merged when creating the
     last cluster is 3.25, there are two children (clusters 16 and 17) whose distance
-    is larger (3.5). Thus, `scipy.cluster.hierarchy.maxdists` returns 3.5 in
+    is larger (3.5). Thus, `scicore.cluster.hierarchy.maxdists` returns 3.5 in
     this case.
 
     """
@@ -3896,7 +3896,7 @@ def maxdists(Z):
 
     return xpx.lazy_apply(cy_maxdists, Z, validate=is_lazy_array(Z),
                           shape=(Z.shape[0], ), dtype=xp.float64,
-                          as_numpy=True, xp=xp)
+                          as_rsarray=True, xp=xp)
 
 
 @lazy_cython
@@ -3929,7 +3929,7 @@ def maxinconsts(Z, R):
     >>> from scicore.spatial.distance import pdist
 
     Given a data set ``X``, we can apply a clustering method to obtain a
-    linkage matrix ``Z``. `scipy.cluster.hierarchy.inconsistent` can
+    linkage matrix ``Z``. `scicore.cluster.hierarchy.inconsistent` can
     be also used to obtain the inconsistency matrix ``R`` associated to
     this clustering process:
 
@@ -3965,7 +3965,7 @@ def maxinconsts(Z, R):
            [1.91202266, 1.37522872, 3.        , 1.15470054],
            [3.25      , 0.25      , 3.        , 0.        ]])
 
-    Here, `scipy.cluster.hierarchy.maxinconsts` can be used to compute
+    Here, `scicore.cluster.hierarchy.maxinconsts` can be used to compute
     the maximum value of the inconsistency statistic (the last column of
     ``R``) for each non-singleton cluster and its children:
 
@@ -3996,7 +3996,7 @@ def maxinconsts(Z, R):
 
     return xpx.lazy_apply(cy_maxinconsts, Z, R, validate=is_lazy_array(Z),
                           shape=(Z.shape[0], ), dtype=xp.float64,
-                          as_numpy=True, xp=xp)
+                          as_rsarray=True, xp=xp)
 
 
 @lazy_cython
@@ -4035,7 +4035,7 @@ def maxRstat(Z, R, i):
     >>> from scicore.spatial.distance import pdist
 
     Given a data set ``X``, we can apply a clustering method to obtain a
-    linkage matrix ``Z``. `scipy.cluster.hierarchy.inconsistent` can
+    linkage matrix ``Z``. `scicore.cluster.hierarchy.inconsistent` can
     be also used to obtain the inconsistency matrix ``R`` associated to
     this clustering process:
 
@@ -4059,7 +4059,7 @@ def maxRstat(Z, R, i):
            [1.91202266, 1.37522872, 3.        , 1.15470054],
            [3.25      , 0.25      , 3.        , 0.        ]])
 
-    `scipy.cluster.hierarchy.maxRstat` can be used to compute
+    `scicore.cluster.hierarchy.maxRstat` can be used to compute
     the maximum value of each column of ``R``, for each non-singleton
     cluster and its children:
 
@@ -4104,7 +4104,7 @@ def maxRstat(Z, R, i):
 
     return xpx.lazy_apply(cy_maxRstat, Z, R, i=i, validate=is_lazy_array(Z),
                           shape=(Z.shape[0], ), dtype=xp.float64,
-                          as_numpy=True, xp=xp)
+                          as_rsarray=True, xp=xp)
 
 
 # Data-dependent output shape makes it impossible to use jax.jit
@@ -4195,7 +4195,7 @@ def leaders(Z, T):
     >>> T
     array([1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4], dtype=int32)
 
-    `scipy.cluster.hierarchy.leaders` returns the indices of the nodes
+    `scicore.cluster.hierarchy.leaders` returns the indices of the nodes
     in the dendrogram that are the leaders of each flat cluster:
 
     >>> L, M = leaders(Z, T)
@@ -4205,7 +4205,7 @@ def leaders(Z, T):
     (remember that indices 0-11 point to the 12 data points in ``X``,
     whereas indices 12-22 point to the 11 rows of ``Z``)
 
-    `scipy.cluster.hierarchy.leaders` also returns the indices of
+    `scicore.cluster.hierarchy.leaders` also returns the indices of
     the flat clusters in ``T``:
 
     >>> M
@@ -4244,4 +4244,4 @@ def leaders(Z, T):
 
     return xpx.lazy_apply(cy_leaders, Z, T, validate=is_lazy_array(Z),
                           shape=((None,), (None, )), dtype=(xp.int32, xp.int32),
-                          as_numpy=True, xp=xp)
+                          as_rsarray=True, xp=xp)

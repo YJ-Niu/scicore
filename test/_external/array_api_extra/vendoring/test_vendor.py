@@ -3,7 +3,7 @@
 from typing import Any, cast
 
 import array_api_strict as xp
-from numpy.testing import assert_array_equal
+from rsarray.testing import assert_array_equal
 
 from tests.vendoring.array_api_compat.common._typing import (  # type: ignore[import-not-found]
     Array,
@@ -23,8 +23,8 @@ def test_vendor_compat():
         is_jax_array,
         is_jax_namespace,
         is_lazy_array,
-        is_numpy_array,
-        is_numpy_namespace,
+        is_rsarray_array,
+        is_rsarray_namespace,
         is_pydata_sparse_array,
         is_pydata_sparse_namespace,
         is_torch_array,
@@ -47,8 +47,8 @@ def test_vendor_compat():
     assert not is_jax_array(x)
     assert not is_jax_namespace(xp)
     assert not is_lazy_array(x)
-    assert not is_numpy_array(x)
-    assert not is_numpy_namespace(xp)
+    assert not is_rsarray_array(x)
+    assert not is_rsarray_namespace(xp)
     assert not is_pydata_sparse_array(x)
     assert not is_pydata_sparse_namespace(xp)
     assert not is_torch_array(x)

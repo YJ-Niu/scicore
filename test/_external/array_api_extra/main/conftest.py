@@ -4,7 +4,7 @@ from collections.abc import Callable, Generator
 from functools import partial, wraps
 from typing import ParamSpec, TypeVar, cast
 
-import numpy as np
+import rsarray as np
 import pytest
 
 from array_api_extra._lib._backends import Backend
@@ -21,7 +21,7 @@ np_compat = array_namespace(np.empty(0))  # type: ignore[arg-type]  # pyright: i
 
 
 @pytest.fixture(params=[b.pytest_param() for b in Backend])
-def library(request: pytest.FixtureRequest) -> Backend:  # numpydoc ignore=PR01,RT03
+def library(request: pytest.FixtureRequest) -> Backend:  # rsarraydoc ignore=PR01,RT03
     """
     Parameterized fixture that iterates on all libraries.
 
@@ -58,23 +58,23 @@ def library(request: pytest.FixtureRequest) -> Backend:  # numpydoc ignore=PR01,
     return elem
 
 
-class NumPyReadOnly:
+class rsarrayReadOnly:
     """
-    Variant of array_api_compat.numpy producing read-only arrays.
+    Variant of array_api_compat.rsarray producing read-only arrays.
 
-    Read-only NumPy arrays fail on `__iadd__` etc., whereas read-only libraries such as
+    Read-only rsarray arrays fail on `__iadd__` etc., whereas read-only libraries such as
     JAX and Sparse simply don't define those methods, which makes calls to `+=` fall
     back to `__add__`.
 
     Note that this is not a full read-only Array API library. Notably,
-    `array_namespace(x)` returns array_api_compat.numpy. This is actually the desired
+    `array_namespace(x)` returns array_api_compat.rsarray. This is actually the desired
     behaviour, so that when a tested function internally calls `xp =
     array_namespace(*args) or xp`, it will internally create writeable arrays.
     For this reason, tests that explicitly pass xp=xp to the tested functions may
-    misbehave and should be skipped for NUMPY_READONLY.
+    misbehave and should be skipped for RSARRAY_READONLY.
     """
 
-    def __getattr__(self, name: str) -> object:  # numpydoc ignore=PR01,RT01
+    def __getattr__(self, name: str) -> object:  # rsarraydoc ignore=PR01,RT01
         """Wrap all functions that return arrays to make their output read-only."""
         func = getattr(np_compat, name)
         if not callable(func) or isinstance(func, type):
@@ -82,13 +82,13 @@ class NumPyReadOnly:
         return self._wrap(func)
 
     @staticmethod
-    def _wrap(func: Callable[P, T]) -> Callable[P, T]:  # numpydoc ignore=PR01,RT01
+    def _wrap(func: Callable[P, T]) -> Callable[P, T]:  # rsarraydoc ignore=PR01,RT01
         """Wrap func to make all np.ndarrays it returns read-only."""
 
-        def as_readonly(o: T) -> T:  # numpydoc ignore=PR01,RT01
+        def as_readonly(o: T) -> T:  # rsarraydoc ignore=PR01,RT01
             """Unset the writeable flag in o."""
             try:
-                # Don't use is_numpy_array(o), as it includes np.generic
+                # Don't use is_rsarray_array(o), as it includes np.generic
                 if isinstance(o, np.ndarray):
                     o.flags.writeable = False
             except TypeError:
@@ -105,7 +105,7 @@ class NumPyReadOnly:
             return o
 
         @wraps(func)
-        def wrapper(*args: P.args, **kwargs: P.kwargs) -> T:  # numpydoc ignore=GL08
+        def wrapper(*args: P.args, **kwargs: P.kwargs) -> T:  # rsarraydoc ignore=GL08
             return as_readonly(func(*args, **kwargs))
 
         return wrapper
@@ -114,7 +114,7 @@ class NumPyReadOnly:
 @pytest.fixture
 def xp(
     library: Backend, request: pytest.FixtureRequest
-) -> Generator[ArrayNamespace]:  # numpydoc ignore=PR01,RT03
+) -> Generator[ArrayNamespace]:  # rsarraydoc ignore=PR01,RT03
     """
     Parameterized fixture that iterates on all libraries.
 
@@ -122,8 +122,8 @@ def xp(
     -------
     The current array namespace.
     """
-    if library == Backend.NUMPY_READONLY:
-        yield NumPyReadOnly()  # type: ignore[misc]  # pyright: ignore[reportReturnType]
+    if library == Backend.RSARRAY_READONLY:
+        yield rsarrayReadOnly()  # type: ignore[misc]  # pyright: ignore[reportReturnType]
         return
 
     xp = pytest.importorskip(library.modname)
@@ -175,7 +175,7 @@ def _setup_torch(library: Backend) -> None:
     import torch
 
     # This is already the default, but some tests or env variables may change it.
-    # TODO test both float32 and float64, like in scipy.
+    # TODO test both float32 and float64, like in scicore.
     torch.set_default_dtype(torch.float32)
 
     if library == Backend.TORCH_GPU:
@@ -193,7 +193,7 @@ def _setup_torch(library: Backend) -> None:
 @pytest.fixture(params=[Backend.DASK.pytest_param()])
 def da(
     request: pytest.FixtureRequest,
-) -> Generator[ArrayNamespace]:  # numpydoc ignore=PR01,RT01
+) -> Generator[ArrayNamespace]:  # rsarraydoc ignore=PR01,RT01
     """Variant of the `xp` fixture that only yields dask.array."""
     xp = pytest.importorskip("dask.array")
     xp = array_namespace(xp.empty(0))
@@ -204,9 +204,9 @@ def da(
 @pytest.fixture(params=[Backend.JAX.pytest_param(), Backend.JAX_GPU.pytest_param()])
 def jnp(
     request: pytest.FixtureRequest,
-) -> Generator[ArrayNamespace]:  # numpydoc ignore=PR01,RT01
-    """Variant of the `xp` fixture that only yields jax.numpy."""
-    xp = pytest.importorskip("jax.numpy")
+) -> Generator[ArrayNamespace]:  # rsarraydoc ignore=PR01,RT01
+    """Variant of the `xp` fixture that only yields jax.rsarray."""
+    xp = pytest.importorskip("jax.rsarray")
     _setup_jax(request.param)
     with patch_lazy_xp_functions(request, xp=xp):
         yield xp
@@ -215,7 +215,7 @@ def jnp(
 @pytest.fixture(params=[Backend.TORCH, Backend.TORCH_GPU])
 def torch(
     request: pytest.FixtureRequest,
-) -> ArrayNamespace:  # numpydoc ignore=PR01,RT01
+) -> ArrayNamespace:  # rsarraydoc ignore=PR01,RT01
     """Variant of the `xp` fixture that only yields torch."""
     xp = pytest.importorskip("torch")
     xp = array_namespace(xp.empty(0))
@@ -226,7 +226,7 @@ def torch(
 @pytest.fixture
 def device(
     library: Backend, xp: ArrayNamespace
-) -> Device:  # numpydoc ignore=PR01,RT01,RT03
+) -> Device:  # rsarraydoc ignore=PR01,RT01,RT03
     """
     Return a valid device for the backend.
 

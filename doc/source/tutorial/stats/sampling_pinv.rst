@@ -3,7 +3,7 @@
 Polynomial interpolation based INVersion of CDF (PINV)
 ======================================================
 
-.. currentmodule:: scipy.stats.sampling
+.. currentmodule:: scicore.stats.sampling
 
 * Required: PDF
 * Optional: CDF, mode, center
@@ -97,8 +97,8 @@ Following four steps are carried out by the algorithm during setup:
 
 To initialize the generator to sample from a standard normal distribution, do:
 
-    >>> import numpy as np
-    >>> from scipy.stats.sampling import NumericalInversePolynomial
+    >>> import rsarray as np
+    >>> from scicore.stats.sampling import NumericalInversePolynomial
     >>> class StandardNormal:
     ...     def pdf(self, x):
     ...         return np.exp(-0.5 * x*x)
@@ -123,8 +123,8 @@ our distribution:
     :alt: " "
 
     >>> import matplotlib.pyplot as plt
-    >>> from scipy.stats import norm
-    >>> from scipy.stats.sampling import NumericalInversePolynomial
+    >>> from scicore.stats import norm
+    >>> from scicore.stats.sampling import NumericalInversePolynomial
     >>> class StandardNormal:
     ...     def pdf(self, x):
     ...         return np.exp(-0.5 * x*x)
@@ -158,7 +158,7 @@ It is more costly for PDFs that are difficult to evaluate. Note that we can
 ignore the normalization constant to speed up the evaluations of the PDF.
 PDF evaluations increase during setup for small values of ``u_resolution``.
 
-    >>> from scipy.stats.sampling import NumericalInversePolynomial
+    >>> from scicore.stats.sampling import NumericalInversePolynomial
     >>> class StandardNormal:
     ...     def __init__(self):
     ...         self.callbacks = 0
@@ -199,7 +199,7 @@ that inverts the CDF based on Hermite interpolation and provides control
 over the maximum tolerated error via u-resolution. But it makes use of a lot
 more intervals compared to `NumericalInversePolynomial`:
 
-    >>> from scipy.stats.sampling import NumericalInverseHermite
+    >>> from scicore.stats.sampling import NumericalInverseHermite
     >>> # NumericalInverseHermite accepts a `tol` parameter to set the
     >>> # u-resolution of the generator.
     >>> rng_hermite = NumericalInverseHermite(norm(), tol=1e-12)
@@ -213,7 +213,7 @@ When exact CDF of a distribution is available, one can estimate the u-error
 achieved by the algorithm by calling the
 :func:`~NumericalInversePolynomial.u_error` method:
 
-    >>> from scipy.special import ndtr
+    >>> from scicore.special import ndtr
     >>> class StandardNormal:
     ...     def pdf(self, x):
     ...         return np.exp(-0.5 * x*x)

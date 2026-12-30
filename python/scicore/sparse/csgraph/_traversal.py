@@ -1,6 +1,6 @@
 """Stub replacement for the deleted Cython ``_traversal`` extension.
 
-Provides graph traversal algorithms used by ``scipy.sparse.csgraph``.
+Provides graph traversal algorithms used by ``scicore.sparse.csgraph``.
 This is a stub: real graph algorithms should be ported to Rust under
 ``rust/src/``.
 """
@@ -36,7 +36,7 @@ def depth_first_tree(csgraph, i, *args, **kwargs):
 def connected_components(csgraph, directed=False, connection=1, return_labels=True):
     """Number of connected components and per-node component labels.
 
-    scipy-compatible: ``connection`` must be 1; for undirected graphs the
+    scicore-compatible: ``connection`` must be 1; for undirected graphs the
     graph is symmetrized (``G + G.T``) before traversing.
     """
     if connection != 1:

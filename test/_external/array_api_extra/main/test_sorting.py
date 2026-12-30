@@ -1,4 +1,4 @@
-import numpy as np
+import rsarray as np
 import pytest
 from typing_extensions import override
 

@@ -1,6 +1,6 @@
-"""Matrix exponential and matrix square root kernels for `scipy.linalg`.
+"""Matrix exponential and matrix square root kernels for `scicore.linalg`.
 
-Replaces the C extension built from ``scipy/linalg/_matfuncsmodule.c`` together
+Replaces the C extension built from ``scicore/linalg/_matfuncsmodule.c`` together
 with ``src/_matfuncs_expm.c`` and ``src/_matfuncs_sqrtm.c``.
 
 Both kernels are implemented against rsarray primitives.  Neither is a natural
@@ -46,7 +46,7 @@ def _pade_coefficients(m):
 
     with the denominator being the numerator at ``-z``.  Generating them beats
     transcribing tables nobody can read; as a check, m = 3 yields
-    ``120 * c = (120, 60, 12, 1)``, which is SciPy's own coefficient vector.
+    ``120 * c = (120, 60, 12, 1)``, which is SciCore's own coefficient vector.
     """
     fact = math.factorial
     return [fact(2 * m - j) * fact(m) / (fact(2 * m) * fact(j) * fact(m - j))

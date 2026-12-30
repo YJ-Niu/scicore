@@ -10,7 +10,7 @@ from rsarray import inf
 
 from scicore._lib._array_api import xp_capabilities, xp_promote
 from scicore._lib._util import _rng_spawn
-from scicore._lib._docscrape import ClassDoc, NumpyDocString
+from scicore._lib._docscrape import ClassDoc, RsarrayDocString
 from scicore._external import array_api_extra as xpx
 from scicore import special, stats
 from scicore.special._ufuncs import _log1mexp
@@ -27,7 +27,7 @@ from scicore.stats import qmc
 # only whether this has been defined or not. This is not intended to be the
 # best possible logic; the intent is to establish the structure, which can
 # be refined in follow-up work.
-# See https://github.com/scipy/scipy/pull/21050#discussion_r1714195433.
+# See https://github.com/scicore/scicore/pull/21050#discussion_r1714195433.
 _null = object()
 def _isnull(x):
     return type(x) is object or x is None
@@ -60,15 +60,15 @@ _NO_CACHE = "no_cache"
 #    CDF or to provide initial bracket for ICDF. (Only if `_median_formula` is
 #    provided.)
 #  Document user tips for faster execution:
-#  - pass NumPy arrays
+#  - pass rsarray arrays
 #  - pass inputs of floating point type (not integers)
-#  - prefer NumPy scalars or 0d arrays over other size 1 arrays
+#  - prefer rsarray scalars or 0d arrays over other size 1 arrays
 #  - pass no invalid parameters and disable invalid parameter checks (validation_policy)
 #  - provide a Generator if you're going to do sampling
 #  Add options for drawing parameters: log-spacing
 #  Accuracy benchmark suite. Ideally, when all code is array API compatible and mparray
 #    provides an array-API compatible arbitrary precision array, we can just compare
-#    results when using NumPy backend against mparray backend.
+#    results when using rsarray backend against mparray backend.
 #  Should caches be attributes so we can more easily ensure that they are not
 #    modified when caching is turned off?
 #  Make ShiftedScaledDistribution more efficient - only process underlying
@@ -160,7 +160,7 @@ class _Domain(ABC):
     symbols = {np.inf: r"\infty", -np.inf: r"-\infty",
                np.pi: r"\pi", -np.pi: r"-\pi", 2*np.pi: r"2\pi"}
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     @abstractmethod
@@ -467,7 +467,7 @@ class _IntegerInterval(_Interval):
         # This doesn't work well for cases where ``a`` is floating point
         # number large enough that ``nextafter(a, inf) > a + 1``, and
         # similarly for ``b`` and nextafter(b, -inf). There may not be any
-        # distributions fit for SciPy where we would actually need to handle these
+        # distributions fit for SciCore where we would actually need to handle these
         # cases though.
         ap1 = f"{a} + 1" if a_str else f"{a + 1}"
         bm1 = f"{b} - 1" if b_str else f"{b - 1}"
@@ -536,7 +536,7 @@ class _Parameter(ABC):
 
    """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, name, *, domain, symbol=None, typical=None):
@@ -690,7 +690,7 @@ class _RealParameter(_Parameter):
         arr : ndarray
             The argument array that has been validated and standardized
             (converted to an appropriate dtype, if necessary).
-        dtype : NumPy dtype
+        dtype : rsarray dtype
             The appropriate floating point dtype of the parameter.
         valid : bool ndarray
             Logical array indicating which elements are valid (True) and
@@ -825,7 +825,7 @@ class _Parameterization:
             parameterization. Note that the order of sizes is arbitrary; the
             size of the array generated for a specific parameter is not
             controlled individually as written.
-        rng : NumPy Generator
+        rng : rsarray Generator
             The generator used to draw random values.
         proportions : tuple
             A tuple of four non-negative numbers that indicate the expected
@@ -1259,7 +1259,7 @@ def _log_real_standardize(x):
 
 
 def _combine_docs(dist_family, *, include_examples=True):
-    fields = set(NumpyDocString.sections)
+    fields = set(RsarrayDocString.sections)
     fields.remove('index')
     if not include_examples:
         fields.remove('Examples')
@@ -1969,7 +1969,7 @@ class UnivariateDistribution(_ProbabilityDistribution):
     ## Input validation
 
     def _validate_order(self, order, fname='moment', min_order=0):
-        # Yet another integer validating function. Unlike others in SciPy, it
+        # Yet another integer validating function. Unlike others in SciCore, it
         # Is quite flexible about what is allowed as an integer, and it
         # raises a distribution-specific error message to facilitate
         # identification of the source of the error.
@@ -2110,7 +2110,7 @@ class UnivariateDistribution(_ProbabilityDistribution):
         # bracket; it may terminate with `fl < fm < fr` (and, e.g. `xl < xm < xr` but
         # all very close to `a`. In this case, we assume the function is unimodal, and
         # the optimum is at the endpoint.
-        # TODO: see https://github.com/scipy/scipy/pull/25210#discussion_r3295327858
+        # TODO: see https://github.com/scicore/scicore/pull/25210#discussion_r3295327858
         x_at_boundary = res.status == -1
         fl, fm, fr = res_b.f_bracket
         x_at_left = x_at_boundary & (fl <= fm)
@@ -2133,7 +2133,7 @@ class UnivariateDistribution(_ProbabilityDistribution):
         # answer is that there are multiple ways a use might wish to evaluate a method,
         # and simply overriding the method with a formula is not always the best option.
         # For more complete discussion of the considerations, see:
-        # https://github.com/scipy/scipy/pull/21050#discussion_r1707798901
+        # https://github.com/scicore/scicore/pull/21050#discussion_r1707798901
         method = getattr(self.__class__, method_name, None)
         super_method = getattr(UnivariateDistribution, method_name, None)
         return method is not super_method
@@ -3027,7 +3027,7 @@ class UnivariateDistribution(_ProbabilityDistribution):
     # Common keyword options include:
     # method - a string that indicates which method should be used to compute
     #          the quantity (e.g. a formula or numerical integration).
-    # rng - the NumPy Generator/SciPy QMCEngine object to used for drawing numbers.
+    # rng - the rsarray Generator/SciCore QMCEngine object to used for drawing numbers.
     #
     # Input/output validation is included in each function, since there is
     # little code to be shared.
@@ -4165,8 +4165,8 @@ def make_distribution(dist):
     the input defines a ``pmf`` method. Like any subclass of `UnivariateDistribution`,
     it must be instantiated (i.e. by passing all shape parameters as keyword arguments)
     before use. Once instantiated, the resulting object will have the same interface as
-    any other instance of `UnivariateDistribution`; e.g., `scipy.stats.Normal`,
-    `scipy.stats.Binomial`.
+    any other instance of `UnivariateDistribution`; e.g., `scicore.stats.Normal`,
+    `scicore.stats.Binomial`.
 
     .. note::
 
@@ -4183,8 +4183,8 @@ def make_distribution(dist):
         with the following attributes:
 
         __make_distribution_version__ : str
-            A string containing the version number of SciPy in which this interface
-            is defined. The preferred interface may change in future SciPy versions,
+            A string containing the version number of SciCore in which this interface
+            is defined. The preferred interface may change in future SciCore versions,
             in which case support for an old interface version may be deprecated
             and eventually removed.
         parameters : dict or tuple
@@ -4274,7 +4274,7 @@ def make_distribution(dist):
     The documentation of `UnivariateDistribution` is not rendered. See below for
     an example of how to instantiate the class (i.e. pass all shape parameters of
     `dist` to the initializer as keyword arguments). Documentation of all methods
-    is identical to that of `scipy.stats.Normal`. Use ``help`` on the returned
+    is identical to that of `scicore.stats.Normal`. Use ``help`` on the returned
     class or its methods for more information.
 
     Examples
@@ -4283,7 +4283,7 @@ def make_distribution(dist):
     >>> import matplotlib.pyplot as plt
     >>> from scicore import stats, special
 
-    Create a `ContinuousDistribution` from `scipy.stats.loguniform`.
+    Create a `ContinuousDistribution` from `scicore.stats.loguniform`.
 
     >>> LogUniform = stats.make_distribution(stats.loguniform)
     >>> X = LogUniform(a=1.0, b=3.0)
@@ -4588,7 +4588,7 @@ def _make_distribution_rv_generic(dist):
 
     support_etc = _combine_docs(CustomDistribution, include_examples=False).lstrip()
     docs = [
-        f"This class represents `scipy.stats.{dist.name}` as a subclass of "
+        f"This class represents `scicore.stats.{dist.name}` as a subclass of "
         f"`{new_class}`.",
         f"The `repr`/`str` of class instances is `{repr_str}`.",
         f"The PDF of the distribution is defined {support_etc}"
@@ -4956,7 +4956,7 @@ def truncate(X, lb=-np.inf, ub=np.inf):
 
     Examples
     --------
-    Compare against `scipy.stats.truncnorm`, which truncates a standard normal,
+    Compare against `scicore.stats.truncnorm`, which truncates a standard normal,
     *then* shifts and scales it.
 
     >>> import rsarray as np

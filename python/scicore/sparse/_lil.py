@@ -674,7 +674,7 @@ def isspmatrix_lil(x):
 
     .. warning::
 
-       SciPy sparse is shifting from a sparse matrix interface to a sparse
+       SciCore sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
@@ -704,9 +704,9 @@ def isspmatrix_lil(x):
     msg = """`isspmatrix_lil` is being replaced by `self.format == "lil" and issparse`.
 
         All sparse matrix classes (*_matrix) are being deprecated in favor of
-        sparse arrays (*_array), which have a NumPy-compatible API, e.g. `*`
+        sparse arrays (*_array), which have a rsarray-compatible API, e.g. `*`
         is elementwise multiplication. See the spmatrix to sparray migration guide
-        https://docs.scipy.org/doc/scipy/reference/sparse.migration_to_sparray.html
+        https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
 
         The isspmatrix_lil function will be removed no earlier than v2.2.
         """
@@ -785,7 +785,7 @@ class lil_array(_lil_base, sparray):
         - The corresponding nonzero values are stored in similar
           fashion in ``self.data``.
 
-    """  # numpydoc ignore=PR01
+    """  # rsarraydoc ignore=PR01
 
 
 class lil_matrix(spmatrix, _lil_base):
@@ -799,7 +799,7 @@ class lil_matrix(spmatrix, _lil_base):
 
     .. warning::
 
-       SciPy sparse is shifting from a sparse matrix interface to a sparse
+       SciCore sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.

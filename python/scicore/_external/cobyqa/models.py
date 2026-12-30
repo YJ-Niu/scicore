@@ -121,7 +121,7 @@ class Interpolation:
 
         Returns
         -------
-        `numpy.ndarray`, shape (n, npt)
+        `rsarray.ndarray`, shape (n, npt)
             Interpolation points.
         """
         return self._xpt
@@ -133,7 +133,7 @@ class Interpolation:
 
         Parameters
         ----------
-        xpt : `numpy.ndarray`, shape (n, npt)
+        xpt : `rsarray.ndarray`, shape (n, npt)
             New interpolation points.
         """
         if self._debug:
@@ -150,7 +150,7 @@ class Interpolation:
 
         Returns
         -------
-        `numpy.ndarray`, shape (n,)
+        `rsarray.ndarray`, shape (n,)
             Base point around which the models are expanded.
         """
         return self._x_base
@@ -162,7 +162,7 @@ class Interpolation:
 
         Parameters
         ----------
-        x_base : `numpy.ndarray`, shape (n,)
+        x_base : `rsarray.ndarray`, shape (n,)
             New base point around which the models are expanded.
         """
         if self._debug:
@@ -184,7 +184,7 @@ class Interpolation:
 
         Returns
         -------
-        `numpy.ndarray`, shape (n,)
+        `rsarray.ndarray`, shape (n,)
             `k`-th interpolation point.
         """
         if self._debug:
@@ -269,14 +269,14 @@ class Quadratic:
         ----------
         interpolation : `cobyqa.models.Interpolation`
             Interpolation set.
-        values : `numpy.ndarray`, shape (npt,)
+        values : `rsarray.ndarray`, shape (npt,)
             Values of the interpolated function at the interpolation points.
         debug : bool
             Whether to make debugging tests during the execution.
 
         Raises
         ------
-        `numpy.linalg.LinAlgError`
+        `rsarray.linalg.LinAlgError`
             If the interpolation system is ill-defined.
         """
         self._debug = debug
@@ -301,7 +301,7 @@ class Quadratic:
 
         Parameters
         ----------
-        x : `numpy.ndarray`, shape (n,)
+        x : `rsarray.ndarray`, shape (n,)
             Point at which the quadratic model is evaluated.
         interpolation : `cobyqa.models.Interpolation`
             Interpolation set.
@@ -354,14 +354,14 @@ class Quadratic:
 
         Parameters
         ----------
-        x : `numpy.ndarray`, shape (n,)
+        x : `rsarray.ndarray`, shape (n,)
             Point at which the gradient of the quadratic model is evaluated.
         interpolation : `cobyqa.models.Interpolation`
             Interpolation set.
 
         Returns
         -------
-        `numpy.ndarray`, shape (n,)
+        `rsarray.ndarray`, shape (n,)
             Gradient of the quadratic model at `x`.
         """
         if self._debug:
@@ -380,7 +380,7 @@ class Quadratic:
 
         Returns
         -------
-        `numpy.ndarray`, shape (n, n)
+        `rsarray.ndarray`, shape (n, n)
             Hessian matrix of the quadratic model.
         """
         return self._e_hess + interpolation.xpt @ (
@@ -394,7 +394,7 @@ class Quadratic:
 
         Parameters
         ----------
-        v : `numpy.ndarray`, shape (n,)
+        v : `rsarray.ndarray`, shape (n,)
             Vector with which the Hessian matrix of the quadratic model is
             multiplied from the right.
         interpolation : `cobyqa.models.Interpolation`
@@ -402,7 +402,7 @@ class Quadratic:
 
         Returns
         -------
-        `numpy.ndarray`, shape (n,)
+        `rsarray.ndarray`, shape (n,)
             Right product of the Hessian matrix of the quadratic model with
             `v`.
         """
@@ -418,7 +418,7 @@ class Quadratic:
 
         Parameters
         ----------
-        v : `numpy.ndarray`, shape (n,)
+        v : `rsarray.ndarray`, shape (n,)
             Direction along which the curvature of the quadratic model is
             evaluated.
         interpolation : `cobyqa.models.Interpolation`
@@ -450,16 +450,16 @@ class Quadratic:
             Updated interpolation set.
         k_new : int
             Index of the updated interpolation point.
-        dir_old : `numpy.ndarray`, shape (n,)
+        dir_old : `rsarray.ndarray`, shape (n,)
             Value of ``interpolation.xpt[:, k_new]`` before the update.
-        values_diff : `numpy.ndarray`, shape (npt,)
+        values_diff : `rsarray.ndarray`, shape (npt,)
             Differences between the values of the interpolated nonlinear
             function and the previous quadratic model at the updated
             interpolation points.
 
         Raises
         ------
-        `numpy.linalg.LinAlgError`
+        `rsarray.linalg.LinAlgError`
             If the interpolation system is ill-defined.
         """
         if self._debug:
@@ -496,7 +496,7 @@ class Quadratic:
         ----------
         interpolation : `cobyqa.models.Interpolation`
             Previous interpolation set.
-        new_x_base : `numpy.ndarray`, shape (n,)
+        new_x_base : `rsarray.ndarray`, shape (n,)
             Point that will replace ``interpolation.x_base``.
         """
         if self._debug:
@@ -521,19 +521,19 @@ class Quadratic:
         ----------
         interpolation : `cobyqa.models.Interpolation`
             Interpolation set.
-        rhs : `numpy.ndarray`, shape (npt + n + 1, m)
+        rhs : `rsarray.ndarray`, shape (npt + n + 1, m)
             Right-hand side vectors of the ``m`` interpolation systems.
 
         Returns
         -------
-        `numpy.ndarray`, shape (npt + n + 1, m)
+        `rsarray.ndarray`, shape (npt + n + 1, m)
             Solutions of the interpolation systems.
-        `numpy.ndarray`, shape (m, )
+        `rsarray.ndarray`, shape (m, )
             Whether the interpolation systems are ill-conditioned.
 
         Raises
         ------
-        `numpy.linalg.LinAlgError`
+        `rsarray.linalg.LinAlgError`
             If the interpolation systems are ill-defined.
         """
         n, npt = interpolation.xpt.shape
@@ -586,21 +586,21 @@ class Quadratic:
         ----------
         interpolation : `cobyqa.models.Interpolation`
             Interpolation set.
-        values : `numpy.ndarray`, shape (npt,)
+        values : `rsarray.ndarray`, shape (npt,)
             Values of the interpolated function at the interpolation points.
 
         Returns
         -------
         float
             Constant term of the quadratic model.
-        `numpy.ndarray`, shape (n,)
+        `rsarray.ndarray`, shape (n,)
             Gradient of the quadratic model at ``interpolation.x_base``.
-        `numpy.ndarray`, shape (npt,)
+        `rsarray.ndarray`, shape (npt,)
             Implicit Hessian matrix of the quadratic model.
 
         Raises
         ------
-        `numpy.linalg.LinAlgError`
+        `rsarray.linalg.LinAlgError`
             If the interpolation system is ill-defined.
         """
         assert values.shape == (
@@ -649,7 +649,7 @@ class Models:
             function value below the target.
         `cobyqa.utils.FeasibleSuccess`
             If a feasible point has been found for a feasibility problem.
-        `numpy.linalg.LinAlgError`
+        `rsarray.linalg.LinAlgError`
             If the interpolation system is ill-defined.
         """
         # Set the initial interpolation set.
@@ -792,7 +792,7 @@ class Models:
 
         Returns
         -------
-        `numpy.ndarray`, shape (npt,)
+        `rsarray.ndarray`, shape (npt,)
             Values of the objective function at the interpolation points.
         """
         return self._fun_val
@@ -805,7 +805,7 @@ class Models:
 
         Returns
         -------
-        `numpy.ndarray`, shape (npt, m_nonlinear_ub)
+        `rsarray.ndarray`, shape (npt, m_nonlinear_ub)
             Values of the nonlinear inequality constraint functions at the
             interpolation points.
         """
@@ -819,7 +819,7 @@ class Models:
 
         Returns
         -------
-        `numpy.ndarray`, shape (npt, m_nonlinear_eq)
+        `rsarray.ndarray`, shape (npt, m_nonlinear_eq)
             Values of the nonlinear equality constraint functions at the
             interpolation points.
         """
@@ -832,7 +832,7 @@ class Models:
 
         Parameters
         ----------
-        x : `numpy.ndarray`, shape (n,)
+        x : `rsarray.ndarray`, shape (n,)
             Point at which to evaluate the quadratic model of the objective
             function.
 
@@ -852,13 +852,13 @@ class Models:
 
         Parameters
         ----------
-        x : `numpy.ndarray`, shape (n,)
+        x : `rsarray.ndarray`, shape (n,)
             Point at which to evaluate the gradient of the quadratic model of
             the objective function.
 
         Returns
         -------
-        `numpy.ndarray`, shape (n,)
+        `rsarray.ndarray`, shape (n,)
             Gradient of the quadratic model of the objective function at `x`.
         """
         if self._debug:
@@ -872,7 +872,7 @@ class Models:
 
         Returns
         -------
-        `numpy.ndarray`, shape (n, n)
+        `rsarray.ndarray`, shape (n, n)
             Hessian matrix of the quadratic model of the objective function.
         """
         return self._fun.hess(self.interpolation)
@@ -884,13 +884,13 @@ class Models:
 
         Parameters
         ----------
-        v : `numpy.ndarray`, shape (n,)
+        v : `rsarray.ndarray`, shape (n,)
             Vector with which the Hessian matrix of the quadratic model of the
             objective function is multiplied from the right.
 
         Returns
         -------
-        `numpy.ndarray`, shape (n,)
+        `rsarray.ndarray`, shape (n,)
             Right product of the Hessian matrix of the quadratic model of the
             objective function with `v`.
         """
@@ -905,7 +905,7 @@ class Models:
 
         Parameters
         ----------
-        v : `numpy.ndarray`, shape (n,)
+        v : `rsarray.ndarray`, shape (n,)
             Direction along which the curvature of the quadratic model of the
             objective function is evaluated.
 
@@ -926,19 +926,19 @@ class Models:
 
         Parameters
         ----------
-        x : `numpy.ndarray`, shape (n,)
+        x : `rsarray.ndarray`, shape (n,)
             Point at which to evaluate the gradient of the alternative
             quadratic model of the objective function.
 
         Returns
         -------
-        `numpy.ndarray`, shape (n,)
+        `rsarray.ndarray`, shape (n,)
             Gradient of the alternative quadratic model of the objective
             function at `x`.
 
         Raises
         ------
-        `numpy.linalg.LinAlgError`
+        `rsarray.linalg.LinAlgError`
             If the interpolation system is ill-defined.
         """
         if self._debug:
@@ -953,15 +953,15 @@ class Models:
 
         Parameters
         ----------
-        x : `numpy.ndarray`, shape (n,)
+        x : `rsarray.ndarray`, shape (n,)
             Point at which to evaluate the quadratic models of the nonlinear
             inequality functions.
-        mask : `numpy.ndarray`, shape (m_nonlinear_ub,), optional
+        mask : `rsarray.ndarray`, shape (m_nonlinear_ub,), optional
             Mask of the quadratic models to consider.
 
         Returns
         -------
-        `numpy.ndarray`
+        `rsarray.ndarray`
             Values of the quadratic model of the nonlinear inequality
             functions.
         """
@@ -981,15 +981,15 @@ class Models:
 
         Parameters
         ----------
-        x : `numpy.ndarray`, shape (n,)
+        x : `rsarray.ndarray`, shape (n,)
             Point at which to evaluate the gradients of the quadratic models of
             the nonlinear inequality functions.
-        mask : `numpy.ndarray`, shape (m_nonlinear_eq,), optional
+        mask : `rsarray.ndarray`, shape (m_nonlinear_eq,), optional
             Mask of the quadratic models to consider.
 
         Returns
         -------
-        `numpy.ndarray`
+        `rsarray.ndarray`
             Gradients of the quadratic model of the nonlinear inequality
             functions.
         """
@@ -1011,12 +1011,12 @@ class Models:
 
         Parameters
         ----------
-        mask : `numpy.ndarray`, shape (m_nonlinear_ub,), optional
+        mask : `rsarray.ndarray`, shape (m_nonlinear_ub,), optional
             Mask of the quadratic models to consider.
 
         Returns
         -------
-        `numpy.ndarray`
+        `rsarray.ndarray`
             Hessian matrices of the quadratic models of the nonlinear
             inequality functions.
         """
@@ -1036,15 +1036,15 @@ class Models:
 
         Parameters
         ----------
-        v : `numpy.ndarray`, shape (n,)
+        v : `rsarray.ndarray`, shape (n,)
             Vector with which the Hessian matrices of the quadratic models of
             the nonlinear inequality functions are multiplied from the right.
-        mask : `numpy.ndarray`, shape (m_nonlinear_ub,), optional
+        mask : `rsarray.ndarray`, shape (m_nonlinear_ub,), optional
             Mask of the quadratic models to consider.
 
         Returns
         -------
-        `numpy.ndarray`
+        `rsarray.ndarray`
             Right products of the Hessian matrices of the quadratic models of
             the nonlinear inequality functions with `v`.
         """
@@ -1068,15 +1068,15 @@ class Models:
 
         Parameters
         ----------
-        v : `numpy.ndarray`, shape (n,)
+        v : `rsarray.ndarray`, shape (n,)
             Direction along which the curvature of the quadratic models of the
             nonlinear inequality functions is evaluated.
-        mask : `numpy.ndarray`, shape (m_nonlinear_ub,), optional
+        mask : `rsarray.ndarray`, shape (m_nonlinear_ub,), optional
             Mask of the quadratic models to consider.
 
         Returns
         -------
-        `numpy.ndarray`
+        `rsarray.ndarray`
             Curvature of the quadratic models of the nonlinear inequality
             functions along `v`.
         """
@@ -1097,15 +1097,15 @@ class Models:
 
         Parameters
         ----------
-        x : `numpy.ndarray`, shape (n,)
+        x : `rsarray.ndarray`, shape (n,)
             Point at which to evaluate the quadratic models of the nonlinear
             equality functions.
-        mask : `numpy.ndarray`, shape (m_nonlinear_eq,), optional
+        mask : `rsarray.ndarray`, shape (m_nonlinear_eq,), optional
             Mask of the quadratic models to consider.
 
         Returns
         -------
-        `numpy.ndarray`
+        `rsarray.ndarray`
             Values of the quadratic model of the nonlinear equality functions.
         """
         if self._debug:
@@ -1124,15 +1124,15 @@ class Models:
 
         Parameters
         ----------
-        x : `numpy.ndarray`, shape (n,)
+        x : `rsarray.ndarray`, shape (n,)
             Point at which to evaluate the gradients of the quadratic models of
             the nonlinear equality functions.
-        mask : `numpy.ndarray`, shape (m_nonlinear_eq,), optional
+        mask : `rsarray.ndarray`, shape (m_nonlinear_eq,), optional
             Mask of the quadratic models to consider.
 
         Returns
         -------
-        `numpy.ndarray`
+        `rsarray.ndarray`
             Gradients of the quadratic model of the nonlinear equality
             functions.
         """
@@ -1154,12 +1154,12 @@ class Models:
 
         Parameters
         ----------
-        mask : `numpy.ndarray`, shape (m_nonlinear_eq,), optional
+        mask : `rsarray.ndarray`, shape (m_nonlinear_eq,), optional
             Mask of the quadratic models to consider.
 
         Returns
         -------
-        `numpy.ndarray`
+        `rsarray.ndarray`
             Hessian matrices of the quadratic models of the nonlinear equality
             functions.
         """
@@ -1179,15 +1179,15 @@ class Models:
 
         Parameters
         ----------
-        v : `numpy.ndarray`, shape (n,)
+        v : `rsarray.ndarray`, shape (n,)
             Vector with which the Hessian matrices of the quadratic models of
             the nonlinear equality functions are multiplied from the right.
-        mask : `numpy.ndarray`, shape (m_nonlinear_eq,), optional
+        mask : `rsarray.ndarray`, shape (m_nonlinear_eq,), optional
             Mask of the quadratic models to consider.
 
         Returns
         -------
-        `numpy.ndarray`
+        `rsarray.ndarray`
             Right products of the Hessian matrices of the quadratic models of
             the nonlinear equality functions with `v`.
         """
@@ -1211,15 +1211,15 @@ class Models:
 
         Parameters
         ----------
-        v : `numpy.ndarray`, shape (n,)
+        v : `rsarray.ndarray`, shape (n,)
             Direction along which the curvature of the quadratic models of the
             nonlinear equality functions is evaluated.
-        mask : `numpy.ndarray`, shape (m_nonlinear_eq,), optional
+        mask : `rsarray.ndarray`, shape (m_nonlinear_eq,), optional
             Mask of the quadratic models to consider.
 
         Returns
         -------
-        `numpy.ndarray`
+        `rsarray.ndarray`
             Curvature of the quadratic models of the nonlinear equality
             functions along `v`.
         """
@@ -1241,7 +1241,7 @@ class Models:
 
         Raises
         ------
-        `numpy.linalg.LinAlgError`
+        `rsarray.linalg.LinAlgError`
             If the interpolation system is ill-defined.
         """
         self._fun = Quadratic(self.interpolation, self.fun_val, self._debug)
@@ -1272,20 +1272,20 @@ class Models:
         ----------
         k_new : int
             Index of the updated interpolation point.
-        x_new : `numpy.ndarray`, shape (n,)
+        x_new : `rsarray.ndarray`, shape (n,)
             New interpolation point. Its value is interpreted as relative to
             the origin, not the base point.
         fun_val : float
             Value of the objective function at `x_new`.
             Objective function value at `x_new`.
-        cub_val : `numpy.ndarray`, shape (m_nonlinear_ub,)
+        cub_val : `rsarray.ndarray`, shape (m_nonlinear_ub,)
             Values of the nonlinear inequality constraints at `x_new`.
-        ceq_val : `numpy.ndarray`, shape (m_nonlinear_eq,)
+        ceq_val : `rsarray.ndarray`, shape (m_nonlinear_eq,)
             Values of the nonlinear equality constraints at `x_new`.
 
         Raises
         ------
-        `numpy.linalg.LinAlgError`
+        `rsarray.linalg.LinAlgError`
             If the interpolation system is ill-defined.
         """
         if self._debug:
@@ -1349,7 +1349,7 @@ class Models:
 
         Parameters
         ----------
-        x_new : `numpy.ndarray`, shape (n,)
+        x_new : `rsarray.ndarray`, shape (n,)
             New interpolation point. Its value is interpreted as relative to
             the origin, not the base point.
         k_new : int, optional
@@ -1358,12 +1358,12 @@ class Models:
 
         Returns
         -------
-        {float, `numpy.ndarray`, shape (npt,)}
+        {float, `rsarray.ndarray`, shape (npt,)}
             Determinant(s) of the new interpolation system.
 
         Raises
         ------
-        `numpy.linalg.LinAlgError`
+        `rsarray.linalg.LinAlgError`
             If the interpolation system is ill-defined.
 
         Notes
@@ -1423,7 +1423,7 @@ class Models:
 
         Parameters
         ----------
-        new_x_base : `numpy.ndarray`, shape (n,)
+        new_x_base : `rsarray.ndarray`, shape (n,)
             New base point.
         options : dict
             Options of the solver.
@@ -1453,12 +1453,12 @@ class Models:
 
         Parameters
         ----------
-        mask : `numpy.ndarray`, shape (m_nonlinear_ub,), optional
+        mask : `rsarray.ndarray`, shape (m_nonlinear_ub,), optional
             Mask of the quadratic models to return.
 
         Returns
         -------
-        `numpy.ndarray`
+        `rsarray.ndarray`
             Quadratic models of the nonlinear inequality constraints.
         """
         return self._cub if mask is None else self._cub[mask]
@@ -1469,12 +1469,12 @@ class Models:
 
         Parameters
         ----------
-        mask : `numpy.ndarray`, shape (m_nonlinear_eq,), optional
+        mask : `rsarray.ndarray`, shape (m_nonlinear_eq,), optional
             Mask of the quadratic models to return.
 
         Returns
         -------
-        `numpy.ndarray`
+        `rsarray.ndarray`
             Quadratic models of the nonlinear equality constraints.
         """
         return self._ceq if mask is None else self._ceq[mask]

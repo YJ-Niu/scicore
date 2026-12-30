@@ -334,7 +334,7 @@ def sobol_indices(
 
         bootstrap(confidence_level: float, n_resamples: int) -> BootstrapSobolResult
             A method providing confidence intervals on the indices.
-            See `scipy.stats.bootstrap` for more details.
+            See `scicore.stats.bootstrap` for more details.
 
             The bootstrapping is done on both first and total order indices,
             and they are available in `BootstrapSobolResult` as attributes
@@ -509,7 +509,7 @@ def sobol_indices(
 
     .. note::
 
-        By default, `scipy.stats.uniform` has support ``[0, 1]``.
+        By default, `scicore.stats.uniform` has support ``[0, 1]``.
         Using the parameters ``loc`` and ``scale``, one obtains the uniform
         distribution on ``[loc, loc + scale]``.
 

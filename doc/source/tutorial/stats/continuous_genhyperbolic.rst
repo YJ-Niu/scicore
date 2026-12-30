@@ -10,7 +10,7 @@ The "hyperbolic" characterization refers to the fact that the shape of the log-p
 Functions
 ---------
 
-Different parameterizations exist in the literature; SciPy implements the "4th parametrization" in Prause (1999).
+Different parameterizations exist in the literature; SciCore implements the "4th parametrization" in Prause (1999).
 
 .. math::
    :nowrap:
@@ -30,7 +30,7 @@ for:
 -  :math:`x, p \in ( - \infty; \infty)`
 -  :math:`|b| < a` if :math:`p \ge 0`
 -  :math:`|b| \le a` if :math:`p < 0`
--  :math:`K_{p}(.)` denotes the modified Bessel function of the second kind and order :math:`p` (`scipy.special.kn`)
+-  :math:`K_{p}(.)` denotes the modified Bessel function of the second kind and order :math:`p` (`scicore.special.kn`)
 
 The probability density above is defined in the "standardized" form. To shift and/or scale the distribution use the :math:`\text{loc}` and :math:`\text{scale}` parameters. Specifically, :math:`f(x, p, a, b, \text{loc}, \text{scale})` is identically equivalent to :math:`\frac{1}{\text{scale}}f(y, p, a, b)` with :math:`y = \frac{1}{\text{scale}}(x - \text{loc})`.
 
@@ -43,15 +43,15 @@ This parameterization derives from the original :math:`(\lambda, \alpha, \beta, 
 -  :math:`\mu = \text{location}`
 
 
-Random variates for the `scipy.stats.genhyperbolic` can be efficiently sampled from the above-mentioned normal variance-mean mixture where `scipy.stats.geninvgauss` is parametrized as :math:`GIG\Big(p = p, b = \sqrt{\hat{\alpha}^2 - \hat{\beta}^2}, \text{loc} = \text{location}, \text{scale} = \frac{1}{\sqrt{\hat{\alpha}^2 - \hat{\beta}^2}}\Big)` so that: :math:`GH(p, \hat{\alpha}, \hat{\beta}) = \hat{\beta} \cdot GIG + \sqrt{GIG} \cdot N(0,1)`
+Random variates for the `scicore.stats.genhyperbolic` can be efficiently sampled from the above-mentioned normal variance-mean mixture where `scicore.stats.geninvgauss` is parametrized as :math:`GIG\Big(p = p, b = \sqrt{\hat{\alpha}^2 - \hat{\beta}^2}, \text{loc} = \text{location}, \text{scale} = \frac{1}{\sqrt{\hat{\alpha}^2 - \hat{\beta}^2}}\Big)` so that: :math:`GH(p, \hat{\alpha}, \hat{\beta}) = \hat{\beta} \cdot GIG + \sqrt{GIG} \cdot N(0,1)`
 
 
 The "generalized" characterization suggests the fact that this distribution is a superclass of several other probability distribution, for instance:
 
--  :math:`f(p = -\nu/2,  a = 0, b = 0, \text{loc} = 0, \text{scale} = \sqrt{\nu})` has a Student's t-distribution (`scipy.stats.t`) with :math:`\nu` degrees of freedom.
+-  :math:`f(p = -\nu/2,  a = 0, b = 0, \text{loc} = 0, \text{scale} = \sqrt{\nu})` has a Student's t-distribution (`scicore.stats.t`) with :math:`\nu` degrees of freedom.
 -  :math:`f(p = 1, a = \hat{\alpha}, b = \hat{\beta}, \text{loc} = \mu, \text{scale} = \delta)` has a Hyperbolic Distribution.
--  :math:`f(p = - 1/2, a = \hat{\alpha}, b = \hat{\beta}, \text{loc} = \mu, \text{scale} = \delta)` has a Normal Inverse Gaussian Distribution (`scipy.stats.norminvgauss`).
--  :math:`f(p = 1, a = \delta, b = 0, loc = \mu, \text{scale} = \delta)` has a Laplace Distribution (`scipy.stats.laplace`) for :math:`\delta \rightarrow 0`
+-  :math:`f(p = - 1/2, a = \hat{\alpha}, b = \hat{\beta}, \text{loc} = \mu, \text{scale} = \delta)` has a Normal Inverse Gaussian Distribution (`scicore.stats.norminvgauss`).
+-  :math:`f(p = 1, a = \delta, b = 0, loc = \mu, \text{scale} = \delta)` has a Laplace Distribution (`scicore.stats.laplace`) for :math:`\delta \rightarrow 0`
 
 
 Examples
@@ -61,9 +61,9 @@ It is useful to understand how the parameters affect the shape of the distributi
 
 .. code-block:: python
 
-    import numpy as np
+    import rsarray as np
     from matplotlib import pyplot as plt
-    from scipy import stats
+    from scicore import stats
     
     p, a, b, loc, scale = 1, 1, 0, 0, 1
     x = np.linspace(-10, 10, 100)
@@ -136,4 +136,4 @@ References
    distribution, MPRA Paper, University Library of Munich, Germany,
    https://EconPapers.repec.org/RePEc:pra:mprapa:19081.
 
-Implementation: `scipy.stats.genhyperbolic`
+Implementation: `scicore.stats.genhyperbolic`

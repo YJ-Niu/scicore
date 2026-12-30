@@ -1,9 +1,9 @@
 """
 ========================================
-Interpolation (:mod:`scipy.interpolate`)
+Interpolation (:mod:`scicore.interpolate`)
 ========================================
 
-.. currentmodule:: scipy.interpolate
+.. currentmodule:: scicore.interpolate
 
 Sub-package for functions and objects used in interpolation.
 
@@ -58,7 +58,7 @@ Multivariate interpolation
 
 .. seealso::
 
-    `scipy.ndimage.map_coordinates`,
+    `scicore.ndimage.map_coordinates`,
     :ref:`An example wrapper for map_coordinates <tutorial-interpolate_cartesian-grids>`
 
 
@@ -184,8 +184,8 @@ Additional tools
 
 .. seealso::
 
-   `scipy.ndimage.map_coordinates`,
-   `scipy.ndimage.spline_filter`,
+   `scicore.ndimage.map_coordinates`,
+   `scicore.ndimage.spline_filter`,
 
 """
 from ._interpolate import *

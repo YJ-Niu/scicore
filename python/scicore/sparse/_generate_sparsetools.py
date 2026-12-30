@@ -388,7 +388,7 @@ def main():
 
         # Produce output
         if options.outdir:
-            # Used by Meson (options.outdir == scipy/sparse/sparsetools)
+            # Used by Meson (options.outdir == scicore/sparse/sparsetools)
             outdir = os.path.join(os.getcwd(), options.outdir)
 
         dst = os.path.join(outdir,

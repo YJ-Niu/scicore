@@ -174,7 +174,7 @@ def _sample_odds_ratio_ci(table, confidence_level=0.95,
 
 class OddsRatioResult:
     """
-    Result of `scipy.stats.contingency.odds_ratio`.  See the
+    Result of `scicore.stats.contingency.odds_ratio`.  See the
     docstring for `odds_ratio` for more details.
 
     Attributes
@@ -199,7 +199,7 @@ class OddsRatioResult:
 
     def __init__(self, _table, _kind, statistic):
         # for now, no need to make _table and _kind public, since this sort of
-        # information is returned in very few `scipy.stats` results
+        # information is returned in very few `scicore.stats` results
         self._table = _table
         self._kind = _kind
         self.statistic = statistic
@@ -338,7 +338,7 @@ def odds_ratio(table, *, kind='conditional'):
 
     Returns
     -------
-    result : `~scipy.stats._result_classes.OddsRatioResult` instance
+    result : `~scicore.stats._result_classes.OddsRatioResult` instance
         The returned object has two computed attributes:
 
         statistic : float
@@ -356,7 +356,7 @@ def odds_ratio(table, *, kind='conditional'):
 
     See Also
     --------
-    scipy.stats.fisher_exact
+    scicore.stats.fisher_exact
     relative_risk
     :ref:`hypothesis_odds_ratio` : Extended example
 

@@ -284,7 +284,7 @@ def test_explicit_zero_causes_warning():
 
 
 # General test for linear sum assignment solvers to make it possible to rely
-# on the same tests for scipy.optimize.linear_sum_assignment.
+# on the same tests for scicore.optimize.linear_sum_assignment.
 def linear_sum_assignment_assertions(
     solver, array_type, sign, test_case
 ):

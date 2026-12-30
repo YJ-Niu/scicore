@@ -201,7 +201,7 @@ def test_zscore(fun, dtype_devices, xp):
 
 
 @skip_xp_backends('array_api_strict', reason="special/_support_alternative_backends")
-@skip_xp_backends(cpu_only=True, exceptions=['cupy', 'jax.numpy'])
+@skip_xp_backends(cpu_only=True, exceptions=['cupy', 'jax.rsarray'])
 @pytest.mark.parametrize('f_name', ['ttest_1samp', 'ttest_rel', 'ttest_ind', 'skewtest',
                                     'kurtosistest', 'normaltest', 'jarque_bera',
                                     'bartlett', 'pearsonr', 'chisquare',
@@ -237,7 +237,7 @@ def test_hypothesis_tests(f_name, dtype_devices, xp):
 
 @skip_xp_backends('array_api_strict',
                   reason="special functions don't work with 'device1'")
-@skip_xp_backends(cpu_only=True, exceptions=['cupy', 'jax.numpy'])
+@skip_xp_backends(cpu_only=True, exceptions=['cupy', 'jax.rsarray'])
 @pytest.mark.parametrize('method', ['fisher', 'pearson', 'tippett', 'stouffer',
                                     'mudholkar_george'])
 @pytest.mark.uses_xp_capabilities(False, reason="not used in this test yet")

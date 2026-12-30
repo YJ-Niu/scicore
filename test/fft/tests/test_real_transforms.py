@@ -14,7 +14,7 @@ skip_xp_backends = pytest.mark.skip_xp_backends
 
 SQRT_2 = math.sqrt(2)
 
-# scipy.fft wraps the fftpack versions but with normalized inverse transforms.
+# scicore.fft wraps the fftpack versions but with normalized inverse transforms.
 # So, the forward transforms and definitions are already thoroughly tested in
 # fftpack/test_real_transforms.py
 

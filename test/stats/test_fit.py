@@ -111,17 +111,17 @@ def cases_test_cont_fit():
 @pytest.mark.parametrize('distname,arg', list(cases_test_cont_fit()))
 @pytest.mark.parametrize('method', ["MLE", "MM"])
 def test_cont_fit(distname, arg, method):
-    run_xfail = int(os.getenv('SCIPY_XFAIL', default=False))
-    run_xslow = int(os.getenv('SCIPY_XSLOW', default=False))
+    run_xfail = int(os.getenv('SCICORE_XFAIL', default=False))
+    run_xslow = int(os.getenv('SCICORE_XSLOW', default=False))
 
     if distname in failing_fits[method] and not run_xfail:
         # The generic `fit` method can't be expected to work perfectly for all
         # distributions, data, and guesses. Some failures are expected.
-        msg = "Failure expected; set environment variable SCIPY_XFAIL=1 to run."
+        msg = "Failure expected; set environment variable SCICORE_XFAIL=1 to run."
         pytest.xfail(msg)
 
     if distname in xslow_fits[method] and not run_xslow:
-        msg = "Very slow; set environment variable SCIPY_XSLOW=1 to run."
+        msg = "Very slow; set environment variable SCICORE_XSLOW=1 to run."
         pytest.skip(msg)
 
     distfn = getattr(stats, distname)

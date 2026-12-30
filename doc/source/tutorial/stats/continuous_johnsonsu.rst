@@ -13,4 +13,4 @@ There are two shape parameters :math:`a\in\mathbb{R}` and :math:`b>0`, and the s
     F\left(x;a,b\right) & = & \Phi\left(a+b\log\left(x+\sqrt{x^{2}+1}\right)\right)\\
     G\left(q;a,b\right) & = & \sinh\left(\frac{\Phi^{-1}\left(q\right)-a}{b}\right)\end{eqnarray*}
 
-Implementation: `scipy.stats.johnsonsu`
+Implementation: `scicore.stats.johnsonsu`

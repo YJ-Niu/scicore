@@ -3,6 +3,6 @@
 minimize(method='SLSQP')
 ---------------------------------------
 
-.. scipy-optimize:function:: scipy.optimize.minimize
-   :impl: scipy.optimize._slsqp_py._minimize_slsqp
+.. scicore-optimize:function:: scicore.optimize.minimize
+   :impl: scicore.optimize._slsqp_py._minimize_slsqp
    :method: SLSQP

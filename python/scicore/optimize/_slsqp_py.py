@@ -281,7 +281,7 @@ def _minimize_slsqp(func, x0, args=(), jac=None, bounds=None,
     Notes
     -----
     The KKT multipliers are returned in the ``OptimizeResult.multipliers``
-    attribute as a NumPy array. Denoting the dimension of the equality constraints
+    attribute as a rsarray array. Denoting the dimension of the equality constraints
     with ``meq``, and of inequality constraints with ``mineq``, then the returned
     array slice ``m[:meq]`` contains the multipliers for the equality constraints,
     and the remaining ``m[meq:meq + mineq]`` contains the multipliers for the

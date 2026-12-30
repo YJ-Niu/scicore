@@ -4,21 +4,21 @@ Cython optimize root finding API
 The underlying C functions for the following root finders can be accessed
 directly using Cython:
 
-- `~scipy.optimize.bisect`
-- `~scipy.optimize.ridder`
-- `~scipy.optimize.brenth`
-- `~scipy.optimize.brentq`
+- `~scicore.optimize.bisect`
+- `~scicore.optimize.ridder`
+- `~scicore.optimize.brenth`
+- `~scicore.optimize.brentq`
 
 The Cython API for the root finding functions is similar except there is no
 ``disp`` argument. Import the root finding functions using ``cimport`` from
-`scipy.optimize.cython_optimize`. ::
+`scicore.optimize.cython_optimize`. ::
 
     from scicore.optimize.cython_optimize cimport bisect, ridder, brentq, brenth
 
 
 Callback signature
 ------------------
-The zeros functions in `~scipy.optimize.cython_optimize` expect a callback that
+The zeros functions in `~scicore.optimize.cython_optimize` expect a callback that
 takes a double for the scalar independent variable as the 1st argument and a
 user defined ``struct`` with any extra parameters as the 2nd argument. ::
 
@@ -27,14 +27,14 @@ user defined ``struct`` with any extra parameters as the 2nd argument. ::
 
 Examples
 --------
-Usage of `~scipy.optimize.cython_optimize` requires Cython to write callbacks
+Usage of `~scicore.optimize.cython_optimize` requires Cython to write callbacks
 that are compiled into C. For more information on compiling Cython, see the
 `Cython Documentation <http://docs.cython.org/en/latest/index.html>`_.
 
 These are the basic steps:
 
 1. Create a Cython ``.pyx`` file, for example: ``myexample.pyx``.
-2. Import the desired root finder from `~scipy.optimize.cython_optimize`.
+2. Import the desired root finder from `~scicore.optimize.cython_optimize`.
 3. Write the callback function, and call the selected root finding function
    passing the callback, any extra arguments, and the other solver
    parameters. ::
@@ -89,18 +89,18 @@ These are the basic steps:
 
 Full output
 -----------
-The  functions in `~scipy.optimize.cython_optimize` can also copy the full
+The  functions in `~scicore.optimize.cython_optimize` can also copy the full
 output from the solver to a C ``struct`` that is passed as its last argument.
 If you don't want the full output, just pass ``NULL``. The full output
 ``struct`` must be type ``zeros_full_output``, which is defined in
-`scipy.optimize.cython_optimize` with the following fields:
+`scicore.optimize.cython_optimize` with the following fields:
 
 - ``int funcalls``: number of function calls
 - ``int iterations``: number of iterations
 - ``int error_num``: error number
 - ``double root``: root of function
 
-The root is copied by `~scipy.optimize.cython_optimize` to the full output
+The root is copied by `~scicore.optimize.cython_optimize` to the full output
 ``struct``. An error number of -1 means a sign error, -2 means a convergence
 error, and 0 means the solver converged. Continuing from the previous example::
 

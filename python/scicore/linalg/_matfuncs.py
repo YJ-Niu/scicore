@@ -137,7 +137,7 @@ def fractional_matrix_power(A, t):
 
     """
     # This fixes some issue with imports;
-    # this function calls onenormest which is in scipy.sparse.
+    # this function calls onenormest which is in scicore.sparse.
     A = _asarray_square(A)
     import scicore.linalg._matfuncs_inv_ssq
     return scicore.linalg._matfuncs_inv_ssq._fractional_matrix_power(A, t)
@@ -311,13 +311,13 @@ def expm(A):
     if info != 0:
         if info <= -11:
             # We raise it from failed mallocs; negative LAPACK codes > -7
-            raise MemoryError("scipy.linalg.expm could not allocate "
+            raise MemoryError("scicore.linalg.expm could not allocate "
                             "sufficient memory while trying to compute the "
                             f"exponential (error code {info}).")
         else:
             # LAPACK wrong argument error or exact singularity.
             # Neither should happen.
-            raise RuntimeError("scipy.linalg.expm: Internal LAPACK "
+            raise RuntimeError("scicore.linalg.expm: Internal LAPACK "
                                 "error during the exponential computation "
                                 f"(error code {info})")
     return eA
@@ -415,12 +415,12 @@ def sqrtm(A):
         a = a.astype(np.float64)
 
     if a.dtype.char not in 'fdFD':
-        raise TypeError("scipy.linalg.sqrtm is not supported for the data type"
+        raise TypeError("scicore.linalg.sqrtm is not supported for the data type"
                         f" {a.dtype}")
 
     res, isIllconditioned, isSingular, info = recursive_schur_sqrtm(a)
     if info < 0:
-        raise LinAlgError(f"Internal error in scipy.linalg.sqrtm: {info}")
+        raise LinAlgError(f"Internal error in scicore.linalg.sqrtm: {info}")
 
     if isSingular or isIllconditioned:
         if isSingular:

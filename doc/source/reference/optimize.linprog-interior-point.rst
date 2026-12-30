@@ -3,6 +3,6 @@
 linprog(method='interior-point')
 ----------------------------------------
 
-.. scipy-optimize:function:: scipy.optimize.linprog
-   :impl: scipy.optimize._linprog._linprog_ip_doc
+.. scicore-optimize:function:: scicore.optimize.linprog
+   :impl: scicore.optimize._linprog._linprog_ip_doc
    :method: interior-point

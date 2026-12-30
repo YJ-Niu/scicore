@@ -21,10 +21,10 @@ def lazy_apply(  # type: ignore[valid-type]
     *args: Array | complex | None,
     shape: tuple[int | None, ...] | None = None,
     dtype: DType | None = None,
-    as_numpy: bool = False,
+    as_rsarray: bool = False,
     xp: ArrayNamespace | None = None,
     **kwargs: P.kwargs,  # pyright: ignore[reportGeneralTypeIssues]
-) -> Array: ...  # numpydoc ignore=GL08
+) -> Array: ...  # rsarraydoc ignore=GL08
 
 
 @typing.overload  # pyrefly: ignore[invalid-param-spec]
@@ -33,18 +33,18 @@ def lazy_apply(  # type: ignore[valid-type]
     *args: Array | complex | None,
     shape: Sequence[tuple[int | None, ...]],
     dtype: Sequence[DType] | None = None,
-    as_numpy: bool = False,
+    as_rsarray: bool = False,
     xp: ArrayNamespace | None = None,
     **kwargs: P.kwargs,  # pyright: ignore[reportGeneralTypeIssues]
-) -> tuple[Array, ...]: ...  # numpydoc ignore=GL08
+) -> tuple[Array, ...]: ...  # rsarraydoc ignore=GL08
 
 
-def lazy_apply(  # type: ignore[valid-type]  # pyrefly: ignore[invalid-param-spec]  # numpydoc ignore=GL07,SA04
+def lazy_apply(  # type: ignore[valid-type]  # pyrefly: ignore[invalid-param-spec]  # rsarraydoc ignore=GL07,SA04
     func: Callable[P, Array | ArrayLike | Sequence[Array | ArrayLike]],
     *args: Array | complex | None,
     shape: tuple[int | None, ...] | Sequence[tuple[int | None, ...]] | None = None,
     dtype: DType | Sequence[DType] | None = None,
-    as_numpy: bool = False,
+    as_rsarray: bool = False,
     xp: ArrayNamespace | None = None,
     **kwargs: P.kwargs,  # pyright: ignore[reportGeneralTypeIssues]
 ) -> Array | tuple[Array, ...]:
@@ -61,7 +61,7 @@ def lazy_apply(  # type: ignore[valid-type]  # pyrefly: ignore[invalid-param-spe
         The function to apply.
 
         It must accept one or more array API compliant arrays as positional arguments.
-        If `as_numpy=True`, inputs are converted to NumPy before they are passed to
+        If `as_rsarray=True`, inputs are converted to rsarray before they are passed to
         `func`.
         It must return either a single array-like or a sequence of array-likes.
 
@@ -70,8 +70,8 @@ def lazy_apply(  # type: ignore[valid-type]  # pyrefly: ignore[invalid-param-spe
     *args : Array | int | float | complex | bool | None
         One or more Array API compliant arrays, Python scalars, or None's.
 
-        If `as_numpy=True`, you need to be able to apply :func:`numpy.asarray` to
-        non-None args to convert them to NumPy; read notes below about specific
+        If `as_rsarray=True`, you need to be able to apply :func:`rsarray.asarray` to
+        non-None args to convert them to rsarray; read notes below about specific
         backends.
     shape : tuple[int | None, ...] | Sequence[tuple[int | None, ...]], optional
         Output shape or sequence of output shapes, one for each output of `func`.
@@ -80,9 +80,9 @@ def lazy_apply(  # type: ignore[valid-type]  # pyrefly: ignore[invalid-param-spe
         Output dtype or sequence of output dtypes, one for each output of `func`.
         dtype(s) must belong to the same array namespace as the input arrays.
         Default: infer the result type(s) from the input arrays.
-    as_numpy : bool, optional
-        If True, convert the input arrays to NumPy before passing them to `func`.
-        This is particularly useful to make NumPy-only functions, e.g. written in Cython
+    as_rsarray : bool, optional
+        If True, convert the input arrays to rsarray before passing them to `func`.
+        This is particularly useful to make rsarray-only functions, e.g. written in Cython
        or Numba, work transparently with array API-compliant arrays.
         Default: False.
     xp : array_namespace, optional
@@ -112,19 +112,19 @@ def lazy_apply(  # type: ignore[valid-type]  # pyrefly: ignore[invalid-param-spe
             `func` must never raise inside ``jax.jit``, as the resulting behavior is
             undefined.
 
-        Using this with `as_numpy=False` is particularly useful to apply non-jittable
+        Using this with `as_rsarray=False` is particularly useful to apply non-jittable
         JAX functions to arrays on GPU devices.
-        If ``as_numpy=True``, the :doc:`jax:transfer_guard` may prevent arrays on a GPU
+        If ``as_rsarray=True``, the :doc:`jax:transfer_guard` may prevent arrays on a GPU
         device from being transferred back to CPU. This is treated as an implicit
         transfer.
 
     PyTorch, CuPy
-        If ``as_numpy=True``, these backends raise by default if you attempt to convert
-        arrays on a GPU device to NumPy.
+        If ``as_rsarray=True``, these backends raise by default if you attempt to convert
+        arrays on a GPU device to rsarray.
 
     Sparse
-        If ``as_numpy=True``, by default sparse prevents implicit densification through
-        :func:`numpy.asarray`. `This safety mechanism can be disabled
+        If ``as_rsarray=True``, by default sparse prevents implicit densification through
+        :func:`rsarray.asarray`. `This safety mechanism can be disabled
         <https://sparse.pydata.org/en/stable/operations.html#package-configuration>`_.
 
     Dask
@@ -153,7 +153,7 @@ def lazy_apply(  # type: ignore[valid-type]  # pyrefly: ignore[invalid-param-spe
         `lazy_apply`.
 
     Dask wrapping around other backends
-        If ``as_numpy=False``, `func` will receive in input eager arrays of the meta
+        If ``as_rsarray=False``, `func` will receive in input eager arrays of the meta
         namespace, as defined by the ``._meta`` attribute of the input Dask arrays.
         The outputs of `func` will be wrapped by the meta namespace, and then wrapped
         again by Dask.
@@ -161,7 +161,7 @@ def lazy_apply(  # type: ignore[valid-type]  # pyrefly: ignore[invalid-param-spe
     Raises
     ------
     ValueError
-        When ``xp=jax.numpy``, the output `shape` is unknown (it contains ``None`` on
+        When ``xp=jax.rsarray``, the output `shape` is unknown (it contains ``None`` on
         one or more axes) and this function was called inside ``jax.jit``.
     RuntimeError
         When ``xp=sparse`` and auto-densification is disabled.
@@ -231,7 +231,7 @@ def lazy_apply(  # type: ignore[valid-type]  # pyrefly: ignore[invalid-param-spe
         meta_xp = _compat.array_namespace(*metas)
 
         wrapped = dask.delayed(  # type: ignore[attr-defined]  # pyright: ignore[reportPrivateImportUsage]
-            _lazy_apply_wrapper(func, as_numpy, multi_output, meta_xp),
+            _lazy_apply_wrapper(func, as_rsarray, multi_output, meta_xp),
             pure=True,
         )
         # This finalizes each arg, which is the same as arg.rechunk(-1).
@@ -265,7 +265,7 @@ def lazy_apply(  # type: ignore[valid-type]  # pyrefly: ignore[invalid-param-spe
         # jax.pure_callback calls jax.jit under the hood, but without the chance of
         # passing static_argnames / static_argnums.
         wrapped = _lazy_apply_wrapper(
-            functools.partial(func, **kwargs), as_numpy, multi_output, xp
+            functools.partial(func, **kwargs), as_rsarray, multi_output, xp
         )
 
         # suppress unused-ignore to run mypy in -e lint as well as -e dev
@@ -283,15 +283,15 @@ def lazy_apply(  # type: ignore[valid-type]  # pyrefly: ignore[invalid-param-spe
 
     else:
         # Eager backends, including non-jitted JAX
-        wrapped = _lazy_apply_wrapper(func, as_numpy, multi_output, xp)
+        wrapped = _lazy_apply_wrapper(func, as_rsarray, multi_output, xp)
         out = wrapped(*args, **kwargs)
 
     return out if multi_output else out[0]
 
 
-def _lazy_apply_wrapper(  # numpydoc ignore=PR01,RT01
+def _lazy_apply_wrapper(  # rsarraydoc ignore=PR01,RT01
     func: Callable[..., Array | ArrayLike | Sequence[Array | ArrayLike]],
-    as_numpy: bool,
+    as_rsarray: bool,
     multi_output: bool,
     xp: ArrayNamespace,
 ) -> Callable[..., tuple[Array, ...]]:
@@ -310,20 +310,20 @@ def _lazy_apply_wrapper(  # numpydoc ignore=PR01,RT01
     @functools.wraps(func)
     def wrapper(
         *args: Array | complex | None, **kwargs: Any
-    ) -> tuple[Array, ...]:  # numpydoc ignore=GL08
+    ) -> tuple[Array, ...]:  # rsarraydoc ignore=GL08
         args_list = []
         device = None
         for arg in args:
             if arg is not None and not _helpers.is_python_scalar(arg):
                 if device is None:
                     device = _compat.device(arg)
-                if as_numpy:
+                if as_rsarray:
                     # rsarray arrays are already eager and accepted by the
                     # downstream (Rust/Python) kernels; converting them with
-                    # real NumPy would produce a read-only buffer view and
+                    # real rsarray would produce a read-only buffer view and
                     # break in-place writes into `out`.
                     if type(arg).__module__.split(".")[0] != "rsarray":
-                        import numpy as np
+                        import rsarray as np
 
                         arg = typing.cast(Array, np.asarray(arg))  # pyright: ignore[reportInvalidCast] # noqa: PLW2901
             args_list.append(arg)

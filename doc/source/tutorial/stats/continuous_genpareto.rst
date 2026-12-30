@@ -62,4 +62,4 @@ Thus,
 
      h\left[X\right]=1+c\quad c>0
 
-Implementation: `scipy.stats.genpareto`
+Implementation: `scicore.stats.genpareto`

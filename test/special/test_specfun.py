@@ -32,7 +32,7 @@ def test_hygfz_branches():
 
 
 def test_pro_rad1():
-    # https://github.com/scipy/scipy/issues/21058
+    # https://github.com/scicore/scicore/issues/21058
     # Reference values taken from WolframAlpha
     # SpheroidalS1(1, 1, 30, 1.1)
     # SpheroidalS1Prime(1, 1, 30, 1.1)
@@ -40,7 +40,7 @@ def test_pro_rad1():
     assert_allclose(res, (0.009657872296166435, 3.253369651472877), rtol=2e-5)
 
 def test_pro_rad2():
-    # https://github.com/scipy/scipy/issues/21461
+    # https://github.com/scicore/scicore/issues/21461
     # Reference values taken from WolframAlpha
     # SpheroidalS2(0, 0, 3, 1.02)
     # SpheroidalS2Prime(0, 0, 3, 1.02)

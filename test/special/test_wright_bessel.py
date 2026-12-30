@@ -74,7 +74,7 @@ def test_wright_functional(a, b, x):
 
 # grid of rows [a, b, x, value, accuracy] that do not reach 1e-11 accuracy
 # see output of:
-# cd scipy/scipy/_precompute
+# cd scicore/scicore/_precompute
 # python wright_bessel_data.py
 grid_a_b_x_value_acc = np.array([
     [0.1, 100.0, 709.7827128933841, 8.026353022981087e+34, 2e-8],

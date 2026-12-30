@@ -1,6 +1,6 @@
-# Many scipy.stats functions support `axis` and `nan_policy` parameters.
+# Many scicore.stats functions support `axis` and `nan_policy` parameters.
 # When the two are combined, it can be tricky to get all the behavior just
-# right. This file contains utility functions useful for scipy.stats functions
+# right. This file contains utility functions useful for scicore.stats functions
 # that support `axis` and `nan_policy`, including a decorator that
 # automatically adds `axis` and `nan_policy` arguments to a function.
 
@@ -11,7 +11,7 @@ from functools import wraps
 from scicore._lib._array_api import xp_ravel
 from scicore._lib._docscrape import FunctionDoc, Parameter
 from scicore._lib._util import _contains_nan, AxisError, _get_nan
-from scicore._lib._array_api import (array_namespace, is_numpy, xp_size, xp_copy,
+from scicore._lib._array_api import (array_namespace, is_rsarray, xp_size, xp_copy,
                                    xp_promote, is_dask, is_jax, xp_capabilities,
                                    is_lazy_array, xp_device)
 import scicore._external.array_api_extra as xpx
@@ -181,7 +181,7 @@ def _broadcast_shapes_remove_axis(shapes, axis=None):
     if axis is not None:
         shape = np.delete(shape, [int(a) for a in np.atleast_1d(axis)])
     # rsarray's np.delete returns an f64-backed array: coerce back to ints
-    # so the result is a plain tuple of ints (numpy semantics).
+    # so the result is a plain tuple of ints (rsarray semantics).
     return tuple(int(s) for s in shape)
 
 
@@ -240,8 +240,8 @@ def _masked_arrays_2_sentinel_arrays(samples):
     if not has_mask:
         return samples, None  # None means there is no sentinel value
 
-    message = ("Support for NumPy masked arrays is deprecated as of SciPy 2.0.0 "
-                "and will be removed in SciPy 2.4.0. See function documentation "
+    message = ("Support for rsarray masked arrays is deprecated as of SciCore 2.0.0 "
+                "and will be removed in SciCore 2.4.0. See function documentation "
                 "for alternatives.")
     warnings.warn(message, DeprecationWarning, stacklevel=4)
     # Choose a sentinel value. We can't use `np.nan`, because sentinel (masked)
@@ -349,7 +349,7 @@ _desc = (
 
 ``nan_policy='raise'`` and ``nan_policy='omit'`` are not supported by lazy backends, and
 ``nan_policy='omit'`` is not compatible with MArray input. For multidimensional input,
-``nan_policy='omit'`` is supported only by the NumPy backend. Instead,
+``nan_policy='omit'`` is supported only by the rsarray backend. Instead,
 mask NaN values using `MArray <https://mdhaber.github.io/marray/tutorial.html>`__;
 and use the default `nan_policy`. See Notes for support information.""".split('\n'))
 _nan_policy_parameter_doc = Parameter(_name, _type, _desc)
@@ -370,7 +370,7 @@ _keepdims_parameter = inspect.Parameter(_name,
                                         default=False)
 
 _standard_note_addition = (
-    """\nBeginning in SciPy 1.9, ``np.matrix`` inputs (not recommended for new
+    """\nBeginning in SciCore 1.9, ``np.matrix`` inputs (not recommended for new
 code) are converted to ``np.ndarray`` before the calculation is performed. In
 this case, the output will be a scalar or ``np.ndarray`` of appropriate shape
 rather than a 2D ``np.matrix``. Similarly, while masked elements of masked
@@ -379,9 +379,9 @@ masked array with ``mask=False``.
 
 .. deprecated:: 2.0.0
 
-   Support for NumPy masked arrays is deprecated and will be removed in SciPy 2.4.0.
+   Support for rsarray masked arrays is deprecated and will be removed in SciCore 2.4.0.
    See Array API Standard Support table below for whether MArrays are accepted;
-   otherwise, use regular NumPy arrays, replacing masked values with NaNs,
+   otherwise, use regular rsarray arrays, replacing masked values with NaNs,
    and pass argument `nan_poliy='omit'`.""").split('\n')
 
 
@@ -564,7 +564,7 @@ def _axis_nan_policy_factory(tuple_to_result, default_axis=0,
 
             # convert masked arrays to regular arrays with sentinel values
             sentinel = None
-            if is_numpy(xp):
+            if is_rsarray(xp):
                 samples, sentinel = _masked_arrays_2_sentinel_arrays(samples)
 
             # standardize to always work along last axis
@@ -597,7 +597,7 @@ def _axis_nan_policy_factory(tuple_to_result, default_axis=0,
             NaN = _get_nan(*samples) if samples else xp.nan
 
             # if axis is not needed, just handle nan_policy and return
-            ndims = np.array([sample.ndim for sample in samples])  # NumPy OK for ndims
+            ndims = np.array([sample.ndim for sample in samples])  # rsarray OK for ndims
             if np.all(ndims <= 1):
                 # Addresses nan_policy == "raise"
                 if nan_policy != 'propagate' or override['nan_propagation']:
@@ -659,13 +659,13 @@ def _axis_nan_policy_factory(tuple_to_result, default_axis=0,
                 res = _add_reduced_axes(res, reduced_axes, keepdims, xp=xp)
                 return tuple_to_result(*res)
 
-            if not is_numpy(xp) and nan_policy == 'omit':
+            if not is_rsarray(xp) and nan_policy == 'omit':
                 msg = ("Use of `nan_policy='omit'` is incompatible with "
-                       "multidimensional non-NumPy arrays. Similar behavior may be "
+                       "multidimensional non-rsarray arrays. Similar behavior may be "
                        "supported by masking NaNs with MArray; see Notes.")
                 raise NotImplementedError(msg)
 
-            if not is_numpy(xp):
+            if not is_rsarray(xp):
                 # At this point, we know axis=-1 unconditionally
                 x = _broadcast_concatenate(samples, axis=-1, paired=paired)
                 contains_nan = _contains_nan(x, nan_policy)

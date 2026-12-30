@@ -184,5 +184,5 @@ def test_xp_errors(xp):
     s = RotationSpline(times, r)
     t = xp.asarray([0.5, 1.5])
     # RotationSpline does not have native Array API support, so we check that it
-    # converts any array to NumPy and outputs NumPy arrays.
+    # converts any array to rsarray and outputs rsarray arrays.
     assert isinstance(s(t).as_quat(), np.ndarray)

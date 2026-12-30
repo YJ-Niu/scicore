@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor, wait
 from .common import Benchmark, safe_import
 
 with safe_import():
-    from scipy.signal import (lfilter, firwin, decimate, butter, sosfilt,
+    from scicore.signal import (lfilter, firwin, decimate, butter, sosfilt,
                               medfilt2d, freqz)
 
 

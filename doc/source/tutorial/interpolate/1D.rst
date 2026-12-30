@@ -1,6 +1,6 @@
 .. _tutorial-interpolate_1Dsection:
 
-.. currentmodule:: scipy.interpolate
+.. currentmodule:: scicore.interpolate
 
 =================
 1-D interpolation
@@ -10,13 +10,13 @@ Piecewise linear interpolation
 ==============================
 
 If all you need is a linear (a.k.a. broken line) interpolation, you can use
-the `numpy.interp` routine. It takes two arrays of data to interpolate, ``x``,
+the `rsarray.interp` routine. It takes two arrays of data to interpolate, ``x``,
 and ``y``, and a third array, ``xnew``, of points to evaluate the interpolation on:
 
 
 .. plot::
 
-   >>> import numpy as np
+   >>> import rsarray as np
    >>> x = np.linspace(0, 10, num=11)
    >>> y = np.cos(-x**2 / 9.0)
 
@@ -33,9 +33,9 @@ and ``y``, and a third array, ``xnew``, of points to evaluate the interpolation 
    >>> plt.legend(loc='best')
    >>> plt.show()
 
-..   :caption: One-dimensional interpolation using `numpy.interp`
+..   :caption: One-dimensional interpolation using `rsarray.interp`
 
-One limitation of `numpy.interp` is that it does not allow controlling the
+One limitation of `rsarray.interp` is that it does not allow controlling the
 extrapolation. See the :ref:`interpolation with B-Splines section <tutorial-interpolate_bsplines>`
 section for alternative routines which provide this kind of functionality.
 
@@ -50,7 +50,7 @@ first and second derivatives. In code, these objects are represented by instance
 ``y`` arrays of data, and then it can be evaluated using the target ``xnew``
 values:
 
-    >>> from scipy.interpolate import CubicSpline
+    >>> from scicore.interpolate import CubicSpline
     >>> spl = CubicSpline([1, 2, 3, 4, 5, 6], [1, 4, 8, 16, 25, 36])
     >>> spl(2.5)
     5.57
@@ -61,7 +61,7 @@ derivative of order ``nu``. As an example, we plot the derivatives of a spline:
 
 .. plot::
 
-    >>> from scipy.interpolate import CubicSpline
+    >>> from scicore.interpolate import CubicSpline
     >>> x = np.linspace(0, 10, num=11)
     >>> y = np.cos(-x**2 / 9.)
     >>> spl = CubicSpline(x, y)
@@ -91,13 +91,13 @@ lead to the spline function oscillating and ''overshooting'' in between the
 data points. In these situations, an alternative is to use the so-called
 *monotone* cubic interpolants: these are constructed to be only once
 continuously differentiable, and attempt to preserve the local shape implied
-by the data. `scipy.interpolate` provides two objects of this kind:
+by the data. `scicore.interpolate` provides two objects of this kind:
 `PchipInterpolator` and `Akima1DInterpolator`. To illustrate, let's consider
 data with an outlier:
 
 .. plot::
 
-    >>> from scipy.interpolate import CubicSpline, PchipInterpolator, Akima1DInterpolator
+    >>> from scicore.interpolate import CubicSpline, PchipInterpolator, Akima1DInterpolator
     >>> x = np.array([1., 2., 3., 4., 4.5, 5., 6., 7., 8])
     >>> y = x**2
     >>> y[4] += 101
@@ -128,7 +128,7 @@ B-splines form an alternative (though formally equivalent) representation of pie
     To construct the interpolating objects given data arrays, ``x`` and ``y``,
     we use the `make_interp_spline` function:
 
-    >>> from scipy.interpolate import make_interp_spline
+    >>> from scicore.interpolate import make_interp_spline
     >>> bspl = make_interp_spline(x, y, k=3)
 
     This function returns an object which has an interface similar to that
@@ -170,7 +170,7 @@ Non-cubic splines
 One use of ``make_interp_spline`` is constructing a linear interpolant with
 linear extrapolation since ``make_interp_spline`` extrapolates by default. Consider
 
-    >>> from scipy.interpolate import make_interp_spline
+    >>> from scicore.interpolate import make_interp_spline
     >>> x = np.linspace(0, 5, 11)
     >>> y = 2*x
     >>> spl = make_interp_spline(x, y, k=1)  # k=1: linear
@@ -197,9 +197,9 @@ providing a two-dimensional array ``y`` such that ``y[i, j]`` records :math:`f_j
 
 To illustrate:
 
-    >>> import numpy as np
+    >>> import rsarray as np
     >>> import matplotlib.pyplot as plt
-    >>> from scipy.interpolate import make_interp_spline
+    >>> from scicore.interpolate import make_interp_spline
     >>> n = 11
     >>> x = 2 * np.pi * np.arange(n) / n
     >>> x.shape
@@ -214,13 +214,13 @@ To illustrate:
     >>> plt.show()
 
 Several notes are in order. First and foremost, the behavior here looks similar to
-NumPy's broadcasting, but differs in two respects:
+rsarray's broadcasting, but differs in two respects:
 
 1. The ``x`` array is expected to be 1D even if the ``y`` array is not: ``x.ndim == 1``
    while ``y.ndim >= 1``. There is no broadcasting of ``x`` vs ``y``.
 
 2. By default, the *trailing* dimensions are used as batch dimensions, in contrast 
-   to the NumPy convention of using the *leading* dimensions as batch dimensions.
+   to the rsarray convention of using the *leading* dimensions as batch dimensions.
 
 Second, the interpolation axis can be controlled by an optional ``axis`` argument. The
 example above uses the default value of ``axis=0``. For a non-default values, the
@@ -304,7 +304,7 @@ Chapter 6 of Ref [1] listed in the `BSpline` docstring:
 
     Now plot the resulting curves:
 
-    >>> from scipy.interpolate import make_interp_spline
+    >>> from scicore.interpolate import make_interp_spline
     >>> import matplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 3, figsize=(8, 3))
     >>> parametrizations = ['uniform', 'chord length', 'centripetal']
@@ -325,11 +325,11 @@ Chapter 6 of Ref [1] listed in the `BSpline` docstring:
 Missing data
 ============
 
-We note that `scipy.interpolate` does *not* support interpolation with missing
+We note that `scicore.interpolate` does *not* support interpolation with missing
 data. Two popular ways of representing missing data are using masked arrays of
-the `numpy.ma` library, and encoding missing values as not-a-number, ``NaN``.
+the `rsarray.ma` library, and encoding missing values as not-a-number, ``NaN``.
 
-Neither of these two approaches is directly supported in `scipy.interpolate`.
+Neither of these two approaches is directly supported in `scicore.interpolate`.
 Individual routines may offer partial support, and/or workarounds, but in
 general, the library firmly adheres to the IEEE 754 semantics where a ``NaN``
 means *not-a-number*, i.e. a result of an illegal mathematical operation
@@ -341,7 +341,7 @@ means *not-a-number*, i.e. a result of an illegal mathematical operation
 Out-of-bounds behavior
 ======================
 
-Several interpolators in :mod:`scipy.interpolate` share a common way to control the
+Several interpolators in :mod:`scicore.interpolate` share a common way to control the
 out-of-bounds behavior, including :class:`CubicSpline`, :class:`CubicHermiteSpline`,
 :class:`Akima1DInterpolator`, :class:`PchipInterpolator`, :class:`PPoly`,
 :class:`BPoly`, and :class:`BSpline`.
@@ -368,8 +368,8 @@ periodic interpolant:
 .. plot::
 
     import matplotlib.pyplot as plt
-    import numpy as np
-    from scipy.interpolate import CubicSpline
+    import rsarray as np
+    from scicore.interpolate import CubicSpline
 
     # data
     x = np.array([0, 1, 2.5, 3, 4])
@@ -431,8 +431,8 @@ To illustrate, we consider :class:`PchipInterpolator` with several values of the
 .. plot::
 
     import matplotlib.pyplot as plt
-    import numpy as np
-    from scipy.interpolate import PchipInterpolator
+    import rsarray as np
+    from scicore.interpolate import PchipInterpolator
 
     # data
     x = np.array([0, 1, 2.5, 3, 4])
@@ -472,8 +472,8 @@ calling the interpolator object). Passing ``extrapolate=None`` (the default) mea
 "use the value that was set at construction time." Passing any other value
 overrides the construction-time setting for that call only:
 
-    >>> from scipy.interpolate import CubicSpline
-    >>> import numpy as np
+    >>> from scicore.interpolate import CubicSpline
+    >>> import rsarray as np
     >>> spl = CubicSpline([0, 1, 2], [0, 1, 0], extrapolate=False)
     >>> x_eval = np.array([-1, 0.5, 3])
     >>> spl(x_eval)           # uses construction-time extrapolate=False
@@ -494,7 +494,7 @@ Legacy interface for 1-D interpolation (:class:`interp1d`)
     `interp1d` is considered legacy API and is not recommended for use in new
     code. Consider using :ref:`more specific interpolators instead <tutorial-interpolate_interp1d_replacements>`.
 
-The `interp1d` class in `scipy.interpolate` is a convenient method to
+The `interp1d` class in `scicore.interpolate` is a convenient method to
 create a function based on fixed data points, which can be evaluated
 anywhere within the domain defined by the given data using linear
 interpolation. An instance of this class is created by passing the 1-D
@@ -508,7 +508,7 @@ its use, for linear and cubic spline interpolation:
 .. plot::
    :alt: "This code generates an X-Y plot of a time-series with amplitude on the Y axis and time on the X axis. The original time-series is shown as a series of blue markers roughly defining some kind of oscillation. An orange trace showing the linear interpolation is drawn atop the data forming a jagged representation of the original signal. A dotted green cubic interpolation is also drawn that appears to smoothly represent the source data."
 
-   >>> from scipy.interpolate import interp1d
+   >>> from scicore.interpolate import interp1d
 
    >>> x = np.linspace(0, 10, num=11, endpoint=True)
    >>> y = np.cos(-x**2/9.0)
@@ -526,7 +526,7 @@ its use, for linear and cubic spline interpolation:
 ..             kind equals `linear` and `cubic`.
 
 The 'cubic' kind of `interp1d` is equivalent to `make_interp_spline`, and
-the 'linear' kind is equivalent to `numpy.interp` while also allowing
+the 'linear' kind is equivalent to `rsarray.interp` while also allowing
 N-dimensional ``y`` arrays.
 
 Another set of interpolations in `interp1d` is `nearest`, `previous`, and
@@ -538,7 +538,7 @@ same data as in the previous example:
 .. plot::
    :alt: "This code generates an X-Y plot of a time-series with amplitude on the Y axis and time on the X axis. The original time-series is shown as a series of blue markers roughly defining some kind of oscillation. An orange trace showing the nearest neighbor interpolation is drawn atop the original with a stair-like appearance where the original data is right in the middle of each stair step. A green trace showing the previous neighbor interpolation looks similar to the orange trace but the original data is at the back of each stair step. Similarly a dotted red trace showing the next neighbor interpolation goes through each of the previous points, but it is centered at the front edge of each stair."
 
-   >>> from scipy.interpolate import interp1d
+   >>> from scicore.interpolate import interp1d
 
    >>> x = np.linspace(0, 10, num=11, endpoint=True)
    >>> y = np.cos(-x**2/9.0)
@@ -572,7 +572,7 @@ Here we list specific recommendations, depending on the interpolation ``kind``.
 
 **Linear interpolation,** ``kind="linear"``
 
-The default recommendation is to use `numpy.interp` function. Alternatively,
+The default recommendation is to use `rsarray.interp` function. Alternatively,
 you can use linear splines, ``make_interp_spline(x, y, k=1)``, see
 :ref:`this section for a discussion<tutorial-interpolate_linear_spline>`.
 
@@ -589,7 +589,7 @@ First, we note that ``interp1d(x, y, kind='previous')`` is equivalent to
 ``make_interp_spline(x, y, k=0)``.
 
 More generally however, all these piecewise constant interpolation modes are
-based on `numpy.searchsorted`. For example, the ``"nearest"`` mode is nothing but
+based on `rsarray.searchsorted`. For example, the ``"nearest"`` mode is nothing but
 
    >>> x = np.arange(8)
    >>> y = x**2
@@ -602,5 +602,5 @@ based on `numpy.searchsorted`. For example, the ``"nearest"`` mode is nothing bu
    >>> plt.plot(x_new, y[idx], '--')
    >>> plt.show()
 
-Other variants are similar, see the ``interp1d`` `source code <https://github.com/scipy/scipy/blob/v1.14.1/scipy/interpolate/_interpolate.py#L486>`_
+Other variants are similar, see the ``interp1d`` `source code <https://github.com/scicore/scicore/blob/v1.14.1/scicore/interpolate/_interpolate.py#L486>`_
 for details.

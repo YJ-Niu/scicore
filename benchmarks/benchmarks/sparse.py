@@ -11,7 +11,7 @@ import rsarray as np
 from .common import Benchmark, require_memory, safe_import
 
 with safe_import():
-    from scipy import sparse
+    from scicore import sparse
 
 
 def random_sparse(m, n, nnz_per_row, sparse_type):

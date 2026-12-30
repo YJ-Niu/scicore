@@ -32,4 +32,4 @@ This is a special case of the chi distribution with :math:`L=a` and :math:`S=b` 
 
     \begin{eqnarray*} h\left[X\right] & = & \log\left(\sqrt{\frac{\pi e}{2}}\right)\\  & \approx & 0.72579135264472743239.\end{eqnarray*}
 
-Implementation: `scipy.stats.halfnorm`
+Implementation: `scicore.stats.halfnorm`

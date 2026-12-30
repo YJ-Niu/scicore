@@ -1,4 +1,4 @@
-.. automodule:: scipy.sparse
+.. automodule:: scicore.sparse
    :no-members:
    :no-inherited-members:
    :no-special-members:

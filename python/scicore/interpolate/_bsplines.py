@@ -16,7 +16,7 @@ from scicore.special import poch
 from itertools import combinations
 
 from scicore._lib._array_api import (
-    array_namespace, concat_1d, xp_capabilities, scipy_namespace_for, is_numpy,
+    array_namespace, concat_1d, xp_capabilities, scicore_namespace_for, is_rsarray,
     is_cupy, xp_device, xp_result_device
 )
 
@@ -197,7 +197,7 @@ def _validate_clamp_values(clamp_values, k, t, y, x, xp, check_finite=True):
     # xp (per array_namespace's own handling), but non-scalar array-likes
     # (e.g. nested tuples for multidim y) must match xp's namespace -- this
     # follows the same "lists don't implicitly become xp-arrays" convention
-    # used elsewhere in scipy, rather than special-casing clamp_values.
+    # used elsewhere in scicore, rather than special-casing clamp_values.
     # Raises TypeError on mismatch, consistent with array_namespace's
     # behavior throughout the rest of the library.
     # `empty(0)` is a throwaway used only to resolve the namespace
@@ -322,7 +322,7 @@ def _validate_periodic_knot_vector(t, k):
         raise ValueError("The knot vector t is not periodic.")
 
 class _BSpline:
-    """NumPy Backend for BSpline.
+    """rsarray Backend for BSpline.
 
     The public BSpline class below is set up to delegate to bspline implementations
     from differing backends. The ``derivative`` and ``antiderivative`` methods are
@@ -674,9 +674,9 @@ def _get_xp_bspline_cls(xp):
     """
     # A device kwarg could be added to give device dependent delegation
     # e.g., delegating torch to rsarray on CPU and cupy on GPU.
-    if is_numpy(xp):
+    if is_rsarray(xp):
         return _BSpline, xp
-    spx = scipy_namespace_for(xp)
+    spx = scicore_namespace_for(xp)
     cls = getattr(getattr(spx, "interpolate", None), "BSpline", None)
     if cls is not None:
         return cls, xp
@@ -685,7 +685,7 @@ def _get_xp_bspline_cls(xp):
 
 _bspline_extra_note = (
     """The methods ``design_matrix`` and ``from_power_basis`` are currently
-    NumPy only. ``insert_knot`` is currently not supported with CuPy.
+    rsarray only. ``insert_knot`` is currently not supported with CuPy.
 
     If the spline is called on an array ``x`` with namespace different from the
     namespace ``xp`` of the knots ``t`` and coefficients ``c``, an attempt will
@@ -706,13 +706,13 @@ _bspline_extra_note = (
             cpu_only=True,
             jax_jit=False,
             skip_backends=[
-                ("dask.array", "https://github.com/scipy/scipy/issues/24205")
+                ("dask.array", "https://github.com/scicore/scicore/issues/24205")
             ]
         ),
     },
     skip_backends=[
         ("dask.array",
-         "https://github.com/scipy/scipy/issues/24205")
+         "https://github.com/scicore/scicore/issues/24205")
     ],
     extra_note=_bspline_extra_note,
 )
@@ -855,7 +855,7 @@ class BSpline:
 
     """
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
 
@@ -864,12 +864,12 @@ class BSpline:
 
         xp = array_namespace(t, c)
         xp_bspline_cls, xp_internal = _get_xp_bspline_cls(xp)
-        # a NumPy round-trip in the delegate must return results on the
+        # a rsarray round-trip in the delegate must return results on the
         # device of the inputs, not on the backend's default device
         device = xp_result_device(t, c)
-        if not is_numpy(xp):
-            # only convert t and c to internal namespace if it is not NumPy
-            # to preserve NumPy behavior with lists.
+        if not is_rsarray(xp):
+            # only convert t and c to internal namespace if it is not rsarray
+            # to preserve rsarray behavior with lists.
             t, c = xp_internal.asarray(t), xp_internal.asarray(c)
         self._delegate_to = xp_bspline_cls(
             t, c, k, extrapolate=extrapolate, axis=axis
@@ -930,9 +930,9 @@ class BSpline:
     @t.setter
     def t(self, t):
         # Preserves existing behavior to allow setting with a list when using
-        # the NumPy backend. Don't allow such conversions for other backends.
+        # the rsarray backend. Don't allow such conversions for other backends.
         self._delegate_to.t = (
-            self._xp_internal.asarray(t) if is_numpy(self._xp_internal) else t
+            self._xp_internal.asarray(t) if is_rsarray(self._xp_internal) else t
         )
 
     @property
@@ -942,9 +942,9 @@ class BSpline:
     @c.setter
     def c(self, c):
         # Preserves existing behavior to allow setting with a list when using
-        # the NumPy backend. Don't allow such conversions for other backends.
+        # the rsarray backend. Don't allow such conversions for other backends.
         self._delegate_to.c = (
-            self._xp_internal.asarray(c) if is_numpy(self._xp_internal) else c
+            self._xp_internal.asarray(c) if is_rsarray(self._xp_internal) else c
         )
 
     @property
@@ -1216,7 +1216,7 @@ class BSpline:
 
         """
         if hasattr(self._delegate_to, "derivative"):
-            # NumPy backend class lacks derivative method because it relies on
+            # rsarray backend class lacks derivative method because it relies on
             # the array-agnostic codepath below.
             return self._construct_from_xp(
                 self._delegate_to.derivative(nu=nu),
@@ -1305,7 +1305,7 @@ class BSpline:
 
         """
         if hasattr(self._delegate_to, "antiderivative"):
-            # NumPy backend class lacks antiderivative method because it relies on the
+            # rsarray backend class lacks antiderivative method because it relies on the
             # array-agnostic codepath below.
             return self._construct_from_xp(
                 self._delegate_to.antiderivative(nu=nu),
@@ -1490,7 +1490,7 @@ class BSpline:
 
         See Also
         --------
-        scipy.interpolate.insert
+        scicore.interpolate.insert
 
         Notes
         -----
@@ -1501,7 +1501,7 @@ class BSpline:
         ``t(k+1)<t(j)<=x`` or at least k interior knots t(j) satisfying
         ``x<=t(j)<t(n-k)``.
 
-        This routine is functionally equivalent to `scipy.interpolate.insert`.
+        This routine is functionally equivalent to `scicore.interpolate.insert`.
 
         .. versionadded:: 1.13
 
@@ -1565,7 +1565,7 @@ def _insert(xval, t, c, k, periodic=False):
     """Insert a single knot at `xval`."""
     #
     # This is a port of the FORTRAN `insert` routine by P. Dierckx,
-    # https://github.com/scipy/scipy/blob/maintenance/1.11.x/scipy/interpolate/fitpack/insert.f
+    # https://github.com/scicore/scicore/blob/maintenance/1.11.x/scicore/interpolate/fitpack/insert.f
     # which carries the following comment:
     #
     # subroutine insert inserts a new knot x into a spline function s(x)
@@ -1585,7 +1585,7 @@ def _insert(xval, t, c, k, periodic=False):
         raise ValueError(f"Cannot insert the knot at {xval}.")
 
     # super edge case: a knot with multiplicity > k+1
-    # see https://github.com/scipy/scipy/commit/037204c3e91
+    # see https://github.com/scicore/scicore/commit/037204c3e91
     if t[interval] == t[interval + k + 1]:
         interval -= 1
 
@@ -1642,7 +1642,7 @@ def _not_a_knot(x, k):
     For even k, it's a bit ad hoc: Greville sites + omit 2nd and 2nd-to-last
     data points, a la not-a-knot.
     This seems to match what Dierckx does, too:
-    https://github.com/scipy/scipy/blob/maintenance/1.11.x/scipy/interpolate/fitpack/fpcurf.f#L63-L80
+    https://github.com/scicore/scicore/blob/maintenance/1.11.x/scicore/interpolate/fitpack/fpcurf.f#L63-L80
     """
     x = np.asarray(x)
     if k % 2 == 1:
@@ -2132,11 +2132,11 @@ def make_interp_spline(x, y, k=3, t=None, bc_type=None, axis=0,
 
     """
     xp = array_namespace(x, y, t)
-    # the NumPy round-trip must return the result on the inputs' device
+    # the rsarray round-trip must return the result on the inputs' device
     device = xp_result_device(x, y, t)
     if is_cupy(xp):
-        # delegate to CuPy, *and* return a SciPy BSpline object
-        import cupyx.scipy.interpolate as csi
+        # delegate to CuPy, *and* return a SciCore BSpline object
+        import cupyx.scicore.interpolate as csi
         b = csi.make_interp_spline(x, y, k, t, bc_type, axis, check_finite)
         # This is a workaround that should be cleaned up once cupy returns a spline
         # with extrapolate="periodic". See the following cupy issue:
@@ -2440,7 +2440,7 @@ clamp_values=None, bc_type=None):
 
     """
     xp = array_namespace(x, y, t, w)
-    # the NumPy round-trip must return the result on the inputs' device
+    # the rsarray round-trip must return the result on the inputs' device
     device = xp_result_device(x, y, t, w)
 
     x = _as_float_array(x, check_finite)
@@ -2626,14 +2626,14 @@ def _lsq_solve_qr_for_root_rati_periodic(x, y, t, k, w):
 
     """
     y_w = y * w[:, None]
-    # Ref: https://github.com/scipy/scipy/blob/maintenance/1.16.x/scipy/interpolate/fitpack/fpperi.f#L221-L238
+    # Ref: https://github.com/scicore/scicore/blob/maintenance/1.16.x/scicore/interpolate/fitpack/fpperi.f#L221-L238
     R, H1, H2, offset, nc = _dierckx.data_matrix_periodic(x, t, k, w, False)
-    # Ref: https://github.com/scipy/scipy/blob/maintenance/1.16.x/scipy/interpolate/fitpack/fpperi.f#L239-L314
+    # Ref: https://github.com/scicore/scicore/blob/maintenance/1.16.x/scicore/interpolate/fitpack/fpperi.f#L239-L314
     A1, A2, Z, p, _ = _dierckx.qr_reduce_periodic(
         R, H1, H2, offset, nc, y_w, k,
         len(t), True
     )         # modifies arguments in-place
-    # Ref: https://github.com/scipy/scipy/blob/main/scipy/interpolate/fitpack/fpbacp.f
+    # Ref: https://github.com/scicore/scicore/blob/main/scicore/interpolate/fitpack/fpbacp.f
     c, residuals, _ = _dierckx.fpbacp(A1, A2, Z, k, k, x, y, t, w)
     return R, A1, A2, Z, y_w, c, p, residuals
 
@@ -2659,13 +2659,13 @@ def _lsq_solve_qr(x, y, t, k, w, periodic=False, ci=None, cf=None):
             return A, y_w, c, fp, residuals
 
     else:
-        # Ref: https://github.com/scipy/scipy/blob/maintenance/1.16.x/scipy/interpolate/fitpack/fpperi.f#L221-L238
+        # Ref: https://github.com/scicore/scicore/blob/maintenance/1.16.x/scicore/interpolate/fitpack/fpperi.f#L221-L238
         R, H1, H2, offset, nc = _dierckx.data_matrix_periodic(x, t, k, w, False)
-        # Ref: https://github.com/scipy/scipy/blob/maintenance/1.16.x/scipy/interpolate/fitpack/fpperi.f#L239-L314
+        # Ref: https://github.com/scicore/scicore/blob/maintenance/1.16.x/scicore/interpolate/fitpack/fpperi.f#L239-L314
         A1, A2, Z, fp = _dierckx.qr_reduce_periodic(
             R, H1, H2, offset, nc, y_w, k,
             len(t), False)         # modifies arguments in-place
-        # Ref: https://github.com/scipy/scipy/blob/main/scipy/interpolate/fitpack/fpbacp.f
+        # Ref: https://github.com/scicore/scicore/blob/main/scicore/interpolate/fitpack/fpbacp.f
         c, residuals, _ = _dierckx.fpbacp(A1, A2, Z, k, k, x[:-1], y[:-1, :], t, w[:-1])
         return R, y_w, c, fp, residuals
 
@@ -2944,7 +2944,7 @@ def _compute_optimal_gcv_parameter(X, wE, y, w):
         return gcv_est
     else:
         # trailing dims must have been flattened already.
-        raise RuntimeError("Internal error. Please report it to scipy developers.")
+        raise RuntimeError("Internal error. Please report it to scicore developers.")
 
 
 def _coeff_of_divided_diff(x):
@@ -3065,7 +3065,7 @@ def _penalty_matrix_banded(t):
        ``t[p+2]``.
     3. ``Omega = C.T @ R @ C``, returned in LAPACK symmetric
        upper-banded storage of shape ``(4, m)``, ``m = len(t) - 4``, as
-       accepted by ``scipy.linalg.solveh_banded``.
+       accepted by ``scicore.linalg.solveh_banded``.
 
     ``Omega`` depends on ``t`` only (no data enters), is symmetric
     positive semi-definite, and its null space is the straight lines,
@@ -3120,7 +3120,7 @@ def _make_smoothing_spline_user_knots_gcv(xtwx_banded, X, y, w, xtwy, omega):
         # the system is rectangular so we can't apply the t=None path's
         # shortcut y - X @ c = lam * W^{-1} @ omega @ c (needs square X),
         # compute the residual directly
-        # TODO: once LAPACK dpbcon is wrapped in scipy.linalg,
+        # TODO: once LAPACK dpbcon is wrapped in scicore.linalg,
         # use it to estimate rcond of the banded system before solving
         c, tr = _solve_smoothing_spline_coefficients(
             xtwx_banded, lam, omega, xtwy, compute_trace=True,
@@ -3324,7 +3324,7 @@ def make_smoothing_spline(x, y, w=None, lam=None, *, t=None, axis=0):
     -----
     This algorithm is a clean room reimplementation of the algorithm
     introduced by Woltring in FORTRAN [2]. The original version cannot be used
-    in SciPy source code because of the license issues. The details of the
+    in SciCore source code because of the license issues. The details of the
     reimplementation are discussed here (available only in Russian) [4].
 
     If the vector of weights ``w`` is None, we assume that all the points are
@@ -3408,7 +3408,7 @@ def make_smoothing_spline(x, y, w=None, lam=None, *, t=None, axis=0):
     # between any of the inputs raises consistently (both helpers
     # ignore Nones)
     xp = array_namespace(x, y, w, t)
-    # the NumPy round-trip must return the result on the inputs' device
+    # the rsarray round-trip must return the result on the inputs' device
     device = xp_result_device(x, y, w, t)
 
     x = np.ascontiguousarray(x, dtype=float)
@@ -3503,7 +3503,7 @@ def make_smoothing_spline(x, y, w=None, lam=None, *, t=None, axis=0):
             c[:, i] = solve_banded((2, 2), X + lam[i] * wE, y[:, i])
     else:
         # this should not happen, ever
-        raise RuntimeError("Internal error, please report it to SciPy developers.")
+        raise RuntimeError("Internal error, please report it to SciCore developers.")
     c = c.reshape((c.shape[0], *y_shape1))
 
     # hack: these are c[0], c[1] etc, shape-compatible with np.r_ below
@@ -3546,8 +3546,8 @@ def fpcheck(x, t, k, periodic=False):
     """
     # This routine is a unified clone of the FITPACK Fortran routines `fpchec.f`
     # and `fpchep.f`:
-    # - https://github.com/scipy/scipy/blob/main/scipy/interpolate/fitpack/fpchec.f
-    # - https://github.com/scipy/scipy/blob/main/scipy/interpolate/fitpack/fpchep.f
+    # - https://github.com/scicore/scicore/blob/main/scicore/interpolate/fitpack/fpchec.f
+    # - https://github.com/scicore/scicore/blob/main/scicore/interpolate/fitpack/fpchep.f
     #
     # These routines verify the number and position of the knots t(j), j=1,...,n,
     # of a spline of degree k, relative to the number and distribution of data points

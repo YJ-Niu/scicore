@@ -5,7 +5,7 @@ from the files "cython_blas_signatures.txt" and
 "cython_lapack_signatures.txt" which contain the signatures for
 all the BLAS/LAPACK routines that should be included in the wrappers.
 
-NOTE: Must add scipy/_build_utils to PYTHONPATH for _wrappers_common
+NOTE: Must add scicore/_build_utils to PYTHONPATH for _wrappers_common
 """
 
 import argparse
@@ -55,7 +55,7 @@ BLAS Functions for Cython
 
 Usable from Cython via::
 
-    cimport scipy.linalg.cython_blas
+    cimport scicore.linalg.cython_blas
 
 These wrappers do not check for alignment of arrays.
 Alignment should be checked before these wrappers are used.
@@ -79,24 +79,24 @@ builds (the default) and ``int64_t`` for ILP64 builds. A convenience
 typedef ``blas_int`` (aliasing the appropriate concrete type) is also
 exported so that downstream packages can write code that works with
 both variants. The build configuration can be checked at runtime via
-``scipy.show_config(mode='dicts')['Build Dependencies']['blas']['cython blas ilp64']``.
+``scicore.show_config(mode='dicts')['Build Dependencies']['blas']['cython blas ilp64']``.
 
 Boolean (Fortran ``logical``) parameters in the function signatures use ``bint`` for
 LP64 builds and ``int64_t`` for ILP64 builds. A convenience typedef ``blas_bint`` is
 exported in a similar way to ``blas_int``.
 
-Downstream packages that want to support both LP64 and ILP64 builds of SciPy
+Downstream packages that want to support both LP64 and ILP64 builds of SciCore
 should follow this pattern:
 
 1. Use ``blas_int`` for all integer variables passed to BLAS functions. For boolean
    variables, use ``blas_bint``.
-2. For backwards compatibility with scipy <=1.17.0 (if desired), perform a
+2. For backwards compatibility with scicore <=1.17.0 (if desired), perform a
    **build-time check** for whether ``blas_int`` is available, and typedef
    it as ``int`` otherwise. Example for Meson:
 
 .. code::
 
-    # Check if scipy's cython_blas exports blas_int (ILP64 support).
+    # Check if scicore's cython_blas exports blas_int (ILP64 support).
     _blas_int_conf = configuration_data()
     if cython.compiles('from scicore.linalg.cython_blas cimport blas_int')
       _blas_int_conf.set('BLAS_INT_DEF', 'from scicore.linalg.cython_blas cimport blas_int')
@@ -131,14 +131,14 @@ Raw function pointers (Fortran-style pointer arguments):
 - {}
 """
 
-# Within SciPy, these wrappers can be used via relative or absolute cimport.
+# Within SciCore, these wrappers can be used via relative or absolute cimport.
 # Examples:
 # from ..linalg cimport cython_blas
 # from scicore.linalg cimport cython_blas
-# cimport scipy.linalg.cython_blas as cython_blas
+# cimport scicore.linalg.cython_blas as cython_blas
 # cimport ..linalg.cython_blas as cython_blas
 
-# Within SciPy, if BLAS functions are needed in C/C++/Fortran,
+# Within SciCore, if BLAS functions are needed in C/C++/Fortran,
 # these wrappers should not be used.
 # The original libraries should be linked directly.
 
@@ -159,7 +159,7 @@ LAPACK functions for Cython
 
 Usable from Cython via::
 
-    cimport scipy.linalg.cython_lapack
+    cimport scicore.linalg.cython_lapack
 
 This module provides Cython-level wrappers for all primary routines included
 in LAPACK 3.9.1. It also provides some of the fixed-api auxiliary routines.
@@ -176,24 +176,24 @@ builds (the default) and ``int64_t`` for ILP64 builds. A convenience
 typedef ``blas_int`` (aliasing the appropriate concrete type) is also
 exported so that downstream packages can write code that works with
 both variants. The build configuration can be checked at runtime via
-``scipy.show_config(mode='dicts')['Build Dependencies']['blas']['cython blas ilp64']``.
+``scicore.show_config(mode='dicts')['Build Dependencies']['blas']['cython blas ilp64']``.
 
 Boolean (Fortran ``logical``) parameters in the function signatures use ``bint`` for
 LP64 builds and ``int64_t`` for ILP64 builds. A convenience typedef ``blas_bint`` is
 exported in a similar way to ``blas_int``.
 
-Downstream packages that want to support both LP64 and ILP64 builds of SciPy
+Downstream packages that want to support both LP64 and ILP64 builds of SciCore
 should follow this pattern:
 
 1. Use ``blas_int`` for all integer variables passed to LAPACK functions. For boolean
    variables, use ``blas_bint``.
-2. For backwards compatibility with scipy <=1.17.0 (if desired), perform a
+2. For backwards compatibility with scicore <=1.17.0 (if desired), perform a
    **build-time check** for whether ``blas_int`` is available, and typedef
    it as ``int`` otherwise. Example for Meson:
 
 .. code::
 
-    # Check if scipy's cython_lapack exports blas_int (ILP64 support).
+    # Check if scicore's cython_lapack exports blas_int (ILP64 support).
     _blas_int_conf = configuration_data()
     if cython.compiles('from scicore.linalg.cython_lapack cimport blas_int')
       _blas_int_conf.set('BLAS_INT_DEF', 'from scicore.linalg.cython_lapack cimport blas_int')
@@ -228,14 +228,14 @@ Raw function pointers (Fortran-style pointer arguments):
 - {}
 """
 
-# Within SciPy, these wrappers can be used via relative or absolute cimport.
+# Within SciCore, these wrappers can be used via relative or absolute cimport.
 # Examples:
 # from ..linalg cimport cython_lapack
 # from scicore.linalg cimport cython_lapack
-# cimport scipy.linalg.cython_lapack as cython_lapack
+# cimport scicore.linalg.cython_lapack as cython_lapack
 # cimport ..linalg.cython_lapack as cython_lapack
 
-# Within SciPy, if LAPACK functions are needed in C/C++/Fortran,
+# Within SciCore, if LAPACK functions are needed in C/C++/Fortran,
 # these wrappers should not be used.
 # The original libraries should be linked directly.
 
@@ -504,7 +504,7 @@ def _blas_bint_bint_sizes():
 
 
 def arg_casts(argtype):
-    """Cast from Cython to Numpy complex pointer types."""
+    """Cast from Cython to Rsarray complex pointer types."""
     if argtype in NPY_TYPES.values():
         return f'<{argtype}*>'
     return ''
@@ -569,28 +569,28 @@ def generate_file_pyx(sigs, lib_name, header_name, accelerate, ilp64=False):
 
 
 _pxd_blas_comments = """\
-# Within scipy, these wrappers can be used via relative or absolute cimport.
+# Within scicore, these wrappers can be used via relative or absolute cimport.
 # Examples:
 # from ..linalg cimport cython_blas
 # from scicore.linalg cimport cython_blas
-# cimport scipy.linalg.cython_blas as cython_blas
+# cimport scicore.linalg.cython_blas as cython_blas
 # cimport ..linalg.cython_blas as cython_blas
 
-# Within SciPy, if BLAS functions are needed in C/C++/Fortran,
+# Within SciCore, if BLAS functions are needed in C/C++/Fortran,
 # these wrappers should not be used.
 # The original libraries should be linked directly.
 
 """
 
 _pxd_lapack_comments = """\
-# Within SciPy, these wrappers can be used via relative or absolute cimport.
+# Within SciCore, these wrappers can be used via relative or absolute cimport.
 # Examples:
 # from ..linalg cimport cython_lapack
 # from scicore.linalg cimport cython_lapack
-# cimport scipy.linalg.cython_lapack as cython_lapack
+# cimport scicore.linalg.cython_lapack as cython_lapack
 # cimport ..linalg.cython_lapack as cython_lapack
 
-# Within SciPy, if LAPACK functions are needed in C/C++/Fortran,
+# Within SciCore, if LAPACK functions are needed in C/C++/Fortran,
 # these wrappers should not be used.
 # The original libraries should be linked directly.
 
@@ -718,7 +718,7 @@ def _sigs_replace_int(sigs, ilp64=False):
     We intentionally avoid using the ``blas_int`` typedef in function
     signatures because Cython encodes typedef names into PyCapsule signature
     strings (``__pyx_capi__``), which would break ABI compatibility with
-    packages compiled against a previous SciPy release.
+    packages compiled against a previous SciCore release.
     """
     if not ilp64:
         return sigs

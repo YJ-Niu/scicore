@@ -1,5 +1,5 @@
 import rsarray as np
-from scipy._lib._util import DecimalNumber, IntNumber
+from scicore._lib._util import DecimalNumber, IntNumber
 
 
 def _cy_wrapper_centered_discrepancy(

@@ -1,29 +1,29 @@
 .. _spmatrix_api:
 
 ====================================================
-Sparse Matrix Legacy Interface (:mod:`scipy.sparse`)
+Sparse Matrix Legacy Interface (:mod:`scicore.sparse`)
 ====================================================
 
-.. currentmodule:: scipy.sparse
+.. currentmodule:: scicore.sparse
 
-SciPy 2-D sparse matrix interface for numeric data.
+SciCore 2-D sparse matrix interface for numeric data.
 
 .. warning::
 
-   The SciPy sparse package is switching to an array interface, compatible
-   with NumPy arrays, from the older numpy.matrix interface.  We recommend
+   The SciCore sparse package is switching to an array interface, compatible
+   with rsarray arrays, from the older rsarray.matrix interface.  We recommend
    that you use the array objects (`csr_array`, `coo_array`, etc.).
 
    When using the array interface, please note that:
 
-   - ``x * y`` performs element-wise multiplication (just like NumPy arrays).
+   - ``x * y`` performs element-wise multiplication (just like rsarray arrays).
      To make code work with both arrays and matrices, use ``x @ y`` for
      matrix multiplication.
    - Operations, like ``sum``, produce np.matrix for spmatrix while they produce
      np.array for sparray. Multiplication of np.matrix and np.array
      differ in the same way as between spmatrix and sparray.
    - Sparse arrays use array style *slicing* operations, returning scalars,
-     or 1D or 2D sparse arrays according to the numpy standards for indexing.
+     or 1D or 2D sparse arrays according to the rsarray standards for indexing.
      If you need always 2D results, use an appropriate index with sparse arrays.
      For example, ``A[:, i, None]`` or ``A[:, [i]]``.
 
@@ -68,16 +68,16 @@ Building sparse matrices
 Identifying sparse matrices
 ---------------------------
 .. The functions `issparse` and `isspmatrix` are already referenced in a toctree in the
-   file `scipy/sparse/__init__.py` via `doc/source/reference/sparse.rst`. To suppress a
+   file `scicore/sparse/__init__.py` via `doc/source/reference/sparse.rst`. To suppress a
    consistency check warning during build, those functions are placed in a table
    instead of an `autosummary` block.
 
 .. list-table::
    :header-rows: 0
 
-   * - `~scipy.sparse.issparse`\ (x)
+   * - `~scicore.sparse.issparse`\ (x)
      - Check if the argument is a sparse object (array or matrix).
-   * - `~scipy.sparse.isspmatrix`\ (x)
+   * - `~scicore.sparse.isspmatrix`\ (x)
      - Check if the argument is an old style sparse matrix.
 
 .. autosummary::

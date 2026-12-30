@@ -158,7 +158,7 @@ def funm_multiply_krylov(f, A, b, *, assume_a = "general", t = 1.0, atol = 0.0,
     A : {sparse array, ndarray, LinearOperator}
         A real or complex N-by-N matrix.
         Alternatively, `A` can be a linear operator which can
-        produce ``Ax`` using, e.g., ``scipy.sparse.linalg.LinearOperator``.
+        produce ``Ax`` using, e.g., ``scicore.sparse.linalg.LinearOperator``.
     b : ndarray
         A vector to multiply the ``f(tA)`` with.
     assume_a : str, optional
@@ -257,12 +257,12 @@ def funm_multiply_krylov(f, A, b, *, assume_a = "general", t = 1.0, atol = 0.0,
     """
 
     if assume_a not in {'hermitian', 'general', 'her', 'gen'}:
-        raise ValueError(f'scipy.sparse.linalg.funm_multiply_krylov: {assume_a} '
+        raise ValueError(f'scicore.sparse.linalg.funm_multiply_krylov: {assume_a} '
                          'is not a recognized matrix structure')
     is_hermitian = (assume_a == 'her') or (assume_a == 'hermitian')
 
     if len(b.shape) != 1:
-        raise ValueError("scipy.sparse.linalg.funm_multiply_krylov: "
+        raise ValueError("scicore.sparse.linalg.funm_multiply_krylov: "
                          "argument 'b' must be a 1D array.")
     n = b.shape[0]
 
@@ -273,11 +273,11 @@ def funm_multiply_krylov(f, A, b, *, assume_a = "general", t = 1.0, atol = 0.0,
     max_restarts = int(max_restarts)
 
     if restart_every_m <= 0:
-        raise ValueError("scipy.sparse.linalg.funm_multiply_krylov: "
+        raise ValueError("scicore.sparse.linalg.funm_multiply_krylov: "
                          "argument 'restart_every_m' must be positive.")
 
     if max_restarts <= 0:
-            raise ValueError("scipy.sparse.linalg.funm_multiply_krylov: "
+            raise ValueError("scicore.sparse.linalg.funm_multiply_krylov: "
                              "argument 'max_restarts' must be positive.")
 
     m = restart_every_m

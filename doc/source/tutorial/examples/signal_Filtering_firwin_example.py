@@ -1,5 +1,5 @@
-import numpy as np
-import scipy.signal as signal
+import rsarray as np
+import scicore.signal as signal
 import matplotlib.pyplot as plt
 
 fs = 2  # sampling frequency

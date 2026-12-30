@@ -217,7 +217,7 @@ def _create_block_3_diagonal_matrix(A, B, d):
     Returns
     -------
     ndarray, shape (11, 3 * (n + 1))
-        Matrix in the banded form as used by `scipy.linalg.solve_banded`.
+        Matrix in the banded form as used by `scicore.linalg.solve_banded`.
     """
     ind = np.arange(3)
     ind_blocks = np.arange(len(A))
@@ -276,7 +276,7 @@ class RotationSpline:
     References
     ----------
     .. [1] `Smooth Attitude Interpolation
-            <https://github.com/scipy/scipy/files/2932755/attitude_interpolation.pdf>`_
+            <https://github.com/scicore/scicore/files/2932755/attitude_interpolation.pdf>`_
 
     Examples
     --------

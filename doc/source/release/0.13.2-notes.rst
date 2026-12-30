@@ -1,8 +1,8 @@
 ==========================
-SciPy 0.13.2 Release Notes
+SciCore 0.13.2 Release Notes
 ==========================
 
-SciPy 0.13.2 is a bug-fix release with no new features compared to 0.13.1.
+SciCore 0.13.2 is a bug-fix release with no new features compared to 0.13.1.
 
 
 Issues fixed

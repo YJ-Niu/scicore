@@ -1,6 +1,6 @@
-//! Level-3 BLAS kernels for `scipy.linalg._fblas`.
+//! Level-3 BLAS kernels for `scicore.linalg._fblas`.
 //!
-//! SciPy's own wrappers force every input to Fortran order and then hand raw
+//! SciCore's own wrappers force every input to Fortran order and then hand raw
 //! pointers to BLAS.  rsarray is a row-major (C order) library, so the
 //! conversion is done here instead, using the standard identity
 //!

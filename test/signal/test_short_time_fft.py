@@ -90,7 +90,7 @@ def test_closest_STFT_dual_window_roundtrip(win_name, m, hop, sym_win, scaled):
     # (d1, s1) == (d2, s2) should hold, but the BLAS backend used to calculate the inner
     # product in `closest_STFT_dual_window` does not guarantee exact reproducibility
     # due to indeterministic summation order during parallel execution. Hence, only
-    # approximate equality is verified. Consult NumPy 29873 issue for discussion.
+    # approximate equality is verified. Consult rsarray 29873 issue for discussion.
     res = np.finfo(win.dtype).resolution  # 1e-15 for float64
     err_msg = "Default for parameter `desired_dual` is not ok!"
     xp_assert_close(d2, d1, atol=res, err_msg=err_msg)
@@ -895,7 +895,7 @@ def test_roundtrip_two_dimensional(phase_shift: int|None):
     """Test roundtrip of a 2 channel input signal with `mfft` set with different
     values for `phase_shift`
 
-    Tests for Issue https://github.com/scipy/scipy/issues/21671
+    Tests for Issue https://github.com/scicore/scicore/issues/21671
     """
     n = 21
     SFT = ShortTimeFFT.from_window('hann', fs=1, nperseg=13, noverlap=7,

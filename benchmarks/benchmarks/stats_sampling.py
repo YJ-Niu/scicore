@@ -4,11 +4,11 @@ import rsarray as np
 from .common import Benchmark, safe_import
 
 with safe_import():
-    from scipy import stats
+    from scicore import stats
 with safe_import():
-    from scipy.stats import sampling
+    from scicore.stats import sampling
 with safe_import():
-    from scipy import special
+    from scicore import special
 
 
 # Beta distribution with a = 2, b = 3

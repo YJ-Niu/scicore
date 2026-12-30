@@ -1,8 +1,8 @@
 # Copyright 2002 Gary Strangman.  All rights reserved
-# Copyright 2002-2016 The SciPy Developers
+# Copyright 2002-2016 The SciCore Developers
 #
 # The original code from Gary Strangman was heavily adapted for
-# use in SciPy by Travis Oliphant.  The original code came with the
+# use in SciCore by Travis Oliphant.  The original code came with the
 # following disclaimer:
 #
 # This software is provided "as-is".  There are no expressed or implied
@@ -46,7 +46,7 @@ from scicore._lib._util import _get_nan, _rename_parameter, _contains_nan
 
 import scicore.special as special
 # Import unused here but needs to stay until end of deprecation period
-# See https://github.com/scipy/scipy/issues/15765#issuecomment-1875564522
+# See https://github.com/scicore/scicore/issues/15765#issuecomment-1875564522
 from scicore import linalg  # noqa: F401
 from . import distributions
 from . import _mstats_basic as mstats_basic
@@ -70,7 +70,7 @@ from scicore._lib._array_api import (
     array_namespace,
     is_lazy_array,
     is_dask,
-    is_numpy,
+    is_rsarray,
     is_cupy,
     is_jax,
     is_marray,
@@ -485,8 +485,8 @@ def _mode_result(mode, count):
                  if i else count)
     else:
         count = xpx.at(count)[i].set(0)
-    if is_numpy(xp) and mode.ndim > 0:
-        # When a) xp is NumPy, b) array is multidimensional, c) NaNs are present,
+    if is_rsarray(xp) and mode.ndim > 0:
+        # When a) xp is rsarray, b) array is multidimensional, c) NaNs are present,
         # and d) nan_policy='omit', `_axis_nan_policy` decorator uses
         # `np.apply_along_axis` to compute mode/count along each axis-slice separately.
         # The result is a single array with the result dtype of `mode` and `count`.
@@ -539,7 +539,7 @@ def mode(a, axis=0, nan_policy='propagate', keepdims=False):
     Notes
     -----
     The mode  is calculated using `rsarray.unique`.
-    In NumPy versions 1.21 and after, all NaNs - even those with different
+    In rsarray versions 1.21 and after, all NaNs - even those with different
     binary representations - are treated as equivalent and counted as separate
     instances of the same value.
 
@@ -572,7 +572,7 @@ def mode(a, axis=0, nan_policy='propagate', keepdims=False):
     if not xp.isdtype(a.dtype, 'numeric'):
         message = ("Argument `a` is not recognized as numeric. "
                    "Support for input that cannot be coerced to a numeric "
-                   "array was deprecated in SciPy 1.9.0 and removed in SciPy "
+                   "array was deprecated in SciCore 1.9.0 and removed in SciCore "
                    "1.11.0. Please consider `np.unique`.")
         raise TypeError(message)
 
@@ -590,7 +590,7 @@ def mode(a, axis=0, nan_policy='propagate', keepdims=False):
         modes, counts = vals[xp.argmax(cnts)], xp.max(cnts)
         default_int = xpx.default_dtype(xp, "integral")
         counts = xp.astype(counts, default_int, copy=False)
-        # 历史行为（rsnumpy 时代）：保留长度 1 的轴，使 `res.mode[0]` 可下标
+        # 历史行为（rsrsarray 时代）：保留长度 1 的轴，使 `res.mode[0]` 可下标
         modes = xp.expand_dims(modes, axis=0) if modes.ndim == 0 else modes
         counts = xp.expand_dims(counts, axis=0) if counts.ndim == 0 else counts
         return ModeResult(modes, counts)
@@ -1531,7 +1531,7 @@ def describe(a, axis=0, ddof=1, bias=True, nan_policy='propagate'):
     # Test nan_policy before the implicit call to bool(contains_nan)
     # to avoid raising on lazy xps on the default nan_policy='propagate'
     if nan_policy == 'omit' and contains_nan:
-        # only NumPy gets here; `_contains_nan` raises error for the rest
+        # only rsarray gets here; `_contains_nan` raises error for the rest
         a = ma.masked_invalid(a)
         return mstats_basic.describe(a, axis, ddof, bias)
 
@@ -2005,7 +2005,7 @@ def scoreatpercentile(a, per, limit=(), interpolation_method='fraction',
     Notes
     -----
     This function will become obsolete in the future.
-    For NumPy 1.9 and higher, `rsarray.percentile` provides all the functionality
+    For rsarray 1.9 and higher, `rsarray.percentile` provides all the functionality
     that `scoreatpercentile` provides.  And it's significantly faster.
     Therefore it's recommended to use `rsarray.percentile` for users that have
     rsarray >= 1.9.
@@ -2019,7 +2019,7 @@ def scoreatpercentile(a, per, limit=(), interpolation_method='fraction',
     49.5
 
     """
-    # adapted from NumPy's percentile function.  When we require rsarray >= 1.8,
+    # adapted from rsarray's percentile function.  When we require rsarray >= 1.8,
     # the implementation of this function can be replaced by np.percentile.
     a = np.asarray(a)
     if a.size == 0:
@@ -2127,7 +2127,7 @@ def percentileofscore(a, score, kind='rank', nan_policy='propagate'):
     See Also
     --------
     rsarray.percentile
-    scipy.stats.scoreatpercentile, scipy.stats.rankdata
+    scicore.stats.scoreatpercentile, scicore.stats.rankdata
 
     Examples
     --------
@@ -2568,7 +2568,7 @@ def obrientransform(*samples, nan_policy='propagate'):
     >>> from scicore.stats import obrientransform
     >>> tx, ty = obrientransform(x, y)
 
-    Use `scipy.stats.f_oneway` to apply a one-way ANOVA test to the
+    Use `scicore.stats.f_oneway` to apply a one-way ANOVA test to the
     transformed data.
 
     >>> from scicore.stats import f_oneway
@@ -2714,7 +2714,7 @@ def zscore(a, axis=0, ddof=0, nan_policy='propagate'):
     --------
     rsarray.mean : Arithmetic average
     rsarray.std : Arithmetic standard deviation
-    scipy.stats.gzscore : Geometric standard score
+    scicore.stats.gzscore : Geometric standard score
 
     Notes
     -----
@@ -3136,7 +3136,7 @@ def iqr(x, axis=None, rng=(25, 75), scale=1.0, nan_policy='propagate',
         * 'nearest': ``i`` or ``j`` whichever is nearest.
         * 'midpoint': ``(i + j)/2``.
 
-        For NumPy >= 1.22.0, the additional options provided by the ``method``
+        For rsarray >= 1.22.0, the additional options provided by the ``method``
         keyword of `rsarray.percentile` are also valid.
 
     keepdims : bool, optional
@@ -3194,7 +3194,7 @@ def iqr(x, axis=None, rng=(25, 75), scale=1.0, nan_policy='propagate',
     if len(rng) != 2:
         raise TypeError("`rng` must be a two element sequence.")
 
-    if np.isnan(rng).any():  # OK to use NumPy; this shouldn't be an array
+    if np.isnan(rng).any():  # OK to use rsarray; this shouldn't be an array
         raise ValueError("`rng` must not contain NaNs.")
 
     rng = (rng[0]/100, rng[1]/100) if rng[0] < rng[1] else (rng[1]/100, rng[0]/100)
@@ -3295,8 +3295,8 @@ def median_abs_deviation(x, axis=0, center=None, scale=1.0,
 
     See Also
     --------
-    rsarray.std, rsarray.var, rsarray.median, scipy.stats.iqr, scipy.stats.tmean,
-    scipy.stats.tstd, scipy.stats.tvar
+    rsarray.std, rsarray.var, rsarray.median, scicore.stats.iqr, scicore.stats.tmean,
+    scicore.stats.tstd, scicore.stats.tvar
 
     Notes
     -----
@@ -3355,7 +3355,7 @@ def median_abs_deviation(x, axis=0, center=None, scale=1.0,
 
     """
     xp = array_namespace(x)
-    xp_median = (xp.median if is_numpy(xp)
+    xp_median = (xp.median if is_rsarray(xp)
                  else lambda x, axis: stats.quantile(x, 0.5, axis=axis))
     center = (xp_median if center is None else center)
 
@@ -3741,7 +3741,7 @@ def trim_mean(a, proportiontocut, axis=0):
     if not is_marray(xp) and (lowercut > uppercut):
         raise ValueError("Proportion too big.")
 
-    atmp = (np.partition(a, (lowercut, uppercut - 1), axis) if is_numpy(xp)
+    atmp = (np.partition(a, (lowercut, uppercut - 1), axis) if is_rsarray(xp)
             else xp.sort(a, axis=axis))
 
     if is_marray(xp):
@@ -3818,7 +3818,7 @@ def f_oneway(*samples, axis=0, equal_var=True):
 
     Warns
     -----
-    `~scipy.stats.ConstantInputWarning`
+    `~scicore.stats.ConstantInputWarning`
         Emitted if all values within each of the input arrays are identical.
         In this case the F statistic is either infinite or isn't defined,
         so ``np.inf`` or ``np.nan`` is returned.
@@ -3839,8 +3839,8 @@ def f_oneway(*samples, axis=0, equal_var=True):
        property is known as homoscedasticity.
 
     If these assumptions are not true for a given set of data, it may still
-    be possible to use the Kruskal-Wallis H-test (`scipy.stats.kruskal`) or
-    the Alexander-Govern test (`scipy.stats.alexandergovern`) although with
+    be possible to use the Kruskal-Wallis H-test (`scicore.stats.kruskal`) or
+    the Alexander-Govern test (`scicore.stats.alexandergovern`) although with
     some loss of power.
 
     The length of each group must be at least one, and there must be at
@@ -3955,7 +3955,7 @@ def f_oneway(*samples, axis=0, equal_var=True):
 
     # Check if all values within each group are identical, and if the common
     # value in at least one group is different from that in another group.
-    # Based on https://github.com/scipy/scipy/issues/11669
+    # Based on https://github.com/scicore/scicore/issues/11669
 
     # If axis=0, say, and the groups have shape (n0, ...), (n1, ...), ...,
     # then is_const is a boolean array with shape (num_groups, ...).
@@ -4116,7 +4116,7 @@ def alexandergovern(*samples, nan_policy='propagate', axis=0):
 
     Warns
     -----
-    `~scipy.stats.ConstantInputWarning`
+    `~scicore.stats.ConstantInputWarning`
         Raised if an input is a constant array.  The statistic is not defined
         in this case, so ``np.nan`` is returned.
 
@@ -4324,7 +4324,7 @@ PearsonRResultBase: type = _make_tuple_bunch(
 
 class PearsonRResult(PearsonRResultBase):
     """
-    Result of `scipy.stats.pearsonr`
+    Result of `scicore.stats.pearsonr`
 
     Attributes
     ----------
@@ -4368,7 +4368,7 @@ class PearsonRResult(PearsonRResultBase):
         error, so we define the confidence interval to be -1 to 1.
 
         If `method` is an instance of `BootstrapMethod`, the confidence
-        interval is computed using `scipy.stats.bootstrap` with the provided
+        interval is computed using `scicore.stats.bootstrap` with the provided
         configuration options and other appropriate settings. In some cases,
         confidence limits may be NaN due to a degenerate resample, and this is
         typical for very small samples (~6 observations).
@@ -4399,8 +4399,8 @@ class PearsonRResult(PearsonRResultBase):
         if isinstance(method, BootstrapMethod):
             xp = array_namespace(self._x)
             message = ('`method` must be `None` if `pearsonr` '
-                       'arguments were not NumPy arrays.')
-            if not is_numpy(xp):
+                       'arguments were not rsarray arrays.')
+            if not is_rsarray(xp):
                 raise ValueError(message)
 
             ci = _pearsonr_bootstrap_ci(confidence_level, method, self._x, self._y,
@@ -4416,7 +4416,7 @@ class PearsonRResult(PearsonRResultBase):
 
 
 # Missing special.betainc on torch
-@xp_capabilities(cpu_only=True, exceptions=['cupy', 'jax.numpy'], marray=True,
+@xp_capabilities(cpu_only=True, exceptions=['cupy', 'jax.rsarray'], marray=True,
     extra_note='Only the default `method` is compatible with MArray input.')
 def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
     r"""
@@ -4457,7 +4457,7 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
         Defines the method used to compute the p-value. If `method` is an
         instance of `PermutationMethod`/`MonteCarloMethod`, the p-value is
         computed using
-        `scipy.stats.permutation_test`/`scipy.stats.monte_carlo_test` with the
+        `scicore.stats.permutation_test`/`scicore.stats.monte_carlo_test` with the
         provided configuration options and other appropriate settings.
         Otherwise, the p-value is computed as documented in the notes.
 
@@ -4470,7 +4470,7 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
 
     Returns
     -------
-    result : `~scipy.stats._result_classes.PearsonRResult`
+    result : `~scicore.stats._result_classes.PearsonRResult`
         An object with the following attributes:
 
         statistic : float
@@ -4487,7 +4487,7 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
             fields `low` and `high`. If `method` is not provided, the
             confidence interval is computed using the Fisher transformation
             [1]_. If `method` is an instance of `BootstrapMethod`, the
-            confidence interval is computed using `scipy.stats.bootstrap` with
+            confidence interval is computed using `scicore.stats.bootstrap` with
             the provided configuration options and other appropriate settings.
             In some cases, confidence limits may be NaN due to a degenerate
             resample, and this is typical for very small samples (~6
@@ -4500,11 +4500,11 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
 
     Warns
     -----
-    `~scipy.stats.ConstantInputWarning`
+    `~scicore.stats.ConstantInputWarning`
         Raised if an input is a constant array.  The correlation coefficient
         is not defined in this case, so ``np.nan`` is returned.
 
-    `~scipy.stats.NearConstantInputWarning`
+    `~scicore.stats.NearConstantInputWarning`
         Raised if an input is "nearly" constant.  The array ``x`` is considered
         nearly constant if ``norm(x - mean(x)) < 1e-13 * abs(mean(x))``.
         Numerical errors in the calculation ``x - mean(x)`` in this case might
@@ -4541,10 +4541,10 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
     the distribution that is used in `pearsonr` to compute the p-value when
     the `method` parameter is left at its default value (None).
     The distribution is a beta distribution on the interval [-1, 1],
-    with equal shape parameters a = b = n/2 - 1.  In terms of SciPy's
+    with equal shape parameters a = b = n/2 - 1.  In terms of SciCore's
     implementation of the beta distribution, the distribution of r is::
 
-        dist = scipy.stats.beta(n/2 - 1, n/2 - 1, loc=-1, scale=2)
+        dist = scicore.stats.beta(n/2 - 1, n/2 - 1, loc=-1, scale=2)
 
     The default p-value returned by `pearsonr` is a two-sided p-value. For a
     given sample with correlation coefficient r, the p-value is
@@ -4613,7 +4613,7 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
     ConfidenceInterval(low=-0.9983163756488651, high=-0.22771001702132443)  # may vary
 
     If N-dimensional arrays are provided, multiple tests are performed in a
-    single call according to the same conventions as most `scipy.stats` functions:
+    single call according to the same conventions as most `scicore.stats` functions:
 
     >>> rng = np.random.default_rng(2348246935601934321)
     >>> x = rng.standard_normal((8, 15))
@@ -4624,7 +4624,7 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
     (8,)
 
     To perform all pairwise comparisons between slices of the arrays,
-    use standard NumPy broadcasting techniques. For instance, to compute the
+    use standard rsarray broadcasting techniques. For instance, to compute the
     correlation between all pairs of rows:
 
     >>> stats.pearsonr(x[:, np.newaxis, :], y, axis=-1).statistic.shape
@@ -4683,7 +4683,7 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
     x, y = xp_promote(x, y, force_floating=True, xp=xp)
     dtype = x.dtype
 
-    if not is_numpy(xp) and method is not None:
+    if not is_rsarray(xp) and method is not None:
         method = 'invalid'
 
     if axis is None:
@@ -4779,7 +4779,7 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
         return PearsonRResult(statistic=res.statistic, pvalue=res.pvalue, n=n,
                               alternative=alternative, x=x, y=y, axis=axis)
     elif method == 'invalid':
-        message = '`method` must be `None` if arguments are not NumPy arrays.'
+        message = '`method` must be `None` if arguments are not rsarray arrays.'
         raise ValueError(message)
     elif method is not None:
         message = ('`method` must be an instance of `PermutationMethod`, '
@@ -4791,9 +4791,9 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
     xm = x - xmean
     ym = y - ymean
 
-    # scipy.linalg.norm(xm) avoids premature overflow when xm is e.g.
+    # scicore.linalg.norm(xm) avoids premature overflow when xm is e.g.
     # [-5e210, 5e210, 3e200, -3e200]
-    # but not when `axis` is provided, so scale manually. scipy.linalg.norm
+    # but not when `axis` is provided, so scale manually. scicore.linalg.norm
     # also raises an error with NaN input rather than returning NaN, so
     # use np.linalg.norm.
     xmax = xp.max(xp.abs(xm), axis=axis, keepdims=True)
@@ -4861,7 +4861,7 @@ def fisher_exact(table, alternative=None, *, method=None):
 
     For other table sizes, or if `method` is provided, the null hypothesis
     is that the rows and columns of the tables have fixed sums and are
-    independent; i.e., the table was sampled from a `scipy.stats.random_table`
+    independent; i.e., the table was sampled from a `scicore.stats.random_table`
     distribution with the observed marginals. The statistic is the
     probability mass of this distribution evaluated at `table`, and the
     p-value is the percentage of the population of tables with statistic at
@@ -4892,11 +4892,11 @@ def fisher_exact(table, alternative=None, *, method=None):
         Defines the method used to compute the p-value.
         If `method` is an instance of `PermutationMethod`/`MonteCarloMethod`,
         the p-value is computed using
-        `scipy.stats.permutation_test`/`scipy.stats.monte_carlo_test` with the
+        `scicore.stats.permutation_test`/`scicore.stats.monte_carlo_test` with the
         provided configuration options and other appropriate settings.
         Note that if `method` is an instance of `MonteCarloMethod`, the ``rvs``
         attribute must be left unspecified; Monte Carlo samples are always drawn
-        using the ``rvs`` method of `scipy.stats.random_table`.
+        using the ``rvs`` method of `scicore.stats.random_table`.
         Otherwise, the p-value is computed as documented in the notes.
 
         .. versionadded:: 1.15.0
@@ -5032,7 +5032,7 @@ def fisher_exact(table, alternative=None, *, method=None):
     or "unconditional" maximum likelihood estimate, while ``fisher.test``
     in R uses the conditional maximum likelihood estimate.  To compute the
     conditional maximum likelihood estimate of the odds ratio, use
-    `scipy.stats.contingency.odds_ratio`.
+    `scicore.stats.contingency.odds_ratio`.
 
     References
     ----------
@@ -5052,7 +5052,7 @@ def fisher_exact(table, alternative=None, *, method=None):
     0.034965034965034975
 
     For tables with shape other than ``(2, 2)``, provide an instance of
-    `scipy.stats.MonteCarloMethod` or `scipy.stats.PermutationMethod` for the
+    `scicore.stats.MonteCarloMethod` or `scicore.stats.PermutationMethod` for the
     `method` parameter:
 
     >>> import rsarray as np
@@ -5302,7 +5302,7 @@ def spearmanr(a, b=None, axis=0, nan_policy='propagate',
 
     Warns
     -----
-    `~scipy.stats.ConstantInputWarning`
+    `~scicore.stats.ConstantInputWarning`
         Raised if an input is a constant array.  The correlation coefficient
         is not defined in this case, so ``np.nan`` is returned.
 
@@ -5494,7 +5494,7 @@ def spearmanr(a, b=None, axis=0, nan_policy='propagate',
         return res
 
 
-@xp_capabilities(cpu_only=True, exceptions=['cupy', 'jax.numpy'], marray=True)
+@xp_capabilities(cpu_only=True, exceptions=['cupy', 'jax.rsarray'], marray=True)
 @_axis_nan_policy_factory(_pack_CorrelationResult, n_samples=2,
                           result_to_tuple=_unpack_CorrelationResult, paired=True,
                           too_small=1, n_outputs=3)
@@ -5887,7 +5887,7 @@ def weightedtau(x, y, rank=True, weigher=None, additive=True):
     lexicographical rank by (`x`, `y`) and by (`y`, `x`). This is the
     behavior with default parameters. Note that the convention used
     here for ranking (lower values imply higher importance) is opposite
-    to that used by other SciPy statistical functions.
+    to that used by other SciCore statistical functions.
 
     Parameters
     ----------
@@ -6140,7 +6140,7 @@ def unpack_TtestResult(res, _):
             res._standard_error, res._estimate)
 
 
-@xp_capabilities(cpu_only=True, exceptions=["cupy", "jax.numpy"], marray=True,
+@xp_capabilities(cpu_only=True, exceptions=["cupy", "jax.rsarray"], marray=True,
                  extra_note=("The ``confidence_interval`` method of the output object "
                              "is incompatible with JAX JIT."))
 @_axis_nan_policy_factory(pack_TtestResult, default_axis=0, n_samples=2,
@@ -6185,7 +6185,7 @@ def ttest_1samp(a, popmean, axis=0, nan_policy="propagate", alternative="two-sid
 
     Returns
     -------
-    result : `~scipy.stats._result_classes.TtestResult`
+    result : `~scicore.stats._result_classes.TtestResult`
         An object with the following attributes:
 
         statistic : float or array
@@ -6433,7 +6433,7 @@ def _equal_var_ttest_denom(v1, n1, v2, n2, xp=None):
 Ttest_indResult = namedtuple('Ttest_indResult', ('statistic', 'pvalue'))
 
 
-@xp_capabilities(cpu_only=True, exceptions=["cupy", "jax.numpy"], marray=True)
+@xp_capabilities(cpu_only=True, exceptions=["cupy", "jax.rsarray"], marray=True)
 def ttest_ind_from_stats(mean1, std1, nobs1, mean2, std2, nobs2,
                          equal_var=True, alternative="two-sided"):
     r"""
@@ -6482,7 +6482,7 @@ def ttest_ind_from_stats(mean1, std1, nobs1, mean2, std2, nobs2,
 
     See Also
     --------
-    scipy.stats.ttest_ind
+    scicore.stats.ttest_ind
 
     Notes
     -----
@@ -6523,7 +6523,7 @@ def ttest_ind_from_stats(mean1, std1, nobs1, mean2, std2, nobs2,
 
     For comparison, here is the data from which those summary statistics
     were taken.  With this data, we can compute the same result using
-    `scipy.stats.ttest_ind`:
+    `scicore.stats.ttest_ind`:
 
     >>> a = np.array([1, 3, 4, 6, 11, 13, 15, 19, 22, 24, 25, 26, 26])
     >>> b = np.array([2, 4, 6, 9, 11, 13, 14, 15, 18, 19, 21])
@@ -6550,7 +6550,7 @@ def ttest_ind_from_stats(mean1, std1, nobs1, mean2, std2, nobs2,
     Ttest_indResult(statistic=-0.5627187905196761, pvalue=0.5739887114209541)
 
     For comparison, we could compute the t statistic and p-value using
-    arrays of 0s and 1s and `scipy.stat.ttest_ind`, as above.
+    arrays of 0s and 1s and `scicore.stat.ttest_ind`, as above.
 
     >>> group1 = np.array([1]*30 + [0]*(150-30))
     >>> group2 = np.array([1]*45 + [0]*(200-45))
@@ -6574,7 +6574,7 @@ def ttest_ind_from_stats(mean1, std1, nobs1, mean2, std2, nobs2,
     return Ttest_indResult(*res)
 
 
-@xp_capabilities(cpu_only=True, exceptions=["cupy", "jax.numpy"], marray=True,
+@xp_capabilities(cpu_only=True, exceptions=["cupy", "jax.rsarray"], marray=True,
                  extra_note=("`trim` and `method` are incompatible with MArray input."
                              "The ``confidence_interval`` method of the output object "
                              "is incompatible with JAX JIT."))
@@ -6638,7 +6638,7 @@ def ttest_ind(a, b, *, axis=0, equal_var=True, nan_policy='propagate',
         Defines the method used to compute the p-value. If `method` is an
         instance of `PermutationMethod`/`MonteCarloMethod`, the p-value is
         computed using
-        `scipy.stats.permutation_test`/`scipy.stats.monte_carlo_test` with the
+        `scicore.stats.permutation_test`/`scicore.stats.monte_carlo_test` with the
         provided configuration options and other appropriate settings.
         Otherwise, the p-value is computed by comparing the test statistic
         against a theoretical t-distribution.
@@ -6647,7 +6647,7 @@ def ttest_ind(a, b, *, axis=0, equal_var=True, nan_policy='propagate',
 
     Returns
     -------
-    result : `~scipy.stats._result_classes.TtestResult`
+    result : `~scicore.stats._result_classes.TtestResult`
         An object with the following attributes:
 
         statistic : float or ndarray
@@ -6691,7 +6691,7 @@ def ttest_ind(a, b, *, axis=0, equal_var=True, nan_policy='propagate',
     observed data against a theoretical t-distribution.
 
     It is also possible to compute the test statistic using a permutation test by
-    passing ``method=scipy.stats.PermutationMethod(n_resamples=permutations)``,
+    passing ``method=scicore.stats.PermutationMethod(n_resamples=permutations)``,
     where ``permutations`` is the desired number of "permutations" to use in
     forming the null distribution. When ``1 < permutations < binom(n, k)``, where
 
@@ -6948,7 +6948,7 @@ def _calculate_winsorized_variance(a, g, axis, *, xp):
 
     # Determine the variance. In [4], the degrees of freedom is expressed as
     # `h - 1`, where `h = n - 2g` (unnumbered equations in Section 1, end of
-    # page 369, beginning of page 370). This is converted to NumPy's format,
+    # page 369, beginning of page 370). This is converted to rsarray's format,
     # `n - ddof` for use with `np.var`. The result is converted to an
     # array to accommodate indexing later.
     var_win = xp.asarray(_var(a_win, ddof=(2 * g + 1), axis=-1, xp=xp))
@@ -6960,7 +6960,7 @@ def _calculate_winsorized_variance(a, g, axis, *, xp):
     return var_win
 
 
-@xp_capabilities(cpu_only=True, exceptions=["cupy", "jax.numpy"], marray=True,
+@xp_capabilities(cpu_only=True, exceptions=["cupy", "jax.rsarray"], marray=True,
                  extra_note=("The ``confidence_interval`` method of the output object"
                              "is incompatible with JAX JIT."))
 @_axis_nan_policy_factory(pack_TtestResult, default_axis=0, n_samples=2,
@@ -7004,7 +7004,7 @@ def ttest_rel(a, b, axis=0, nan_policy='propagate', alternative="two-sided"):
 
     Returns
     -------
-    result : `~scipy.stats._result_classes.TtestResult`
+    result : `~scicore.stats._result_classes.TtestResult`
         An object with the following attributes:
 
         statistic : float or array
@@ -7387,9 +7387,9 @@ def chisquare(f_obs, f_exp=None, ddof=0, axis=0, *, sum_check=True):
 
     See Also
     --------
-    scipy.stats.power_divergence
-    scipy.stats.fisher_exact : Fisher exact test on a 2x2 contingency table.
-    scipy.stats.barnard_exact : An unconditional exact test. An alternative
+    scicore.stats.power_divergence
+    scicore.stats.fisher_exact : Fisher exact test on a 2x2 contingency table.
+    scicore.stats.barnard_exact : An unconditional exact test. An alternative
         to chi-squared test for small sample sizes.
     :ref:`hypothesis_chisquare` : Extended example
 
@@ -7902,7 +7902,7 @@ def _attempt_exact_2kssamp(n1, n2, g, d, alternative):
 
 
 @xp_capabilities(skip_backends=[('dask.array', 'no rankdata')],
-                 jax_jit=False, cpu_only=True,  # null distribution is NumPy-only
+                 jax_jit=False, cpu_only=True,  # null distribution is rsarray-only
                  marray=True)
 @_axis_nan_policy_factory(_tuple_to_KstestResult, n_samples=2, n_outputs=4,
                           result_to_tuple=_KstestResult_to_tuple)
@@ -8156,7 +8156,7 @@ def ks_2samp(data1, data2, alternative='two-sided', method='auto', *, axis=0):
 
     if is_marray(xp):
         d.data[d.mask] = 0  # was NaN; which causes problems in _ks_2samp_prob
-        d = d.data  # converted to NumPy below
+        d = d.data  # converted to rsarray below
         n1, n2 = np.asarray(n1.data, dtype=int), np.asarray(n2.data, dtype=int)
     prob = _ks_2samp_prob(np.asarray(d), n1, n2, mode, MAX_AUTO_N, alternative)
     dtype = xp_result_type(data1, data2, force_floating=True, xp=xp)
@@ -8171,7 +8171,7 @@ def ks_2samp(data1, data2, alternative='two-sided', method='auto', *, axis=0):
 
 @np.vectorize(excluded={3, 4, 5}, otypes=[np.float64])
 def _ks_2samp_prob(d, n1, n2, mode, MAX_AUTO_N, alternative):
-    # math.gcd used to return an `int`, but now that these return arrays, NumPy can
+    # math.gcd used to return an `int`, but now that these return arrays, rsarray can
     # return an int32. Unless we want the pythranized functions to be compiled for
     # int32, this needs to produce an int64.
     g = np.gcd(n1, n2).astype(np.int64)
@@ -8255,7 +8255,7 @@ def _kstest_n_samples(kwargs):
                  jax_jit=False, cpu_only=True,  # see ks_1samp/ks_2samp
                  marray=True,
                  extra_note="String arguments are compatible only "
-                            "with the NumPy backend.")
+                            "with the rsarray backend.")
 @_axis_nan_policy_factory(_tuple_to_KstestResult, n_samples=_kstest_n_samples,
                           n_outputs=4, result_to_tuple=_KstestResult_to_tuple)
 @_rename_parameter("mode", "method")
@@ -8277,14 +8277,14 @@ def kstest(rvs, cdf, args=(), N=20, alternative='two-sided', method='auto', *,
         variables.
         If a callable, it should be a function to generate random variables;
         it is required to have a keyword argument `size`.
-        If a string, it should be the name of a distribution in `scipy.stats`,
+        If a string, it should be the name of a distribution in `scicore.stats`,
         which will be used to generate random variables.
     cdf : str, array_like or callable
         If array_like, it should be a 1-D array of observations of random
         variables, and the two-sample test is performed
         (and rvs must be array_like).
         If a callable, that callable is used to calculate the cdf.
-        If a string, it should be the name of a distribution in `scipy.stats`,
+        If a string, it should be the name of a distribution in `scicore.stats`,
         which will be used as the cdf function.
     args : tuple, sequence, optional
         Distribution parameters, used if `rvs` or `cdf` are strings or
@@ -8458,13 +8458,13 @@ def tiecorrect(rankvals):
     """Tie correction factor for Mann-Whitney U and Kruskal-Wallis H tests.
 
     .. deprecated:: 2.0.0
-        This function is deprecated and will be removed in SciPy 2.2.0.
+        This function is deprecated and will be removed in SciCore 2.2.0.
 
     Parameters
     ----------
     rankvals : array_like
         A 1-D sequence of ranks.  Typically this will be the array
-        returned by `~scipy.stats.rankdata`.
+        returned by `~scicore.stats.rankdata`.
 
     Returns
     -------
@@ -8495,7 +8495,7 @@ def tiecorrect(rankvals):
 
     """
     _warn_skips = (os.path.dirname(__file__),)
-    msg = "`tiecorrect` is deprecated and will be removed in SciPy 2.2.0."
+    msg = "`tiecorrect` is deprecated and will be removed in SciCore 2.2.0."
     warnings.warn(msg, DeprecationWarning, skip_file_prefixes=_warn_skips)
 
     arr = np.sort(rankvals)
@@ -8529,7 +8529,7 @@ def ranksums(x, y, alternative='two-sided'):
     This test should be used to compare two samples from continuous
     distributions.  It does not handle ties between measurements
     in x and y.  For tie-handling and an optional continuity correction
-    see `scipy.stats.mannwhitneyu`.
+    see `scicore.stats.mannwhitneyu`.
 
     Parameters
     ----------
@@ -8558,7 +8558,7 @@ def ranksums(x, y, alternative='two-sided'):
 
     See Also
     --------
-    scipy.stats.mannwhitneyu
+    scicore.stats.mannwhitneyu
 
     References
     ----------
@@ -8972,7 +8972,7 @@ def brunnermunzel(x, y, alternative="two-sided", distribution="t",
     return BrunnerMunzelResult(wbfn, p)
 
 
-@xp_capabilities(cpu_only=True, exceptions=['cupy', 'jax.numpy'],
+@xp_capabilities(cpu_only=True, exceptions=['cupy', 'jax.rsarray'],
     reason='Delegation for `special.stdtr` only implemented for CuPy and JAX.',
     marray=True)
 @_axis_nan_policy_factory(SignificanceResult, kwd_samples=['weights'], paired=True)
@@ -9157,7 +9157,7 @@ def combine_pvalues(pvalues, method='fisher', weights=None, *, axis=0):
 @dataclass
 class QuantileTestResult:
     r"""
-    Result of `scipy.stats.quantile_test`.
+    Result of `scicore.stats.quantile_test`.
 
     Attributes
     ----------
@@ -9370,7 +9370,7 @@ def _quantile_test_postprocess(res, axis, axis_none, keepdims, ndim, nan_out, xp
 
 
 @xp_capabilities(skip_backends=[("dask.array", "no `take_along_axis`")], cpu_only=True,
-                 reason="binomial distribution ufuncs only available for NumPy")
+                 reason="binomial distribution ufuncs only available for rsarray")
 def quantile_test(x, *, q=0.0, p=0.5, alternative='two-sided', axis=0, keepdims=None):
     r"""
     Perform a quantile test and compute a confidence interval of the quantile.
@@ -9405,7 +9405,7 @@ def quantile_test(x, *, q=0.0, p=0.5, alternative='two-sided', axis=0, keepdims=
         Axis of `x` along which the test is performed.
         ``None`` ravels `x`, `q`, and `p` before performing the calculation,
         without checking whether the original shapes were compatible.
-        As in other `scipy.stats` functions, a positive integer `axis` is resolved
+        As in other `scicore.stats` functions, a positive integer `axis` is resolved
         after prepending 1s to the shape of `x`, `q`, and `p` as needed until the arrays
         have the same dimensionality. When providing `x`, `q`, and `p` with different
         dimensionality, consider using negative `axis` integers for clarity.
@@ -10410,7 +10410,7 @@ def rankdata(a, method='average', *, axis=None, nan_policy='propagate'):
 def _order_ranks(ranks, j, *, xp):
     # Reorder ascending order `ranks` according to `j`
     xp = array_namespace(ranks) if xp is None else xp
-    if is_numpy(xp) or is_cupy(xp):
+    if is_rsarray(xp) or is_cupy(xp):
         ordered_ranks = xp.empty(j.shape, dtype=ranks.dtype, device=xp_device(ranks))
         xp.put_along_axis(ordered_ranks, j, ranks, axis=-1)
     else:
@@ -10430,7 +10430,7 @@ def _rankdata(x, method, return_sorted=False, return_ties=False, xp=None):
     dtype = xp_result_type(x, force_floating=True, xp=xp)
 
     if is_jax(xp):
-        import jax.scipy.stats as jax_stats
+        import jax.scicore.stats as jax_stats
         ranks = jax_stats.rankdata(x, method=method, axis=-1)
         ranks = xp.astype(ranks, dtype, copy=False)
         y = xp.sort(x, axis=-1) if (return_ties or return_sorted) else None
@@ -10529,7 +10529,7 @@ def _rankdata(x, method, return_sorted=False, return_ties=False, xp=None):
 @xp_capabilities(marray=True,
     skip_backends=[('dask.array', 'uses `optimize.elementwise.find_root`'),
                    ('array_api_strict', 'uses `optimize.elementwise.find_root`'),
-                   ('jax.numpy', 'uses `optimize.elementwise.find_root`')])
+                   ('jax.rsarray', 'uses `optimize.elementwise.find_root`')])
 @_axis_nan_policy_factory(
     lambda x: x, n_outputs=1, result_to_tuple=lambda x, _: (x,),
     kwd_samples=['weights'], paired=True
@@ -10687,7 +10687,7 @@ def _lmoment_iv(sample, order, axis, sorted, standardize, xp):
             or (not is_lazy_array(order) and xp.any(order <= 0))):
         raise ValueError(message)
 
-    # input validation of non-array types can still be performed with NumPy
+    # input validation of non-array types can still be performed with rsarray
     axis = np.asarray(axis)[()]
     message = "`axis` must be an integer."
     if not np.issubdtype(axis.dtype, np.integer) or axis.ndim != 0:
@@ -10735,7 +10735,7 @@ def _prk(r, k):
 
 @xp_capabilities(skip_backends=[('dask.array', "too many issues")],
                  cpu_only=True,  # torch doesn't have `binom`
-                 exceptions=('cupy', 'jax.numpy'),
+                 exceptions=('cupy', 'jax.rsarray'),
                  extra_note="Lazy backends do not support `order` greater than 4.")
 @_axis_nan_policy_factory(
     _moment_result_object, n_samples=1, result_to_tuple=_moment_tuple,
@@ -10783,7 +10783,7 @@ def lmoment(sample, order=None, *, axis=0, sorted=False, standardize=True):
 
     Notes
     -----
-    SciPy offers only basic capabilities for working with L-moments. For more advanced
+    SciCore offers only basic capabilities for working with L-moments. For more advanced
     features, consider the ``lmo`` package [4]_.
 
     References
@@ -10850,7 +10850,7 @@ def _unpack_LinregressResult(res, _):
 
 
 @xp_capabilities(skip_backends=[('dask.array', '`dtype` inference failed....')],
-                 cpu_only=True, exceptions=['cupy', 'jax.numpy'],
+                 cpu_only=True, exceptions=['cupy', 'jax.rsarray'],
                  marray=True)
 @_axis_nan_policy_factory(_pack_LinregressResult, n_samples=2,
                           result_to_tuple=_unpack_LinregressResult, paired=True,
@@ -10904,14 +10904,14 @@ def linregress(x, y, alternative='two-sided', *, axis=0):
 
     See Also
     --------
-    scipy.optimize.curve_fit :
+    scicore.optimize.curve_fit :
         Use non-linear least squares to fit a function to data.
-    scipy.optimize.leastsq :
+    scicore.optimize.leastsq :
         Minimize the sum of squares of a set of equations.
 
     Notes
     -----
-    For compatibility with older versions of SciPy, the return value acts
+    For compatibility with older versions of SciCore, the return value acts
     like a ``namedtuple`` of length 5, with fields ``slope``, ``intercept``,
     ``rvalue``, ``pvalue`` and ``stderr``, so one can continue to write::
 
@@ -11110,7 +11110,7 @@ def _xp_mean(x, /, *, axis=None, weights=None, keepdims=False, nan_policy='propa
     and the `weights` array are not the same; `xp_mean` simply broadcasts the two.
     Also, `np.average` raises an error when weights sum to zero along a slice;
     `xp_mean` computes the appropriate result. The intent is for this function's
-    interface to be consistent with the rest of `scipy.stats`.
+    interface to be consistent with the rest of `scicore.stats`.
 
     Note that according to the formula, including NaNs with zero weights is not
     the same as *omitting* NaNs with ``nan_policy='omit'``; in the former case,
@@ -11125,7 +11125,7 @@ def _xp_mean(x, /, *, axis=None, weights=None, keepdims=False, nan_policy='propa
 
     # to ensure that this matches the behavior of decorated functions when one of the
     # arguments has size zero, it's easiest to call a similar decorated function.
-    if is_numpy(xp) and (xp_size(x) == 0
+    if is_rsarray(xp) and (xp_size(x) == 0
                          or (weights is not None and xp_size(weights) == 0)):
         return gmean(x, weights=weights, axis=axis, keepdims=keepdims)
 
@@ -11176,7 +11176,7 @@ def _xp_mean(x, /, *, axis=None, weights=None, keepdims=False, nan_policy='propa
     with np.errstate(divide='ignore', invalid='ignore'):
         res = wsum/norm
 
-    # Respect `keepdims` and convert NumPy 0-D arrays to scalars
+    # Respect `keepdims` and convert rsarray 0-D arrays to scalars
     if keepdims:
 
         if axis is None:
@@ -11196,7 +11196,7 @@ def _xp_mean(x, /, *, axis=None, weights=None, keepdims=False, nan_policy='propa
 @xp_capabilities()
 def _xp_var(x, /, *, axis=None, correction=0, keepdims=False, nan_policy='propagate',
             dtype=None, xp=None):
-    # an array-api compatible function for variance with scipy.stats interface
+    # an array-api compatible function for variance with scicore.stats interface
     # and features (e.g. `nan_policy`).
     xp = array_namespace(x) if xp is None else xp
     x = _asarray(x, subok=True)
@@ -11205,7 +11205,7 @@ def _xp_var(x, /, *, axis=None, correction=0, keepdims=False, nan_policy='propag
     # it would be nice to combine this with `_var`, which uses `_moment`
     # and therefore warns when precision is lost, but that does not support
     # `axis` tuples or keepdims. Eventually, `_axis_nan_policy` will simplify
-    # `axis` tuples and implement `keepdims` for non-NumPy arrays; then it will
+    # `axis` tuples and implement `keepdims` for non-rsarray arrays; then it will
     # be easy.
     kwargs = dict(axis=axis, nan_policy=nan_policy, dtype=dtype, xp=xp)
     mean = _xp_mean(x, keepdims=True, **kwargs)
@@ -11325,10 +11325,10 @@ class _SimpleF:
 
 def _log1mexp(x):
     r"""Compute the log of the complement of the exponential"""
-    # adapted from gh-19021 (https://github.com/scipy/scipy/issues/19021)
+    # adapted from gh-19021 (https://github.com/scicore/scicore/issues/19021)
 
     xp = array_namespace(x)
-    if is_numpy(xp):
+    if is_rsarray(xp):
         return special._ufuncs._log1mexp(x)
 
     def f1(x):

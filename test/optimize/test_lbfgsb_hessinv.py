@@ -23,7 +23,7 @@ def test_2():
     H0 = [[3, 0], [1, 2]]
 
     def f(x):
-        return np.dot(x, np.dot(scipy.linalg.inv(H0), x))
+        return np.dot(x, np.dot(scicore.linalg.inv(H0), x))
 
     result1 = minimize(fun=f, method='L-BFGS-B', x0=[10, 20])
     result2 = minimize(fun=f, method='BFGS', x0=[10, 20])
@@ -59,7 +59,7 @@ def test_3():
     H0 = [[3, 0], [1, 2]]
 
     def f(x):
-        return np.dot(x, np.dot(scipy.linalg.inv(H0), x))
+        return np.dot(x, np.dot(scicore.linalg.inv(H0), x))
 
     result1 = minimize(fun=f, method='L-BFGS-B', x0=[10, 20])
     assert_allclose(result1.hess_inv.todense(), todense_old_impl(result1.hess_inv))

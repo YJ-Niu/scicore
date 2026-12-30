@@ -534,7 +534,7 @@ def test_spalde_scalar_input():
 
 
 def test_spalde_nc():
-    # regression test for https://github.com/scipy/scipy/issues/19002
+    # regression test for https://github.com/scicore/scicore/issues/19002
     # here len(t) = 29 and len(c) = 25 (== len(t) - k - 1)
     x = np.asarray([-10., -9., -8., -7., -6., -5., -4., -3., -2.5, -2., -1.5,
                     -1., -0.5, 0., 0.5, 1., 1.5, 2., 2.5, 3., 4., 5., 6.],

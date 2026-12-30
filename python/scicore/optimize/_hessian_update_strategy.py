@@ -226,7 +226,7 @@ class FullHessianUpdateStrategy(HessianUpdateStrategy):
                                      f" Got {init_shape}.")
                 if not issymmetric(scale):
                     raise ValueError("If init_scale is an array, it must be"
-                                     " symmetric (passing scipy.linalg.issymmetric)"
+                                     " symmetric (passing scicore.linalg.issymmetric)"
                                      " to be an approximation of a hess/inv_hess.")
 
             # Scale initial matrix with ``scale * np.eye(n)`` or replace

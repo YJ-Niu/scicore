@@ -5,7 +5,7 @@ import rsarray as np
 from .common import Benchmark, safe_import
 
 with safe_import():
-    import scipy.linalg
+    import scicore.linalg
 
 
 class Logm(Benchmark):
@@ -32,4 +32,4 @@ class Logm(Benchmark):
         self.A = A
 
     def time_logm(self, dtype, n, structure):
-        scipy.linalg.logm(self.A)
+        scicore.linalg.logm(self.A)

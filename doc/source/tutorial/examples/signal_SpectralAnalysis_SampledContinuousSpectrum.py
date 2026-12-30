@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
-import numpy as np
+import rsarray as np
 
-from scipy.fft import rfft, rfftfreq
+from scicore.fft import rfft, rfftfreq
 
 n, T = 100, 0.01  # number of samples and sampling interval
 tau = n*T

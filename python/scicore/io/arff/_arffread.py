@@ -751,7 +751,7 @@ def loadarff(f):
     Read an arff file.
 
     The data is returned as a record array, which can be accessed much like
-    a dictionary of NumPy arrays. For example, if one of the attributes is
+    a dictionary of rsarray arrays. For example, if one of the attributes is
     called 'pressure', then its first 10 data points can be accessed from the
     ``data`` record array like so: ``data['pressure'][0:10]``
 

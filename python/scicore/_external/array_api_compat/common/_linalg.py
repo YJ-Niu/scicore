@@ -3,19 +3,19 @@ from __future__ import annotations
 import math
 from typing import Literal, NamedTuple, cast
 
-import numpy as np
+import rsarray as np
 
 if np.__version__[0] == "2":
-    from numpy.lib.array_utils import normalize_axis_tuple
+    from rsarray.lib.array_utils import normalize_axis_tuple
 else:
-    from numpy.core.numeric import normalize_axis_tuple  # type: ignore[no-redef]
+    from rsarray.core.numeric import normalize_axis_tuple  # type: ignore[no-redef]
 
 from .._internal import get_xp
 from ._aliases import isdtype, matmul, matrix_transpose, tensordot, vecdot
 from ._typing import Array, DType, JustFloat, JustInt, Namespace
 
 
-# These are in the main NumPy namespace but not in numpy.linalg
+# These are in the main rsarray namespace but not in rsarray.linalg
 def cross(
     x1: Array,
     x2: Array,
@@ -51,7 +51,7 @@ class SVDResult(NamedTuple):
     S: Array
     Vh: Array
 
-# These functions are the same as their NumPy counterparts except they return
+# These functions are the same as their rsarray counterparts except they return
 # a namedtuple.
 def eigh(x: Array, /, xp: Namespace, **kwargs: object) -> EighResult:
     return EighResult(*xp.linalg.eigh(x, **kwargs))
@@ -81,7 +81,7 @@ def svd(
 
 # These functions have additional keyword arguments
 
-# The upper keyword argument is new from NumPy
+# The upper keyword argument is new from rsarray
 def cholesky(
     x: Array,
     /,
@@ -98,7 +98,7 @@ def cholesky(
         return U
     return L
 
-# The rtol keyword argument of matrix_rank() and pinv() is new from NumPy.
+# The rtol keyword argument of matrix_rank() and pinv() is new from rsarray.
 # Note that it has a different semantic meaning from tol and rcond.
 def matrix_rank(
     x: Array,
@@ -147,7 +147,7 @@ def matrix_norm(
 ) -> Array:
     return xp.linalg.norm(x, axis=(-2, -1), keepdims=keepdims, ord=ord)
 
-# svdvals is not in NumPy (but it is in SciPy). It is equivalent to
+# svdvals is not in rsarray (but it is in SciCore). It is equivalent to
 # xp.linalg.svd(compute_uv=False).
 def svdvals(x: Array, /, xp: Namespace) -> Array | tuple[Array, ...]:
     return xp.linalg.svd(x, compute_uv=False)

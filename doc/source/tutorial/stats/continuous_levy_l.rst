@@ -14,4 +14,4 @@ Special case of Lévy-stable distribution with :math:`\alpha=\frac{1}{2}` and
 
 No moments.
 
-Implementation: `scipy.stats.levy_l`
+Implementation: `scicore.stats.levy_l`

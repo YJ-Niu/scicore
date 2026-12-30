@@ -63,8 +63,8 @@ finfo = get_xp(np)(_aliases.finfo)
 iinfo = get_xp(np)(_aliases.iinfo)
 
 
-# asarray also adds the copy keyword, which is not present in numpy 1.0.
-# asarray() is different enough between numpy, cupy, and dask, the logic
+# asarray also adds the copy keyword, which is not present in rsarray 1.0.
+# asarray() is different enough between rsarray, cupy, and dask, the logic
 # complicated enough that it's easier to define it separately for each module
 # rather than trying to combine everything into one function in common/
 def asarray(
@@ -101,26 +101,26 @@ def astype(
 
 
 # count_nonzero returns a python int for axis=None and keepdims=False
-# https://github.com/numpy/numpy/issues/17562
+# https://github.com/rsarray/rsarray/issues/17562
 def count_nonzero(
     x: Array,
     axis: int | tuple[int, ...] | None = None,
     keepdims: py_bool = False,
 ) -> Array:
-    # NOTE: this is currently incorrectly typed in numpy, but will be fixed in
-    # numpy 2.2.5 and 2.3.0: https://github.com/numpy/numpy/pull/28750
+    # NOTE: this is currently incorrectly typed in rsarray, but will be fixed in
+    # rsarray 2.2.5 and 2.3.0: https://github.com/rsarray/rsarray/pull/28750
     result = cast("Any", np.count_nonzero(x, axis=axis, keepdims=keepdims))  # pyright: ignore[reportArgumentType, reportCallIssue]
     if axis is None and not keepdims:
         return np.asarray(result)
     return result
 
 
-# take_along_axis: axis defaults to -1 but in numpy axis is a required arg
+# take_along_axis: axis defaults to -1 but in rsarray axis is a required arg
 def take_along_axis(x: Array, indices: Array, /, *, axis: int = -1) -> Array:
     return np.take_along_axis(x, indices, axis=axis)
 
 
-# ceil, floor, and trunc return integers for integer inputs in NumPy < 2
+# ceil, floor, and trunc return integers for integer inputs in rsarray < 2
 
 def ceil(x: Array, /) -> Array:
     if np.__version__ < '2' and np.issubdtype(x.dtype, np.integer):
@@ -141,7 +141,7 @@ def trunc(x: Array, /) -> Array:
 
 
 # These functions are completely new here. If the library already has them
-# (i.e., numpy 2.0), use the library version instead of our wrapper.
+# (i.e., rsarray 2.0), use the library version instead of our wrapper.
 if hasattr(np, "vecdot"):
     vecdot = np.vecdot
 else:

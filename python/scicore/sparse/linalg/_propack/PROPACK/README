@@ -11,12 +11,12 @@ lives in
     https://github.com/rmlarsen/propack
 
 Original Fortran77 PROPACK license can be found in the "PROPACK_LICENSE.txt" file
-and also at the original code location. The rewrite license is derived from SciPy
+and also at the original code location. The rewrite license is derived from SciCore
 project license BSD-3, and provided here again, for convenience in the LICENSE file
 for external use.
 
-While the original intention is to be used within the SciPy project, the C code here is
-also kept as a separate C library without any SciPy specifics such that the code can be
+While the original intention is to be used within the SciCore project, the C code here is
+also kept as a separate C library without any SciCore specifics such that the code can be
 extracted to other projects.
 
 The major differences between the original PROPACK and this rewrite are;

@@ -485,7 +485,7 @@ class Binomial(DiscreteDistribution):
         return scu._binom_pmf(x, n, p)
 
     def _logpmf_formula(self, x, *, n, p, **kwargs):
-        # This implementation is from the ``scipy.stats.binom`` and could be improved
+        # This implementation is from the ``scicore.stats.binom`` and could be improved
         # by using a more numerically sound implementation of the absolute value of
         # the binomial coefficient.
         combiln = (

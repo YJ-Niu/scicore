@@ -47,4 +47,4 @@ References
 
 - "Student's t-distribution", Wikipedia, https://en.wikipedia.org/wiki/Student%27s_t-distribution
 
-Implementation: `scipy.stats.t`
+Implementation: `scicore.stats.t`

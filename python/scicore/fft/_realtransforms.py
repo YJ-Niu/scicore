@@ -38,7 +38,7 @@ def dctn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized DCT variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -104,7 +104,7 @@ def idctn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized IDCT variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -170,7 +170,7 @@ def dstn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized DST variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -236,7 +236,7 @@ def idstn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized IDST variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -271,7 +271,7 @@ def idstn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
 
 
 @xp_capabilities(cpu_only=True, allow_dask_compute=True,
-                 skip_backends=[('jax.numpy', 'XXX large tolerance violations')])
+                 skip_backends=[('jax.rsarray', 'XXX large tolerance violations')])
 @_dispatch
 def dct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False, workers=None,
         orthogonalize=None):
@@ -297,7 +297,7 @@ def dct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False, workers=None,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized DCT variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -333,7 +333,7 @@ def dct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False, workers=None,
     `dct` instead and the `idct` is unnormalized.
 
     There are, theoretically, 8 types of the DCT, only the first 4 types are
-    implemented in SciPy.'The' DCT generally refers to DCT type 2, and 'the'
+    implemented in SciCore.'The' DCT generally refers to DCT type 2, and 'the'
     Inverse DCT generally refers to DCT type 3.
 
     **Type I**
@@ -449,7 +449,7 @@ def idct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized IDCT variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -504,7 +504,7 @@ def idct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False,
 
 
 @xp_capabilities(cpu_only=True, allow_dask_compute=True,
-                 skip_backends=[('jax.numpy', 'XXX large tolerance violations')])
+                 skip_backends=[('jax.rsarray', 'XXX large tolerance violations')])
 @_dispatch
 def dst(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False, workers=None,
         orthogonalize=None):
@@ -531,7 +531,7 @@ def dst(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False, workers=None,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized DST variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -563,7 +563,7 @@ def dst(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False, workers=None,
 
     There are, theoretically, 8 types of the DST for different combinations of
     even/odd boundary conditions and boundary off sets [1]_, only the first
-    4 types are implemented in SciPy.
+    4 types are implemented in SciCore.
 
     **Type I**
 
@@ -680,7 +680,7 @@ def idst(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scipy.fft.fft` for more details.
+        See :func:`~scicore.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized IDST variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.

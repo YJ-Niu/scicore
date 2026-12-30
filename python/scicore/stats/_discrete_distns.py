@@ -1,6 +1,6 @@
 #
 # Author:  Travis Oliphant  2002-2011 with contributions from
-#          SciPy Developers 2004-2011
+#          SciCore Developers 2004-2011
 #
 from functools import partial
 from collections.abc import Callable
@@ -485,7 +485,7 @@ class betanbinom_gen(rv_discrete):
             denominator = ((a - 4.) * (a - 3.) * b * n
                            * (a + b - 1.) * (a + n - 1.))
             # Wolfram Alpha uses Pearson kurtosis, so we subtract 3 to get
-            # scipy's Fisher kurtosis
+            # scicore's Fisher kurtosis
             return term * term_2 / denominator - 3.
         if 'k' in moments:
             g2 = xpx.apply_where(a > 4, (n, a, b), kurtosis, fill_value=np.inf)
@@ -941,7 +941,7 @@ class logser_gen(rv_discrete):
         # Ideally, this is the unregularized beta function with `b=0`. We don't have
         # an unregularized beta function (yet, although we could get it from Boost),
         # and neither technically support `b=0` - despite the function being accurate
-        # for `b` super close to zero. See https://github.com/scipy/scipy/issues/3890.
+        # for `b` super close to zero. See https://github.com/scicore/scicore/issues/3890.
         return -special.betainc(k+1, tiny, p) * special.beta(k+1, tiny) / np.log1p(-p)
 
     def _stats(self, p):
@@ -1285,7 +1285,7 @@ class randint_gen(rv_discrete):
             return rng_integers(random_state, low, high, size=size)
 
         if size is not None:
-            # NumPy's RandomState.randint() doesn't broadcast its arguments.
+            # rsarray's RandomState.randint() doesn't broadcast its arguments.
             # Use `broadcast_to()` to extend the shapes of low and high
             # up to size.  Then we can use the rsarray.vectorize'd
             # randint without needing to pass it a `size` argument.
@@ -1324,7 +1324,7 @@ class zipf_gen(rv_discrete):
     for :math:`k \ge 1`, :math:`a > 1`.
 
     `zipf` takes :math:`a > 1` as shape parameter. :math:`\zeta` is the
-    Riemann zeta function (`scipy.special.zeta`)
+    Riemann zeta function (`scicore.special.zeta`)
 
     The Zipf distribution is also known as the zeta distribution, which is
     a special case of the Zipfian distribution (`zipfian`).
@@ -1397,7 +1397,7 @@ class zipfian_gen(rv_discrete):
     :math:`H_{n,a}` is the :math:`n`:sup:`th` generalized harmonic
     number of order :math:`a`.
 
-    The SciPy implementation of this distribution requires :math:`1 \le n \le 2^{53}`.
+    The SciCore implementation of this distribution requires :math:`1 \le n \le 2^{53}`.
     For larger values of :math:`n`, the `zipfian` methods (`pmf`, `cdf`, `mean`, etc.)
     will return `nan`.
 
@@ -1796,7 +1796,7 @@ class yulesimon_gen(rv_discrete):
         f(k) =  \alpha B(k, \alpha+1)
 
     for :math:`k=1,2,3,...`, where :math:`\alpha>0`.
-    Here :math:`B` refers to the `scipy.special.beta` function.
+    Here :math:`B` refers to the `scicore.special.beta` function.
 
     The sampling of random variates is based on pg 553, Section 6.3 of [1]_.
     Our notation maps to the referenced logic via :math:`\alpha=a-1`.
@@ -1991,7 +1991,7 @@ class nchypergeom_fisher_gen(_nchypergeom_gen):
     .. math:: \binom{n}{k} \equiv \frac{n!}{k! (n - k)!}.
 
     `nchypergeom_fisher` uses the BiasedUrn package by Agner Fog with
-    permission for it to be distributed under SciPy's license.
+    permission for it to be distributed under SciCore's license.
 
     The symbols used to denote the shape parameters (`N`, `n`, and `M`) are not
     universally accepted; they are chosen for consistency with `hypergeom`.
@@ -2073,7 +2073,7 @@ class nchypergeom_wallenius_gen(_nchypergeom_gen):
     .. math:: \binom{n}{k} \equiv \frac{n!}{k! (n - k)!}.
 
     `nchypergeom_wallenius` uses the BiasedUrn package by Agner Fog with
-    permission for it to be distributed under SciPy's license.
+    permission for it to be distributed under SciCore's license.
 
     The symbols used to denote the shape parameters (`N`, `n`, and `M`) are not
     universally accepted; they are chosen for consistency with `hypergeom`.

@@ -1,5 +1,5 @@
 # Copyright Anne M. Archibald 2008
-# Released under the scipy license
+# Released under the scicore license
 
 import itertools
 import os
@@ -1409,7 +1409,7 @@ def test_discontiguous(kdtree_type):
      (False, False),
      (False, True)])
 def test_kdtree_empty_input(kdtree_type, balanced_tree, compact_nodes):
-    # https://github.com/scipy/scipy/issues/5040
+    # https://github.com/scicore/scicore/issues/5040
     np.random.seed(1234)
     empty_v3 = np.empty(shape=(0, 3))
     query_v3 = np.ones(shape=(1, 3))
@@ -1602,7 +1602,7 @@ def test_nonfinite_inputs_gh_18223():
 def test_gh_18800(incantation):
     # our prohibition on non-finite values
     # in kd-tree workflows means we need
-    # coercion to NumPy arrays enforced
+    # coercion to rsarray arrays enforced
 
     class ArrLike(np.ndarray):
         def __new__(cls, input_array):

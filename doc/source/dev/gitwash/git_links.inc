@@ -10,7 +10,7 @@
 
 .. git stuff
 .. _git: https://git-scm.com/
-.. _github: https://github.com/scipy/scipy
+.. _github: https://github.com/scicore/scicore
 .. _github help: https://help.github.com
 .. _`install it`: https://git-scm.com/downloads
 .. _subversion: http://subversion.tigris.org/
@@ -47,7 +47,7 @@
 .. _ipython git workflow: https://mail.python.org/pipermail/ipython-dev/2010-October/005632.html
 .. _git parable: http://tom.preston-werner.com/2009/05/19/the-git-parable.html
 .. _git foundation: https://matthew-brett.github.io/pydagogue/foundation.html
-.. _numpy/main: https://github.com/numpy/numpy
+.. _rsarray/main: https://github.com/rsarray/rsarray
 .. _git cherry-pick: https://www.kernel.org/pub/software/scm/git/docs/git-cherry-pick.html
 .. _git blame: https://www.kernel.org/pub/software/scm/git/docs/git-blame.html
 .. _this blog post: https://github.com/blog/612-introducing-github-compare-view
@@ -59,10 +59,10 @@
 
 .. other stuff
 .. _python: https://www.python.org
-.. _NumPy: https://www.numpy.org
-.. _`NumPy github`: https://github.com/numpy/numpy
-.. _`NumPy mailing list`: https://numpy.org/community/
-.. _SciPy: https://www.scipy.org
-.. _`SciPy github`: https://github.com/scipy/scipy
-.. _`SciPy forum`: https://discuss.scientific-python.org/c/contributor/scipy
-.. _`SciPy repository`: https://github.com/scipy/scipy
+.. _rsarray: https://www.rsarray.org
+.. _`rsarray github`: https://github.com/rsarray/rsarray
+.. _`rsarray mailing list`: https://rsarray.org/community/
+.. _SciCore: https://www.scicore.org
+.. _`SciCore github`: https://github.com/scicore/scicore
+.. _`SciCore forum`: https://discuss.scientific-python.org/c/contributor/scicore
+.. _`SciCore repository`: https://github.com/scicore/scicore

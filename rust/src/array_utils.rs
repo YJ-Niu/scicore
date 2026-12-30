@@ -1,4 +1,4 @@
-//! Rust port of `scipy/linalg/_cythonized_array_utils.pyx`.
+//! Rust port of `scicore/linalg/_cythonized_array_utils.pyx`.
 //!
 //! Two data paths are offered because rsarray only exposes a **zero-copy
 //! buffer for float64 arrays** (`BufferError` for every other dtype) and refuses

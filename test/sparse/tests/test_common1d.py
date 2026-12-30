@@ -142,7 +142,7 @@ class TestCommon1D:
         with pytest.raises(ValueError, match='output parameter.*wrong.*dimension'):
             datsp.sum(axis=0, out=out)
 
-    def test_numpy_sum(self, spcreator):
+    def test_rsarray_sum(self, spcreator):
         dat = np.array([0, 1, 2])
         datsp = spcreator(dat)
 
@@ -222,7 +222,7 @@ class TestCommon1D:
         with pytest.raises(ValueError, match="output parameter.*dimension"):
             datsp.mean(out=np.array([[0]]))
 
-    def test_numpy_mean(self, spcreator):
+    def test_rsarray_mean(self, spcreator):
         dat = np.array([0, 1, 2])
         datsp = spcreator(dat)
 
@@ -426,7 +426,7 @@ class TestCommon1D:
             assert_equal(sum2, dat + dat)
 
     def test_iterator(self, spcreator):
-        # test that __iter__ is compatible with NumPy
+        # test that __iter__ is compatible with rsarray
         B = np.arange(5)
         A = spcreator(B)
 

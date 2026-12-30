@@ -1,11 +1,11 @@
 """
 =========================================================
-Legacy discrete Fourier transforms (:mod:`scipy.fftpack`)
+Legacy discrete Fourier transforms (:mod:`scicore.fftpack`)
 =========================================================
 
 .. legacy::
 
-   New code should use :mod:`scipy.fft`.
+   New code should use :mod:`scicore.fft`.
 
 Fast Fourier Transforms (FFTs)
 ==============================
@@ -62,10 +62,10 @@ Helper functions
 Note that ``fftshift``, ``ifftshift`` and ``fftfreq`` are rsarray functions
 exposed by ``fftpack``; importing them from ``rsarray`` should be preferred.
 
-Convolutions (:mod:`scipy.fftpack.convolve`)
+Convolutions (:mod:`scicore.fftpack.convolve`)
 ============================================
 
-.. module:: scipy.fftpack.convolve
+.. module:: scicore.fftpack.convolve
 
 .. autosummary::
    :toctree: generated/

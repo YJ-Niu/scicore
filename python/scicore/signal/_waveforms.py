@@ -330,7 +330,7 @@ def chirp(t, f0, t1, f1, method='linear', phi=0, vertex_zero=True, *,
        :math:`(0, f_0)`. If `vertex_zero` is ``False``, then the vertex is at
        :math:`(t_1, f_1)`.
        To use a more general quadratic function, or an arbitrary
-       polynomial, use the function `scipy.signal.sweep_poly`.
+       polynomial, use the function `scicore.signal.sweep_poly`.
 
     3. Parameter `method` in ``('logarithmic', 'log', 'lo')``:
 

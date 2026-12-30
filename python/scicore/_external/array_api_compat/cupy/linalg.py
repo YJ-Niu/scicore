@@ -47,7 +47,7 @@ diagonal = get_xp(cp)(_linalg.diagonal)
 trace = get_xp(cp)(_linalg.trace)
 
 # These functions are completely new here. If the library already has them
-# (i.e., numpy 2.0), use the library version instead of our wrapper.
+# (i.e., rsarray 2.0), use the library version instead of our wrapper.
 if hasattr(cp.linalg, 'vector_norm'):
     vector_norm = cp.linalg.vector_norm
 else:

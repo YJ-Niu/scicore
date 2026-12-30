@@ -1,20 +1,20 @@
 """
-NumPy Array API compatibility library
+rsarray Array API compatibility library
 
-This is a small wrapper around NumPy, CuPy, JAX, sparse and others that are
+This is a small wrapper around rsarray, CuPy, JAX, sparse and others that are
 compatible with the Array API standard https://data-apis.org/array-api/latest/.
-See also NEP 47 https://numpy.org/neps/nep-0047-array-api-standard.html.
+See also NEP 47 https://rsarray.org/neps/nep-0047-array-api-standard.html.
 
 Unlike array_api_strict, this is not a strict minimal implementation of the
-Array API, but rather just an extension of the main NumPy namespace with
+Array API, but rather just an extension of the main rsarray namespace with
 changes needed to be compliant with the Array API. See
-https://numpy.org/doc/stable/reference/array_api.html for a full list of
+https://rsarray.org/doc/stable/reference/array_api.html for a full list of
 changes. In particular, unlike array_api_strict, this package does not use a
-separate Array object, but rather just uses numpy.ndarray directly.
+separate Array object, but rather just uses rsarray.ndarray directly.
 
 Library authors using the Array API may wish to test against array_api_strict
 to ensure they are not using functionality outside of the standard, but prefer
-this implementation for the default when working with NumPy arrays.
+this implementation for the default when working with rsarray arrays.
 
 """
 __version__ = '1.15.0'

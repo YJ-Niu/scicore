@@ -78,7 +78,7 @@ skip_fit_mm = {'genexpon', 'genhyperbolic', 'ksone', 'kstwo', 'levy_stable',
 # These distributions fail the complex derivative test below.
 # Here 'fail' mean produce wrong results and/or raise exceptions, depending
 # on the implementation details of corresponding special functions.
-# cf https://github.com/scipy/scipy/pull/4979 for a discussion.
+# cf https://github.com/scicore/scicore/pull/4979 for a discussion.
 fails_cmplx = {'argus', 'beta', 'betaprime', 'cauchy', 'chi', 'chi2', 'cosine',
                'dgamma', 'dpareto_lognorm', 'dweibull', 'erlang', 'f', 'foldcauchy',
                'gamma', 'gausshyper', 'gengamma', 'genhyperbolic',
@@ -453,7 +453,7 @@ def test_rvs_broadcast(dist, shape_args):
                            7.1222019433090374624e-218, 1.0,
                            1.4244408634752704094e-211, 5e-14)])
 def test_gh17775_regression(x, n, sf, cdf, pdf, rtol):
-    # Regression test for gh-17775. In scipy 1.9.3 and earlier,
+    # Regression test for gh-17775. In scicore 1.9.3 and earlier,
     # these test would fail.
     #
     # KS one asymptotic sf ~ e^(-(6nx+1)^2 / 18n)
@@ -471,7 +471,7 @@ def test_gh17775_regression(x, n, sf, cdf, pdf, rtol):
 
 
 def test_rvs_gh2069_regression():
-    # Regression tests for gh-2069.  In scipy 0.17 and earlier,
+    # Regression tests for gh-2069.  In scicore 0.17 and earlier,
     # these tests would fail.
     #
     # A typical example of the broken behavior:
@@ -740,8 +740,8 @@ def check_ppf_broadcast(distfn, arg, msg):
 
 
 def check_distribution_rvs(dist, args, alpha, rvs):
-    # dist is either a cdf function or name of a distribution in scipy.stats.
-    # args are the args for scipy.stats.dist(*args)
+    # dist is either a cdf function or name of a distribution in scicore.stats.
+    # args are the args for scicore.stats.dist(*args)
     # alpha is a significance level, ~0.01
     # rvs is array_like of random variables
     # test from scicore.stats.tests
@@ -973,7 +973,7 @@ def test_broadcasting_in_moments_gh12192_regression():
 
 @pytest.mark.slow
 def test_kappa3_array_gh13582():
-    # https://github.com/scipy/scipy/pull/15140#issuecomment-994958241
+    # https://github.com/scicore/scicore/pull/15140#issuecomment-994958241
     shapes = [0.5, 1.5, 2.5, 3.5, 4.5]
     moments = 'mvsk'
     res = np.array([[stats.kappa3.stats(shape, moments=moment)
@@ -992,7 +992,7 @@ def test_kappa4_array_gh13582():
     res2 = np.array(stats.kappa4.stats(h, k, moments=moments))
     npt.assert_allclose(res, res2)
 
-    # https://github.com/scipy/scipy/pull/15250#discussion_r775112913
+    # https://github.com/scicore/scicore/pull/15250#discussion_r775112913
     h = np.array([-1, -1/4, -1/4, 1, -1, 0])
     k = np.array([1, 1, 1/2, -1/3, -1, 0])
     res = np.array([[stats.kappa4.stats(h[i], k[i], moments=moment)
@@ -1000,7 +1000,7 @@ def test_kappa4_array_gh13582():
     res2 = np.array(stats.kappa4.stats(h, k, moments=moments))
     npt.assert_allclose(res, res2)
 
-    # https://github.com/scipy/scipy/pull/15250#discussion_r775115021
+    # https://github.com/scicore/scicore/pull/15250#discussion_r775115021
     h = np.array([-1, -0.5, 1])
     k = np.array([-1, -0.5, 0, 1])[:, None]
     res2 = np.array(stats.kappa4.stats(h, k, moments=moments))
@@ -1044,7 +1044,7 @@ scalars_out = [['interval', [0.95]], ['support', []], ['stats', ['mv']]]
 
 @pytest.mark.parametrize('case', scalar_out + scalars_out)
 def test_scalar_for_scalar(case):
-    # Some rv_continuous functions returned 0d array instead of NumPy scalar
+    # Some rv_continuous functions returned 0d array instead of rsarray scalar
     # Guard against regression
     method_name, args = case
     method = getattr(stats.norm(), method_name)

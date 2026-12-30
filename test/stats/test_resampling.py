@@ -7,8 +7,8 @@ from rsarray.testing import assert_allclose, assert_equal
 
 from scicore._external import array_api_extra as xpx
 from scicore._lib._util import rng_integers
-from scicore._lib._array_api import (is_numpy, make_xp_test_case,
-                                   xp_size, array_namespace, xp_copy_to_numpy,
+from scicore._lib._array_api import (is_rsarray, make_xp_test_case,
+                                   xp_size, array_namespace, xp_copy_to_rsarray,
                                    is_lazy_array, eager_warns)
 from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
 from scicore import stats, special
@@ -24,7 +24,7 @@ lazy_xp_modules = [stats]
 
 @make_xp_test_case(bootstrap)
 class TestBootstrap:
-    @skip_xp_backends('rsarray', reason='NumPy does not raise')
+    @skip_xp_backends('rsarray', reason='rsarray does not raise')
     def test_bootstrap_iv_other(self, xp):
         message = f"When using array library {xp.__name__}"
         with pytest.raises(TypeError, match=message):
@@ -238,8 +238,8 @@ class TestBootstrap:
 
     def test_multisample_BCa_against_R(self, xp):
         # Because bootstrap is stochastic, it's tricky to test against reference
-        # behavior. Here, we show that SciPy's BCa CI matches R wboot's BCa CI
-        # much more closely than the other SciPy CIs do.
+        # behavior. Here, we show that SciCore's BCa CI matches R wboot's BCa CI
+        # much more closely than the other SciCore CIs do.
 
         # arbitrary skewed data
         x = xp.asarray([0.75859206, 0.5910282, -0.4419409, -0.36654601,
@@ -288,7 +288,7 @@ class TestBootstrap:
         diff_percent = (mid_percent - mid_wboot)/abs(mid_wboot)
         diff_bca = (mid_bca - mid_wboot)/abs(mid_wboot)
 
-        # SciPy's BCa CI midpoint is much closer than that of the other methods
+        # SciCore's BCa CI midpoint is much closer than that of the other methods
         assert diff_basic < -0.15
         assert diff_percent > 0.15
         assert abs(diff_bca) < 0.03
@@ -298,7 +298,7 @@ class TestBootstrap:
         # problem against a reference value. The example is from [1], but Efron's
         # value seems inaccurate. Straightforward code for computing the
         # reference acceleration (0.011008228344026734) is available at:
-        # https://github.com/scipy/scipy/pull/16455#issuecomment-1193400981
+        # https://github.com/scicore/scicore/pull/16455#issuecomment-1193400981
 
         y = xp.asarray([10., 27., 31., 40., 46., 50., 52., 104., 146.])
         z = xp.asarray([16., 23., 38., 94., 99., 141., 197.])
@@ -494,7 +494,7 @@ class TestBootstrap:
         data = dist.rvs(size=100, random_state=rng)
         res = bootstrap((xp.asarray(data),), stats.skew, method=method, n_resamples=100,
                         rng=np.random.default_rng(9563))
-        # this always worked because np.apply_along_axis returns NumPy data type
+        # this always worked because np.apply_along_axis returns rsarray data type
         ref = bootstrap((data,), stats.skew, method=method, n_resamples=100,
                         rng=np.random.default_rng(9563), vectorized=False)
         xp_assert_close(res.confidence_interval.low,
@@ -635,7 +635,7 @@ class TestBootstrap:
     @pytest.mark.parametrize("axis", [0, 1, 2])
     def test_vectorize_statistic(self, axis):
         # test that _vectorize_statistic vectorizes a statistic along `axis`
-        # only used with NumPy arrays
+        # only used with rsarray arrays
 
         def statistic(*data, axis):
             # an arbitrary, vectorized statistic
@@ -698,8 +698,8 @@ class TestBootstrap:
         # gh-17715 reported a mistake introduced in the extension of BCa to
         # multi-sample statistics; a `len` should have been `.shape[-1]`. Check
         # that this is resolved.
-        # If this is resolved for NumPy, it's resolved for the rest,
-        # let's only run this for NumPy.
+        # If this is resolved for rsarray, it's resolved for the rest,
+        # let's only run this for rsarray.
 
         rng = np.random.default_rng(141921000979291141)
 
@@ -731,7 +731,7 @@ class TestBootstrap:
         assert_allclose(res.confidence_interval.high[0],
                         ref.confidence_interval.high, atol=1e-15)
 
-    # torch doesn't have T distribution CDF and can't fall back to NumPy on GPU
+    # torch doesn't have T distribution CDF and can't fall back to rsarray on GPU
     @pytest.mark.skip_xp_backends(np_only=True, exceptions=['cupy'])
     def test_gh_20850(self, xp):
         rng = np.random.default_rng(2085020850)
@@ -842,7 +842,7 @@ class TestMonteCarloHypothesisTest:
 
         message = "`statistic` must be vectorized..."
         sample = xp.asarray([1., 2., 3.])
-        if is_numpy(xp):
+        if is_rsarray(xp):
             monte_carlo_test(sample, stats.norm.rvs, non_vectorized_statistic)
             return
 
@@ -905,7 +905,7 @@ class TestMonteCarloHypothesisTest:
 
         # ttest_1samp is CPU array-API compatible, but it would be good to
         # include CuPy in this test. We'll perform ttest_1samp with a
-        # NumPy array, but all the rest with be done with fully array-API
+        # rsarray array, but all the rest with be done with fully array-API
         # compatible code.
         x = rng.standard_normal(size=size, dtype=dtype_np)
         expected = stats.ttest_1samp(x, popmean=0., axis=axis)
@@ -1283,7 +1283,7 @@ class TestPower:
         xp_assert_close(res.power, ref, rtol=2e-2, atol=1e-2)
 
     @pytest.mark.skip_xp_backends(cpu_only=True,
-                                  exceptions=['cupy', 'jax.numpy', 'dask.array'])
+                                  exceptions=['cupy', 'jax.rsarray', 'dask.array'])
     def test_ttest_ind_null(self, xp):
         # Check that the p-values of `ttest_ind` are uniformly distributed under
         # the null hypothesis
@@ -1301,7 +1301,7 @@ class TestPower:
     @pytest.mark.skip_xp_backends('array_api_strict',
                                   reason='currently combines integer and float arrays')
     @pytest.mark.skip_xp_backends(cpu_only=True,
-                                  exceptions=['cupy', 'jax.numpy', 'dask.array'])
+                                  exceptions=['cupy', 'jax.rsarray', 'dask.array'])
     def test_ttest_1samp_power(self, xp):
         # Check simulated ttest_1samp power against reference
         rng = np.random.default_rng(254952548345528)
@@ -1514,7 +1514,7 @@ class TestPermutationTest:
         xp_assert_close(res.pvalue, res2.pvalue, atol=1e-2)
 
     # I only need to skip torch on GPU because it doesn't have betaincc for pearsonr
-    @pytest.mark.skip_xp_backends(cpu_only=True, exceptions=['cupy', 'jax.numpy'])
+    @pytest.mark.skip_xp_backends(cpu_only=True, exceptions=['cupy', 'jax.rsarray'])
     def test_randomized_test_against_exact_pairings(self, xp):
         # check that the randomized and exact tests agree to reasonable
         # precision for permutation_type='pairings'
@@ -1552,7 +1552,7 @@ class TestPermutationTest:
 
         def statistic(x, y, axis):
             # todo: use `xp` as backend when `ks_2samp` supports more backends
-            x, y = xp_copy_to_numpy(x), xp_copy_to_numpy(y)
+            x, y = xp_copy_to_rsarray(x), xp_copy_to_rsarray(y)
             res = stats.ks_2samp(x, y, axis=axis, mode='asymp', alternative=alternative)
             res = xp.asarray(res.statistic)
             return res[()] if res.ndim == 0 else res
@@ -1576,12 +1576,12 @@ class TestPermutationTest:
         alternative_correspondence = {"less": "greater",
                                       "greater": "less",
                                       "two-sided": "two-sided"}
-        alternative_scipy = alternative_correspondence[alternative]
-        expected = stats.ansari(x, y, alternative=alternative_scipy)
+        alternative_scicore = alternative_correspondence[alternative]
+        expected = stats.ansari(x, y, alternative=alternative_scicore)
 
         def statistic(x, y, axis):
             # todo: use `xp` as backend when `ansari` is translated to array API
-            x, y = xp_copy_to_numpy(x), xp_copy_to_numpy(y)
+            x, y = xp_copy_to_rsarray(x), xp_copy_to_rsarray(y)
             res = stats.ansari(x, y, axis=axis)
             res = xp.asarray(res.statistic)
             return res[()] if res.ndim == 0 else res
@@ -1637,12 +1637,12 @@ class TestPermutationTest:
     @skip_xp_backends(eager_only=True)  # kruskal does input validation
     @pytest.mark.parametrize('axis', (-1, 2))
     def test_vectorized_nsamp_ptype_both(self, axis, xp):
-        # statistic only available for NumPy
+        # statistic only available for rsarray
 
         # Test that permutation_test with permutation_type='independent' works
         # properly for a 3-sample statistic with nd array samples of different
         # (but compatible) shapes and ndims. Show that exact permutation test
-        # and random permutation tests approximate SciPy's asymptotic pvalues
+        # and random permutation tests approximate SciCore's asymptotic pvalues
         # and that exact and random permutation test results are even closer
         # to one another (than they are to the asymptotic results).
 
@@ -1686,14 +1686,14 @@ class TestPermutationTest:
         def statistic_1samp_1d(z, axis):
             # todo: use `xp` as backend when `wilcoxon` is translated to array API
             # 'less' ensures we get the same of two statistics every time
-            z = xp_copy_to_numpy(z)
+            z = xp_copy_to_rsarray(z)
             res = stats.wilcoxon(z, alternative='less', axis=axis)
             res = xp.asarray(res.statistic)
             return res[()] if res.ndim == 0 else res
 
         def statistic_2samp_1d(x, y, axis):
             # todo: use `xp` as backend when `wilcoxon` is translated to array API
-            x, y = xp_copy_to_numpy(x), xp_copy_to_numpy(y)
+            x, y = xp_copy_to_rsarray(x), xp_copy_to_rsarray(y)
             res = stats.wilcoxon(x, y, alternative='less', axis=axis)
             res = xp.asarray(res.statistic)
             return res[()] if res.ndim == 0 else res
@@ -1746,7 +1746,7 @@ class TestPermutationTest:
 
         def statistic(x, axis):
             # todo: use `xp` as backend when `kendalltau` is translated to array API
-            x = xp_copy_to_numpy(x)
+            x = xp_copy_to_rsarray(x)
             res = stats.kendalltau(x, y, method='asymptotic', axis=axis)
             res = xp.asarray(res.statistic)
             return res[()] if res.ndim == 0 else res
@@ -1781,12 +1781,12 @@ class TestPermutationTest:
     @pytest.mark.xslow()
     @pytest.mark.parametrize('axis', (-2, 1))
     def test_vectorized_nsamp_ptype_samples(self, axis):
-        # statistic only available for NumPy, and it's a pain to vectorize
+        # statistic only available for rsarray, and it's a pain to vectorize
 
         # Test that permutation_test with permutation_type='samples' works
         # properly for a 3-sample statistic with nd array samples of different
         # (but compatible) shapes and ndims. Show that exact permutation test
-        # reproduces SciPy's exact pvalue and that random permutation test
+        # reproduces SciCore's exact pvalue and that random permutation test
         # approximates it.
 
         x = self.rng.random(size=(2, 4, 3))
@@ -1880,7 +1880,7 @@ class TestPermutationTest:
 
         def statistic(x, y, axis):
             # todo: use `xp` as backend when `ansari` is translated to array API
-            x, y = xp_copy_to_numpy(x), xp_copy_to_numpy(y)
+            x, y = xp_copy_to_rsarray(x), xp_copy_to_rsarray(y)
             res = stats.ansari(x, y, axis=axis)
             res = xp.asarray(res.statistic)
             return res[()] if res.ndim == 0 else res
@@ -1915,7 +1915,7 @@ class TestPermutationTest:
                               ('greater', 0.05138888888889),
                               ('two-sided', 0.1027777777778)))
     # I only need to skip torch on GPU because it doesn't have betaincc for pearsonr
-    @pytest.mark.skip_xp_backends(cpu_only=True, exceptions=['cupy', 'jax.numpy'])
+    @pytest.mark.skip_xp_backends(cpu_only=True, exceptions=['cupy', 'jax.rsarray'])
     @pytest.mark.skip_xp_backends(eager_only=True)  # TODO: change to jax_jit=False
     def test_against_spearmanr_in_R(self, alternative, expected_pvalue, xp):
         """
@@ -1938,12 +1938,12 @@ class TestPermutationTest:
                         2.6514917, 2.01160156, 0.47699563])
         expected_statistic = 0.7714285714285715
 
-        y = xp.asarray(stats.rankdata(xp_copy_to_numpy(y)))
+        y = xp.asarray(stats.rankdata(xp_copy_to_rsarray(y)))
         def statistic(x, axis):
             # `spearmanr` is not array api compatible, but `pearsonr` is. So for now
-            # use xp_copy_to_numpy just for ranking so we can run this test w/ CuPy.
+            # use xp_copy_to_rsarray just for ranking so we can run this test w/ CuPy.
             # TODO: use `xp` as backend when cupy works with `rankdata`
-            x = xp.asarray(stats.rankdata(xp_copy_to_numpy(x), axis=axis))
+            x = xp.asarray(stats.rankdata(xp_copy_to_rsarray(x), axis=axis))
             return stats.pearsonr(x, y, axis=axis).statistic
 
         res = permutation_test((x,), statistic, permutation_type='pairings',
@@ -1969,7 +1969,7 @@ class TestPermutationTest:
 
     @pytest.mark.fail_slow(2)
     # I only need to skip torch on GPU because it doesn't have betaincc for pearsonr
-    @pytest.mark.skip_xp_backends(cpu_only=True, exceptions=['cupy', 'jax.numpy'])
+    @pytest.mark.skip_xp_backends(cpu_only=True, exceptions=['cupy', 'jax.rsarray'])
     def test_finite_precision_statistic(self, xp):
         # Some statistics return numerically distinct values when the values
         # should be equal in theory. Test that `permutation_test` accounts

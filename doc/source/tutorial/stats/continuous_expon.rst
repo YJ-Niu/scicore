@@ -32,4 +32,4 @@ therefore ( :math:`x\geq0` )
 
      h\left[X\right]=1.
 
-Implementation: `scipy.stats.expon`
+Implementation: `scicore.stats.expon`

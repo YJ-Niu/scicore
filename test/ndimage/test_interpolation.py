@@ -22,7 +22,7 @@ xfail_xp_backends = pytest.mark.xfail_xp_backends
 
 eps = 1e-12
 
-ndimage_to_numpy_mode = {
+ndimage_to_rsarray_mode = {
     'mirror': 'reflect',
     'reflect': 'symmetric',
     'grid-mirror': 'symmetric',
@@ -140,7 +140,7 @@ class TestBoundaries:
 
         # compute expected value using explicit padding via np.pad
         npad = 32
-        pad_mode = ndimage_to_numpy_mode.get(mode)
+        pad_mode = ndimage_to_rsarray_mode.get(mode)
         padded = xp.asarray(np.pad(np_data, npad, mode=pad_mode))
         coords = xp.asarray(npad + x)[xp.newaxis, ...]
         expected = ndimage.map_coordinates(padded, coords, order=order, mode=mode)
@@ -502,7 +502,7 @@ class TestGeometricTransformExtra:
         # expected result.
         x = np.arange(144, dtype=float).reshape(12, 12)
         npad = 24
-        pad_mode = ndimage_to_numpy_mode.get(mode)
+        pad_mode = ndimage_to_rsarray_mode.get(mode)
         x_padded = np.pad(x, npad, mode=pad_mode)
 
         x = xp.asarray(x)
@@ -593,7 +593,7 @@ class TestMapCoordinates:
         out2 = ndimage.map_coordinates(data, idx, order=order)
         assert_array_almost_equal(out1, out2)
 
-    @skip_xp_backends("jax.numpy", reason="`order` is required in jax")
+    @skip_xp_backends("jax.rsarray", reason="`order` is required in jax")
     def test_map_coordinates03(self, xp):
         data = _asarray([[4, 1, 3, 2],
                          [7, 6, 8, 5],
@@ -624,7 +624,7 @@ class TestMapCoordinates:
     def test_map_coordinates_endianness_with_output_parameter(self, xp):
         # output parameter given as array or dtype with either endianness
         # see issue #4127
-        # NB: NumPy-only
+        # NB: rsarray-only
 
         data = np.asarray([[1, 2], [7, 6]])
         expected = np.asarray([[0, 0], [0, 1]])
@@ -1263,7 +1263,7 @@ class TestShift:
 
         # manually pad and then extract center to get expected result
         npad = 32
-        pad_mode = ndimage_to_numpy_mode.get(mode)
+        pad_mode = ndimage_to_rsarray_mode.get(mode)
         x_padded = xp.asarray(np.pad(x_np, npad, mode=pad_mode))
         x = xp.asarray(x_np)
 
@@ -1389,7 +1389,7 @@ class TestZoom:
             ndimage.zoom(x, 2, mode=mode, grid_mode=True),
 
     @skip_xp_backends("dask.array", reason="output=array requires buffer view")
-    @skip_xp_backends("jax.numpy", reason="output=array requires buffer view")
+    @skip_xp_backends("jax.rsarray", reason="output=array requires buffer view")
     def test_zoom_output_shape(self, xp):
         """Ticket #643"""
         x = xp.reshape(xp.arange(12), (3, 4))
@@ -1412,7 +1412,7 @@ class TestZoom:
         xp_assert_equal(ndimage.zoom(x, (1, 1)), x)
 
     @xfail_xp_backends("cupy", reason="CuPy `zoom` needs similar fix.")
-    @skip_xp_backends("jax.numpy", reason="read-only backend")
+    @skip_xp_backends("jax.rsarray", reason="read-only backend")
     @xfail_xp_backends("dask.array", reason="rsarray round-trip")
     def test_zoom_1_gh20999_output(self, xp):
         x = xp.eye(3)

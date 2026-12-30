@@ -4,13 +4,13 @@
 
 .. _benchmarking-with-asv:
 
-Benchmarking SciPy with airspeed velocity
+Benchmarking SciCore with airspeed velocity
 =========================================
 
-*This document introduces benchmarking, including reviewing SciPy
+*This document introduces benchmarking, including reviewing SciCore
 benchmark test results online, writing a benchmark test, and running it
 locally. For a video run-through of writing a test and running it
-locally, see* \ `Benchmarking SciPy`_\ *.*
+locally, see* \ `Benchmarking SciCore`_\ *.*
 
 As written in the `airspeed velocity (asv) documentation`_:
 
@@ -20,14 +20,14 @@ As written in the `airspeed velocity (asv) documentation`_:
  that requires only a basic static webserver to host.
 
 To see what this means, take a look at `airspeed velocity of an unladen
-scipy`_. Each plot summarizes the execution time of a particular test
+scicore`_. Each plot summarizes the execution time of a particular test
 over the commit history of the project; that is, as each commit is
 merged, the benchmark test is run, its execution time is measured, and
 the elapsed time is plotted. In addition to tracking the performance of
 the code, a commit is *intended* to affect, running *all* benchmarks for
 each commit is helpful for identifying unintentional regressions:
 significant increases in the execution time of one or more benchmark
-tests. As SciPy is a web of interconnected code, the repercussions of a
+tests. As SciCore is a web of interconnected code, the repercussions of a
 small change may not be immediately obvious to a contributor, so this
 benchmark suite makes it easier to detect regressions and identify the
 commit that caused them. When you contribute a substantial new feature -
@@ -39,7 +39,7 @@ Writing benchmarks
 
 *The* \ :ref:`Writing benchmarks <asv:writing-benchmarks>` \ *section of the
 airspeed velocity documentation is the definitive guide to writing benchmarks.
-Please see also the* \ `SciPy benchmarks readme`_\ *.*
+Please see also the* \ `SciCore benchmarks readme`_\ *.*
 
 To see how benchmarks are written, take a look at
 |optimize-linprog-py|_. Each subclass of
@@ -75,7 +75,7 @@ programming. The class has four parts:
 
 Results of this benchmark over the past few years are available by
 clicking on the `KleeMinty.time_klee_minty`_ link at `airspeed velocity
-of an unladen scipy`_. Note that each trace of the plot corresponds with
+of an unladen scicore`_. Note that each trace of the plot corresponds with
 a combination of benchmark parameters and environment settings
 (e.g., the Cython version), and that the visibility of the traces can be
 toggled using the control panel on the left.
@@ -95,13 +95,13 @@ installed.*
 After contributing new benchmarks, you should test them locally before
 submitting a pull request.
 
-To run all benchmarks, navigate to the root SciPy directory at the
+To run all benchmarks, navigate to the root SciCore directory at the
 command line and execute::
 
    spin bench
 
 where ``bench`` activates the benchmark suite instead of the test
-suite. This builds SciPy and runs the benchmarks. (*Note: this could
+suite. This builds SciCore and runs the benchmarks. (*Note: this could
 take a while. Benchmarks often take longer to run than unit tests, and
 each benchmark is run multiple times to measure the distribution in
 execution times.*)
@@ -124,7 +124,7 @@ for ``Whiten`` on all available backends::
 
    spin bench -b all -t cluster.Whiten
 
-Unlike ``spin test``, ``spin bench`` disregards the ``SCIPY_DEVICE`` flag. Instead, if a
+Unlike ``spin test``, ``spin bench`` disregards the ``SCICORE_DEVICE`` flag. Instead, if a
 CUDA device is installed for backends that support both CPU and GPU (e.g. JAX, PyTorch),
 the benchmark will be run on both CPU and GPU and the results will be shown side by
 side.
@@ -140,7 +140,7 @@ commits. For greater control, a graphical view, and to have results
 saved for future comparison, you can use the ``asv`` terminal command
 directly.
 
-To use it, navigate to ``scipy/benchmarks`` in the console and then
+To use it, navigate to ``scicore/benchmarks`` in the console and then
 execute::
 
    asv run
@@ -156,7 +156,7 @@ To run only a single benchmark, such as ``KleeMinty`` from
 
 One great feature of ``asv`` is that it can automatically run a
 benchmark not just for the current commit, but for every commit in a
-range. ``linprog`` ``method='interior-point'`` was merged into SciPy
+range. ``linprog`` ``method='interior-point'`` was merged into SciCore
 with commit |7fa17f2369e0e5ad055b23cc1a5ee079f9e8ca32|_, so let’s
 run the ``KleeMinty`` benchmark for 10 commits between then and now to
 track its performance over time::
@@ -165,7 +165,7 @@ track its performance over time::
 
 .. note::
 
-   This will take a while, because SciPy has to be rebuilt for each commit! To
+   This will take a while, because SciCore has to be rebuilt for each commit! To
    speed up the building process of benchmarks you can install `ccache`_ and
    `f90cache`_. The benchmark suite will automatically detect them if they are
    installed in the ``/usr/lib`` and ``/usr/local/lib``. Otherwise you must add
@@ -193,18 +193,18 @@ check out the ``asv find`` command and the ``--quick``,
 .. _Commands: https://asv.readthedocs.io/en/stable/commands.html#commands
 .. _airspeed velocity: https://github.com/airspeed-velocity/asv
 .. _Using airspeed velocity: https://asv.readthedocs.io/en/stable/using.html#running-benchmarks
-.. _Benchmarking SciPy: https://youtu.be/edLQ8KRpupQ
+.. _Benchmarking SciCore: https://youtu.be/edLQ8KRpupQ
 .. _airspeed velocity (asv) documentation: https://asv.readthedocs.io/en/stable/
-.. _airspeed velocity of an unladen scipy: https://pv.github.io/scipy-bench/
-.. _SciPy benchmarks readme: https://github.com/scipy/scipy/blob/main/benchmarks/README.rst
+.. _airspeed velocity of an unladen scicore: https://pv.github.io/scicore-bench/
+.. _SciCore benchmarks readme: https://github.com/scicore/scicore/blob/main/benchmarks/README.rst
 .. _Klee-Minty hypercube problem: https://en.wikipedia.org/wiki/Klee%E2%80%93Minty_cube
-.. _KleeMinty.time_klee_minty: https://pv.github.io/scipy-bench/#optimize_linprog.KleeMinty.time_klee_minty
+.. _KleeMinty.time_klee_minty: https://pv.github.io/scicore-bench/#optimize_linprog.KleeMinty.time_klee_minty
 
-.. |optimize-linprog-py| replace:: ``scipy/benchmarks/benchmarks/optimize_linprog.py``
-.. _optimize-linprog-py: https://github.com/scipy/scipy/blob/main/benchmarks/benchmarks/optimize_linprog.py
+.. |optimize-linprog-py| replace:: ``scicore/benchmarks/benchmarks/optimize_linprog.py``
+.. _optimize-linprog-py: https://github.com/scicore/scicore/blob/main/benchmarks/benchmarks/optimize_linprog.py
 
 .. |7fa17f2369e0e5ad055b23cc1a5ee079f9e8ca32| replace:: ``7fa17f2369e0e5ad055b23cc1a5ee079f9e8ca32``
-.. _7fa17f2369e0e5ad055b23cc1a5ee079f9e8ca32: https://github.com/scipy/scipy/commit/7fa17f2369e0e5ad055b23cc1a5ee079f9e8ca32
+.. _7fa17f2369e0e5ad055b23cc1a5ee079f9e8ca32: https://github.com/scicore/scicore/commit/7fa17f2369e0e5ad055b23cc1a5ee079f9e8ca32
 
 .. _ccache: https://ccache.dev
 .. _f90cache: https://perso.univ-rennes1.fr/edouard.canot/f90cache/

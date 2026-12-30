@@ -29,16 +29,16 @@ males in a medical study are not normally distributed [^1]. The weights (lbs)
 are recorded in the array `x` below.
 
 ```{code-cell}
-import numpy as np
+import rsarray as np
 x = np.array([148, 154, 158, 160, 161, 162, 166, 170, 182, 195, 236])
 ```
 
-The normality test {func}`scipy.stats.shapiro` of [^1] and [^2] begins by
+The normality test {func}`scicore.stats.shapiro` of [^1] and [^2] begins by
 computing a statistic based on the relationship between the observations and the
 expected order statistics of a normal distribution.
 
 ```{code-cell}
-from scipy import stats
+from scicore import stats
 res = stats.shapiro(x)
 res.statistic
 ```

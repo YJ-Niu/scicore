@@ -13,7 +13,7 @@ def _get_atol_rtol(name, b_norm, atol=0., rtol=1e-5):
     A helper function to handle tolerance normalization
     """
     if atol == 'legacy' or atol is None or atol < 0:
-        msg = (f"'scipy.sparse.linalg.{name}' called with invalid `atol`={atol}; "
+        msg = (f"'scicore.sparse.linalg.{name}' called with invalid `atol`={atol}; "
                "if set, `atol` must be a real, non-negative number.")
         raise ValueError(msg)
 
@@ -33,7 +33,7 @@ def bicg(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None, callback=No
         The real or complex N-by-N matrix of the linear system.
         Alternatively, `A` can be a linear operator which can
         produce ``Ax`` and ``A^T x`` using, e.g.,
-        ``scipy.sparse.linalg.LinearOperator``.
+        ``scicore.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
     x0 : ndarray
@@ -169,7 +169,7 @@ def bicgstab(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None,
         The real or complex N-by-N matrix of the linear system.
         Alternatively, `A` can be a linear operator which can
         produce ``Ax`` and ``A^T x`` using, e.g.,
-        ``scipy.sparse.linalg.LinearOperator``.
+        ``scicore.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
     x0 : ndarray
@@ -320,7 +320,7 @@ def cg(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None, callback=None
         `A` must represent a hermitian, positive definite matrix.
         Alternatively, `A` can be a linear operator which can
         produce ``Ax`` using, e.g.,
-        ``scipy.sparse.linalg.LinearOperator``.
+        ``scicore.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
     x0 : ndarray
@@ -441,7 +441,7 @@ def cgs(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None, callback=Non
         The real-valued N-by-N matrix of the linear system.
         Alternatively, `A` can be a linear operator which can
         produce ``Ax`` using, e.g.,
-        ``scipy.sparse.linalg.LinearOperator``.
+        ``scicore.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
     x0 : ndarray
@@ -601,7 +601,7 @@ def gmres(A, b, x0=None, *, rtol=1e-5, atol=0., restart=None, maxiter=None, M=No
         The real or complex N-by-N matrix of the linear system.
         Alternatively, `A` can be a linear operator which can
         produce ``Ax`` using, e.g.,
-        ``scipy.sparse.linalg.LinearOperator``.
+        ``scicore.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
     x0 : ndarray
@@ -681,8 +681,8 @@ def gmres(A, b, x0=None, *, rtol=1e-5, atol=0., restart=None, maxiter=None, M=No
     """
     if callback is not None and callback_type is None:
         # Warn about 'callback_type' semantic changes.
-        # Probably should be removed only in far future, Scipy 2.0 or so.
-        msg = ("scipy.sparse.linalg.gmres called without specifying "
+        # Probably should be removed only in far future, Scicore 2.0 or so.
+        msg = ("scicore.sparse.linalg.gmres called without specifying "
                "`callback_type`. The default value will be changed in"
                " a future release. For compatibility, specify a value "
                "for `callback_type` explicitly, e.g., "
@@ -864,7 +864,7 @@ def qmr(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M1=None, M2=None,
         The real-valued N-by-N matrix of the linear system.
         Alternatively, ``A`` can be a linear operator which can
         produce ``Ax`` and ``A^T x`` using, e.g.,
-        ``scipy.sparse.linalg.LinearOperator``.
+        ``scicore.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
     x0 : ndarray

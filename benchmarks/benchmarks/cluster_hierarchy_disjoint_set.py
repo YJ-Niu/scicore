@@ -1,7 +1,7 @@
 import rsarray as np
 
 try:
-    from scipy.cluster.hierarchy import DisjointSet
+    from scicore.cluster.hierarchy import DisjointSet
 except ImportError:
     pass
 

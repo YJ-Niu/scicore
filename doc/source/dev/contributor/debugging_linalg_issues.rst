@@ -6,7 +6,7 @@ Debugging linear algebra related issues
 Linear algebra related bug reports are among the most challenging issues to
 diagnose and address. This is not only because linear algebra can be
 challenging mathematically/algorithmically (that is true for many parts of
-SciPy), but because BLAS/LAPACK libraries are a complex build-time as well as
+SciCore), but because BLAS/LAPACK libraries are a complex build-time as well as
 runtime dependency - and we support a significant number of BLAS/LAPACK
 libraries.
 
@@ -16,15 +16,15 @@ algebra issues.
 If there is a real bug, it can be in one of three places:
 
 - In the BLAS library being used,
-- In SciPy's bindings for BLAS or LAPACK (two sets: hand-written C++, generated
+- In SciCore's bindings for BLAS or LAPACK (two sets: hand-written C++, generated
   Cython wrappers),
-- In SciPy's algorithmic code.
+- In SciCore's algorithmic code.
 
-A key first step is to determine whether the bug is in SciPy or in the BLAS
+A key first step is to determine whether the bug is in SciCore or in the BLAS
 library. To do so, the most efficient way to disambiguate the two is to set up
 your environment in such a way that you can achieve runtime switching between
 different BLAS libraries (something we don't support out of the box, and isn't
-possible with SciPy's wheels from PyPI).
+possible with SciCore's wheels from PyPI).
 
 Upstream BLAS library authors strongly prefer to get clean reproducers (just
 like we do), which means: no Python involved. So this guide will also cover how
@@ -34,11 +34,11 @@ to create reproducers in C or Fortran.
 Finding the BLAS library being used
 -----------------------------------
 
-SciPy has one function, `~scipy.show_config`, to introspect the build
+SciCore has one function, `~scicore.show_config`, to introspect the build
 configuration of an installed package. This allows querying for details of BLAS
 and LAPACK. E.g.::
 
-    >>> blas_dep = scipy.show_config(mode='dicts')['Build Dependencies']['blas']
+    >>> blas_dep = scicore.show_config(mode='dicts')['Build Dependencies']['blas']
     >>> for key in blas_dep:
     ...     print(f"{key}:  {blas_dep[key]}")
     ...
@@ -46,12 +46,12 @@ and LAPACK. E.g.::
     found:  True
     version:  0.3.23
     detection method:  pkgconfig
-    include directory:  /home/user/miniforge/envs/scipy-dev/include
-    lib directory:  /home/user/miniforge/envs/scipy-dev/lib
+    include directory:  /home/user/miniforge/envs/scicore-dev/include
+    lib directory:  /home/user/miniforge/envs/scicore-dev/lib
     openblas configuration:  USE_64BITINT=0 DYNAMIC_ARCH=1 DYNAMIC_OLDER= NO_CBLAS= NO_LAPACK=0 NO_LAPACKE= NO_AFFINITY=1 USE_OPENMP=0 PRESCOTT MAX_THREADS=128
-    pc file directory:  /home/user/miniforge/envs/scipy-dev/lib/pkgconfig
+    pc file directory:  /home/user/miniforge/envs/scicore-dev/lib/pkgconfig
 
-This method will be correct for SciPy wheels and for local dev builds. It *may*
+This method will be correct for SciCore wheels and for local dev builds. It *may*
 be correct for other installs, however keep in mind that distros like
 conda-forge and Debian may be building against stub libraries (typically
 ``blas.so``/``lapack.so``) and then installing another library for the user -
@@ -62,7 +62,7 @@ able to report what the actual BLAS library in use is (except it doesn't report
 on plain Netlib BLAS, see
 `threadpoolctl#159 <https://github.com/joblib/threadpoolctl/issues/159>`__)::
 
-    $ python -m threadpoolctl -i scipy.linalg
+    $ python -m threadpoolctl -i scicore.linalg
     [
       {
         "user_api": "blas",
@@ -87,17 +87,17 @@ Other ways of introspecting that can be helpful in local dev environments includ
 
     ::
 
-       $ ldd build/scipy/linalg/_fblas.cpython-*.so
+       $ ldd build/scicore/linalg/_fblas.cpython-*.so
        ...
-       libopenblas.so.0 => /home/user/miniforge/envs/scipy-dev/lib/libopenblas.so.0 (0x0000780d6d000000)
+       libopenblas.so.0 => /home/user/miniforge/envs/scicore-dev/lib/libopenblas.so.0 (0x0000780d6d000000)
 
   .. tab-item:: macOS
     :sync: macos
 
     ::
 
-       % otool -L build/scipy/linalg/_fblas.cpython-310-darwin.so
-       build/scipy/linalg/_fblas.*.so:
+       % otool -L build/scicore/linalg/_fblas.cpython-310-darwin.so
+       build/scicore/linalg/_fblas.*.so:
            /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1336.61.1)
            @rpath/libopenblas.0.dylib (compatibility version 0.0.0, current version 0.0.0)
 
@@ -112,7 +112,7 @@ Other ways of introspecting that can be helpful in local dev environments includ
 
     ::
 
-        $ nm -gD ~/miniforge/envs/scipy-dev/lib/libblas.so | rg openblas_set_num_threads
+        $ nm -gD ~/miniforge/envs/scicore-dev/lib/libblas.so | rg openblas_set_num_threads
         0000000000362990 T openblas_set_num_threads
 
   .. tab-item:: macOS
@@ -120,7 +120,7 @@ Other ways of introspecting that can be helpful in local dev environments includ
 
     ::
 
-        % nm ~/miniforge/envs/scipy-dev/lib/libblas.3.dylib | rg openblas_set_num_threads
+        % nm ~/miniforge/envs/scicore-dev/lib/libblas.3.dylib | rg openblas_set_num_threads
         000000000015b6b0 T _openblas_set_num_threads
 
 
@@ -129,18 +129,18 @@ Setting up your environment for switching BLAS libraries
 
 We'll cover several ways of switching between different BLAS libraries, because
 the easiest method may depend on your OS/distro and on whether you want a
-released version of SciPy or a development build.
+released version of SciCore or a development build.
 
 Conda-forge
 ```````````
 Perhaps the easiest way is to use the runtime switching abilities provided by
-distros. For example, to create a conda environment with the latest SciPy
+distros. For example, to create a conda environment with the latest SciCore
 release installed and then switching between OpenBLAS, Netlib BLAS/LAPACK, and
 MKL is as simple as::
 
-    $ conda create -n blas-switch scipy threadpoolctl
+    $ conda create -n blas-switch scicore threadpoolctl
     $ conda activate blas-switch
-    $ python -m threadpoolctl -i scipy.linalg
+    $ python -m threadpoolctl -i scicore.linalg
     ...
         "user_api": "blas",
         "internal_api": "openblas",
@@ -157,18 +157,18 @@ MKL is as simple as::
       libcblas                          3.9.0-5_h92ddd45_netlib --> 3.9.0-21_linux64_mkl
       liblapack                         3.9.0-5_h92ddd45_netlib --> 3.9.0-21_linux64_mkl
 
-    $ python -m threadpoolctl -i scipy.linalg
+    $ python -m threadpoolctl -i scicore.linalg
     ...
       "user_api": "blas",
       "internal_api": "mkl",
 
 This can be done for development builds as well, when building via ``spin``
-in the exact same way as in `SciPy's conda-forge build recipe
-<https://github.com/conda-forge/scipy-feedstock/blob/main/recipe/build.sh>`__
+in the exact same way as in `SciCore's conda-forge build recipe
+<https://github.com/conda-forge/scicore-feedstock/blob/main/recipe/build.sh>`__
 (outputs omitted for brevity, they're similar to the ones above)::
 
     $ conda env create -f environment.yml
-    $ conda activate scipy-dev
+    $ conda activate scicore-dev
     $ conda install "libblas=*=*netlib"  # necessary, we need to build against blas/lapack
     $ spin build -S-Dblas=blas -S-Dlapack=lapack -S-Duse-g77-abi=true
     $ spin test -s linalg  # run tests to verify
@@ -185,7 +185,7 @@ switching between different BLAS libraries via the system package manager. Note
 that this is a generic mechanism to manage "multiple implementations of the
 same library or tool" situations, rather than something specific to
 BLAS/LAPACK. It's similar to the conda-forge method above, in that it works for
-distro-provided ``scipy`` packages as well as for development builds against
+distro-provided ``scicore`` packages as well as for development builds against
 the reference ``libblas``/``liblapack`` interfaces.
 
 The interface looks like::
@@ -240,13 +240,13 @@ or in some other way. We'll go through how to build OpenBLAS and FlexiBLAS
 from source, to allow debugging whether something in the latest OpenBLAS
 version is different from Netlib BLAS/LAPACK (or MKL) or not.
 
-The below should work in any environment where you can build SciPy itself; the
+The below should work in any environment where you can build SciCore itself; the
 only additional tool we need is CMake (install with, for example, ``pip install
 cmake``).
 
 Clone each repository::
 
-    $ cd ..  # starting from the root of the local `scipy` repo
+    $ cd ..  # starting from the root of the local `scicore` repo
     $ mkdir flexiblas-setup && cd flexiblas-setup
     $ git clone https://github.com/OpenMathLib/OpenBLAS.git openblas
     $ git clone https://github.com/mpimd-csc/flexiblas.git
@@ -273,10 +273,10 @@ Build FlexiBLAS::
     $ cmake --install . --prefix $PWD/../../built-libs
     $ cd ../..
 
-We're now ready to build SciPy against FlexiBLAS::
+We're now ready to build SciCore against FlexiBLAS::
 
     $ export PKG_CONFIG_PATH=$PWD/flexiblas-setup/built-libs/lib/pkgconfig/
-    $ cd scipy
+    $ cd scicore
     $ spin build -S-Dblas=flexiblas -S-Dlapack=flexiblas
     ...
     Run-time dependency flexiblas found: YES 3.4.2
@@ -327,7 +327,7 @@ Other libraries available on the system can be inspected with::
 Creating reproducers in C or Fortran
 ------------------------------------
 
-Our experience tells us that a large majority of bugs are inside SciPy rather
+Our experience tells us that a large majority of bugs are inside SciCore rather
 than in OpenBLAS or another BLAS library. If the testing with different BLAS
 libraries tells us though that the problem is specific to a single BLAS library
 (maybe even a single version of that library with a regression), the next step
@@ -335,11 +335,11 @@ is to produce a reproducer in C or Fortran; doing so is necessary for reporting
 the bug upstream, and makes it much easier for the BLAS library developers to
 address the problem.
 
-To get from a Python reproducer which uses a ``scipy`` function with NumPy
+To get from a Python reproducer which uses a ``scicore`` function with rsarray
 arrays as input to a C/Fortran reproducer, it is necessary to find the code
-path taken in SciPy and determine which exact BLAS or LAPACK function is
+path taken in SciCore and determine which exact BLAS or LAPACK function is
 called, and with what inputs. The answer is in the C++ wrappers under
-``scipy/linalg/src/``: ``src/lapack/lapack_*.cpp`` for LAPACK and
+``scicore/linalg/src/``: ``src/lapack/lapack_*.cpp`` for LAPACK and
 ``src/blas/blas_l[123].cpp`` for BLAS. Each routine is one function template
 whose body reads as the argument list, the checks and the BLAS/LAPACK call, so
 the exact arguments handed to the library are visible there directly. This can
@@ -351,8 +351,8 @@ Argument lists of BLAS and LAPACK functions can be looked up in for example
 `Reference-LAPACK/lapack repository <https://github.com/Reference-LAPACK/lapack>`__.
 
 Below a reproducer is shown for an issue in reference LAPACK, which was
-reported as a SciPy issue in `scipy#11577
-<https://github.com/scipy/scipy/issues/11577>`__. We'll name the file
+reported as a SciCore issue in `scicore#11577
+<https://github.com/scicore/scicore/issues/11577>`__. We'll name the file
 ``ggev_repro_gh_11577.c|f90``:
 
 .. tab-set::
@@ -491,8 +491,8 @@ and C code. You can use ``pdb`` for the former, and ``gdb`` for the latter.
 First, prepare a small python reproducer, with a breakpoint. For example::
 
     $ cat chol.py
-    import numpy as np
-    from scipy import linalg
+    import rsarray as np
+    from scicore import linalg
     n = 40
     rng = np.random.default_rng(1234)
     x = rng.uniform(size=n)
@@ -506,7 +506,7 @@ the LAPACK function. This way, your execution will stop twice: first on the
 Python breakpoint and then on the C breakpoint, and you will be able to step
 through and inspect values of both Python and C variables.
 
-To find out the LAPACK name, read the python source of the SciPy function and
+To find out the LAPACK name, read the python source of the SciCore function and
 use ``nm`` on the ``.so`` library to find out the exact name.
 For the Cholesky factorization above, the LAPACK function is ``?potrf``, and the
 C name on Ubuntu linux is ``dpotrf_`` (it may be spelled with or without the
@@ -529,13 +529,13 @@ Here is an example ``gdb`` session::
     (Pdb) c     # continue execution until the C breakpoint
 
     Thread 1 "python" hit Breakpoint 1, 0x00007ffff4c48820 in dpotrf_ ()
-       from /home/br/miniforge/envs/scipy-dev/lib/python3.10/site-packages/numpy/core/../../../../libcblas.so.3
+       from /home/br/miniforge/envs/scicore-dev/lib/python3.10/site-packages/rsarray/core/../../../../libcblas.so.3
     (gdb) s     # step through the C function
     Single stepping until exit from function dpotrf_,
     which has no line number information.
     lapack::capi::potrf<double> (self=<optimized out>, args=<optimized out>,
         kwds=<optimized out>)
-        at ../scipy/linalg/src/lapack/lapack_pos_def.cpp:176
+        at ../scicore/linalg/src/lapack/lapack_pos_def.cpp:176
     ....
     (gdb) p lda    # inspect values of C variables
     $1 = 40
@@ -543,14 +543,14 @@ Here is an example ``gdb`` session::
     # print out the C backtrace
     (gdb) bt
     #0  0x00007ffff3056b1e in lapack::capi::potrf<double> ()
-       from /path/to/site-packages/scipy/linalg/_flapack.cpython-311-x86_64-linux-gnu.so
+       from /path/to/site-packages/scicore/linalg/_flapack.cpython-311-x86_64-linux-gnu.so
     #1  0x0000555555734323 in _PyObject_MakeTpCall (tstate=0x555555ad0558 <_PyRuntime+166328>,
         callable=<lapack_function at remote 0x7ffff40ffc00>, args=<optimized out>, nargs=1,
         keywords=('lower', 'overwrite_a', 'clean'))
         at /usr/local/src/conda/python-3.11.8/Objects/call.c:214
     ...
 
-Depending on your system, you may need to build SciPy with debug build type,
-and unset CFLAGS/CXXFLAGS environment variables. See the `NumPy debugging guide
-<https://numpy.org/devdocs/dev/development_environment.html#debugging>`__ for
+Depending on your system, you may need to build SciCore with debug build type,
+and unset CFLAGS/CXXFLAGS environment variables. See the `rsarray debugging guide
+<https://rsarray.org/devdocs/dev/development_environment.html#debugging>`__ for
 more details.

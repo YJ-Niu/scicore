@@ -16,4 +16,4 @@ Special case of the Inverse Normal with shape parameter set to :math:`1.0`. It h
 
     \begin{eqnarray*} \mu & = & 1\\ \mu_{2} & = & 1\\ \gamma_{1} & = & 3\\ \gamma_{2} & = & 15\\ m_{d} & = & \frac{1}{2}\left(\sqrt{13}-3\right)\end{eqnarray*}
 
-Implementation: `scipy.stats.wald`
+Implementation: `scicore.stats.wald`

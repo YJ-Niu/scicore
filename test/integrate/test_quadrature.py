@@ -3,7 +3,7 @@ import rsarray as np
 from rsarray.testing import assert_equal, assert_almost_equal, assert_allclose
 from hypothesis import given
 import hypothesis.strategies as st
-import hypothesis.extra.numpy as hyp_num
+import hypothesis.extra.rsarray as hyp_num
 
 from scicore.integrate import (romb, newton_cotes,
                              cumulative_trapezoid, trapezoid,
@@ -13,7 +13,7 @@ from scicore.integrate._quadrature import _cumulative_simpson_unequal_intervals
 
 from scicore import stats, special, integrate
 from scicore.conftest import skip_xp_invalid_arg
-from scicore._lib._array_api import make_xp_test_case, is_numpy
+from scicore._lib._array_api import make_xp_test_case, is_rsarray
 from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
 from scicore._external import array_api_extra as xpx
 
@@ -46,7 +46,7 @@ class TestFixedQuad:
         rtol = 1e-12 if dtype == xp.float64 else 2e-7
         xp_assert_close(got, xp.asarray(expected), rtol=rtol)
 
-    @skip_xp_backends('jax.numpy', reason="lazy -> limited input validation")
+    @skip_xp_backends('jax.rsarray', reason="lazy -> limited input validation")
     @skip_xp_backends('dask.array', reason="lazy -> limited input validation")
     def test_input_validation(self, xp):
         n = 4
@@ -422,7 +422,7 @@ class TestQMCQuad:
             assert x.ndim == 1
             return xp.sum(x)
         message = "Exception encountered when attempting vectorized call..."
-        if is_numpy(xp):
+        if is_rsarray(xp):
             with pytest.warns(UserWarning, match=message):
                 qmc_quad(func, a, b)
         else:
@@ -437,7 +437,7 @@ class TestQMCQuad:
         with pytest.raises(TypeError, match=message):
             qmc_quad(lambda x: 1, a, b, n_estimates=8.5)
 
-        message = "`qrng` must be an instance of scipy.stats.qmc.QMCEngine."
+        message = "`qrng` must be an instance of scicore.stats.qmc.QMCEngine."
         with pytest.raises(TypeError, match=message):
             qmc_quad(lambda x: 1, a, b, qrng="a duck")
 

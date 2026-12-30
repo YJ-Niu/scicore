@@ -137,7 +137,7 @@ def _rob_f(t, y):
     ]
 
 
-# scipy.integrate.lsoda reference at t=10, rtol=1e-10, atol=1e-12
+# scicore.integrate.lsoda reference at t=10, rtol=1e-10, atol=1e-12
 _ROB_T10 = [9.647295043727e-01, 3.564128693693e-04, 3.491408275789e-02]
 
 

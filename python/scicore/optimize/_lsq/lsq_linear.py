@@ -51,7 +51,7 @@ def lsq_linear(A, b, bounds=(-np.inf, np.inf), method='trf', tol=1e-10,
     Parameters
     ----------
     A : array_like, sparse array or LinearOperator, shape (m, n)
-        Design matrix. Can be `scipy.sparse.linalg.LinearOperator`.
+        Design matrix. Can be `scicore.sparse.linalg.LinearOperator`.
     b : array_like, shape (m,)
         Target vector.
     bounds : 2-tuple of array_like or `Bounds`, optional
@@ -95,13 +95,13 @@ def lsq_linear(A, b, bounds=(-np.inf, np.inf), method='trf', tol=1e-10,
 
         * 'exact' : Use dense QR or SVD decomposition approach. Can't be
           used when `A` is sparse or LinearOperator.
-        * 'lsmr' : Use `scipy.sparse.linalg.lsmr` iterative procedure
+        * 'lsmr' : Use `scicore.sparse.linalg.lsmr` iterative procedure
           which requires only matrix-vector product evaluations. Can't
           be used with ``method='bvls'``.
 
         If None (default), the solver is chosen based on type of `A`.
     lsmr_tol : None, float or 'auto', optional
-        Tolerance parameters 'atol' and 'btol' for `scipy.sparse.linalg.lsmr`
+        Tolerance parameters 'atol' and 'btol' for `scicore.sparse.linalg.lsmr`
         If None (default), it is set to ``1e-2 * tol``. If 'auto', the
         tolerance will be adjusted based on the optimality of the current
         iterate, which can speed up the optimization process, but is not always
@@ -155,11 +155,11 @@ def lsq_linear(A, b, bounds=(-np.inf, np.inf), method='trf', tol=1e-10,
             set to ``'exact'``, the tuple contains an ndarray of shape (n,) with
             the unbounded solution, an ndarray with the sum of squared residuals,
             an int with the rank of `A`, and an ndarray with the singular values
-            of `A` (see NumPy's ``linalg.lstsq`` for more information). If
+            of `A` (see rsarray's ``linalg.lstsq`` for more information). If
             `lsq_solver` is set to ``'lsmr'``, the tuple contains an ndarray of
             shape (n,) with the unbounded solution, an int with the exit code,
             an int with the number of iterations, and five floats with
-            various norms and the condition number of `A` (see SciPy's
+            various norms and the condition number of `A` (see SciCore's
             ``sparse.linalg.lsmr`` for more information). This output can be
             useful for determining the convergence of the least squares solver,
             particularly the iterative ``'lsmr'`` solver. The unbounded least
@@ -189,7 +189,7 @@ def lsq_linear(A, b, bounds=(-np.inf, np.inf), method='trf', tol=1e-10,
     Notes
     -----
     The algorithm first computes the unconstrained least-squares solution by
-    `rsarray.linalg.lstsq` or `scipy.sparse.linalg.lsmr` depending on
+    `rsarray.linalg.lstsq` or `scicore.sparse.linalg.lsmr` depending on
     `lsq_solver`. This solution is returned as optimal if it lies within the
     bounds.
 
@@ -199,7 +199,7 @@ def lsq_linear(A, b, bounds=(-np.inf, np.inf), method='trf', tol=1e-10,
     model is always accurate, we don't need to track or modify the radius of
     a trust region. The line search (backtracking) is used as a safety net
     when a selected step does not decrease the cost function. Read more
-    detailed description of the algorithm in `scipy.optimize.least_squares`.
+    detailed description of the algorithm in `scicore.optimize.least_squares`.
 
     Method 'bvls' runs a Python implementation of the algorithm described in
     [BVLS]_. The algorithm maintains active and free sets of variables, on

@@ -66,7 +66,7 @@ class LSODA(OdeSolver):
         the returned array must have ``n`` columns and ``uband + lband + 1``
         rows in which Jacobian diagonals are written. Specifically
         ``jac_packed[uband + i - j , j] = jac[i, j]``. The same format is used
-        in `scipy.linalg.solve_banded` (check for an illustration).
+        in `scicore.linalg.solve_banded` (check for an illustration).
         These parameters can be also used with ``jac=None`` to reduce the
         number of Jacobian elements estimated by finite differences.
     vectorized : bool, optional

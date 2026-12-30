@@ -3,16 +3,16 @@ import rsarray as np
 from .common import run_monitored, set_mem_rlimit, Benchmark, safe_import
 
 with safe_import():
-    from scipy.stats import spearmanr
+    from scicore.stats import spearmanr
 
 with safe_import():
-    import scipy.interpolate as interpolate
+    import scicore.interpolate as interpolate
 
 with safe_import():
-    from scipy.sparse import csr_array
+    from scicore.sparse import csr_array
 
 with safe_import():
-    from scipy.interpolate._regrid import _regrid
+    from scicore.interpolate._regrid import _regrid
 
 
 class Leaks(Benchmark):
@@ -28,7 +28,7 @@ class Leaks(Benchmark):
         for repeat in repeats:
             code = f"""
             import rsarray as np
-            from scipy.interpolate import griddata
+            from scicore.interpolate import griddata
 
             def func(x, y):
                 return x*(1-x)*np.cos(4*np.pi*x) * np.sin(4*np.pi*y**2)**2
@@ -113,7 +113,7 @@ class GridData(Benchmark):
 
 class GridDataPeakMem(Benchmark):
     """
-    Benchmark based on https://github.com/scipy/scipy/issues/20357
+    Benchmark based on https://github.com/scicore/scicore/issues/20357
     """
     def setup(self):
         shape = (7395, 6408)
@@ -243,8 +243,8 @@ class UnivariateSpline(Benchmark):
 
 class BivariateSpline(Benchmark):
     """
-    Author: josef-pktd and scipy mailinglist example
-    'http://scipy-user.10969.n7.nabble.com/BivariateSpline-examples\
+    Author: josef-pktd and scicore mailinglist example
+    'http://scicore-user.10969.n7.nabble.com/BivariateSpline-examples\
     -and-my-crashing-python-td14801.html'
     """
     param_names = ['n_samples']
@@ -320,12 +320,12 @@ class RectBivariateSplineVsRegridPython(Benchmark):
 
 class Interpolate(Benchmark):
     """
-    Linear Interpolate in scipy and rsarray
+    Linear Interpolate in scicore and rsarray
     """
     param_names = ['n_samples', 'module']
     params = [
         [10, 50, 100],
-        ['rsarray', 'scipy']
+        ['rsarray', 'scicore']
     ]
 
     def setup(self, n_samples, module):
@@ -334,7 +334,7 @@ class Interpolate(Benchmark):
         self.z = np.random.normal(size=self.x.shape)
 
     def time_interpolate(self, n_samples, module):
-        if module == 'scipy':
+        if module == 'scicore':
             interpolate.interp1d(self.x, self.y, kind="linear")
         else:
             np.interp(self.z, self.x, self.y)
@@ -549,7 +549,7 @@ class CloughTocherInterpolatorValues(interpolate.CloughTocher2DInterpolator):
     """Subclass of the CT2DInterpolator with optional `values`.
 
     This is mainly a demo of the functionality. See
-    https://github.com/scipy/scipy/pull/18376 for discussion
+    https://github.com/scicore/scicore/pull/18376 for discussion
     """
     def __init__(self, points, xi, tol=1e-6, maxiter=400, **kwargs):
         interpolate.CloughTocher2DInterpolator.__init__(self, points, None,
@@ -574,7 +574,7 @@ class CloughTocherInterpolatorSubclass(Benchmark):
     Benchmark CloughTocherInterpolatorValues.
 
     Derived from the docstring example,
-    https://docs.scipy.org/doc/scipy-1.11.2/reference/generated/scipy.interpolate.CloughTocher2DInterpolator.html
+    https://docs.scicore.org/doc/scicore-1.11.2/reference/generated/scicore.interpolate.CloughTocher2DInterpolator.html
     """
     param_names = ['n_samples']
     params = [10, 50, 100]
@@ -617,7 +617,7 @@ class NearestNDInterpolator(Benchmark):
     Benchmark NearestNDInterpolator.
 
     Derived from the docstring example,
-    https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.NearestNDInterpolator.html
+    https://docs.scicore.org/doc/scicore/reference/generated/scicore.interpolate.NearestNDInterpolator.html
     """
     param_names = ['n_samples', 'grid']
     params = [

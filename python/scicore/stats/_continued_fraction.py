@@ -43,7 +43,7 @@ def _continued_fraction_iv(a, b, args, tolerances, maxiter, log):
     eps = tolerances.get('eps', None)
     tiny = tolerances.get('tiny', None)
 
-    # tolerances are floats, not arrays, so it's OK to use NumPy
+    # tolerances are floats, not arrays, so it's OK to use rsarray
     message = ('`eps` and `tiny` must be (or represent the logarithm of) '
                'finite, positive, real scalars.')
     tols = np.asarray([eps if eps is not None else 1,
@@ -130,7 +130,7 @@ def _continued_fraction(a, b, *, args=(), tolerances=None, maxiter=100, log=Fals
     Returns
     -------
     res : _RichResult
-        An object similar to an instance of `scipy.optimize.OptimizeResult` with the
+        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.

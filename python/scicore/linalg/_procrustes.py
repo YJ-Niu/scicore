@@ -5,7 +5,7 @@ Solve the orthogonal Procrustes problem.
 
 from scicore._lib._util import _apply_over_batch
 from ._decomp_svd import svd
-from scicore._lib._array_api import array_namespace, xp_capabilities, _asarray, is_numpy
+from scicore._lib._array_api import array_namespace, xp_capabilities, _asarray, is_rsarray
 
 
 __all__ = ['orthogonal_procrustes']
@@ -111,7 +111,7 @@ def orthogonal_procrustes(A, B, check_finite=True):
     # Be clever with transposes, with the intention to save memory.
     # The conjugate has no effect for real inputs, but gives the correct solution
     # for complex inputs.
-    if is_numpy(xp):
+    if is_rsarray(xp):
         u, w, vt = svd((B.T @ xp.conj(A)).T)
     else:
         u, w, vt = xp.linalg.svd((B.T @ xp.conj(A)).T)

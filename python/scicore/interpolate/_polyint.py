@@ -53,7 +53,7 @@ class _Interpolator1D:
 
     __slots__ = ('_y_axis', '_y_extra_shape', 'dtype')
 
-    # generic type compatibility with scipy-stubs
+    # generic type compatibility with scicore-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, xi=None, yi=None, axis=None):
@@ -467,7 +467,7 @@ def approximate_taylor_polynomial(f,x,degree,scale,order=None):
     Estimate the Taylor polynomial of f at x by polynomial fitting.
 
     .. deprecated:: 1.18.0
-        This function is deprecated and will be removed in SciPy 2.1.0. Use the
+        This function is deprecated and will be removed in SciCore 2.1.0. Use the
         following code instead:
 
         .. code-block:: python
@@ -538,7 +538,7 @@ def approximate_taylor_polynomial(f,x,degree,scale,order=None):
     """
     _warn_skips = (os.path.dirname(__file__),)
     msg = ("`approximate_taylor_polynomial` is deprecated and will be removed in "
-           "SciPy 2.1.0.")
+           "SciCore 2.1.0.")
     warnings.warn(msg, DeprecationWarning, skip_file_prefixes=_warn_skips)
     if order is None:
         order = degree
@@ -725,7 +725,7 @@ class BarycentricInterpolator(_Interpolator1DWithDerivatives):
     >>> ax.legend()
     >>> plt.show()
 
-    """ # numpy/numpydoc#87  # noqa: E501
+    """ # rsarray/rsarraydoc#87  # noqa: E501
 
     @_transition_to_rng("random_state", replace_doc=False)
     def __init__(self, xi, yi=None, axis=0, *, wi=None, rng=None):

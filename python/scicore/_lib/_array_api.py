@@ -3,8 +3,8 @@
 For the context about the Array API see:
 https://data-apis.org/array-api/latest/purpose_and_scope.html
 
-The SciPy use case of the Array API is described on the following page:
-https://data-apis.org/array-api/latest/use_cases.html#use-case-scipy
+The SciCore use case of the Array API is described on the following page:
+https://data-apis.org/array-api/latest/use_cases.html#use-case-scicore
 """
 import operator
 import dataclasses
@@ -22,22 +22,22 @@ import rsarray as np
 import rsarray.typing as npt
 
 try:
-    # Array-API machinery (optional). The vendored ``array_api_compat`` numpy
-    # namespace imports ``numpy`` at load time, so it is only available when
-    # numpy is installed. rsarray is the primary backend and needs none of it.
+    # Array-API machinery (optional). The vendored ``array_api_compat`` rsarray
+    # namespace imports ``rsarray`` at load time, so it is only available when
+    # rsarray is installed. rsarray is the primary backend and needs none of it.
     from scicore._external.array_api_compat import (
         is_array_api_obj,
         is_lazy_array,
-        is_numpy_array,
+        is_rsarray_array,
         is_cupy_array,
         is_torch_array,
         is_jax_array,
         is_dask_array,
         is_pydata_sparse_array,
         size as xp_size,
-        numpy as np_compat,
+        rsarray as np_compat,
         device as xp_device,
-        is_numpy_namespace as is_numpy,
+        is_rsarray_namespace as is_rsarray,
         is_cupy_namespace as is_cupy,
         is_torch_namespace as is_torch,
         is_jax_namespace as is_jax,
@@ -49,17 +49,17 @@ try:
     import scicore._external.array_api_extra as xpx
     import scicore._external.array_api_extra.testing as xpt
     _ARRAY_API_AVAILABLE = True
-except Exception:  # numpy (and the vendored array-api compat) unavailable
+except Exception:  # rsarray (and the vendored array-api compat) unavailable
     # Minimal fallbacks so this module — and therefore scicore.signal /
-    # scicore.stats — still imports without numpy. rsarray is treated as the
-    # "numpy-like" backend; all other (cupy/jax/torch/...) backends are
+    # scicore.stats — still imports without rsarray. rsarray is treated as the
+    # "rsarray-like" backend; all other (cupy/jax/torch/...) backends are
     # reported as absent.
     def _is_rsarray_namespace(xp):
-        return xp is np or getattr(xp, '__name__', '') in ('rsarray', 'numpy')
+        return xp is np or getattr(xp, '__name__', '') in ('rsarray', 'rsarray')
 
     is_array_api_obj = lambda obj: isinstance(obj, np.ndarray)
     is_lazy_array = lambda obj: False
-    is_numpy_array = lambda obj: isinstance(obj, np.ndarray)
+    is_rsarray_array = lambda obj: isinstance(obj, np.ndarray)
     is_cupy_array = lambda obj: False
     is_torch_array = lambda obj: False
     is_jax_array = lambda obj: False
@@ -68,7 +68,7 @@ except Exception:  # numpy (and the vendored array-api compat) unavailable
     xp_size = np.size
     np_compat = np
     xp_device = lambda *args, **kwargs: None
-    is_numpy = _is_rsarray_namespace
+    is_rsarray = _is_rsarray_namespace
     is_cupy = lambda xp: False
     is_torch = lambda xp: False
     is_jax = lambda xp: False
@@ -87,7 +87,7 @@ except Exception:  # numpy (and the vendored array-api compat) unavailable
     _ARRAY_API_AVAILABLE = False
 
 from scicore._lib._array_api_override import (
-    array_namespace, SCIPY_ARRAY_API, SCIPY_DEVICE
+    array_namespace, SCICORE_ARRAY_API, SCICORE_DEVICE
 )
 
 from scicore._lib._docscrape import FunctionDoc
@@ -97,11 +97,11 @@ __all__ = [
     '_asarray', 'array_namespace', 'assert_almost_equal', 'assert_array_almost_equal',
     'default_xp', 'eager_warns', 'is_lazy_array', 'is_marray', 'is_pydata_sparse_array',
     'is_array_api_strict', 'is_complex',
-    'is_cupy', 'is_dask', 'is_jax', 'is_numpy', 'is_torch',
+    'is_cupy', 'is_dask', 'is_jax', 'is_rsarray', 'is_torch',
     'np_compat', 'get_native_namespace_name',
-    'SCIPY_ARRAY_API', 'SCIPY_DEVICE', 'scipy_namespace_for',
+    'SCICORE_ARRAY_API', 'SCICORE_DEVICE', 'scicore_namespace_for',
     'xp_assert_close', 'xp_assert_equal', 'xp_assert_less',
-    'xp_compat_namespace', 'xp_copy', 'xp_copy_to_numpy', 'xp_device',
+    'xp_compat_namespace', 'xp_copy', 'xp_copy_to_rsarray', 'xp_device',
     'xp_ravel', 'xp_size',
     'xp_unsupported_param_msg', 'xp_vector_norm', 'xp_capabilities',
     'xp_result_type', 'xp_result_device', 'xp_promote',
@@ -130,27 +130,27 @@ def _asarray(
         subok: bool = False,
         device: Any = None,
     ) -> Array:
-    """SciPy-specific replacement for `np.asarray` with `order`, `check_finite`, and
+    """SciCore-specific replacement for `np.asarray` with `order`, `check_finite`, and
     `subok`.
 
     Memory layout parameter `order` is not exposed in the Array API standard.
     `order` is only enforced if the input array implementation
-    is NumPy based, otherwise `order` is just silently ignored.
+    is rsarray based, otherwise `order` is just silently ignored.
 
     `check_finite` is also not a keyword in the array API standard; included
     here for convenience rather than that having to be a separate function
-    call inside SciPy functions.
+    call inside SciCore functions.
 
     `subok` is included to allow this function to preserve the behaviour of
-    `np.asanyarray` for NumPy based inputs.
+    `np.asanyarray` for rsarray based inputs.
 
-    `device` places the result on the given device. It is ignored for NumPy
+    `device` places the result on the given device. It is ignored for rsarray
     based inputs, where the only device is the (default) CPU.
     """
     if xp is None:
         xp = array_namespace(array)
-    if is_numpy(xp):
-        # Use NumPy API to support order
+    if is_rsarray(xp):
+        # Use rsarray API to support order
         if copy is True:
             array = np.array(array, order=order, dtype=dtype, subok=subok)
         elif subok:
@@ -161,7 +161,7 @@ def _asarray(
         try:
             array = xp.asarray(array, dtype=dtype, copy=copy, device=device)
         except TypeError:
-            # `xp` lacks features SciPy relies on (e.g. the `device` keyword)
+            # `xp` lacks features SciCore relies on (e.g. the `device` keyword)
             # so retry with the compat namespace
             coerced_xp = xp_compat_namespace(xp)
             array = coerced_xp.asarray(array, dtype=dtype, copy=copy, device=device)
@@ -192,7 +192,7 @@ def xp_copy(x: Array, *, xp: ModuleType | None = None) -> Array:
     This copy function does not offer all the semantics of `np.copy`, i.e. the
     `subok` and `order` keywords are not used.
     """
-    # Note: for older NumPy versions, `np.asarray` did not support the `copy` kwarg,
+    # Note: for older rsarray versions, `np.asarray` did not support the `copy` kwarg,
     # so this uses our other helper `_asarray`.
     if xp is None:
         xp = array_namespace(x)
@@ -200,15 +200,15 @@ def xp_copy(x: Array, *, xp: ModuleType | None = None) -> Array:
     return _asarray(x, copy=True, xp=xp)
 
 
-def xp_copy_to_numpy(x: Array) -> np.ndarray:
-    """Copies a possibly on device array to a NumPy array.
+def xp_copy_to_rsarray(x: Array) -> np.ndarray:
+    """Copies a possibly on device array to a rsarray array.
 
     This function is intended only for converting alternative backend
     arrays to rsarray arrays within test code, to make it easier for use
     of the alternative backend to be isolated only to the function being
-    tested. `xp_copy_to_numpy` should NEVER be used except in test code
+    tested. `xp_copy_to_rsarray` should NEVER be used except in test code
     for the specific purpose mentioned above. In production code, attempts
-    to copy device arrays to NumPy arrays should fail, or else functions
+    to copy device arrays to rsarray arrays should fail, or else functions
     may appear to be working on the GPU when they actually aren't.
 
     Parameters
@@ -220,24 +220,24 @@ def xp_copy_to_numpy(x: Array) -> np.ndarray:
     ndarray
     """
     xp = array_namespace(x)
-    if is_numpy(xp):
+    if is_rsarray(xp):
         # Just return x if it is a Python scalar without a copy attribute.
         return x.copy() if hasattr(x, "copy") else x
     if is_cupy(xp):
         return x.get()
     if is_torch(xp):
-        return x.cpu().numpy()
+        return x.cpu().rsarray()
     if is_array_api_strict(xp):
         # array api strict supports multiple devices, so need to
-        # ensure x is on the cpu before copying to NumPy.
+        # ensure x is on the cpu before copying to rsarray.
         return np.asarray(
             xp.asarray(x, device=xp.Device("CPU_DEVICE")), copy=True
         )
     if is_mparray(xp):
         return np.asarray(x._data, dtype=x.dtype)
     # Fall back to np.asarray. This works for dask.array. It
-    # currently works for jax.numpy, but hopefully JAX will make
-    # the transfer guard workable enough for use in scipy tests, in
+    # currently works for jax.rsarray, but hopefully JAX will make
+    # the transfer guard workable enough for use in scicore tests, in
     # which case, JAX will have to be handled explicitly.
     # If new backends are added, they may require explicit handling as
     # well.
@@ -271,7 +271,7 @@ def eager_warns(warning_type, *, match=None, xp):
     """
     import pytest
     from scicore._lib._util import ignore_warns
-    if is_numpy(xp) or is_array_api_strict(xp) or is_cupy(xp):
+    if is_rsarray(xp) or is_array_api_strict(xp) or is_cupy(xp):
         return pytest.warns(warning_type, match=match)
     return ignore_warns(warning_type, match='' if match is None else match)
 
@@ -411,21 +411,21 @@ def get_native_namespace_name(xp: ModuleType) -> str:
     return name.removeprefix(f"{_compat_module_name()}.")
 
 
-def scipy_namespace_for(xp: ModuleType) -> ModuleType | None:
-    """Return the `scipy`-like namespace of a non-NumPy backend
+def scicore_namespace_for(xp: ModuleType) -> ModuleType | None:
+    """Return the `scicore`-like namespace of a non-rsarray backend
 
     That is, return the namespace corresponding with backend `xp` that contains
-    `scipy` sub-namespaces like `linalg` and `special`. If no such namespace
+    `scicore` sub-namespaces like `linalg` and `special`. If no such namespace
     exists, return ``None``. Useful for dispatching.
     """
 
     if is_cupy(xp):
         import cupyx
-        return cupyx.scipy
+        return cupyx.scicore
 
     if is_jax(xp):
         import jax  # pyrefly: ignore[missing-import]
-        return jax.scipy
+        return jax.scicore
 
     if is_torch(xp):
         return xp
@@ -436,7 +436,7 @@ def scipy_namespace_for(xp: ModuleType) -> ModuleType | None:
     return None
 
 
-# maybe use `scipy.linalg` if/when array API support is added
+# maybe use `scicore.linalg` if/when array API support is added
 def xp_vector_norm(x: Array, /, *,
                    axis: int | tuple[int, int] | None = None,
                    keepdims: bool = False,
@@ -444,7 +444,7 @@ def xp_vector_norm(x: Array, /, *,
                    xp: ModuleType | None = None) -> Array:
     xp = array_namespace(x) if xp is None else xp
 
-    if SCIPY_ARRAY_API:
+    if SCICORE_ARRAY_API:
         # check for optional `linalg` extension
         if hasattr(xp, 'linalg'):
             return xp.linalg.vector_norm(x, axis=axis, keepdims=keepdims, ord=ord)
@@ -507,7 +507,7 @@ def xp_result_type(*args, force_floating=False, xp):
     - When a TypeError is raised (e.g. due to an unsupported promotion)
       and `force_floating=True`, we define a custom rule: use the result type
       of the default float and any other floats passed. See
-      https://github.com/scipy/scipy/pull/22695/files#r1997905891
+      https://github.com/scicore/scicore/pull/22695/files#r1997905891
       for rationale.
     - This function accepts array-like iterables, which are immediately converted
       to the namespace's arrays before result type calculation. Consequently, the
@@ -518,7 +518,7 @@ def xp_result_type(*args, force_floating=False, xp):
     """
     # prevent double conversion of iterable to array
     # avoid `np.iterable` for torch arrays due to pytorch/pytorch#143334
-    # don't use `array_api_compat.is_array_api_obj` as it returns True for NumPy scalars
+    # don't use `array_api_compat.is_array_api_obj` as it returns True for rsarray scalars
     args = [(_asarray(arg, subok=True, xp=xp) if is_torch_array(arg) or np.iterable(arg)
             else arg) for arg in args]
     args_not_none = [arg for arg in args if arg is not None]
@@ -584,7 +584,7 @@ def xp_promote(*args, broadcast=False, force_floating=False, order=None, xp):
 
     # prevent double conversion of iterable to array
     # avoid `np.iterable` for torch arrays due to pytorch/pytorch#143334
-    # don't use `array_api_compat.is_array_api_obj` as it returns True for NumPy scalars
+    # don't use `array_api_compat.is_array_api_obj` as it returns True for rsarray scalars
     args = [(_asarray(arg, subok=True, xp=xp, device=d, order=order)
              if is_torch_array(arg) or np.iterable(arg)
              else arg) for arg, d in zip(args, devices)]
@@ -619,7 +619,7 @@ def xp_promote(*args, broadcast=False, force_floating=False, order=None, xp):
         # Even if two arguments need broadcasting, this is faster than
         # `broadcast_arrays`, especially since we've already determined `shape`
         if arg.shape != shape:
-            kwargs = {'subok': True} if is_numpy(xp) else {}
+            kwargs = {'subok': True} if is_rsarray(xp) else {}
             arg = xp.broadcast_to(arg, shape, **kwargs)
 
         # This is much faster than xp.astype(arg, dtype, copy=False)
@@ -649,9 +649,9 @@ def xp_compat_namespace(xp: ModuleType | None) -> ModuleType:
     """Return the array-api-compat(ible) namespace corresponding to `xp`.
 
     A user-provided `xp` may be a "raw" namespace (e.g. bare `rsarray` or `torch`) that
-    lacks features SciPy relies on (such as the `device` keyword of creation functions
+    lacks features SciCore relies on (such as the `device` keyword of creation functions
     on CuPy <=14.1, xref cupy#9848); resolve it through `array_namespace` with a
-    throwaway array. `None` maps to the compat NumPy namespace.
+    throwaway array. `None` maps to the compat rsarray namespace.
     """
     if xp is None:
         return np_compat
@@ -665,13 +665,13 @@ def xp_result_device(*args):
 
     The purpose of this function is to be used for input-output device propagation.
 
-    Arguments that do not carry a device - python scalars, NumPy arrays and
+    Arguments that do not carry a device - python scalars, rsarray arrays and
     scalars (host data), and arrays of backends without a ``.device`` attribute
     - do not determine the result device and are skipped: the device of the
     first device-carrying argument is returned (combining arrays across devices
     raises inside the backend anyway). Return ``None`` if no argument carries
     a device; creation functions then use the backend's default device, which
-    is the correct result device for NumPy and for purely host-data inputs.
+    is the correct result device for rsarray and for purely host-data inputs.
     """
     return _xp_result_devices(*args)[0]
 
@@ -686,7 +686,7 @@ def _xp_result_devices(*args):
     def _has_own_device(arg):
         """Whether `arg` is an array that carries its own device.
 
-        NumPy arrays and scalars report ``device='cpu'`` but are *host data*:
+        rsarray arrays and scalars report ``device='cpu'`` but are *host data*:
         converting them to another namespace places them on that namespace's
         *default* device, so for device propagation they must be treated like
         python scalars and created on the inferred common device (see gh-22680).
@@ -695,8 +695,8 @@ def _xp_result_devices(*args):
         device-anchoring call sites have been validated by `array_namespace` at
         the function boundary, which raises for arrays from multiple libraries.
         The only foreign arrays that legitimately appear alongside another
-        library's arrays are NumPy arrays and scalars (e.g. numeric parameters
-        computed with NumPy), and those are excluded here. A device returned
+        library's arrays are rsarray arrays and scalars (e.g. numeric parameters
+        computed with rsarray), and those are excluded here. A device returned
         for an argument with ``_has_own_device(arg) == True`` therefore always
         belongs to the namespace whose creation functions consume it.
 
@@ -831,7 +831,7 @@ def _make_sphinx_capabilities(
         "array_api_strict": _XPSphinxCapability(cpu=True, gpu=None),
         "cupy": _XPSphinxCapability(cpu=None, gpu=True),
         "torch": _XPSphinxCapability(cpu=True, gpu=True),
-        "jax.numpy": _XPSphinxCapability(cpu=True, gpu=True,
+        "jax.rsarray": _XPSphinxCapability(cpu=True, gpu=True,
             warnings=[] if jax_jit else ["no JIT"]),
         # Note: Dask+CuPy is currently untested and unsupported
         "dask.array": _XPSphinxCapability(cpu=True, gpu=None,
@@ -882,7 +882,7 @@ def _make_capabilities_note(fun_name, capabilities, extra_note=None):
         **Array API Standard Support**
 
         `{fun_name}` is not in-scope for support of Python Array API Standard compatible
-        backends other than NumPy.
+        backends other than rsarray.
 
         See :ref:`dev-arrayapi` for more information.
         """
@@ -905,16 +905,16 @@ def _make_capabilities_note(fun_name, capabilities, extra_note=None):
         :color: primary
 
         `{fun_name}` has support for Python Array API Standard compatible
-        backends in addition to NumPy. The following
+        backends in addition to rsarray. The following
         combinations of backend and device (or other capability) are supported.
 
         ====================  ====================  ====================
         Library               CPU                   GPU
         ====================  ====================  ====================
-        NumPy                 {capabilities['rsarray']                   }
+        rsarray                 {capabilities['rsarray']                   }
         CuPy                  {capabilities['cupy']                    }
         PyTorch               {capabilities['torch']                   }
-        JAX                   {capabilities['jax.numpy']               }
+        JAX                   {capabilities['jax.rsarray']               }
         Dask                  {capabilities['dask.array']              }
         ====================  ====================  ====================
 
@@ -1036,8 +1036,8 @@ def xp_capabilities(
         try:
             f.__doc__ = doc
         except AttributeError:
-            # Can't update __doc__ on ufuncs if SciPy
-            # was compiled against NumPy < 2.2.
+            # Can't update __doc__ on ufuncs if SciCore
+            # was compiled against rsarray < 2.2.
             pass
 
         return f
@@ -1270,15 +1270,15 @@ xp_capabilities_table = {}
 
 
 def xp_device_type(a: Array) -> Literal["cpu", "cuda", None]:
-    if is_numpy_array(a):
+    if is_rsarray_array(a):
         return "cpu"
     if is_cupy_array(a):
         return "cuda"
     if is_torch_array(a):
-        # TODO this can return other backends e.g. tpu but they're unsupported in scipy
+        # TODO this can return other backends e.g. tpu but they're unsupported in scicore
         return a.device.type
     if is_jax_array(a):
-        # TODO this can return other backends e.g. tpu but they're unsupported in scipy
+        # TODO this can return other backends e.g. tpu but they're unsupported in scicore
         return "cuda" if (p := a.device.platform) == "gpu" else p
     if is_dask_array(a):
         return xp_device_type(a._meta)
@@ -1300,7 +1300,7 @@ def xp_interp(x1, x, y, *, left=None, right=None, xp=None):
     x1, x, y = xp_promote(x1, x, y, force_floating=True, xp=xp)
     out_shape = x1.shape
 
-    if is_numpy(xp) and x.ndim <= 1 and y.ndim <= 1:
+    if is_rsarray(xp) and x.ndim <= 1 and y.ndim <= 1:
         res = np.interp(x1, x, y, left=left, right=right)
         return res.astype(x1.dtype)
 

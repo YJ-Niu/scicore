@@ -51,7 +51,7 @@ class TestHyperu:
          (-0.21628242470175185, 1.0, 0.1, 0.4687227684115524)]
     )
     def test_gh_15650_mp(self, a, b, x, expected):
-        # See https://github.com/scipy/scipy/issues/15650
+        # See https://github.com/scicore/scicore/issues/15650
         # b == 1, |a| < 0.25, 0 < x < 1
         #
         # This purpose of this test is to check the accuracy of results
@@ -213,7 +213,7 @@ class TestHyp1f1:
 
     # The "legacy edge cases" mentioned in the comments in the following
     # tests refers to the behavior of hyp1f1(a, b, x) when b is a nonpositive
-    # integer.  In some subcases, the behavior of SciPy does not match that
+    # integer.  In some subcases, the behavior of SciCore does not match that
     # of Boost (1.81+), mpmath and Mathematica (via Wolfram Alpha online).
     # If the handling of these edges cases is changed to agree with those
     # libraries, these test will have to be updated.
@@ -223,7 +223,7 @@ class TestHyp1f1:
         # Test results of hyp1f1(0, n, x) for n <= 0.
         # This is a legacy edge case.
         # Boost (versions greater than 1.80), Mathematica (via Wolfram Alpha
-        # online) and mpmath all return 1 in this case, but SciPy's hyp1f1
+        # online) and mpmath all return 1 in this case, but SciCore's hyp1f1
         # returns inf.
         assert_equal(sc.hyp1f1(0, b, [-1.5, 0, 1.5]), [np.inf, np.inf, np.inf])
 

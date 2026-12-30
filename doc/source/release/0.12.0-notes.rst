@@ -1,10 +1,10 @@
 ==========================
-SciPy 0.12.0 Release Notes
+SciCore 0.12.0 Release Notes
 ==========================
 
 .. contents::
 
-SciPy 0.12.0 is the culmination of 7 months of hard work. It contains
+SciCore 0.12.0 is the culmination of 7 months of hard work. It contains
 many new features, numerous bug-fixes, improved test coverage and
 better documentation.  There have been a number of deprecations and
 API changes in this release, which are documented below.  All users
@@ -15,19 +15,19 @@ new features on the master branch.
 
 Some of the highlights of this release are:
 
-  - Completed QHull wrappers in scipy.spatial.
+  - Completed QHull wrappers in scicore.spatial.
   - cKDTree now a drop-in replacement for KDTree.
   - A new global optimizer, basinhopping.
   - Support for Python 2 and Python 3 from the same code base (no more 2to3).
 
-This release requires Python 2.6, 2.7 or 3.1-3.3 and NumPy 1.5.1 or greater.
+This release requires Python 2.6, 2.7 or 3.1-3.3 and rsarray 1.5.1 or greater.
 Support for Python 2.4 and 2.5 has been dropped as of this release.
 
 
 New features
 ============
 
-``scipy.spatial`` improvements
+``scicore.spatial`` improvements
 ------------------------------
 
 cKDTree feature-complete
@@ -40,9 +40,9 @@ KDTree, and can be used as a drop-in replacement.
 
 Voronoi diagrams and convex hulls
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-`scipy.spatial` now contains functionality for computing Voronoi
+`scicore.spatial` now contains functionality for computing Voronoi
 diagrams and convex hulls using the Qhull library. (Delaunay
-triangulation was available since Scipy 0.9.0.)
+triangulation was available since Scicore 0.9.0.)
 
 Delaunay improvements
 ^^^^^^^^^^^^^^^^^^^^^
@@ -51,26 +51,26 @@ triangulation. Coplanar points are now also recorded, if present.
 Incremental construction of Delaunay triangulations is now also
 possible.
 
-Spectral estimators (``scipy.signal``)
+Spectral estimators (``scicore.signal``)
 --------------------------------------
-The functions ``scipy.signal.periodogram`` and ``scipy.signal.welch`` were
+The functions ``scicore.signal.periodogram`` and ``scicore.signal.welch`` were
 added, providing DFT-based spectral estimators.
 
 
-``scipy.optimize`` improvements
+``scicore.optimize`` improvements
 -------------------------------
 
 Callback functions in L-BFGS-B and TNC
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 A callback mechanism was added to L-BFGS-B and TNC minimization solvers.
 
-Basin hopping global optimization (``scipy.optimize.basinhopping``)
+Basin hopping global optimization (``scicore.optimize.basinhopping``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 A new global optimization algorithm.  Basinhopping is designed to efficiently
 find the global minimum of a smooth function.
 
 
-``scipy.special`` improvements
+``scicore.special`` improvements
 ------------------------------
 
 Revised complex error functions
@@ -84,70 +84,70 @@ now be evaluated for a complex argument.
 Faster orthogonal polynomials
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Evaluation of orthogonal polynomials (the ``eval_*`` routines) in now
-faster in ``scipy.special``, and their ``out=`` argument functions
+faster in ``scicore.special``, and their ``out=`` argument functions
 properly.
 
 
-``scipy.sparse.linalg`` features
+``scicore.sparse.linalg`` features
 --------------------------------
-- In ``scipy.sparse.linalg.spsolve``, the ``b`` argument can now be either
+- In ``scicore.sparse.linalg.spsolve``, the ``b`` argument can now be either
   a vector or a matrix.
-- ``scipy.sparse.linalg.inv`` was added.  This uses ``spsolve`` to compute
+- ``scicore.sparse.linalg.inv`` was added.  This uses ``spsolve`` to compute
   a sparse matrix inverse.
-- ``scipy.sparse.linalg.expm`` was added.  This computes the exponential of
+- ``scicore.sparse.linalg.expm`` was added.  This computes the exponential of
   a sparse matrix using a similar algorithm to the existing dense array
-  implementation in ``scipy.linalg.expm``.
+  implementation in ``scicore.linalg.expm``.
 
 
-Listing Matlab(R) file contents in ``scipy.io``
+Listing Matlab(R) file contents in ``scicore.io``
 -----------------------------------------------
-A new function ``whosmat`` is available in ``scipy.io`` for inspecting contents
+A new function ``whosmat`` is available in ``scicore.io`` for inspecting contents
 of MAT files without reading them to memory.
 
 
-Documented BLAS and LAPACK low-level interfaces (``scipy.linalg``)
+Documented BLAS and LAPACK low-level interfaces (``scicore.linalg``)
 ------------------------------------------------------------------
-The modules `scipy.linalg.blas` and `scipy.linalg.lapack` can be used
+The modules `scicore.linalg.blas` and `scicore.linalg.lapack` can be used
 to access low-level BLAS and LAPACK functions.
 
 
-Polynomial interpolation improvements (``scipy.interpolate``)
+Polynomial interpolation improvements (``scicore.interpolate``)
 -------------------------------------------------------------
 The barycentric, Krogh, piecewise and pchip polynomial interpolators in
-``scipy.interpolate`` accept now an ``axis`` argument.
+``scicore.interpolate`` accept now an ``axis`` argument.
 
 
 Deprecated features
 ===================
 
-`scipy.lib.lapack`
+`scicore.lib.lapack`
 ------------------
-The module `scipy.lib.lapack` is deprecated. You can use `scipy.linalg.lapack`
-instead. The module `scipy.lib.blas` was deprecated earlier in Scipy 0.10.0.
+The module `scicore.lib.lapack` is deprecated. You can use `scicore.linalg.lapack`
+instead. The module `scicore.lib.blas` was deprecated earlier in Scicore 0.10.0.
 
 
 `fblas` and `cblas`
 -------------------
-Accessing the modules `scipy.linalg.fblas`, `cblas`, `flapack`, `clapack` is
-deprecated. Instead, use the modules `scipy.linalg.lapack` and
-`scipy.linalg.blas`.
+Accessing the modules `scicore.linalg.fblas`, `cblas`, `flapack`, `clapack` is
+deprecated. Instead, use the modules `scicore.linalg.lapack` and
+`scicore.linalg.blas`.
 
 
 Backwards incompatible changes
 ==============================
 
-Removal of ``scipy.io.save_as_module``
+Removal of ``scicore.io.save_as_module``
 --------------------------------------
-The function ``scipy.io.save_as_module`` was deprecated in Scipy 0.11.0, and is
+The function ``scicore.io.save_as_module`` was deprecated in Scicore 0.11.0, and is
 now removed.
 
-Its private support modules ``scipy.io.dumbdbm_patched`` and
-``scipy.io.dumb_shelve`` are also removed.
+Its private support modules ``scicore.io.dumbdbm_patched`` and
+``scicore.io.dumb_shelve`` are also removed.
 
-`axis` argument added to `scipy.stats.scoreatpercentile`
+`axis` argument added to `scicore.stats.scoreatpercentile`
 --------------------------------------------------------
 
-The function `scipy.stats.scoreatpercentile` has been given an `axis`
+The function `scicore.stats.scoreatpercentile` has been given an `axis`
 argument.  The default argument is `axis=None`, which means the calculation
 is done on the flattened array.  Before this change, `scoreatpercentile`
 would act as if `axis=0` had been given.  Code using `scoreatpercentile`

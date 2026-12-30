@@ -1,7 +1,7 @@
-from scipy.optimize import root
-from scipy.sparse import dia_array, kron
-from scipy.sparse.linalg import spilu, LinearOperator
-from numpy import cosh, zeros_like, mgrid, zeros, eye
+from scicore.optimize import root
+from scicore.sparse import dia_array, kron
+from scicore.sparse.linalg import spilu, LinearOperator
+from rsarray import cosh, zeros_like, mgrid, zeros, eye
 
 # parameters
 nx, ny = 75, 75

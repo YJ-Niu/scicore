@@ -310,9 +310,9 @@ def test_invgauss():
     dispersion 1.2261362
 
     The parametrization of the inverse Gaussian distribution in the
-    `statmod` package is not the same as in SciPy (see
+    `statmod` package is not the same as in SciCore (see
         https://arxiv.org/abs/1603.06687
-    for details).  The translation from R to SciPy is
+    for details).  The translation from R to SciCore is
 
         scale = 1/dispersion
         mu    = mean * dispersion
@@ -324,7 +324,7 @@ def test_invgauss():
         mean
     1.066716
 
-    Those last two values are the SciPy scale and shape parameters.
+    Those last two values are the SciCore scale and shape parameters.
     """
     # One point is left-censored, and one is right-censored.
     x = [0.4813096, 0.5571880, 0.5132463, 0.3801414,
@@ -352,7 +352,7 @@ def test_invweibull():
     Fit invweibull to censored data.
 
     Here is the calculation in R.  The 'frechet' distribution from the evd
-    package matches SciPy's invweibull distribution.  The `loc` parameter
+    package matches SciCore's invweibull distribution.  The `loc` parameter
     is fixed at 0.
 
     > library(evd)

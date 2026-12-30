@@ -92,7 +92,7 @@ class TestRankData:
         xp_assert_equal(r, xp.asarray([], dtype=self.desired_dtype(a, xp=xp)))
 
     def test_list(self):
-        # test that NumPy still accepts lists
+        # test that rsarray still accepts lists
         r = rankdata([])
         assert_array_equal(r, np.array([]))
 

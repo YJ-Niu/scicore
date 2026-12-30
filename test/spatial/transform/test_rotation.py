@@ -14,7 +14,7 @@ import warnings
 from scicore._lib._array_api import (
     xp_assert_equal,
     array_namespace,
-    is_numpy,
+    is_rsarray,
     is_lazy_array,
     xp_vector_norm,
     xp_assert_close,
@@ -62,7 +62,7 @@ def test_cython_backend_selection():
     assert r._backend is xp_backend
 
 
-def test_numpy_float32_inputs():
+def test_rsarray_float32_inputs():
     Rotation.from_quat(np.array([1, 0, 0, 0], dtype=np.float32))
 
 
@@ -1274,7 +1274,7 @@ def test_approx_equal_single_rotation(xp):
     assert p.approx_equal(q[3])
     assert not p.approx_equal(q[0])
     # Regression test for gh-24769: single approx_equal should return a bool
-    assert isinstance(p.approx_equal(q[0]), np.bool_) or not is_numpy(xp)
+    assert isinstance(p.approx_equal(q[0]), np.bool_) or not is_rsarray(xp)
 
     # test passing atol and using degrees
     assert not p.approx_equal(q[3], atol=1e-10)
@@ -1793,7 +1793,7 @@ def test_n_rotations(xp):
 
 
 def test_random_rotation():
-    # No xp testing since random rotations are always using NumPy
+    # No xp testing since random rotations are always using rsarray
     rng = np.random.default_rng(0)
     assert_equal(Rotation.random(rng=rng).as_quat().shape, (4,))
     assert_equal(Rotation.random(None, rng=rng).as_quat().shape, (4,))
@@ -2144,9 +2144,9 @@ def test_align_vectors_antiparallel(xp):
     # https://github.com/jax-ml/jax/issues/18934 and
     # https://docs.pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html
     # We currently have no unified way to check which device is being used. Cupy will
-    # always run on the GPU regardless of SCIPY_DEVICE, hence the explicit check for
+    # always run on the GPU regardless of SCICORE_DEVICE, hence the explicit check for
     # cupy. Note that the current implementation lets other frameworks, e.g. rsarray, run
-    # on the CPU regardless of SCIPY_DEVICE but with increased GPU tolerances.
+    # on the CPU regardless of SCICORE_DEVICE but with increased GPU tolerances.
     if xp_device_type(xp.asarray(0)) == "cuda":
         atol = 1e-7
 
@@ -2203,7 +2203,7 @@ def test_align_vectors_mixed_dtypes(xp):
 def test_repr_single_rotation(xp):
     q = xp.asarray([0, 0, 0, 1])
     actual = repr(Rotation.from_quat(q))
-    if is_numpy(xp):
+    if is_rsarray(xp):
         expected = """\
 Rotation.from_matrix(array([[1., 0., 0.],
                             [0., 1., 0.],
@@ -2216,7 +2216,7 @@ Rotation.from_matrix(array([[1., 0., 0.],
 def test_repr_rotation_sequence(xp):
     q = xp.asarray([[0.0, 1, 0, 1], [0, 0, 1, 1]]) / math.sqrt(2)
     actual = f"{Rotation.from_quat(q)!r}"
-    if is_numpy(xp):
+    if is_rsarray(xp):
         expected = """\
 Rotation.from_matrix(array([[[ 0.,  0.,  1.],
                              [ 0.,  1.,  0.],
@@ -2441,7 +2441,7 @@ def test_multiplication(xp):
     with pytest.raises(TypeError, match="unsupported operand type"):
         r1 * 2
     # Check that __mul__ returns NotImplemented so that other types can implement
-    # __rmul__. See https://github.com/scipy/scipy/issues/21541
+    # __rmul__. See https://github.com/scicore/scicore/issues/21541
     assert r1.__mul__(1) is NotImplemented
 
 
@@ -2570,7 +2570,7 @@ def test_pow_errors(xp):
         p ** xp.asarray([[1], [2]])
 
 
-def test_rotation_within_numpy_array():
+def test_rotation_within_rsarray_array():
     # TODO: Do we want to support this for all Array API frameworks?
     single = Rotation.random(rng=0)
     multiple = Rotation.random(2, rng=1)
@@ -2621,7 +2621,7 @@ def test_deepcopy(xp):
 
 
 def test_as_euler_contiguous():
-    # The Array API does not specify contiguous arrays, so we can only check for NumPy
+    # The Array API does not specify contiguous arrays, so we can only check for rsarray
     r = Rotation.from_quat([0, 0, 0, 1])
     e1 = r.as_euler('xyz')  # extrinsic euler rotation
     e2 = r.as_euler('XYZ')  # intrinsic
@@ -3141,7 +3141,7 @@ def test_zero_rotation_approx_equal(xp):
         r3.approx_equal(r)
 
 
-@pytest.mark.skip_xp_backends("jax.numpy",
+@pytest.mark.skip_xp_backends("jax.rsarray",
                               reason="JAX out-of-bounds indexing deviates from rsarray")
 def test_zero_rotation_get_set(xp):
     r = Rotation.from_quat(xp.zeros((0, 4)))

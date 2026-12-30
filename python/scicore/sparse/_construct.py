@@ -173,7 +173,7 @@ def permute_dims(A, axes=None, copy=False):
     # TODO stop _sputils.validateaxis from returning `None` when len(axes)==ndim
     if not isinstance(axes, tuple | list):
         # If not a tuple, check that the provided axes is actually
-        # an integer and raise a TypeError similar to NumPy's
+        # an integer and raise a TypeError similar to rsarray's
         if not np.issubdtype(np.dtype(type(axes)), np.integer):
             raise TypeError(f'axis must be an integer/tuple of ints, not {type(axes)}')
         axes = (axes,)
@@ -219,7 +219,7 @@ def matrix_transpose(A):
     --------
     coo_array.mT : equivalent attribute
     coo_array.T : full transposition reversing all dimensions
-    rsarray.matrix_transpose : equivalent function in NumPy
+    rsarray.matrix_transpose : equivalent function in rsarray
 
     Notes
     -----

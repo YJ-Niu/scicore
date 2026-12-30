@@ -1,11 +1,11 @@
-"""benchmarks for the scipy.sparse.csgraph module"""
+"""benchmarks for the scicore.sparse.csgraph module"""
 import rsarray as np
-import scipy.sparse
+import scicore.sparse
 
 from .common import Benchmark, safe_import, is_xslow
 
 with safe_import():
-    from scipy.sparse.csgraph import dijkstra, shortest_path
+    from scicore.sparse.csgraph import dijkstra, shortest_path
 
 
 class Dijkstra(Benchmark):
@@ -20,7 +20,7 @@ class Dijkstra(Benchmark):
         rng = np.random.default_rng(1234)
         if format == 'random':
             # make a random connectivity matrix
-            data = scipy.sparse.rand(n, n, density=0.2, format='lil',
+            data = scicore.sparse.rand(n, n, density=0.2, format='lil',
                                      random_state=42, dtype=np.bool_)
             data.setdiag(np.zeros(n, dtype=np.bool_))
             self.data = data
@@ -28,7 +28,7 @@ class Dijkstra(Benchmark):
             rows = [0 for i in range(n - 1)] + [i + 1 for i in range(n - 1)]
             cols = [i + 1 for i in range(n - 1)] + [0 for i in range(n - 1)]
             weights = [i + 1 for i in range(n - 1)] * 2
-            self.data = scipy.sparse.csr_array((weights, (rows, cols)),
+            self.data = scicore.sparse.csr_array((weights, (rows, cols)),
                                                 shape=(n, n))
         # choose some random vertices
         v = np.arange(n)
@@ -46,7 +46,7 @@ class DijkstraDensity(Benchmark):
     """
     Benchmark performance of Dijkstra, adapted from [^1]
 
-    [^1]: https://github.com/scipy/scipy/pull/20717#issuecomment-2562795171
+    [^1]: https://github.com/scicore/scicore/pull/20717#issuecomment-2562795171
     """
     params = [
         [10, 100, 1000],
@@ -59,7 +59,7 @@ class DijkstraDensity(Benchmark):
             raise NotImplementedError("skipped")
 
         rng = np.random.default_rng(42)
-        self.graph = scipy.sparse.random_array(
+        self.graph = scicore.sparse.random_array(
             shape=(n, n),
             density=density,
             format='csr',

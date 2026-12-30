@@ -40,12 +40,12 @@ def _make_tuple_bunch(typename, field_names, extra_field_names=None,
     The additional attributes are listed in `extra_field_names`.  The
     values assigned to these attributes are not part of the tuple.
 
-    The reason this function exists is to allow functions in SciPy
+    The reason this function exists is to allow functions in SciCore
     that currently return a tuple or a namedtuple to returned objects
     that have additional attributes, while maintaining backwards
     compatibility.
 
-    This should only be used to enhance *existing* functions in SciPy.
+    This should only be used to enhance *existing* functions in SciCore.
     New functions are free to create objects as return values without
     having to maintain backwards compatibility with an old tuple or
     namedtuple return value.
