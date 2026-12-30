@@ -13,7 +13,7 @@
 //!   x[i, n] = x_cur
 
 use pyo3::buffer::PyBuffer;
-use pyo3::exceptions::{PyTypeError, PyValueError};
+use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyList;
 
@@ -21,42 +21,34 @@ use pyo3::types::PyList;
 // helpers
 // ---------------------------------------------------------------------------
 
-/// Extract a C-contiguous 2-D f64 buffer.
-fn extract_f64_2d<'py>(obj: &Bound<'py, PyAny>) -> PyResult<(PyBuffer<f64>, usize, usize)> {
-    if obj.is_none() {
-        return Err(PyTypeError::new_err("'x' must not be None"));
+/// Extract a flat C-order `Vec<f64>` from an rsarray array (or nested list).
+/// rsarray 数组在 <3.12 上没有缓冲协议（CPython 纯 Python 类自 3.12 起
+/// 才支持 __buffer__），因此统一走 tolist → 嵌套列表平铺，全版本可用。
+fn extract_f64_flat(obj: &Bound<'_, PyAny>) -> PyResult<Vec<f64>> {
+    if let Ok(buf) = PyBuffer::<f64>::get(obj) {
+        let n = buf.item_count();
+        return Ok(unsafe { std::slice::from_raw_parts(buf.buf_ptr() as *const f64, n) }.to_vec());
     }
-    match PyBuffer::<f64>::get(obj) {
-        Ok(buf) => {
-            if buf.dimensions() != 2 || !buf.is_c_contiguous() {
-                return Err(PyValueError::new_err("expected a C-contiguous 2-D buffer"));
-            }
-            let shape = buf.shape().to_vec();
-            Ok((buf, shape[0], shape[1]))
-        }
-        Err(_) => Err(PyTypeError::new_err(
-            "expected 'const float64_t' 2-D buffer",
-        )),
+    if obj.hasattr("tolist")? {
+        let lst = obj.call_method0("tolist")?;
+        let mut out = Vec::new();
+        flatten_f64_into(&lst, &mut out)?;
+        return Ok(out);
     }
+    let mut out = Vec::new();
+    flatten_f64_into(obj, &mut out)?;
+    Ok(out)
 }
 
-/// Extract a 3-D f64 buffer.
-fn extract_f64_3d<'py>(obj: &Bound<'py, PyAny>) -> PyResult<(PyBuffer<f64>, usize, usize, usize)> {
-    if obj.is_none() {
-        return Err(PyTypeError::new_err("'x' must not be None"));
-    }
-    match PyBuffer::<f64>::get(obj) {
-        Ok(buf) => {
-            if buf.dimensions() != 3 || !buf.is_c_contiguous() {
-                return Err(PyValueError::new_err("expected a C-contiguous 3-D buffer"));
-            }
-            let shape = buf.shape().to_vec();
-            Ok((buf, shape[0], shape[1], shape[2]))
+fn flatten_f64_into(v: &Bound<'_, PyAny>, out: &mut Vec<f64>) -> PyResult<()> {
+    if let Ok(list) = v.cast::<PyList>() {
+        for item in list.iter() {
+            flatten_f64_into(&item, out)?;
         }
-        Err(_) => Err(PyTypeError::new_err(
-            "expected 'const float64_t' 3-D buffer",
-        )),
+    } else {
+        out.push(v.extract::<f64>()?);
     }
+    Ok(())
 }
 
 // ---------------------------------------------------------------------------
@@ -65,38 +57,36 @@ fn extract_f64_3d<'py>(obj: &Bound<'py, PyAny>) -> PyResult<(PyBuffer<f64>, usiz
 
 /// Second-order sections filter for float64.
 ///
-/// `sos` has shape (n_sections, 6), `x` has shape (n_signals, n_samples),
-/// `zi` has shape (n_signals, n_sections, 2).  `x` and `zi` are modified
-/// in place.
+/// Inputs are flat C-order lists plus explicit dimensions (与 _sosfilt_complex
+/// 相同的设计，避免依赖缓冲协议——rsarray 在 <3.12 上无法导出缓冲区):
+/// `sos_flat` has `n_sections * 6` elements, `x_flat` has
+/// `n_signals * n_samples`, `zi_flat` has `n_signals * n_sections * 2`.
 #[pyfunction]
 fn _sosfilt_float<'py>(
-    sos: &Bound<'py, PyAny>,
-    x: &Bound<'py, PyAny>,
-    zi: &Bound<'py, PyAny>,
+    sos_flat: &Bound<'py, PyAny>,
+    x_flat: &Bound<'py, PyAny>,
+    zi_flat: &Bound<'py, PyAny>,
+    n_sections: usize,
+    n_signals: usize,
+    n_samples: usize,
 ) -> PyResult<(Vec<f64>, Vec<f64>)> {
-    let (sos_buf, n_sections, sos_cols) = extract_f64_2d(sos)?;
-    if sos_cols != 6 {
+    let sos_data = extract_f64_flat(sos_flat)?;
+    let mut x_data = extract_f64_flat(x_flat)?;
+    let mut zi_data = extract_f64_flat(zi_flat)?;
+
+    if n_sections == 0 || sos_data.len() != n_sections * 6 {
         return Err(PyValueError::new_err("sos must have shape (n_sections, 6)"));
     }
-
-    let (x_buf, n_signals, n_samples) = extract_f64_2d(x)?;
-
-    let (zi_buf, zi_n_signals, zi_n_sections, zi_dim2) = extract_f64_3d(zi)?;
-    if zi_n_signals != n_signals || zi_n_sections != n_sections || zi_dim2 != 2 {
+    if x_data.len() != n_signals * n_samples {
+        return Err(PyValueError::new_err(
+            "x shape does not match n_signals and n_samples",
+        ));
+    }
+    if zi_data.len() != n_signals * n_sections * 2 {
         return Err(PyValueError::new_err(
             "zi must have shape (n_signals, n_sections, 2)",
         ));
     }
-
-    let sos_data = unsafe {
-        std::slice::from_raw_parts(sos_buf.buf_ptr() as *const f64, sos_buf.item_count())
-    };
-    let mut x_data = unsafe {
-        std::slice::from_raw_parts(x_buf.buf_ptr() as *const f64, x_buf.item_count()).to_vec()
-    };
-    let mut zi_data = unsafe {
-        std::slice::from_raw_parts(zi_buf.buf_ptr() as *const f64, zi_buf.item_count()).to_vec()
-    };
 
     for i in 0..n_signals {
         for n in 0..n_samples {
