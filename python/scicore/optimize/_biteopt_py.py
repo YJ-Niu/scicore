@@ -1,5 +1,5 @@
 from collections.abc import Callable, Iterable
-from typing import Concatenate
+from typing import Concatenate, ParamSpec
 
 import rsarray as np
 from scicore.optimize._optimize import OptimizeResult
@@ -9,9 +9,12 @@ from scicore._lib._util import _validate_int
 
 __all__ = ['biteopt']
 
+# 3.10 兼容：Concatenate 的最后一个参数必须是 ParamSpec（`...` 仅 3.11+ 宽松接受）
+_P = ParamSpec('_P')
+
 
 def biteopt(
-    func: Callable[Concatenate[np.ndarray, ...], float],
+    func: Callable[Concatenate[np.ndarray, _P], float],
     bounds: Iterable | Bounds,
     *,
     args: tuple = (),
@@ -220,7 +223,7 @@ def biteopt(
             ub,
             _iter,
             int(depth),
-            1, # only one attempt, the best result is returned
+            1,  # only one attempt, the best result is returned
             generator.bit_generator.capsule,
             f_min,
             callback,
