@@ -17,6 +17,5 @@ to ensure they are not using functionality outside of the standard, but prefer
 this implementation for the default when working with rsarray arrays.
 
 """
-__version__ = '1.15.0'
 
 from .common import *  # noqa: F403
