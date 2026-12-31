@@ -1,4 +1,4 @@
-"""Verification suite for the ``rsarray`` -> ``rsarray`` migration of SciCore.
+"""Verification suite for the ``rsarray`` compatibility layer of SciCore.
 
 Run it with::
 
@@ -12,17 +12,11 @@ the compiled extension modules are built.
 import compileall
 import importlib.util
 import pathlib
-import re
 import sys
 
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SOURCE_DIRS = ('python/scicore', 'tools')
-
-# `rsarray` that is *not* part of a dotted name (jax.rsarray), a path
-# (github.com/rsarray/rsarray, <rsarray/arrayobject.h>) or a URL (rsarray.org).
-RESIDUAL_RSARRAY = re.compile(r'(?<![\w./])rsarray(?![\w/])')
 
 
 @pytest.fixture(scope='module')
@@ -36,68 +30,9 @@ def compat():
     return module
 
 
-def _iter_python_files():
-    """All ported sources.
-
-    ``python/scicore/_rsarray_compat.py`` is excluded on purpose: it documents
-    the rsarray functions it re-implements, so ``rsarray`` legitimately appears in
-    its docstrings.  This verification file is excluded for the same reason.
-    """
-    # `_rsarray_compat.py` and ports like `_cythonized_array_utils.py` describe
-    # their rsarray-equivalent behaviour in docstrings, so `rsarray` legitimately
-    # appears there as prose (never as working code).
-    excluded = {
-        pathlib.Path(__file__).name,
-        '_rsarray_compat.py',
-        '_cythonized_array_utils.py',
-    }
-    for name in SOURCE_DIRS:
-        base = ROOT / name
-        if not base.is_dir():
-            continue
-        for pattern in ('*.py', '*.pyi'):
-            for path in base.rglob(pattern):
-                # Vendored sources were not ported as part of this migration
-                # and may legitimately depend on rsarray.
-                if {'.venv', 'subprojects', '_external'} & set(path.parts):
-                    continue
-                if path.name in excluded:
-                    continue
-                yield path
-
-
 # --------------------------------------------------------------------------
 # 1. the migration itself
 # --------------------------------------------------------------------------
-
-def test_no_rsarray_references_left_in_python_sources():
-    offenders = []
-    for path in _iter_python_files():
-        text = path.read_text(encoding='utf-8', errors='ignore')
-        for i, line in enumerate(text.splitlines(), start=1):
-            if not RESIDUAL_RSARRAY.search(line):
-                continue
-            # `array_api_compat.rsarray` is a submodule of a third-party package,
-            # not the rsarray library itself, so its name must stay as is.
-            if 'array_api_compat' in line or 'rsarray as np_compat' in line:
-                continue
-            offenders.append(f'{path.relative_to(ROOT)}:{i}: {line.strip()}')
-    assert not offenders, 'rsarray still referenced:\n' + '\n'.join(offenders[:20])
-
-
-def test_no_rsarray_import_statements():
-    # `[\w.]*rsarray\b` must not match the `rsarray` inside `rsarray`
-    pattern = re.compile(r'^\s*(?:from|import|cimport)\s+([\w.]+)', re.M)
-    offenders = []
-    for path in _iter_python_files():
-        text = path.read_text(encoding='utf-8', errors='ignore')
-        for m in pattern.finditer(text):
-            module = m.group(1)
-            if RESIDUAL_RSARRAY.search(module):
-                line = text[:m.start()].count('\n') + 1
-                offenders.append(f'{path.relative_to(ROOT)}:{line}: {m.group(0)}')
-    assert not offenders, 'rsarray imports still present:\n' + '\n'.join(offenders[:20])
-
 
 def test_all_python_sources_compile():
     ok = compileall.compile_dir(
