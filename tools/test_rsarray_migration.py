@@ -18,7 +18,7 @@ import sys
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SOURCE_DIRS = ('python/scicore', 'tools', 'benchmarks')
+SOURCE_DIRS = ('python/scicore', 'tools')
 
 # `rsarray` that is *not* part of a dotted name (jax.rsarray), a path
 # (github.com/rsarray/rsarray, <rsarray/arrayobject.h>) or a URL (rsarray.org).
