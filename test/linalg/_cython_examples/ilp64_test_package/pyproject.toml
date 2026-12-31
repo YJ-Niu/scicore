@@ -1,5 +1,5 @@
 [build-system]
-requires = ["meson-python>=0.16.0", "cython>=3.2.0", "rsarray>=2.0.0", "scicore"]
+requires = ["meson-python>=0.16.0", "cython>=3.2.0", "rsarray>=2.0.0", "scirs"]
 build-backend = "mesonpy"
 
 [project]
@@ -7,4 +7,4 @@ name = "ilp64_test_package"
 version = "0.1.0"
 license = "BSD-3-Clause"
 requires-python = ">=3.12"
-dependencies = ["scicore", "rsarray"]
+dependencies = ["scirs", "rsarray"]

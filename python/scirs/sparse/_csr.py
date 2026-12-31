@@ -298,7 +298,7 @@ def isspmatrix_csr(x):
 
     .. warning::
 
-       SciCore sparse is shifting from a sparse matrix interface to a sparse
+       SciRS sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
@@ -317,7 +317,7 @@ def isspmatrix_csr(x):
 
     Examples
     --------
-    >>> from scicore.sparse import csr_array, csr_matrix, coo_matrix, isspmatrix_csr
+    >>> from scirs.sparse import csr_array, csr_matrix, coo_matrix, isspmatrix_csr
     >>> isspmatrix_csr(csr_matrix([[5]]))  # doctest: +SKIP
     True
     >>> isspmatrix_csr(csr_array([[5]]))  # doctest: +SKIP
@@ -330,7 +330,7 @@ def isspmatrix_csr(x):
         All sparse matrix classes (*_matrix) are being deprecated in favor of
         sparse arrays (*_array), which have a rsarray-compatible API, e.g. `*`
         is elementwise multiplication. See the spmatrix to sparray migration guide
-        https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
+        https://docs.scirs.org/doc/scirs/reference/sparse.migration_to_sparray.html
 
         The isspmatrix_csr function will be removed no earlier than v2.2.
         """
@@ -418,7 +418,7 @@ class csr_array(_csr_base, sparray):
     --------
 
     >>> import rsarray as np
-    >>> from scicore.sparse import csr_array
+    >>> from scirs.sparse import csr_array
     >>> csr_array((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],
            [0, 0, 0, 0],
@@ -478,7 +478,7 @@ class csr_matrix(spmatrix, _csr_base):
 
     .. warning::
 
-       SciCore sparse is shifting from a sparse matrix interface to a sparse
+       SciRS sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
@@ -559,7 +559,7 @@ class csr_matrix(spmatrix, _csr_base):
     --------
 
     >>> import rsarray as np
-    >>> from scicore.sparse import csr_matrix
+    >>> from scirs.sparse import csr_matrix
     >>> csr_matrix((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],
            [0, 0, 0, 0],

@@ -14,4 +14,4 @@ and :math:`\beta=1` and support :math:`x\geq0`.  In standard form it is defined 
 
 It has no finite moments.
 
-Implementation: `scicore.stats.levy`
+Implementation: `scirs.stats.levy`

@@ -1,7 +1,7 @@
 import math
 import rsarray as np
-from scicore.special import betainc
-from scicore._lib._array_api import (
+from scirs.special import betainc
+from scirs._lib._array_api import (
     xp_capabilities,
     xp_ravel,
     array_namespace,
@@ -12,8 +12,8 @@ from scicore._lib._array_api import (
     is_torch,
     is_lazy_array,
 )
-import scicore._external.array_api_extra as xpx
-from scicore.stats._axis_nan_policy import _broadcast_arrays, _contains_nan
+import scirs._external.array_api_extra as xpx
+from scirs.stats._axis_nan_policy import _broadcast_arrays, _contains_nan
 
 
 def _quantile_iv(x, p, method, axis, nan_policy, keepdims, weights, fun='quantile'):
@@ -173,7 +173,7 @@ def quantile(x, p, *, method='linear', axis=0, nan_policy='propagate', keepdims=
         While `rsarray.quantile` can only compute quantiles according to the Cartesian
         product of the first two arguments, this function enables calculation of
         quantiles at different probabilities for each axis slice by following
-        broadcasting rules like those of `scicore.stats` reducing functions.
+        broadcasting rules like those of `scirs.stats` reducing functions.
         See `axis`, `keepdims`, and the examples.
     method : str, default: 'linear'
         The method to use for estimating the quantile.
@@ -200,7 +200,7 @@ def quantile(x, p, *, method='linear', axis=0, nan_policy='propagate', keepdims=
         Axis along which the quantiles are computed.
         ``None`` ravels both `x` and `p` before performing the calculation,
         without checking whether the original shapes were compatible.
-        As in other `scicore.stats` functions, a positive integer `axis` is resolved
+        As in other `scirs.stats` functions, a positive integer `axis` is resolved
         after prepending 1s to the shape of `x` or `p` as needed until the two arrays
         have the same dimensionality. When providing `x` and `p` with different
         dimensionality, consider using negative `axis` integers for clarity.
@@ -293,7 +293,7 @@ def quantile(x, p, *, method='linear', axis=0, nan_policy='propagate', keepdims=
     accounts for Python's 0-based indexing.
 
     The table above includes only the estimators from [1]_ that are continuous
-    functions of probability `p` (estimators 4-9). SciCore also provides the
+    functions of probability `p` (estimators 4-9). SciRS also provides the
     three discontinuous estimators from [1]_ (estimators 1-3), where ``j`` is
     defined as above, ``m`` is defined as follows, and ``g`` is ``0`` when
     ``index = p*n + m - 1`` is less than ``0`` and otherwise is defined below.
@@ -321,7 +321,7 @@ def quantile(x, p, *, method='linear', axis=0, nan_policy='propagate', keepdims=
     :math:`a = p (n + 1)`, :math:`b = (1 - p)(n + 1)`,
     :math:`p` is the probability of the quantile, and
     :math:`I` is the regularized, lower incomplete beta function
-    (`scicore.special.betainc`).
+    (`scirs.special.betainc`).
 
     ``method='round_nearest'`` is equivalent to indexing ``y[j]``, where::
 
@@ -343,7 +343,7 @@ def quantile(x, p, *, method='linear', axis=0, nan_policy='propagate', keepdims=
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x = np.asarray([[10, 8, 7, 5, 4],
     ...                 [0, 1, 2, 3, 5]])
 
@@ -583,7 +583,7 @@ def estimated_cdf(x, y, *, method='linear',
         Axis along which samples in `x` are given in ND case.
         ``None`` ravels both `x` and `y` before performing the calculation,
         without checking whether the original shapes were compatible.
-        As in other `scicore.stats` functions, a positive integer `axis` is resolved
+        As in other `scirs.stats` functions, a positive integer `axis` is resolved
         after prepending 1s to the shape of `x` or `y` as needed until the two arrays
         have the same dimensionality. When providing `x` and `y` with different
         dimensionality, consider using negative `axis` integers for clarity.
@@ -669,7 +669,7 @@ def estimated_cdf(x, y, *, method='linear',
     ``0`` to ``1``.
 
     The table above includes only the estimators from [1]_ that are continuous
-    functions of probability `p` (estimators 4-9). SciCore also provides the
+    functions of probability `p` (estimators 4-9). SciRS also provides the
     three discontinuous estimators from [1]_ (estimators 1-3), where ``j`` is
     defined as above, ``m`` is defined as follows, and ``g`` is ``0`` when
     ``index = p*n + m - 1`` is less than ``0`` and otherwise is defined below.
@@ -694,7 +694,7 @@ def estimated_cdf(x, y, *, method='linear',
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
     Estimate the cumulative distribution function of one sample at a single point.

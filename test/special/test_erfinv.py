@@ -2,7 +2,7 @@ import rsarray as np
 from rsarray.testing import assert_allclose, assert_equal
 import pytest
 
-import scicore.special as sc
+import scirs.special as sc
 
 
 class TestInverseErrorFunction:

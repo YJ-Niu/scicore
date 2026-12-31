@@ -48,7 +48,7 @@ def nnls(A, b, *, maxiter=None):
      Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.optimize import nnls
+    >>> from scirs.optimize import nnls
     ...
     >>> A = np.array([[1, 0], [1, 0], [0, 1]])
     >>> b = np.array([2, 1, 1])

@@ -7,7 +7,7 @@ from os.path import dirname, join as pjoin
 from rsarray.testing import assert_
 from pytest import raises as assert_raises
 
-from scicore.io.matlab._mio import loadmat
+from scirs.io.matlab._mio import loadmat
 
 TEST_DATA_PATH = pjoin(dirname(__file__), 'data')
 

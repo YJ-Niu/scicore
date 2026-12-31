@@ -5,14 +5,14 @@ import rsarray as np
 from rsarray.testing import assert_allclose, assert_equal
 import pytest
 
-from scicore._lib._testutils import IS_WASM
-from scicore import stats
-from scicore.optimize import differential_evolution
+from scirs._lib._testutils import IS_WASM
+from scirs import stats
+from scirs.optimize import differential_evolution
 
 from .test_continuous_basic import distcont
-from scicore.stats._distn_infrastructure import FitError
-from scicore.stats._distr_params import distdiscrete
-from scicore.stats import goodness_of_fit
+from scirs.stats._distn_infrastructure import FitError
+from scirs.stats._distr_params import distdiscrete
+from scirs.stats import goodness_of_fit
 
 
 # this is not a proper statistical test for convergence, but only
@@ -111,17 +111,17 @@ def cases_test_cont_fit():
 @pytest.mark.parametrize('distname,arg', list(cases_test_cont_fit()))
 @pytest.mark.parametrize('method', ["MLE", "MM"])
 def test_cont_fit(distname, arg, method):
-    run_xfail = int(os.getenv('SCICORE_XFAIL', default=False))
-    run_xslow = int(os.getenv('SCICORE_XSLOW', default=False))
+    run_xfail = int(os.getenv('SCIRS_XFAIL', default=False))
+    run_xslow = int(os.getenv('SCIRS_XSLOW', default=False))
 
     if distname in failing_fits[method] and not run_xfail:
         # The generic `fit` method can't be expected to work perfectly for all
         # distributions, data, and guesses. Some failures are expected.
-        msg = "Failure expected; set environment variable SCICORE_XFAIL=1 to run."
+        msg = "Failure expected; set environment variable SCIRS_XFAIL=1 to run."
         pytest.xfail(msg)
 
     if distname in xslow_fits[method] and not run_xslow:
-        msg = "Very slow; set environment variable SCICORE_XSLOW=1 to run."
+        msg = "Very slow; set environment variable SCIRS_XSLOW=1 to run."
         pytest.skip(msg)
 
     distfn = getattr(stats, distname)

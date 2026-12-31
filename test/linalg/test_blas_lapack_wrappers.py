@@ -1,7 +1,7 @@
 """Contract tests for the hand-written C++ BLAS/LAPACK binding layer.
 
 These do not test numerics -- ``test_blas.py``, ``test_fblas.py`` and ``test_lapack.py``
-do that. They test the *wrapper machinery* in ``scicore/linalg/src/``: the parts that
+do that. They test the *wrapper machinery* in ``scirs/linalg/src/``: the parts that
 ``f2py`` used to generate from the ``.pyf.src`` declarations and that are now written by
 hand, where a transcription slip produces a silently wrong answer rather than a build
 failure.
@@ -26,16 +26,16 @@ import pytest
 from rsarray.testing import assert_allclose, assert_equal
 from pytest import raises as assert_raises
 
-from scicore.linalg import get_lapack_funcs
-from scicore._lib._testutils import IS_WASM
+from scirs.linalg import get_lapack_funcs
+from scirs._lib._testutils import IS_WASM
 
 try:
-    from scicore.linalg import _fblas as fblas
+    from scirs.linalg import _fblas as fblas
 except ImportError:
     fblas = None
 
 try:
-    from scicore.linalg import _flapack as flapack
+    from scirs.linalg import _flapack as flapack
 except ImportError:
     flapack = None
 

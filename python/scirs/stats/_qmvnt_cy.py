@@ -1,6 +1,6 @@
 import rsarray as np
 
-from scicore._scicore_rs import stats as _rust_stats
+from scirs._scirs_rs import stats as _rust_stats
 
 
 def _as_bytes(array):
@@ -8,7 +8,7 @@ def _as_bytes(array):
 
 
 def _qmvn_inner(q, rndm, n_qmc_samples, n_batches, cho, lo, hi):
-    from scicore.special import ndtr, ndtri
+    from scirs.special import ndtr, ndtri
 
     return _rust_stats.qmvn_inner(
         _as_bytes(q),
@@ -24,7 +24,7 @@ def _qmvn_inner(q, rndm, n_qmc_samples, n_batches, cho, lo, hi):
 
 
 def _qmvt_inner(q, rndm, n_qmc_samples, n_batches, cho, lo, hi, nu):
-    from scicore.special import gammaincinv, ndtr, ndtri
+    from scirs.special import gammaincinv, ndtr, ndtri
 
     return _rust_stats.qmvt_inner(
         _as_bytes(q),

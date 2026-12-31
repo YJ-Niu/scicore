@@ -1,10 +1,10 @@
 # Copyright (C) 2009, Pauli Virtanen <pav@iki.fi>
-# Distributed under the same license as SciCore.
+# Distributed under the same license as SciRS.
 
 import rsarray as np
 from rsarray.linalg import LinAlgError
-from scicore._lib._array_api import xp_capabilities
-from scicore.linalg import get_blas_funcs
+from scirs._lib._array_api import xp_capabilities
+from scirs.linalg import get_blas_funcs
 from .iterative import _get_atol_rtol
 from .utils import make_system
 
@@ -30,7 +30,7 @@ def lgmres(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=1000, M=None, callback=
         The real or complex N-by-N matrix of the linear system.
         Alternatively, ``A`` can be a linear operator which can
         produce ``Ax`` using, e.g.,
-        ``scicore.sparse.linalg.LinearOperator``.
+        ``scirs.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
     x0 : ndarray
@@ -111,8 +111,8 @@ def lgmres(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=1000, M=None, callback=
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import lgmres
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import lgmres
     >>> A = csc_array([[3, 2, 0], [1, -1, 0], [0, 5, 1]], dtype=float)
     >>> b = np.array([2, 4, -1], dtype=float)
     >>> x, exitCode = lgmres(A, b, atol=1e-5)

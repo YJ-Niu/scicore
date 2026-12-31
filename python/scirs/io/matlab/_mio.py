@@ -11,7 +11,7 @@ from contextlib import contextmanager
 from ._miobase import _get_matfile_version, docfiller
 from ._mio4 import MatFile4Reader, MatFile4Writer
 from ._mio5 import MatFile5Reader, MatFile5Writer
-from scicore._lib.deprecation import _NoValue
+from scirs._lib.deprecation import _NoValue
 
 __all__ = ['loadmat', 'savemat', 'whosmat']
 
@@ -130,7 +130,7 @@ def loadmat(file_name, mdict=None, appendmat=True, *, spmatrix=_NoValue, **kwarg
         struct_as_record : bool, optional
             Whether to load MATLAB structs as rsarray record arrays, or as
             old-style rsarray arrays with dtype=object. Setting this flag to
-            False replicates the behavior of scicore version 0.7.x (returning
+            False replicates the behavior of scirs version 0.7.x (returning
             rsarray object arrays). The default setting is True, because it
             allows easier round-trip load and save of MATLAB files.
         verify_compressed_data_integrity : bool, optional
@@ -168,7 +168,7 @@ def loadmat(file_name, mdict=None, appendmat=True, *, spmatrix=_NoValue, **kwarg
     v4 (Level 1.0), v6 and v7 to 7.2 matfiles are supported.
 
     You will need an HDF5 Python library to read MATLAB 7.3 format mat
-    files. Because SciCore does not supply one, we do not implement the
+    files. Because SciRS does not supply one, we do not implement the
     HDF5 / 7.3 interface here.
 
     .. warning::
@@ -181,7 +181,7 @@ def loadmat(file_name, mdict=None, appendmat=True, *, spmatrix=_NoValue, **kwarg
     Examples
     --------
     >>> from os.path import dirname, join as pjoin
-    >>> import scicore.io as sio
+    >>> import scirs.io as sio
 
     Get the filename for an example .mat file from the tests/data directory.
 
@@ -200,7 +200,7 @@ def loadmat(file_name, mdict=None, appendmat=True, *, spmatrix=_NoValue, **kwarg
     array([[0.        , 0.78539816, 1.57079633, 2.35619449, 3.14159265,
             3.92699082, 4.71238898, 5.49778714, 6.28318531]])
 
-    By default SciCore reads MATLAB structs as structured rsarray arrays where the
+    By default SciRS reads MATLAB structs as structured rsarray arrays where the
     dtype fields are of type `object` and the names correspond to the MATLAB
     struct field names. This can be disabled by setting the optional argument
     `struct_as_record=False`.
@@ -257,10 +257,10 @@ def loadmat(file_name, mdict=None, appendmat=True, *, spmatrix=_NoValue, **kwarg
         Unless you use * instead of @, ** for matrix power, or you depend
         on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
         See the spmatrix to sparray migration guide for details.
-        https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
+        https://docs.scirs.org/doc/scirs/reference/sparse.migration_to_sparray.html
         """
 
-    from scicore.sparse import issparse, coo_matrix, csc_matrix, coo_array, csc_array
+    from scirs.sparse import issparse, coo_matrix, csc_matrix, coo_array, csc_array
     for name, var in list(matfile_dict.items()):
         if issparse(var):
             if spmatrix is _NoValue:
@@ -334,7 +334,7 @@ def savemat(file_name, mdict,
 
     Examples
     --------
-    >>> from scicore.io import savemat
+    >>> from scirs.io import savemat
     >>> import rsarray as np
     >>> a = np.arange(20)
     >>> mdic = {"a": a, "label": "experiment"}
@@ -387,7 +387,7 @@ def whosmat(file_name, appendmat=True, **kwargs):
     v4 (Level 1.0), v6 and v7 to 7.2 matfiles are supported.
 
     You will need an HDF5 python library to read matlab 7.3 format mat
-    files (e.g. h5py). Because SciCore does not supply one, we do not implement the
+    files (e.g. h5py). Because SciRS does not supply one, we do not implement the
     HDF5 / 7.3 interface here.
 
     .. versionadded:: 0.12.0
@@ -396,7 +396,7 @@ def whosmat(file_name, appendmat=True, **kwargs):
     --------
     >>> from io import BytesIO
     >>> import rsarray as np
-    >>> from scicore.io import savemat, whosmat
+    >>> from scirs.io import savemat, whosmat
 
     Create some arrays, and use `savemat` to write them to a ``BytesIO``
     instance.

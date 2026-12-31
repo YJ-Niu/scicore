@@ -1,7 +1,7 @@
 """Pure-Python replacement for the deleted Cython ``_dierckx`` extension.
 
 Implements the FITPACK/Dierckx banded-matrix helpers used by
-``scicore.interpolate._regrid``:
+``scirs.interpolate._regrid``:
 
 * ``data_matrix`` — B-spline collocation matrix in packed banded form
   (de Boor recurrence, per-row weight applied).

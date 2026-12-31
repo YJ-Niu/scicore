@@ -40,4 +40,4 @@ Note that the polygamma function is
 where :math:`\zeta\left(k,x\right)` is a generalization of the Riemann zeta function called the Hurwitz
 zeta function. Note that :math:`\zeta\left(n\right)\equiv\zeta\left(n,1\right)`.
 
-Implementation: `scicore.stats.genlogistic`
+Implementation: `scirs.stats.genlogistic`

@@ -38,4 +38,4 @@ References
 -  "Zipf's Law", Wikipedia, https://en.wikipedia.org/wiki/Zipf%27s_law
 -  Larry Leemis, "Zipf Distribution", Univariate Distribution Relationships. http://www.math.wm.edu/~leemis/chart/UDR/PDFs/Zipf.pdf
 
-Implementation: `scicore.stats.zipfian`
+Implementation: `scirs.stats.zipfian`

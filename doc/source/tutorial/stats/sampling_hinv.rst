@@ -3,7 +3,7 @@
 Hermite interpolation based INVersion of CDF (HINV)
 ===================================================
 
-.. currentmodule:: scicore.stats.sampling
+.. currentmodule:: scirs.stats.sampling
 
 * Required: CDF
 * Optional: PDF, dPDF
@@ -58,9 +58,9 @@ tolerance is achieved or when the number of mesh intervals after the next
 refinement could exceed the maximum allowed number of intervals (100000).
 
     >>> import rsarray as np
-    >>> from scicore.stats.sampling import NumericalInverseHermite
-    >>> from scicore.stats import norm, genexpon
-    >>> from scicore.special import ndtr
+    >>> from scirs.stats.sampling import NumericalInverseHermite
+    >>> from scirs.stats import norm, genexpon
+    >>> from scirs.special import ndtr
 
 To create a generator to sample from the standard normal distribution, do:
 

@@ -31,4 +31,4 @@ distribution is :math:`S.`
 
      \mu_{n}^{\prime}=\sqrt{2^{n}}\Gamma\left(\frac{n}{2}+1\right)
 
-Implementation: `scicore.stats.rayleigh`
+Implementation: `scirs.stats.rayleigh`

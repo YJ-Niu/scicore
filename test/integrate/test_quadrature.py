@@ -5,17 +5,17 @@ from hypothesis import given
 import hypothesis.strategies as st
 import hypothesis.extra.rsarray as hyp_num
 
-from scicore.integrate import (romb, newton_cotes,
+from scirs.integrate import (romb, newton_cotes,
                              cumulative_trapezoid, trapezoid,
                              quad, simpson, fixed_quad,
                              qmc_quad, cumulative_simpson)
-from scicore.integrate._quadrature import _cumulative_simpson_unequal_intervals
+from scirs.integrate._quadrature import _cumulative_simpson_unequal_intervals
 
-from scicore import stats, special, integrate
-from scicore.conftest import skip_xp_invalid_arg
-from scicore._lib._array_api import make_xp_test_case, is_rsarray
-from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
-from scicore._external import array_api_extra as xpx
+from scirs import stats, special, integrate
+from scirs.conftest import skip_xp_invalid_arg
+from scirs._lib._array_api import make_xp_test_case, is_rsarray
+from scirs._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
+from scirs._external import array_api_extra as xpx
 
 skip_xp_backends = pytest.mark.skip_xp_backends
 
@@ -437,7 +437,7 @@ class TestQMCQuad:
         with pytest.raises(TypeError, match=message):
             qmc_quad(lambda x: 1, a, b, n_estimates=8.5)
 
-        message = "`qrng` must be an instance of scicore.stats.qmc.QMCEngine."
+        message = "`qrng` must be an instance of scirs.stats.qmc.QMCEngine."
         with pytest.raises(TypeError, match=message):
             qmc_quad(lambda x: 1, a, b, qrng="a duck")
 

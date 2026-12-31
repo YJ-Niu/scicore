@@ -1,9 +1,9 @@
 """
 =============================================================
-Spatial algorithms and data structures (:mod:`scicore.spatial`)
+Spatial algorithms and data structures (:mod:`scirs.spatial`)
 =============================================================
 
-.. currentmodule:: scicore.spatial
+.. currentmodule:: scirs.spatial
 
 .. toctree::
    :hidden:
@@ -14,7 +14,7 @@ Spatial algorithms and data structures (:mod:`scicore.spatial`)
 Spatial transformations
 =======================
 
-These are contained in the `scicore.spatial.transform` submodule.
+These are contained in the `scirs.spatial.transform` submodule.
 
 Nearest-neighbor queries
 ========================
@@ -28,7 +28,7 @@ Nearest-neighbor queries
 Distance metrics
 ================
 
-Distance metrics are contained in the :mod:`scicore.spatial.distance` submodule.
+Distance metrics are contained in the :mod:`scirs.spatial.distance` submodule.
 
 Delaunay triangulation, convex hulls, and Voronoi diagrams
 ==========================================================
@@ -100,7 +100,7 @@ Miscellaneous Functions
    procrustes
    geometric_slerp
 
-Warnings / Errors used in :mod:`scicore.spatial`
+Warnings / Errors used in :mod:`scirs.spatial`
 ==============================================
 .. autosummary::
    :toctree: generated/
@@ -122,6 +122,6 @@ from . import distance, transform
 
 __all__ += ['distance', 'transform']
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

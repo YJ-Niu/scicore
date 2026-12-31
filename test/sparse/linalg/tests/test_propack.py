@@ -4,8 +4,8 @@ import pytest
 import rsarray as np
 from rsarray.testing import assert_allclose
 from pytest import raises as assert_raises
-from scicore.sparse.linalg._svdp import _svdp
-from scicore.sparse import csr_array, csc_array
+from scirs.sparse.linalg._svdp import _svdp
+from scirs.sparse import csr_array, csc_array
 
 
 # dtype_flavour to tolerance
@@ -90,7 +90,7 @@ def test_svdp(ctor, dtype, irl, which):
 def test_examples(dtype, irl):
     # Note: atol for complex64 bumped from 1e-4 to 1e-3 due to test failures
     # with BLIS, Netlib, and MKL+AVX512 - see
-    # https://github.com/conda-forge/scicore-feedstock/pull/198#issuecomment-999180432
+    # https://github.com/conda-forge/scirs-feedstock/pull/198#issuecomment-999180432
     atol = {
         np.float32: 1.3e-4,
         np.float64: 1e-9,

@@ -1,9 +1,9 @@
 """
 =========================================================
-Multidimensional image processing (:mod:`scicore.ndimage`)
+Multidimensional image processing (:mod:`scirs.ndimage`)
 =========================================================
 
-.. currentmodule:: scicore.ndimage
+.. currentmodule:: scirs.ndimage
 
 This package contains various functions for multidimensional image
 processing.
@@ -160,6 +160,6 @@ __all__ = _support_alternative_backends.__all__
 del _support_alternative_backends, _ndimage_api, _delegators  # noqa: F821  # pyrefly:ignore[unbound-name]
 
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

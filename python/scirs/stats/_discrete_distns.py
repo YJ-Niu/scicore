@@ -1,19 +1,19 @@
 #
 # Author:  Travis Oliphant  2002-2011 with contributions from
-#          SciCore Developers 2004-2011
+#          SciRS Developers 2004-2011
 #
 from functools import partial
 from collections.abc import Callable
 from typing import Any
 
-from scicore import special
-from scicore.special import entr, logsumexp, betaln, gammaln as gamln
-import scicore.special._ufuncs as scu
-from scicore.special import poisson_binom_cdf
-from scicore.special._spfun_stats import _poisson_binom_pmf
-from scicore._lib._util import rng_integers
-import scicore._external.array_api_extra as xpx
-from scicore.interpolate import interp1d
+from scirs import special
+from scirs.special import entr, logsumexp, betaln, gammaln as gamln
+import scirs.special._ufuncs as scu
+from scirs.special import poisson_binom_cdf
+from scirs.special._spfun_stats import _poisson_binom_pmf
+from scirs._lib._util import rng_integers
+import scirs._external.array_api_extra as xpx
+from scirs.interpolate import interp1d
 
 from rsarray import floor, ceil, log, exp, sqrt, log1p, expm1, tanh, cosh, sinh
 
@@ -485,7 +485,7 @@ class betanbinom_gen(rv_discrete):
             denominator = ((a - 4.) * (a - 3.) * b * n
                            * (a + b - 1.) * (a + n - 1.))
             # Wolfram Alpha uses Pearson kurtosis, so we subtract 3 to get
-            # scicore's Fisher kurtosis
+            # scirs's Fisher kurtosis
             return term * term_2 / denominator - 3.
         if 'k' in moments:
             g2 = xpx.apply_where(a > 4, (n, a, b), kurtosis, fill_value=np.inf)
@@ -620,7 +620,7 @@ class hypergeom_gen(rv_discrete):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import hypergeom
+    >>> from scirs.stats import hypergeom
     >>> import rsplotlib.pyplot as plt
 
     Suppose we have a collection of 20 animals, of which 7 are dogs.  Then if
@@ -792,7 +792,7 @@ class nhypergeom_gen(rv_discrete):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import nhypergeom
+    >>> from scirs.stats import nhypergeom
     >>> import rsplotlib.pyplot as plt
 
     Suppose we have a collection of 20 animals, of which 7 are dogs.
@@ -826,7 +826,7 @@ class nhypergeom_gen(rv_discrete):
 
     To verify the relationship between `hypergeom` and `nhypergeom`, use:
 
-    >>> from scicore.stats import hypergeom, nhypergeom
+    >>> from scirs.stats import hypergeom, nhypergeom
     >>> M, n, r = 45, 13, 8
     >>> k = 6
     >>> nhypergeom.pmf(k, M, n, r)
@@ -941,7 +941,7 @@ class logser_gen(rv_discrete):
         # Ideally, this is the unregularized beta function with `b=0`. We don't have
         # an unregularized beta function (yet, although we could get it from Boost),
         # and neither technically support `b=0` - despite the function being accurate
-        # for `b` super close to zero. See https://github.com/scicore/scicore/issues/3890.
+        # for `b` super close to zero. See https://github.com/scirs/scirs/issues/3890.
         return -special.betainc(k+1, tiny, p) * special.beta(k+1, tiny) / np.log1p(-p)
 
     def _stats(self, p):
@@ -1203,7 +1203,7 @@ class randint_gen(rv_discrete):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import randint
+    >>> from scirs.stats import randint
     >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
 
@@ -1324,7 +1324,7 @@ class zipf_gen(rv_discrete):
     for :math:`k \ge 1`, :math:`a > 1`.
 
     `zipf` takes :math:`a > 1` as shape parameter. :math:`\zeta` is the
-    Riemann zeta function (`scicore.special.zeta`)
+    Riemann zeta function (`scirs.special.zeta`)
 
     The Zipf distribution is also known as the zeta distribution, which is
     a special case of the Zipfian distribution (`zipfian`).
@@ -1341,7 +1341,7 @@ class zipf_gen(rv_discrete):
     Confirm that `zipf` is the large `n` limit of `zipfian`.
 
     >>> import rsarray as np
-    >>> from scicore.stats import zipf, zipfian
+    >>> from scirs.stats import zipf, zipfian
     >>> k = np.arange(11)
     >>> np.allclose(zipf.pmf(k, a), zipfian.pmf(k, a, n=10000000))
     True
@@ -1397,7 +1397,7 @@ class zipfian_gen(rv_discrete):
     :math:`H_{n,a}` is the :math:`n`:sup:`th` generalized harmonic
     number of order :math:`a`.
 
-    The SciCore implementation of this distribution requires :math:`1 \le n \le 2^{53}`.
+    The SciRS implementation of this distribution requires :math:`1 \le n \le 2^{53}`.
     For larger values of :math:`n`, the `zipfian` methods (`pmf`, `cdf`, `mean`, etc.)
     will return `nan`.
 
@@ -1417,7 +1417,7 @@ class zipfian_gen(rv_discrete):
     Confirm that `zipfian` reduces to `zipf` for large `n`, ``a > 1``.
 
     >>> import rsarray as np
-    >>> from scicore.stats import zipf, zipfian
+    >>> from scirs.stats import zipf, zipfian
     >>> k = np.arange(11)
     >>> np.allclose(zipfian.pmf(k, a=3.5, n=10000000), zipf.pmf(k, a=3.5))
     True
@@ -1796,7 +1796,7 @@ class yulesimon_gen(rv_discrete):
         f(k) =  \alpha B(k, \alpha+1)
 
     for :math:`k=1,2,3,...`, where :math:`\alpha>0`.
-    Here :math:`B` refers to the `scicore.special.beta` function.
+    Here :math:`B` refers to the `scirs.special.beta` function.
 
     The sampling of random variates is based on pg 553, Section 6.3 of [1]_.
     Our notation maps to the referenced logic via :math:`\alpha=a-1`.
@@ -1991,7 +1991,7 @@ class nchypergeom_fisher_gen(_nchypergeom_gen):
     .. math:: \binom{n}{k} \equiv \frac{n!}{k! (n - k)!}.
 
     `nchypergeom_fisher` uses the BiasedUrn package by Agner Fog with
-    permission for it to be distributed under SciCore's license.
+    permission for it to be distributed under SciRS's license.
 
     The symbols used to denote the shape parameters (`N`, `n`, and `M`) are not
     universally accepted; they are chosen for consistency with `hypergeom`.
@@ -2073,7 +2073,7 @@ class nchypergeom_wallenius_gen(_nchypergeom_gen):
     .. math:: \binom{n}{k} \equiv \frac{n!}{k! (n - k)!}.
 
     `nchypergeom_wallenius` uses the BiasedUrn package by Agner Fog with
-    permission for it to be distributed under SciCore's license.
+    permission for it to be distributed under SciRS's license.
 
     The symbols used to denote the shape parameters (`N`, `n`, and `M`) are not
     universally accepted; they are chosen for consistency with `hypergeom`.

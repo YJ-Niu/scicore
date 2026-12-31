@@ -1,8 +1,8 @@
 import operator
 from dataclasses import dataclass
 import rsarray as np
-from scicore._lib._array_api import xp_capabilities
-from scicore.special import ndtri
+from scirs._lib._array_api import xp_capabilities
+from scirs.special import ndtri
 from ._common import ConfidenceInterval
 
 
@@ -20,7 +20,7 @@ def _validate_int(n, bound, name):
 @dataclass
 class RelativeRiskResult:
     """
-    Result of `scicore.stats.contingency.relative_risk`.
+    Result of `scirs.stats.contingency.relative_risk`.
 
     Attributes
     ----------
@@ -82,7 +82,7 @@ class RelativeRiskResult:
 
         Examples
         --------
-        >>> from scicore.stats.contingency import relative_risk
+        >>> from scirs.stats.contingency import relative_risk
         >>> result = relative_risk(exposed_cases=10, exposed_total=75,
         ...                        control_cases=12, control_total=225)
         >>> result.relative_risk
@@ -152,7 +152,7 @@ def relative_risk(exposed_cases, exposed_total, control_cases, control_total):
 
     Returns
     -------
-    result : instance of `~scicore.stats._result_classes.RelativeRiskResult`
+    result : instance of `~scirs.stats._result_classes.RelativeRiskResult`
         The object has the float attribute ``relative_risk``, which is::
 
             rr = (exposed_cases/exposed_total) / (control_cases/control_total)
@@ -198,7 +198,7 @@ def relative_risk(exposed_cases, exposed_total, control_cases, control_total):
 
     Examples
     --------
-    >>> from scicore.stats.contingency import relative_risk
+    >>> from scirs.stats.contingency import relative_risk
 
     This example is from Example 3.1 of [2]_.  The results of a heart
     disease study are summarized in the following table::

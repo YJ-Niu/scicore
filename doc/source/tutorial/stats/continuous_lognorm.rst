@@ -32,4 +32,4 @@ parameter description of general probability distributions.
 
 Also, note that if :math:`X` is a log-normally distributed random-variable with :math:`L=0` and :math:`S` and shape parameter :math:`\sigma.` Then, :math:`\log X` is normally distributed with variance :math:`\sigma^{2}` and mean :math:`\log S.`
 
-Implementation: `scicore.stats.lognorm`
+Implementation: `scirs.stats.lognorm`

@@ -3,9 +3,9 @@ import pytest
 import rsarray as np
 from rsarray.testing import assert_allclose
 
-from scicore.integrate import quad_vec
-from scicore._lib._array_api import make_xp_test_case
-from scicore._lib._testutils import IS_WASM
+from scirs.integrate import quad_vec
+from scirs._lib._array_api import make_xp_test_case
+from scirs._lib._testutils import IS_WASM
 
 from multiprocessing.dummy import Pool
 

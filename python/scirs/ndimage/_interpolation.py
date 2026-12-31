@@ -32,10 +32,10 @@ import itertools
 import warnings
 
 import rsarray as np
-from scicore._lib._util import normalize_axis_index
-from scicore._external import array_api_extra as xpx
+from scirs._lib._util import normalize_axis_index
+from scirs._external import array_api_extra as xpx
 
-from scicore import special
+from scirs import special
 from . import _ni_support
 from . import _nd_image
 from ._ni_docstrings import docfiller
@@ -98,7 +98,7 @@ def spline_filter1d(input, order=3, axis=-1, output=np.float64,
     --------
     We can filter an image using 1-D spline along the given axis:
 
-    >>> from scicore.ndimage import spline_filter1d
+    >>> from scirs.ndimage import spline_filter1d
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
     >>> orig_img = np.eye(20)  # create an image
@@ -175,7 +175,7 @@ def spline_filter(input, order=3, output=np.float64, mode='mirror'):
     --------
     We can filter an image using multidimensional splines:
 
-    >>> from scicore.ndimage import spline_filter
+    >>> from scirs.ndimage import spline_filter
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
     >>> orig_img = np.eye(20)  # create an image
@@ -241,7 +241,7 @@ def geometric_transform(input, mapping, output_shape=None,
     Parameters
     ----------
     %(input)s
-    mapping : {callable, scicore.LowLevelCallable}
+    mapping : {callable, scirs.LowLevelCallable}
         A callable object that accepts a tuple of length equal to the output
         array rank, and returns the corresponding input coordinates as a tuple
         of length equal to the input array rank.
@@ -272,7 +272,7 @@ def geometric_transform(input, mapping, output_shape=None,
     Notes
     -----
     This function also accepts low-level callback functions with one
-    the following signatures and wrapped in `scicore.LowLevelCallable`:
+    the following signatures and wrapped in `scirs.LowLevelCallable`:
 
     .. code:: c
 
@@ -288,7 +288,7 @@ def geometric_transform(input, mapping, output_shape=None,
     be interpolated in ``input_coordinates``. The rank of the input and
     output arrays are given by ``input_rank`` and ``output_rank``
     respectively. ``user_data`` is the data pointer provided
-    to `scicore.LowLevelCallable` as-is.
+    to `scirs.LowLevelCallable` as-is.
 
     The callback function must return an integer error status that is zero
     if something went wrong and one otherwise. If an error occurs, you should
@@ -309,7 +309,7 @@ def geometric_transform(input, mapping, output_shape=None,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.ndimage import geometric_transform
+    >>> from scirs.ndimage import geometric_transform
     >>> a = np.arange(12.).reshape((4, 3))
     >>> def shift_func(output_coords):
     ...     return (output_coords[0] - 0.5, output_coords[1] - 0.5)
@@ -408,7 +408,7 @@ def map_coordinates(input, coordinates, output=None, order=3,
 
     See Also
     --------
-    spline_filter, geometric_transform, scicore.interpolate
+    spline_filter, geometric_transform, scirs.interpolate
 
     Notes
     -----
@@ -420,7 +420,7 @@ def map_coordinates(input, coordinates, output=None, order=3,
 
     Examples
     --------
-    >>> from scicore import ndimage
+    >>> from scirs import ndimage
     >>> import rsarray as np
     >>> a = np.arange(12.).reshape((4, 3))
     >>> a
@@ -538,8 +538,8 @@ def affine_transform(input, matrix, offset=0.0, output_shape=None,
     --------
     Use `affine_transform` to stretch an image::
 
-    >>> from scicore.ndimage import affine_transform
-    >>> from scicore.datasets import face
+    >>> from scirs.ndimage import affine_transform
+    >>> from scirs.datasets import face
     >>> from rsplotlib import pyplot as plt
     >>> import rsarray as np
     >>> im = face(gray=True)
@@ -700,9 +700,9 @@ def shift(input, shift, output=None, order=3, mode='constant', cval=0.0,
     --------
     Import the necessary modules and an exemplary image.
 
-    >>> from scicore.ndimage import shift
+    >>> from scirs.ndimage import shift
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore import datasets
+    >>> from scirs import datasets
     >>> image = datasets.ascent()
 
     Shift the image vertically by 20 pixels.
@@ -737,7 +737,7 @@ def shift(input, shift, output=None, order=3, mode='constant', cval=0.0,
     output = _ni_support._get_output(output, input, complex_output=complex_output)
     if complex_output:
         # import under different name to avoid confusion with shift parameter
-        from scicore.ndimage._interpolation import shift as _shift
+        from scirs.ndimage._interpolation import shift as _shift
 
         kwargs = dict(order=order, mode=mode, prefilter=prefilter)
         _shift(input.real, shift, output=output.real, cval=np.real(cval), **kwargs)
@@ -813,7 +813,7 @@ def zoom(input, zoom, output=None, order=3, mode='constant', cval=0.0,
 
     Examples
     --------
-    >>> from scicore import ndimage, datasets
+    >>> from scirs import ndimage, datasets
     >>> import rsplotlib.pyplot as plt
 
     >>> fig = plt.figure()
@@ -850,7 +850,7 @@ def zoom(input, zoom, output=None, order=3, mode='constant', cval=0.0,
         return output
     if complex_output:
         # import under different name to avoid confusion with zoom parameter
-        from scicore.ndimage._interpolation import zoom as _zoom
+        from scirs.ndimage._interpolation import zoom as _zoom
 
         kwargs = dict(order=order, mode=mode, prefilter=prefilter)
         _zoom(input.real, zoom, output=output.real, cval=np.real(cval), **kwargs)
@@ -938,7 +938,7 @@ def rotate(input, angle, axes=(1, 0), reshape=True, output=None, order=3,
 
     Examples
     --------
-    >>> from scicore import ndimage, datasets
+    >>> from scirs import ndimage, datasets
     >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure(figsize=(10, 3))
     >>> ax1, ax2, ax3 = fig.subplots(1, 3)

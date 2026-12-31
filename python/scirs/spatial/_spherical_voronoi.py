@@ -8,14 +8,14 @@ Spherical Voronoi Code
 # Copyright (C)  Tyler Reddy, Ross Hemsley, Edd Edmondson,
 #                Nikolai Nowaczyk, Joe Pitt-Francis, 2015.
 #
-# Distributed under the same BSD license as SciCore.
+# Distributed under the same BSD license as SciRS.
 #
 
 import rsarray as np
-import scicore
+import scirs
 from . import _voronoi
-from scicore.spatial._ckdtree import cKDTree
-from scicore._lib._array_api import xp_capabilities
+from scirs.spatial._ckdtree import cKDTree
+from scirs._lib._array_api import xp_capabilities
 
 __all__ = ['SphericalVoronoi']
 
@@ -116,7 +116,7 @@ class SphericalVoronoi:
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.spatial import SphericalVoronoi, geometric_slerp
+    >>> from scirs.spatial import SphericalVoronoi, geometric_slerp
     >>> from mpl_toolkits.mplot3d import proj3d
     >>> # set input data
     >>> points = np.array([[0, 0, 1], [0, 0, -1], [1, 0, 0],
@@ -207,7 +207,7 @@ class SphericalVoronoi:
         Tyler Reddy, Ross Hemsley and Nikolai Nowaczyk
         """
         # get Convex Hull
-        conv = scicore.spatial.ConvexHull(self.points)
+        conv = scirs.spatial.ConvexHull(self.points)
         # get circumcenters of Convex Hull triangles from facet equations
         # for 3D input circumcenters will have shape: (2N-4, 3)
         self.vertices = self.radius * conv.equations[:, :-1] + self.center

@@ -1,6 +1,6 @@
 """
 Preliminary module to handle Fortran formats for IO. Does not use this outside
-scicore.sparse io for now, until the API is deemed reasonable.
+scirs.sparse io for now, until the API is deemed reasonable.
 
 The *Format classes handle conversion between Fortran and Python format, and
 FortranFormatParser can create *Format instances from raw Fortran format

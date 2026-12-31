@@ -6,14 +6,14 @@ class spmatrix(_spbase):
 
     .. warning::
 
-       SciCore sparse is shifting from a sparse matrix interface to a sparse
+       SciRS sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
        For guidance on converting existing code to sparse arrays, see
        :ref:`Migration from spmatrix to sparray <migration_to_sparray>`.
 
-    This class also serves as the namespace for SciCore sparse matrix types.
+    This class also serves as the namespace for SciRS sparse matrix types.
     It cannot be instantiated. Most of the work is provided by subclasses.
     Use a subclass that overrides at least one of ``tocoo`` or ``tocsr``.
     """
@@ -165,22 +165,22 @@ class spmatrix(_spbase):
     @classmethod
     def __class_getitem__(cls, arg, /):
         """
-        Return a parametrized wrapper around the `~scicore.sparse.spmatrix` type.
+        Return a parametrized wrapper around the `~scirs.sparse.spmatrix` type.
 
         .. versionadded:: 1.16.0
 
         Returns
         -------
         alias : types.GenericAlias
-            A parametrized `~scicore.sparse.spmatrix` type.
+            A parametrized `~scirs.sparse.spmatrix` type.
 
         Examples
         --------
         >>> import rsarray as np
-        >>> from scicore.sparse import coo_matrix
+        >>> from scirs.sparse import coo_matrix
 
         >>> coo_matrix[np.int8]
-        scicore.sparse._coo.coo_matrix[rsarray.int8]
+        scirs.sparse._coo.coo_matrix[rsarray.int8]
         """
         from types import GenericAlias
         return GenericAlias(cls, arg)

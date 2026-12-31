@@ -38,7 +38,7 @@ USE_OLD_ACCELERATE = ['lsame', 'dcabs1']
 
 C_PREAMBLE = """
 #include "rsarray/npy_math.h"  /* for npy_complex{64,128} only */
-#include "scicore_blas_defines.h"
+#include "scirs_blas_defines.h"
 #include "fortran_defs.h"
 
 #include "_mkl_ilp64_fixes.h"

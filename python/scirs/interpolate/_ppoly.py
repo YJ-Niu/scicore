@@ -1,6 +1,6 @@
 """Python replacement for the deleted Cython ``_ppoly`` extension.
 
-Provides piecewise polynomial (PPoly) routines used by ``scicore.interpolate``.
+Provides piecewise polynomial (PPoly) routines used by ``scirs.interpolate``.
 ``evaluate`` implements the full C calling contract (see its docstring); the
 remaining routines are still stubs pending the Rust port.
 """

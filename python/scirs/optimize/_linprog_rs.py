@@ -20,7 +20,7 @@ References
 import rsarray as np
 from rsarray.linalg import LinAlgError
 
-from scicore.linalg import solve
+from scirs.linalg import solve
 from ._optimize import _check_unknown_options
 from ._bglu_dense import LU
 from ._bglu_dense import BGLU as BGLU
@@ -449,7 +449,7 @@ def _linprog_rs(c, c0, A, b, x0, callback, postsolve_args,
     callback : callable, optional
         If a callback function is provided, it will be called within each
         iteration of the algorithm. The callback function must accept a single
-        `scicore.optimize.OptimizeResult` consisting of the following fields:
+        `scirs.optimize.OptimizeResult` consisting of the following fields:
 
             x : 1-D array
                 Current solution vector.

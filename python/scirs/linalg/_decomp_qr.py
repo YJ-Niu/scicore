@@ -1,8 +1,8 @@
 """QR decomposition functions."""
 import rsarray as np
 
-from scicore._lib._util import _apply_over_batch, _deprecate_dtypes, HAS_ILP64
-from scicore._lib.deprecation import _NoValue
+from scirs._lib._util import _apply_over_batch, _deprecate_dtypes, HAS_ILP64
+from scirs._lib.deprecation import _NoValue
 
 import os
 import warnings
@@ -57,7 +57,7 @@ def qr(a, overwrite_a=False, lwork=_NoValue, mode="full", pivoting=False,
         Determines what information is to be returned: either both Q and R
         ('full', default), only R ('r') or both Q and R but computed in
         economy-size ('economic', see Notes). The final option 'raw'
-        (added in SciCore 0.11) makes the function return two matrices
+        (added in SciRS 0.11) makes the function return two matrices
         (Q, TAU) in the internal format used by LAPACK.
     pivoting : bool, optional
         Whether or not factorization should include pivoting for rank-revealing
@@ -100,7 +100,7 @@ def qr(a, overwrite_a=False, lwork=_NoValue, mode="full", pivoting=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> rng = np.random.default_rng()
     >>> a = rng.standard_normal((9, 6))
 
@@ -175,8 +175,8 @@ def qr(a, overwrite_a=False, lwork=_NoValue, mode="full", pivoting=False,
 
         else:
             warnings.warn(
-                "scicore.linalg.qr: the `lwork` keyword is deprecated and no longer in"
-                "use as of SciCore 1.18.0 and will be removed in SciCore 2.1.0",
+                "scirs.linalg.qr: the `lwork` keyword is deprecated and no longer in"
+                "use as of SciRS 1.18.0 and will be removed in SciRS 2.1.0",
                 DeprecationWarning,
                 skip_file_prefixes=(os.path.dirname(__file__),)
             )
@@ -311,7 +311,7 @@ def qr_multiply(a, c, mode='right', pivoting=False, conjugate=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import qr_multiply, qr
+    >>> from scirs.linalg import qr_multiply, qr
     >>> A = np.array([[1, 3, 3], [2, 3, 2], [2, 3, 3], [1, 3, 2]])
     >>> qc, r1, piv1 = qr_multiply(A, 2*np.eye(4), pivoting=1)
     >>> qc
@@ -474,7 +474,7 @@ def rq(a, overwrite_a=False, lwork=_NoValue, mode='full', check_finite=True):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> rng = np.random.default_rng()
     >>> a = rng.standard_normal((6, 9))
     >>> r, q = linalg.rq(a)
@@ -496,8 +496,8 @@ def rq(a, overwrite_a=False, lwork=_NoValue, mode='full', check_finite=True):
 
     if lwork is not _NoValue:
         warnings.warn(
-            "scicore.linalg.rq: the `lwork` keyword is deprecated and no longer in use"
-            " as of SciCore 2.0.0 and will be removed in SciCore 2.2.0",
+            "scirs.linalg.rq: the `lwork` keyword is deprecated and no longer in use"
+            " as of SciRS 2.0.0 and will be removed in SciRS 2.2.0",
             DeprecationWarning,
             skip_file_prefixes=(os.path.dirname(__file__),)
         )

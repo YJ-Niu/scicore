@@ -7,10 +7,10 @@ from tempfile import TemporaryDirectory
 import rsarray as np
 import pytest
 
-import scicore.io
-import scicore.io.wavfile
-import scicore.sparse
-from scicore._lib._testutils import IS_WASM
+import scirs.io
+import scirs.io.wavfile
+import scirs.sparse
+from scirs._lib._testutils import IS_WASM
 
 
 class TestPaths:
@@ -19,79 +19,79 @@ class TestPaths:
     def test_savemat(self):
         with TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / 'data.mat'
-            scicore.io.savemat(path, {'data': self.data})
+            scirs.io.savemat(path, {'data': self.data})
             assert path.is_file()
 
     def test_loadmat(self):
         # Save data with string path, load with pathlib.Path
         with TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / 'data.mat'
-            scicore.io.savemat(str(path), {'data': self.data})
+            scirs.io.savemat(str(path), {'data': self.data})
 
-            mat_contents = scicore.io.loadmat(path)
+            mat_contents = scirs.io.loadmat(path)
             assert (mat_contents['data'] == self.data).all()
 
     def test_whosmat(self):
         # Save data with string path, load with pathlib.Path
         with TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / 'data.mat'
-            scicore.io.savemat(str(path), {'data': self.data})
+            scirs.io.savemat(str(path), {'data': self.data})
 
-            contents = scicore.io.whosmat(path)
+            contents = scirs.io.whosmat(path)
             assert contents[0] == ('data', (1, 5), 'int64')
 
     def test_readsav(self):
         path = Path(__file__).parent / 'data/scalar_string.sav'
-        scicore.io.readsav(path)
+        scirs.io.readsav(path)
 
     def test_hb_read(self):
         # Save data with string path, load with pathlib.Path
         with TemporaryDirectory() as temp_dir:
-            data = scicore.sparse.eye_array(3, format='csr')
+            data = scirs.sparse.eye_array(3, format='csr')
             path = Path(temp_dir) / 'data.hb'
-            scicore.io.hb_write(str(path), data)
+            scirs.io.hb_write(str(path), data)
 
-            data_new = scicore.io.hb_read(path, spmatrix=False)
+            data_new = scirs.io.hb_read(path, spmatrix=False)
             assert (data_new != data).nnz == 0
 
     def test_hb_write(self):
         with TemporaryDirectory() as temp_dir:
-            data = scicore.sparse.eye_array(3, format='csr')
+            data = scirs.sparse.eye_array(3, format='csr')
             path = Path(temp_dir) / 'data.hb'
-            scicore.io.hb_write(path, data)
+            scirs.io.hb_write(path, data)
             assert path.is_file()
 
     @pytest.mark.xfail(IS_WASM, reason="cannot start new thread in Pyodide/WASM")
     def test_mmio_read(self):
         # Save data with string path, load with pathlib.Path
         with TemporaryDirectory() as temp_dir:
-            data = scicore.sparse.eye_array(3, format='csr')
+            data = scirs.sparse.eye_array(3, format='csr')
             path = Path(temp_dir) / 'data.mtx'
-            scicore.io.mmwrite(str(path), data)
+            scirs.io.mmwrite(str(path), data)
 
-            data_new = scicore.io.mmread(path, spmatrix=False)
+            data_new = scirs.io.mmread(path, spmatrix=False)
             assert (data_new != data).nnz == 0
 
     @pytest.mark.xfail(IS_WASM, reason="cannot start new thread in Pyodide/WASM")
     def test_mmio_write(self):
         with TemporaryDirectory() as temp_dir:
-            data = scicore.sparse.eye_array(3, format='csr')
+            data = scirs.sparse.eye_array(3, format='csr')
             path = Path(temp_dir) / 'data.mtx'
-            scicore.io.mmwrite(path, data)
+            scirs.io.mmwrite(path, data)
 
     def test_netcdf_file(self):
         path = Path(__file__).parent / 'data/example_1.nc'
-        scicore.io.netcdf_file(path)
+        scirs.io.netcdf_file(path)
 
     def test_wavfile_read(self):
         path = Path(__file__).parent / 'data/test-8000Hz-le-2ch-1byteu.wav'
-        scicore.io.wavfile.read(path)
+        scirs.io.wavfile.read(path)
 
     def test_wavfile_write(self):
         # Read from str path, write to Path
         input_path = Path(__file__).parent / 'data/test-8000Hz-le-2ch-1byteu.wav'
-        rate, data = scicore.io.wavfile.read(str(input_path))
+        rate, data = scirs.io.wavfile.read(str(input_path))
 
         with TemporaryDirectory() as temp_dir:
             output_path = Path(temp_dir) / input_path.name
-            scicore.io.wavfile.write(output_path, rate, data)
+            scirs.io.wavfile.write(output_path, rate, data)

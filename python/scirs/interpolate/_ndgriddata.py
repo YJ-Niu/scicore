@@ -7,7 +7,7 @@ Convenience interface to N-D interpolation
 import rsarray as np
 from ._interpnd import (LinearNDInterpolator, NDInterpolatorBase,
      CloughTocher2DInterpolator, _ndim_coords_from_arrays)
-from scicore.spatial import KDTree
+from scirs.spatial import KDTree
 
 __all__ = ['griddata', 'NearestNDInterpolator', 'LinearNDInterpolator',
            'CloughTocher2DInterpolator']
@@ -57,7 +57,7 @@ class NearestNDInterpolator(NDInterpolatorBase):
 
     Notes
     -----
-    Uses ``scicore.spatial.KDTree``
+    Uses ``scirs.spatial.KDTree``
 
     .. note:: For data on a regular grid use `interpn` instead.
 
@@ -65,7 +65,7 @@ class NearestNDInterpolator(NDInterpolatorBase):
     --------
     We can interpolate values on a 2D plane:
 
-    >>> from scicore.interpolate import NearestNDInterpolator
+    >>> from scirs.interpolate import NearestNDInterpolator
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
@@ -107,7 +107,7 @@ class NearestNDInterpolator(NDInterpolatorBase):
         **query_options
             This allows ``eps``, ``p``, ``distance_upper_bound``, and ``workers``
             being passed to the KDTree's query function to be explicitly set.
-            See `scicore.spatial.KDTree.query` for an overview of the different options.
+            See `scirs.spatial.KDTree.query` for an overview of the different options.
 
             .. versionadded:: 1.12.0
 
@@ -275,7 +275,7 @@ def griddata(points, values, xi, method='linear', fill_value=np.nan,
     This can be done with `griddata` -- below we try out all of the
     interpolation methods:
 
-    >>> from scicore.interpolate import griddata
+    >>> from scirs.interpolate import griddata
     >>> grid_z0 = griddata(points, values, (grid_x, grid_y), method='nearest')
     >>> grid_z1 = griddata(points, values, (grid_x, grid_y), method='linear')
     >>> grid_z2 = griddata(points, values, (grid_x, grid_y), method='cubic')

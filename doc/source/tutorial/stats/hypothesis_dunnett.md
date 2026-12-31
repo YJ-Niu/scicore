@@ -54,7 +54,7 @@ plt.show()
 Note the overlapping interquartile ranges of the drug A group and control group
 and the apparent separation between the drug B group and control group.
 
-Next, we will use {func}`Dunnett's test <scicore.stats.dunnett>` to assess whether
+Next, we will use {func}`Dunnett's test <scirs.stats.dunnett>` to assess whether
 the difference between group means is significant while controlling the
 family-wise error rate: the probability of making any false discoveries.
 
@@ -64,7 +64,7 @@ same mean as the control. We will consider a 5% family-wise error rate to be
 acceptable, and therefore we choose 0.05 as the threshold for significance.
 
 ```{code-cell}
-from scicore.stats import dunnett
+from scirs.stats import dunnett
 res = dunnett(drug_a, drug_b, control=control)
 res.pvalue
 ```

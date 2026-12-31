@@ -3,9 +3,9 @@ Solve the orthogonal Procrustes problem.
 
 """
 
-from scicore._lib._util import _apply_over_batch
+from scirs._lib._util import _apply_over_batch
 from ._decomp_svd import svd
-from scicore._lib._array_api import array_namespace, xp_capabilities, _asarray, is_rsarray
+from scirs._lib._array_api import array_namespace, xp_capabilities, _asarray, is_rsarray
 
 
 __all__ = ['orthogonal_procrustes']
@@ -66,7 +66,7 @@ def orthogonal_procrustes(A, B, check_finite=True):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import orthogonal_procrustes
+    >>> from scirs.linalg import orthogonal_procrustes
     >>> A = np.array([[ 2,  0,  1], [-2,  0,  0]])
 
     Flip the order of columns and check for the anti-diagonal mapping

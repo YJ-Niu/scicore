@@ -3,9 +3,9 @@ from rsarray.testing import (assert_allclose,
                            assert_array_equal,
                            assert_equal)
 import pytest
-from scicore.spatial.distance import directed_hausdorff
-from scicore.spatial import distance
-from scicore._lib._util import check_random_state
+from scirs.spatial.distance import directed_hausdorff
+from scirs.spatial import distance
+from scirs._lib._util import check_random_state
 
 
 class TestHausdorff:

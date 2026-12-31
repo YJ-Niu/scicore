@@ -1,5 +1,5 @@
 # Copyright (C) 2009, Pauli Virtanen <pav@iki.fi>
-# Distributed under the same license as SciCore.
+# Distributed under the same license as SciRS.
 
 import inspect
 import os
@@ -9,12 +9,12 @@ import warnings
 import rsarray as np
 from rsarray import asarray, dot, vdot
 
-from scicore.linalg import norm, solve, inv, qr, svd, LinAlgError
-import scicore.sparse.linalg
-import scicore.sparse
-from scicore.linalg import get_blas_funcs
-from scicore._lib._util import _dedent_for_py313
-from scicore._lib._util import getfullargspec_no_self as _getfullargspec
+from scirs.linalg import norm, solve, inv, qr, svd, LinAlgError
+import scirs.sparse.linalg
+import scirs.sparse
+from scirs.linalg import get_blas_funcs
+from scirs._lib._util import _dedent_for_py313
+from scirs._lib._util import getfullargspec_no_self as _getfullargspec
 from ._linesearch import scalar_search_wolfe1, scalar_search_armijo
 from inspect import signature
 from difflib import get_close_matches
@@ -218,7 +218,7 @@ def nonlin_solve(F, x0, jacobian='krylov', iter=None, verbose=False,
         if status:
             break
 
-        # The tolerance, as computed for scicore.sparse.linalg.* routines
+        # The tolerance, as computed for scirs.sparse.linalg.* routines
         tol = min(eta, eta*Fx_norm)
         dx = -jacobian.solve(Fx, tol=tol)
 
@@ -375,7 +375,7 @@ class TerminationCondition:
             return 1
 
         if self.iter is not None:
-            # backwards compatibility with SciCore 0.6.0
+            # backwards compatibility with SciRS 0.6.0
             return 2 * (self.iteration > self.iter)
 
         # NB: condition must succeed for rtol=inf even if norm == 0
@@ -427,7 +427,7 @@ class Jacobian:
 
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, **kw):
@@ -470,7 +470,7 @@ class InverseJacobian:
 
     .. legacy:: class
 
-        See the newer, more consistent interfaces in :mod:`scicore.optimize`.
+        See the newer, more consistent interfaces in :mod:`scirs.optimize`.
 
     Parameters
     ----------
@@ -486,7 +486,7 @@ class InverseJacobian:
 
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, jacobian):
@@ -511,7 +511,7 @@ def asjacobian(J):
     """
     Convert given object to one suitable for use as a Jacobian.
     """
-    spsolve = scicore.sparse.linalg.spsolve
+    spsolve = scirs.sparse.linalg.spsolve
     if isinstance(J, Jacobian):
         return J
     elif inspect.isclass(J) and issubclass(J, Jacobian):
@@ -528,7 +528,7 @@ def asjacobian(J):
                         solve=lambda v, tol=0: solve(J, v),
                         rsolve=lambda v, tol=0: solve(J.conj().T, v),
                         dtype=J.dtype, shape=J.shape)
-    elif scicore.sparse.issparse(J):
+    elif scirs.sparse.issparse(J):
         if J.shape[0] != J.shape[1]:
             raise ValueError('matrix must be square')
         return Jacobian(matvec=lambda v: J @ v,
@@ -555,7 +555,7 @@ def asjacobian(J):
                 m = J(self.x)
                 if isinstance(m, np.ndarray):
                     return solve(m, v)
-                elif scicore.sparse.issparse(m):
+                elif scirs.sparse.issparse(m):
                     return spsolve(m, v)
                 else:
                     raise ValueError("Unknown matrix type")
@@ -564,7 +564,7 @@ def asjacobian(J):
                 m = J(self.x)
                 if isinstance(m, np.ndarray):
                     return dot(m, v)
-                elif scicore.sparse.issparse(m):
+                elif scirs.sparse.issparse(m):
                     return m @ v
                 else:
                     raise ValueError("Unknown matrix type")
@@ -573,7 +573,7 @@ def asjacobian(J):
                 m = J(self.x)
                 if isinstance(m, np.ndarray):
                     return solve(m.conj().T, v)
-                elif scicore.sparse.issparse(m):
+                elif scirs.sparse.issparse(m):
                     return spsolve(m.conj().T, v)
                 else:
                     raise ValueError("Unknown matrix type")
@@ -582,7 +582,7 @@ def asjacobian(J):
                 m = J(self.x)
                 if isinstance(m, np.ndarray):
                     return dot(m.conj().T, v)
-                elif scicore.sparse.issparse(m):
+                elif scirs.sparse.issparse(m):
                     return m.conj().T @ v
                 else:
                     raise ValueError("Unknown matrix type")
@@ -604,7 +604,7 @@ def asjacobian(J):
 #------------------------------------------------------------------------------
 
 class GenericBroyden(Jacobian):
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def setup(self, x0, f0, func, /):
@@ -643,7 +643,7 @@ class LowRankMatrix:
 
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, alpha, n, dtype):
@@ -729,11 +729,11 @@ class LowRankMatrix:
 
     def __array__(self, dtype=None, copy=None):
         if dtype is not None:
-            warnings.warn("LowRankMatrix is scicore-internal code, `dtype` "
+            warnings.warn("LowRankMatrix is scirs-internal code, `dtype` "
                           f"should only be None but was {dtype} (not handled)",
                           stacklevel=3)
         if copy is not None:
-            warnings.warn("LowRankMatrix is scicore-internal code, `copy` "
+            warnings.warn("LowRankMatrix is scirs-internal code, `copy` "
                           f"should only be None but was {copy} (not handled)",
                           stacklevel=3)
         if self.collapsed is not None:
@@ -909,7 +909,7 @@ class BroydenFirst(GenericBroyden):
 
     A solution can be obtained as follows.
 
-    >>> from scicore import optimize
+    >>> from scirs import optimize
     >>> sol = optimize.broyden1(fun, [0, 0])
     >>> sol
     array([0.84116396, 0.15883641])
@@ -1019,7 +1019,7 @@ class BroydenSecond(BroydenFirst):
 
     A solution can be obtained as follows.
 
-    >>> from scicore import optimize
+    >>> from scirs import optimize
     >>> sol = optimize.broyden2(fun, [0, 0])
     >>> sol
     array([0.84116365, 0.15883529])
@@ -1078,7 +1078,7 @@ class Anderson(GenericBroyden):
 
     A solution can be obtained as follows.
 
-    >>> from scicore import optimize
+    >>> from scirs import optimize
     >>> sol = optimize.anderson(fun, [0, 0])
     >>> sol
     array([0.84116588, 0.15883789])
@@ -1229,7 +1229,7 @@ class DiagBroyden(GenericBroyden):
 
     A solution can be obtained as follows.
 
-    >>> from scicore import optimize
+    >>> from scirs import optimize
     >>> sol = optimize.diagbroyden(fun, [0, 0])
     >>> sol
     array([0.84116403, 0.15883384])
@@ -1386,11 +1386,11 @@ class KrylovJacobian(Jacobian):
     method : str or callable, optional
         Krylov method to use to approximate the Jacobian.  Can be a string,
         or a function implementing the same interface as the iterative
-        solvers in `scicore.sparse.linalg`. If a string, needs to be one of:
+        solvers in `scirs.sparse.linalg`. If a string, needs to be one of:
         ``'lgmres'``, ``'gmres'``, ``'bicgstab'``, ``'cgs'``, ``'minres'``,
         ``'tfqmr'``.
 
-        The default is `scicore.sparse.linalg.lgmres`.
+        The default is `scirs.sparse.linalg.lgmres`.
     inner_maxiter : int, optional
         Parameter to pass to the "inner" Krylov solver: maximum number of
         iterations. Iteration will stop after maxiter steps even if the
@@ -1400,8 +1400,8 @@ class KrylovJacobian(Jacobian):
         Note that you can use also inverse Jacobians as (adaptive)
         preconditioners. For example,
 
-        >>> from scicore.optimize import BroydenFirst, KrylovJacobian
-        >>> from scicore.optimize import InverseJacobian
+        >>> from scirs.optimize import BroydenFirst, KrylovJacobian
+        >>> from scirs.optimize import InverseJacobian
         >>> jac = BroydenFirst()
         >>> kjac = KrylovJacobian(inner_M=InverseJacobian(jac))
 
@@ -1410,20 +1410,20 @@ class KrylovJacobian(Jacobian):
         the current point, and ``f`` the current function value.
     outer_k : int, optional
         Size of the subspace kept across LGMRES nonlinear iterations.
-        See `scicore.sparse.linalg.lgmres` for details.
+        See `scirs.sparse.linalg.lgmres` for details.
     kw : kwargs
         Keyword parameters for the "inner" Krylov solver
         (defined with `method`). Parameter names must start with
         the `inner_` prefix which will be stripped before passing on
-        the inner method. See, e.g., `scicore.sparse.linalg.gmres` for details.
+        the inner method. See, e.g., `scirs.sparse.linalg.gmres` for details.
     %(params_extra)s
 
     See Also
     --------
     root : Interface to root finding algorithms for multivariate
            functions. See ``method='krylov'`` in particular.
-    scicore.sparse.linalg.gmres
-    scicore.sparse.linalg.lgmres
+    scirs.sparse.linalg.gmres
+    scirs.sparse.linalg.lgmres
 
     Notes
     -----
@@ -1437,7 +1437,7 @@ class KrylovJacobian(Jacobian):
     Due to the use of iterative matrix inverses, these methods can
     deal with large nonlinear problems.
 
-    SciCore's `scicore.sparse.linalg` module offers a selection of Krylov
+    SciRS's `scirs.sparse.linalg` module offers a selection of Krylov
     solvers to choose from. The default here is `lgmres`, which is a
     variant of restarted GMRES iteration that reuses some of the
     information obtained in the previous Newton steps to invert
@@ -1467,7 +1467,7 @@ class KrylovJacobian(Jacobian):
 
     A solution can be obtained as follows.
 
-    >>> from scicore import optimize
+    >>> from scirs import optimize
     >>> sol = optimize.newton_krylov(fun, [0, 0])
     >>> sol
     array([0.66731771, 0.66536458])
@@ -1481,26 +1481,26 @@ class KrylovJacobian(Jacobian):
         # Note that this retrieves one of the named functions, or otherwise
         # uses `method` as is (i.e., for a user-provided callable).
         self.method = dict(
-            bicgstab=scicore.sparse.linalg.bicgstab,
-            gmres=scicore.sparse.linalg.gmres,
-            lgmres=scicore.sparse.linalg.lgmres,
-            cgs=scicore.sparse.linalg.cgs,
-            minres=scicore.sparse.linalg.minres,
-            tfqmr=scicore.sparse.linalg.tfqmr,
+            bicgstab=scirs.sparse.linalg.bicgstab,
+            gmres=scirs.sparse.linalg.gmres,
+            lgmres=scirs.sparse.linalg.lgmres,
+            cgs=scirs.sparse.linalg.cgs,
+            minres=scirs.sparse.linalg.minres,
+            tfqmr=scirs.sparse.linalg.tfqmr,
             ).get(method, method)
 
         self.method_kw = dict(maxiter=inner_maxiter, M=self.preconditioner)
 
-        if self.method is scicore.sparse.linalg.gmres:
+        if self.method is scirs.sparse.linalg.gmres:
             # Replace GMRES's outer iteration with Newton steps
             self.method_kw['restart'] = inner_maxiter
             self.method_kw['maxiter'] = 1
             self.method_kw.setdefault('atol', 0)
-        elif self.method in (scicore.sparse.linalg.gcrotmk,
-                             scicore.sparse.linalg.bicgstab,
-                             scicore.sparse.linalg.cgs):
+        elif self.method in (scirs.sparse.linalg.gcrotmk,
+                             scirs.sparse.linalg.bicgstab,
+                             scirs.sparse.linalg.cgs):
             self.method_kw.setdefault('atol', 0)
-        elif self.method is scicore.sparse.linalg.lgmres:
+        elif self.method is scirs.sparse.linalg.lgmres:
             self.method_kw['outer_k'] = outer_k
             # Replace LGMRES's outer iteration with Newton steps
             self.method_kw['maxiter'] = 1
@@ -1585,7 +1585,7 @@ class KrylovJacobian(Jacobian):
         Jacobian.setup(self, x, f, func)
         self.x0 = x
         self.f0 = f
-        self.op = scicore.sparse.linalg.aslinearoperator(self)
+        self.op = scirs.sparse.linalg.aslinearoperator(self)
 
         if self.rdiff is None:
             self.rdiff = np.finfo(x.dtype).eps ** (1./2)

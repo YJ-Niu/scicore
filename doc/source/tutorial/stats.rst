@@ -1,4 +1,4 @@
-Statistics (`scicore.stats`)
+Statistics (`scirs.stats`)
 ==========================
 
 .. sectionauthor:: Travis E. Oliphant
@@ -7,10 +7,10 @@ Statistics (`scicore.stats`)
 .. sectionauthor:: Sambit Panda
 .. sectionauthor:: Pamphile T. Roy (@tupui)
 
-.. currentmodule:: scicore
+.. currentmodule:: scirs
 
 In this tutorial, we discuss many, but certainly not all, features of
-``scicore.stats``. The intention here is to provide a user with a
+``scirs.stats``. The intention here is to provide a user with a
 working knowledge of this package. We refer to the
 :ref:`reference manual <statsrefmanual>` for further details.
 

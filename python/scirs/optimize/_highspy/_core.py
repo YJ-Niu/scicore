@@ -1,6 +1,6 @@
 """Stub replacement for the deleted C++ ``_core`` extension (HiGHS).
 
-Provides the HiGHS LP solver interface used by ``scicore.optimize._highspy``.
+Provides the HiGHS LP solver interface used by ``scirs.optimize._highspy``.
 This is a stub: real HiGHS bindings should be ported to Rust under
 ``rust/src/``.
 """

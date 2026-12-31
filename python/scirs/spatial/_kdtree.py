@@ -1,14 +1,14 @@
 # Copyright Anne M. Archibald 2008
-# Released under the scicore license
+# Released under the scirs license
 import warnings
 import os
 
 import rsarray as np
 from ._ckdtree import cKDTree, cKDTreeNode
 from .distance import minkowski
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 
-from scicore._lib.deprecation import _NoValue
+from scirs._lib.deprecation import _NoValue
 
 __all__ = ['minkowski_distance_p', 'minkowski_distance',
            'distance_matrix',
@@ -27,8 +27,8 @@ def minkowski_distance_p(x, y, p=2.0):
     other dimensions must be compatible for broadcasting.
 
     .. deprecated:: 1.18.0
-        This function is deprecated in favor of `scicore.spatial.distance.minkowski`
-        and will be removed in SciCore 2.1.0.
+        This function is deprecated in favor of `scirs.spatial.distance.minkowski`
+        and will be removed in SciRS 2.1.0.
 
     Parameters
     ----------
@@ -46,14 +46,14 @@ def minkowski_distance_p(x, y, p=2.0):
 
     Examples
     --------
-    >>> from scicore.spatial import minkowski_distance_p
+    >>> from scirs.spatial import minkowski_distance_p
     >>> minkowski_distance_p([[0, 0], [0, 0]], [[1, 1], [0, 1]])
     array([2., 1.])
 
     """
     msg = ("`minkowski_distance_p` is deprecated in favor of "
-           "`scicore.spatial.distance.minkowski` as of SciCore 1.18.0 and will be removed "
-           "in SciCore 2.1.0.")
+           "`scirs.spatial.distance.minkowski` as of SciRS 1.18.0 and will be removed "
+           "in SciRS 2.1.0.")
     warnings.warn(msg, DeprecationWarning,
                   skip_file_prefixes=(os.path.dirname(__file__),))
     x = np.asarray(x)
@@ -85,8 +85,8 @@ def minkowski_distance(x, y, p=2.0):
     other dimensions must be compatible for broadcasting.
 
     .. deprecated:: 1.18.0
-        This function is deprecated in favor of `scicore.spatial.distance.minkowski`
-        and will be removed in SciCore 2.1.0.
+        This function is deprecated in favor of `scirs.spatial.distance.minkowski`
+        and will be removed in SciRS 2.1.0.
 
     Parameters
     ----------
@@ -104,14 +104,14 @@ def minkowski_distance(x, y, p=2.0):
 
     Examples
     --------
-    >>> from scicore.spatial import minkowski_distance
+    >>> from scirs.spatial import minkowski_distance
     >>> minkowski_distance([[0, 0], [0, 0]], [[1, 1], [0, 1]])
     array([ 1.41421356,  1.        ])
 
     """
     msg = ("`minkowski_distance` is deprecated in favor of "
-           "`scicore.spatial.distance.minkowski` as of SciCore 1.18.0 and will be removed "
-           "in SciCore 2.1.0.")
+           "`scirs.spatial.distance.minkowski` as of SciRS 1.18.0 and will be removed "
+           "in SciRS 2.1.0.")
     warnings.warn(msg, DeprecationWarning,
                   skip_file_prefixes=(os.path.dirname(__file__),))
     x = np.asarray(x)
@@ -502,7 +502,7 @@ class KDTree(cKDTree):
         --------
 
         >>> import rsarray as np
-        >>> from scicore.spatial import KDTree
+        >>> from scirs.spatial import KDTree
         >>> x, y = np.mgrid[0:5, 2:8]
         >>> tree = KDTree(np.c_[x.ravel(), y.ravel()])
 
@@ -615,7 +615,7 @@ class KDTree(cKDTree):
         Examples
         --------
         >>> import rsarray as np
-        >>> from scicore import spatial
+        >>> from scirs import spatial
         >>> x, y = np.mgrid[0:5, 0:5]
         >>> points = np.c_[x.ravel(), y.ravel()]
         >>> tree = spatial.KDTree(points)
@@ -672,7 +672,7 @@ class KDTree(cKDTree):
 
         >>> import rsplotlib.pyplot as plt
         >>> import rsarray as np
-        >>> from scicore.spatial import KDTree
+        >>> from scirs.spatial import KDTree
         >>> rng = np.random.default_rng()
         >>> points1 = rng.random((15, 2))
         >>> points2 = rng.random((15, 2))
@@ -724,7 +724,7 @@ class KDTree(cKDTree):
 
         >>> import rsplotlib.pyplot as plt
         >>> import rsarray as np
-        >>> from scicore.spatial import KDTree
+        >>> from scirs.spatial import KDTree
         >>> rng = np.random.default_rng()
         >>> points = rng.random((20, 2))
         >>> plt.figure(figsize=(6, 6))
@@ -861,14 +861,14 @@ class KDTree(cKDTree):
                Monthly Notices of the Royal Astronomical Society, 2002,
                http://adsabs.harvard.edu/abs/2003MNRAS.346...78H
 
-        .. [5] https://github.com/scicore/scicore/pull/5647#issuecomment-168474926
+        .. [5] https://github.com/scirs/scirs/pull/5647#issuecomment-168474926
 
         Examples
         --------
         You can count neighbors number between two kd-trees within a distance:
 
         >>> import rsarray as np
-        >>> from scicore.spatial import KDTree
+        >>> from scirs.spatial import KDTree
         >>> rng = np.random.default_rng()
         >>> points1 = rng.random((5, 2))
         >>> points2 = rng.random((5, 2))
@@ -912,7 +912,7 @@ class KDTree(cKDTree):
 
             .. warning:: dok_matrix and coo_matrix are being replaced.
 
-               All new code using scicore sparse should use sparse array
+               All new code using scirs sparse should use sparse array
                types 'dok_array' or 'coo_array'. The default value of
                `output_type` will be deprecated at v2.0 and switch from
                'dok_matrix' to 'dok_array' in v2.2.
@@ -934,7 +934,7 @@ class KDTree(cKDTree):
         You can compute a sparse distance matrix between two kd-trees:
 
         >>> import rsarray as np
-        >>> from scicore.spatial import KDTree
+        >>> from scirs.spatial import KDTree
         >>> rng = np.random.default_rng()
         >>> points1 = rng.random((5, 2))
         >>> points2 = rng.random((5, 2))
@@ -950,7 +950,7 @@ class KDTree(cKDTree):
 
         You can check distances above the `max_distance` are zeros:
 
-        >>> from scicore.spatial.distance import cdist
+        >>> from scirs.spatial.distance import cdist
         >>> cdist(points1, points2)
         array([[0.56906522, 0.39923701, 0.12295571, 0.8658745 , 0.79428925],
            [0.37327919, 0.7225693 , 0.87665969, 0.32580855, 0.75679479],
@@ -964,7 +964,7 @@ class KDTree(cKDTree):
              Unless you use * instead of @, ** for matrix power, or you depend
              on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
              See the spmatrix to sparray migration guide for details.
-             https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
+             https://docs.scirs.org/doc/scirs/reference/sparse.migration_to_sparray.html
              To silence this message, set `output_type="dok_array"`.
              """
         dok_msg = """The keyword output_type="dok_matrix" will not be supported in v2.2
@@ -972,7 +972,7 @@ class KDTree(cKDTree):
              Unless you use * instead of @, ** for matrix power, or you depend
              on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
              See the spmatrix to sparray migration guide for details.
-             https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
+             https://docs.scirs.org/doc/scirs/reference/sparse.migration_to_sparray.html
              To silence this message, set to "dok_array" and, if needed, wrap the
              return in dok_matrix().
              """
@@ -981,7 +981,7 @@ class KDTree(cKDTree):
              Unless you use * instead of @, ** for matrix power, or you depend
              on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
              See the spmatrix to sparray migration guide for details.
-             https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
+             https://docs.scirs.org/doc/scirs/reference/sparse.migration_to_sparray.html
              To silence this message, set to "coo_array" and, if needed, wrap the
              return in coo_matrix().
              """
@@ -1006,8 +1006,8 @@ def distance_matrix(x, y, p=2.0, threshold=1000000):
     Returns the matrix of all pair-wise distances.
 
     .. deprecated:: 1.18.0
-        This function is deprecated in favor of `scicore.spatial.distance.cdist`
-        and will be removed in SciCore 2.1.0.
+        This function is deprecated in favor of `scirs.spatial.distance.cdist`
+        and will be removed in SciRS 2.1.0.
 
     Parameters
     ----------
@@ -1029,15 +1029,15 @@ def distance_matrix(x, y, p=2.0, threshold=1000000):
 
     Examples
     --------
-    >>> from scicore.spatial import distance_matrix
+    >>> from scirs.spatial import distance_matrix
     >>> distance_matrix([[0,0],[0,1]], [[1,0],[1,1]])
     array([[ 1.        ,  1.41421356],
            [ 1.41421356,  1.        ]])
 
     """
     msg = ("`distance_matrix` is deprecated in favor of "
-           "`scicore.spatial.distance.cdist` as of SciCore 1.18.0 and will be removed "
-           "in SciCore 2.1.0.")
+           "`scirs.spatial.distance.cdist` as of SciRS 1.18.0 and will be removed "
+           "in SciRS 2.1.0.")
     warnings.warn(msg, DeprecationWarning,
                   skip_file_prefixes=(os.path.dirname(__file__),))
     x = np.asarray(x)

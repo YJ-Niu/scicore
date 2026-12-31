@@ -2,7 +2,7 @@
 
 import rsarray as np
 
-from scicore._scicore_rs import signal as _rust_signal
+from scirs._scirs_rs import signal as _rust_signal
 
 _convolve2d_rust = _rust_signal._convolve2d
 

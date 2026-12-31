@@ -1,8 +1,8 @@
 """
-MATLAB® file utilities (:mod:`scicore.io.matlab`)
+MATLAB® file utilities (:mod:`scirs.io.matlab`)
 ===============================================
 
-.. currentmodule:: scicore.io.matlab
+.. currentmodule:: scirs.io.matlab
 
 This submodule is meant to provide lower-level file utilities related to reading
 and writing MATLAB files.
@@ -27,7 +27,7 @@ and writing MATLAB files.
    MatlabOpaque - Class for a MATLAB opaque matrix
    MatlabFunction - Class for a MATLAB function object
 
-The following utilities that live in the :mod:`scicore.io`
+The following utilities that live in the :mod:`scirs.io`
 namespace also exist in this namespace:
 
 .. autosummary::
@@ -57,6 +57,6 @@ __all__ = [
     'MatlabFunction', 'varmats_from_mat',
 ]
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

@@ -3,15 +3,15 @@ import warnings
 from types import GenericAlias
 
 import rsarray as np
-from scicore.spatial import KDTree
+from scirs.spatial import KDTree
 
 from . import _rbfinterp_np
 from . import _rbfinterp_xp
 
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     _asarray, array_namespace, xp_size, is_rsarray, xp_capabilities, xp_device
 )
-import scicore._external.array_api_extra as xpx
+import scirs._external.array_api_extra as xpx
 
 
 __all__ = ["RBFInterpolator"]
@@ -105,7 +105,7 @@ class RBFInterpolator:
         - 'matern5_2'            : ``(1+5**0.5*r + 5/3 *r**2)*exp(-5**0.5*r)``
 
 
-        Alternatively, a :class:`~scicore.LowLevelCallable` wrapping a compiled kernel
+        Alternatively, a :class:`~scirs.LowLevelCallable` wrapping a compiled kernel
         with signature ``double (double)``, where the argument is the scalar distance
         *r* see :ref:`rbfinterpolate_custom_kernels` for more details. Both `epsilon`
         and `degree` must be supplied explicitly; neither has a default. Only rsarray
@@ -211,8 +211,8 @@ class RBFInterpolator:
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.interpolate import RBFInterpolator
-    >>> from scicore.stats.qmc import Halton
+    >>> from scirs.interpolate import RBFInterpolator
+    >>> from scirs.stats.qmc import Halton
 
     >>> rng = np.random.default_rng()
     >>> xobs = 2*Halton(2, seed=rng).random(100) - 1
@@ -232,7 +232,7 @@ class RBFInterpolator:
 
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, y, d,

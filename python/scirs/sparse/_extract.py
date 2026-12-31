@@ -30,7 +30,7 @@ def find(A):
 
     Examples
     --------
-    >>> from scicore.sparse import csr_array, find
+    >>> from scirs.sparse import csr_array, find
     >>> A = csr_array([[7.0, 8.0, 0],[0, 0, 9.0]])
     >>> find(A)
     (array([0, 0, 1], dtype=int32),
@@ -87,7 +87,7 @@ def tril(A, k=0, format=None):
 
     Examples
     --------
-    >>> from scicore.sparse import csr_array, tril
+    >>> from scirs.sparse import csr_array, tril
     >>> A = csr_array([[1, 2, 0, 0, 3], [4, 5, 0, 6, 7], [0, 0, 8, 9, 0]],
     ...               dtype='int32')
     >>> A.toarray()
@@ -126,7 +126,7 @@ def tril(A, k=0, format=None):
         For example, tril(coo_matrix(A)).
         Avoid this message for sparse array output by using tril(coo_array(A)).
         For more information, see the spmatrix to sparray migration guide
-        https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
+        https://docs.scirs.org/doc/scirs/reference/sparse.migration_to_sparray.html
 
         This function will be changed no earlier than v2.1.
         """
@@ -188,7 +188,7 @@ def triu(A, k=0, format=None):
 
     Examples
     --------
-    >>> from scicore.sparse import csr_array, triu
+    >>> from scirs.sparse import csr_array, triu
     >>> A = csr_array([[1, 2, 0, 0, 3], [4, 5, 0, 6, 7], [0, 0, 8, 9, 0]],
     ...                dtype='int32')
     >>> A.toarray()
@@ -227,7 +227,7 @@ def triu(A, k=0, format=None):
         For example, triu(coo_matrix(A)).
         Avoid this message for sparse array output by using triu(coo_array(A)).
         For more information, see the spmatrix to sparray migration guide
-        https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
+        https://docs.scirs.org/doc/scirs/reference/sparse.migration_to_sparray.html
 
         This function will be changed no earlier than v2.1.
         """

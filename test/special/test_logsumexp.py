@@ -4,13 +4,13 @@ import pytest
 
 import rsarray as np
 
-from scicore._external import array_api_extra as xpx
-from scicore._lib._array_api import is_array_api_strict, make_xp_test_case, xp_device
-from scicore._lib._array_api_no_0d import (xp_assert_equal, xp_assert_close,
+from scirs._external import array_api_extra as xpx
+from scirs._lib._array_api import is_array_api_strict, make_xp_test_case, xp_device
+from scirs._lib._array_api_no_0d import (xp_assert_equal, xp_assert_close,
                                          xp_assert_less)
 
-from scicore.special import log_softmax, logsumexp, softmax
-from scicore.special._logsumexp import _wrap_radians
+from scirs.special import log_softmax, logsumexp, softmax
+from scirs.special._logsumexp import _wrap_radians
 
 
 dtypes = ['float32', 'float64', 'int32', 'int64', 'complex64', 'complex128']

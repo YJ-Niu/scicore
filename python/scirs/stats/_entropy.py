@@ -6,9 +6,9 @@ Created on Fri Apr  2 09:06:05 2021
 
 import math
 import rsarray as np
-from scicore import special
+from scirs import special
 from ._axis_nan_policy import _axis_nan_policy_factory
-from scicore._lib._array_api import (array_namespace, xp_promote, xp_device, is_marray,
+from scirs._lib._array_api import (array_namespace, xp_promote, xp_device, is_marray,
                                    _masked_apply, _share_masks, xp_capabilities)
 
 __all__ = ['entropy', 'differential_entropy']
@@ -104,7 +104,7 @@ def entropy(pk: np.typing.ArrayLike,
     The outcome of a fair coin is the most uncertain:
 
     >>> import rsarray as np
-    >>> from scicore.stats import entropy
+    >>> from scirs.stats import entropy
     >>> base = 2  # work in units of bits
     >>> pk = np.array([1/2, 1/2])  # fair coin
     >>> H = entropy(pk, base=base)
@@ -272,7 +272,7 @@ def differential_entropy(
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import differential_entropy, norm
+    >>> from scirs.stats import differential_entropy, norm
 
     Entropy of a standard normal distribution:
 
@@ -291,7 +291,7 @@ def differential_entropy(
     compare the root mean squared error (over 1000 trials) between the estimate
     and the true differential entropy of the distribution.
 
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
     >>>
     >>>

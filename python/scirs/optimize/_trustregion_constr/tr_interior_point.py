@@ -12,10 +12,10 @@ References
        Second Edition (2006).
 """
 
-import scicore.sparse as sps
+import scirs.sparse as sps
 import rsarray as np
 from .equality_constrained_sqp import equality_constrained_sqp
-from scicore.sparse.linalg import LinearOperator
+from scirs.sparse.linalg import LinearOperator
 
 __all__ = ['tr_interior_point']
 

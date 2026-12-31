@@ -23,4 +23,4 @@ There are two shape parameters :math:`a,b>0` and the support is :math:`x\in\left
 
      h\left[X\right]=\frac{1}{2}\log\left(ab\right)+\log\left[\log\left(\frac{b}{a}\right)\right].
 
-Implementation: `scicore.stats.loguniform`.
+Implementation: `scirs.stats.loguniform`.

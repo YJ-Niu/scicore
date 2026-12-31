@@ -1,6 +1,6 @@
 """Pure-Python replacement for the deleted C ``_quadpack`` extension.
 
-Implements the QUADPACK drivers used by ``scicore.integrate._quadpack_py``:
+Implements the QUADPACK drivers used by ``scirs.integrate._quadpack_py``:
 
 * ``_qagse`` — adaptive 10-point Gauss-Legendre quadrature with interval
   bisection on finite intervals (the error indicator compares the rule on

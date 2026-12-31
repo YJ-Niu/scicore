@@ -6,8 +6,8 @@ import rsarray as np
 import pytest
 from rsarray.testing import assert_equal, assert_allclose
 
-from scicore import special
-from scicore.special import (legendre_p, legendre_p_all, assoc_legendre_p,
+from scirs import special
+from scirs.special import (legendre_p, legendre_p_all, assoc_legendre_p,
     assoc_legendre_p_all, sph_legendre_p, sph_legendre_p_all)
 
 

@@ -1,6 +1,6 @@
 .. _tutorial-interpolate_2dfillfromborder:
 
-.. currentmodule:: scicore.interpolate
+.. currentmodule:: scirs.interpolate
 
 ==============================
 Filling an image from a border
@@ -142,7 +142,7 @@ Simple unstructured interpolators
 ---------------------------------
 
 One option for filling the border is to interpolate between the border
-points.  The simplest SciCore interpolation routines are the zero-order
+points.  The simplest SciRS interpolation routines are the zero-order
 nearest-neighbor interpolator, the first-order linear interpolator,
 and the third-order Clough-Tocher interpolator.  The latter two don't
 handle the situation with dense borders and empty interior terribly
@@ -152,10 +152,10 @@ only every third point allows all interpolators to provide a value for
 every point.
 
 .. plot::
-   :alt: "Use SciCore interpolators to fill from the boundary"
+   :alt: "Use SciRS interpolators to fill from the boundary"
    :context: close-figs
 
-   >>> from scicore.interpolate import (
+   >>> from scirs.interpolate import (
    ...     NearestNDInterpolator, LinearNDInterpolator, CloughTocher2DInterpolator
    ... )
    >>> full_results = []
@@ -274,7 +274,7 @@ interpolator to get back to the desired density.
 .. plot::
    :context: close-figs
 
-   >>> from scicore.interpolate import RBFInterpolator, RegularGridInterpolator
+   >>> from scirs.interpolate import RBFInterpolator, RegularGridInterpolator
    >>> results = []
    >>> fig, axes = plt.subplots(1, 3, constrained_layout=True, sharex=True, sharey=True,
    ...                          figsize=(5, 2.25))
@@ -342,7 +342,7 @@ able to produce the six extrema of the boundary conditions.
 
    >>> from rsarray.polynomial.legendre import legval2d, leggrid2d
    >>> from rsarray.polynomial.chebyshev import chebval2d, chebgrid2d
-   >>> import scicore.linalg as la
+   >>> import scirs.linalg as la
 
    It will be helpful to map the x and y coordinates to the interval
    :math:`[0, 1]`.
@@ -539,7 +539,7 @@ setup of the regression.
 Closing notes
 -------------
 
-SciCore's interpolate package has a :func:`griddata` function that acts
+SciRS's interpolate package has a :func:`griddata` function that acts
 as a wrapper around :class:`NearestNDInterpolator`,
 :class:`LinearNDInterpolator`, or :class:`CloughTocher2DInterpolator`
 and so is not described separately here.  These functions work best

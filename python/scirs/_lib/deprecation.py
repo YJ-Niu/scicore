@@ -1,7 +1,7 @@
 from inspect import Parameter, signature
 import functools
 import warnings
-from scicore._lib._docscrape import FunctionDoc
+from scirs._lib._docscrape import FunctionDoc
 
 
 __all__ = ["_deprecated"]
@@ -59,7 +59,7 @@ def deprecate_cython_api(module, routine_name, new_name=None, message=None):
     Parameters
     ----------
     module : module
-        Public Cython API module (e.g. scicore.linalg.cython_blas).
+        Public Cython API module (e.g. scirs.linalg.cython_blas).
     routine_name : str
         Name of the routine to deprecate. May also be a fused-type
         routine (in which case its all specializations are deprecated).
@@ -73,10 +73,10 @@ def deprecate_cython_api(module, routine_name, new_name=None, message=None):
     Usually, this function would be used in the top-level of the
     module ``.pyx`` file:
 
-    >>> from scicore._lib.deprecation import deprecate_cython_api
-    >>> import scicore.linalg.cython_blas as mod
+    >>> from scirs._lib.deprecation import deprecate_cython_api
+    >>> import scirs.linalg.cython_blas as mod
     >>> deprecate_cython_api(mod, "dgemm", "dgemm_new",
-    ...                      message="Deprecated in Scicore 1.5.0")
+    ...                      message="Deprecated in Scirs 1.5.0")
     >>> del deprecate_cython_api, mod
 
     After this, Cython modules that use the deprecated function emit a
@@ -153,7 +153,7 @@ def _deprecate_positional_args(func=None, *, version=None,
             intersection = deprecated_args.intersection(kwargs)
             if intersection:
                 message = (f"Arguments {intersection} are deprecated, whether passed "
-                           "by position or keyword. They will be removed in SciCore "
+                           "by position or keyword. They will be removed in SciRS "
                            f"{version}. ")
                 message += custom_message
                 warnings.warn(message, category=DeprecationWarning, stacklevel=3)
@@ -173,7 +173,7 @@ def _deprecate_positional_args(func=None, *, version=None,
                 (
                     f"You are passing as positional arguments: {args_msg}. "
                     "Please change your invocation to use keyword arguments. "
-                    f"From SciCore {version}, passing these as positional "
+                    f"From SciRS {version}, passing these as positional "
                     "arguments will result in an error."
                 ),
                 DeprecationWarning,
@@ -188,11 +188,11 @@ def _deprecate_positional_args(func=None, *, version=None,
         admonition = f"""
 .. deprecated:: {version}
     Use of argument(s) ``{kwonly_extra_args}`` by position is deprecated; beginning in
-    SciCore {version}, these will be keyword-only. """
+    SciRS {version}, these will be keyword-only. """
         if deprecated_args:
             admonition += (f"Argument(s) ``{deprecated_args}`` are deprecated, whether "
                            "passed by position or keyword; they will be removed in "
-                           f"SciCore {version}. ")
+                           f"SciRS {version}. ")
         admonition += custom_message
         doc['Extended Summary'] += [admonition]
 

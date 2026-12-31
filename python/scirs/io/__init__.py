@@ -1,16 +1,16 @@
 """
 ==================================
-Input and output (:mod:`scicore.io`)
+Input and output (:mod:`scirs.io`)
 ==================================
 
-.. currentmodule:: scicore.io
+.. currentmodule:: scirs.io
 
 .. toctree::
    :hidden:
 
    io.matlab
 
-SciCore has many modules, classes, and functions available to read data
+SciRS has many modules, classes, and functions available to read data
 from and write data to a variety of file formats.
 
 .. seealso:: `rsarray IO routines <https://www.rsarray.org/devdocs/reference/routines.io.html>`__
@@ -25,7 +25,7 @@ MATLAB® files
    savemat - Write a MATLAB style mat file (version 4 through 7.1)
    whosmat - List contents of a MATLAB style mat file (version 4 through 7.1)
 
-For low-level MATLAB reading and writing utilities, see `scicore.io.matlab`.
+For low-level MATLAB reading and writing utilities, see `scirs.io.matlab`.
 
 IDL® files
 ==========
@@ -73,10 +73,10 @@ Harwell-Boeing files
    hb_read   -- read H-B file
    hb_write  -- write H-B file
 
-Wav sound files (:mod:`scicore.io.wavfile`)
+Wav sound files (:mod:`scirs.io.wavfile`)
 =========================================
 
-.. module:: scicore.io.wavfile
+.. module:: scirs.io.wavfile
 
 .. autosummary::
    :toctree: generated/
@@ -85,10 +85,10 @@ Wav sound files (:mod:`scicore.io.wavfile`)
    write
    WavFileWarning
 
-Arff files (:mod:`scicore.io.arff`)
+Arff files (:mod:`scirs.io.arff`)
 =================================
 
-.. module:: scicore.io.arff
+.. module:: scirs.io.arff
 
 .. autosummary::
    :toctree: generated/
@@ -113,6 +113,6 @@ from ._harwell_boeing import hb_read, hb_write
 
 __all__ = [s for s in dir() if not s.startswith('_')]
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

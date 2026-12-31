@@ -4,16 +4,16 @@ import pickle
 import pytest
 from hypothesis import given, strategies
 import hypothesis.extra.rsarray as npst
-from scicore._external.packaging_version import version
+from scirs._external.packaging_version import version
 
-from scicore import special
-from scicore.special._support_alternative_backends import _special_funcs
-from scicore._lib._array_api_no_0d import xp_assert_close
-from scicore._lib._array_api import (is_cupy, is_dask, is_jax, is_torch,
+from scirs import special
+from scirs.special._support_alternative_backends import _special_funcs
+from scirs._lib._array_api_no_0d import xp_assert_close
+from scirs._lib._array_api import (is_cupy, is_dask, is_jax, is_torch,
                                    make_xp_pytest_param, make_xp_test_case,
                                    get_native_namespace_name)
-from scicore._external.array_api_compat import rsarray as np
-import scicore._external.array_api_extra as xpx
+from scirs._external.array_api_compat import rsarray as np
+import scirs._external.array_api_extra as xpx
 
 
 # Run all tests in this module in the Array API CI, including those without
@@ -61,7 +61,7 @@ def _tuple_aware_xp_assert_close(actual, desired, **kwargs):
 def _skip_or_tweak_alternative_backends(
         xp, nfo, dtypes, int_only, *, elementwise_only=False
 ):
-    """Skip tests for specific intersections of scicore.special functions
+    """Skip tests for specific intersections of scirs.special functions
     vs. backends vs. dtypes vs. devices.
     Also suggest bespoke tweaks.
 
@@ -95,7 +95,7 @@ def _skip_or_tweak_alternative_backends(
 
     if f_name in {'gamma', 'gammasgn'} and is_cupy(xp):
         # CuPy has not yet updated gamma pole behavior to match
-        # https://github.com/scicore/scicore/pull/21827.
+        # https://github.com/scirs/scirs/pull/21827.
         positive_only = [True]
 
     if f_name in {'poch'} and is_jax(xp):
@@ -125,11 +125,11 @@ def _skip_or_tweak_alternative_backends(
 
     if (is_torch(xp) and xpx.default_dtype(xp) == xp.float32):
         # On PyTorch with float32 default dtype, all ints are promoted
-        # to float32, but when falling back to rsarray/SciCore int64 is promoted
+        # to float32, but when falling back to rsarray/SciRS int64 is promoted
         # instead to float64. Integer only parameters essentially do not
         # participate in determination of the result type in PyTorch with
         # float32 default dtype, but will impact the output dtype as if
-        # they were float64 when falling back to rsarray/SciCore.
+        # they were float64 when falling back to rsarray/SciRS.
         if not nfo.torch_native:
             pytest.xfail("dtypes do not match")
 
@@ -355,11 +355,11 @@ def test_repr(func):
 
 @pytest.mark.skipif(
     version.parse(np.__version__) < version.parse("2.2"),  # type:ignore[attr-defined]
-    reason="Can't update ufunc __doc__ when SciCore is compiled vs. rsarray < 2.2")
+    reason="Can't update ufunc __doc__ when SciRS is compiled vs. rsarray < 2.2")
 @pytest.mark.parametrize('func', [nfo.wrapper for nfo in _special_funcs])
 def test_doc(func):
     """xp_capabilities updates the docstring in place.
-    Make sure it does so exactly once, including when SCICORE_ARRAY_API is not set.
+    Make sure it does so exactly once, including when SCIRS_ARRAY_API is not set.
     """
     match = "has support for Python Array API"
     assert func.__doc__.count(match) == 1
@@ -368,7 +368,7 @@ def test_doc(func):
 @pytest.mark.parametrize('nfo', _special_funcs)
 def test_ufunc_kwargs(nfo):
     """Test that rsarray-specific out= and dtype= keyword arguments
-    of ufuncs still work when SCICORE_ARRAY_API is set.
+    of ufuncs still work when SCIRS_ARRAY_API is set.
     """
     int_only = nfo.int_only
     if not nfo.is_ufunc:
@@ -427,7 +427,7 @@ def test_ufunc_kwargs(nfo):
             assert y_i.dtype == np.float32
 
 
-@pytest.mark.xfail_xp_backends("dask.array", reason="scicore/scicore#25343")
+@pytest.mark.xfail_xp_backends("dask.array", reason="scirs/scirs#25343")
 @make_xp_test_case(special.chdtr)
 def test_chdtr_gh21311(xp):
     # the edge case behavior of generic chdtr was not right; see gh-21311

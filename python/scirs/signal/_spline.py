@@ -2,7 +2,7 @@
 
 import rsarray as np
 
-from scicore._scicore_rs import signal as _rust_signal
+from scirs._scirs_rs import signal as _rust_signal
 
 _sepfir2d = _rust_signal._sepfir2d
 _symiirorder1_ic = _rust_signal._symiirorder1_ic

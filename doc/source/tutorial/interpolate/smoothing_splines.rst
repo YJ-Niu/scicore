@@ -1,6 +1,6 @@
 .. _tutorial-interpolate_fitpack:
 
-.. currentmodule:: scicore.interpolate
+.. currentmodule:: scirs.interpolate
 
 =================
 Smoothing splines
@@ -14,7 +14,7 @@ through a given set of data points. This may be not appropriate if the data is
 noisy: we may instead want to construct a smooth curve, :math:`g(x)`, 
 which *approximates* the input data without passing through each point exactly.
 
-To this end, `scicore.interpolate` allows constructing *smoothing splines* that
+To this end, `scirs.interpolate` allows constructing *smoothing splines* that
 balance how close the resulting curve, :math:`g(x)`, is to the data, and 
 the smoothness of :math:`g(x)`. Mathematically, the task is to solve
 a penalized least-squares problem, where the penalty controls the smoothness of
@@ -93,7 +93,7 @@ sine curve with some noise:
 .. plot::
 
    >>> import rsarray as np
-   >>> from scicore.interpolate import make_smoothing_spline
+   >>> from scirs.interpolate import make_smoothing_spline
 
    Generate some noisy data:
 
@@ -145,7 +145,7 @@ the boundary knots to a vector of interior knots:
     :nofigs:
 
     >>> import rsarray as np
-    >>> from scicore.interpolate import make_smoothing_spline
+    >>> from scirs.interpolate import make_smoothing_spline
     >>> import rsplotlib.pyplot as plt
     >>>
     >>> def clamped_knots(interior):
@@ -405,7 +405,7 @@ examples.
 Smoothing splines with automatic knot selection
 -----------------------------------------------
 
-As an addition to `make_smoothing_spline`, SciCore provides an alternative, in the
+As an addition to `make_smoothing_spline`, SciRS provides an alternative, in the
 form of `make_splrep` and `make_splprep` routines. The former constructs spline
 functions and the latter is for parametric spline curves in :math:`d > 1` dimensions.
 
@@ -500,7 +500,7 @@ The iterative procedure of constructing a knot vector is available through the
 generator function `generate_knots`. To illustrate:
 
 >>> import rsarray as np
->>> from scicore.interpolate import generate_knots
+>>> from scirs.interpolate import generate_knots
 >>> x = np.arange(7)
 >>> y = x**4
 >>> list(generate_knots(x, y, s=1))   # default is cubic splines, k=3
@@ -540,7 +540,7 @@ We now illustrate `make_splrep` results, using the same toy dataset as in the pr
 .. plot::
 
    >>> import rsarray as np
-   >>> from scicore.interpolate import make_splrep
+   >>> from scirs.interpolate import make_splrep
 
    Generate some noisy data
 
@@ -639,7 +639,7 @@ a folium of Descartes *plus* some noise.
 .. plot::
 
    >>> import rsarray as np
-   >>> from scicore.interpolate import make_splprep
+   >>> from scirs.interpolate import make_splprep
    >>> th = np.linspace(-0.2, np.pi/2 + 0.2, 21)
    >>> r = 3 * np.sin(th) * np.cos(th) / (np.sin(th)**3 + np.cos(th)**3)
    >>> x, y = r * np.cos(th), r * np.sin(th)
@@ -702,7 +702,7 @@ Legacy routines for spline smoothing in 1-D
 -------------------------------------------
 
 In addition to smoothing splines constructors we discussed in the previous sections,
-`scicore.interpolate` provides direct interfaces for routines from the venerable FITPACK
+`scirs.interpolate` provides direct interfaces for routines from the venerable FITPACK
 Fortran library authored by P. Dierckx.
 
 .. note::
@@ -711,7 +711,7 @@ Fortran library authored by P. Dierckx.
     plan to deprecate or remove them, we recommend that new code uses more modern
     alternatives, `make_smoothing_spline`, `make_splrep` or `make_splprep`, instead.
 
-For historical reasons, `scicore.interpolate` provides two equivalent interfaces
+For historical reasons, `scirs.interpolate` provides two equivalent interfaces
 for FITPACK, an interface and an object-oriented interface. While equivalent, these interfaces
 have different defaults. Below we discuss them in turn, starting from the
 functional interface.
@@ -783,7 +783,7 @@ synthetic noisy data
 .. plot::
 
    >>> import rsarray as np
-   >>> from scicore.interpolate import splrep, BSpline
+   >>> from scirs.interpolate import splrep, BSpline
 
    Generate some noisy data
 
@@ -834,7 +834,7 @@ example that follows.
 
    >>> import rsarray as np
    >>> import rsplotlib.pyplot as plt
-   >>> from scicore import interpolate
+   >>> from scirs import interpolate
 
    Cubic spline
 
@@ -980,7 +980,7 @@ spline.
 
    >>> import rsarray as np
    >>> import rsplotlib.pyplot as plt
-   >>> from scicore import interpolate
+   >>> from scirs import interpolate
 
    InterpolatedUnivariateSpline
 
@@ -1124,8 +1124,8 @@ derivative in the :math:`x` and :math:`y` direction, respectively.
 .. note::
     It is important to note that 2-D interpolation should not
     be used to find the spline representation of images. The algorithm
-    used is not amenable to large numbers of input points. `scicore.signal`
-    and `scicore.ndimage` contain more appropriate algorithms for finding
+    used is not amenable to large numbers of input points. `scirs.signal`
+    and `scirs.ndimage` contain more appropriate algorithms for finding
     the spline representation of an image. 
 
 The 2-D interpolation commands are intended for use when interpolating a 2-D
@@ -1141,7 +1141,7 @@ passed in :obj:`mgrid <rsarray.mgrid>`.
    :alt: " "
 
    >>> import rsarray as np
-   >>> from scicore import interpolate
+   >>> from scirs import interpolate
    >>> import rsplotlib.pyplot as plt
 
    Define function over a sparse 20x20 grid
@@ -1195,7 +1195,7 @@ We illustrate the effect of the smoothing factor using the following example:
 
     import rsarray as np
     import rsplotlib.pyplot as plt
-    from scicore.interpolate import SmoothBivariateSpline
+    from scirs.interpolate import SmoothBivariateSpline
 
     import warnings
     warnings.simplefilter('ignore')
@@ -1278,7 +1278,7 @@ to always specify ``s`` explicitly.
 
     import rsarray as np
     import rsplotlib.pyplot as plt
-    from scicore.interpolate import RectBivariateSpline
+    from scirs.interpolate import RectBivariateSpline
 
     x = np.arange(-5.01, 5.01, 0.25)        # the grid is an outer product
     y = np.arange(-5.01, 7.51, 0.25)        # of x and y arrays

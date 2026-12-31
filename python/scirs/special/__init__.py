@@ -1,9 +1,9 @@
 """
 ========================================
-Special functions (:mod:`scicore.special`)
+Special functions (:mod:`scirs.special`)
 ========================================
 
-.. currentmodule:: scicore.special
+.. currentmodule:: scirs.special
 
 .. toctree::
    :hidden:
@@ -20,7 +20,7 @@ in the section description.
 
 .. seealso::
 
-   `scicore.special.cython_special` -- Typed Cython versions of special functions
+   `scirs.special.cython_special` -- Typed Cython versions of special functions
 
 
 Error handling
@@ -217,7 +217,7 @@ Struve functions
 Raw statistical functions
 -------------------------
 
-.. seealso:: :mod:`scicore.stats`: Friendly versions of these functions.
+.. seealso:: :mod:`scirs.stats`: Friendly versions of these functions.
 
 Binomial distribution
 ^^^^^^^^^^^^^^^^^^^^^
@@ -821,7 +821,7 @@ from ._spherical_bessel import (
 # through _support_alternative_backends. This confuses the type checker though
 # so import them when type checking. Importing them in the regular code path
 # breaks test_support_alternative_backends.py due to the vagaries of how
-# those tests are set up. TODO: Do the setup of delegation in scicore.special
+# those tests are set up. TODO: Do the setup of delegation in scirs.special
 # in a more principled way.
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
@@ -852,7 +852,7 @@ __all__ += [
     'poisson_binom_cdf',
 ]
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester
 del TYPE_CHECKING

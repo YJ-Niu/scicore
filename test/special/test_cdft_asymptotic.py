@@ -3,7 +3,7 @@
 
 import rsarray as np
 from rsarray.testing import assert_allclose, assert_equal
-from scicore.special import stdtr, stdtrit, ndtr, ndtri
+from scirs.special import stdtr, stdtrit, ndtr, ndtri
 
 
 def test_stdtr_vs_R_large_df():

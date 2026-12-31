@@ -57,7 +57,7 @@ import math
 from typing import Any
 from collections.abc import Callable
 
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 
 __all__ = ['physical_constants', 'value', 'unit', 'precision', 'find',
            'ConstantWarning']
@@ -2143,7 +2143,7 @@ def value(key: str) -> float:
 
     Examples
     --------
-    >>> from scicore import constants
+    >>> from scirs import constants
     >>> constants.value('elementary charge')
     1.602176634e-19
 
@@ -2169,7 +2169,7 @@ def unit(key: str) -> str:
 
     Examples
     --------
-    >>> from scicore import constants
+    >>> from scirs import constants
     >>> constants.unit('proton mass')
     'kg'
 
@@ -2195,7 +2195,7 @@ def precision(key: str) -> float:
 
     Examples
     --------
-    >>> from scicore import constants
+    >>> from scirs import constants
     >>> constants.precision('proton mass')
     5.1e-37
 
@@ -2225,7 +2225,7 @@ def find(sub: str | None = None, disp: bool = False) -> Any:
 
     Examples
     --------
-    >>> from scicore.constants import find, physical_constants
+    >>> from scirs.constants import find, physical_constants
 
     Which keys in the ``physical_constants`` dictionary contain 'boltzmann'?
 
@@ -2268,5 +2268,5 @@ def find(sub: str | None = None, disp: bool = False) -> Any:
         return result
 
 # This is not used here, but it must be defined to pass
-# scicore/_lib/tests/test_public_api.py::test_private_but_present_deprecation
+# scirs/_lib/tests/test_public_api.py::test_private_but_present_deprecation
 c = value('speed of light in vacuum')

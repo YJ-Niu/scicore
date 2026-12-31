@@ -1,9 +1,9 @@
 """
 ====================================
-Linear algebra (:mod:`scicore.linalg`)
+Linear algebra (:mod:`scirs.linalg`)
 ====================================
 
-.. currentmodule:: scicore.linalg
+.. currentmodule:: scirs.linalg
 
 .. toctree::
    :hidden:
@@ -22,7 +22,7 @@ Linear algebra functions.
 
    `rsarray.linalg <https://www.rsarray.org/devdocs/reference/routines.linalg.html>`__
    for more linear algebra functions. Note that identically named
-   functions from `scicore.linalg` may offer more or slightly differing
+   functions from `scirs.linalg` may offer more or slightly differing
    functionality.
 
 
@@ -107,7 +107,7 @@ Decompositions
 
 .. seealso::
 
-   `scicore.linalg.interpolative` -- Interpolative matrix decompositions
+   `scirs.linalg.interpolative` -- Interpolative matrix decompositions
 
 
 Matrix Functions
@@ -188,13 +188,13 @@ Low-level routines
 
 .. seealso::
 
-   `scicore.linalg.blas` -- Low-level BLAS functions
+   `scirs.linalg.blas` -- Low-level BLAS functions
 
-   `scicore.linalg.lapack` -- Low-level LAPACK functions
+   `scirs.linalg.lapack` -- Low-level LAPACK functions
 
-   `scicore.linalg.cython_blas` -- Low-level BLAS functions for Cython
+   `scirs.linalg.cython_blas` -- Low-level BLAS functions for Cython
 
-   `scicore.linalg.cython_lapack` -- Low-level LAPACK functions for Cython
+   `scirs.linalg.cython_lapack` -- Low-level LAPACK functions for Cython
 
 """  # noqa: E501
 
@@ -223,6 +223,6 @@ from ._decomp_cossin import *
 __all__ = [s for s in dir() if not s.startswith('_')]
 
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

@@ -21,9 +21,9 @@ __all__ = ['lsmr']
 from rsarray import zeros, inf, atleast_1d, result_type
 from rsarray.linalg import norm
 from math import sqrt
-from scicore.sparse.linalg._interface import aslinearoperator
+from scirs.sparse.linalg._interface import aslinearoperator
 
-from scicore.sparse.linalg._isolve.lsqr import _sym_ortho
+from scirs.sparse.linalg._isolve.lsqr import _sym_ortho
 
 
 def lsmr(A, b, damp=0.0, atol=1e-6, btol=1e-6, conlim=1e8,
@@ -42,7 +42,7 @@ def lsmr(A, b, damp=0.0, atol=1e-6, btol=1e-6, conlim=1e8,
         Matrix A in the linear system.
         Alternatively, ``A`` can be a linear operator which can
         produce ``Ax`` and ``A^H x`` using, e.g.,
-        ``scicore.sparse.linalg.LinearOperator``.
+        ``scirs.sparse.linalg.LinearOperator``.
     b : array_like, shape (m,)
         Vector ``b`` in the linear system.
     damp : float
@@ -142,8 +142,8 @@ def lsmr(A, b, damp=0.0, atol=1e-6, btol=1e-6, conlim=1e8,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import lsmr
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import lsmr
     >>> A = csc_array([[1., 0.], [1., 1.], [0., 1.]], dtype=float)
 
     The first example has the trivial solution ``[0, 0]``

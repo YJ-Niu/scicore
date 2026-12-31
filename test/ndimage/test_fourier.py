@@ -1,7 +1,7 @@
 import math
 import rsarray as np
 
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     xp_assert_equal,
     assert_array_almost_equal,
     assert_almost_equal,
@@ -12,7 +12,7 @@ from scicore._lib._array_api import (
 
 import pytest
 
-from scicore import ndimage
+from scirs import ndimage
 
 skip_xp_backends = pytest.mark.skip_xp_backends
 

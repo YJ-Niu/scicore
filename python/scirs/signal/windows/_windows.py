@@ -4,13 +4,13 @@ import math
 import numbers
 import operator
 import warnings
-from scicore._lib import doccer
+from scirs._lib import doccer
 
-from scicore import linalg, special, fft as sp_fft
-from scicore._lib._array_api import (array_namespace, xp_compat_namespace,
+from scirs import linalg, special, fft as sp_fft
+from scirs._lib._array_api import (array_namespace, xp_compat_namespace,
                                    xp_device)
-from scicore._lib._array_api import xp_capabilities
-from scicore._external import array_api_extra as xpx
+from scirs._lib._array_api import xp_capabilities
+from scirs._external import array_api_extra as xpx
 
 __all__ = ['boxcar', 'triang', 'parzen', 'bohman', 'blackman', 'nuttall',
            'blackmanharris', 'flattop', 'bartlett', 'barthann',
@@ -119,8 +119,8 @@ def general_cosine(M, a, sym=True):
     the sidelobe level in red:
 
     >>> import rsarray as np
-    >>> from scicore.signal.windows import general_cosine
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs.signal.windows import general_cosine
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = general_cosine(1000, HFT90D, sym=False)
@@ -217,8 +217,8 @@ def boxcar(M, sym=True, *, xp=None, device=None):
 
     >>> import rsarray as np
     >>> from rsplotlib import pyplot as plt
-    >>> from scicore.fft import fft, fftfreq, fftshift
-    >>> from scicore.signal.windows import boxcar
+    >>> from scirs.fft import fft, fftfreq, fftshift
+    >>> from scirs.signal.windows import boxcar
     ...
     >>> N, T = 10, 1/10  # number of samples and sampling interval in seconds
     >>> t_w = np.arange(N) * T  # sample times
@@ -321,8 +321,8 @@ def triang(M, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.triang(51)
@@ -391,8 +391,8 @@ def parzen(M, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.parzen(51)
@@ -453,8 +453,8 @@ def bohman(M, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.bohman(51)
@@ -550,8 +550,8 @@ def blackman(M, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.blackman(51)
@@ -617,8 +617,8 @@ def nuttall(M, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.nuttall(51)
@@ -672,8 +672,8 @@ def blackmanharris(M, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.blackmanharris(51)
@@ -741,8 +741,8 @@ def flattop(M, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.flattop(51)
@@ -839,8 +839,8 @@ def bartlett(M, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.bartlett(51)
@@ -980,8 +980,8 @@ def hann(M, sym=True, *, xp=None, device=None):
 
     >>> import rsarray as np
     >>> from rsplotlib import pyplot as plt
-    >>> from scicore.fft import fft, fftfreq
-    >>> from scicore.signal.windows import hann
+    >>> from scirs.fft import fft, fftfreq
+    >>> from scirs.signal.windows import hann
     ...
     >>> M, T = 10, 1/10  # number of samples and sampling interval in seconds
     >>> k, tau = np.arange(M) * T, M*T  # sample times and window width in seconds
@@ -1078,8 +1078,8 @@ def tukey(M, alpha=0.5, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.tukey(51)
@@ -1153,8 +1153,8 @@ def barthann(M, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.barthann(51)
@@ -1250,8 +1250,8 @@ def general_hamming(M, alpha, sym=True, *, xp=None, device=None):
     plot these different windows.
 
     >>> import rsarray as np
-    >>> from scicore.signal.windows import general_hamming
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs.signal.windows import general_hamming
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> fig1, spatial_plot = plt.subplots()
@@ -1337,8 +1337,8 @@ def hamming(M, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.hamming(51)
@@ -1449,8 +1449,8 @@ def kaiser(M, beta, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.kaiser(51, beta=14)
@@ -1535,7 +1535,7 @@ def kaiser_bessel_derived(M, beta, *, sym=True, xp=None, device=None):
     reference [2]_:
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots()
     >>> N = 50
@@ -1609,8 +1609,8 @@ def gaussian(M, std, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.gaussian(51, std=7)
@@ -1684,8 +1684,8 @@ def general_gaussian(M, p, sig, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.general_gaussian(51, p=1.5, sig=7)
@@ -1786,8 +1786,8 @@ def chebwin(M, at, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.chebwin(51, at=100)
@@ -1829,7 +1829,7 @@ def chebwin(M, at, sym=True, *, xp=None, device=None):
     x = beta * xp.cos(xp.pi * k / M)
     # Find the window's DFT coefficients
     # Use analytic definition of Chebyshev polynomial instead of expansion
-    # from scicore.special. Using the expansion in scicore.special leads to errors.
+    # from scirs.special. Using the expansion in scirs.special leads to errors.
     one = xp.asarray(1, dtype=x.dtype, device=device)
     p = xp.where(
         x > 1,
@@ -1889,8 +1889,8 @@ def cosine(M, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.cosine(51)
@@ -1967,8 +1967,8 @@ def exponential(M, center=None, tau=1., sym=True, *, xp=None, device=None):
     Plot the symmetric window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> M = 51
@@ -2076,8 +2076,8 @@ def taylor(M, nbar=4, sll=30, norm=True, sym=True, *, xp=None, device=None):
     Plot the window and its frequency response:
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
 
     >>> window = signal.windows.taylor(51, nbar=20, sll=100, norm=False)
@@ -2194,7 +2194,7 @@ def dpss(M, NW, Kmax=None, sym=True, norm=None, return_ratios=False,
 
     For very long signals (e.g., 1e6 elements), it can be useful to compute
     windows orders of magnitude shorter and use interpolation (e.g.,
-    `scicore.interpolate.interp1d`) to obtain tapers of length `M`,
+    `scirs.interpolate.interp1d`) to obtain tapers of length `M`,
     but this in general will not preserve orthogonality between the tapers.
 
     .. versionadded:: 1.1
@@ -2219,7 +2219,7 @@ def dpss(M, NW, Kmax=None, sym=True, norm=None, return_ratios=False,
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.signal import windows, freqz
+    >>> from scirs.signal import windows, freqz
     >>> M = 51
     >>> fig, axes = plt.subplots(3, 2, figsize=(5, 7))
     >>> for ai, alpha in enumerate((1, 3, 5)):
@@ -2461,8 +2461,8 @@ def lanczos(M, *, sym=True, xp=None, device=None):
     Plot the window
 
     >>> import rsarray as np
-    >>> from scicore.signal.windows import lanczos
-    >>> from scicore.fft import fft, fftshift
+    >>> from scirs.signal.windows import lanczos
+    >>> from scirs.fft import fft, fftshift
     >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1)
     >>> window = lanczos(51)
@@ -2561,13 +2561,13 @@ def get_window(window, Nx, fftbins=True, *, xp=None, device=None):
     r"""Convenience function for creating various windows.
 
     This function is a wrapper for the window functions provided in the
-    `scicore.signal.windows` namespace.
+    `scirs.signal.windows` namespace.
 
     Parameters
     ----------
     window : str | tuple | float
         Either a string with the window name or a tuple consisting of window name and
-        window parameters. If it is a float, a `~scicore.signal.kaiser` window is
+        window parameters. If it is a float, a `~scirs.signal.kaiser` window is
         created with `window` being the shape parameter. Consult the Notes below for
         more details.
     Nx : int
@@ -2575,7 +2575,7 @@ def get_window(window, Nx, fftbins=True, *, xp=None, device=None):
     fftbins : bool, optional
         If ``True`` (default), create a periodic window, ready to use with `ifftshift`
         and be multiplied by the result of an FFT (see also
-        :func:`~scicore.fft.fftfreq`). If ``False``, create a symmetric window, for use
+        :func:`~scirs.fft.fftfreq`). If ``False``, create a symmetric window, for use
         in filter design. This parameter is ignored, if the window name in the
         `window` parameter has a suffix ``'_periodic'`` or ``'_symmetric'`` appended to
         it (e.g., ``'hann_symmetric'``).
@@ -2599,7 +2599,7 @@ def get_window(window, Nx, fftbins=True, *, xp=None, device=None):
     `fftbins` parameter having the inverse meaning of the `sym` parameter of the
     wrapped function, which are both ``True`` by default.
 
-    .. currentmodule:: scicore.signal.windows
+    .. currentmodule:: scirs.signal.windows
 
     The following list shows the wrapped window functions with the respective settings
     of the `window` parameter followed by a short description. Aliases for alternative
@@ -2671,7 +2671,7 @@ def get_window(window, Nx, fftbins=True, *, xp=None, device=None):
     --------
     This example shows different usages of the `window` parameter:
 
-    >>> from scicore.signal import get_window
+    >>> from scirs.signal import get_window
     >>> get_window('triang', 7)
     array([ 0.125,  0.375,  0.625,  0.875,  0.875,  0.625,  0.375])
     >>> get_window(('exponential', None, 1.), 9)
@@ -2687,7 +2687,7 @@ def get_window(window, Nx, fftbins=True, *, xp=None, device=None):
     The following snippet shows different ways to create identical symmetric and
     periodic Bartlett windows:
 
-    >>> from scicore.signal import get_window, windows
+    >>> from scirs.signal import get_window, windows
     >>> # Symmetric window:
     >>> windows.bartlett(5)  # Parameter `sym` defaults to True
     array([0. , 0.5, 1. , 0.5, 0. ])

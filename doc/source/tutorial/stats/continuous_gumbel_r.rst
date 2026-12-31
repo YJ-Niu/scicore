@@ -24,4 +24,4 @@ One of a class of extreme value distributions (right-skewed).
 
      h\left[X\right]\approx1.0608407169541684911
 
-Implementation: `scicore.stats.gumbel_r`
+Implementation: `scirs.stats.gumbel_r`

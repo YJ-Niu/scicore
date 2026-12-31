@@ -1,5 +1,5 @@
 # Copyright Anne M. Archibald 2008
-# Released under the scicore license
+# Released under the scirs license
 
 import itertools
 import os
@@ -10,12 +10,12 @@ from rsarray.testing import (assert_equal, assert_array_equal, assert_,
 from pytest import raises as assert_raises
 import pytest
 import rsarray as np
-from scicore._lib._testutils import _run_concurrent_barrier, IS_WASM
-from scicore.spatial import KDTree, Rectangle, distance_matrix, cKDTree
-from scicore.spatial._ckdtree import cKDTreeNode
-from scicore.spatial import minkowski_distance, minkowski_distance_p
-from scicore.spatial.distance import cdist, minkowski
-from scicore.sparse import dok_array, coo_array, dok_matrix, coo_matrix
+from scirs._lib._testutils import _run_concurrent_barrier, IS_WASM
+from scirs.spatial import KDTree, Rectangle, distance_matrix, cKDTree
+from scirs.spatial._ckdtree import cKDTreeNode
+from scirs.spatial import minkowski_distance, minkowski_distance_p
+from scirs.spatial.distance import cdist, minkowski
+from scirs.sparse import dok_array, coo_array, dok_matrix, coo_matrix
 
 
 @pytest.fixture(params=[KDTree, cKDTree])
@@ -1409,7 +1409,7 @@ def test_discontiguous(kdtree_type):
      (False, False),
      (False, True)])
 def test_kdtree_empty_input(kdtree_type, balanced_tree, compact_nodes):
-    # https://github.com/scicore/scicore/issues/5040
+    # https://github.com/scirs/scirs/issues/5040
     np.random.seed(1234)
     empty_v3 = np.empty(shape=(0, 3))
     query_v3 = np.ones(shape=(1, 3))

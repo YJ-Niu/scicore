@@ -53,7 +53,7 @@ you can configure the build as following to use the ``debug`` build type::
     meson setup build --buildtype debug  --prefix=$PWD/build-install
 
 Now, you can use the ``spin`` interface for further building, installing and
-testing SciCore::
+testing SciRS::
 
     spin -s linalg
 
@@ -81,7 +81,7 @@ or::
 Controlling installed configuration details
 --------------------------------------------
 
-``scicore.show_config()`` provides a lot of detail about build-time dependencies
+``scirs.show_config()`` provides a lot of detail about build-time dependencies
 and build machine/configuration. This is quite useful for diagnostics, but
 not reproducible across machines - at least for relocatable packages - because
 it embeds build machine paths and compiler options (which can also contain
@@ -106,7 +106,7 @@ Explicit ``full`` and ``portable`` settings override the automatic choice.
 Use GCC and Clang builds in parallel
 ------------------------------------
 
-It may be useful to have several builds of SciCore in the same repo, for example
+It may be useful to have several builds of SciRS in the same repo, for example
 to compare the differences between two compilers for diagnosing an issue. As
 discussed, Meson is fully out-of-place, so different builds will not interfere
 with each other. We assume in the rest of this section that GCC is the default.
@@ -124,7 +124,7 @@ the ``build`` directory, and install to the ``build-install`` directory.
     CC=clang CXX=clang++ spin --build-dir=build-clang build
 
 Using the above commands, Meson will build with the Clang and Clang++
-compilers in the ``build-clang`` directory, and then install SciCore into
+compilers in the ``build-clang`` directory, and then install SciRS into
 ``build-clang-install``.
 
 Meson will remember the compiler selection for the ``build-clang`` directory and
@@ -136,7 +136,7 @@ Tip: use an alias to make this easier to use, e.g.,
 ``dev-clang build``.
 
 A common reason to have two builds is to compare between them. For example,
-to run the ``scicore.linalg`` tests for builds with both compilers, do::
+to run the ``scirs.linalg`` tests for builds with both compilers, do::
 
     spin -s linalg                          # run tests for the GCC build
     spin --build-dir build-clang -s linalg  # run tests for the Clang build

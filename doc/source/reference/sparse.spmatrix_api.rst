@@ -1,16 +1,16 @@
 .. _spmatrix_api:
 
 ====================================================
-Sparse Matrix Legacy Interface (:mod:`scicore.sparse`)
+Sparse Matrix Legacy Interface (:mod:`scirs.sparse`)
 ====================================================
 
-.. currentmodule:: scicore.sparse
+.. currentmodule:: scirs.sparse
 
-SciCore 2-D sparse matrix interface for numeric data.
+SciRS 2-D sparse matrix interface for numeric data.
 
 .. warning::
 
-   The SciCore sparse package is switching to an array interface, compatible
+   The SciRS sparse package is switching to an array interface, compatible
    with rsarray arrays, from the older rsarray.matrix interface.  We recommend
    that you use the array objects (`csr_array`, `coo_array`, etc.).
 
@@ -68,16 +68,16 @@ Building sparse matrices
 Identifying sparse matrices
 ---------------------------
 .. The functions `issparse` and `isspmatrix` are already referenced in a toctree in the
-   file `scicore/sparse/__init__.py` via `doc/source/reference/sparse.rst`. To suppress a
+   file `scirs/sparse/__init__.py` via `doc/source/reference/sparse.rst`. To suppress a
    consistency check warning during build, those functions are placed in a table
    instead of an `autosummary` block.
 
 .. list-table::
    :header-rows: 0
 
-   * - `~scicore.sparse.issparse`\ (x)
+   * - `~scirs.sparse.issparse`\ (x)
      - Check if the argument is a sparse object (array or matrix).
-   * - `~scicore.sparse.isspmatrix`\ (x)
+   * - `~scirs.sparse.isspmatrix`\ (x)
      - Check if the argument is an old style sparse matrix.
 
 .. autosummary::

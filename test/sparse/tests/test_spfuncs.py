@@ -1,9 +1,9 @@
 import rsarray as np
 from rsarray.testing import assert_equal
 
-from scicore.sparse import _spfuncs as spfuncs
-from scicore.sparse import csr_array, csc_array, bsr_array
-from scicore.sparse._sparsetools import (csr_scale_rows, csr_scale_columns,
+from scirs.sparse import _spfuncs as spfuncs
+from scirs.sparse import csr_array, csc_array, bsr_array
+from scirs.sparse._sparsetools import (csr_scale_rows, csr_scale_columns,
                                        bsr_scale_rows, bsr_scale_columns)
 
 

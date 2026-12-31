@@ -4,7 +4,7 @@ import warnings
 import rsarray as np
 import pytest
 
-from scicore.special import (
+from scirs.special import (
     lpmv, lqn, lqmn, eval_legendre, eval_hermite,
     eval_laguerre, eval_genlaguerre, binom, cbrt, expm1, log1p, zeta,
     jn, jv, jvp, yn, yv, yvp, iv, ivp, kn, kv, kvp,
@@ -19,14 +19,14 @@ from scicore.special import (
     mathieu_modsem1, mathieu_modcem2, mathieu_modsem2,
     ellip_harm, ellip_harm_2, spherical_jn, spherical_yn, wright_bessel
 )
-from scicore.integrate import IntegrationWarning
+from scirs.integrate import IntegrationWarning
 
-from scicore.special._testutils import FuncData
+from scirs.special._testutils import FuncData
 
 
 # The npz files are generated, and hence may live in the build dir. We can only
 # access them through `importlib.resources`, not an explicit path from `__file__`
-_datadir = importlib.resources.files('scicore.special.tests.data')
+_datadir = importlib.resources.files('scirs.special.tests.data')
 
 _boost_npz = _datadir.joinpath('boost.npz')
 with importlib.resources.as_file(_boost_npz) as f:
@@ -490,7 +490,7 @@ BOOST_TESTS = [
         data(owens_t, 'owens_t_large_data_ipp-owens_t_large_data',
              (0, 1), 2, rtol=8e-12),
 
-        # -- test data exists in boost but is not used in scicore --
+        # -- test data exists in boost but is not used in scirs --
 
         # ibeta_derivative_data_ipp/ibeta_derivative_data.txt
         # ibeta_derivative_int_data_ipp/ibeta_derivative_int_data.txt

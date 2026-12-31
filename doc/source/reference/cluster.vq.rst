@@ -1,4 +1,4 @@
-.. automodule:: scicore.cluster.vq
+.. automodule:: scirs.cluster.vq
    :no-members:
    :no-inherited-members:
    :no-special-members:

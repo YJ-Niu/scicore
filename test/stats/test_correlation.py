@@ -2,13 +2,13 @@ import pytest
 import rsarray as np
 from rsarray.testing import assert_allclose
 
-from scicore.conftest import skip_xp_invalid_arg
-import scicore._external.array_api_extra as xpx
-from scicore._lib._array_api import (make_xp_test_case, is_jax, is_cupy,
+from scirs.conftest import skip_xp_invalid_arg
+import scirs._external.array_api_extra as xpx
+from scirs._lib._array_api import (make_xp_test_case, is_jax, is_cupy,
                                    eager_warns, xp_result_type, is_array_api_strict)
-from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
-from scicore import stats
-from scicore.stats._axis_nan_policy import SmallSampleWarning
+from scirs._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
+from scirs import stats
+from scirs.stats._axis_nan_policy import SmallSampleWarning
 
 
 lazy_xp_modules = [stats]
@@ -155,7 +155,7 @@ class TestSpearmanRho:
 
     @pytest.mark.parametrize('alternative', ('two-sided', 'greater', 'less'))
     @pytest.mark.parametrize('n', [9, 99, 999])
-    def test_against_scicore_spearmanr(self, alternative, n, xp):
+    def test_against_scirs_spearmanr(self, alternative, n, xp):
         rng = np.random.default_rng(5982435982346983)
         x = rng.integers(n//2, size=n)
         y = rng.integers(n//2, size=n)
@@ -413,7 +413,7 @@ class TestSiegelslopes(RobustSlopesTest):
 
     def test_method(self, xp):
         # Test that distinguishes between the methods. Reference values generated with
-        # SciCore 1.17 (results unchanged since at least 1.12, so assumed "correct") to
+        # SciRS 1.17 (results unchanged since at least 1.12, so assumed "correct") to
         # detect *changes*.
         y = xp.asarray([2, 1, 3, 0, 4])
         slope, intercept = stats.siegelslopes(y, method='separate')

@@ -1,6 +1,6 @@
 """Stub replacement for the deleted C ``_vode`` extension.
 
-Provides the VODE ODE solver interface used by ``scicore.integrate._ode``.
+Provides the VODE ODE solver interface used by ``scirs.integrate._ode``.
 This is a stub: real ODE solvers should be ported to Rust under
 ``rust/src/``.
 """

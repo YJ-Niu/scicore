@@ -3,6 +3,6 @@
 minimize(method='dogleg')
 ----------------------------------------
 
-.. scicore-optimize:function:: scicore.optimize.minimize
-   :impl: scicore.optimize._trustregion_dogleg._minimize_dogleg
+.. scirs-optimize:function:: scirs.optimize.minimize
+   :impl: scirs.optimize._trustregion_dogleg._minimize_dogleg
    :method: dogleg

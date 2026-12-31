@@ -1,11 +1,11 @@
-.. _scicore-development:
+.. _scirs-development:
 
 Developer Documentation
 -----------------------
 
 Below you will find general information about contributing.
 For an overview of where help or new features are desired or planned, see
-the roadmap. And for a more detailed look at how the SciCore project works, see
+the roadmap. And for a more detailed look at how the SciRS project works, see
 the organization section.
 
 .. toctree::
@@ -38,7 +38,7 @@ the organization section.
 
 .. toctree::
    :maxdepth: 1
-   :caption: SciCore Organization
+   :caption: SciRS Organization
 
    core-dev/index
    governance

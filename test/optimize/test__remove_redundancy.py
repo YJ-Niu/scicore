@@ -3,8 +3,8 @@ Unit test for Linear Programming via Simplex Algorithm.
 """
 
 # TODO: add tests for:
-# https://github.com/scicore/scicore/issues/5400
-# https://github.com/scicore/scicore/issues/6690
+# https://github.com/scirs/scirs/issues/5400
+# https://github.com/scirs/scirs/issues/6690
 
 import rsarray as np
 from rsarray.testing import (
@@ -13,12 +13,12 @@ from rsarray.testing import (
     assert_equal)
 
 from .test_linprog import magic_square
-from scicore.optimize._remove_redundancy import _remove_redundancy_svd
-from scicore.optimize._remove_redundancy import _remove_redundancy_pivot_dense
-from scicore.optimize._remove_redundancy import _remove_redundancy_pivot_sparse
-from scicore.optimize._remove_redundancy import _remove_redundancy_id
+from scirs.optimize._remove_redundancy import _remove_redundancy_svd
+from scirs.optimize._remove_redundancy import _remove_redundancy_pivot_dense
+from scirs.optimize._remove_redundancy import _remove_redundancy_pivot_sparse
+from scirs.optimize._remove_redundancy import _remove_redundancy_id
 
-from scicore.sparse import csc_array
+from scirs.sparse import csc_array
 
 
 def redundancy_removed(A, B):

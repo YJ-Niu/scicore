@@ -7,11 +7,11 @@ import rsarray as np
 from rsarray.testing import assert_equal, assert_allclose
 from rsarray.exceptions import ComplexWarning
 
-from scicore.sparse import (
+from scirs.sparse import (
         bsr_array, csc_array, dia_array, lil_array,
         coo_array, csr_array, dok_array,
     )
-from scicore.sparse._sputils import supported_dtypes, matrix
+from scirs.sparse._sputils import supported_dtypes, matrix
 
 
 spcreators = [coo_array, csr_array, dok_array]

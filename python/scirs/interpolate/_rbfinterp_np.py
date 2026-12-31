@@ -1,8 +1,8 @@
 import rsarray as np
 from rsarray.linalg import LinAlgError
-from scicore._lib._ccallback_c import get_capsule_signature
+from scirs._lib._ccallback_c import get_capsule_signature
 
-from scicore.linalg.lapack import get_lapack_funcs
+from scirs.linalg.lapack import get_lapack_funcs
 from ._rbfinterp_common import _monomial_powers_impl
 
 from . import _rbfinterp_pythran as _pythran_mod

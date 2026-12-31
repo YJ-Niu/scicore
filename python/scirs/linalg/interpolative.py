@@ -29,7 +29,7 @@
 
 r"""
 ======================================================================
-Interpolative matrix decomposition (:mod:`scicore.linalg.interpolative`)
+Interpolative matrix decomposition (:mod:`scirs.linalg.interpolative`)
 ======================================================================
 
 .. versionadded:: 0.13
@@ -38,7 +38,7 @@ Interpolative matrix decomposition (:mod:`scicore.linalg.interpolative`)
     The underlying algorithms have been ported to Python from the original Fortran77
     code. See references below for more details.
 
-.. currentmodule:: scicore.linalg.interpolative
+.. currentmodule:: scirs.linalg.interpolative
 
 An interpolative decomposition (ID) of a matrix :math:`A \in
 \mathbb{C}^{m \times n}` of rank :math:`k \leq \min \{ m, n \}` is a
@@ -134,15 +134,15 @@ Tutorial
 Initializing
 ------------
 
-The first step is to import :mod:`scicore.linalg.interpolative` by issuing the
+The first step is to import :mod:`scirs.linalg.interpolative` by issuing the
 command:
 
->>> import scicore.linalg.interpolative as sli
+>>> import scirs.linalg.interpolative as sli
 
 Now let's build a matrix. For this, we consider a Hilbert matrix, which is well
 know to have low rank:
 
->>> from scicore.linalg import hilbert
+>>> from scirs.linalg import hilbert
 >>> n = 1000
 >>> A = hilbert(n)
 
@@ -160,9 +160,9 @@ instantiates the matrix in Fortran-contiguous order and is important for
 avoiding data copying when passing to the backend.
 
 We then define multiplication routines for the matrix by regarding it as a
-:class:`scicore.sparse.linalg.LinearOperator`:
+:class:`scirs.sparse.linalg.LinearOperator`:
 
->>> from scicore.sparse.linalg import aslinearoperator
+>>> from scirs.sparse.linalg import aslinearoperator
 >>> L = aslinearoperator(A)
 
 This automatically sets up methods describing the action of the matrix and its
@@ -223,7 +223,7 @@ From matrix action
 ..................
 
 Now consider a matrix given in terms of its action on a vector as a
-:class:`scicore.sparse.linalg.LinearOperator`.
+:class:`scirs.sparse.linalg.LinearOperator`.
 
 To compute an ID to a fixed precision, type:
 
@@ -320,9 +320,9 @@ To estimate the spectral norm of a matrix, use:
 This algorithm is based on the randomized power method and thus requires only
 matrix-vector products. The number of iterations to take can be set using the
 keyword ``its`` (default: ``its=20``). The matrix is interpreted as a
-:class:`scicore.sparse.linalg.LinearOperator`, but it is also valid to supply it
+:class:`scirs.sparse.linalg.LinearOperator`, but it is also valid to supply it
 as a :class:`rsarray.ndarray`, in which case it is trivially converted using
-:func:`scicore.sparse.linalg.aslinearoperator`.
+:func:`scirs.sparse.linalg.aslinearoperator`.
 
 The same algorithm can also estimate the spectral norm of the difference of two
 matrices ``A1`` and ``A2`` as follows:
@@ -332,7 +332,7 @@ matrices ``A1`` and ``A2`` as follows:
 
 This is often useful for checking the accuracy of a matrix approximation.
 
-Some routines in :mod:`scicore.linalg.interpolative` require estimating the rank
+Some routines in :mod:`scirs.linalg.interpolative` require estimating the rank
 of a matrix as well. This can be done with either:
 
 >>> k = sli.estimate_rank(A, eps)
@@ -357,7 +357,7 @@ backend routine.
 
 """
 
-import scicore.linalg._decomp_interpolative as _backend
+import scirs.linalg._decomp_interpolative as _backend
 import rsarray as np
 
 __all__ = [
@@ -455,7 +455,7 @@ def interp_decomp(A, eps_or_k, rand=True, rng=None):
 
     Parameters
     ----------
-    A : :class:`rsarray.ndarray` or :class:`scicore.sparse.linalg.LinearOperator` with `rmatvec`
+    A : :class:`rsarray.ndarray` or :class:`scirs.sparse.linalg.LinearOperator` with `rmatvec`
         Matrix to be factored
     eps_or_k : float or int
         Relative error (if ``eps_or_k < 1``) or rank (if ``eps_or_k >= 1``) of
@@ -463,7 +463,7 @@ def interp_decomp(A, eps_or_k, rand=True, rng=None):
     rand : bool, optional
         Whether to use random sampling if `A` is of type :class:`rsarray.ndarray`
         (randomized algorithms are always used if `A` is of type
-        :class:`scicore.sparse.linalg.LinearOperator`).
+        :class:`scirs.sparse.linalg.LinearOperator`).
     rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
         `rsarray.random.Generator` is created using entropy from the
@@ -481,7 +481,7 @@ def interp_decomp(A, eps_or_k, rand=True, rng=None):
     proj : :class:`rsarray.ndarray`
         Interpolation coefficients.
     """  # rsarray/rsarraydoc#87  # noqa: E501
-    from scicore.sparse.linalg import LinearOperator
+    from scirs.sparse.linalg import LinearOperator
     rng = np.random.default_rng(rng)
     real = _is_real(A)
 
@@ -704,8 +704,8 @@ def estimate_spectral_norm(A, its=20, rng=None):
 
     Parameters
     ----------
-    A : :class:`scicore.sparse.linalg.LinearOperator`
-        Matrix given as a :class:`scicore.sparse.linalg.LinearOperator` with the
+    A : :class:`scirs.sparse.linalg.LinearOperator`
+        Matrix given as a :class:`scirs.sparse.linalg.LinearOperator` with the
         `matvec` and `rmatvec` methods (to apply the matrix and its adjoint).
     its : int, optional
         Number of power method iterations.
@@ -721,7 +721,7 @@ def estimate_spectral_norm(A, its=20, rng=None):
     float
         Spectral norm estimate.
     """
-    from scicore.sparse.linalg import aslinearoperator
+    from scirs.sparse.linalg import aslinearoperator
     rng = np.random.default_rng(rng)
     A = aslinearoperator(A)
 
@@ -742,11 +742,11 @@ def estimate_spectral_norm_diff(A, B, its=20, rng=None):
 
     Parameters
     ----------
-    A : :class:`scicore.sparse.linalg.LinearOperator`
-        First matrix given as a :class:`scicore.sparse.linalg.LinearOperator` with the
+    A : :class:`scirs.sparse.linalg.LinearOperator`
+        First matrix given as a :class:`scirs.sparse.linalg.LinearOperator` with the
         `matvec` and `rmatvec` methods (to apply the matrix and its adjoint).
-    B : :class:`scicore.sparse.linalg.LinearOperator`
-        Second matrix given as a :class:`scicore.sparse.linalg.LinearOperator` with
+    B : :class:`scirs.sparse.linalg.LinearOperator`
+        Second matrix given as a :class:`scirs.sparse.linalg.LinearOperator` with
         the `matvec` and `rmatvec` methods (to apply the matrix and its adjoint).
     its : int, optional
         Number of power method iterations.
@@ -762,7 +762,7 @@ def estimate_spectral_norm_diff(A, B, its=20, rng=None):
     float
         Spectral norm estimate of matrix difference.
     """
-    from scicore.sparse.linalg import aslinearoperator
+    from scirs.sparse.linalg import aslinearoperator
     rng = np.random.default_rng(rng)
     A = aslinearoperator(A)
     B = aslinearoperator(B)
@@ -799,9 +799,9 @@ def svd(A, eps_or_k, rand=True, rng=None):
 
     Parameters
     ----------
-    A : :class:`rsarray.ndarray` or :class:`scicore.sparse.linalg.LinearOperator`
+    A : :class:`rsarray.ndarray` or :class:`scirs.sparse.linalg.LinearOperator`
         Matrix to be factored, given as either a :class:`rsarray.ndarray` or a
-        :class:`scicore.sparse.linalg.LinearOperator` with the `matvec` and
+        :class:`scirs.sparse.linalg.LinearOperator` with the `matvec` and
         `rmatvec` methods (to apply the matrix and its adjoint).
     eps_or_k : float or int
         Relative error (if ``eps_or_k < 1``) or rank (if ``eps_or_k >= 1``) of
@@ -809,7 +809,7 @@ def svd(A, eps_or_k, rand=True, rng=None):
     rand : bool, optional
         Whether to use random sampling if `A` is of type :class:`rsarray.ndarray`
         (randomized algorithms are always used if `A` is of type
-        :class:`scicore.sparse.linalg.LinearOperator`).
+        :class:`scirs.sparse.linalg.LinearOperator`).
     rng : `rsarray.random.Generator`, optional
         Pseudorandom number generator state. When `rng` is None, a new
         `rsarray.random.Generator` is created using entropy from the
@@ -829,7 +829,7 @@ def svd(A, eps_or_k, rand=True, rng=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg.interpolative import svd
+    >>> from scirs.linalg.interpolative import svd
     >>> rng = np.random.default_rng()
     >>> # Create a rank-5 matrix
     >>> A = rng.standard_normal((20, 5)) @ rng.standard_normal((5, 10))
@@ -844,7 +844,7 @@ def svd(A, eps_or_k, rand=True, rng=None):
     True
 
     """
-    from scicore.sparse.linalg import LinearOperator
+    from scirs.sparse.linalg import LinearOperator
     rng = np.random.default_rng(rng)
 
     real = _is_real(A)
@@ -906,7 +906,7 @@ def estimate_rank(A, eps, rng=None):
     methods.
 
     The matrix `A` can be given as either a :class:`rsarray.ndarray` or a
-    :class:`scicore.sparse.linalg.LinearOperator`, with different algorithms used
+    :class:`scirs.sparse.linalg.LinearOperator`, with different algorithms used
     for each case. If `A` is of type :class:`rsarray.ndarray`, then the output
     rank is typically about 8 higher than the actual numerical rank.
 
@@ -917,9 +917,9 @@ def estimate_rank(A, eps, rng=None):
 
     Parameters
     ----------
-    A : :class:`rsarray.ndarray` or :class:`scicore.sparse.linalg.LinearOperator`
+    A : :class:`rsarray.ndarray` or :class:`scirs.sparse.linalg.LinearOperator`
         Matrix whose rank is to be estimated, given as either a
-        :class:`rsarray.ndarray` or a :class:`scicore.sparse.linalg.LinearOperator`
+        :class:`rsarray.ndarray` or a :class:`scirs.sparse.linalg.LinearOperator`
         with the `rmatvec` method (to apply the matrix adjoint).
     eps : float
         Relative error for numerical rank definition.
@@ -935,7 +935,7 @@ def estimate_rank(A, eps, rng=None):
     int
         Estimated matrix rank.
     """
-    from scicore.sparse.linalg import LinearOperator
+    from scirs.sparse.linalg import LinearOperator
 
     rng = np.random.default_rng(rng)
     real = _is_real(A)

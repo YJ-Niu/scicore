@@ -1,6 +1,6 @@
 import rsarray as np
 
-from scicore._scicore_rs import spatial as _rust_spatial
+from scirs._scirs_rs import spatial as _rust_spatial
 
 __all__ = ["sort_vertices_of_regions"]
 

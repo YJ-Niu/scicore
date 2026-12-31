@@ -1,6 +1,6 @@
-//! Rust port of `scicore/signal/_peak_finding_utils.pyx`.
+//! Rust port of `scirs/signal/_peak_finding_utils.pyx`.
 //!
-//! Four computational kernels used by `scicore.signal._peak_finding`:
+//! Four computational kernels used by `scirs.signal._peak_finding`:
 //!
 //! * `_local_maxima_1d` — find local maxima in a 1-D signal
 //! * `_select_by_peak_distance` — boolean mask by peak priority/distance

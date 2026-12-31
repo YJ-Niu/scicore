@@ -3,14 +3,14 @@
 __usage__ = """
 Build fftpack:
   python setup_fftpack.py build
-Run tests if scicore is installed:
-  python -c 'import scicore;scicore.fftpack.test(<level>)'
+Run tests if scirs is installed:
+  python -c 'import scirs;scirs.fftpack.test(<level>)'
 Run tests if fftpack is not installed:
   python tests/test_helper.py [<level>]
 """
 
 from rsarray.testing import assert_array_almost_equal
-from scicore.fftpack import fftshift, ifftshift, fftfreq, rfftfreq
+from scirs.fftpack import fftshift, ifftshift, fftfreq, rfftfreq
 
 from rsarray import pi, random
 

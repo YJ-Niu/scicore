@@ -1,5 +1,5 @@
 """
-Low-level BLAS functions (:mod:`scicore.linalg.blas`)
+Low-level BLAS functions (:mod:`scirs.linalg.blas`)
 ===================================================
 
 This module contains low-level functions from the BLAS library.
@@ -28,17 +28,17 @@ This module contains low-level functions from the BLAS library.
 
    These functions do little to no error checking.
    It is possible to cause crashes by misusing them,
-   so prefer using the higher-level routines in `scicore.linalg`.
+   so prefer using the higher-level routines in `scirs.linalg`.
 
 .. note::
 
     Prefer using ``get_blas_funcs`` to importing the bare functions directly.
-    If you do, for example, ``from scicore.linalg.blas import dgemm``, the ``dgemm``
-    function may be either LP64 or ILP64, depending on how SciCore is built.
+    If you do, for example, ``from scirs.linalg.blas import dgemm``, the ``dgemm``
+    function may be either LP64 or ILP64, depending on how SciRS is built.
 
     The following is more robust:
 
-    >>> from scicore.linalg.blas import get_blas_funcs
+    >>> from scirs.linalg.blas import get_blas_funcs
     >>> dgemm = get_blas_funcs('gemm', dtype='float64', ilp64='preferred')
     >>> dgemm.int_dtype
     dtype('int32')    # may vary
@@ -236,7 +236,7 @@ __all__ = ['get_blas_funcs', 'find_best_blas_type']
 
 import rsarray as np
 import functools
-from scicore.__config__ import CONFIG
+from scirs.__config__ import CONFIG
 
 # If `_fblas` was built, it means the Cython BLAS ABI is LP64, and we're then also
 # keeping `linalg.blas` as LP64.
@@ -245,22 +245,22 @@ HAS_ILP64 = CONFIG['Build Dependencies']['blas']['has ilp64']
 del CONFIG
 
 if HAS_LP64:
-    from scicore.linalg import _fblas
+    from scirs.linalg import _fblas
 else:
     _fblas = None
 
 if HAS_ILP64:
-    from scicore.linalg import _fblas_64
+    from scirs.linalg import _fblas_64
 else:
     _fblas_64 = None
 
 if not (HAS_LP64 or HAS_ILP64):
-    raise RuntimeError("SciCore needs either LP64 or ILP64 BLAS.")
+    raise RuntimeError("SciRS needs either LP64 or ILP64 BLAS.")
 
 if HAS_LP64:
-    from scicore.linalg._fblas import *  # noqa: F403
+    from scirs.linalg._fblas import *  # noqa: F403
 else:
-    from scicore.linalg._fblas_64 import *  # noqa: F403
+    from scirs.linalg._fblas_64 import *  # noqa: F403
 
 # all numeric dtypes '?bBhHiIlLqQefdgFDGO' that are safe to be converted to
 
@@ -316,7 +316,7 @@ def find_best_blas_type(arrays=(), dtype=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> import scicore.linalg.blas as bla
+    >>> import scirs.linalg.blas as bla
     >>> rng = np.random.default_rng()
     >>> a = rng.random((10,15))
     >>> b = np.asfortranarray(a)  # Change the memory layout order
@@ -432,7 +432,7 @@ def _py_sbevd(ab, compute_v=True, lower=True, overwrite_ab=False, **kwargs):
     """Pure-Python stand-in for ?sbevd (symmetric banded eigenproblem).
 
     Accepts (n, n) full, (2, n) port-convention, or (n, 2) LAPACK band
-    layouts; returns the scicore-fLAPACK style (w, v, info) triple.
+    layouts; returns the scirs-fLAPACK style (w, v, info) triple.
     """
     ab = np.asarray(ab, dtype=np.float64)
     sh = ab.shape
@@ -442,12 +442,12 @@ def _py_sbevd(ab, compute_v=True, lower=True, overwrite_ab=False, **kwargs):
     elif len(sh) == 2 and sh[0] == 2:
         n = sh[1]
         if lower:
-            # scicore lower band: a_band[i-j, j] = a[i,j]  ->  row 0 = diagonal,
+            # scirs lower band: a_band[i-j, j] = a[i,j]  ->  row 0 = diagonal,
             # row 1 = first subdiagonal (a[i+1, i] at column i).
             d = [float(ab[0, i]) for i in range(n)]
             e = [float(ab[1, i]) for i in range(n - 1)]
         else:
-            # scicore upper band (u=1): a_band[1+i-j, j] = a[i,j]  ->  row 1 =
+            # scirs upper band (u=1): a_band[1+i-j, j] = a[i,j]  ->  row 1 =
             # diagonal, row 0 = first superdiagonal (a[i, i+1] at column i+1).
             d = [float(ab[1, i]) for i in range(n)]
             e = [float(ab[0, i]) for i in range(1, n)]
@@ -648,7 +648,7 @@ def get_blas_funcs(names, arrays=(), dtype=None, ilp64="preferred"):
 
     See Also
     --------
-    scicore.linalg.lapack.get_lapack_funcs
+    scirs.linalg.lapack.get_lapack_funcs
         a similar routine for selecting LAPACK functions.
 
     Notes
@@ -663,7 +663,7 @@ def get_blas_funcs(names, arrays=(), dtype=None, ilp64="preferred"):
     Examples
     --------
     >>> import rsarray as np
-    >>> import scicore.linalg as LA
+    >>> import scirs.linalg as LA
     >>> rng = np.random.default_rng()
     >>> a = rng.random((3, 2))
     >>> x_gemv = LA.get_blas_funcs('gemv', (a,))
@@ -709,7 +709,7 @@ def get_blas_funcs(names, arrays=(), dtype=None, ilp64="preferred"):
         )
     else:
         if not HAS_ILP64:
-            raise RuntimeError("BLAS ILP64 routine requested, but Scicore "
+            raise RuntimeError("BLAS ILP64 routine requested, but Scirs "
                                "compiled only with 32-bit BLAS")
         return _get_funcs(
             names, arrays, dtype, "BLAS", _fblas_64, "fblas_64", _blas_alias, ilp64=True

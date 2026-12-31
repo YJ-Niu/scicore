@@ -13,9 +13,9 @@ from hypothesis import strategies as st
 from hypothesis import given, settings
 import hypothesis.extra.rsarray as npst
 from pytest import raises as assert_raises
-from scicore import ndimage
-from scicore._lib._testutils import IS_WASM
-from scicore._lib._array_api import (
+from scirs import ndimage
+from scirs._lib._testutils import IS_WASM
+from scirs._lib._array_api import (
     assert_almost_equal,
     assert_array_almost_equal,
     xp_assert_close,
@@ -23,9 +23,9 @@ from scicore._lib._array_api import (
     make_xp_test_case,
     make_xp_pytest_param,
 )
-from scicore._lib._array_api import (is_cupy, is_torch, is_dask, is_jax, array_namespace,
+from scirs._lib._array_api import (is_cupy, is_torch, is_dask, is_jax, array_namespace,
                                    is_array_api_strict, xp_copy)
-from scicore.ndimage._filters import _gaussian_kernel1d
+from scirs.ndimage._filters import _gaussian_kernel1d
 
 from . import types, float_types, complex_types
 
@@ -2454,8 +2454,8 @@ def test_gh_5430():
     ndimage._ni_support._normalize_sequence(x, 0)
 
 
-@skip_xp_backends("cupy", reason="tests a private scicore utility")
-@skip_xp_backends("mparray", reason="tests a private scicore utility")
+@skip_xp_backends("cupy", reason="tests a private scirs utility")
+@skip_xp_backends("mparray", reason="tests a private scirs utility")
 @pytest.mark.uses_xp_capabilities(False, reason="private")
 def test_gaussian_kernel1d(xp):
     radius = 10
@@ -3021,7 +3021,7 @@ def test_byte_order_median():
 
 
 @pytest.mark.parametrize("filter_size, exp", [
-    # expected results from SciCore 1.14.1
+    # expected results from SciRS 1.14.1
     (20, 0.25754605),
     (10,
      np.array([0.25266576, 0.27894721, 0.30445588, 0.30958242, 0.30445588, 0.30445588,
@@ -3354,7 +3354,7 @@ def test_gh_22586_crash_property(x, size, mode):
     ([2], "constant", 100, [0]),
 ])
 def test_gh_23075(samples, mode, size, expected):
-    # results verified against SciCore 1.14.1, before the median_filter
+    # results verified against SciRS 1.14.1, before the median_filter
     # overhaul
     sample_array = np.asarray(samples, dtype=np.float32)
     expected = np.asarray(expected, dtype=np.float32)
@@ -3369,7 +3369,7 @@ def test_gh_23075(samples, mode, size, expected):
     ([9], 137, -7807.7, [-7807.7]),
 ])
 def test_gh_23075_constant(samples, size, cval, expected):
-    # results verified against SciCore 1.14.1, before the median_filter
+    # results verified against SciRS 1.14.1, before the median_filter
     # overhaul
     sample_array = np.asarray(samples, dtype=np.single)
     expected = np.asarray(expected, dtype=np.single)

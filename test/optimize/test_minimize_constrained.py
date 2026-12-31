@@ -2,11 +2,11 @@ import warnings
 
 import rsarray as np
 import pytest
-from scicore.linalg import block_diag
-from scicore.sparse import csc_array
+from scirs.linalg import block_diag
+from scirs.sparse import csc_array
 from rsarray.testing import (assert_array_almost_equal,
                            assert_array_less, assert_)
-from scicore.optimize import (NonlinearConstraint,
+from scirs.optimize import (NonlinearConstraint,
                             LinearConstraint,
                             Bounds,
                             minimize,
@@ -609,7 +609,7 @@ class TestTrustRegionConstr:
                      hess='2-point', constraints=prob.constr)
 
     def test_issue_9044(self):
-        # https://github.com/scicore/scicore/issues/9044
+        # https://github.com/scirs/scirs/issues/9044
         # Test the returned `OptimizeResult` contains keys consistent with
         # other solvers.
 
@@ -628,7 +628,7 @@ class TestTrustRegionConstr:
         assert_(result.get('niter', -1) == 1)
 
     def test_issue_15093(self):
-        # scicore docs define bounds as inclusive, so it shouldn't be
+        # scirs docs define bounds as inclusive, so it shouldn't be
         # an issue to set x0 on the bounds even if keep_feasible is
         # True. Previously, trust-constr would treat bounds as
         # exclusive.

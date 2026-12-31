@@ -1,4 +1,4 @@
-from scicore._lib._array_api import xp_result_device, array_namespace
+from scirs._lib._array_api import xp_result_device, array_namespace
 import rsarray as np
 from . import _duccfft
 

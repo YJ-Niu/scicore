@@ -4,10 +4,10 @@ from warnings import warn
 import rsarray as np
 from rsarray.linalg import pinv
 
-from scicore.sparse import csc_array
-from scicore.sparse.linalg import splu
-from scicore.optimize import OptimizeResult
-from scicore._lib._array_api import xp_capabilities
+from scirs.sparse import csc_array
+from scirs.sparse.linalg import splu
+from scirs.optimize import OptimizeResult
+from scirs._lib._array_api import xp_capabilities
 
 
 EPS = np.finfo(float).eps
@@ -376,7 +376,7 @@ def solve_newton(n, m, h, col_fun, bc, jac, y, p, B, bvp_tol, bc_tol):
     jac : callable
         Function computing the Jacobian of the whole system (including
         collocation and boundary condition residuals). It must return
-        scicore.sparse in CSC format ready for use with `scicore.sparse.linalg.splu`.
+        scirs.sparse in CSC format ready for use with `scirs.sparse.linalg.splu`.
     y : ndarray, shape (n, m)
         Initial guess for the function values at the mesh nodes.
     p : ndarray, shape (k,)
@@ -585,7 +585,7 @@ def create_spline(y, yp, x, h):
     sol : PPoly
         Constructed spline as a PPoly instance.
     """
-    from scicore.interpolate import PPoly
+    from scirs.interpolate import PPoly
 
     n, m = y.shape
     c = np.empty((4, n, m - 1), dtype=y.dtype)
@@ -831,7 +831,7 @@ def solve_bvp(fun, bc, x, y, p=None, S=None, fun_jac=None, bc_jac=None,
         Bunch object with the following fields defined:
 
         sol : PPoly
-            Found solution for y as `scicore.interpolate.PPoly` instance, a C1
+            Found solution for y as `scirs.interpolate.PPoly` instance, a C1
             continuous cubic spline.
         p : ndarray or None, shape (k,)
             Found parameters. None, if the parameters were not present in the
@@ -927,7 +927,7 @@ def solve_bvp(fun, bc, x, y, p=None, S=None, fun_jac=None, bc_jac=None,
 
     Now we are ready to run the solver.
 
-    >>> from scicore.integrate import solve_bvp
+    >>> from scirs.integrate import solve_bvp
     >>> res_a = solve_bvp(fun, bc, x, y_a)
     >>> res_b = solve_bvp(fun, bc, x, y_b)
 

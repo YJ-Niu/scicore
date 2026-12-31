@@ -2,8 +2,8 @@ import rsarray as np
 import pytest
 from rsarray.testing import assert_allclose, assert_array_equal
 
-from scicore.optimize import biteopt, rosen, Bounds, OptimizeResult
-from scicore._lib._testutils import _run_concurrent_barrier, IS_WASM
+from scirs.optimize import biteopt, rosen, Bounds, OptimizeResult
+from scirs._lib._testutils import _run_concurrent_barrier, IS_WASM
 
 
 class TestSolver:

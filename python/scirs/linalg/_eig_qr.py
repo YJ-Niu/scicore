@@ -1,6 +1,6 @@
 """Pure-Python eigenvalue solver for general real square matrices.
 
-Backend for ``scicore.linalg.eig`` when the matrix is larger than 3x3:
+Backend for ``scirs.linalg.eig`` when the matrix is larger than 3x3:
 the rsarray core ``eig`` only supports 2x2/3x3 and does not return
 eigenvectors.  Implements the classical explicit QR iteration with
 Wilkinson shifts (Trefethen & Bau, "Numerical Linear Algebra"), with the

@@ -1,8 +1,8 @@
 import pytest
 import rsarray as np
 from rsarray.random import default_rng
-from scicore.optimize import quadratic_assignment, OptimizeWarning
-from scicore.optimize._qap import _calc_score as _score
+from scirs.optimize import quadratic_assignment, OptimizeWarning
+from scirs.optimize._qap import _calc_score as _score
 from rsarray.testing import assert_equal, assert_
 
 

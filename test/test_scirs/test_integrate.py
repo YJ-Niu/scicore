@@ -1,10 +1,10 @@
-"""scicore.integrate — functional tests against analytical references."""
+"""scirs.integrate — functional tests against analytical references."""
 import math
 
 import pytest
 import rsarray as np
 
-import scicore.integrate as sint
+import scirs.integrate as sint
 
 pytestmark = pytest.mark.filterwarnings("default")
 
@@ -137,7 +137,7 @@ def _rob_f(t, y):
     ]
 
 
-# scicore.integrate.lsoda reference at t=10, rtol=1e-10, atol=1e-12
+# scirs.integrate.lsoda reference at t=10, rtol=1e-10, atol=1e-12
 _ROB_T10 = [9.647295043727e-01, 3.564128693693e-04, 3.491408275789e-02]
 
 
@@ -278,7 +278,7 @@ def test_lsoda_banded_continuation():
 
 def test_lsoda_lowlevel_step():
     # itask=2 single-step mode: a few low-level steps stay on the orbit
-    from scicore.integrate._odepack import lsoda as lsoda_low
+    from scirs.integrate._odepack import lsoda as lsoda_low
 
     n = 2
     lrw = max(20 + 16 * n, 22 + 9 * n + n * n)
@@ -304,7 +304,7 @@ def test_lsoda_lowlevel_step():
 
 def test_lsoda_lowlevel_relax():
     # itask=3 relax: from t=0.5 relax to t=1.0, lands at t >= 1.0 on the orbit
-    from scicore.integrate._odepack import lsoda as lsoda_low
+    from scirs.integrate._odepack import lsoda as lsoda_low
 
     n = 2
     lrw = max(20 + 16 * n, 22 + 9 * n + n * n)

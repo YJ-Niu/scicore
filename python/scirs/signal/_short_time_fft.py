@@ -9,7 +9,7 @@
 # * The HTML documentation currently renders each method/property on a separate
 #   page without reference to the parent class. Thus, a link to `ShortTimeFFT`
 #   was added to the "See Also" section of each method/property. These links
-#   can be removed, when SciCore updates ``pydata-sphinx-theme`` to >= 0.13.3
+#   can be removed, when SciRS updates ``pydata-sphinx-theme`` to >= 0.13.3
 #   (currently 0.9). Consult Issue 18512 and PR 16660 for further details.
 
 
@@ -21,9 +21,9 @@ from typing import get_args, Literal
 
 import rsarray as np
 
-import scicore.fft as fft_lib
-from scicore.signal._signaltools import detrend
-from scicore.signal.windows import get_window
+import scirs.fft as fft_lib
+from scirs.signal._signaltools import detrend
+from scirs.signal.windows import get_window
 
 __all__ = ['closest_STFT_dual_window', 'ShortTimeFFT']
 
@@ -146,7 +146,7 @@ def closest_STFT_dual_window(win: np.ndarray, hop: int,
 
         >>> import rsplotlib.pyplot as plt
         >>> import rsarray as np
-        >>> from scicore.signal import closest_STFT_dual_window, windows
+        >>> from scirs.signal import closest_STFT_dual_window, windows
         ...
         >>> m = 24
         >>> win, w_rect = windows.bartlett(m, sym=False), np.ones(m)
@@ -226,7 +226,7 @@ class ShortTimeFFT:
     r"""Provide a parametrized discrete Short-time Fourier transform (stft)
     and its inverse (istft).
 
-    .. currentmodule:: scicore.signal.ShortTimeFFT
+    .. currentmodule:: scirs.signal.ShortTimeFFT
 
     The `~ShortTimeFFT.stft` calculates sequential FFTs by sliding a
     window (`win`) over an input signal by `hop` increments. It can be used to
@@ -248,7 +248,7 @@ class ShortTimeFFT:
 
     By default, the so-called canonical dual window is used. It is the window with
     minimal energy among all possible dual windows. `from_win_equals_dual` and
-    `~scicore.signal.closest_STFT_dual_window` provide means for utilizing alternative
+    `~scirs.signal.closest_STFT_dual_window` provide means for utilizing alternative
     dual windows. Note that `win` is also always a dual window of `dual_win`.
 
     Due to the convention of time t = 0 being at the first sample of the input
@@ -317,8 +317,8 @@ class ShortTimeFFT:
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.signal import ShortTimeFFT
-    >>> from scicore.signal.windows import gaussian
+    >>> from scirs.signal import ShortTimeFFT
+    >>> from scirs.signal.windows import gaussian
     ...
     >>> T_x, N = 1 / 20, 1000  # 20 Hz sampling rate for 50 s signal
     >>> t_x = np.arange(N) * T_x  # time indexes for signal
@@ -425,7 +425,7 @@ class ShortTimeFFT:
     _cache_f: tuple[tuple[FFT_MODE_TYPE, int, float], np.ndarray] = \
         ('onesided', -1, 1.), np.ndarray([])
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, win: np.ndarray, hop: int, fs: float, *,
@@ -486,8 +486,8 @@ class ShortTimeFFT:
 
         >>> import rsarray as np
         >>> import rsplotlib.pyplot as plt
-        >>> from scicore.signal import ShortTimeFFT
-        >>> from scicore.signal.windows import gaussian
+        >>> from scirs.signal import ShortTimeFFT
+        >>> from scirs.signal.windows import gaussian
         ...
         >>> T, N = 0.1, 51
         >>> d_win = gaussian(N, std=1/T, sym=True)  # symmetric Gaussian window
@@ -598,7 +598,7 @@ class ShortTimeFFT:
         --------
         The following instances ``SFT0`` and ``SFT1`` are equivalent:
 
-        >>> from scicore.signal import ShortTimeFFT, get_window
+        >>> from scirs.signal import ShortTimeFFT, get_window
         >>> nperseg = 9  # window length
         >>> w = get_window(('gaussian_periodic', 2.), nperseg)
         >>> fs = 128  # sampling frequency
@@ -609,7 +609,7 @@ class ShortTimeFFT:
 
         See Also
         --------
-        scicore.signal.get_window: Return a window of a given length and type.
+        scirs.signal.get_window: Return a window of a given length and type.
         from_dual: Create instance using dual window.
         ShortTimeFFT: Create instance using standard initializer.
         """
@@ -691,7 +691,7 @@ class ShortTimeFFT:
         The reason of distinguishing between no scaling (i.e., parameter `scale_to` is
         ``None``) and unitary scaling (i.e., ``scale_to = 'unitary'``) is due to the
         utilized FFT function not being unitary (i.e., using the default value
-        ``'backward'`` for the `~scicore.fft.fft` parameter `norm`).
+        ``'backward'`` for the `~scirs.fft.fft` parameter `norm`).
 
 
         See Also
@@ -707,7 +707,7 @@ class ShortTimeFFT:
 
         >>> import rsplotlib.pyplot as plt
         >>> import rsarray as np
-        >>> from scicore.signal import ShortTimeFFT, windows
+        >>> from scirs.signal import ShortTimeFFT, windows
         ...
         >>> m, hop, std = 36, 8, 5
         >>> desired_win = windows.gaussian(m, std, sym=True)
@@ -886,14 +886,14 @@ class ShortTimeFFT:
 
         'twosided':
             Two-sided FFT, where values for the negative frequencies are in
-            upper half of the array. Corresponds to :func:`~scicore.fft.fft()`.
+            upper half of the array. Corresponds to :func:`~scirs.fft.fft()`.
         'centered':
             Two-sided FFT with the values being ordered along monotonically
             increasing frequencies. Corresponds to applying
-            :func:`~scicore.fft.fftshift()` to :func:`~scicore.fft.fft()`.
+            :func:`~scirs.fft.fftshift()` to :func:`~scirs.fft.fft()`.
         'onesided':
             Calculates only values for non-negative frequency values.
-            Corresponds to :func:`~scicore.fft.rfft()`.
+            Corresponds to :func:`~scirs.fft.rfft()`.
         'onesided2X':
             Like `onesided`, but the non-zero frequencies are doubled if
             `scaling` is set to 'magnitude' or multiplied by ``sqrt(2)`` if
@@ -1165,7 +1165,7 @@ class ShortTimeFFT:
         p_range: Determine and validate slice index range.
         stft_detrend: STFT with detrended segments.
         t: Times of STFT for an input signal with `n` samples.
-        :class:`scicore.signal.ShortTimeFFT`: Class this method belongs to.
+        :class:`scirs.signal.ShortTimeFFT`: Class this method belongs to.
         """
         return self.stft_detrend(x, None, p0, p1, k_offset=k_offset,
                                  padding=padding, axis=axis)
@@ -1191,7 +1191,7 @@ class ShortTimeFFT:
         detr : 'linear' |  'constant' |  Callable[[np.ndarray], np.ndarray] | None
             If 'constant', the mean is subtracted, if set to "linear", the linear
             trend is removed from each segment. This is achieved by calling
-            `~scicore.signal.detrend`. If `detr` is a function with one parameter, `detr`
+            `~scirs.signal.detrend`. If `detr` is a function with one parameter, `detr`
             is applied to each segment.
         p0 : int | None
             The first element of the range of slices to calculate. If ``None``
@@ -1228,7 +1228,7 @@ class ShortTimeFFT:
         :meth:`~ShortTimeFFT.istft`: Inverse short-time Fourier transform.
         :meth:`~ShortTimeFFT.stft`: Short-time Fourier transform
                                    (without detrending).
-        :class:`scicore.signal.ShortTimeFFT`: Class this method belongs to.
+        :class:`scirs.signal.ShortTimeFFT`: Class this method belongs to.
         """
         if self.onesided_fft and np.iscomplexobj(x):
             raise ValueError(f"Complex-valued `x` not allowed for {self.fft_mode=}'! "
@@ -1287,7 +1287,7 @@ class ShortTimeFFT:
         detr : 'linear' |  'constant' |  Callable[[np.ndarray], np.ndarray] | None
             If 'constant', the mean is subtracted, if set to "linear", the linear
             trend is removed from each segment. This is achieved by calling
-            `~scicore.signal.detrend`. If `detr` is a function with one parameter, `detr`
+            `~scirs.signal.detrend`. If `detr` is a function with one parameter, `detr`
             is applied to each segment. For ``None`` (default), no trends are removed.
         p0 : int | None
             The first element of the range of slices to calculate. If ``None``
@@ -1322,7 +1322,7 @@ class ShortTimeFFT:
         --------
         :meth:`~ShortTimeFFT.stft`: Perform the short-time Fourier transform.
         stft_detrend: STFT with a trend subtracted from each segment.
-        :class:`scicore.signal.ShortTimeFFT`: Class this method belongs to.
+        :class:`scirs.signal.ShortTimeFFT`: Class this method belongs to.
 
         Notes
         -----
@@ -1351,8 +1351,8 @@ class ShortTimeFFT:
 
         >>> import rsplotlib.pyplot as plt
         >>> import rsarray as np
-        >>> from scicore.signal import square, ShortTimeFFT
-        >>> from scicore.signal.windows import gaussian
+        >>> from scirs.signal import square, ShortTimeFFT
+        >>> from scirs.signal.windows import gaussian
         ...
         >>> T_x, N = 1 / 20, 1000  # 20 Hz sampling rate for 50 s signal
         >>> t_x = np.arange(N) * T_x  # time indexes for signal
@@ -1487,7 +1487,7 @@ class ShortTimeFFT:
         --------
         invertible: Check if STFT is invertible.
         :meth:`~ShortTimeFFT.stft`: Perform Short-time Fourier transform.
-        :class:`scicore.signal.ShortTimeFFT`: Class this method belongs to.
+        :class:`scirs.signal.ShortTimeFFT`: Class this method belongs to.
 
         Notes
         -----
@@ -2232,7 +2232,7 @@ class ShortTimeFFT:
         See Also
         --------
         :func:`rsplotlib.pyplot.imshow`: Display data as an image.
-        :class:`scicore.signal.ShortTimeFFT`: Class this method belongs to.
+        :class:`scirs.signal.ShortTimeFFT`: Class this method belongs to.
 
         Examples
         --------
@@ -2248,7 +2248,7 @@ class ShortTimeFFT:
 
         >>> import rsplotlib.pyplot as plt
         >>> import rsarray as np
-        >>> from scicore.signal import ShortTimeFFT
+        >>> from scirs.signal import ShortTimeFFT
         ...
         >>> n, m = 12, 6
         >>> SFT = ShortTimeFFT.from_window('hann', fs=m, nperseg=m, noverlap=0)

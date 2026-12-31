@@ -1,5 +1,5 @@
 import rsarray as np
-from scicore._lib._util import IntNumber
+from scirs._lib._util import IntNumber
 from typing import Literal
 
 def _initialize_v(

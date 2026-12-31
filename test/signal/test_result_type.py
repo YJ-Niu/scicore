@@ -2,7 +2,7 @@
 
 import rsarray as np
 
-from scicore.signal import (decimate,
+from scirs.signal import (decimate,
                           lfilter_zi,
                           lfiltic,
                           sos2tf,

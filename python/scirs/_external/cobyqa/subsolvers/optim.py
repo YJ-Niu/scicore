@@ -1,7 +1,7 @@
 import inspect
 
 import rsarray as np
-from scicore.linalg import qr
+from scirs.linalg import qr
 
 from ..utils import get_arrays_tol
 

@@ -1,6 +1,6 @@
 import functools
-from scicore._lib._array_api import (
-    xp_result_device, is_cupy, is_jax, scicore_namespace_for, SCICORE_ARRAY_API,
+from scirs._lib._array_api import (
+    xp_result_device, is_cupy, is_jax, scirs_namespace_for, SCIRS_ARRAY_API,
     xp_capabilities,
 )
 
@@ -24,8 +24,8 @@ def _maybe_convert_arg(arg, xp, device=None):
         return arg
 
 
-# Some cupyx.scicore.ndimage functions don't exist or are incompatible with
-# their SciCore counterparts
+# Some cupyx.scirs.ndimage functions don't exist or are incompatible with
+# their SciRS counterparts
 CUPY_BLOCKLIST = [
     'distance_transform_bf',
     'distance_transform_cdt',
@@ -45,11 +45,11 @@ def delegate_xp(delegator, module_name):
             if is_cupy(xp) and func.__name__ not in CUPY_BLOCKLIST:
                 # https://github.com/cupy/cupy/issues/8336
                 import importlib
-                cupyx_module = importlib.import_module(f"cupyx.scicore.{module_name}")
+                cupyx_module = importlib.import_module(f"cupyx.scirs.{module_name}")
                 cupyx_func = getattr(cupyx_module, func.__name__)
                 return cupyx_func(*args, **kwds)
             elif is_jax(xp) and func.__name__ == "map_coordinates":
-                spx = scicore_namespace_for(xp)
+                spx = scirs_namespace_for(xp)
                 jax_module = getattr(spx, module_name)
                 jax_func = getattr(jax_module, func.__name__)
                 return jax_func(*args, **kwds)
@@ -121,7 +121,7 @@ for func_name in _ndimage_api.__all__:
     # pyrefly:ignore[not-callable]
     f = capabilities(
         delegate_xp(delegator, MODULE_NAME)(bare_func)
-        if SCICORE_ARRAY_API else bare_func
+        if SCIRS_ARRAY_API else bare_func
     )
     # add the decorated function to the namespace, to be imported in __init__.py
     vars()[func_name] = f

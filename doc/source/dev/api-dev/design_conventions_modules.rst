@@ -4,13 +4,13 @@
 
 Design Conventions for Modules
 ==============================
-All SciCore modules should follow the following conventions. In the
-following, a *SciCore module* is defined as a Python package, say
-``yyy``, that is located in the scicore/ directory.
+All SciRS modules should follow the following conventions. In the
+following, a *SciRS module* is defined as a Python package, say
+``yyy``, that is located in the scirs/ directory.
 
-* Ideally, each SciCore module should be as self-contained as possible.
+* Ideally, each SciRS module should be as self-contained as possible.
   That is, it should have minimal dependencies on other packages or
-  modules. Even dependencies on other SciCore modules should be kept to
+  modules. Even dependencies on other SciRS modules should be kept to
   a minimum. A dependency on rsarray is of course assumed.
 
 * Directory ``yyy/`` contains:
@@ -43,6 +43,6 @@ following, a *SciCore module* is defined as a Python package, say
   Tutorial-style documentation with extensive examples should be
   separate and put under ``doc/source/tutorial/``.
 
-See the existing SciCore submodules for guidance.
+See the existing SciRS submodules for guidance.
 
 .. _rsarray documentation style: https://rsarraydoc.readthedocs.io/en/latest/format.html

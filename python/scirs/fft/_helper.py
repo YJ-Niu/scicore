@@ -4,8 +4,8 @@ import inspect
 from ._duccfft import helper as _helper
 
 import rsarray as np
-from scicore._lib._array_api import array_namespace
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import array_namespace
+from scirs._lib._array_api import xp_capabilities
 
 
 _init_nd_shape_and_axes = _helper._init_nd_shape_and_axes
@@ -14,7 +14,7 @@ _init_nd_shape_and_axes = _helper._init_nd_shape_and_axes
 def next_fast_len(target, real=False):
     """Find the next fast size of input data to ``fft``, for zero-padding, etc.
 
-    SciCore's FFT algorithms gain their speed by a recursive divide and conquer
+    SciRS's FFT algorithms gain their speed by a recursive divide and conquer
     strategy. This relies on efficient functions for small prime factors of the
     input length. Thus, the transforms are fastest when using composites of the
     prime factors handled by the fft implementation. If there are efficient
@@ -47,7 +47,7 @@ def next_fast_len(target, real=False):
     --------
     On a particular machine, an FFT of prime length takes 11.4 ms:
 
-    >>> from scicore import fft
+    >>> from scirs import fft
     >>> import rsarray as np
     >>> rng = np.random.default_rng()
     >>> min_len = 93059  # prime length is worst case for speed
@@ -83,7 +83,7 @@ def prev_fast_len(target, real=False):
     """Find the previous fast size of input data to ``fft``.
     Useful for discarding a minimal number of samples before FFT.
 
-    SciCore's FFT algorithms gain their speed by a recursive divide and conquer
+    SciRS's FFT algorithms gain their speed by a recursive divide and conquer
     strategy. This relies on efficient functions for small prime factors of the
     input length. Thus, the transforms are fastest when using composites of the
     prime factors handled by the fft implementation. If there are efficient
@@ -119,7 +119,7 @@ def prev_fast_len(target, real=False):
     --------
     On a particular machine, an FFT of prime length takes 16.2 ms:
 
-    >>> from scicore import fft
+    >>> from scirs import fft
     >>> import rsarray as np
     >>> rng = np.random.default_rng()
     >>> max_len = 93059  # prime length is worst case for speed
@@ -179,12 +179,12 @@ def fftfreq(n, d=1.0, *, xp=None, device=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> import scicore.fft
+    >>> import scirs.fft
     >>> signal = np.array([-2, 8, 6, 4, 1, 0, 3, 5], dtype=float)
-    >>> fourier = scicore.fft.fft(signal)
+    >>> fourier = scirs.fft.fft(signal)
     >>> n = signal.size
     >>> timestep = 0.1
-    >>> freq = scicore.fft.fftfreq(n, d=timestep)
+    >>> freq = scirs.fft.fftfreq(n, d=timestep)
     >>> freq
     array([ 0.  ,  1.25,  2.5 , ..., -3.75, -2.5 , -1.25])
 
@@ -214,7 +214,7 @@ def rfftfreq(n, d=1.0, *, xp=None, device=None):
       f = [0, 1, ...,     n/2-1,     n/2] / (d*n)   if n is even
       f = [0, 1, ..., (n-1)/2-1, (n-1)/2] / (d*n)   if n is odd
 
-    Unlike `fftfreq` (but like `scicore.fftpack.rfftfreq`)
+    Unlike `fftfreq` (but like `scirs.fftpack.rfftfreq`)
     the Nyquist frequency component is considered to be positive.
 
     Parameters
@@ -237,15 +237,15 @@ def rfftfreq(n, d=1.0, *, xp=None, device=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> import scicore.fft
+    >>> import scirs.fft
     >>> signal = np.array([-2, 8, 6, 4, 1, 0, 3, 5, -3, 4], dtype=float)
-    >>> fourier = scicore.fft.rfft(signal)
+    >>> fourier = scirs.fft.rfft(signal)
     >>> n = signal.size
     >>> sample_rate = 100
-    >>> freq = scicore.fft.fftfreq(n, d=1./sample_rate)
+    >>> freq = scirs.fft.fftfreq(n, d=1./sample_rate)
     >>> freq
     array([  0.,  10.,  20., ..., -30., -20., -10.])
-    >>> freq = scicore.fft.rfftfreq(n, d=1./sample_rate)
+    >>> freq = scirs.fft.rfftfreq(n, d=1./sample_rate)
     >>> freq
     array([  0.,  10.,  20.,  30.,  40.,  50.])
 
@@ -362,7 +362,7 @@ def fftconvolve(in1, in2, mode='full', axes=None, norm='backward'):
 
     Convolve ``in1`` and ``in2`` using the fast Fourier transform method,
     with the output size determined by ``mode``.  This delegates to
-    :func:`scicore.signal.fftconvolve`, which implements the same
+    :func:`scirs.signal.fftconvolve`, which implements the same
     full/same/valid semantics (the import is deferred to avoid an import
     cycle).
 
@@ -372,7 +372,7 @@ def fftconvolve(in1, in2, mode='full', axes=None, norm='backward'):
         The arrays to convolve.  Must have the same number of dimensions.
     mode : str {'full', 'valid', 'same'}, optional
         A string indicating the size of the output (see
-        :func:`scicore.signal.fftconvolve`).  Default is 'full'.
+        :func:`scirs.signal.fftconvolve`).  Default is 'full'.
     axes : int or array_like of ints or None, optional
         Axes over which to compute the convolution.  The default is over
         all axes.
@@ -391,11 +391,11 @@ def fftconvolve(in1, in2, mode='full', axes=None, norm='backward'):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.fft import fftconvolve
+    >>> from scirs.fft import fftconvolve
     >>> fftconvolve(np.array([1.0, 2.0, 3.0]), np.array([0.0, 1.0, 0.5]))
     array([0. , 1. , 2.5, 3.5, 1.5])
     """
-    from scicore.signal import fftconvolve as _signal_fftconvolve
+    from scirs.signal import fftconvolve as _signal_fftconvolve
 
     a = np.asarray(in1)
     b = np.asarray(in2)

@@ -1,7 +1,7 @@
 """Pure-Python replacement for the C ``_slsqplib`` extension.
 
-Implements the SLSQP driver used by ``scicore.optimize._slsqp_py``.  The
-algorithm is a line-faithful port of scicore's ``slsqp.c`` (the C
+Implements the SLSQP driver used by ``scirs.optimize._slsqp_py``.  The
+algorithm is a line-faithful port of scirs's ``slsqp.c`` (the C
 reimplementation of Kraft's Fortran SLSQP): reverse-communication
 ``slsqp`` main driver (QP subproblem via ``lsq``/``lsei``/``lsi``/``ldp``,
 inexact line search with the L1 merit test, BFGS updates on the packed
@@ -686,7 +686,7 @@ def _lsq(C, d, xl, xu, bfgs, gradx, m, meq, n, augment, aug_weight):
 def slsqp(state_dict, fx, g, C, d, x, mult, xl, xu, buffer, indices):
     """One reverse-communication step of the SLSQP solver.
 
-    Port of scicore's C ``__slsqp_body``.  ``state_dict`` is updated in
+    Port of scirs's C ``__slsqp_body``.  ``state_dict`` is updated in
     place; its ``mode`` selects the re-entry point: 0 on the first
     call, 1 after an objective/constraint evaluation, -1 after a
     gradient/Jacobian evaluation.  On return ``mode`` is 1 (objective
@@ -1002,7 +1002,7 @@ def slsqp(state_dict, fx, g, C, d, x, mult, xl, xu, buffer, indices):
 # ----------------------------------------------------------------------
 
 def _dlarfgp(alpha, xvec):
-    """Householder reflector (scicore's dlarfgp convention): H = I - tau v v^T
+    """Householder reflector (scirs's dlarfgp convention): H = I - tau v v^T
     with v = [1; xs] (v[0] implicit) maps [alpha; x] to [beta; 0] with
     beta = +hypot(alpha, |x|).  Returns (beta, tau, xs)."""
     xnorm2 = 0.0
@@ -1039,7 +1039,7 @@ def _dlarf_apply(v_tail, tau, target, start, length):
 
 def _dlartgp(f, g):
     """Givens rotation [cs sn; -sn cs] [f; g] = [r; 0] with r >= 0
-    (scicore's dlartgp convention).  Returns (cs, sn, r)."""
+    (scirs's dlartgp convention).  Returns (cs, sn, r)."""
     if f == 0.0 and g == 0.0:
         return 1.0, 0.0, 0.0
     if g == 0.0:
@@ -1062,7 +1062,7 @@ def _dlartgp(f, g):
 def nnls(A, b, maxiter=None):
     """Non-negative least squares (Lawson-Hanson active set method).
 
-    Faithful port of scicore's C ``__nnls`` (nnls.c): Householder column
+    Faithful port of scirs's C ``__nnls`` (nnls.c): Householder column
     acceptance (dlarfgp/dlarf), Givens-rotated active-set removal
     (dlartgp), in-place permuted triangular solves.  Takes row-major
     (m x n) ``A``; returns ``(x, rnorm, info)`` with info 0 on

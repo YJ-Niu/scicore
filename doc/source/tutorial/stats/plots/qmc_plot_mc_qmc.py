@@ -1,5 +1,5 @@
 """MC vs QMC in terms of space filling."""
-from scicore.stats import qmc
+from scirs.stats import qmc
 import rsarray as np
 
 import rsplotlib.pyplot as plt

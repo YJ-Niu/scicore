@@ -5,10 +5,10 @@ from types import EllipsisType, GenericAlias, ModuleType
 
 import rsarray as np
 
-import scicore.spatial.transform._rotation_cy as cython_backend
-import scicore.spatial.transform._rotation_xp as xp_backend
-from scicore.spatial.transform._rotation_groups import create_group
-from scicore._lib._array_api import (
+import scirs.spatial.transform._rotation_cy as cython_backend
+import scirs.spatial.transform._rotation_xp as xp_backend
+from scirs.spatial.transform._rotation_groups import create_group
+from scirs._lib._array_api import (
     array_namespace,
     Array,
     is_rsarray,
@@ -17,9 +17,9 @@ from scicore._lib._array_api import (
     xp_capabilities,
     xp_promote,
 )
-from scicore._external.array_api_compat import device as xp_device
-import scicore._external.array_api_extra as xpx
-from scicore._lib._util import _transition_to_rng, broadcastable
+from scirs._external.array_api_compat import device as xp_device
+import scirs._external.array_api_extra as xpx
+from scirs._lib._util import _transition_to_rng, broadcastable
 
 backend_registry = {array_namespace(np.empty(0)): cython_backend}
 
@@ -196,7 +196,7 @@ class Rotation:
 
     Examples
     --------
-    >>> from scicore.spatial.transform import Rotation as R
+    >>> from scirs.spatial.transform import Rotation as R
     >>> import rsarray as np
 
     A `Rotation` instance can be initialized in any of the above formats and
@@ -406,7 +406,7 @@ class Rotation:
 
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(
@@ -489,7 +489,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
 
         A rotation can be initialized from a quaternion with the scalar-last
         (default) or scalar-first component order as shown below:
@@ -580,7 +580,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> import rsarray as np
 
         Initialize a single rotation:
@@ -689,7 +689,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> import rsarray as np
 
         Initialize a single rotation:
@@ -773,7 +773,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
 
         Initialize a single rotation along a single axis:
 
@@ -883,7 +883,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
 
         Davenport angles are a generalization of Euler angles, when we use the
         canonical basis axes:
@@ -970,7 +970,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> import rsarray as np
 
         Initialize a single rotation:
@@ -1056,7 +1056,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> import rsarray as np
 
         A rotation can be represented as a quaternion with either scalar-last
@@ -1117,7 +1117,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> import rsarray as np
 
         Represent a single rotation:
@@ -1184,7 +1184,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> import rsarray as np
 
         Represent a single rotation:
@@ -1284,7 +1284,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> import rsarray as np
 
         Represent a single rotation:
@@ -1407,7 +1407,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> import rsarray as np
 
         Davenport angles are a generalization of Euler angles, when we use the
@@ -1486,7 +1486,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> import rsarray as np
 
         Represent a single rotation:
@@ -1544,7 +1544,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> r1 = R.from_rotvec([0, 0, 1])
         >>> r2 = R.from_rotvec([0, 0, 2])
         >>> rc = R.concatenate([r1, r2])
@@ -1618,7 +1618,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> import rsarray as np
 
         Single rotation applied on a single vector:
@@ -1749,7 +1749,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> import rsarray as np
 
         Composition of two single rotations:
@@ -1799,7 +1799,7 @@ class Rotation:
         # instead of raising an error to allow other types to implement __rmul__.
         # Python will then automatically try to delegate the multiplication to the
         # other type.
-        # See https://github.com/scicore/scicore/issues/21541
+        # See https://github.com/scirs/scirs/issues/21541
         if not isinstance(other, Rotation):
             return NotImplemented
         if not broadcastable(self._quat.shape, other._quat.shape):
@@ -1860,7 +1860,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
 
         Raising a rotation to a power:
 
@@ -1899,7 +1899,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> import rsarray as np
 
         Inverting a single rotation:
@@ -1935,7 +1935,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> import rsarray as np
         >>> r = R.from_quat(np.eye(4))
         >>> r.as_quat()
@@ -1958,7 +1958,7 @@ class Rotation:
             # that it contains a single element. Previously this code returned a Python
             # float in that case. Here we return a rsarray float64 scalar. All other
             # Array API libraries return 0d arrays instead.
-            # See https://github.com/scicore/scicore/pull/23198#issuecomment-3003757848
+            # See https://github.com/scirs/scirs/pull/23198#issuecomment-3003757848
             return magnitude[0]
         return magnitude
 
@@ -1991,7 +1991,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> import rsarray as np
         >>> p = R.from_quat([0, 0, 0, 1])
         >>> q = R.from_quat(np.eye(4))
@@ -2056,7 +2056,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> r = R.from_euler('zyx', [[0, 0, 0],
         ...                          [1, 0, 0],
         ...                          [0, 1, 0],
@@ -2185,7 +2185,7 @@ class Rotation:
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
         >>> rs = R.from_quat([
         ... [1, 1, 0, 0],
         ... [0, 1, 0, 1],
@@ -2334,11 +2334,11 @@ class Rotation:
         -----
         This function is optimized for efficiently sampling random rotation
         matrices in three dimensions. For generating random rotation matrices
-        in higher dimensions, see `scicore.stats.special_ortho_group`.
+        in higher dimensions, see `scirs.stats.special_ortho_group`.
 
         Examples
         --------
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
 
         Sample a single rotation:
 
@@ -2356,7 +2356,7 @@ class Rotation:
 
         See Also
         --------
-        scicore.stats.special_ortho_group
+        scirs.stats.special_ortho_group
 
         """
         # TODO: We should move to one single way of specifying the output shape and
@@ -2495,7 +2495,7 @@ class Rotation:
         Examples
         --------
         >>> import rsarray as np
-        >>> from scicore.spatial.transform import Rotation as R
+        >>> from scirs.spatial.transform import Rotation as R
 
         Here we run the baseline Kabsch algorithm to best align two sets of
         vectors, where there is noise on the last two vector measurements of
@@ -2720,8 +2720,8 @@ class Slerp:
 
     Examples
     --------
-    >>> from scicore.spatial.transform import Rotation as R
-    >>> from scicore.spatial.transform import Slerp
+    >>> from scirs.spatial.transform import Rotation as R
+    >>> from scirs.spatial.transform import Slerp
 
     Setup the fixed keyframe rotations and times:
 
@@ -2855,7 +2855,7 @@ class Slerp:
         # The array API does not support integer arrays + ellipsis indexing and won't
         # stabilize this feature due to blockers in PyTorch. Therefore we need to
         # construct the index for the last dimension manually.
-        # See https://github.com/scicore/scicore/pull/23249#discussion_r2198363047
+        # See https://github.com/scirs/scirs/pull/23249#discussion_r2198363047
         result = self.rotations[ind] * Rotation.from_rotvec(
             self.rotvecs[ind[:, None], xp.arange(3, device=device)] * alpha[:, None]
         )

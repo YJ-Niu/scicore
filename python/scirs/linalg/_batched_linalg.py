@@ -1,10 +1,10 @@
-"""Batched dense linear algebra helpers used across `scicore.linalg`.
+"""Batched dense linear algebra helpers used across `scirs.linalg`.
 
-Replaces the C++ extension built from ``scicore/linalg/src/_batched_linalg_module.cc``
+Replaces the C++ extension built from ``scirs/linalg/src/_batched_linalg_module.cc``
 and its ``_linalg_*.hh`` headers.
 
-Only `_bandwidth` is implemented so far.  It is the sole symbol `scicore.linalg`
-needs at *import* time (`_misc` pulls it in for `scicore.linalg.bandwidth`), and
+Only `_bandwidth` is implemented so far.  It is the sole symbol `scirs.linalg`
+needs at *import* time (`_misc` pulls it in for `scirs.linalg.bandwidth`), and
 it is also the only one that is self-contained: the remaining 11 routines
 (`_cholesky`, `_qr`, `_svd`, `_eig`, `_eigh`, `_lu`, `_det`, `_solve`, `_inv`,
 `_lstsq`) each bind a different LAPACK driver and belong with the `_flapack`
@@ -57,12 +57,12 @@ def _bandwidth(a):
     return lower, upper
 
 
-# The `qr` mode flags defined by `scicore.linalg._decomp_qr`.
+# The `qr` mode flags defined by `scirs.linalg._decomp_qr`.
 _FULL, _R, _RAW, _ECONOMIC = 1, 11, 21, 31
 
 
 def _qr(a1, overwrite_a, modeFlag, pivoting):
-    """QR factorisation backing `scicore.linalg.qr`.
+    """QR factorisation backing `scirs.linalg.qr`.
 
     Delegates to `rsarray.linalg.qr`, which factors with Householder
     reflections.  That keeps this free of another LAPACK binding, at the cost of
@@ -89,7 +89,7 @@ def _qr(a1, overwrite_a, modeFlag, pivoting):
     """
     if pivoting:
         raise NotImplementedError(
-            'scicore.linalg.qr(pivoting=True) needs the column-pivoted driver '
+            'scirs.linalg.qr(pivoting=True) needs the column-pivoted driver '
             'geqp3, which is not ported yet.')
 
     arr = np.asarray(a1)
@@ -101,7 +101,7 @@ def _qr(a1, overwrite_a, modeFlag, pivoting):
 
     if modeFlag == _RAW:
         raise NotImplementedError(
-            'scicore.linalg.qr(mode="raw") needs the packed reflectors (tau), '
+            'scirs.linalg.qr(mode="raw") needs the packed reflectors (tau), '
             'which the Householder-based rsarray factorisation does not expose.')
 
     if modeFlag not in (_FULL, _R, _ECONOMIC):
@@ -121,8 +121,8 @@ def _qr(a1, overwrite_a, modeFlag, pivoting):
 
 
 _UNIMPLEMENTED = (
-    'scicore.linalg._batched_linalg.{name} needs LAPACK driver {driver}; it is '
-    'part of the pending scicore.linalg._flapack port.'
+    'scirs.linalg._batched_linalg.{name} needs LAPACK driver {driver}; it is '
+    'part of the pending scirs.linalg._flapack port.'
 )
 
 _DRIVERS = {
@@ -148,7 +148,7 @@ def _not_implemented(name):
     return stub
 
 
-from scicore.linalg.blas import _py_jacobi_eigh  # noqa: E402
+from scirs.linalg.blas import _py_jacobi_eigh  # noqa: E402
 
 
 def _eigh(a1, overwrite_a, eigvals_only, vals_range, lower, vl, vu, il, iu,
@@ -241,8 +241,8 @@ def _lu(a1, permute_l, overwrite_a):
     ``(K, N)``.  With ``permute_l`` the second return is ``P @ L`` instead.
     Stacked input remains unimplemented.
     """
-    from scicore.linalg import _flapack
-    from scicore.linalg._misc import LinAlgError
+    from scirs.linalg import _flapack
+    from scirs.linalg._misc import LinAlgError
 
     if _flapack is None:
         raise NotImplementedError(_UNIMPLEMENTED.format(name='_lu',
@@ -283,7 +283,7 @@ def _eig(a1, left, right, overwrite_a, flag, b1=None):
     of the transpose (the backend is real-valued).  The generalized
     problem (``b1`` given) and stacked input remain unimplemented.
     """
-    from scicore.linalg import _eig_qr
+    from scirs.linalg import _eig_qr
 
     if b1 is not None:
         raise NotImplementedError(_UNIMPLEMENTED.format(name='_eig',
@@ -301,7 +301,7 @@ def _eig(a1, left, right, overwrite_a, flag, b1=None):
     else:
         vr_mat = None
     if left:
-        # scicore convention: a.H @ vl[:, i] = conj(w[i]) @ vl[:, i], i.e. the
+        # scirs convention: a.H @ vl[:, i] = conj(w[i]) @ vl[:, i], i.e. the
         # left eigenvector for w[i] is the right eigenvector of the transpose
         # for the conjugate eigenvalue.
         AT = [[A[s][r] for s in range(n)] for r in range(n)]

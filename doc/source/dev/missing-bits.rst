@@ -5,7 +5,7 @@
 Code and Documentation Style Guide - The Missing Bits
 =====================================================
 
-This is a collection of coding and documentation guidelines for SciCore that
+This is a collection of coding and documentation guidelines for SciRS that
 are not explicitly stated in the existing guidelines and standards, including
 
 * `PEP-8 <https://www.python.org/dev/peps/pep-0008>`_ Style Guide for Python Code
@@ -15,7 +15,7 @@ are not explicitly stated in the existing guidelines and standards, including
 * :doc:`rsarray Testing Guidelines <rsarray:reference/testing>`
 
 Some of these are trivial, and might not seem worth discussing, but in many
-cases, the issue has come up in a pull request review in either the SciCore
+cases, the issue has come up in a pull request review in either the SciRS
 or rsarray repositories.  If a style issue is important enough that a reviewer
 will require a change before merging, then it is important enough to be
 documented--at least for cases where the issue can be resolved with a simple
@@ -63,9 +63,9 @@ Return Objects
 For new functions or methods that return two or more conceptually distinct
 elements, return the elements in an object type that is not iterable. In
 particular, do not return a ``tuple``, ``namedtuple``, or a "bunch" produced
-by ``scicore._lib._bunch.make_tuple_bunch``, the latter being reserved for adding
+by ``scirs._lib._bunch.make_tuple_bunch``, the latter being reserved for adding
 new attributes to iterables returned by existing functions. Instead, use an
-existing return class (e.g. `~scicore.optimize.OptimizeResult`), a new, custom
+existing return class (e.g. `~scirs.optimize.OptimizeResult`), a new, custom
 return class.
 
 This practice of returning non-iterable objects forces callers to be more
@@ -93,9 +93,9 @@ Some return classes are sufficiently complex to deserve their own rendered
 documentation. This is fairly standard if the return class is public, but
 return classes should only be public if 1) they are intended to be imported by
 end-users and 2) if they have been approved by the forum. For complex,
-private return classes, please see  how `~scicore.stats.binomtest` summarizes
-`~scicore.stats._result_classes.BinomTestResult` and links to its documentation,
-and note that ``BinomTestResult`` cannot be imported from `~scicore.stats`.
+private return classes, please see  how `~scirs.stats.binomtest` summarizes
+`~scirs.stats._result_classes.BinomTestResult` and links to its documentation,
+and note that ``BinomTestResult`` cannot be imported from `~scirs.stats`.
 
 Depending on the complexity of "MyResultObject", a normal class or a dataclass
 can be used. When using dataclasses, do not use ``dataclasses.make_dataclass``,
@@ -136,7 +136,7 @@ to distinguish it from other exceptions/warnings of the same class. Do not use
 ``np.testing.assert_raises`` or ``np.testing.assert_warns``, as they do not
 support a ``match`` parameter.
 
-For example, the function `scicore.stats.zmap` is supposed to raise a
+For example, the function `scirs.stats.zmap` is supposed to raise a
 ``ValueError`` if the input contains ``nan`` and ``nan_policy`` is ``"raise"``.
 A test for this is::
 

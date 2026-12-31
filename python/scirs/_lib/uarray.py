@@ -3,7 +3,7 @@ multiple different backends
 
 This should be imported, rather than `_uarray` so that an installed version could
 be used instead, if available. This means that users can call
-`uarray.set_backend` directly instead of going through SciCore.
+`uarray.set_backend` directly instead of going through SciRS.
 
 """
 
@@ -14,7 +14,7 @@ try:
 except ImportError:
     _has_uarray = False
 else:
-    from scicore._external.packaging_version.version import Version as _Version
+    from scirs._external.packaging_version.version import Version as _Version
 
     _has_uarray = _Version(_uarray.__version__) >= _Version("0.8")
     del _uarray

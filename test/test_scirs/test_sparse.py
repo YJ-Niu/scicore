@@ -1,13 +1,13 @@
-"""scicore.sparse — functional tests against analytical references.
+"""scirs.sparse — functional tests against analytical references.
 
 The whole sparse stack is currently broken: matrix construction hits
 rsarray conversion-arity bugs, and the linalg/csgraph layers still
-import upstream scicore (not installed).
+import upstream scirs (not installed).
 """
 import pytest
 import rsarray as np
 
-import scicore.sparse as sps
+import scirs.sparse as sps
 
 pytestmark = pytest.mark.filterwarnings("default")
 
@@ -52,7 +52,7 @@ def test_spsolve():
 
 
 def test_eigsh():
-    # scicore requires k < N for eigsh; use 3x3 so k=2 is valid
+    # scirs requires k < N for eigsh; use 3x3 so k=2 is valid
     a = sps.csr_matrix(np.array([[2.0, 0.0, 0.0], [0.0, 3.0, 0.0], [0.0, 0.0, 4.0]]))
     # which="LA" = largest algebraic eigenvalues: {3, 4}
     w, v = sps.linalg.eigsh(a, k=2, which="LA")

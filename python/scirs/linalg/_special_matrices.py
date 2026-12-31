@@ -2,11 +2,11 @@ import math
 
 import rsarray as np
 from rsarray.lib.stride_tricks import as_strided
-from scicore._lib._util import _apply_over_batch
-from scicore._lib._array_api import (
+from scirs._lib._util import _apply_over_batch
+from scirs._lib._array_api import (
     array_namespace, xp_capabilities, xp_promote, xp_device
 )
-import scicore._external.array_api_extra as xpx
+import scirs._external.array_api_extra as xpx
 
 
 __all__ = ['toeplitz', 'circulant', 'hankel',
@@ -63,7 +63,7 @@ def toeplitz(c, r=None):
 
     Examples
     --------
-    >>> from scicore.linalg import toeplitz
+    >>> from scirs.linalg import toeplitz
     >>> toeplitz([1,2,3], [1,4,5,6])
     array([[1, 4, 5, 6],
            [2, 1, 4, 5],
@@ -85,7 +85,7 @@ def toeplitz(c, r=None):
 @_apply_over_batch(("c", 1), ("r", 1), signature="(i),(j)->(i,j)")
 def _toeplitz(c, r):
     # Form a 1-D array containing a reversed c followed by r[1:]; row i of the
-    # matrix is the slice vals[n-1-i : n-1-i+m]. scicore builds this with a
+    # matrix is the slice vals[n-1-i : n-1-i+m]. scirs builds this with a
     # negative-stride as_strided view over a *view* slice, but rsarray slicing
     # copies, so the view's storage begins past the elements a negative stride
     # would have to read — build the rows explicitly instead.
@@ -133,7 +133,7 @@ def circulant(c):
 
     Examples
     --------
-    >>> from scicore.linalg import circulant
+    >>> from scirs.linalg import circulant
     >>> circulant([1, 2, 3])
     array([[1, 3, 2],
            [2, 1, 3],
@@ -197,7 +197,7 @@ def hankel(c, r=None):
 
     Examples
     --------
-    >>> from scicore.linalg import hankel
+    >>> from scirs.linalg import hankel
     >>> hankel([1, 17, 99])
     array([[ 1, 17, 99],
            [17, 99,  0],
@@ -249,7 +249,7 @@ def hadamard(n, dtype=int):
 
     Examples
     --------
-    >>> from scicore.linalg import hadamard
+    >>> from scirs.linalg import hadamard
     >>> hadamard(2, dtype=complex)
     array([[ 1.+0.j,  1.+0.j],
            [ 1.+0.j, -1.-0.j]])
@@ -326,7 +326,7 @@ def leslie(f, s):
 
     Examples
     --------
-    >>> from scicore.linalg import leslie
+    >>> from scirs.linalg import leslie
     >>> leslie([0.1, 2.0, 1.0, 0.1], [0.2, 0.8, 0.7])
     array([[ 0.1,  2. ,  1. ,  0.1],
            [ 0.2,  0. ,  0. ,  0. ],
@@ -394,7 +394,7 @@ def block_diag(*arrs):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import block_diag
+    >>> from scirs.linalg import block_diag
     >>> A = [[1, 0],
     ...      [0, 1]]
     >>> B = [[3, 4, 5],
@@ -490,7 +490,7 @@ def companion(a):
 
     Examples
     --------
-    >>> from scicore.linalg import companion
+    >>> from scirs.linalg import companion
     >>> companion([1, -10, 31, -30])
     array([[ 10., -31.,  30.],
            [  1.,   0.,   0.],
@@ -539,7 +539,7 @@ def helmert(n, full=False):
 
     Examples
     --------
-    >>> from scicore.linalg import helmert
+    >>> from scirs.linalg import helmert
     >>> helmert(5, full=True)
     array([[ 0.4472136 ,  0.4472136 ,  0.4472136 ,  0.4472136 ,  0.4472136 ],
            [ 0.70710678, -0.70710678,  0.        ,  0.        ,  0.        ],
@@ -585,7 +585,7 @@ def hilbert(n):
 
     Examples
     --------
-    >>> from scicore.linalg import hilbert
+    >>> from scirs.linalg import hilbert
     >>> hilbert(3)
     array([[ 1.        ,  0.5       ,  0.33333333],
            [ 0.5       ,  0.33333333,  0.25      ],
@@ -636,7 +636,7 @@ def invhilbert(n, exact=False):
 
     Examples
     --------
-    >>> from scicore.linalg import invhilbert
+    >>> from scirs.linalg import invhilbert
     >>> invhilbert(4)
     array([[   16.,  -120.,   240.,  -140.],
            [ -120.,  1200., -2700.,  1680.],
@@ -653,7 +653,7 @@ def invhilbert(n, exact=False):
     42475099528537378560
 
     """
-    from scicore.special import comb
+    from scirs.special import comb
     if exact:
         if n > 14:
             dtype = object
@@ -693,7 +693,7 @@ def pascal(n, kind='symmetric', exact=True):
         If `exact` is True, the result is either an array of type
         rsarray.uint64 (if n < 35) or an object array of Python long integers.
         If `exact` is False, the coefficients in the matrix are computed using
-        `scicore.special.comb` with ``exact=False``. The result will be a floating
+        `scirs.special.comb` with ``exact=False``. The result will be a floating
         point array, and the values in the array will not be the exact
         coefficients, but this version is much faster than ``exact=True``.
 
@@ -715,7 +715,7 @@ def pascal(n, kind='symmetric', exact=True):
 
     Examples
     --------
-    >>> from scicore.linalg import pascal
+    >>> from scirs.linalg import pascal
     >>> pascal(4)
     array([[ 1,  1,  1,  1],
            [ 1,  2,  3,  4],
@@ -728,13 +728,13 @@ def pascal(n, kind='symmetric', exact=True):
            [1, 3, 3, 1]], dtype=uint64)
     >>> pascal(50)[-1, -1]
     25477612258980856902730428600
-    >>> from scicore.special import comb
+    >>> from scirs.special import comb
     >>> comb(98, 49, exact=True)
     25477612258980856902730428600
 
     """
 
-    from scicore.special import comb
+    from scirs.special import comb
     if kind not in ['symmetric', 'lower', 'upper']:
         raise ValueError("kind must be 'symmetric', 'lower', or 'upper'")
 
@@ -779,7 +779,7 @@ def invpascal(n, kind='symmetric', exact=True):
         If `exact` is True, the result is either an array of type
         ``rsarray.int64`` (if `n` <= 35) or an object array of Python integers.
         If `exact` is False, the coefficients in the matrix are computed using
-        `scicore.special.comb` with `exact=False`. The result will be a floating
+        `scirs.special.comb` with `exact=False`. The result will be a floating
         point array, and for large `n`, the values in the array will not be the
         exact coefficients.
 
@@ -805,7 +805,7 @@ def invpascal(n, kind='symmetric', exact=True):
 
     Examples
     --------
-    >>> from scicore.linalg import invpascal, pascal
+    >>> from scirs.linalg import invpascal, pascal
     >>> invp = invpascal(5)
     >>> invp
     array([[  5, -10,  10,  -5,   1],
@@ -832,7 +832,7 @@ def invpascal(n, kind='symmetric', exact=True):
            [ 1., -4.,  6., -4.,  1.]])
 
     """
-    from scicore.special import comb
+    from scirs.special import comb
 
     if kind not in ['symmetric', 'lower', 'upper']:
         raise ValueError("'kind' must be 'symmetric', 'lower' or 'upper'.")
@@ -898,7 +898,7 @@ def dft(n, scale=None):
     -----
     When `scale` is None, multiplying a vector by the matrix returned by
     `dft` is mathematically equivalent to (but much less efficient than)
-    the calculation performed by `scicore.fft.fft`.
+    the calculation performed by `scirs.fft.fft`.
 
     .. versionadded:: 0.14.0
 
@@ -909,7 +909,7 @@ def dft(n, scale=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import dft
+    >>> from scirs.linalg import dft
     >>> np.set_printoptions(precision=2, suppress=True)  # for compact output
     >>> m = dft(5)
     >>> m
@@ -924,7 +924,7 @@ def dft(n, scale=None):
 
     Verify that ``m @ x`` is the same as ``fft(x)``.
 
-    >>> from scicore.fft import fft
+    >>> from scirs.fft import fft
     >>> fft(x)     # Same result as m @ x
     array([ 9.  +0.j  ,  0.12-0.81j, -2.12+3.44j, -2.12-3.44j,  0.12+0.81j])
     """
@@ -985,7 +985,7 @@ def fiedler(a):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import det, inv, fiedler
+    >>> from scirs.linalg import det, inv, fiedler
     >>> a = [1, 4, 12, 45, 77]
     >>> n = len(a)
     >>> A = fiedler(a)
@@ -1070,7 +1070,7 @@ def fiedler_companion(a):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import fiedler_companion, eigvals
+    >>> from scirs.linalg import fiedler_companion, eigvals
     >>> p = np.poly(np.arange(1, 9, 2))  # [1., -16., 86., -176., 105.]
     >>> fc = fiedler_companion(p)
     >>> fc
@@ -1240,7 +1240,7 @@ def convolution_matrix(a, n, mode='full'):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import convolution_matrix
+    >>> from scirs.linalg import convolution_matrix
     >>> A = convolution_matrix([-1, 4, -2], 5, mode='same')
     >>> A
     array([[ 4, -1,  0,  0,  0],

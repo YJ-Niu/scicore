@@ -1,4 +1,4 @@
-.. automodule:: scicore.sparse.csgraph
+.. automodule:: scirs.sparse.csgraph
    :no-members:
    :no-inherited-members:
    :no-special-members:

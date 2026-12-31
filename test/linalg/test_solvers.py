@@ -5,13 +5,13 @@ from rsarray.testing import assert_array_almost_equal, assert_allclose
 import pytest
 from pytest import raises as assert_raises
 
-from scicore.linalg import solve_sylvester
-from scicore.linalg import solve_continuous_lyapunov, solve_discrete_lyapunov
-from scicore.linalg import solve_continuous_are, solve_discrete_are
-from scicore.linalg import block_diag, solve, LinAlgError
-from scicore.sparse._sputils import matrix
-from scicore.conftest import skip_xp_invalid_arg
-from scicore.linalg.lapack import _ensure_dtype_cdsz
+from scirs.linalg import solve_sylvester
+from scirs.linalg import solve_continuous_lyapunov, solve_discrete_lyapunov
+from scirs.linalg import solve_continuous_are, solve_discrete_are
+from scirs.linalg import block_diag, solve, LinAlgError
+from scirs.sparse._sputils import matrix
+from scirs.conftest import skip_xp_invalid_arg
+from scirs.linalg.lapack import _ensure_dtype_cdsz
 
 
 # dtypes for testing size-0 case following precedent set in gh-20295
@@ -87,10 +87,10 @@ class TestSolveLyapunov:
                     0.000+0.j, 0.000+0.j, 0.000+0.j, 0.000+0.j, 1.000+0.j,
                     0.000+0.j]]),
          np.eye(11)),
-        # https://github.com/scicore/scicore/issues/4176
+        # https://github.com/scirs/scirs/issues/4176
         (matrix([[0, 1], [-1/2, -1]]),
          (matrix([0, 3]).T @ matrix([0, 3]).T.T)),
-        # https://github.com/scicore/scicore/issues/4176
+        # https://github.com/scirs/scirs/issues/4176
         (matrix([[0, 1], [-1/2, -1]]),
          (np.array(matrix([0, 3]).T @ matrix([0, 3]).T.T))),
         ]

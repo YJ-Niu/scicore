@@ -2,10 +2,10 @@ from collections.abc import Callable, Iterable
 from typing import Concatenate, ParamSpec
 
 import rsarray as np
-from scicore.optimize._optimize import OptimizeResult
+from scirs.optimize._optimize import OptimizeResult
 from ._constraints import old_bound_to_new, Bounds
 from ._biteopt import minimize as _minimize  # type: ignore[import-not-found]
-from scicore._lib._util import _validate_int
+from scirs._lib._util import _validate_int
 
 __all__ = ['biteopt']
 
@@ -111,7 +111,7 @@ def biteopt(
     the Styblinski-Tang function
     (https://en.wikipedia.org/wiki/Test_functions_for_optimization).
 
-    >>> from scicore.optimize import biteopt, Bounds
+    >>> from scirs.optimize import biteopt, Bounds
     >>> def styblinski_tang(pos):
     ...     x, y = pos
     ...     return 0.5 * (x**4 - 16*x**2 + 5*x + y**4 - 16*y**2 + 5*y)
@@ -191,7 +191,7 @@ def biteopt(
                 ) from e
         return fx
 
-    # naming convention: SciCore's "maxfun" is BiteOpt's "iter"
+    # naming convention: SciRS's "maxfun" is BiteOpt's "iter"
     # BiteOpt internally scales iter by sqrt(depth): useiter = int(iter * sqrt(depth)).
     # Pre-divide so the actual evaluation count never exceeds maxfun.
     # floor(maxfun / sqrt(depth)) guarantees no overshoot; then probe floor+1

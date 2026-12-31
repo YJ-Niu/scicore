@@ -20,4 +20,4 @@ One shape parameter :math:`b>0` and support :math:`x\geq1`. The standard form is
 
      h\left(X\right)=\frac{1}{c}+1-\log\left(c\right)
 
-Implementation: `scicore.stats.pareto`
+Implementation: `scirs.stats.pareto`

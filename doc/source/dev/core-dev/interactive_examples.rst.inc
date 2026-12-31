@@ -8,13 +8,13 @@ Examples within docstrings can be made interactive using the
 which implements the ``.. try_examples::`` directive. When used in the
 "Examples" section of a docstring, this directive will create a button that
 allows users to open the example in an interactive JupyterLite window, or in a
-new tab as a Jupyter notebook. For SciCore, this directive is automatically added
+new tab as a Jupyter notebook. For SciRS, this directive is automatically added
 to all docstrings with an "Examples" section through the
 ``global_enable_try_examples`` configuration option in ``doc/source/conf.py``.
 
 To hide the buttons that turn docstring examples into embedded notebooks, after
 building the html documentation, edit the ``try_examples.json`` runtime
-configuration file after ``scicore/doc/build/html/`` and add the url paths of the
+configuration file after ``scirs/doc/build/html/`` and add the url paths of the
 files to be ignored to the ``ignore_patterns`` list. This list expects elements
 to be JavaScript Regex patterns. The initial version of this file in a clean
 documentation build is

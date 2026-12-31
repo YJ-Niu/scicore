@@ -1,8 +1,8 @@
-"""Tests for Part 2: direct use of scicore's blas_int."""
+"""Tests for Part 2: direct use of scirs's blas_int."""
 
 import rsarray as np
 from rsarray.testing import assert_allclose
-import scicore.linalg.cython_blas as cython_blas
+import scirs.linalg.cython_blas as cython_blas
 
 from ilp64_test_package._direct_blas import (
     direct_ddot,
@@ -16,7 +16,7 @@ from ilp64_test_package._direct_blas import (
 
 
 class TestBlasIntSize:
-    def test_blas_int_matches_scicore(self):
+    def test_blas_int_matches_scirs(self):
         expected = cython_blas._blas_int_size()
         assert get_blas_int_size() == expected
 

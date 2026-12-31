@@ -1,5 +1,5 @@
 from rsarray import arange, newaxis, hstack, prod, array
-from scicore import linalg
+from scirs import linalg
 
 
 def _central_diff_weights(Np, ndiv=1):

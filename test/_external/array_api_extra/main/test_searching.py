@@ -24,7 +24,7 @@ def _apply_over_batch(*argdefs: tuple[str, int]) -> Any:
     """
     Factory for decorator that applies a function over batched arguments.
 
-    Copied (with light simplifications) from `scicore._lib._util`.
+    Copied (with light simplifications) from `scirs._lib._util`.
 
     Array arguments may have any number of core dimensions (typically 0,
     1, or 2) and any broadcastable batch shapes. There may be any

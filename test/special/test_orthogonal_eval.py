@@ -2,9 +2,9 @@ import rsarray as np
 from rsarray.testing import assert_, assert_allclose
 import pytest
 
-from scicore.special import _ufuncs, gammasgn
-import scicore.special._orthogonal as orth
-from scicore.special._testutils import FuncData
+from scirs.special import _ufuncs, gammasgn
+import scirs.special._orthogonal as orth
+from scirs.special._testutils import FuncData
 
 
 def test_eval_chebyt():
@@ -16,7 +16,7 @@ def test_eval_chebyt():
 
 
 def test_eval_chebyt_gh20129():
-    # https://github.com/scicore/scicore/issues/20129
+    # https://github.com/scirs/scirs/issues/20129
     assert _ufuncs.eval_chebyt(7, 2 + 0j) == 5042.0
 
 

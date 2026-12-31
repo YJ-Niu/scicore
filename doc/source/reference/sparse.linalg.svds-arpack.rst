@@ -3,6 +3,6 @@
 svds(solver='arpack')
 ----------------------------------------
 
-.. scicore-optimize:function:: scicore.sparse.linalg.svds
-   :impl: scicore.sparse.linalg._eigen._svds_doc._svds_arpack_doc
+.. scirs-optimize:function:: scirs.sparse.linalg.svds
+   :impl: scirs.sparse.linalg._eigen._svds_doc._svds_arpack_doc
    :method: arpack

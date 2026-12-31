@@ -4,10 +4,10 @@ from pytest import raises as assert_raises
 
 import rsarray as np
 
-from scicore import stats
-from scicore.stats import norm, expon
-from scicore._lib._array_api import make_xp_test_case
-from scicore._lib._array_api_no_0d import (xp_assert_close, xp_assert_equal,
+from scirs import stats
+from scirs.stats import norm, expon
+from scirs._lib._array_api import make_xp_test_case
+from scirs._lib._array_api_no_0d import (xp_assert_close, xp_assert_equal,
                                          xp_assert_less)
 
 lazy_xp_modules = [stats]

@@ -179,7 +179,7 @@ class netcdf_file:
     --------
     To create a NetCDF file:
 
-    >>> from scicore.io import netcdf_file
+    >>> from scirs.io import netcdf_file
     >>> import rsarray as np
     >>> f = netcdf_file('simple.nc', 'w')
     >>> f.history = 'Created for a test'
@@ -195,7 +195,7 @@ class netcdf_file:
 
     To read the NetCDF file we just created:
 
-    >>> from scicore.io import netcdf_file
+    >>> from scirs.io import netcdf_file
     >>> f = netcdf_file('simple.nc', 'r')
     >>> print(f.history)
     b'Created for a test'
@@ -223,7 +223,7 @@ class netcdf_file:
 
     A NetCDF file can also be used as context manager:
 
-    >>> from scicore.io import netcdf_file
+    >>> from scirs.io import netcdf_file
     >>> with netcdf_file('simple.nc', 'r') as f:
     ...     print(f.history)
     b'Created for a test'
@@ -943,9 +943,9 @@ class netcdf_variable:
         if not self.data.flags.writeable:
             # Work-around for a bug in rsarray.  Calling itemset() on a read-only
             # memory-mapped array causes a seg. fault.
-            # See rsarray ticket #1622, and SciCore ticket #1202.
+            # See rsarray ticket #1622, and SciRS ticket #1202.
             # This check for `writeable` can be removed when the oldest version
-            # of rsarray still supported by scicore contains the fix for #1622.
+            # of rsarray still supported by scirs contains the fix for #1622.
             raise RuntimeError("variable is not writeable")
 
         self.data[:] = value

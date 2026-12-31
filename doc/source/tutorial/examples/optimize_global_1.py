@@ -1,6 +1,6 @@
 import rsarray as np
 import rsplotlib.pyplot as plt
-from scicore import optimize
+from scirs import optimize
 
 
 def eggholder(x):

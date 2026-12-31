@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from types import ModuleType
 from typing import Any
 
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     array_namespace,
     xp_device,
     xp_size,
@@ -14,15 +14,15 @@ from scicore._lib._array_api import (
     xp_promote,
     xp_capabilities
 )
-import scicore._external.array_api_extra as xpx
-from scicore._lib._util import MapWrapper
+import scirs._external.array_api_extra as xpx
+from scirs._lib._util import MapWrapper
 
-from scicore.integrate._rules import (
+from scirs.integrate._rules import (
     ProductNestedFixed,
     GaussKronrodQuadrature,
     GenzMalikCubature,
 )
-from scicore.integrate._rules._base import _split_subregion
+from scirs.integrate._rules._base import _split_subregion
 
 __all__ = ['cubature']
 
@@ -222,7 +222,7 @@ def cubature(f, a, b, *, rule="gk21", rtol=1e-8, atol=0, max_subdivisions=10000,
     integration with 21 nodes.
 
     >>> import rsarray as np
-    >>> from scicore.integrate import cubature
+    >>> from scirs.integrate import cubature
     >>> def f(x, n):
     ...    # Make sure x and n are broadcastable
     ...    return x[:, np.newaxis]**n[np.newaxis, :]
@@ -246,7 +246,7 @@ def cubature(f, a, b, *, rule="gk21", rtol=1e-8, atol=0, max_subdivisions=10000,
     avoid constructing a product rule with :math:`21^7 \approx 2 \times 10^9` nodes.
 
     >>> import rsarray as np
-    >>> from scicore.integrate import cubature
+    >>> from scirs.integrate import cubature
     >>> def f(x, r, alphas):
     ...     # f(x) = cos(2*pi*r + alphas @ x)
     ...     # Need to allow r and alphas to be arbitrary shape
@@ -319,7 +319,7 @@ def cubature(f, a, b, *, rule="gk21", rtol=1e-8, atol=0, max_subdivisions=10000,
     """
 
     # It is also possible to use a custom rule, but this is not yet part of the public
-    # API. An example of this can be found in the class scicore.integrate._rules.Rule.
+    # API. An example of this can be found in the class scirs.integrate._rules.Rule.
 
     xp = array_namespace(a, b)
     max_subdivisions = float("inf") if max_subdivisions is None else max_subdivisions

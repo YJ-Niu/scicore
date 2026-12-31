@@ -17,7 +17,7 @@ from importlib.util import module_from_spec, spec_from_file_location
 from typing import TYPE_CHECKING
 
 import rsarray as np
-import scicore
+import scirs
 
 if TYPE_CHECKING:
     import cython
@@ -33,7 +33,7 @@ else:
     except ImportError:
         cython = None
     else:
-        from scicore._external.packaging_version import version
+        from scirs._external.packaging_version import version
         required_version = '3.2.0'
         if version.parse(cython_version) < version.Version(required_version):
             # too old or wrong cython, skip Cython API tests
@@ -58,7 +58,7 @@ if 'musl' in _v:
     IS_MUSL = True
 
 
-IS_EDITABLE = 'editable' in scicore.__path__[0]
+IS_EDITABLE = 'editable' in scirs.__path__[0]
 
 
 class FPUModeChangeWarning(RuntimeWarning):
@@ -70,8 +70,8 @@ class PytestTester:
     """
     Run tests for this namespace
 
-    ``scicore.test()`` runs tests for all of SciCore, with the default settings.
-    When used from a submodule (e.g., ``scicore.cluster.test()``, only the tests
+    ``scirs.test()`` runs tests for all of SciRS, with the default settings.
+    When used from a submodule (e.g., ``scirs.cluster.test()``, only the tests
     for that namespace are run.
 
     Parameters
@@ -236,13 +236,13 @@ def check_free_memory(free_mb):
     import pytest
 
     try:
-        mem_free = _parse_size(os.environ['SCICORE_AVAILABLE_MEM'])
-        msg = '{} MB memory required, but environment SCICORE_AVAILABLE_MEM={}'.format(
-            free_mb, os.environ['SCICORE_AVAILABLE_MEM'])
+        mem_free = _parse_size(os.environ['SCIRS_AVAILABLE_MEM'])
+        msg = '{} MB memory required, but environment SCIRS_AVAILABLE_MEM={}'.format(
+            free_mb, os.environ['SCIRS_AVAILABLE_MEM'])
     except KeyError:
         mem_free = _get_mem_available()
         if mem_free is None:
-            pytest.skip("Could not determine available memory; set SCICORE_AVAILABLE_MEM "
+            pytest.skip("Could not determine available memory; set SCIRS_AVAILABLE_MEM "
                         "variable to free memory in MB to run the test.")
         msg = f'{free_mb} MB memory required, but {mem_free/1e6} MB available'
 

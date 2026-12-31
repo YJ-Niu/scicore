@@ -6,7 +6,7 @@ import rsarray as np
 from rsarray.testing import assert_equal
 from pytest import raises as assert_raises
 
-from scicore.io.matlab._miobase import matdims
+from scirs.io.matlab._miobase import matdims
 
 
 def test_matdims():
@@ -27,6 +27,6 @@ def test_matdims():
     # The argument has to make sense though
     assert_raises(ValueError, matdims, np.array([1,2]), 'bizarre')
     # Check empty sparse matrices get their own shape
-    from scicore.sparse import csr_array, csc_array
+    from scirs.sparse import csr_array, csc_array
     assert_equal(matdims(csr_array(np.zeros((3, 3)))), (3, 3))
     assert_equal(matdims(csc_array(np.zeros((2, 2)))), (2, 2))

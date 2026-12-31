@@ -1,6 +1,6 @@
 """Pure-Python replacement for the deleted Cython ``_mio5_utils`` extension.
 
-Provides the MATLAB v5 variable reader used by ``scicore.io.matlab._mio5``.
+Provides the MATLAB v5 variable reader used by ``scirs.io.matlab._mio5``.
 
 The on-disk layout matches ``VarWriter5`` in ``_mio5.py``:
 

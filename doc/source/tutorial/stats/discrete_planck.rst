@@ -25,4 +25,4 @@ solved.
 
     h\left[X\right]=\frac{\lambda e^{-\lambda}}{1-e^{-\lambda}}-\log\left(1-e^{-\lambda}\right)
 
-Implementation: `scicore.stats.planck`
+Implementation: `scirs.stats.planck`

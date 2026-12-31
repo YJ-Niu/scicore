@@ -3,12 +3,12 @@ import functools
 import rsarray as np
 from rsarray.linalg import norm
 
-from scicore.sparse.linalg import LinearOperator
+from scirs.sparse.linalg import LinearOperator
 from ..sparse import issparse, spmatrix, find, csc_array, csr_array, csr_matrix
 from ._group_columns import group_dense, group_sparse
-from scicore._lib._array_api import array_namespace, xp_result_type
-from scicore._lib._util import MapWrapper
-from scicore._external import array_api_extra as xpx
+from scirs._lib._array_api import array_namespace, xp_result_type
+from scirs._lib._util import MapWrapper
+from scirs._external import array_api_extra as xpx
 
 
 def _adjust_scheme_to_bounds(x0, h, num_steps, scheme, lb, ub):
@@ -358,7 +358,7 @@ def approx_derivative(fun, x0, method='3-point', rel_step=None, abs_step=None,
         Note, that sparse differencing makes sense only for large Jacobian
         matrices where each row contains few non-zero elements.
     as_linear_operator : bool, optional
-        When True the function returns an `scicore.sparse.linalg.LinearOperator`.
+        When True the function returns an `scirs.sparse.linalg.LinearOperator`.
         Otherwise it returns a dense array or a sparse array depending on
         `sparsity`. The linear operator provides an efficient way of computing
         ``J.dot(p)`` for any vector ``p`` of shape (n,), but does not allow
@@ -457,7 +457,7 @@ def approx_derivative(fun, x0, method='3-point', rel_step=None, abs_step=None,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.optimize._numdiff import approx_derivative
+    >>> from scirs.optimize._numdiff import approx_derivative
     >>>
     >>> def f(x, c1, c2):
     ...     return np.array([x[0] * np.sin(c1 * x[1]),
@@ -959,7 +959,7 @@ def check_derivative(fun, jac, x0, bounds=(-np.inf, np.inf), args=(),
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.optimize._numdiff import check_derivative
+    >>> from scirs.optimize._numdiff import check_derivative
     >>>
     >>>
     >>> def f(x, c1, c2):

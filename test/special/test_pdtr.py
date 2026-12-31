@@ -1,5 +1,5 @@
 import rsarray as np
-import scicore.special as sc
+import scirs.special as sc
 from rsarray.testing import assert_allclose, assert_array_equal
 
 

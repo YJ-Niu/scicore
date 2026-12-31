@@ -1,7 +1,7 @@
 """Frechet derivative of the matrix exponential."""
 import rsarray as np
-import scicore.linalg
-from scicore._lib._util import _apply_over_batch
+import scirs.linalg
+from scirs._lib._util import _apply_over_batch
 
 
 __all__ = ['expm_frechet', 'expm_cond']
@@ -72,7 +72,7 @@ def expm_frechet(A, E, method=None, compute_expm=True, check_finite=True):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> rng = np.random.default_rng()
 
     >>> A = rng.standard_normal((3, 3))
@@ -130,7 +130,7 @@ def expm_frechet_block_enlarge(A, E):
     M = np.vstack([
         np.hstack([A, E]),
         np.hstack([np.zeros_like(A), A])])
-    expm_M = scicore.linalg.expm(M)
+    expm_M = scirs.linalg.expm(M)
     return expm_M[:n, :n], expm_M[:n, n:]
 
 
@@ -166,7 +166,7 @@ ell_table_61 = (
 
 
 # The b vectors and U and V are copypasted
-# from scicore.sparse.linalg.matfuncs.py.
+# from scirs.sparse.linalg.matfuncs.py.
 # M, Lu, Lv follow (6.11), (6.12), (6.13), (3.3)
 
 def _diff_pade3(A, E, ident):
@@ -233,7 +233,7 @@ def expm_frechet_algo_64(A, E):
     n = A.shape[0]
     s = None
     ident = np.identity(n, dtype=A.dtype)
-    A_norm_1 = scicore.linalg.norm(A, 1)
+    A_norm_1 = scirs.linalg.norm(A, 1)
     m_pade_pairs = (
             (3, _diff_pade3),
             (5, _diff_pade5),
@@ -275,9 +275,9 @@ def expm_frechet_algo_64(A, E):
         Lu = np.dot(A, Lw) + np.dot(E, W)
         Lv = np.dot(A6, Lz1) + np.dot(M6, Z1) + Lz2
     # factor once and solve twice
-    lu_piv = scicore.linalg.lu_factor(-U + V)
-    R = scicore.linalg.lu_solve(lu_piv, U + V)
-    L = scicore.linalg.lu_solve(lu_piv, Lu + Lv + np.dot((Lu - Lv), R))
+    lu_piv = scirs.linalg.lu_factor(-U + V)
+    R = scirs.linalg.lu_solve(lu_piv, U + V)
+    L = scirs.linalg.lu_solve(lu_piv, Lu + Lv + np.dot((Lu - Lv), R))
     # squaring
     for k in range(s):
         L = np.dot(R, L) + np.dot(L, R)
@@ -385,14 +385,14 @@ def expm_cond(A, check_finite=True):
     Notes
     -----
     A faster estimate for the condition number in the 1-norm
-    has been published but is not yet implemented in SciCore.
+    has been published but is not yet implemented in SciRS.
 
     .. versionadded:: 0.14.0
 
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import expm_cond
+    >>> from scirs.linalg import expm_cond
     >>> A = np.array([[-0.3, 0.2, 0.6], [0.6, 0.3, -0.1], [-0.7, 1.2, 0.9]])
     >>> k = expm_cond(A)
     >>> k
@@ -406,15 +406,15 @@ def expm_cond(A, check_finite=True):
     if len(A.shape) != 2 or A.shape[0] != A.shape[1]:
         raise ValueError('expected a square matrix')
 
-    X = scicore.linalg.expm(A)
+    X = scirs.linalg.expm(A)
     K = expm_frechet_kronform(A, check_finite=False)
 
     # The following norm choices are deliberate.
     # The norms of A and X are Frobenius norms,
     # and the norm of K is the induced 2-norm.
-    A_norm = scicore.linalg.norm(A, 'fro')
-    X_norm = scicore.linalg.norm(X, 'fro')
-    K_norm = scicore.linalg.norm(K, 2)
+    A_norm = scirs.linalg.norm(A, 'fro')
+    X_norm = scirs.linalg.norm(X, 'fro')
+    K_norm = scirs.linalg.norm(K, 2)
 
     kappa = (K_norm * A_norm) / X_norm
     return kappa

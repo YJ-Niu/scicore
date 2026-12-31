@@ -2,8 +2,8 @@ import rsplotlib.gridspec as gridspec
 import rsplotlib.pyplot as plt
 import rsarray as np
 
-from scicore import signal
-from scicore.fft import rfft, rfftfreq
+from scirs import signal
+from scirs.fft import rfft, rfftfreq
 
 # Create input signal:
 n = 50

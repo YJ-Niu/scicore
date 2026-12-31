@@ -1,6 +1,6 @@
 from ._basic import _dispatch
-from scicore._lib.uarray import Dispatchable
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib.uarray import Dispatchable
+from scirs._lib._array_api import xp_capabilities
 import rsarray as np
 
 __all__ = ['dct', 'idct', 'dst', 'idst', 'dctn', 'idctn', 'dstn', 'idstn']
@@ -38,7 +38,7 @@ def dctn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scicore.fft.fft` for more details.
+        See :func:`~scirs.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized DCT variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -62,7 +62,7 @@ def dctn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.fft import dctn, idctn
+    >>> from scirs.fft import dctn, idctn
     >>> rng = np.random.default_rng()
     >>> y = rng.standard_normal((16, 16))
     >>> np.allclose(y, idctn(dctn(y)))
@@ -104,7 +104,7 @@ def idctn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scicore.fft.fft` for more details.
+        See :func:`~scirs.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized IDCT variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -128,7 +128,7 @@ def idctn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.fft import dctn, idctn
+    >>> from scirs.fft import dctn, idctn
     >>> rng = np.random.default_rng()
     >>> y = rng.standard_normal((16, 16))
     >>> np.allclose(y, idctn(dctn(y)))
@@ -170,7 +170,7 @@ def dstn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scicore.fft.fft` for more details.
+        See :func:`~scirs.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized DST variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -194,7 +194,7 @@ def dstn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.fft import dstn, idstn
+    >>> from scirs.fft import dstn, idstn
     >>> rng = np.random.default_rng()
     >>> y = rng.standard_normal((16, 16))
     >>> np.allclose(y, idstn(dstn(y)))
@@ -236,7 +236,7 @@ def idstn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scicore.fft.fft` for more details.
+        See :func:`~scirs.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized IDST variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -260,7 +260,7 @@ def idstn(x, type=2, s=None, axes=None, norm=None, overwrite_x=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.fft import dstn, idstn
+    >>> from scirs.fft import dstn, idstn
     >>> rng = np.random.default_rng()
     >>> y = rng.standard_normal((16, 16))
     >>> np.allclose(y, idstn(dstn(y)))
@@ -297,7 +297,7 @@ def dct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False, workers=None,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scicore.fft.fft` for more details.
+        See :func:`~scirs.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized DCT variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -333,7 +333,7 @@ def dct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False, workers=None,
     `dct` instead and the `idct` is unnormalized.
 
     There are, theoretically, 8 types of the DCT, only the first 4 types are
-    implemented in SciCore.'The' DCT generally refers to DCT type 2, and 'the'
+    implemented in SciRS.'The' DCT generally refers to DCT type 2, and 'the'
     Inverse DCT generally refers to DCT type 3.
 
     **Type I**
@@ -411,7 +411,7 @@ def dct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False, workers=None,
     even-symmetrical inputs. The output is also real and even-symmetrical.
     Half of the FFT input is used to generate half of the FFT output:
 
-    >>> from scicore.fft import fft, dct
+    >>> from scirs.fft import fft, dct
     >>> import rsarray as np
     >>> fft(np.array([4., 3., 5., 10., 5., 3.])).real
     array([ 30.,  -8.,   6.,  -2.,   6.,  -8.])
@@ -449,7 +449,7 @@ def idct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scicore.fft.fft` for more details.
+        See :func:`~scirs.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized IDCT variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -492,7 +492,7 @@ def idct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False,
     inputs. The output is also real and even-symmetrical. Half of the IFFT
     input is used to generate half of the IFFT output:
 
-    >>> from scicore.fft import ifft, idct
+    >>> from scirs.fft import ifft, idct
     >>> import rsarray as np
     >>> ifft(np.array([ 30.,  -8.,   6.,  -2.,   6.,  -8.])).real
     array([  4.,   3.,   5.,  10.,   5.,   3.])
@@ -531,7 +531,7 @@ def dst(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False, workers=None,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scicore.fft.fft` for more details.
+        See :func:`~scirs.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized DST variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -563,7 +563,7 @@ def dst(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False, workers=None,
 
     There are, theoretically, 8 types of the DST for different combinations of
     even/odd boundary conditions and boundary off sets [1]_, only the first
-    4 types are implemented in SciCore.
+    4 types are implemented in SciRS.
 
     **Type I**
 
@@ -636,7 +636,7 @@ def dst(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False, workers=None,
     Compute the DST of a simple 1D array:
 
     >>> import rsarray as np
-    >>> from scicore.fft import dst
+    >>> from scirs.fft import dst
     >>> x = np.array([1, -1, 1, -1])
     >>> dst(x, type=2)
     array([0., 0., 0., 8.])
@@ -680,7 +680,7 @@ def idst(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False,
     workers : int, optional
         Maximum number of workers to use for parallel computation. If negative,
         the value wraps around from ``os.cpu_count()``.
-        See :func:`~scicore.fft.fft` for more details.
+        See :func:`~scirs.fft.fft` for more details.
     orthogonalize : bool, optional
         Whether to use the orthogonalized IDST variant (see Notes).
         Defaults to ``True`` when ``norm="ortho"`` and ``False`` otherwise.
@@ -723,7 +723,7 @@ def idst(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False,
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.fft import idst
+    >>> from scirs.fft import idst
     ...
     >>> N = 15
     >>> X = np.array([0, N])  # the last `N-2` bin zero-valued bins are not needed

@@ -1,4 +1,4 @@
-"""scicore.special — special functions against known values.
+"""scirs.special — special functions against known values.
 
 Many ufuncs currently return NaN (ufunc wiring incomplete) or raise;
 they are xfail-marked with the observed symptom as reason.
@@ -6,7 +6,7 @@ they are xfail-marked with the observed symptom as reason.
 import pytest
 import rsarray as np
 
-import scicore.special as sp
+import scirs.special as sp
 
 pytestmark = pytest.mark.filterwarnings("default")
 

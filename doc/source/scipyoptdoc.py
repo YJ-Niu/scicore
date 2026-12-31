@@ -1,14 +1,14 @@
 """
 ===========
-scicoreoptdoc
+scirsoptdoc
 ===========
 
-Proper docstrings for scicore.optimize.minimize et al.
+Proper docstrings for scirs.optimize.minimize et al.
 
 Usage::
 
-    .. scicore-optimize:function:: scicore.optimize.minimize
-       :impl: scicore.optimize._optimize._minimize_nelder_mead
+    .. scirs-optimize:function:: scirs.optimize.minimize
+       :impl: scirs.optimize._optimize._minimize_nelder_mead
        :method: Nelder-Mead
 
 Produces output similar to autodoc, except
@@ -32,11 +32,11 @@ if sphinx.__version__ < '1.0.1':
 from rsarraydoc.rsarraydoc import mangle_docstrings
 from docutils.statemachine import StringList
 from sphinx.domains.python import PythonDomain
-from scicore._lib._util import getfullargspec_no_self
+from scirs._lib._util import getfullargspec_no_self
 
 
 def setup(app):
-    app.add_domain(ScicoreOptimizeInterfaceDomain)
+    app.add_domain(ScirsOptimizeInterfaceDomain)
     return {'parallel_read_safe': True}
 
 
@@ -54,8 +54,8 @@ def _import_object(name):
     return obj
 
 
-class ScicoreOptimizeInterfaceDomain(PythonDomain):
-    name = 'scicore-optimize'
+class ScirsOptimizeInterfaceDomain(PythonDomain):
+    name = 'scirs-optimize'
 
     def __init__(self, *a, **kw):
         super().__init__(*a, **kw)

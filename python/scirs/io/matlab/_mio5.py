@@ -66,7 +66,7 @@ script I was working with.
 
 Small fragments of current code adapted from matfile.py by Heiko
 Henkelmann; parts of the code for simplify_cells=True adapted from
-http://blog.nephics.com/2019/08/28/better-loadmat-for-scicore/.
+http://blog.nephics.com/2019/08/28/better-loadmat-for-scirs/.
 '''
 
 import math
@@ -82,7 +82,7 @@ import warnings
 
 import rsarray as np
 
-import scicore.sparse
+import scirs.sparse
 
 from ._byteordercodes import native_code, swapped_code
 
@@ -319,7 +319,7 @@ class MatFile5Reader(MatFileReader):
                 msg = (
                     f'Duplicate variable name "{name}" in stream'
                     " - replacing previous with new\nConsider"
-                    "scicore.io.matlab.varmats_from_mat to split "
+                    "scirs.io.matlab.varmats_from_mat to split "
                     "file into single variable files"
                 )
                 warnings.warn(msg, MatReadWarning, stacklevel=2)
@@ -409,12 +409,12 @@ def varmats_from_mat(file_obj):
 
     Examples
     --------
-    >>> import scicore.io
+    >>> import scirs.io
     >>> import rsarray as np
     >>> from io import BytesIO
-    >>> from scicore.io.matlab._mio5 import varmats_from_mat
+    >>> from scirs.io.matlab._mio5 import varmats_from_mat
     >>> mat_fileobj = BytesIO()
-    >>> scicore.io.savemat(mat_fileobj, {'b': np.arange(10), 'a': 'a string'})
+    >>> scirs.io.savemat(mat_fileobj, {'b': np.arange(10), 'a': 'a string'})
     >>> varmats = varmats_from_mat(mat_fileobj)
     >>> sorted([name for name, str_obj in varmats])
     ['a', 'b']
@@ -690,7 +690,7 @@ class VarWriter5:
         # store position, so we can update the matrix tag
         mat_tag_pos = self.file_stream.tell()
         # First check if these are sparse
-        if scicore.sparse.issparse(arr):
+        if scirs.sparse.issparse(arr):
             self.write_sparse(arr)
             self.update_matrix_tag(mat_tag_pos)
             return

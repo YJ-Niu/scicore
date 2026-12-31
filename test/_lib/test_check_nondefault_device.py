@@ -1,7 +1,7 @@
 """Unit tests for ``tools/linting/check_nondefault_device.py``.
 
 The checker lives in the ``tools/linting`` directory of a source checkout.  Tests are
-run from an installed copy of SciCore (where ``tools`` is absent), so the checker
+run from an installed copy of SciRS (where ``tools`` is absent), so the checker
 is located relative to the pytest root directory (the repo root) and the tests
 are skipped when it cannot be found.
 """

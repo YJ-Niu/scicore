@@ -1,7 +1,7 @@
 """Pure Python replacement for the deleted Cython ``_trlib`` extension.
 
 Implements the trust-region quadratic subproblem solver used by
-``scicore.optimize`` (``minimize(method='trust-krylov')`` and friends).
+``scirs.optimize`` (``minimize(method='trust-krylov')`` and friends).
 
 The subproblem
 
@@ -13,7 +13,7 @@ boundary), and with the Cauchy point (steepest descent) when only
 Hessian-vector products are provided — the standard inexact fallback.
 The outer trust-region loop (radius update, step acceptance,
 convergence) lives in
-``scicore.optimize._trustregion._minimize_trust_region``.
+``scirs.optimize._trustregion._minimize_trust_region``.
 """
 
 from __future__ import annotations

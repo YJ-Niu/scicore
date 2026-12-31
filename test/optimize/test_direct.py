@@ -5,7 +5,7 @@ from rsarray.testing import (assert_allclose,
                            assert_array_less)
 import pytest
 import rsarray as np
-from scicore.optimize import direct, Bounds
+from scirs.optimize import direct, Bounds
 import threading
 
 

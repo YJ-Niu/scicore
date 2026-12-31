@@ -6,7 +6,7 @@ import threading
 import rsarray as np
 
 from ._continuous_distns import norm
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 from ._stats_py import rankdata
 
 
@@ -65,7 +65,7 @@ def page_trend_test(data, ranked=False, predicted_ranks=None, method='auto'):
 
     ranked : bool, optional
         By default, `data` is assumed to be observations rather than ranks;
-        it will be ranked with `scicore.stats.rankdata` along ``axis=1``. If
+        it will be ranked with `scirs.stats.rankdata` along ``axis=1``. If
         `data` is provided in the form of ranks, pass argument ``True``.
 
     predicted_ranks : array-like, optional
@@ -125,7 +125,7 @@ def page_trend_test(data, ranked=False, predicted_ranks=None, method='auto'):
        columns (treatments, objects ranked, conditions) and :math:`m`
        rows (subjects, replication groups, levels of control variables)."
     4. "When experimental observations are recorded, rank them across each
-       row", e.g. ``ranks = scicore.stats.rankdata(data, axis=1)``.
+       row", e.g. ``ranks = scirs.stats.rankdata(data, axis=1)``.
     5. "Add the ranks in each column", e.g.
        ``colsums = np.sum(ranks, axis=0)``.
     6. "Multiply each sum of ranks by the predicted rank for that same
@@ -217,7 +217,7 @@ def page_trend_test(data, ranked=False, predicted_ranks=None, method='auto'):
     Since the columns are already arranged in this order of increasing
     predicted mean, we can pass the table directly into `page_trend_test`.
 
-    >>> from scicore.stats import page_trend_test
+    >>> from scirs.stats import page_trend_test
     >>> res = page_trend_test(table)
     >>> res
     PageTrendTestResult(statistic=133.5, pvalue=0.0018191161948127822,
@@ -232,7 +232,7 @@ def page_trend_test(data, ranked=False, predicted_ranks=None, method='auto'):
     we rank the data such that high scores correspond with high ranks, settling
     ties with an average rank:
 
-    >>> from scicore.stats import rankdata
+    >>> from scirs.stats import rankdata
     >>> ranks = rankdata(table, axis=1)
     >>> ranks
     array([[1.5, 3. , 1.5],
@@ -260,7 +260,7 @@ def page_trend_test(data, ranked=False, predicted_ranks=None, method='auto'):
     survival function of the normal distribution evaluated at the standardized
     test statistic:
 
-    >>> from scicore.stats import norm
+    >>> from scirs.stats import norm
     >>> E0 = (m*n*(n+1)**2)/4
     >>> V0 = (m*n**2*(n+1)*(n**2-1))/144
     >>> Lambda = (L-E0)/np.sqrt(V0)

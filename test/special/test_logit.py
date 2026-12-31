@@ -1,6 +1,6 @@
 import rsarray as np
 from rsarray.testing import assert_equal, assert_allclose
-from scicore.special import logit, expit, log_expit
+from scirs.special import logit, expit, log_expit
 
 
 class TestLogit:

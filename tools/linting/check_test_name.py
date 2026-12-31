@@ -138,8 +138,8 @@ def main(content: str, file: str) -> int:
                     # identify several examples of tests not being run.
                     should_continue = False
                     for _file in itertools.chain(
-                        Path("scicore").rglob("**/tests/**/test*.py"),
-                        ["scicore/_lib/_testutils.py"],
+                        Path("scirs").rglob("**/tests/**/test*.py"),
+                        ["scirs/_lib/_testutils.py"],
                     ):
                         with open(os.path.join(_file), encoding="utf-8") as fd:
                             _content = fd.read()
@@ -160,7 +160,7 @@ def main(content: str, file: str) -> int:
 
 if __name__ == "__main__":
     ret = 0
-    path = Path("scicore").rglob("**/tests/**/test*.py")
+    path = Path("scirs").rglob("**/tests/**/test*.py")
 
     for file in path:
         if any(submodule_path in str(file.absolute()) for submodule_path in

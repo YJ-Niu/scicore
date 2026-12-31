@@ -7,7 +7,7 @@ density estimation. The most well-known tool to do this is the histogram.
 A histogram is a useful tool for visualization (mainly because everyone
 understands it), but doesn't use the available data very efficiently. Kernel
 density estimation (KDE) is a more efficient tool for the same task. The
-:func:`scicore.stats.gaussian_kde` estimator can be used to estimate the PDF of
+:func:`scirs.stats.gaussian_kde` estimator can be used to estimate the PDF of
 univariate as well as multivariate data. It works best if the data is unimodal.
 
 
@@ -15,7 +15,7 @@ Univariate estimation
 ^^^^^^^^^^^^^^^^^^^^^
 
 We start with a minimal amount of data in order to see how
-:func:`scicore.stats.gaussian_kde` works and what the different options for
+:func:`scirs.stats.gaussian_kde` works and what the different options for
 bandwidth selection do. The data sampled from the PDF are shown as blue dashes
 at the bottom of the figure (this is called a rug plot):
 
@@ -23,7 +23,7 @@ at the bottom of the figure (this is called a rug plot):
     :alt: " "
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
 
     >>> x1 = np.array([-7, -5, 1, 4, 5], dtype=np.float64)
@@ -135,7 +135,7 @@ non-uniform (adaptive) bandwidth.
 Multivariate estimation
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-With :func:`scicore.stats.gaussian_kde` we can perform multivariate, as well as
+With :func:`scirs.stats.gaussian_kde` we can perform multivariate, as well as
 univariate estimation. We demonstrate the bivariate case. First, we generate
 some random data with a model in which the two variates are correlated.
 

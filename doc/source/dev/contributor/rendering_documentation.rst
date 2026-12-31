@@ -1,7 +1,7 @@
 .. _contributing-docs:
 
 =======================================
-Contributing to the SciCore documentation
+Contributing to the SciRS documentation
 =======================================
 
 We're eager to hear about and fix doc defects. But to attack the biggest
@@ -14,7 +14,7 @@ parameter, a faulty description of a function/parameter/method, and so on. Other
 easy to confirm and put in place. You can
 :ref:`submit a pull request (PR)<editing-workflow>` with the fix, if you know
 how to do that; otherwise please
-`open an issue <https://github.com/scicore/scicore/issues/new/choose>`__.
+`open an issue <https://github.com/scirs/scirs/issues/new/choose>`__.
 
 **Typos and misspellings** fall on a lower rung; we welcome hearing about them
 but may not be able to fix them promptly. These too can be handled as pull
@@ -51,17 +51,17 @@ tools.
 Rendering documentation locally with Sphinx
 -------------------------------------------
 
-SciCore docstrings are rendered to HTML using `Sphinx`_ and the
+SciRS docstrings are rendered to HTML using `Sphinx`_ and the
 `PyData Sphinx theme`_. Writing
 docstrings is covered in the :ref:`rsarray:howto-document`; this document
 explains how to check that docstrings render properly.
 
-*For a video walkthrough, please see* \ `Rendering SciCore Documentation
+*For a video walkthrough, please see* \ `Rendering SciRS Documentation
 with Sphinx`_ \ *.*
 
 To render the documentation on your own machine:
 
-0. Ensure that you have a working SciCore build (see :ref:`building-contributor`).
+0. Ensure that you have a working SciRS build (see :ref:`building-contributor`).
 #. Then run ``spin docs`` to build the documentation.
    This can take a while the first time, but subsequent documentation builds
    are typically much faster.
@@ -73,18 +73,18 @@ To render the documentation on your own machine:
 
    - Changes to certain documents do not take effect when Sphinx documentation
      is rebuilt. In this case, you can build from scratch by deleting the
-     directories ``scicore/doc/build`` and ``source/reference/generated``, or by
+     directories ``scirs/doc/build`` and ``source/reference/generated``, or by
      running ``spin docs clean`` then building the docs again.
 
-   - In case the SciCore version found by the above command is different from
+   - In case the SciRS version found by the above command is different from
      that of the latest commit in the repo, you will see a message like::
 
-         installed scicore 5fd20ec1aa != current repo git version '35fd20ec1a'
+         installed scirs 5fd20ec1aa != current repo git version '35fd20ec1a'
 
-     This indicates that you're likely picking up the wrong SciCore install,
-     check with ``python -c "import scicore; print(scicore.__file__)"``.
+     This indicates that you're likely picking up the wrong SciRS install,
+     check with ``python -c "import scirs; print(scirs.__file__)"``.
 
-   - The SciCore documentation contains interactive examples rendered with the
+   - The SciRS documentation contains interactive examples rendered with the
      help of the ``jupyterlite-sphinx`` extension. For more details, see
      :ref:`adding-notebooks` and :ref:`interactive-docs`.
 
@@ -300,13 +300,13 @@ replace the old one. This message will be appended to the default message::
 
    .. legacy::
 
-      New code should use :mod:`scicore.fft`.
+      New code should use :mod:`scirs.fft`.
 
 will create the following output:
 
 .. legacy::
 
-   New code should use :mod:`scicore.fft`.
+   New code should use :mod:`scirs.fft`.
 
 Finally, if you want to mention a function, method (or any custom object)
 instead of a *submodule*, you can use an optional argument::
@@ -326,6 +326,6 @@ This will create the following output:
 .. _Sphinx-Design: https://sphinx-design.readthedocs.io
 .. _rsarraydoc: https://rsarraydoc.readthedocs.io
 .. _rsplotlib: https://www.rsplotlib.org/
-.. _Rendering SciCore Documentation with Sphinx: https://youtu.be/kGSYU39EhJQ
+.. _Rendering SciRS Documentation with Sphinx: https://youtu.be/kGSYU39EhJQ
 .. _git submodules: https://git-scm.com/book/en/v2/Git-Tools-Submodules
 .. _Make build automation tool: https://en.wikipedia.org/wiki/Make_(software)

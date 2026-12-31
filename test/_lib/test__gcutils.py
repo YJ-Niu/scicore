@@ -3,7 +3,7 @@
 import gc
 from threading import Lock
 
-from scicore._lib._gcutils import (set_gc_state, gc_state, assert_deallocated,
+from scirs._lib._gcutils import (set_gc_state, gc_state, assert_deallocated,
                                  ReferenceError)
 
 from rsarray.testing import assert_equal

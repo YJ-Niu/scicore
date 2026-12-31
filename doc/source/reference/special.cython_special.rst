@@ -1,4 +1,4 @@
-.. automodule:: scicore.special.cython_special
+.. automodule:: scirs.special.cython_special
    :no-members:
    :no-inherited-members:
    :no-special-members:

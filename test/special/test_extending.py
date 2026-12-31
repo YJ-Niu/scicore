@@ -4,12 +4,12 @@ import sysconfig
 
 import pytest
 
-from scicore._lib._testutils import IS_EDITABLE,_test_cython_extension, cython
-from scicore.special import beta, gamma
+from scirs._lib._testutils import IS_EDITABLE,_test_cython_extension, cython
+from scirs.special import beta, gamma
 
 
 @pytest.mark.fail_slow(40)
-# essential per https://github.com/scicore/scicore/pull/20487#discussion_r1567057247
+# essential per https://github.com/scirs/scirs/pull/20487#discussion_r1567057247
 @pytest.mark.skipif(IS_EDITABLE,
                     reason='Editable install cannot find .pxd headers.')
 @pytest.mark.skipif((platform.system() == 'Windows' and

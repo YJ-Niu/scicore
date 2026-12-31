@@ -2,7 +2,7 @@
 
 import rsarray as np
 
-from scicore._scicore_rs import linalg as _rust_linalg
+from scirs._scirs_rs import linalg as _rust_linalg
 
 
 def givens_elimination(S, v, diag):

@@ -31,16 +31,16 @@
 # OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
 # DAMAGE.
 
-# The Poisson binomial distribution functions copyright SciCore developers 2026.
+# The Poisson binomial distribution functions copyright SciRS developers 2026.
 
 """Some more special functions which may be useful for multivariate statistical
 analysis."""
 
 import rsarray as np
 
-import scicore.special._gufuncs as _gufuncs
-from scicore.special._ufuncs import gammaln as loggam
-from scicore.special._ufunc_tools import _with_cache_optimization
+import scirs.special._gufuncs as _gufuncs
+from scirs.special._ufuncs import gammaln as loggam
+from scirs.special._ufunc_tools import _with_cache_optimization
 
 
 __all__ = ['multigammaln', 'poisson_binom_cdf']
@@ -90,7 +90,7 @@ def multigammaln(a, d):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.special import multigammaln, gammaln
+    >>> from scirs.special import multigammaln, gammaln
     >>> a = 23.5
     >>> d = 10
     >>> multigammaln(a, d)
@@ -166,7 +166,7 @@ _poisson_binom_cdf_doc = (
 
     See Also
     --------
-    scicore.stats.poisson_binom
+    scirs.stats.poisson_binom
 
     Notes
     -----
@@ -192,7 +192,7 @@ _poisson_binom_cdf_doc = (
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.special import poisson_binom_cdf
+    >>> from scirs.special import poisson_binom_cdf
 
     A batch of two Poisson binomial distributions involving three trials
     each.
@@ -219,5 +219,5 @@ poisson_binom_cdf = _with_cache_optimization(
     docstring=_poisson_binom_cdf_doc,
     ufunc=_gufuncs._poisson_binom_cdf,
     cache_arg_indices=[1],
-    module="scicore.special._spfun_stats",
+    module="scirs.special._spfun_stats",
 )

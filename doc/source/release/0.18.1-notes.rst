@@ -1,8 +1,8 @@
 ==========================
-SciCore 0.18.1 Release Notes
+SciRS 0.18.1 Release Notes
 ==========================
 
-SciCore 0.18.1 is a bug-fix release with no new features compared to 0.18.0.
+SciRS 0.18.1 is a bug-fix release with no new features compared to 0.18.0.
 
 Authors
 =======
@@ -25,24 +25,24 @@ This list of names is automatically generated, and may not be fully complete.
 Issues closed for 0.18.1
 ------------------------
 
-- `#6357 <https://github.com/scicore/scicore/issues/6357>`__: scicore 0.17.1 piecewise cubic hermite interpolation does not return...
-- `#6420 <https://github.com/scicore/scicore/issues/6420>`__: circmean() changed behaviour from 0.17 to 0.18
-- `#6421 <https://github.com/scicore/scicore/issues/6421>`__: scicore.linalg.solve_banded overwrites input 'b' when the inversion...
-- `#6425 <https://github.com/scicore/scicore/issues/6425>`__: cKDTree INF bug
-- `#6435 <https://github.com/scicore/scicore/issues/6435>`__: scicore.stats.ks_2samp returns different values on different computers
-- `#6458 <https://github.com/scicore/scicore/issues/6458>`__: Error in scicore.integrate.dblquad when using variable integration...
+- `#6357 <https://github.com/scirs/scirs/issues/6357>`__: scirs 0.17.1 piecewise cubic hermite interpolation does not return...
+- `#6420 <https://github.com/scirs/scirs/issues/6420>`__: circmean() changed behaviour from 0.17 to 0.18
+- `#6421 <https://github.com/scirs/scirs/issues/6421>`__: scirs.linalg.solve_banded overwrites input 'b' when the inversion...
+- `#6425 <https://github.com/scirs/scirs/issues/6425>`__: cKDTree INF bug
+- `#6435 <https://github.com/scirs/scirs/issues/6435>`__: scirs.stats.ks_2samp returns different values on different computers
+- `#6458 <https://github.com/scirs/scirs/issues/6458>`__: Error in scirs.integrate.dblquad when using variable integration...
 
 
 Pull requests for 0.18.1
 ------------------------
 
-- `#6405 <https://github.com/scicore/scicore/pull/6405>`__: BUG: sparse: fix elementwise divide for CSR/CSC
-- `#6431 <https://github.com/scicore/scicore/pull/6431>`__: BUG: result for insufficient neighbours from cKDTree is wrong.
-- `#6432 <https://github.com/scicore/scicore/pull/6432>`__: BUG Issue #6421: scicore.linalg.solve_banded overwrites input 'b'...
-- `#6455 <https://github.com/scicore/scicore/pull/6455>`__: DOC: add links to release notes
-- `#6462 <https://github.com/scicore/scicore/pull/6462>`__: BUG: interpolate: fix .roots method of PchipInterpolator
-- `#6492 <https://github.com/scicore/scicore/pull/6492>`__: BUG: Fix regression in dblquad: #6458
-- `#6543 <https://github.com/scicore/scicore/pull/6543>`__: fix the regression in circmean
-- `#6545 <https://github.com/scicore/scicore/pull/6545>`__: Revert gh-5938, restore ks_2samp
-- `#6557 <https://github.com/scicore/scicore/pull/6557>`__: Backports for 0.18.1
+- `#6405 <https://github.com/scirs/scirs/pull/6405>`__: BUG: sparse: fix elementwise divide for CSR/CSC
+- `#6431 <https://github.com/scirs/scirs/pull/6431>`__: BUG: result for insufficient neighbours from cKDTree is wrong.
+- `#6432 <https://github.com/scirs/scirs/pull/6432>`__: BUG Issue #6421: scirs.linalg.solve_banded overwrites input 'b'...
+- `#6455 <https://github.com/scirs/scirs/pull/6455>`__: DOC: add links to release notes
+- `#6462 <https://github.com/scirs/scirs/pull/6462>`__: BUG: interpolate: fix .roots method of PchipInterpolator
+- `#6492 <https://github.com/scirs/scirs/pull/6492>`__: BUG: Fix regression in dblquad: #6458
+- `#6543 <https://github.com/scirs/scirs/pull/6543>`__: fix the regression in circmean
+- `#6545 <https://github.com/scirs/scirs/pull/6545>`__: Revert gh-5938, restore ks_2samp
+- `#6557 <https://github.com/scirs/scirs/pull/6557>`__: Backports for 0.18.1
 

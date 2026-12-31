@@ -1,6 +1,6 @@
 import rsarray as np
-from scicore.sparse.linalg._interface import LinearOperator
-from scicore.sparse import kron, eye_array, dia_array
+from scirs.sparse.linalg._interface import LinearOperator
+from scirs.sparse import kron, eye_array, dia_array
 
 __all__ = ['LaplacianNd']
 # Sakurai and Mikota classes are intended for tests and benchmarks
@@ -49,7 +49,7 @@ class LaplacianNd(LinearOperator):
     callable option, but is currently limited to pure Dirichlet, Neumann or
     Periodic boundary conditions only.
 
-    The Laplacian matrix of a graph (`scicore.sparse.csgraph.laplacian`) of a
+    The Laplacian matrix of a graph (`scirs.sparse.csgraph.laplacian`) of a
     rectangular grid corresponds to the negative Laplacian with the Neumann
     conditions, i.e., ``boundary_conditions = 'neumann'``.
 
@@ -68,9 +68,9 @@ of_the_second_derivative
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse.linalg import LaplacianNd
-    >>> from scicore.sparse import diags_array, csgraph
-    >>> from scicore.linalg import eigvalsh
+    >>> from scirs.sparse.linalg import LaplacianNd
+    >>> from scirs.sparse import diags_array, csgraph
+    >>> from scirs.linalg import eigvalsh
 
     The one-dimensional Laplacian demonstrated below for pure Neumann boundary
     conditions on a regular grid with ``n=6`` grid points is exactly the
@@ -439,7 +439,7 @@ of_the_second_derivative
 
         Returns
         -------
-        L : scicore.sparse.sparray
+        L : scirs.sparse.sparray
             The shape is ``(N, N)`` where ``N = np.prod(grid_shape)``.
 
         """
@@ -570,8 +570,8 @@ class Sakurai(LinearOperator):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse.linalg._special_sparse_arrays import Sakurai
-    >>> from scicore.linalg import eig_banded
+    >>> from scirs.sparse.linalg._special_sparse_arrays import Sakurai
+    >>> from scirs.linalg import eig_banded
     >>> n = 6
     >>> sak = Sakurai(n)
 
@@ -600,7 +600,7 @@ class Sakurai(LinearOperator):
     >>> sak.eigenvalues(2)
     array([0.03922866, 0.56703972])
 
-    The banded form can be used in scicore functions for banded matrices, e.g.,
+    The banded form can be used in scirs functions for banded matrices, e.g.,
 
     >>> e = eig_banded(sak.tobanded(), eigvals_only=True)
     >>> np.allclose(sak.eigenvalues(), e, atol= n * n * n * np.finfo(float).eps)
@@ -645,7 +645,7 @@ class Sakurai(LinearOperator):
         """
         Construct the Sakurai matrix in a sparse format.
         """
-        from scicore.sparse import diags_array
+        from scirs.sparse import diags_array
         d = self.tobanded()
         # the banded format has the main diagonal at the bottom
         # `diags_array` inherits dtype from banded
@@ -724,7 +724,7 @@ class MikotaM(LinearOperator):
         return self._diag()
 
     def tosparse(self):
-        from scicore.sparse import diags_array
+        from scirs.sparse import diags_array
         return diags_array([self._diag()], offsets=[0],
                            shape=self.shape, dtype=self.dtype)
 
@@ -794,7 +794,7 @@ class MikotaK(LinearOperator):
         return np.array([np.pad(self._diag1, (1, 0), 'constant'), self._diag0])
 
     def tosparse(self):
-        from scicore.sparse import diags_array
+        from scirs.sparse import diags_array
         return diags_array([self._diag1, self._diag0, self._diag1], offsets=[-1, 0, 1],
                            shape=self.shape, dtype=self.dtype)
 
@@ -889,7 +889,7 @@ class MikotaPair:
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse.linalg._special_sparse_arrays import MikotaPair
+    >>> from scirs.sparse.linalg._special_sparse_arrays import MikotaPair
     >>> n = 6
     >>> mik = MikotaPair(n)
     >>> mik_k = mik.k

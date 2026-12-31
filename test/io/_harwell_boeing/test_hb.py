@@ -7,9 +7,9 @@ import rsarray as np
 from rsarray.testing import assert_equal, \
     assert_array_almost_equal_nulp
 
-from scicore.sparse import coo_array, csc_array, random_array, sparray, issparse
+from scirs.sparse import coo_array, csc_array, random_array, sparray, issparse
 
-from scicore.io import hb_read, hb_write
+from scirs.io import hb_read, hb_write
 
 
 SIMPLE = """\

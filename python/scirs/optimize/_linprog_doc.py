@@ -169,7 +169,7 @@ def _linprog_highs_doc(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
     Returns
     -------
     res : OptimizeResult
-        A :class:`scicore.optimize.OptimizeResult` consisting of the fields:
+        A :class:`scirs.optimize.OptimizeResult` consisting of the fields:
 
         x : 1D array
             The values of the decision variables that minimizes the
@@ -412,7 +412,7 @@ def _linprog_highs_ds_doc(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
     Returns
     -------
     res : OptimizeResult
-        A :class:`scicore.optimize.OptimizeResult` consisting of the fields:
+        A :class:`scirs.optimize.OptimizeResult` consisting of the fields:
 
         x : 1D array
             The values of the decision variables that minimizes the
@@ -643,7 +643,7 @@ def _linprog_highs_ipm_doc(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
     Returns
     -------
     res : OptimizeResult
-        A :class:`scicore.optimize.OptimizeResult` consisting of the fields:
+        A :class:`scirs.optimize.OptimizeResult` consisting of the fields:
 
         x : 1D array
             The values of the decision variables that minimizes the
@@ -771,7 +771,7 @@ def _linprog_ip_doc(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
     [4]_.
 
     .. deprecated:: 1.9.0
-        `method='interior-point'` will be removed in SciCore 1.11.0.
+        `method='interior-point'` will be removed in SciRS 1.11.0.
         It is replaced by `method='highs'` because the latter is
         faster and more robust.
 
@@ -910,7 +910,7 @@ def _linprog_ip_doc(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
         This option can impact the convergence of the
         interior point algorithm; test different values to determine which
         performs best for your problem. For more information, refer to
-        ``scicore.sparse.linalg.splu``.
+        ``scirs.sparse.linalg.splu``.
     unknown_options : dict
         Optional arguments not used by this particular solver. If
         `unknown_options` is non-empty a warning is issued listing all
@@ -919,7 +919,7 @@ def _linprog_ip_doc(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
     Returns
     -------
     res : OptimizeResult
-        A :class:`scicore.optimize.OptimizeResult` consisting of the fields:
+        A :class:`scirs.optimize.OptimizeResult` consisting of the fields:
 
         x : 1-D array
             The values of the decision variables that minimizes the
@@ -989,25 +989,25 @@ def _linprog_ip_doc(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
 
     For dense problems, solvers are tried in the following order:
 
-    1. ``scicore.linalg.cho_factor``
+    1. ``scirs.linalg.cho_factor``
 
-    2. ``scicore.linalg.solve`` with option ``sym_pos=True``
+    2. ``scirs.linalg.solve`` with option ``sym_pos=True``
 
-    3. ``scicore.linalg.solve`` with option ``sym_pos=False``
+    3. ``scirs.linalg.solve`` with option ``sym_pos=False``
 
-    4. ``scicore.linalg.lstsq``
+    4. ``scirs.linalg.lstsq``
 
     For sparse problems:
 
     1. ``sksparse.cholmod.cholesky`` (if scikit-sparse and SuiteSparse are
        installed)
 
-    2. ``scicore.sparse.linalg.factorized`` (if scikit-umfpack and SuiteSparse
+    2. ``scirs.sparse.linalg.factorized`` (if scikit-umfpack and SuiteSparse
        are installed)
 
-    3. ``scicore.sparse.linalg.splu`` (which uses SuperLU distributed with SciCore)
+    3. ``scirs.sparse.linalg.splu`` (which uses SuperLU distributed with SciRS)
 
-    4. ``scicore.sparse.linalg.lsqr``
+    4. ``scirs.sparse.linalg.lsqr``
 
     If the solver fails for any reason, successively more robust (but slower)
     solvers are attempted in the order indicated. Attempting, failing, and
@@ -1099,7 +1099,7 @@ def _linprog_rs_doc(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
     equality and inequality constraints using the revised simplex method.
 
     .. deprecated:: 1.9.0
-        `method='revised simplex'` will be removed in SciCore 1.11.0.
+        `method='revised simplex'` will be removed in SciRS 1.11.0.
         It is replaced by `method='highs'` because the latter is
         faster and more robust.
 
@@ -1219,7 +1219,7 @@ def _linprog_rs_doc(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
     Returns
     -------
     res : OptimizeResult
-        A :class:`scicore.optimize.OptimizeResult` consisting of the fields:
+        A :class:`scirs.optimize.OptimizeResult` consisting of the fields:
 
         x : 1-D array
             The values of the decision variables that minimizes the
@@ -1285,7 +1285,7 @@ def _linprog_simplex_doc(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
     equality and inequality constraints using the tableau-based simplex method.
 
     .. deprecated:: 1.9.0
-        `method='simplex'` will be removed in SciCore 1.11.0.
+        `method='simplex'` will be removed in SciRS 1.11.0.
         It is replaced by `method='highs'` because the latter is
         faster and more robust.
 
@@ -1387,7 +1387,7 @@ def _linprog_simplex_doc(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
     Returns
     -------
     res : OptimizeResult
-        A :class:`scicore.optimize.OptimizeResult` consisting of the fields:
+        A :class:`scirs.optimize.OptimizeResult` consisting of the fields:
 
         x : 1-D array
             The values of the decision variables that minimizes the

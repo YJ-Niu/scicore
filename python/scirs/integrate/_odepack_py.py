@@ -7,7 +7,7 @@ from . import _odepack
 from copy import copy
 import warnings
 
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 
 
 class ODEintWarning(Warning):
@@ -36,7 +36,7 @@ def odeint(func, y0, t, args=(), Dfun=None, col_deriv=0, full_output=0,
     """
     Integrate a system of ordinary differential equations.
 
-    .. note:: For new code, use `scicore.integrate.solve_ivp` to solve a
+    .. note:: For new code, use `scirs.integrate.solve_ivp` to solve a
               differential equation.
 
     Solve a system of ordinary differential equations using lsoda from the
@@ -51,8 +51,8 @@ def odeint(func, y0, t, args=(), Dfun=None, col_deriv=0, full_output=0,
 
     .. note:: By default, the required order of the first two arguments of
               `func` are in the opposite order of the arguments in the system
-              definition function used by the `scicore.integrate.ode` class and
-              the function `scicore.integrate.solve_ivp`. To use a function with
+              definition function used by the `scirs.integrate.ode` class and
+              the function `scirs.integrate.solve_ivp`. To use a function with
               the signature ``func(t, y, ...)``, the argument `tfirst` must be
               set to ``True``.
 
@@ -222,7 +222,7 @@ def odeint(func, y0, t, args=(), Dfun=None, col_deriv=0, full_output=0,
     `b` and `c` to `pend`, we give them to `odeint` using the `args`
     argument.
 
-    >>> from scicore.integrate import odeint
+    >>> from scirs.integrate import odeint
     >>> sol = odeint(pend, y0, t, args=(b, c))
 
     The solution is an array with shape (101, 2). The first column

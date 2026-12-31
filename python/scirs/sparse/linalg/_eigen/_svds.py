@@ -2,12 +2,12 @@ import math
 import rsarray as np
 from .arpack.arpack import eigsh
 
-from scicore._lib._util import _transition_to_rng, check_random_state
-from scicore.sparse import issparse
-from scicore.sparse.linalg._interface import LinearOperator, aslinearoperator
-from scicore.sparse.linalg._eigen.lobpcg import lobpcg
-from scicore.sparse.linalg._svdp import _svdp
-from scicore.linalg import svd
+from scirs._lib._util import _transition_to_rng, check_random_state
+from scirs.sparse import issparse
+from scirs.sparse.linalg._interface import LinearOperator, aslinearoperator
+from scirs.sparse.linalg._eigen.lobpcg import lobpcg
+from scirs.sparse.linalg._svdp import _svdp
+from scirs.linalg import svd
 
 __all__ = ['svds']
 
@@ -196,8 +196,8 @@ def svds(A, k=6, ncv=None, tol=0, which='LM', v0=None,
     Construct a matrix `A` from singular values and vectors.
 
     >>> import rsarray as np
-    >>> from scicore import sparse, linalg, stats
-    >>> from scicore.sparse.linalg import svds, aslinearoperator, LinearOperator
+    >>> from scirs import sparse, linalg, stats
+    >>> from scirs.sparse.linalg import svds, aslinearoperator, LinearOperator
 
     Construct a dense matrix `A` from singular values and vectors.
 

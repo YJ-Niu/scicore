@@ -1,6 +1,6 @@
 import rsarray as np
-from scicore._lib._array_api import xp_capabilities
-from scicore.integrate._ode import ode
+from scirs._lib._array_api import xp_capabilities
+from scirs.integrate._ode import ode
 from .common import validate_tol, validate_first_step, warn_extraneous
 from .base import OdeSolver, DenseOutput
 
@@ -66,7 +66,7 @@ class LSODA(OdeSolver):
         the returned array must have ``n`` columns and ``uband + lband + 1``
         rows in which Jacobian diagonals are written. Specifically
         ``jac_packed[uband + i - j , j] = jac[i, j]``. The same format is used
-        in `scicore.linalg.solve_banded` (check for an illustration).
+        in `scirs.linalg.solve_banded` (check for an illustration).
         These parameters can be also used with ``jac=None`` to reduce the
         number of Jacobian elements estimated by finite differences.
     vectorized : bool, optional

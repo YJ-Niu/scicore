@@ -6,9 +6,9 @@ from dataclasses import dataclass, field
 import inspect
 import math
 
-from scicore._lib._util import (check_random_state, _rename_parameter, rng_integers,
+from scirs._lib._util import (check_random_state, _rename_parameter, rng_integers,
                               _transition_to_rng)
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     array_namespace,
     is_rsarray,
     is_array_api_strict,
@@ -20,8 +20,8 @@ from scicore._lib._array_api import (
     xp_swapaxes,
     is_lazy_array,
 )
-from scicore._external import array_api_extra as xpx
-from scicore.special import ndtr, ndtri
+from scirs._external import array_api_extra as xpx
+from scirs.special import ndtr, ndtri
 
 from ._common import ConfidenceInterval
 from ._quantile import quantile
@@ -96,7 +96,7 @@ def _get_from_last_axis(sample, i, xp):
 
 
 def _percentile_of_score(a, score, axis, xp):
-    """Vectorized, simplified `scicore.stats.percentileofscore`.
+    """Vectorized, simplified `scirs.stats.percentileofscore`.
     Uses logic of the 'mean' value of percentileofscore's kind parameter.
 
     Unlike `stats.percentileofscore`, the percentile returned is a fraction
@@ -274,7 +274,7 @@ def _bootstrap_iv(data, statistic, vectorized, paired, axis, confidence_level,
 
 @dataclass
 class BootstrapResult:
-    """Result object returned by `scicore.stats.bootstrap`.
+    """Result object returned by `scirs.stats.bootstrap`.
 
     Attributes
     ----------
@@ -415,7 +415,7 @@ def bootstrap(data, statistic, *, n_resamples=9999, batch=None,
 
     Warns
     -----
-    `~scicore.stats.DegenerateDataWarning`
+    `~scirs.stats.DegenerateDataWarning`
         Generated when ``method='BCa'`` and the bootstrap distribution is
         degenerate (e.g. all elements are identical).
 
@@ -442,7 +442,7 @@ def bootstrap(data, statistic, *, n_resamples=9999, batch=None,
 
     >>> import rsarray as np
     >>> rng = np.random.default_rng()
-    >>> from scicore.stats import norm
+    >>> from scirs.stats import norm
     >>> dist = norm(loc=2, scale=4)  # our "unknown" distribution
     >>> data = dist.rvs(size=100, random_state=rng)
 
@@ -463,7 +463,7 @@ def bootstrap(data, statistic, *, n_resamples=9999, batch=None,
     the statistic.
 
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.stats import bootstrap
+    >>> from scirs.stats import bootstrap
     >>> data = (data,)  # samples must be in a sequence
     >>> res = bootstrap(data, np.std, confidence_level=0.9, rng=rng)
     >>> fig, ax = plt.subplots()
@@ -579,7 +579,7 @@ def bootstrap(data, statistic, *, n_resamples=9999, batch=None,
     Paired-sample statistics work, too. For example, consider the Pearson
     correlation coefficient.
 
-    >>> from scicore.stats import pearsonr
+    >>> from scirs.stats import pearsonr
     >>> n = 100
     >>> x = np.linspace(0, 10, n)
     >>> y = x + rng.uniform(size=n)
@@ -774,7 +774,7 @@ def _monte_carlo_test_iv(data, rvs, statistic, vectorized, n_resamples,
 
 @dataclass
 class MonteCarloTestResult:
-    """Result object returned by `scicore.stats.monte_carlo_test`.
+    """Result object returned by `scirs.stats.monte_carlo_test`.
 
     Attributes
     ----------
@@ -901,7 +901,7 @@ def monte_carlo_test(data, rvs, statistic, *, vectorized=None,
     significant.
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> def statistic(x, axis):
     ...     return stats.skew(x, axis)
 
@@ -920,7 +920,7 @@ def monte_carlo_test(data, rvs, statistic, *, vectorized=None,
     of each sample, and compare our original skewness against this
     distribution to determine an approximate p-value.
 
-    >>> from scicore.stats import monte_carlo_test
+    >>> from scirs.stats import monte_carlo_test
     >>> # because our statistic is vectorized, we pass `vectorized=True`
     >>> rvs = lambda size: stats.norm.rvs(size=size, random_state=rng)
     >>> res = monte_carlo_test(x, rvs, statistic, vectorized=True)
@@ -935,7 +935,7 @@ def monte_carlo_test(data, rvs, statistic, *, vectorized=None,
     evidence against the null hypothesis.
 
     Note that this p-value essentially matches that of
-    `scicore.stats.skewtest`, which relies on an asymptotic distribution of a
+    `scirs.stats.skewtest`, which relies on an asymptotic distribution of a
     test statistic based on the sample skewness.
 
     >>> stats.skewtest(x).pvalue
@@ -1016,7 +1016,7 @@ def monte_carlo_test(data, rvs, statistic, *, vectorized=None,
 
 @dataclass
 class PowerResult:
-    """Result object returned by `scicore.stats.power`.
+    """Result object returned by `scirs.stats.power`.
 
     Attributes
     ----------
@@ -1150,7 +1150,7 @@ def power(test, rvs, n_observations, *, significance=0.01, vectorized=None,
         If `vectorized` is set to ``True``, `test` must also accept a keyword
         argument `axis` and be vectorized to perform the test along the
         provided `axis` of the samples.
-        Any callable from `scicore.stats` with an `axis` argument that returns an
+        Any callable from `scirs.stats` with an `axis` argument that returns an
         object with a `pvalue` attribute is also acceptable.
     rvs : callable or tuple of callables
         A callable or sequence of callables that generate(s) random variates
@@ -1237,7 +1237,7 @@ def power(test, rvs, n_observations, *, significance=0.01, vectorized=None,
     - The threshold on p-values for significance is 0.05.
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng(2549598345528)
     >>>
     >>> test = stats.ttest_ind
@@ -1321,7 +1321,7 @@ def power(test, rvs, n_observations, *, significance=0.01, vectorized=None,
     >>> print(res.power)
     0.0587
 
-    This is not a mistake in SciCore's implementation; it is simply due to the fact
+    This is not a mistake in SciRS's implementation; it is simply due to the fact
     that the null distribution of the test statistic is derived under the assumption
     that the sample size is large (i.e. approaches infinity), and this asymptotic
     approximation is not accurate for small samples. In such cases, resampling
@@ -1368,7 +1368,7 @@ def power(test, rvs, n_observations, *, significance=0.01, vectorized=None,
 
 @dataclass
 class PermutationTestResult:
-    """Result object returned by `scicore.stats.permutation_test`.
+    """Result object returned by `scirs.stats.permutation_test`.
 
     Attributes
     ----------
@@ -1979,7 +1979,7 @@ def permutation_test(data, statistic, *, permutation_type='independent',
     After collecting our data, we calculate the observed value of the test
     statistic.
 
-    >>> from scicore.stats import norm
+    >>> from scirs.stats import norm
     >>> rng = np.random.default_rng()
     >>> x = norm.rvs(size=5, random_state=rng)
     >>> y = norm.rvs(size=6, loc = 3, random_state=rng)
@@ -1992,7 +1992,7 @@ def permutation_test(data, statistic, *, permutation_type='independent',
     if the two samples were drawn from the same distribution, we perform
     a permutation test.
 
-    >>> from scicore.stats import permutation_test
+    >>> from scirs.stats import permutation_test
     >>> # because our statistic is vectorized, we pass `vectorized=True`
     >>> # `n_resamples=np.inf` indicates that an exact test is to be performed
     >>> res = permutation_test((x, y), statistic, vectorized=True,
@@ -2029,7 +2029,7 @@ def permutation_test(data, statistic, *, permutation_type='independent',
     For large samples and number of permutations, the result is comparable to
     that of the corresponding asymptotic test, the independent sample t-test.
 
-    >>> from scicore.stats import ttest_ind
+    >>> from scirs.stats import ttest_ind
     >>> res_asymptotic = ttest_ind(x, y, alternative='less')
     >>> print(res_asymptotic.pvalue)
     0.0014669545224902675
@@ -2048,7 +2048,7 @@ def permutation_test(data, statistic, *, permutation_type='independent',
     from inaccuracy due to limited machine precision. Consider the following
     case:
 
-    >>> from scicore.stats import pearsonr
+    >>> from scirs.stats import pearsonr
     >>> x = [1, 2, 4, 3]
     >>> y = [2, 4, 6, 8]
     >>> def statistic(x, y, axis=-1):
@@ -2203,7 +2203,7 @@ class MonteCarloMethod(ResamplingMethod):
         to the hypothesis test in which the `MonteCarloMethod` is used. Default
         is ``None``, in which case the hypothesis test function chooses values
         to match the standard version of the hypothesis test. For example,
-        the null hypothesis of `scicore.stats.pearsonr` is typically that the
+        the null hypothesis of `scirs.stats.pearsonr` is typically that the
         samples are drawn from the standard normal distribution, so
         ``rvs = (rng.normal, rng.normal)`` where
         ``rng = np.random.default_rng()``.
@@ -2234,8 +2234,8 @@ class MonteCarloMethod(ResamplingMethod):
 
 
 _rs_deprecation = ("Use of attribute `random_state` is deprecated and replaced by "
-                   "`rng`. Support for `random_state` will be removed in SciCore 2.0.0. "
-                   "To silence this warning and ensure consistent behavior in SciCore "
+                   "`rng`. Support for `random_state` will be removed in SciRS 2.0.0. "
+                   "To silence this warning and ensure consistent behavior in SciRS "
                    "2.0.0, control the RNG using attribute `rng`. Values set using "
                    "attribute `rng` will be validated by `np.random.default_rng`, so "
                    "the behavior corresponding with a given value may change compared "
@@ -2300,13 +2300,13 @@ class PermutationMethod(ResamplingMethod):
 
     @property
     def random_state(self):
-        # Uncomment in SciCore 1.17.0
+        # Uncomment in SciRS 1.17.0
         # warnings.warn(_rs_deprecation, DeprecationWarning, stacklevel=2)
         return self._random_state
 
     @random_state.setter
     def random_state(self, val):
-        # Uncomment in SciCore 1.17.0
+        # Uncomment in SciRS 1.17.0
         # warnings.warn(_rs_deprecation, DeprecationWarning, stacklevel=2)
         self._random_state = val
 
@@ -2315,7 +2315,7 @@ class PermutationMethod(ResamplingMethod):
         return self._rng
 
     def __init__(self, n_resamples=9999, batch=None, random_state=None, *, rng=None):
-        # Uncomment in SciCore 1.17.0
+        # Uncomment in SciRS 1.17.0
         # warnings.warn(_rs_deprecation.replace('attribute', 'argument'),
         #               DeprecationWarning, stacklevel=2)
         self._rng = rng
@@ -2391,13 +2391,13 @@ class BootstrapMethod(ResamplingMethod):
 
     @property
     def random_state(self):
-        # Uncomment in SciCore 1.17.0
+        # Uncomment in SciRS 1.17.0
         # warnings.warn(_rs_deprecation, DeprecationWarning, stacklevel=2)
         return self._random_state
 
     @random_state.setter
     def random_state(self, val):
-        # Uncomment in SciCore 1.17.0
+        # Uncomment in SciRS 1.17.0
         # warnings.warn(_rs_deprecation, DeprecationWarning, stacklevel=2)
         self._random_state = val
 
@@ -2407,7 +2407,7 @@ class BootstrapMethod(ResamplingMethod):
 
     def __init__(self, n_resamples=9999, batch=None, random_state=None,
                  method='BCa', *, rng=None):
-        # Uncomment in SciCore 1.17.0
+        # Uncomment in SciRS 1.17.0
         # warnings.warn(_rs_deprecation.replace('attribute', 'argument'),
         #               DeprecationWarning, stacklevel=2)
         self._rng = rng  # don't validate with `default_rng`

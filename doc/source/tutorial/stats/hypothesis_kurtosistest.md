@@ -24,7 +24,7 @@ kernelspec:
 
 # Kurtosis test
 
-The kurtosis test {func}`scicore.stats.kurtosistest` function tests the null
+The kurtosis test {func}`scirs.stats.kurtosistest` function tests the null
 hypothesis that the kurtosis of the population from which the sample was drawn
 is that of the normal distribution.
 
@@ -41,7 +41,7 @@ The kurtosis test from [^2] begins by computing a statistic based on the sample
 (excess/Fisher) kurtosis.
 
 ```{code-cell}
-from scicore import stats
+from scirs import stats
 res = stats.kurtosistest(x)
 res.statistic
 ```
@@ -119,7 +119,7 @@ Note that the standard normal distribution provides an asymptotic approximation
 of the null distribution; it is only accurate for samples with many
 observations. This is the reason we received a warning at the beginning of the
 example; our sample is quite small. In this case,
-{class}`scicore.stats.monte_carlo_test` may provide a more accurate, albeit
+{class}`scirs.stats.monte_carlo_test` may provide a more accurate, albeit
 stochastic, approximation of the exact p-value.
 
 ```{code-cell}

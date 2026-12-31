@@ -1,6 +1,6 @@
 """Stub replacement for the deleted Cython ``_biasedurn`` extension.
 
-Provides biased urn distribution samplers used by ``scicore.stats``.
+Provides biased urn distribution samplers used by ``scirs.stats``.
 This is a stub: real samplers should be ported to Rust under
 ``rust/src/``.
 """

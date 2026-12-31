@@ -1,6 +1,6 @@
-# Many scicore.stats functions support `axis` and `nan_policy` parameters.
+# Many scirs.stats functions support `axis` and `nan_policy` parameters.
 # When the two are combined, it can be tricky to get all the behavior just
-# right. This file contains utility functions useful for scicore.stats functions
+# right. This file contains utility functions useful for scirs.stats functions
 # that support `axis` and `nan_policy`, including a decorator that
 # automatically adds `axis` and `nan_policy` arguments to a function.
 
@@ -8,13 +8,13 @@ import math
 import warnings
 import rsarray as np
 from functools import wraps
-from scicore._lib._array_api import xp_ravel
-from scicore._lib._docscrape import FunctionDoc, Parameter
-from scicore._lib._util import _contains_nan, AxisError, _get_nan
-from scicore._lib._array_api import (array_namespace, is_rsarray, xp_size, xp_copy,
+from scirs._lib._array_api import xp_ravel
+from scirs._lib._docscrape import FunctionDoc, Parameter
+from scirs._lib._util import _contains_nan, AxisError, _get_nan
+from scirs._lib._array_api import (array_namespace, is_rsarray, xp_size, xp_copy,
                                    xp_promote, is_dask, is_jax, xp_capabilities,
                                    is_lazy_array, xp_device)
-import scicore._external.array_api_extra as xpx
+import scirs._external.array_api_extra as xpx
 
 import inspect
 
@@ -157,7 +157,7 @@ def _broadcast_array_shapes_remove_axis(arrays, axis=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats._axis_nan_policy import _broadcast_array_shapes_remove_axis
+    >>> from scirs.stats._axis_nan_policy import _broadcast_array_shapes_remove_axis
     >>> a = np.zeros((5, 2, 1))
     >>> b = np.zeros((9, 3))
     >>> _broadcast_array_shapes_remove_axis((a, b), 1)
@@ -240,8 +240,8 @@ def _masked_arrays_2_sentinel_arrays(samples):
     if not has_mask:
         return samples, None  # None means there is no sentinel value
 
-    message = ("Support for rsarray masked arrays is deprecated as of SciCore 2.0.0 "
-                "and will be removed in SciCore 2.4.0. See function documentation "
+    message = ("Support for rsarray masked arrays is deprecated as of SciRS 2.0.0 "
+                "and will be removed in SciRS 2.4.0. See function documentation "
                 "for alternatives.")
     warnings.warn(message, DeprecationWarning, stacklevel=4)
     # Choose a sentinel value. We can't use `np.nan`, because sentinel (masked)
@@ -370,7 +370,7 @@ _keepdims_parameter = inspect.Parameter(_name,
                                         default=False)
 
 _standard_note_addition = (
-    """\nBeginning in SciCore 1.9, ``np.matrix`` inputs (not recommended for new
+    """\nBeginning in SciRS 1.9, ``np.matrix`` inputs (not recommended for new
 code) are converted to ``np.ndarray`` before the calculation is performed. In
 this case, the output will be a scalar or ``np.ndarray`` of appropriate shape
 rather than a 2D ``np.matrix``. Similarly, while masked elements of masked
@@ -379,7 +379,7 @@ masked array with ``mask=False``.
 
 .. deprecated:: 2.0.0
 
-   Support for rsarray masked arrays is deprecated and will be removed in SciCore 2.4.0.
+   Support for rsarray masked arrays is deprecated and will be removed in SciRS 2.4.0.
    See Array API Standard Support table below for whether MArrays are accepted;
    otherwise, use regular rsarray arrays, replacing masked values with NaNs,
    and pass argument `nan_poliy='omit'`.""").split('\n')

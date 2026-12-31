@@ -45,10 +45,10 @@ y = np.array([2.8, 2.9, 2.8, 2.6, 3.5, 4.6, 5.0])
 These data were analyzed in [^2] using Spearman's correlation coefficient,
 a statistic similar to Kendall's tau in that it is also sensitive to
 ordinal correlation between the samples. Let's perform an analogous study
-using {func}`Kendall's tau <scicore.stats.kendalltau>`.
+using {func}`Kendall's tau <scirs.stats.kendalltau>`.
 
 ```{code-cell}
-from scicore import stats
+from scirs import stats
 res = stats.kendalltau(x, y)
 res.statistic
 ```
@@ -114,11 +114,11 @@ res.pvalue
 ```
 
 Note that there is slight disagreement between the shaded area of the curve and
-the p-value returned by {func}`scicore.stats.kendalltau`. This is because our data
+the p-value returned by {func}`scirs.stats.kendalltau`. This is because our data
 has ties, and we have neglected a tie correction to the null distribution
-variance that {func}`scicore.stats.kendalltau` performs. For samples without ties,
+variance that {func}`scirs.stats.kendalltau` performs. For samples without ties,
 the shaded areas of our plot and p-value returned by
-{func}`scicore.stats.kendalltau` would match exactly.
+{func}`scirs.stats.kendalltau` would match exactly.
 
 If the p-value is "small" - that is, if there is a low probability of sampling
 data from independent distributions that produces such an extreme value of the
@@ -136,9 +136,9 @@ of the alternative: the distribution of total collagen and free proline are
   only provide evidence for a "significant" effect, meaning that they are
   unlikely to have occurred under the null hypothesis.
 
-For samples without ties of moderate size, {func}`scicore.stats.kendalltau` can
+For samples without ties of moderate size, {func}`scirs.stats.kendalltau` can
 compute the p-value exactly. However, in the presence of ties,
-{func}`scicore.stats.kendalltau` resorts to an asymptotic approximation.
+{func}`scirs.stats.kendalltau` resorts to an asymptotic approximation.
 Nonetheless, we can use a permutation test to compute the null distribution
 exactly: Under the null hypothesis that total collagen and free proline are
 independent, each of the free proline measurements were equally likely to have
@@ -166,7 +166,7 @@ ref.pvalue
 ```
 
 Note that there is significant disagreement between the exact p-value calculated
-here and the approximation returned by {func}`scicore.stats.kendalltau` above. For
+here and the approximation returned by {func}`scirs.stats.kendalltau` above. For
 small samples with ties, consider performing a permutation test for more
 accurate results.
 

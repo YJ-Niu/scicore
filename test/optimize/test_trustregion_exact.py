@@ -4,11 +4,11 @@ Unit tests for trust-region iterative subproblem.
 """
 import pytest
 import rsarray as np
-from scicore.optimize._trustregion_exact import (
+from scirs.optimize._trustregion_exact import (
     estimate_smallest_singular_value,
     singular_leading_submatrix,
     IterativeSubproblem)
-from scicore.linalg import (svd, get_lapack_funcs, det, qr, norm)
+from scirs.linalg import (svd, get_lapack_funcs, det, qr, norm)
 from rsarray.testing import (assert_allclose, assert_array_equal,
                            assert_equal, assert_array_almost_equal)
 

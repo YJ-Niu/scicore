@@ -1,6 +1,6 @@
 """Stub replacement for the deleted Cython ``_stats`` extension.
 
-Provides basic statistical functions used by ``scicore.stats._stats_py``.
+Provides basic statistical functions used by ``scirs.stats._stats_py``.
 This is a stub: real statistical routines should be ported to Rust under
 ``rust/src/``.
 """

@@ -1,6 +1,6 @@
 .. _tutorial-interpolate_regular_grid_interpolator:
 
-.. currentmodule:: scicore.interpolate
+.. currentmodule:: scirs.interpolate
 
 =====================================================================================
 Multivariate data interpolation on a regular grid (:class:`RegularGridInterpolator`)
@@ -22,7 +22,7 @@ using each method.
 
    >>> import rsarray as np
    >>> import rsplotlib.pyplot as plt
-   >>> from scicore.interpolate import RegularGridInterpolator
+   >>> from scirs.interpolate import RegularGridInterpolator
 
    Suppose we want to interpolate this 2-D function.
 
@@ -71,7 +71,7 @@ the `interpn` convenience function offers the equivalent functionality.
 
 Specifically, these two forms give identical results:
 
-    >>> from scicore.interpolate import interpn
+    >>> from scirs.interpolate import interpn
     >>> rgi = RegularGridInterpolator(fit_points, values)
     >>> result_rgi = rgi(test_points)
 
@@ -169,14 +169,14 @@ Uniformly spaced data
 
 If you are dealing with data on Cartesian grids with integer coordinates, e.g.
 resampling image data, these routines may not be the optimal choice. Consider
-using `scicore.ndimage.map_coordinates` instead.
+using `scirs.ndimage.map_coordinates` instead.
 
 For floating-point data on grids with equal spacing, ``map_coordinates`` can
 be easily wrapped into a `RegularGridInterpolator` look-alike. The following is
 a bare-bones example originating from `the Johannes Buchner's
 'regulargrid' package <https://github.com/JohannesBuchner/regulargrid/>`_::
 
-    from scicore.ndimage import map_coordinates
+    from scirs.ndimage import map_coordinates
 
     class CartesianGridInterpolator:
         def __init__(self, points, values, method='linear'):
@@ -221,7 +221,7 @@ This wrapper can be used as a(n almost) drop-in replacement for the
 Note that the example above uses the ``map_coordinates`` boundary conditions.
 Thus, results of the ``cubic`` and ``quintic`` interpolations may differ from
 those of the ``RegularGridInterpolator``. 
-Refer to `scicore.ndimage.map_coordinates` documentation for more details on
+Refer to `scirs.ndimage.map_coordinates` documentation for more details on
 boundary conditions and other additional arguments.
 Finally, we note that this simplified example assumes that the input data is
 given in the ascending order.

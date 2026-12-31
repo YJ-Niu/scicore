@@ -3,10 +3,10 @@ import sys
 import rsarray as np
 from rsarray import inf
 
-from scicore._external import array_api_extra as xpx
-from scicore import special
-from scicore.special import _ufuncs as scu
-from scicore.stats._distribution_infrastructure import (
+from scirs._external import array_api_extra as xpx
+from scirs import special
+from scirs.special import _ufuncs as scu
+from scirs.stats._distribution_infrastructure import (
     ContinuousDistribution, DiscreteDistribution, CircularDistribution,
     _RealInterval, _IntegerInterval, _RealParameter, _Parameterization, _combine_docs)
 
@@ -485,7 +485,7 @@ class Binomial(DiscreteDistribution):
         return scu._binom_pmf(x, n, p)
 
     def _logpmf_formula(self, x, *, n, p, **kwargs):
-        # This implementation is from the ``scicore.stats.binom`` and could be improved
+        # This implementation is from the ``scirs.stats.binom`` and could be improved
         # by using a more numerically sound implementation of the absolute value of
         # the binomial coefficient.
         combiln = (

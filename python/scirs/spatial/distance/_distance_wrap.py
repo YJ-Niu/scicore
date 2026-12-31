@@ -1,7 +1,7 @@
 """Pure-Python replacement for the deleted C ``_distance_wrap`` extension.
 
 Provides the small set of wrappers used by
-``scicore.spatial.distance._distance``: cosine double wraps (called with a
+``scirs.spatial.distance._distance``: cosine double wraps (called with a
 pre-allocated ``dm`` to fill) and squareform vector conversions.
 """
 
@@ -56,7 +56,7 @@ def _mahalanobis(A, B, VI):
 def _jensenshannon(P, Q):
     # Row-wise L1 normalization, then the symmetric KL formula with the
     # natural logarithm (matching the deleted C kernel; ``base`` is not
-    # supported by cdist/pdist, mirroring upstream SciCore).
+    # supported by cdist/pdist, mirroring upstream SciRS).
     ps = P.sum(axis=-1)
     qs = Q.sum(axis=-1)
     p = P / np.where(ps > 0, ps, 1.0)[:, None]

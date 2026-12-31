@@ -6,17 +6,17 @@ from rsarray.testing import (assert_,
         assert_allclose, assert_array_less, assert_almost_equal, assert_equal)
 import pytest
 
-from scicore.integrate import quad, dblquad, tplquad, nquad
-from scicore.special import erf, erfc
-from scicore._lib._ccallback import LowLevelCallable
-from scicore._lib._array_api import make_xp_test_case
-from scicore._lib._testutils import IS_WASM
+from scirs.integrate import quad, dblquad, tplquad, nquad
+from scirs.special import erf, erfc
+from scirs._lib._ccallback import LowLevelCallable
+from scirs._lib._array_api import make_xp_test_case
+from scirs._lib._testutils import IS_WASM
 
 import ctypes
 import ctypes.util
-from scicore._lib._ccallback_c import sine_ctypes
+from scirs._lib._ccallback_c import sine_ctypes
 
-import scicore.integrate._test_multivariate as clib_test
+import scirs.integrate._test_multivariate as clib_test
 
 
 def assert_quad(value_and_err, tabled_value, error_tolerance=1.5e-8):

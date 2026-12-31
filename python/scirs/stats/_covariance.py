@@ -2,8 +2,8 @@ from functools import cached_property
 from types import GenericAlias
 
 import rsarray as np
-from scicore import linalg
-from scicore.stats import _multivariate
+from scirs import linalg
+from scirs.stats import _multivariate
 
 
 __all__ = ["Covariance"]
@@ -35,7 +35,7 @@ class Covariance:
     For instance, the multivariate normal distribution can accept an array
     representing a covariance matrix:
 
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsarray as np
     >>> d = [1, 2, 3]
     >>> A = np.diag(d)  # a diagonal covariance matrix
@@ -58,7 +58,7 @@ class Covariance:
 
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self):
@@ -107,7 +107,7 @@ class Covariance:
         data point ``x``.
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> rng = np.random.default_rng()
         >>> n = 5
         >>> A = np.diag(rng.random(n))
@@ -147,7 +147,7 @@ class Covariance:
             The square, symmetric, positive definite covariance matrix. If not
             provided, this may need to be calculated (e.g. to evaluate the
             cumulative distribution function of
-            `scicore.stats.multivariate_normal`) by inverting `precision`.
+            `scirs.stats.multivariate_normal`) by inverting `precision`.
 
         Returns
         -------
@@ -176,7 +176,7 @@ class Covariance:
         consider the other factory methods of the `Covariance` class.)
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> rng = np.random.default_rng()
         >>> n = 5
         >>> P = rng.random(size=(n, n))
@@ -237,7 +237,7 @@ class Covariance:
         data point ``x``.
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> rng = np.random.default_rng()
         >>> n = 5
         >>> A = rng.random(size=(n, n))
@@ -253,7 +253,7 @@ class Covariance:
         Compare the functionality of the `Covariance` object against
         reference implementation.
 
-        >>> from scicore.linalg import solve_triangular
+        >>> from scirs.linalg import solve_triangular
         >>> res = cov.whiten(x)
         >>> ref = solve_triangular(L, x, lower=True)
         >>> np.allclose(res, ref)
@@ -275,7 +275,7 @@ class Covariance:
         ----------
         eigendecomposition : sequence
             A sequence (nominally a tuple) containing the eigenvalue and
-            eigenvector arrays as computed by `scicore.linalg.eigh` or
+            eigenvector arrays as computed by `scirs.linalg.eigh` or
             `rsarray.linalg.eigh`.
 
         Returns
@@ -310,7 +310,7 @@ class Covariance:
         data point ``x``.
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> rng = np.random.default_rng()
         >>> n = 5
         >>> A = rng.random(size=(n, n))
@@ -372,7 +372,7 @@ class Covariance:
         Examples
         --------
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> rng = np.random.default_rng()
         >>> n = 3
         >>> A = rng.random(size=(n, n))
@@ -425,7 +425,7 @@ class Covariance:
         Examples
         --------
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> rng = np.random.default_rng(1638083107694713882823079058616272161)
         >>> n = 3
         >>> A = rng.random(size=(n, n))

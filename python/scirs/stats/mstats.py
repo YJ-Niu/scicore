@@ -1,19 +1,19 @@
 """
 ===================================================================
-Statistical functions for masked arrays (:mod:`scicore.stats.mstats`)
+Statistical functions for masked arrays (:mod:`scirs.stats.mstats`)
 ===================================================================
 
-.. currentmodule:: scicore.stats.mstats
+.. currentmodule:: scirs.stats.mstats
 
 .. deprecated:: 2.0.0
 
-   This module is deprecated and will be removed in SciCore 2.4.0.
+   This module is deprecated and will be removed in SciRS 2.4.0.
    See function documentation for alternatives.
 
 This module contains a large number of statistical functions that can
 be used with masked arrays.
 
-Most of these functions are similar to those in `scicore.stats` but might
+Most of these functions are similar to those in `scirs.stats` but might
 have small differences in the API or in the algorithm used. Since this
 is a relatively new package, some API changes are still possible.
 
@@ -134,17 +134,17 @@ Other
 
 """
 import warnings
-from scicore import stats
-from scicore._lib._array_api import xp_capabilities_table
-from scicore._lib._docscrape import FunctionDoc
-from scicore._lib.deprecation import _deprecated
+from scirs import stats
+from scirs._lib._array_api import xp_capabilities_table
+from scirs._lib._docscrape import FunctionDoc
+from scirs._lib.deprecation import _deprecated
 from . import _mstats_basic
 from . import _mstats_extras
 from ._mstats_basic import *  # noqa: F403
 from ._mstats_extras import *  # noqa: F403
 # Functions that support masked array input in stats but need to be kept in the
 # mstats namespace for backwards compatibility:
-from scicore.stats import gmean, hmean, zmap, zscore, chisquare
+from scirs.stats import gmean, hmean, zmap, zscore, chisquare
 
 __all__ = _mstats_basic.__all__ + _mstats_extras.__all__
 __all__ += ['gmean', 'hmean', 'zmap', 'zscore', 'chisquare']
@@ -188,19 +188,19 @@ def _get_deprecation_message(fun, _mstats_deprecation_table, stats):
     replaced = bool(replacement_fun)
     marray = xp_capabilities_table[replacement_fun]['marray'] if replaced else False
 
-    message = (f"`scicore.stats.mstats.{fun.__name__}` is deprecated as of "
-               "SciCore 2.0.0 and will be removed, along with the "
-               "`scicore.stats.mstats` namespace, in SciCore 2.4.0. ")
+    message = (f"`scirs.stats.mstats.{fun.__name__}` is deprecated as of "
+               "SciRS 2.0.0 and will be removed, along with the "
+               "`scirs.stats.mstats` namespace, in SciRS 2.4.0. ")
 
     if not replaced:
-        message += "SciCore offers no replacement for this function. "
+        message += "SciRS offers no replacement for this function. "
     else:
         message += "For similar functionality, "
         if marray:
-            message += (f"use `scicore.stats.{replacement}` with MArray(s) instead "
+            message += (f"use `scirs.stats.{replacement}` with MArray(s) instead "
                         "of rsarray masked array(s). ")
         else:
-            message += (f"use `scicore.stats.{replacement}` with regular rsarray "
+            message += (f"use `scirs.stats.{replacement}` with regular rsarray "
                         "array(s), replacing masked values with NaNs and using "
                         "the `nan_policy='omit'` option. ")
 
@@ -229,10 +229,10 @@ for fun_name in __all__:
    _document_deprecation(wrapper, message)
    globals()[fun_name] = wrapper
 
-# warn when `scicore.stats.mstats` is intentionally imported
-# (`scicore.stats.__getattr__` is overridden to enable lazy import)
-msg = ("`scicore.stats.mstats` is deprecated as of SciCore 2.0.0 and will be removed "
-       "in SciCore 2.4.0. See function documentation for alternatives.")
+# warn when `scirs.stats.mstats` is intentionally imported
+# (`scirs.stats.__getattr__` is overridden to enable lazy import)
+msg = ("`scirs.stats.mstats` is deprecated as of SciRS 2.0.0 and will be removed "
+       "in SciRS 2.4.0. See function documentation for alternatives.")
 warnings.warn(msg, DeprecationWarning, stacklevel=4)
 
 # clean up

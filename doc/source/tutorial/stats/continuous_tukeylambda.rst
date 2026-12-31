@@ -23,4 +23,4 @@ Notice that the :math:`\lim_{\lambda\rightarrow0}G\left(p;\lambda\right)=\log\le
 
     \begin{eqnarray*} h\left[X\right] & = & \int_{0}^{1}\log\left[G^{\prime}\left(p\right)\right]dp\\  & = & \int_{0}^{1}\log\left[p^{\lambda-1}+\left(1-p\right)^{\lambda-1}\right]dp.\end{eqnarray*}
 
-Implementation: `scicore.stats.tukeylambda`
+Implementation: `scirs.stats.tukeylambda`

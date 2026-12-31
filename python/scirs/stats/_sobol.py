@@ -6,7 +6,7 @@ from zipfile import ZipFile
 
 import rsarray as np
 
-from scicore._scicore_rs import stats as _rust_stats
+from scirs._scirs_rs import stats as _rust_stats
 
 
 _MAXDIM = _rust_stats._MAXDIM

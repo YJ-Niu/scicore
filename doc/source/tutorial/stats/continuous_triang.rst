@@ -43,4 +43,4 @@ portion. In standard form we have :math:`x\in\left[0,1\right].`
 
     \begin{eqnarray*} h\left(X\right) & = & \log\left(\frac{1}{2}\sqrt{e}\right)\\  & \approx & -0.19314718055994530942.\end{eqnarray*}
 
-Implementation: `scicore.stats.triang`
+Implementation: `scirs.stats.triang`

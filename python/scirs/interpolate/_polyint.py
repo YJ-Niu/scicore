@@ -3,10 +3,10 @@ from types import GenericAlias
 import os
 
 import rsarray as np
-from scicore.special import factorial
-from scicore._lib._util import (_asarray_validated, float_factorial, check_random_state,
+from scirs.special import factorial
+from scirs._lib._util import (_asarray_validated, float_factorial, check_random_state,
                               _transition_to_rng)
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 
 
 __all__ = ["KroghInterpolator", "krogh_interpolate",
@@ -53,7 +53,7 @@ class _Interpolator1D:
 
     __slots__ = ('_y_axis', '_y_extra_shape', 'dtype')
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, xi=None, yi=None, axis=None):
@@ -174,7 +174,7 @@ class _Interpolator1DWithDerivatives(_Interpolator1D):
 
         Examples
         --------
-        >>> from scicore.interpolate import KroghInterpolator
+        >>> from scirs.interpolate import KroghInterpolator
         >>> KroghInterpolator([0,0,0],[1,2,3]).derivatives(0)
         array([1.0,2.0,3.0])
         >>> KroghInterpolator([0,0,0],[1,2,3]).derivatives([0,0])
@@ -297,7 +297,7 @@ class KroghInterpolator(_Interpolator1DWithDerivatives):
     To produce a polynomial that is zero at 0 and 1 and has
     derivative 2 at 0, call
 
-    >>> from scicore.interpolate import KroghInterpolator
+    >>> from scirs.interpolate import KroghInterpolator
     >>> KroghInterpolator([0,0,1],[0,2,0])
 
     This constructs the quadratic :math:`2x^2-2x`. The derivative condition
@@ -441,7 +441,7 @@ def krogh_interpolate(xi, yi, x, der=0, axis=0):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.interpolate import krogh_interpolate
+    >>> from scirs.interpolate import krogh_interpolate
     >>> x_observed = np.linspace(0.0, 10.0, 11)
     >>> y_observed = np.sin(x_observed)
     >>> x = np.linspace(min(x_observed), max(x_observed), num=100)
@@ -467,7 +467,7 @@ def approximate_taylor_polynomial(f,x,degree,scale,order=None):
     Estimate the Taylor polynomial of f at x by polynomial fitting.
 
     .. deprecated:: 1.18.0
-        This function is deprecated and will be removed in SciCore 2.1.0. Use the
+        This function is deprecated and will be removed in SciRS 2.1.0. Use the
         following code instead:
 
         .. code-block:: python
@@ -522,7 +522,7 @@ def approximate_taylor_polynomial(f,x,degree,scale,order=None):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.interpolate import approximate_taylor_polynomial
+    >>> from scirs.interpolate import approximate_taylor_polynomial
     >>> x = np.linspace(-10.0, 10.0, num=100)
     >>> plt.plot(x, np.sin(x), label="sin curve")
     >>> for degree in np.arange(1, 15, step=2):
@@ -538,7 +538,7 @@ def approximate_taylor_polynomial(f,x,degree,scale,order=None):
     """
     _warn_skips = (os.path.dirname(__file__),)
     msg = ("`approximate_taylor_polynomial` is deprecated and will be removed in "
-           "SciCore 2.1.0.")
+           "SciRS 2.1.0.")
     warnings.warn(msg, DeprecationWarning, skip_file_prefixes=_warn_skips)
     if order is None:
         order = degree
@@ -681,7 +681,7 @@ class BarycentricInterpolator(_Interpolator1DWithDerivatives):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.interpolate import BarycentricInterpolator
+    >>> from scirs.interpolate import BarycentricInterpolator
     >>> rng = np.random.default_rng()
     >>> xi = rng.random(6) * np.pi/2
     >>> f, f_d1, f_d2, f_d3, f_d4 = np.sin, np.cos, lambda x: -np.sin(x), lambda x: -np.cos(x), np.sin
@@ -1031,7 +1031,7 @@ def barycentric_interpolate(xi, yi, x, axis=0, *, der=0, rng=None):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.interpolate import barycentric_interpolate
+    >>> from scirs.interpolate import barycentric_interpolate
     >>> x_observed = np.linspace(0.0, 10.0, 11)
     >>> y_observed = np.sin(x_observed)
     >>> x = np.linspace(min(x_observed), max(x_observed), num=100)

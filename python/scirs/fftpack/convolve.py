@@ -2,8 +2,8 @@
 
 import rsarray as np
 
-from scicore._scicore_rs import fftpack as _rust_fftpack
-from scicore.fft._duccfft.pyduccfft import r2r_fftpack
+from scirs._scirs_rs import fftpack as _rust_fftpack
+from scirs.fft._duccfft.pyduccfft import r2r_fftpack
 
 __all__ = [
     'destroy_convolve_cache',

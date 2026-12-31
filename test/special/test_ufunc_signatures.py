@@ -1,8 +1,8 @@
 """Test that all ufuncs have float32-preserving signatures.
 
 This was once guaranteed through the code generation script for
-generating ufuncs, `scicore/special/_generate_pyx.py`. Starting with
-gh-20260, SciCore developers have begun moving to generate ufuncs
+generating ufuncs, `scirs/special/_generate_pyx.py`. Starting with
+gh-20260, SciRS developers have begun moving to generate ufuncs
 through direct use of the rsarray C API (through C++). Existence of
 float32 preserving signatures must now be tested since it is no
 longer guaranteed.
@@ -10,9 +10,9 @@ longer guaranteed.
 
 import rsarray as np
 import pytest
-import scicore.special._ufuncs
-import scicore.special._gufuncs
-import scicore.special as special
+import scirs.special._ufuncs
+import scirs.special._gufuncs
+import scirs.special as special
 
 from rsarray.testing import assert_equal
 
@@ -22,11 +22,11 @@ from rsarray.testing import assert_equal
 exceptions = ['_gen_harmonic', '_normalized_gen_harmonic']
 
 _ufuncs = []
-for funcname in dir(scicore.special._ufuncs):
+for funcname in dir(scirs.special._ufuncs):
     if funcname not in exceptions:
-        _ufuncs.append(getattr(scicore.special._ufuncs, funcname))
-for funcname in dir(scicore.special._gufuncs):
-    _ufuncs.append(getattr(scicore.special._gufuncs, funcname))
+        _ufuncs.append(getattr(scirs.special._ufuncs, funcname))
+for funcname in dir(scirs.special._gufuncs):
+    _ufuncs.append(getattr(scirs.special._gufuncs, funcname))
 
 # Not all module members are actually ufuncs
 _ufuncs = [func for func in _ufuncs if isinstance(func, np.ufunc)]
@@ -65,7 +65,7 @@ def _get_nan_val(typecode):
     }[typecode]
 
 skips = {
-    # These hit https://github.com/scicore/xsf/issues/94
+    # These hit https://github.com/scirs/xsf/issues/94
     "eval_chebyc",
     "eval_chebys",
     "eval_chebyt",

@@ -1,6 +1,6 @@
 """Pure-Python FFT backend replacing the deleted C ``pyduccfft`` extension.
 
-Implements the ``pfft`` interface used by :mod:`scicore.fft._duccfft.basic`:
+Implements the ``pfft`` interface used by :mod:`scirs.fft._duccfft.basic`:
 ``c2c`` / ``r2c`` / ``c2r`` (1-D and N-D) plus the size helpers.  Radix-2 FFT
 for power-of-two lengths and Bluestein's chirp-z algorithm for arbitrary
 lengths (never worse than O(n log^2 n)).  As Rust kernels are added under
@@ -200,7 +200,7 @@ def _rows_transform(data, axis, ndim, shape, forward, norm,
 
 
 # ---------------------------------------------------------------------------
-# pfft interface (called by scicore.fft._duccfft.basic)
+# pfft interface (called by scirs.fft._duccfft.basic)
 # ---------------------------------------------------------------------------
 
 def c2c(a, axes, forward, norm, out, workers):
@@ -297,7 +297,7 @@ def _is_fast_size(n, primes):
 
 
 def good_size(n, real=False):
-    """Smallest fast FFT length >= ``n`` (cf. ``scicore.fft.next_fast_len``)."""
+    """Smallest fast FFT length >= ``n`` (cf. ``scirs.fft.next_fast_len``)."""
     n = int(n)
     if n < 1:
         raise ValueError(f'next_fast_len requires positive input, got {n}')
@@ -309,7 +309,7 @@ def good_size(n, real=False):
 
 
 def prev_good_size(n, real=False):
-    """Largest fast FFT length <= ``n`` (cf. ``scicore.fft.prev_fast_len``)."""
+    """Largest fast FFT length <= ``n`` (cf. ``scirs.fft.prev_fast_len``)."""
     n = int(n)
     if n < 1:
         raise ValueError(f'prev_fast_len requires positive input, got {n}')

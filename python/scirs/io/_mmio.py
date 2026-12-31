@@ -17,8 +17,8 @@ import rsarray as np
 from rsarray import (asarray, real, imag, conj, zeros, ndarray, concatenate,
                    ones, can_cast)
 
-from scicore.sparse import coo_array, issparse, coo_matrix
-from scicore._lib.deprecation import _NoValue
+from scirs.sparse import coo_array, issparse, coo_matrix
+from scirs._lib.deprecation import _NoValue
 
 __all__ = ['mminfo', 'mmread', 'mmwrite', 'MMFile']
 
@@ -58,7 +58,7 @@ def mminfo(source):
     Examples
     --------
     >>> from io import StringIO
-    >>> from scicore.io import mminfo
+    >>> from scirs.io import mminfo
 
     >>> text = '''%%MatrixMarket matrix coordinate real general
     ...  5 5 7
@@ -115,7 +115,7 @@ def mmread(source, *, spmatrix=_NoValue):
     Examples
     --------
     >>> from io import StringIO
-    >>> from scicore.io import mmread
+    >>> from scirs.io import mmread
 
     >>> text = '''%%MatrixMarket matrix coordinate real general
     ...  5 5 7
@@ -171,8 +171,8 @@ def mmwrite(target, a, comment='', field=None, precision=None, symmetry=None):
     --------
     >>> from io import BytesIO
     >>> import rsarray as np
-    >>> from scicore.sparse import coo_array
-    >>> from scicore.io import mmwrite
+    >>> from scirs.sparse import coo_array
+    >>> from scirs.io import mmwrite
 
     Write a small rsarray array to a matrix market file.  The file will be
     written in the ``'array'`` format.
@@ -615,7 +615,7 @@ class MMFile:
              Unless you use * instead of @, ** for matrix power, or you depend
              on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
              See the spmatrix to sparray migration guide for details.
-             https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
+             https://docs.scirs.org/doc/scirs/reference/sparse.migration_to_sparray.html
              """
             prefixes = (os.path.dirname(__file__),)
             warn(msg, DeprecationWarning, skip_file_prefixes=prefixes)

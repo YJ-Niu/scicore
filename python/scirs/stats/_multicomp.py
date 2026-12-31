@@ -5,13 +5,13 @@ from typing import TYPE_CHECKING, Literal
 
 import rsarray as np
 
-from scicore.stats._multivariate import multivariate_t
-from scicore.optimize import minimize_scalar
-from scicore.stats._common import ConfidenceInterval
-from scicore.stats._qmc import check_random_state
-from scicore.stats._stats_py import _var
-from scicore._lib._array_api import xp_capabilities
-from scicore._lib._util import _transition_to_rng, DecimalNumber, SeedType
+from scirs.stats._multivariate import multivariate_t
+from scirs.optimize import minimize_scalar
+from scirs.stats._common import ConfidenceInterval
+from scirs.stats._qmc import check_random_state
+from scirs.stats._stats_py import _var
+from scirs._lib._array_api import xp_capabilities
+from scirs._lib._util import _transition_to_rng, DecimalNumber, SeedType
 
 
 if TYPE_CHECKING:
@@ -25,7 +25,7 @@ __all__ = [
 
 @dataclass
 class DunnettResult:
-    """Result object returned by `scicore.stats.dunnett`.
+    """Result object returned by `scirs.stats.dunnett`.
 
     Attributes
     ----------
@@ -54,7 +54,7 @@ class DunnettResult:
 
     @classmethod
     def __class_getitem__(cls, arg, /):
-        # generic type compatibility with scicore-stubs
+        # generic type compatibility with scirs-stubs
         from types import GenericAlias
         return GenericAlias(cls, arg)
 
@@ -237,7 +237,7 @@ def dunnett(
 
     Returns
     -------
-    res : `~scicore.stats._result_classes.DunnettResult`
+    res : `~scirs.stats._result_classes.DunnettResult`
         An object containing attributes:
 
         statistic : float ndarray
@@ -304,7 +304,7 @@ def dunnett(
     and control are unequal (``alternative='two-sided'``, the default).
 
     >>> import rsarray as np
-    >>> from scicore.stats import dunnett
+    >>> from scirs.stats import dunnett
     >>> samples = [[3.8, 2.7, 4.0, 2.4], [2.8, 3.4, 3.7, 2.2, 2.0]]
     >>> control = [2.9, 3.0, 2.5, 2.6, 3.2]
     >>> res = dunnett(*samples, control=control)

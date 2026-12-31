@@ -2,7 +2,7 @@
 
 import rsarray as np
 
-from scicore._scicore_rs import signal as _rust_signal
+from scirs._scirs_rs import signal as _rust_signal
 _max_len_seq_inner_rust = _rust_signal._max_len_seq_inner
 
 __all__ = ['_max_len_seq_inner']

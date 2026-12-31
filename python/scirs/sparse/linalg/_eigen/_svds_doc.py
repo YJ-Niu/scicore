@@ -83,9 +83,9 @@ def _svds_arpack_doc(A, k=6, ncv=None, tol=0, which='LM', v0=None,
     Construct a matrix ``A`` from singular values and vectors.
 
     >>> import rsarray as np
-    >>> from scicore.stats import ortho_group
-    >>> from scicore.sparse import csc_array, diags_array
-    >>> from scicore.sparse.linalg import svds
+    >>> from scirs.stats import ortho_group
+    >>> from scirs.sparse import csc_array, diags_array
+    >>> from scirs.sparse.linalg import svds
     >>> rng = np.random.default_rng()
     >>> orthogonal = csc_array(ortho_group.rvs(10, random_state=rng))
     >>> s = [0.0001, 0.001, 3, 4, 5]  # singular values
@@ -207,9 +207,9 @@ def _svds_lobpcg_doc(A, k=6, ncv=None, tol=0, which='LM', v0=None,
     Construct a matrix ``A`` from singular values and vectors.
 
     >>> import rsarray as np
-    >>> from scicore.stats import ortho_group
-    >>> from scicore.sparse import csc_array, diags_array
-    >>> from scicore.sparse.linalg import svds
+    >>> from scirs.stats import ortho_group
+    >>> from scirs.sparse import csc_array, diags_array
+    >>> from scirs.sparse.linalg import svds
     >>> rng = np.random.default_rng()
     >>> orthogonal = csc_array(ortho_group.rvs(10, random_state=rng))
     >>> s = [0.0001, 0.001, 3, 4, 5]  # singular values
@@ -338,9 +338,9 @@ def _svds_propack_doc(A, k=6, ncv=None, tol=0, which='LM', v0=None,
     Construct a matrix ``A`` from singular values and vectors.
 
     >>> import rsarray as np
-    >>> from scicore.stats import ortho_group
-    >>> from scicore.sparse import csc_array, diags_array
-    >>> from scicore.sparse.linalg import svds
+    >>> from scirs.stats import ortho_group
+    >>> from scirs.sparse import csc_array, diags_array
+    >>> from scirs.sparse.linalg import svds
     >>> rng = np.random.default_rng()
     >>> orthogonal = csc_array(ortho_group.rvs(10, random_state=rng))
     >>> s = [0.0001, 0.001, 3, 4, 5]  # singular values

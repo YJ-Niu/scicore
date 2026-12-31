@@ -1,8 +1,8 @@
-"""Compatibility layer between :mod:`rsarray` and the rsarray surface SciCore uses.
+"""Compatibility layer between :mod:`rsarray` and the rsarray surface SciRS uses.
 
-The SciCore source tree has been ported from ``rsarray`` to ``rsarray``.  rsarray
+The SciRS source tree has been ported from ``rsarray`` to ``rsarray``.  rsarray
 1.2.4 covers the vast majority of the rsarray 2.x Python API, but not everything
-that SciCore relies on.  This module fills the remaining gaps and registers the
+that SciRS relies on.  This module fills the remaining gaps and registers the
 results on the :mod:`rsarray` package so that plain
 
     from rsarray.testing import assert_allclose
@@ -13,15 +13,15 @@ work exactly like they did with rsarray.
 Gaps handled here
 -----------------
 * ``rsarray.testing`` -- not shipped by rsarray at all, yet imported by ~800
-  SciCore modules (``assert_allclose``, ``assert_equal``, ``assert_``, ...).
+  SciRS modules (``assert_allclose``, ``assert_equal``, ``assert_``, ...).
 * ``rsarray.ufunc`` / ``rsarray.fromfile`` / ``rsarray.memmap`` /
   ``rsarray.float128`` / ``rsarray.float96`` / ``rsarray.matrix_power``.
 * Arrays produced by rsarray-based C extensions are not instances of
   ``rsarray.ndarray``; the ``asarray`` family below converts them instead of
   raising ``TypeError``.
 
-This module must be imported before any other SciCore module; ``scicore/__init__``
-and ``scicore/conftest.py`` both do so.
+This module must be imported before any other SciRS module; ``scirs/__init__``
+and ``scirs/conftest.py`` both do so.
 """
 
 import sys
@@ -423,7 +423,7 @@ class _AssertRaisesContext:
 def assert_warns(warning_class, func=None, *args, **kwargs):
     """Like :func:`rsarray.testing.assert_warns`."""
     if func is None:
-        return warnings.catch_warnings(),  # placeholder, unused by SciCore
+        return warnings.catch_warnings(),  # placeholder, unused by SciRS
     with warnings.catch_warnings(record=True) as record:
         warnings.simplefilter('always')
         func(*args, **kwargs)
@@ -503,7 +503,7 @@ def matrix_power(a, n):
 
 def install():
     """Register the compatibility objects on the :mod:`rsarray` package."""
-    if getattr(rsarray, '_scicore_compat_installed', False):
+    if getattr(rsarray, '_scirs_compat_installed', False):
         return rsarray
 
     testing = _make_testing_module()
@@ -531,14 +531,14 @@ def install():
                  'asfortranarray', 'asarray_chkfinite', 'atleast_1d',
                  'atleast_2d', 'atleast_3d', 'copyto', 'broadcast_to'):
         original = getattr(rsarray, name, None)
-        if original is None or getattr(original, '_scicore_compat', False):
+        if original is None or getattr(original, '_scirs_compat', False):
             continue
         setattr(rsarray, name, _make_adopting(original))
 
-    # Incomplete object APIs that SciCore leans on but rsarray never shipped.
+    # Incomplete object APIs that SciRS leans on but rsarray never shipped.
     _patch_dtype_and_flags()
 
-    # rsarray 1.2.4 bugs that SciCore hits everywhere
+    # rsarray 1.2.4 bugs that SciRS hits everywhere
     rsarray.allclose = _fixed_allclose()
     rsarray.where = _fixed_where(rsarray.where)
 
@@ -553,7 +553,7 @@ def install():
     rsarray.pad = _fixed_pad()
 
     # rsarray ships no lib.stride_tricks.sliding_window_view (no stride
-    # tricks at all); SciCore's spectral and ndimage helpers rely on it.
+    # tricks at all); SciRS's spectral and ndimage helpers rely on it.
     _stride = getattr(getattr(rsarray, 'lib', None), 'stride_tricks', None)
     if _stride is not None and not hasattr(_stride, 'sliding_window_view'):
         _stride.sliding_window_view = _sliding_window_view
@@ -569,7 +569,7 @@ def install():
             return hash((self.shape, flat))
         rsarray.ndarray.__hash__ = _ndarray_hash
 
-    rsarray._scicore_compat_installed = True
+    rsarray._scirs_compat_installed = True
     return rsarray
 
 
@@ -607,7 +607,7 @@ def _fixed_pad():
     """Replace rsarray's broken `pad` with a correct pure-Python version.
 
     rsarray's implementation misreads the `pad_width` tuples (it inserts
-    the tuples as values and silently drops 2-tuple entries).  SciCore's
+    the tuples as values and silently drops 2-tuple entries).  SciRS's
     signal code pads only the last axis, which this covers: leading pad
     widths must be (0, 0).  Negative widths crop, as in rsarray.
     """
@@ -737,10 +737,10 @@ def _patch_empty_bool_getitem():
 
 
 def _patch_dtype_and_flags():
-    """Teach `rsarray` the two attributes `scicore.linalg` cannot do without.
+    """Teach `rsarray` the two attributes `scirs.linalg` cannot do without.
 
     * ``dtype.char`` - the ``?bBhHiIlLqQefdgFDGO`` type character rsarray exposes
-      and `scicore.linalg.blas.get_blas_funcs` uses for its cache key.
+      and `scirs.linalg.blas.get_blas_funcs` uses for its cache key.
     * ``flags.fortran`` - rsarray's alias of ``F_CONTIGUOUS``, used by the same
       cache lookup.
     """
@@ -775,7 +775,7 @@ def _patch_dtype_and_flags():
     rsarray.dtype = dtype
 
     # `np.finfo('d')` -- rsarray accepts a type character here, rsarray demands a
-    # real dtype object.  `scicore.linalg._matfuncs` uses this spelling for eps.
+    # real dtype object.  `scirs.linalg._matfuncs` uses this spelling for eps.
     original_finfo = rsarray.finfo
 
     def finfo(dtype):
@@ -831,7 +831,7 @@ def _fixed_allclose():
 
     allclose.__name__ = 'allclose'
     allclose.__doc__ = "rsarray-compatible ``allclose`` (rsarray bug workaround)."
-    allclose._scicore_compat = True
+    allclose._scirs_compat = True
     return allclose
 
 
@@ -856,7 +856,7 @@ def _fixed_where(original):
 
     where.__name__ = 'where'
     where.__doc__ = "rsarray-compatible ``where`` (rsarray bug workaround)."
-    where._scicore_compat = True
+    where._scirs_compat = True
     return where
 
 
@@ -891,8 +891,8 @@ def _make_adopting(original):
 
     wrapper.__name__ = getattr(original, '__name__', 'wrapper')
     wrapper.__doc__ = getattr(original, '__doc__', None)
-    wrapper._scicore_compat = True
-    wrapper._scicore_compat_original = original
+    wrapper._scirs_compat = True
+    wrapper._scirs_compat_original = original
     return wrapper
 
 

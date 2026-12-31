@@ -1,9 +1,9 @@
 import math
 import rsarray as np
-from scicore import special
-import scicore._lib._elementwise_iterative_method as eim
-from scicore._lib._util import _RichResult
-from scicore._lib._array_api import (array_namespace, xp_copy, xp_ravel,
+from scirs import special
+import scirs._lib._elementwise_iterative_method as eim
+from scirs._lib._util import _RichResult
+from scirs._lib._array_api import (array_namespace, xp_copy, xp_ravel,
                                    xp_promote, xp_capabilities, xp_device)
 
 
@@ -12,7 +12,7 @@ __all__ = ['nsum']
 
 # todo:
 #  figure out warning situation
-#  address https://github.com/scicore/scicore/pull/18650#discussion_r1233032521
+#  address https://github.com/scirs/scirs/pull/18650#discussion_r1233032521
 #  without `minweight`, we are also suppressing infinities within the interval.
 #    Is that OK? If so, we can probably get rid of `status=3`.
 #  support singularities? interval subdivision? this feature will be added
@@ -132,7 +132,7 @@ def tanhsinh(f, a, b, *, args=(), kwargs=None, log=False, maxlevel=None, minleve
     Returns
     -------
     res : object
-        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
+        An object similar to an instance of `scirs.optimize.OptimizeResult` with the
         following attributes. (The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.)
@@ -200,7 +200,7 @@ def tanhsinh(f, a, b, *, args=(), kwargs=None, log=False, maxlevel=None, minleve
     Evaluate the Gaussian integral:
 
     >>> import rsarray as np
-    >>> from scicore.integrate import tanhsinh
+    >>> from scirs.integrate import tanhsinh
     >>> def f(x):
     ...     return np.exp(-x**2)
     >>> res = tanhsinh(f, -np.inf, np.inf)
@@ -246,7 +246,7 @@ def tanhsinh(f, a, b, *, args=(), kwargs=None, log=False, maxlevel=None, minleve
     The limits of integration and elements of `args` may be broadcastable
     arrays, and integration is performed elementwise.
 
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> dist = stats.gausshyper(13.8, 3.12, 2.51, 5.18)
     >>> a, b = dist.support()
     >>> x = np.linspace(a, b, 100)
@@ -293,7 +293,7 @@ def tanhsinh(f, a, b, *, args=(), kwargs=None, log=False, maxlevel=None, minleve
     it requires the function to accept arguments of any shape.
 
     "Vector-valued" integrands, such as those written for use with
-    `scicore.integrate.quad_vec`, are unlikely to satisfy this requirement.
+    `scirs.integrate.quad_vec`, are unlikely to satisfy this requirement.
     For example, consider
 
     >>> def f(x):
@@ -1033,7 +1033,7 @@ def nsum(f, a, b, *, step=1, args=(), kwargs=None,
     Returns
     -------
     res : object
-        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
+        An object similar to an instance of `scirs.optimize.OptimizeResult` with the
         following attributes. (The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.)
@@ -1127,7 +1127,7 @@ def nsum(f, a, b, *, step=1, args=(), kwargs=None,
     Compute the infinite sum of the reciprocals of squared integers.
 
     >>> import rsarray as np
-    >>> from scicore.integrate import nsum
+    >>> from scirs.integrate import nsum
     >>> res = nsum(lambda k: 1/k**2, 1, np.inf)
     >>> ref = np.pi**2/6  # true value
     >>> res.error  # estimated error
@@ -1140,7 +1140,7 @@ def nsum(f, a, b, *, step=1, args=(), kwargs=None,
     Compute the infinite sums of the reciprocals of integers raised to powers ``p``,
     where ``p`` is an array.
 
-    >>> from scicore import special
+    >>> from scirs import special
     >>> p = np.arange(3, 10)
     >>> res = nsum(lambda k, p: 1/k**p, 1, np.inf, maxterms=1e3, args=(p,))
     >>> ref = special.zeta(p, 1)

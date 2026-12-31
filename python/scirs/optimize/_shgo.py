@@ -7,16 +7,16 @@ import sys
 
 import rsarray as np
 
-from scicore import spatial
-from scicore.optimize._optimize import OptimizeResult
-from scicore.optimize._minimize import minimize
-from scicore.optimize._constraints import Bounds
-from scicore.optimize._optimize import MemoizeJac
-from scicore.optimize._constraints import new_bounds_to_old
-from scicore.optimize._minimize import standardize_constraints
-from scicore._lib._util import _FunctionWrapper
+from scirs import spatial
+from scirs.optimize._optimize import OptimizeResult
+from scirs.optimize._minimize import minimize
+from scirs.optimize._constraints import Bounds
+from scirs.optimize._optimize import MemoizeJac
+from scirs.optimize._constraints import new_bounds_to_old
+from scirs.optimize._minimize import standardize_constraints
+from scirs._lib._util import _FunctionWrapper
 
-from scicore.optimize._shgo_lib._complex import Complex
+from scirs.optimize._shgo_lib._complex import Complex
 
 __all__ = ['shgo']
 
@@ -84,7 +84,7 @@ def shgo(
         current parameter vector.
     minimizer_kwargs : dict, optional
         Extra keyword arguments to be passed to the minimizer
-        ``scicore.optimize.minimize``. Some important options could be:
+        ``scirs.optimize.minimize``. Some important options could be:
 
         method : str
             The minimization method. If not given, chosen to be one of
@@ -99,7 +99,7 @@ def shgo(
 
     options : dict, optional
         A dictionary of solver options. Many of the options specified for the
-        global routine are also passed to the ``scicore.optimize.minimize``
+        global routine are also passed to the ``scirs.optimize.minimize``
         routine. The options that are also passed to the local routine are
         marked with "(L)".
 
@@ -166,7 +166,7 @@ def shgo(
             along with the objective function. If False, the gradient will be
             estimated numerically. ``jac`` can also be a callable returning the
             gradient of the objective. In this case, it must accept the same
-            arguments as ``fun``. (Passed to `scicore.optimize.minimize`
+            arguments as ``fun``. (Passed to `scirs.optimize.minimize`
             automatically)
 
         hess, hessp : callable, optional
@@ -177,7 +177,7 @@ def shgo(
             ``hessp`` will be ignored. If neither ``hess`` nor ``hessp`` is
             provided, then the Hessian product will be approximated using
             finite differences on ``jac``. ``hessp`` must compute the Hessian
-            times an arbitrary vector. (Passed to `scicore.optimize.minimize`
+            times an arbitrary vector. (Passed to `scirs.optimize.minimize`
             automatically)
 
         Algorithm settings:
@@ -275,14 +275,14 @@ def shgo(
     is used [1]_.
 
     The local search method may be specified using the ``minimizer_kwargs``
-    parameter which is passed on to ``scicore.optimize.minimize``. By default,
+    parameter which is passed on to ``scirs.optimize.minimize``. By default,
     the ``SLSQP`` method is used. In general, it is recommended to use the
     ``SLSQP``, ``COBYLA``, or ``COBYQA`` local minimization if inequality
     constraints are defined for the problem since the other methods do not use
     constraints.
 
     The ``halton`` and ``sobol`` method points are generated using
-    `scicore.stats.qmc`. Any other QMC method could be used.
+    `scirs.stats.qmc`. Any other QMC method could be used.
 
     References
     ----------
@@ -299,13 +299,13 @@ def shgo(
     .. [4] Wales, DJ (2015) "Perspective: Insight into reaction coordinates and
            dynamics from the potential energy landscape",
            Journal of Chemical Physics, 142(13), 2015.
-    .. [5] https://docs.scicore.org/doc/scicore/tutorial/optimize.html#constrained-minimization-of-multivariate-scalar-functions-minimize
+    .. [5] https://docs.scirs.org/doc/scirs/tutorial/optimize.html#constrained-minimization-of-multivariate-scalar-functions-minimize
 
     Examples
     --------
     First consider the problem of minimizing the Rosenbrock function, `rosen`:
 
-    >>> from scicore.optimize import rosen, shgo
+    >>> from scirs.optimize import rosen, shgo
     >>> bounds = [(0,2), (0, 2), (0, 2), (0, 2), (0, 2)]
     >>> result = shgo(rosen, bounds)
     >>> result.x, result.fun
@@ -491,7 +491,7 @@ class SHGO:
     def __init__(self, func, bounds, args=(), constraints=None, n=None,
                  iters=None, callback=None, minimizer_kwargs=None,
                  options=None, sampling_method='simplicial', workers=1):
-        from scicore.stats import qmc
+        from scirs.stats import qmc
         # Input checks
         methods = ['halton', 'sobol', 'simplicial']
         if isinstance(sampling_method, str) and sampling_method not in methods:
@@ -768,7 +768,7 @@ class SHGO:
         self.LMC = LMapCache()
 
         # Initialize return object
-        self.res = OptimizeResult()  # scicore.optimize.OptimizeResult object
+        self.res = OptimizeResult()  # scirs.optimize.OptimizeResult object
         self.res.nfev = 0  # Includes each sampling point as func evaluation
         self.res.nlfev = 0  # Local function evals for all minimisers
         self.res.nljev = 0  # Local Jacobian evals for all minimisers
@@ -1392,7 +1392,7 @@ class SHGO:
             logging.info('bounds in kwarg:')
             logging.info(self.minimizer_kwargs['bounds'])
 
-        # Local minimization using scicore.optimize.minimize:
+        # Local minimization using scirs.optimize.minimize:
         lres = minimize(self.func, x_min, **self.minimizer_kwargs)
 
         if self.disp:

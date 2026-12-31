@@ -4,9 +4,9 @@ basinhopping: The basinhopping global optimization algorithm
 import rsarray as np
 import math
 import inspect
-from scicore.optimize._optimize import OptimizeResult
-from scicore.optimize._minimize import minimize
-from scicore._lib._util import (check_random_state, _transition_to_rng,
+from scirs.optimize._optimize import OptimizeResult
+from scirs.optimize._minimize import minimize
+from scirs._lib._util import (check_random_state, _transition_to_rng,
                               wrapped_inspect_signature)
 
 __all__ = ['basinhopping']
@@ -384,7 +384,7 @@ def basinhopping(func, x0, niter=100, T=1.0, stepsize=0.5,
         Maximum step size for use in the random displacement.
     minimizer_kwargs : dict, optional
         Extra keyword arguments to be passed to the local minimizer
-        `scicore.optimize.minimize` Some important options could be:
+        `scirs.optimize.minimize` Some important options could be:
 
         method : str
             The minimization method (e.g. ``"L-BFGS-B"``)
@@ -557,14 +557,14 @@ def basinhopping(func, x0, niter=100, T=1.0, stepsize=0.5,
     local minima superimposed on a parabola.
 
     >>> import rsarray as np
-    >>> from scicore.optimize import basinhopping
+    >>> from scirs.optimize import basinhopping
     >>> func = lambda x: np.cos(14.5 * x - 0.3) + (x + 0.2) * x
     >>> x0 = [1.]
 
     Basinhopping, internally, uses a local minimization algorithm. We will use
     the parameter `minimizer_kwargs` to tell basinhopping which algorithm to
     use and how to set up that minimizer. This parameter will be passed to
-    `scicore.optimize.minimize`.
+    `scirs.optimize.minimize`.
 
     >>> minimizer_kwargs = {"method": "BFGS"}
     >>> ret = basinhopping(func, x0, minimizer_kwargs=minimizer_kwargs,

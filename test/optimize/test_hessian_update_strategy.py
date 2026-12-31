@@ -6,7 +6,7 @@ import pytest
 from rsarray.linalg import norm
 from rsarray.testing import (TestCase, assert_array_almost_equal,
                            assert_array_equal, assert_array_less)
-from scicore.optimize import (BFGS, SR1)
+from scirs.optimize import (BFGS, SR1)
 
 
 class Rosenbrock:
@@ -129,7 +129,7 @@ class TestHessianUpdateStrategy(TestCase):
                                         [24.1, 36, 44, ],
                                         [33, 44, 37, ]]),
                               re.escape("If init_scale is an array, it must be"
-                                        " symmetric (passing scicore.linalg.issymmetric)"
+                                        " symmetric (passing scirs.linalg.issymmetric)"
                                         " to be an approximation of a hess/inv_hess."),
                               ValueError),
                              )

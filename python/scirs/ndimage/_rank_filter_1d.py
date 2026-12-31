@@ -2,7 +2,7 @@
 
 import rsarray as np
 
-from scicore._scicore_rs import ndimage as _rust_ndimage
+from scirs._scirs_rs import ndimage as _rust_ndimage
 
 
 def rank_filter(input, rank, window, output, mode, cval, origin):

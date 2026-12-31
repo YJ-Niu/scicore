@@ -1,4 +1,4 @@
-//! Rust port of `scicore/signal/_max_len_seq_inner.pyx`.
+//! Rust port of `scirs/signal/_max_len_seq_inner.pyx`.
 //!
 //! Maximum Length Sequence (MLS) generator using a linear feedback shift
 //! register.

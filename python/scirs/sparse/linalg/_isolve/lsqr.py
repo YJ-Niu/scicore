@@ -45,7 +45,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 The Fortran code was translated to Python for use in CVXOPT by Jeffery
 Kline with contributions by Mridul Aanjaneya and Bob Myhill.
 
-Adapted for SciCore by Stefan van der Walt.
+Adapted for SciRS by Stefan van der Walt.
 
 """
 
@@ -53,8 +53,8 @@ __all__ = ['lsqr']
 
 import rsarray as np
 from math import sqrt
-from scicore.sparse.linalg._interface import aslinearoperator
-from scicore.sparse._sputils import convert_pydata_sparse_to_scicore
+from scirs.sparse.linalg._interface import aslinearoperator
+from scirs.sparse._sputils import convert_pydata_sparse_to_scirs
 
 eps = np.finfo(np.float64).eps
 
@@ -122,7 +122,7 @@ def lsqr(A, b, damp=0.0, atol=1e-6, btol=1e-6, conlim=1e8,
         Representation of an m-by-n matrix.
         Alternatively, ``A`` can be a linear operator which can
         produce ``Ax`` and ``A^T x`` using, e.g.,
-        ``scicore.sparse.linalg.LinearOperator``.
+        ``scirs.sparse.linalg.LinearOperator``.
     b : array_like, shape (m,)
         Right-hand side vector ``b``.
     damp : float
@@ -269,8 +269,8 @@ def lsqr(A, b, damp=0.0, atol=1e-6, btol=1e-6, conlim=1e8,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import lsqr
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import lsqr
     >>> A = csc_array([[1., 0.], [1., 1.], [0., 1.]], dtype=float)
 
     The first example has the trivial solution ``[0, 0]``
@@ -320,7 +320,7 @@ def lsqr(A, b, damp=0.0, atol=1e-6, btol=1e-6, conlim=1e8,
     approximate solution to the corresponding least-squares problem. `r1norm`
     contains the norm of the minimal residual that was found.
     """
-    A = convert_pydata_sparse_to_scicore(A)
+    A = convert_pydata_sparse_to_scirs(A)
     A = aslinearoperator(A)
     if A.ndim > 2:
         raise ValueError(f"{A.ndim}-dimensional `A` is unsupported, expected 2-D.")

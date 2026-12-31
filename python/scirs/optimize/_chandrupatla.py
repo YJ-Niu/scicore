@@ -1,8 +1,8 @@
 import math
 import rsarray as np
-import scicore._lib._elementwise_iterative_method as eim
-from scicore._lib._util import _RichResult
-from scicore._lib._array_api import xp_copy, xp_device
+import scirs._lib._elementwise_iterative_method as eim
+from scirs._lib._util import _RichResult
+from scirs._lib._array_api import xp_copy, xp_device
 
 
 def _chandrupatla(func, a, b, *, args=(), kwargs=None, xatol=None, xrtol=None,
@@ -55,7 +55,7 @@ def _chandrupatla(func, a, b, *, args=(), kwargs=None, xatol=None, xrtol=None,
     Returns
     -------
     res : _RichResult
-        An instance of `scicore._lib._util._RichResult` with the following
+        An instance of `scirs._lib._util._RichResult` with the following
         attributes. The descriptions are written as though the values will be
         scalars; however, if `func` returns an array, the outputs will be
         arrays of the same shape.
@@ -113,7 +113,7 @@ def _chandrupatla(func, a, b, *, args=(), kwargs=None, xatol=None, xrtol=None,
 
     Examples
     --------
-    >>> from scicore import optimize
+    >>> from scirs import optimize
     >>> def f(x, c):
     ...     return x**3 - 2*x - c
     >>> c = 5
@@ -339,7 +339,7 @@ def _chandrupatla_minimize(func, x1, x2, x3, *, args=(), kwargs=None, xatol=None
     Returns
     -------
     res : _RichResult
-        An instance of `scicore._lib._util._RichResult` with the following
+        An instance of `scirs._lib._util._RichResult` with the following
         attributes. (The descriptions are written as though the values will be
         scalars; however, if `func` returns an array, the outputs will be
         arrays of the same shape.)
@@ -395,7 +395,7 @@ def _chandrupatla_minimize(func, x1, x2, x3, *, args=(), kwargs=None, xatol=None
 
     Examples
     --------
-    >>> from scicore.optimize._chandrupatla import _chandrupatla_minimize
+    >>> from scirs.optimize._chandrupatla import _chandrupatla_minimize
     >>> def f(x, args=1):
     ...     return (x - args)**2
     >>> res = _chandrupatla_minimize(f, -5, 0, 5)

@@ -1,6 +1,6 @@
 from rsarray.testing import assert_allclose
-from scicore.linalg import cython_lapack as cython_lapack
-from scicore.linalg import lapack
+from scirs.linalg import cython_lapack as cython_lapack
+from scirs.linalg import lapack
 
 
 class TestLamch:
@@ -39,7 +39,7 @@ class TestBlasInt:
 
     def test_blas_int_size(self):
         """Verify blas_int and blas_bint sizes matches the build configuration."""
-        from scicore.__config__ import CONFIG
+        from scirs.__config__ import CONFIG
         size = cython_lapack._blas_int_size()
         cython_blas_ilp64 = CONFIG['Build Dependencies']['blas']['cython blas ilp64']
         if cython_blas_ilp64:

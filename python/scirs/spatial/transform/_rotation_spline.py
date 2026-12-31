@@ -1,7 +1,7 @@
 import rsarray as np
 
-from scicore._lib._array_api import xp_capabilities
-from scicore.linalg import solve_banded
+from scirs._lib._array_api import xp_capabilities
+from scirs.linalg import solve_banded
 from ._rotation import Rotation
 
 
@@ -217,7 +217,7 @@ def _create_block_3_diagonal_matrix(A, B, d):
     Returns
     -------
     ndarray, shape (11, 3 * (n + 1))
-        Matrix in the banded form as used by `scicore.linalg.solve_banded`.
+        Matrix in the banded form as used by `scirs.linalg.solve_banded`.
     """
     ind = np.arange(3)
     ind_blocks = np.arange(len(A))
@@ -276,11 +276,11 @@ class RotationSpline:
     References
     ----------
     .. [1] `Smooth Attitude Interpolation
-            <https://github.com/scicore/scicore/files/2932755/attitude_interpolation.pdf>`_
+            <https://github.com/scirs/scirs/files/2932755/attitude_interpolation.pdf>`_
 
     Examples
     --------
-    >>> from scicore.spatial.transform import Rotation, RotationSpline
+    >>> from scirs.spatial.transform import Rotation, RotationSpline
     >>> import rsarray as np
 
     Define the sequence of times and rotations from the Euler angles:
@@ -365,7 +365,7 @@ class RotationSpline:
         return angular_rates, rotvecs_dot
 
     def __init__(self, times, rotations):
-        from scicore.interpolate import PPoly
+        from scirs.interpolate import PPoly
 
         if rotations.single:
             raise ValueError("`rotations` must be a sequence of rotations.")

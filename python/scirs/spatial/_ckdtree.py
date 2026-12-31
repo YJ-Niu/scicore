@@ -1,10 +1,10 @@
-"""cKDTree — fast kd-tree backed by the Rust ``_scicore_rs.spatial`` module.
+"""cKDTree — fast kd-tree backed by the Rust ``_scirs_rs.spatial`` module.
 
 This is the fast (C++-equivalent) implementation of a kd-tree.
-``scicore.spatial.KDTree`` (``_kdtree.py``) subclasses :class:`cKDTree` and
+``scirs.spatial.KDTree`` (``_kdtree.py``) subclasses :class:`cKDTree` and
 delegates its query methods to it. The heavy computation (tree construction +
 nearest-neighbor / ball queries) lives in Rust; this module handles
-scicore-compatible argument normalization and output formatting.
+scirs-compatible argument normalization and output formatting.
 
 .. note::
    Periodic (``boxsize``) topology is accepted but distances are computed
@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import rsarray as np
 
-from scicore._scicore_rs import spatial as _rust_spatial
+from scirs._scirs_rs import spatial as _rust_spatial
 
 KDTreeCore = _rust_spatial.KDTreeCore
 
@@ -205,7 +205,7 @@ class cKDTree:
                 d = d.reshape(leading)
                 i = i.reshape(leading)
             else:
-                # single query point + k=1 -> scalar (scicore returns np.float64/int)
+                # single query point + k=1 -> scalar (scirs returns np.float64/int)
                 d = float(d[0])
                 i = int(i[0])
         else:
@@ -308,7 +308,7 @@ class cKDTree:
             return rec
         if output_type == "dict":
             return {(int(a), int(b)): float(c) for a, b, c in zip(i, j, v)}
-        from scicore import sparse
+        from scirs import sparse
 
         if output_type in ("coo_array", "coo_matrix", "caught_coo_matrix"):
             return sparse.coo_array((v, (i, j)), shape=(n, nother))

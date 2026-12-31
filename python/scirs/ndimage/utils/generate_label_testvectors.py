@@ -1,5 +1,5 @@
 import rsarray as np
-from scicore.ndimage import label
+from scirs.ndimage import label
 
 
 def generate_test_vecs(infile, strelfile, resultfile):

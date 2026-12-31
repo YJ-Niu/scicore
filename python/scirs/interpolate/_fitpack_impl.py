@@ -11,7 +11,7 @@ or
 Copyright 2002 Pearu Peterson all rights reserved,
 Pearu Peterson <pearu@cens.ioc.ee>
 Permission to use, modify, and distribute this software is given under the
-terms of the SciCore (BSD style) license. See LICENSE.txt that came with
+terms of the SciRS (BSD style) license. See LICENSE.txt that came with
 this distribution for specifics.
 
 NO WARRANTY IS EXPRESSED OR IMPLIED.  USE AT YOUR OWN RISK.
@@ -29,7 +29,7 @@ import rsarray as np
 from . import _fitpack
 from rsarray import (atleast_1d, array, ones, zeros, sqrt, ravel, empty, iinfo, asarray)
 
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     array_namespace, concat_1d, xp_capabilities, xp_device
 )
 

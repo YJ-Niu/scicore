@@ -1,7 +1,7 @@
 import warnings
 
 import rsarray as np
-from scicore.optimize import (
+from scirs.optimize import (
     Bounds,
     LinearConstraint,
     NonlinearConstraint,
@@ -64,10 +64,10 @@ def minimize(
         Initial guess.
     args : tuple, optional
         Extra arguments passed to the objective function.
-    bounds : {`scicore.optimize.Bounds`, array_like, shape (n, 2)}, optional
+    bounds : {`scirs.optimize.Bounds`, array_like, shape (n, 2)}, optional
         Bound constraints of the problem. It can be one of the cases below.
 
-        #. An instance of `scicore.optimize.Bounds`. For the time being, the
+        #. An instance of `scirs.optimize.Bounds`. For the time being, the
            argument ``keep_feasible`` is disregarded, and all the constraints
            are considered unrelaxable and will be enforced.
         #. An array with shape (n, 2). The bound constraints for ``x[i]`` are
@@ -79,9 +79,9 @@ def minimize(
     constraints : {Constraint, list}, optional
         General constraints of the problem. It can be one of the cases below.
 
-        #. An instance of `scicore.optimize.LinearConstraint`. The argument
+        #. An instance of `scirs.optimize.LinearConstraint`. The argument
            ``keep_feasible`` is disregarded.
-        #. An instance of `scicore.optimize.NonlinearConstraint`. The arguments
+        #. An instance of `scirs.optimize.NonlinearConstraint`. The arguments
            ``jac``, ``hess``, ``keep_feasible``, ``finite_diff_rel_step``, and
            ``finite_diff_jac_sparsity`` are disregarded.
 
@@ -95,11 +95,11 @@ def minimize(
             ``callback(intermediate_result)``
 
         where ``intermediate_result`` is a keyword parameter that contains an
-        instance of `scicore.optimize.OptimizeResult`, with attributes ``x``
+        instance of `scirs.optimize.OptimizeResult`, with attributes ``x``
         and ``fun``, being the point at which the objective function is
         evaluated and the value of the objective function, respectively. The
         name of the parameter must be ``intermediate_result`` for the callback
-        to be passed an instance of `scicore.optimize.OptimizeResult`.
+        to be passed an instance of `scirs.optimize.OptimizeResult`.
 
         Alternatively, the callback function can have the signature:
 
@@ -165,7 +165,7 @@ def minimize(
 
     Returns
     -------
-    `scicore.optimize.OptimizeResult`
+    `scirs.optimize.OptimizeResult`
         Result of the optimization procedure, with the following fields:
 
             message : str
@@ -303,7 +303,7 @@ def minimize(
     Examples
     --------
     To demonstrate how to use `minimize`, we first minimize the Rosenbrock
-    function implemented in `scicore.optimize` in an unconstrained setting.
+    function implemented in `scirs.optimize` in an unconstrained setting.
 
     .. testsetup::
 
@@ -311,7 +311,7 @@ def minimize(
         np.set_printoptions(precision=3, suppress=True)
 
     >>> from cobyqa import minimize
-    >>> from scicore.optimize import rosen
+    >>> from scirs.optimize import rosen
 
     To solve the problem using COBYQA, run:
 
@@ -335,7 +335,7 @@ def minimize(
         \end{aligned}
 
     >>> import rsarray as np
-    >>> from scicore.optimize import Bounds, LinearConstraint
+    >>> from scirs.optimize import Bounds, LinearConstraint
 
     Its objective function can be implemented as:
 
@@ -366,7 +366,7 @@ def minimize(
                                         & \quad x_1^2 + x_2^2 \le 1.
         \end{aligned}
 
-    >>> from scicore.optimize import NonlinearConstraint
+    >>> from scirs.optimize import NonlinearConstraint
 
     Its objective and constraint functions can be implemented as:
 
@@ -896,7 +896,7 @@ def _get_bounds(bounds, n):
     else:
         raise TypeError(
             "The bounds must be an instance of "
-            "scicore.optimize.Bounds or an array-like object."
+            "scirs.optimize.Bounds or an array-like object."
         )
 
 
@@ -963,8 +963,8 @@ def _get_constraints(constraints):
         else:
             raise TypeError(
                 "The constraints must be instances of "
-                "scicore.optimize.LinearConstraint, "
-                "scicore.optimize.NonlinearConstraint, or dict."
+                "scirs.optimize.LinearConstraint, "
+                "scirs.optimize.NonlinearConstraint, or dict."
             )
     return linear_constraints, nonlinear_constraints
 

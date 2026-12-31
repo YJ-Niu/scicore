@@ -1,6 +1,6 @@
 """Symmetry / Hermitian tests for square 2-D arrays.
 
-Replaces the Cython module ``scicore/linalg/_cythonized_array_utils.pyx``; the
+Replaces the Cython module ``scirs/linalg/_cythonized_array_utils.pyx``; the
 element walks now run in the unified Rust extension.
 
 Three data paths are used, because rsarray only exposes a zero-copy buffer for
@@ -14,9 +14,9 @@ float64 arrays:
 
 import rsarray as np
 
-from scicore._lib._util import _apply_over_batch
+from scirs._lib._util import _apply_over_batch
 
-from scicore._scicore_rs import linalg as _rust_linalg
+from scirs._scirs_rs import linalg as _rust_linalg
 is_complex_f64 = _rust_linalg.is_complex_f64
 is_sym_f64 = _rust_linalg.is_sym_f64
 is_sym_her_bytes = _rust_linalg.is_sym_her_bytes
@@ -96,7 +96,7 @@ def issymmetric(a, atol=None, rtol=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import issymmetric
+    >>> from scirs.linalg import issymmetric
     >>> A = np.arange(9).reshape(3, 3)
     >>> A = A + A.T
     >>> issymmetric(A)
@@ -166,7 +166,7 @@ def ishermitian(a, atol=None, rtol=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import ishermitian
+    >>> from scirs.linalg import ishermitian
     >>> A = np.arange(9).reshape(3, 3)
     >>> A = A + A.T
     >>> ishermitian(A)

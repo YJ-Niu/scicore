@@ -1,11 +1,11 @@
 import rsarray as np
 from functools import partial
 
-from scicore.stats._resampling import PermutationMethod, permutation_test
-from scicore.stats._stats_py import rankdata
-from scicore.stats._axis_nan_policy import _broadcast_arrays
-from scicore._external import array_api_extra as xpx
-from scicore._lib._array_api import (xp_capabilities, array_namespace, xp_ravel,
+from scirs.stats._resampling import PermutationMethod, permutation_test
+from scirs.stats._stats_py import rankdata
+from scirs.stats._axis_nan_policy import _broadcast_arrays
+from scirs._external import array_api_extra as xpx
+from scirs._lib._array_api import (xp_capabilities, array_namespace, xp_ravel,
                                    xp_result_type, xp_device)
 
 
@@ -48,7 +48,7 @@ def _bws_input_validation(x, y, alternative, axis, method):
     method = PermutationMethod() if method is None else method
     if not isinstance(method, PermutationMethod):
         raise ValueError('`method` must be an instance of '
-                         '`scicore.stats.PermutationMethod`')
+                         '`scirs.stats.PermutationMethod`')
 
     return x, y, alternative, axis, method, xp
 
@@ -138,7 +138,7 @@ def bws_test(x, y, *, alternative="two-sided", axis=0, method=None):
 
     See Also
     --------
-    scicore.stats.wilcoxon, scicore.stats.mannwhitneyu, scicore.stats.ttest_ind
+    scirs.stats.wilcoxon, scirs.stats.mannwhitneyu, scirs.stats.ttest_ind
 
     Notes
     -----
@@ -178,7 +178,7 @@ def bws_test(x, y, *, alternative="two-sided", axis=0, method=None):
     statistic against the *exact* distribution of the test statistic under the
     null hypothesis.
 
-    >>> from scicore.stats import bws_test
+    >>> from scirs.stats import bws_test
     >>> res = bws_test(x, y)
     >>> print(res.statistic)
     5.132167152575315

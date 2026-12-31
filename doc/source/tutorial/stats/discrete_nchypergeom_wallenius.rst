@@ -39,4 +39,4 @@ References
 -  Agner Fog, "Biased Urn Theory", https://cran.r-project.org/web/packages/BiasedUrn/vignettes/UrnTheory.pdf
 -  "Wallenius' noncentral hypergeometric distribution", Wikipedia, https://en.wikipedia.org/wiki/Wallenius'_noncentral_hypergeometric_distribution
 
-Implementation: `scicore.stats.nchypergeom_wallenius`
+Implementation: `scirs.stats.nchypergeom_wallenius`

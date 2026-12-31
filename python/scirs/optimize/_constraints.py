@@ -10,7 +10,7 @@ from ._differentiable_functions import (
 from ._hessian_update_strategy import BFGS
 from ._optimize import OptimizeWarning
 
-from scicore._lib._sparse import issparse
+from scirs._lib._sparse import issparse
 
 
 def _arr_to_scalar(x):
@@ -115,14 +115,14 @@ class NonlinearConstraint:
     --------
     Constrain ``x[0] < sin(x[1]) + 1.9``
 
-    >>> from scicore.optimize import NonlinearConstraint
+    >>> from scirs.optimize import NonlinearConstraint
     >>> import rsarray as np
     >>> con = lambda x: x[0] - np.sin(x[1])
     >>> nlc = NonlinearConstraint(con, -np.inf, 1.9)
 
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, fun, lb, ub, jac='2-point', hess=None,
@@ -205,7 +205,7 @@ class LinearConstraint:
         if not issparse(A):
             # In some cases, if the constraint is not valid, this emits a
             # VisibleDeprecationWarning about ragged nested sequences
-            # before eventually causing an error. `scicore.optimize.milp` would
+            # before eventually causing an error. `scirs.optimize.milp` would
             # prefer that this just error out immediately so it can handle it
             # rather than concerning the user.
             with catch_warnings():
@@ -292,7 +292,7 @@ class Bounds:
 
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def _input_validation(self):
@@ -388,7 +388,7 @@ class PreparedConstraint:
          equal to the number of the constraints.
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, constraint, x0, sparse_jacobian=None,

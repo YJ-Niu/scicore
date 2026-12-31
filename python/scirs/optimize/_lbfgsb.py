@@ -2,7 +2,7 @@
 
 Implements the L-BFGS-B ``setulb`` kernel (limited-memory BFGS with box
 constraints and a Wolfe line search) in pure Python, speaking the task
-protocol used by ``scicore.optimize._lbfgsb_py.boundmin``:
+protocol used by ``scirs.optimize._lbfgsb_py.boundmin``:
 
 - ``task[0] == 3`` (NEW_X): ``x`` holds a point at which the driver must
   compute ``f`` and ``g`` before the next call;

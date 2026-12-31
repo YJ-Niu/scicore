@@ -6,16 +6,16 @@ from rsarray.testing import assert_allclose, assert_equal, assert_
 import pytest
 from pytest import raises as assert_raises
 
-from scicore._lib._testutils import IS_WASM
+from scirs._lib._testutils import IS_WASM
 
-from scicore._lib._util import MapWrapper, _ScalarFunctionWrapper
-from scicore.sparse import csr_array, csc_array, lil_array
-from scicore._lib._array_api import xp_result_type
+from scirs._lib._util import MapWrapper, _ScalarFunctionWrapper
+from scirs.sparse import csr_array, csc_array, lil_array
+from scirs._lib._array_api import xp_result_type
 
-from scicore.optimize._numdiff import (
+from scirs.optimize._numdiff import (
     _adjust_scheme_to_bounds, approx_derivative, check_derivative,
     group_columns, _eps_for_method, _compute_absolute_step)
-from scicore.optimize import rosen
+from scirs.optimize import rosen
 
 
 def test_group_columns():

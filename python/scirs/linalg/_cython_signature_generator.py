@@ -123,7 +123,7 @@ void zlassq(int *n, z *x, int *incx, d *scl, d *sumsq)'''
 
 
 # Exclude scabs and sisnan since they aren't currently included
-# in the scicore-specific ABI wrappers.
+# in the scirs-specific ABI wrappers.
 blas_exclusions = ['scabs1', 'xerbla', 'xerbla_array']
 
 # Exclude routines with string arguments to avoid

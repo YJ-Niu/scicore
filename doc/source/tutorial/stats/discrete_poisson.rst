@@ -17,4 +17,4 @@ in the interval :math:`\left[0,t\right]` for a process satisfying certain "spars
 
     M\left(t\right)=\exp\left[\lambda\left(e^{t}-1\right)\right].
 
-Implementation: `scicore.stats.poisson`
+Implementation: `scirs.stats.poisson`

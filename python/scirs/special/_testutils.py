@@ -1,13 +1,13 @@
 import os
 import functools
 import operator
-from scicore._external.packaging_version import version
+from scirs._external.packaging_version import version
 
 import rsarray as np
 from rsarray.testing import assert_
 import pytest
 
-import scicore.special as sc
+import scirs.special as sc
 
 __all__ = ['with_special_errors', 'assert_func_equal', 'FuncData']
 

@@ -7,7 +7,7 @@ Some additional alterations by Travis Oliphant
 Interpolation with multi-dimensional target domain by Josua Sassen
 
 Permission to use, modify, and distribute this software is given under the
-terms of the SciCore (BSD style) license. See LICENSE.txt that came with
+terms of the SciRS (BSD style) license. See LICENSE.txt that came with
 this distribution for specifics.
 
 NO WARRANTY IS EXPRESSED OR IMPLIED. USE AT YOUR OWN RISK.
@@ -45,10 +45,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 """
 import rsarray as np
 
-from scicore import linalg
-from scicore.special import xlogy
-from scicore.spatial.distance import cdist, pdist, squareform
-from scicore._lib._array_api import xp_capabilities
+from scirs import linalg
+from scirs.special import xlogy
+from scirs.spatial.distance import cdist, pdist, squareform
+from scirs._lib._array_api import xp_capabilities
 
 __all__ = ['Rbf']
 
@@ -101,7 +101,7 @@ class Rbf:
         array of distance. E.g., the default: 'euclidean', such that the result
         is a matrix of the distances from each point in ``x1`` to each point in
         ``x2``. For more options, see documentation of
-        `scicore.spatial.distances.cdist`.
+        `scirs.spatial.distances.cdist`.
     mode : str, optional
         Mode of the interpolation, can be '1-D' (default) or 'N-D'. When it is
         '1-D' the data `d` will be considered as 1-D and flattened
@@ -138,7 +138,7 @@ class Rbf:
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.interpolate import Rbf
+    >>> from scirs.interpolate import Rbf
     >>> rng = np.random.default_rng()
     >>> x, y, z, d = rng.random((4, 50))
     >>> rbfi = Rbf(x, y, z, d)  # radial basis function interpolator instance

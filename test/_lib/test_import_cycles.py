@@ -4,7 +4,7 @@ import sys
 
 import pytest
 
-from scicore._lib._testutils import IS_WASM
+from scirs._lib._testutils import IS_WASM
 from .test_public_api import PUBLIC_MODULES
 
 # Regression tests for gh-6793.

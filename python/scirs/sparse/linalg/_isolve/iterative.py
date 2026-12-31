@@ -1,9 +1,9 @@
 import warnings
 import rsarray as np
-from scicore.sparse.linalg._interface import LinearOperator
+from scirs.sparse.linalg._interface import LinearOperator
 from .utils import make_system
-from scicore.linalg import get_lapack_funcs
-from scicore._lib._array_api import xp_capabilities
+from scirs.linalg import get_lapack_funcs
+from scirs._lib._array_api import xp_capabilities
 
 __all__ = ['bicg', 'bicgstab', 'cg', 'cgs', 'gmres', 'qmr']
 
@@ -13,7 +13,7 @@ def _get_atol_rtol(name, b_norm, atol=0., rtol=1e-5):
     A helper function to handle tolerance normalization
     """
     if atol == 'legacy' or atol is None or atol < 0:
-        msg = (f"'scicore.sparse.linalg.{name}' called with invalid `atol`={atol}; "
+        msg = (f"'scirs.sparse.linalg.{name}' called with invalid `atol`={atol}; "
                "if set, `atol` must be a real, non-negative number.")
         raise ValueError(msg)
 
@@ -33,7 +33,7 @@ def bicg(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None, callback=No
         The real or complex N-by-N matrix of the linear system.
         Alternatively, `A` can be a linear operator which can
         produce ``Ax`` and ``A^T x`` using, e.g.,
-        ``scicore.sparse.linalg.LinearOperator``.
+        ``scirs.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
     x0 : ndarray
@@ -79,8 +79,8 @@ def bicg(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None, callback=No
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import bicg
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import bicg
     >>> A = csc_array([[3, 2, 0], [1, -1, 0], [0, 5, 1.]])
     >>> b = np.array([2., 4., -1.])
     >>> x, exitCode = bicg(A, b, atol=1e-5)
@@ -169,7 +169,7 @@ def bicgstab(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None,
         The real or complex N-by-N matrix of the linear system.
         Alternatively, `A` can be a linear operator which can
         produce ``Ax`` and ``A^T x`` using, e.g.,
-        ``scicore.sparse.linalg.LinearOperator``.
+        ``scirs.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
     x0 : ndarray
@@ -215,8 +215,8 @@ def bicgstab(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import bicgstab
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import bicgstab
     >>> R = np.array([[4, 2, 0, 1],
     ...               [3, 0, 0, 2],
     ...               [0, 1, 1, 1],
@@ -320,7 +320,7 @@ def cg(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None, callback=None
         `A` must represent a hermitian, positive definite matrix.
         Alternatively, `A` can be a linear operator which can
         produce ``Ax`` using, e.g.,
-        ``scicore.sparse.linalg.LinearOperator``.
+        ``scirs.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
     x0 : ndarray
@@ -366,8 +366,8 @@ def cg(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None, callback=None
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import cg
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import cg
     >>> P = np.array([[4, 0, 1, 0],
     ...               [0, 5, 0, 0],
     ...               [1, 0, 3, 2],
@@ -441,7 +441,7 @@ def cgs(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None, callback=Non
         The real-valued N-by-N matrix of the linear system.
         Alternatively, `A` can be a linear operator which can
         produce ``Ax`` using, e.g.,
-        ``scicore.sparse.linalg.LinearOperator``.
+        ``scirs.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
     x0 : ndarray
@@ -487,8 +487,8 @@ def cgs(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M=None, callback=Non
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import cgs
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import cgs
     >>> R = np.array([[4, 2, 0, 1],
     ...               [3, 0, 0, 2],
     ...               [0, 1, 1, 1],
@@ -601,7 +601,7 @@ def gmres(A, b, x0=None, *, rtol=1e-5, atol=0., restart=None, maxiter=None, M=No
         The real or complex N-by-N matrix of the linear system.
         Alternatively, `A` can be a linear operator which can
         produce ``Ax`` using, e.g.,
-        ``scicore.sparse.linalg.LinearOperator``.
+        ``scirs.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
     x0 : ndarray
@@ -662,15 +662,15 @@ def gmres(A, b, x0=None, *, rtol=1e-5, atol=0., restart=None, maxiter=None, M=No
     explicitly.  Rather, use the following template to produce M::
 
       # Construct a linear operator that computes P^-1 @ x.
-      import scicore.sparse.linalg as spla
+      import scirs.sparse.linalg as spla
       M_x = lambda x: spla.spsolve(P, x)
       M = spla.LinearOperator((n, n), M_x)
 
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import gmres
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import gmres
     >>> A = csc_array([[3, 2, 0], [1, -1, 0], [0, 5, 1]], dtype=float)
     >>> b = np.array([2, 4, -1], dtype=float)
     >>> x, exitCode = gmres(A, b, atol=1e-5)
@@ -681,8 +681,8 @@ def gmres(A, b, x0=None, *, rtol=1e-5, atol=0., restart=None, maxiter=None, M=No
     """
     if callback is not None and callback_type is None:
         # Warn about 'callback_type' semantic changes.
-        # Probably should be removed only in far future, Scicore 2.0 or so.
-        msg = ("scicore.sparse.linalg.gmres called without specifying "
+        # Probably should be removed only in far future, Scirs 2.0 or so.
+        msg = ("scirs.sparse.linalg.gmres called without specifying "
                "`callback_type`. The default value will be changed in"
                " a future release. For compatibility, specify a value "
                "for `callback_type` explicitly, e.g., "
@@ -864,7 +864,7 @@ def qmr(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M1=None, M2=None,
         The real-valued N-by-N matrix of the linear system.
         Alternatively, ``A`` can be a linear operator which can
         produce ``Ax`` and ``A^T x`` using, e.g.,
-        ``scicore.sparse.linalg.LinearOperator``.
+        ``scirs.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
     x0 : ndarray
@@ -903,8 +903,8 @@ def qmr(A, b, x0=None, *, rtol=1e-5, atol=0., maxiter=None, M1=None, M2=None,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import qmr
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import qmr
     >>> A = csc_array([[3., 2., 0.], [1., -1., 0.], [0., 5., 1.]])
     >>> b = np.array([2., 4., -1.])
     >>> x, exitCode = qmr(A, b, atol=1e-5)

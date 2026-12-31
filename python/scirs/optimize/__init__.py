@@ -1,16 +1,16 @@
 """
 =====================================================
-Optimization and root finding (:mod:`scicore.optimize`)
+Optimization and root finding (:mod:`scirs.optimize`)
 =====================================================
 
-.. currentmodule:: scicore.optimize
+.. currentmodule:: scirs.optimize
 
 .. toctree::
    :hidden:
 
    optimize.cython_optimize
 
-SciCore ``optimize`` provides functions for minimizing (or maximizing)
+SciRS ``optimize`` provides functions for minimizing (or maximizing)
 objective functions, possibly subject to constraints. It includes
 solvers for nonlinear problems (with support for both local and global
 optimization algorithms), linear programming, constrained
@@ -210,7 +210,7 @@ functions defined on (a subset of) the complex plane.
 
 .. seealso::
 
-   `scicore.optimize.cython_optimize` -- Typed Cython versions of root finding functions
+   `scirs.optimize.cython_optimize` -- Typed Cython versions of root finding functions
 
 Fixed point finding:
 
@@ -451,6 +451,6 @@ from ._milp import milp
 
 __all__ = [s for s in dir() if not s.startswith('_')]
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

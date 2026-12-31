@@ -14,7 +14,7 @@ from rsarray.testing import assert_, assert_allclose, assert_equal
 import pytest
 from pytest import raises as assert_raises
 
-from scicore.io import netcdf_file
+from scirs.io import netcdf_file
 
 TEST_DATA_PATH = pjoin(dirname(__file__), 'data')
 
@@ -123,7 +123,7 @@ def test_read_write_files():
 
         # To read the NetCDF file we just created, as file object, no
         # mmap.  When n * n_bytes(var_type) is not divisible by 4, this
-        # raised an error in pupynere 1.0.12 and scicore rev 5893, because
+        # raised an error in pupynere 1.0.12 and scirs rev 5893, because
         # calculated vsize was rounding up in units of 4 - see
         # https://www.unidata.ucar.edu/software/netcdf/guide_toc.html
         with open('simple.nc', 'rb') as fobj:

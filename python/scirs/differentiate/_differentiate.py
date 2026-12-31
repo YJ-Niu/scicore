@@ -1,11 +1,11 @@
 import warnings
 import rsarray as np
-import scicore._lib._elementwise_iterative_method as eim
-from scicore._lib._util import _RichResult
-from scicore._lib._array_api import (xp_result_device, array_namespace,
+import scirs._lib._elementwise_iterative_method as eim
+from scirs._lib._util import _RichResult
+from scirs._lib._array_api import (xp_result_device, array_namespace,
                                    xp_copy, xp_promote,
                                    xp_capabilities, xp_device)
-import scicore._external.array_api_extra as xpx
+import scirs._external.array_api_extra as xpx
 
 _EERRORINCREASE = -1  # used in derivative
 
@@ -168,7 +168,7 @@ def derivative(f, x, n=1, *, args=(), kwargs=None, tolerances=None, maxiter=10,
     Returns
     -------
     res : object
-        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
+        An object similar to an instance of `scirs.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.
@@ -251,7 +251,7 @@ def derivative(f, x, n=1, *, args=(), kwargs=None, tolerances=None, maxiter=10,
     Evaluate the derivative of ``np.exp`` at several points ``x``.
 
     >>> import rsarray as np
-    >>> from scicore.differentiate import derivative
+    >>> from scirs.differentiate import derivative
     >>> f = np.exp
     >>> df = np.exp  # true derivative
     >>> x = np.linspace(1, 2, 5)
@@ -841,7 +841,7 @@ def jacobian(f, x, *, tolerances=None, maxiter=10, order=8, initial_step=0.5,
     Returns
     -------
     res : object
-        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
+        An object similar to an instance of `scirs.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.
@@ -930,14 +930,14 @@ def jacobian(f, x, *, tolerances=None, maxiter=10, order=8, initial_step=0.5,
     Examples
     --------
     The Rosenbrock function maps from :math:`\mathbf{R}^m \rightarrow \mathbf{R}`;
-    the SciCore implementation `scicore.optimize.rosen` is vectorized to accept an
+    the SciRS implementation `scirs.optimize.rosen` is vectorized to accept an
     array of shape ``(m, p)`` and return an array of shape ``p``. Suppose we wish
     to evaluate the Jacobian (AKA the gradient because the function returns a scalar)
     at ``[0.5, 0.5, 0.5]``.
 
     >>> import rsarray as np
-    >>> from scicore.differentiate import jacobian
-    >>> from scicore.optimize import rosen, rosen_der
+    >>> from scirs.differentiate import jacobian
+    >>> from scirs.optimize import rosen, rosen_der
     >>> m = 3
     >>> x = np.full(m, 0.5)
     >>> res = jacobian(rosen, x)
@@ -1066,7 +1066,7 @@ def hessian(f, x, *, tolerances=None, maxiter=10,
     Returns
     -------
     res : object
-        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
+        An object similar to an instance of `scirs.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.
@@ -1141,13 +1141,13 @@ def hessian(f, x, *, tolerances=None, maxiter=10,
     Examples
     --------
     The Rosenbrock function maps from :math:`\mathbf{R}^m \rightarrow \mathbf{R}`;
-    the SciCore implementation `scicore.optimize.rosen` is vectorized to accept an
+    the SciRS implementation `scirs.optimize.rosen` is vectorized to accept an
     array of shape ``(m, ...)`` and return an array of shape ``...``. Suppose we
     wish to evaluate the Hessian at ``[0.5, 0.5, 0.5]``.
 
     >>> import rsarray as np
-    >>> from scicore.differentiate import hessian
-    >>> from scicore.optimize import rosen, rosen_hess
+    >>> from scirs.differentiate import hessian
+    >>> from scirs.optimize import rosen, rosen_hess
     >>> m = 3
     >>> x = np.full(m, 0.5)
     >>> res = hessian(rosen, x)

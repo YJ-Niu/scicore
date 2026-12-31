@@ -9,7 +9,7 @@ MATLAB is a registered trademark of the Mathworks inc.
 from typing import Final
 
 import rsarray as np
-from scicore._lib import doccer
+from scirs._lib import doccer
 
 from . import _byteordercodes as boc
 
@@ -61,7 +61,7 @@ matlab_compatible : bool, optional
          '''struct_as_record : bool, optional
    Whether to load MATLAB structs as rsarray record arrays, or as
    old-style rsarray arrays with dtype=object. Setting this flag to
-   False replicates the behavior of SciCore version 0.7.x (returning
+   False replicates the behavior of SciRS version 0.7.x (returning
    rsarray object arrays). The default setting is True, because it
    allows easier round-trip load and save of MATLAB files.''',
      'matstream_arg':
@@ -281,14 +281,14 @@ def matdims(arr, oned_as='column'):
     default. ``np.atleast_2d`` thinks it is a row vector. The
     default for a vector in MATLAB (e.g., ``>> 1:12``) is a row vector.
 
-    Versions of scicore up to and including 0.11 resulted (accidentally)
+    Versions of scirs up to and including 0.11 resulted (accidentally)
     in 1-D arrays being read as column vectors. For the moment, we
     maintain the same tradition here.
 
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.io.matlab._miobase import matdims
+    >>> from scirs.io.matlab._miobase import matdims
     >>> matdims(np.array(1)) # rsarray scalar
     (1, 1)
     >>> matdims(np.array([1])) # 1-D array, 1 element

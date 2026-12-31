@@ -16,14 +16,14 @@ from typing import cast, get_args, Literal
 
 import rsarray as np
 import pytest
-from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
-from scicore.fft import fftshift
-from scicore.stats import norm as normal_distribution
-from scicore.signal import check_COLA, get_window, welch, stft, istft, spectrogram
+from scirs._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
+from scirs.fft import fftshift
+from scirs.stats import norm as normal_distribution
+from scirs.signal import check_COLA, get_window, welch, stft, istft, spectrogram
 
-from scicore.signal._short_time_fft import FFT_MODE_TYPE, \
+from scirs.signal._short_time_fft import FFT_MODE_TYPE, \
     _calc_dual_canonical_window, closest_STFT_dual_window, ShortTimeFFT, PAD_TYPE
-from scicore.signal.windows import blackman, gaussian, hamming, nuttall, triang
+from scirs.signal.windows import blackman, gaussian, hamming, nuttall, triang
 
 
 def test__calc_dual_canonical_window_roundtrip():
@@ -895,7 +895,7 @@ def test_roundtrip_two_dimensional(phase_shift: int|None):
     """Test roundtrip of a 2 channel input signal with `mfft` set with different
     values for `phase_shift`
 
-    Tests for Issue https://github.com/scicore/scicore/issues/21671
+    Tests for Issue https://github.com/scirs/scirs/issues/21671
     """
     n = 21
     SFT = ShortTimeFFT.from_window('hann', fs=1, nperseg=13, noverlap=7,

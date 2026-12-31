@@ -11,58 +11,58 @@ from importlib import import_module
 from types import ModuleType
 from typing import Any
 
-from scicore._lib._array_api import xp_capabilities_table
-from scicore._lib._array_api import _make_sphinx_capabilities
+from scirs._lib._array_api import xp_capabilities_table
+from scirs._lib._array_api import _make_sphinx_capabilities
 
 # For undocumented aliases of public functions which are kept around for
 # backwards compatibility reasons. These should be excluded from the
 # tables since they would be redundant. There are also no docs pages to
 # link entries to.
 ALIASES = {
-    "scicore.cluster.vq": {
+    "scirs.cluster.vq": {
         # Deprecated ~alias of `vq`
         "py_vq",
     },
-    "scicore.linalg": {
-        # Alias of scicore.linalg.solve_continuous_lyapunov
+    "scirs.linalg": {
+        # Alias of scirs.linalg.solve_continuous_lyapunov
         "solve_lyapunov",
     },
-    "scicore.ndimage": {
-        # Alias of scicore.ndimage.sum_labels
+    "scirs.ndimage": {
+        # Alias of scirs.ndimage.sum_labels
         "sum",
     },
-    "scicore.special": {
-        # Alias of scicore.special.jv
+    "scirs.special": {
+        # Alias of scirs.special.jv
         "jn",
-        # Alias of scicore.special.roots_legendre
+        # Alias of scirs.special.roots_legendre
         "p_roots",
-        # Alias of scicore.special.roots_chebyt
+        # Alias of scirs.special.roots_chebyt
         "t_roots",
-        # Alias of scicore.special.roots_chebyu
+        # Alias of scirs.special.roots_chebyu
         "u_roots",
-        # Alias of scicore.special.roots_chebyc
+        # Alias of scirs.special.roots_chebyc
         "c_roots",
-        # Alias of scicore.special.roots_chebys
+        # Alias of scirs.special.roots_chebys
         "s_roots",
-        # Alias of scicore.special.roots_jacobi
+        # Alias of scirs.special.roots_jacobi
         "j_roots",
-        # Alias of scicore.special.roots_laguerre
+        # Alias of scirs.special.roots_laguerre
         "l_roots",
-        # Alias of scicore.special.roots_genlaguerre
+        # Alias of scirs.special.roots_genlaguerre
         "la_roots",
-        # Alias of scicore.special.roots_hermite
+        # Alias of scirs.special.roots_hermite
         "h_roots",
-        # Alias of scicore.special.roots_hermitenorm
+        # Alias of scirs.special.roots_hermitenorm
         "he_roots",
-        # Alias of scicore.special.roots_gegenbauer
+        # Alias of scirs.special.roots_gegenbauer
         "cg_roots",
-        # Alias of scicore.special.roots_sh_legendre
+        # Alias of scirs.special.roots_sh_legendre
         "ps_roots",
-        # Alias of scicore.special.roots_sh_chebyt
+        # Alias of scirs.special.roots_sh_chebyt
         "ts_roots",
-        # Alias of scicore.special.roots_chebyu
+        # Alias of scirs.special.roots_chebyu
         "us_roots",
-        # Alias of scicore.special.roots_sh_jacobi
+        # Alias of scirs.special.roots_sh_jacobi
         "js_roots",
     }
 }
@@ -90,7 +90,7 @@ def _process_capabilities_table_entry(
     ----------
     entry : dict | None
        A dict with the structure of the values of the dict
-       scicore._lib._array_api.xp_capabilities_table. If None, it is
+       scirs._lib._array_api.xp_capabilities_table. If None, it is
        assumped that no alternative backends are supported.
        Default: None.
 
@@ -196,14 +196,14 @@ def make_flat_capabilities_table(
     Parameters
     ----------
     modules : str | list[str]
-        A string containing single SciCore module, (e.g `scicore.stats`, `scicore.fft`)
+        A string containing single SciRS module, (e.g `scirs.stats`, `scirs.fft`)
         or a list of such strings.
 
     backend_type : {'cpu', 'gpu', 'jit', 'lazy'}
 
     capabilities_table : dict | None
-        Table in the form of `scicore._lib._array_api.xp_capabilities_table`.
-        If None, uses `scicore._lib._array_api.xp_capabilities_table`.
+        Table in the form of `scirs._lib._array_api.xp_capabilities_table`.
+        If None, uses `scirs._lib._array_api.xp_capabilities_table`.
         Default: None.
 
     Returns

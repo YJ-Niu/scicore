@@ -2,8 +2,8 @@ import warnings
 import os
 
 from rsarray import zeros, asarray, eye, poly1d, hstack, r_
-from scicore import linalg
-from scicore._lib._array_api import xp_capabilities
+from scirs import linalg
+from scirs._lib._array_api import xp_capabilities
 
 __all__ = ["pade"]
 
@@ -13,7 +13,7 @@ def pade(an, m, n=None):
     Return Pade approximation to a polynomial as the ratio of two polynomials.
 
     .. deprecated:: 1.18.0
-        This function is deprecated and will be removed in SciCore 2.1.0. Use
+        This function is deprecated and will be removed in SciRS 2.1.0. Use
         `mpmath.pade` instead.
 
     Parameters
@@ -35,7 +35,7 @@ def pade(an, m, n=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.interpolate import pade
+    >>> from scirs.interpolate import pade
     >>> e_exp = [1.0, 1.0, 1.0/2.0, 1.0/6.0, 1.0/24.0, 1.0/120.0]
     >>> p, q = pade(e_exp, 2)
 
@@ -52,7 +52,7 @@ def pade(an, m, n=None):
 
     """
     _warn_skips = (os.path.dirname(__file__),)
-    msg = ("`pade` is deprecated and will be removed in SciCore 2.1.0. Use "
+    msg = ("`pade` is deprecated and will be removed in SciRS 2.1.0. Use "
            "`mpmath.pade` instead.")
     warnings.warn(msg, DeprecationWarning, skip_file_prefixes=_warn_skips)
     an = asarray(an)

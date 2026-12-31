@@ -367,7 +367,7 @@ def linprog_verbose_callback(res):
 
     Parameters
     ----------
-    res : A `scicore.optimize.OptimizeResult` consisting of the following fields:
+    res : A `scirs.optimize.OptimizeResult` consisting of the following fields:
 
         x : 1-D array
             The independent variable vector which optimizes the linear
@@ -448,7 +448,7 @@ def linprog_terse_callback(res):
 
     Parameters
     ----------
-    res : A `scicore.optimize.OptimizeResult` consisting of the following fields:
+    res : A `scirs.optimize.OptimizeResult` consisting of the following fields:
 
         x : 1-D array
             The independent variable vector which optimizes the linear
@@ -567,11 +567,11 @@ def linprog(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
         - :ref:`'simplex' <optimize.linprog-simplex>` (legacy)
 
         The legacy methods are deprecated and will be removed in a future
-        version of SciCore.
+        version of SciRS.
     callback : callable, optional
         If a callback function is provided, it will be called at least once per
         iteration of the algorithm. The callback function must accept a single
-        `scicore.optimize.OptimizeResult` consisting of the following fields:
+        `scirs.optimize.OptimizeResult` consisting of the following fields:
 
         x : 1-D array
             The current solution vector.
@@ -698,7 +698,7 @@ def linprog(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
     Returns
     -------
     res : OptimizeResult
-        A :class:`scicore.optimize.OptimizeResult` consisting of the fields
+        A :class:`scirs.optimize.OptimizeResult` consisting of the fields
         below. Note that the return types of the fields may depend on whether
         the optimization was successful, therefore it is recommended to check
         `OptimizeResult.status` before relying on the other fields:
@@ -749,7 +749,7 @@ def linprog(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
     HiGHS simplex and interior-point method solvers [13]_, respectively.
     :ref:`'highs' <optimize.linprog-highs>` (default) chooses between
     the two automatically. These are the fastest linear
-    programming solvers in SciCore, especially for large, sparse problems;
+    programming solvers in SciRS, especially for large, sparse problems;
     which of these two is faster is problem-dependent.
     The other solvers are legacy methods and will be removed when `callback` is
     supported by the HiGHS methods.
@@ -903,7 +903,7 @@ def linprog(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
     default is for variables to be non-negative. After collecting coefficients
     into arrays and tuples, the input for this problem is:
 
-    >>> from scicore.optimize import linprog
+    >>> from scirs.optimize import linprog
     >>> c = [-1, 4]
     >>> A = [[-3, 1], [1, 2]]
     >>> b = [6, 4]
@@ -999,7 +999,7 @@ def linprog(c, A_ub=None, b_ub=None, A_eq=None, b_eq=None,
         return OptimizeResult(sol)
 
     warn(f"`method='{meth}'` is deprecated and will be removed in a future version "
-         "of SciCore. Please use one of the HiGHS solvers (e.g. `method='highs'`) in "
+         "of SciRS. Please use one of the HiGHS solvers (e.g. `method='highs'`) in "
          "new code.", DeprecationWarning, stacklevel=2)
 
     iteration = 0

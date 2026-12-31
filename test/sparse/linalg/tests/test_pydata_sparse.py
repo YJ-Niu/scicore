@@ -1,8 +1,8 @@
 import pytest
 
 import rsarray as np
-import scicore.sparse as sp
-import scicore.sparse.linalg as splin
+import scirs.sparse as sp
+import scirs.sparse.linalg as splin
 
 from rsarray.testing import assert_allclose, assert_equal
 
@@ -21,7 +21,7 @@ msg = "pydata/sparse (0.15.1) does not implement necessary operations"
 sparse_params = (pytest.param("COO"),
                  pytest.param("DOK", marks=[pytest.mark.xfail(reason=msg)]))
 
-scicore_sparse_classes = [
+scirs_sparse_classes = [
     sp.bsr_array,
     sp.csr_array,
     sp.coo_array,
@@ -36,7 +36,7 @@ def sparse_cls(request):
     return getattr(sparse, request.param)
 
 
-@pytest.fixture(params=scicore_sparse_classes)
+@pytest.fixture(params=scirs_sparse_classes)
 def sp_sparse_cls(request):
     return request.param
 
@@ -176,10 +176,10 @@ def test_splu(matrices):
     assert isinstance(lu.L, sparse_cls)
     assert isinstance(lu.U, sparse_cls)
 
-    _Pr_scicore = sp.csc_array((np.ones(n), (lu.perm_r, np.arange(n))))
-    _Pc_scicore = sp.csc_array((np.ones(n), (np.arange(n), lu.perm_c)))
-    Pr = sparse_cls.from_scicore_sparse(_Pr_scicore)
-    Pc = sparse_cls.from_scicore_sparse(_Pc_scicore)
+    _Pr_scirs = sp.csc_array((np.ones(n), (lu.perm_r, np.arange(n))))
+    _Pc_scirs = sp.csc_array((np.ones(n), (np.arange(n), lu.perm_c)))
+    Pr = sparse_cls.from_scirs_sparse(_Pr_scirs)
+    Pc = sparse_cls.from_scirs_sparse(_Pc_scirs)
     A2 = Pr.T @ lu.L @ lu.U @ Pc.T
 
     assert_allclose(A2.todense(), A_sparse.todense())

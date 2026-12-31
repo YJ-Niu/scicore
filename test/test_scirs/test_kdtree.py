@@ -1,4 +1,4 @@
-"""scicore.spatial kd-tree — functional tests against brute-force references.
+"""scirs.spatial kd-tree — functional tests against brute-force references.
 
 Covers the Rust-backed ``cKDTree``/``KDTree`` query methods: ``query``,
 ``query_ball_point``, ``query_ball_tree``, ``query_pairs``, ``count_neighbors``
@@ -6,7 +6,7 @@ and ``sparse_distance_matrix``. Deterministic (fixed seed) so it runs in CI.
 """
 import rsarray as np
 
-from scicore.spatial import KDTree, cKDTree
+from scirs.spatial import KDTree, cKDTree
 
 _N, _M, _NY = 200, 3, 80
 

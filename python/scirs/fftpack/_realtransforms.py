@@ -4,7 +4,7 @@ Real spectrum transforms (DCT, DST, MDCT)
 
 __all__ = ['dct', 'idct', 'dst', 'idst', 'dctn', 'idctn', 'dstn', 'idstn']
 
-from scicore.fft import _duccfft
+from scirs.fft import _duccfft
 from ._helper import _good_shape
 
 _inverse_typemap = {1: 1, 2: 3, 3: 2, 4: 4}
@@ -54,7 +54,7 @@ def dctn(x, type=2, shape=None, axes=None, norm=None, overwrite_x=False):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.fftpack import dctn, idctn
+    >>> from scirs.fftpack import dctn, idctn
     >>> rng = np.random.default_rng()
     >>> y = rng.standard_normal((16, 16))
     >>> np.allclose(y, idctn(dctn(y, norm='ortho'), norm='ortho'))
@@ -109,7 +109,7 @@ def idctn(x, type=2, shape=None, axes=None, norm=None, overwrite_x=False):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.fftpack import dctn, idctn
+    >>> from scirs.fftpack import dctn, idctn
     >>> rng = np.random.default_rng()
     >>> y = rng.standard_normal((16, 16))
     >>> np.allclose(y, idctn(dctn(y, norm='ortho'), norm='ortho'))
@@ -165,7 +165,7 @@ def dstn(x, type=2, shape=None, axes=None, norm=None, overwrite_x=False):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.fftpack import dstn, idstn
+    >>> from scirs.fftpack import dstn, idstn
     >>> rng = np.random.default_rng()
     >>> y = rng.standard_normal((16, 16))
     >>> np.allclose(y, idstn(dstn(y, norm='ortho'), norm='ortho'))
@@ -220,7 +220,7 @@ def idstn(x, type=2, shape=None, axes=None, norm=None, overwrite_x=False):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.fftpack import dstn, idstn
+    >>> from scirs.fftpack import dstn, idstn
     >>> rng = np.random.default_rng()
     >>> y = rng.standard_normal((16, 16))
     >>> np.allclose(y, idstn(dstn(y, norm='ortho'), norm='ortho'))
@@ -269,7 +269,7 @@ def dct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False):
     MATLAB ``dct(x)``.
 
     There are, theoretically, 8 types of the DCT, only the first 4 types are
-    implemented in scicore. 'The' DCT generally refers to DCT type 2, and 'the'
+    implemented in scirs. 'The' DCT generally refers to DCT type 2, and 'the'
     Inverse DCT generally refers to DCT type 3.
 
     **Type I**
@@ -369,7 +369,7 @@ def dct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False):
     even-symmetrical inputs. The output is also real and even-symmetrical.
     Half of the FFT input is used to generate half of the FFT output:
 
-    >>> from scicore.fftpack import fft, dct
+    >>> from scirs.fftpack import fft, dct
     >>> import rsarray as np
     >>> fft(np.array([4., 3., 5., 10., 5., 3.])).real
     array([ 30.,  -8.,   6.,  -2.,   6.,  -8.])
@@ -428,7 +428,7 @@ def idct(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False):
     inputs. The output is also real and even-symmetrical. Half of the IFFT
     input is used to generate half of the IFFT output:
 
-    >>> from scicore.fftpack import ifft, idct
+    >>> from scirs.fftpack import ifft, idct
     >>> import rsarray as np
     >>> ifft(np.array([ 30.,  -8.,   6.,  -2.,   6.,  -8.])).real
     array([  4.,   3.,   5.,  10.,   5.,   3.])
@@ -477,7 +477,7 @@ def dst(x, type=2, n=None, axis=-1, norm=None, overwrite_x=False):
 
     There are, theoretically, 8 types of the DST for different combinations of
     even/odd boundary conditions and boundary off sets [1]_, only the first
-    4 types are implemented in scicore.
+    4 types are implemented in scirs.
 
     **Type I**
 

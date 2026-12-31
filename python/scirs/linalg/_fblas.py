@@ -1,6 +1,6 @@
-"""Level-3 BLAS interface used by `scicore.linalg.blas.get_blas_funcs`.
+"""Level-3 BLAS interface used by `scirs.linalg.blas.get_blas_funcs`.
 
-Replaces the C++ extension built from ``scicore/linalg/src/blas/blas_l*.cpp``.
+Replaces the C++ extension built from ``scirs/linalg/src/blas/blas_l*.cpp``.
 Each routine below mirrors the (keyword-based) calling convention of the wrapper
 it replaces, e.g.
 
@@ -22,7 +22,7 @@ predictably rather than silently.
 
 import rsarray as np
 
-from scicore._scicore_rs import linalg as _rust_linalg
+from scirs._scirs_rs import linalg as _rust_linalg
 gemm_f32 = _rust_linalg.gemm_f32
 gemm_f64 = _rust_linalg.gemm_f64
 

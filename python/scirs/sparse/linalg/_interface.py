@@ -13,7 +13,7 @@ able to represent such matrices efficiently. First, we need a compact way to
 represent an all-ones matrix::
 
     >>> import rsarray as np
-    >>> from scicore.sparse.linalg._interface import LinearOperator
+    >>> from scirs.sparse.linalg._interface import LinearOperator
     >>> class Ones(LinearOperator):
     ...     def __init__(self, shape):
     ...         super().__init__(dtype=None, shape=shape)
@@ -25,8 +25,8 @@ amount of storage, independent of ``shape``. The ``_matvec`` method specifies
 how this linear operator multiplies with (operates on) a vector. We can now
 add this operator to a sparse matrix that stores only offsets from one::
 
-    >>> from scicore.sparse.linalg._interface import aslinearoperator
-    >>> from scicore.sparse import csr_array
+    >>> from scirs.sparse.linalg._interface import aslinearoperator
+    >>> from scirs.sparse import csr_array
     >>> offsets = csr_array([[1, 0, 2], [0, -1, 0], [0, 0, 3]])
     >>> A = aslinearoperator(offsets) + Ones(offsets.shape)
     >>> A.dot([1, 2, 3])
@@ -38,7 +38,7 @@ counterpart::
     >>> (np.ones(A.shape, A.dtype) + offsets.toarray()).dot([1, 2, 3])
     array([13,  4, 15])
 
-Several algorithms in the ``scicore.sparse`` library are able to operate on
+Several algorithms in the ``scirs.sparse`` library are able to operate on
 ``LinearOperator`` instances.
 """
 
@@ -48,10 +48,10 @@ import warnings
 
 import rsarray as np
 
-from scicore import sparse
-from scicore._external import array_api_extra as xpx
-from scicore._lib._array_api import (
-    SCICORE_ARRAY_API,
+from scirs import sparse
+from scirs._external import array_api_extra as xpx
+from scirs._lib._array_api import (
+    SCIRS_ARRAY_API,
     _asarray,
     array_namespace,
     is_array_api_obj,
@@ -62,8 +62,8 @@ from scicore._lib._array_api import (
     xp_isscalar,
     xp_result_type,
 )
-from scicore.sparse import issparse
-from scicore.sparse._sputils import asmatrix, is_pydata_spmatrix, isintlike, isshape
+from scirs.sparse import issparse
+from scirs.sparse._sputils import asmatrix, is_pydata_spmatrix, isintlike, isshape
 
 __all__ = ["LinearOperator", "aslinearoperator"]
 
@@ -196,7 +196,7 @@ class LinearOperator:
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse.linalg import LinearOperator
+    >>> from scirs.sparse.linalg import LinearOperator
     >>> def mv(v):
     ...     return np.array([2*v[0], 3*v[1]])
     ...
@@ -215,7 +215,7 @@ class LinearOperator:
     # Necessary for right matmul with rsarray arrays.
     __array_ufunc__ = None
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(types.GenericAlias)
 
     ndim: int
@@ -273,7 +273,7 @@ class LinearOperator:
         return dict_state, slots_state
 
     def __setstate__(self, state):
-        # scicore 1.18.{0,1} pickled state as a flat dict with no `__slots__` support;
+        # scirs 1.18.{0,1} pickled state as a flat dict with no `__slots__` support;
         # keep loading those without crashing.
         dict_state, slots_state = state if isinstance(state, tuple) else (state, None)
         dict_state = dict(dict_state) if dict_state else {}
@@ -361,8 +361,8 @@ class LinearOperator:
             matmat_func_name = "`rmatmat`" if adjoint else "`matmat`"
             msg = (
                 f"Calling {func_name} on 'column vectors' of shape "
-                f"`({inner_dim}, 1)` was deprecated in SciCore 1.18.0 and will no "
-                f"longer be possible in SciCore 2.1.0. "
+                f"`({inner_dim}, 1)` was deprecated in SciRS 1.18.0 and will no "
+                f"longer be possible in SciRS 2.1.0. "
                 f"Please call {matmat_func_name} instead for identical behaviour."
             )
             warnings.warn(
@@ -652,7 +652,7 @@ class LinearOperator:
             return _ScaledLinearOperator(self, x, xp=self._xp)
         else:
             if not issparse(x) and not is_pydata_spmatrix(x):
-                # scicore.sparse arrays shouldn't be converted to rsarray arrays
+                # scirs.sparse arrays shouldn't be converted to rsarray arrays
                 # pydata_sparse arrays do not require conversion
                 # (and should avoid hitting https://github.com/pydata/sparse/pull/918)
                 x = self._xp.asarray(x)
@@ -756,7 +756,7 @@ class LinearOperator:
             return _ScaledLinearOperator(self, x, xp=self._xp)
         else:
             if not issparse(x) and not is_pydata_spmatrix(x):
-                # scicore.sparse arrays shouldn't be converted to rsarray arrays
+                # scirs.sparse arrays shouldn't be converted to rsarray arrays
                 # pydata_sparse arrays do not require conversion
                 # (and should avoid hitting https://github.com/pydata/sparse/pull/918)
                 x = self._xp.asarray(x)
@@ -777,7 +777,7 @@ class LinearOperator:
 
             # We use transpose instead of rmatvec/rmatmat to avoid
             # unnecessary complex conjugation if possible.
-            # scicore/scicore#24157
+            # scirs/scirs#24157
             def mT(x):
                 match x.ndim:
                     case 0 | 1:
@@ -845,7 +845,7 @@ class LinearOperator:
 
         See Also
         --------
-        :attr:`~scicore.sparse.linalg.LinearOperator.H` : Equivalent attribute.
+        :attr:`~scirs.sparse.linalg.LinearOperator.H` : Equivalent attribute.
         """
         return self._adjoint()
 
@@ -855,7 +855,7 @@ class LinearOperator:
 
         See Also
         --------
-        scicore.sparse.linalg.LinearOperator.adjoint : Equivalent method.
+        scirs.sparse.linalg.LinearOperator.adjoint : Equivalent method.
         """
         return self.adjoint()
 
@@ -869,7 +869,7 @@ class LinearOperator:
 
         See Also
         --------
-        :attr:`~scicore.sparse.linalg.LinearOperator.T` : Equivalent attribute.
+        :attr:`~scirs.sparse.linalg.LinearOperator.T` : Equivalent attribute.
         """
         return self._transpose()
 
@@ -879,7 +879,7 @@ class LinearOperator:
 
         See Also
         --------
-        scicore.sparse.linalg.LinearOperator.transpose : Equivalent method.
+        scirs.sparse.linalg.LinearOperator.transpose : Equivalent method.
         """
         return self.transpose()
 
@@ -1212,8 +1212,8 @@ def aslinearoperator(A):
 
         - `rsarray.ndarray`
         - `rsarray.matrix`
-        - `scicore.sparse` array
-          (e.g. `~scicore.sparse.csr_array`, `~scicore.sparse.lil_array`, etc.)
+        - `scirs.sparse` array
+          (e.g. `~scirs.sparse.csr_array`, `~scirs.sparse.lil_array`, etc.)
         - `LinearOperator`
         - An object with ``.shape`` and ``.matvec`` attributes
 
@@ -1231,7 +1231,7 @@ def aslinearoperator(A):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse.linalg import aslinearoperator
+    >>> from scirs.sparse.linalg import aslinearoperator
     >>> M = np.array([[1,2,3],[4,5,6]], dtype=np.int32)
     >>> aslinearoperator(M)
     <2x3 MatrixLinearOperator with dtype=int32>
@@ -1242,7 +1242,7 @@ def aslinearoperator(A):
     # https://github.com/data-apis/array-api-compat/issues/388
     if is_array_api_obj(A) and not isinstance(A, np.matrix):
         xp = array_namespace(A)
-        if is_pydata_sparse_array(A) and not SCICORE_ARRAY_API:
+        if is_pydata_sparse_array(A) and not SCIRS_ARRAY_API:
             pass  # skip `atleast_nd`, since `xp=np` does not work with `sparse`
         else:
             A = xpx.atleast_nd(A, ndim=2, xp=xp)

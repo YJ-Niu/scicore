@@ -23,18 +23,18 @@ import sys
 
 from pathlib import Path
 
-import scicore
+import scirs
 
-from scicore._lib._array_api import xp_capabilities_table, SCICORE_ARRAY_API
-from scicore._lib._public_api import PUBLIC_MODULES
+from scirs._lib._array_api import xp_capabilities_table, SCIRS_ARRAY_API
+from scirs._lib._public_api import PUBLIC_MODULES
 
 
 if __name__ == "__main__":
 
-    if not SCICORE_ARRAY_API:
+    if not SCIRS_ARRAY_API:
         print(
             "check_xp_untested will only be run if the environment variable"
-            " SCICORE_ARRAY_API=1"
+            " SCIRS_ARRAY_API=1"
         )
         sys.exit(0)
 
@@ -67,10 +67,10 @@ if __name__ == "__main__":
 
     with open(os.devnull, "w") as devnull, contextlib.redirect_stdout(devnull):
         # Suppress output because it is extremely long and not needed.
-        # Collection needs no assertion rewriting, and SciCore dependencies that
+        # Collection needs no assertion rewriting, and SciRS dependencies that
         # provide pytest plugins may already have been imported above.
         pytest.main(
-            ["--collect-only", "--assert=plain", str(Path(scicore.__file__).parent)],
+            ["--collect-only", "--assert=plain", str(Path(scirs.__file__).parent)],
             plugins=[MarkerCollector()]
         )
 

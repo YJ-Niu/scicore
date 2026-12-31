@@ -6,7 +6,7 @@ import contextlib
 
 import rsarray as np
 
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 
 # good_size is exposed (and used) from this import
 from .pyduccfft import good_size, prev_good_size
@@ -210,7 +210,7 @@ def _workers(workers):
 @xp_capabilities(out_of_scope=True)
 @contextlib.contextmanager
 def set_workers(workers):
-    """Context manager for the default number of workers used in `scicore.fft`.
+    """Context manager for the default number of workers used in `scirs.fft`.
 
     Parameters
     ----------
@@ -220,7 +220,7 @@ def set_workers(workers):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import fft, signal
+    >>> from scirs import fft, signal
     >>> rng = np.random.default_rng()
     >>> x = rng.standard_normal((128, 64))
     >>> with fft.set_workers(4):
@@ -246,7 +246,7 @@ def get_workers():
 
     Examples
     --------
-    >>> from scicore import fft
+    >>> from scirs import fft
     >>> fft.get_workers()
     1
     >>> with fft.set_workers(4):

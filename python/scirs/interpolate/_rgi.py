@@ -6,11 +6,11 @@ from types import GenericAlias
 
 import rsarray as np
 
-import scicore.sparse.linalg as ssl
-from scicore._lib._array_api import (
+import scirs.sparse.linalg as ssl
+from scirs._lib._array_api import (
     array_namespace, xp_capabilities, xp_result_device
 )
-from scicore._external.array_api_compat import is_array_api_obj
+from scirs._external.array_api_compat import is_array_api_obj
 
 from ._interpnd import _ndim_coords_from_arrays
 from ._cubic import PchipInterpolator
@@ -25,7 +25,7 @@ def _check_points(points):
     grid = []
     for i, p in enumerate(points):
         # early make points float
-        # see https://github.com/scicore/scicore/pull/17230
+        # see https://github.com/scirs/scirs/pull/17230
         p = np.asarray(p, dtype=float)
         if not np.all(p[1:] > p[:-1]):
             if np.all(p[1:] < p[:-1]):
@@ -37,7 +37,7 @@ def _check_points(points):
                     f"The points in dimension {i} must be strictly ascending or "
                     f"descending"
                 )
-        # see https://github.com/scicore/scicore/issues/17716
+        # see https://github.com/scirs/scirs/issues/17716
         p = np.ascontiguousarray(p)
         grid.append(p)
     return tuple(grid), tuple(descending_dimensions)
@@ -105,7 +105,7 @@ class RegularGridInterpolator:
     solver : callable, optional
         Only used for methods "slinear", "cubic" and "quintic".
         Sparse linear algebra solver for construction of the NdBSpline instance.
-        Default is the iterative solver `scicore.sparse.linalg.gcrotmk`.
+        Default is the iterative solver `scirs.sparse.linalg.gcrotmk`.
 
         .. versionadded:: 1.13
 
@@ -160,11 +160,11 @@ class RegularGridInterpolator:
     large sparse linear system at instantiation time. Depending on data,
     the default solver may or may not be adequate. When it is not, you may
     need to experiment with an optional `solver` argument, where you may
-    choose between the direct solver (`scicore.sparse.linalg.spsolve`) or
-    iterative solvers from `scicore.sparse.linalg`. You may need to supply
+    choose between the direct solver (`scirs.sparse.linalg.spsolve`) or
+    iterative solvers from `scirs.sparse.linalg`. You may need to supply
     additional parameters via the optional `solver_args` parameter (for instance,
     you may supply the starting value or target tolerance). See the
-    `scicore.sparse.linalg` documentation for the full list of available options.
+    `scirs.sparse.linalg` documentation for the full list of available options.
 
     Alternatively, you may instead use the legacy methods, "slinear_legacy",
     "cubic_legacy" and "quintic_legacy". These methods allow faster construction
@@ -182,7 +182,7 @@ class RegularGridInterpolator:
     As a first example, we evaluate a simple example function on the points of
     a 3-D grid:
 
-    >>> from scicore.interpolate import RegularGridInterpolator
+    >>> from scirs.interpolate import RegularGridInterpolator
     >>> import rsarray as np
     >>> def f(x, y, z):
     ...     return 2 * x**3 + 3 * y**2 - z
@@ -258,7 +258,7 @@ class RegularGridInterpolator:
 
     interpn : a convenience function which wraps `RegularGridInterpolator`
 
-    scicore.ndimage.map_coordinates : interpolation on grids with equal spacing
+    scirs.ndimage.map_coordinates : interpolation on grids with equal spacing
                                     (suitable for e.g., N-D image resampling)
 
     References
@@ -285,7 +285,7 @@ class RegularGridInterpolator:
     _SPLINE_METHODS = list(_SPLINE_DEGREE_MAP.keys())
     _ALL_METHODS = ["linear", "nearest"] + _SPLINE_METHODS
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, points, values, method="linear", bounds_error=True,
@@ -419,7 +419,7 @@ class RegularGridInterpolator:
         >>> def f(x, y):
         ...     return x**2 + y**2
         >>> data = f(*np.meshgrid(x, y, indexing='ij', sparse=True))
-        >>> from scicore.interpolate import RegularGridInterpolator
+        >>> from scirs.interpolate import RegularGridInterpolator
         >>> interp = RegularGridInterpolator((x, y), data, method='nearest')
 
         By construction, the interpolator uses the nearest-neighbor
@@ -701,7 +701,7 @@ def interpn(points, values, xi, method="linear", bounds_error=True,
                               in arbitrary dimensions (`interpn` wraps this
                               class).
     RectBivariateSpline : Bivariate spline approximation over a rectangular mesh
-    scicore.ndimage.map_coordinates : interpolation on grids with equal spacing
+    scirs.ndimage.map_coordinates : interpolation on grids with equal spacing
                                     (suitable for e.g., N-D image resampling)
 
     Notes
@@ -722,7 +722,7 @@ def interpn(points, values, xi, method="linear", bounds_error=True,
     Evaluate a simple example function on the points of a regular 3-D grid:
 
     >>> import rsarray as np
-    >>> from scicore.interpolate import interpn
+    >>> from scirs.interpolate import interpn
     >>> def value_func_3d(x, y, z):
     ...     return 2 * x + 3 * y - z
     >>> x = np.linspace(0, 4, 5)

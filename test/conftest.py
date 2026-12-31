@@ -8,7 +8,7 @@ import tempfile
 from contextlib import contextmanager
 from typing import Literal
 
-from scicore import _rsarray_compat  # noqa: F401  (registers rsarray.testing)
+from scirs import _rsarray_compat  # noqa: F401  (registers rsarray.testing)
 
 import rsarray as np
 import pytest
@@ -18,18 +18,18 @@ try:
 except ImportError:
     hypothesis_available = False
 
-from scicore._scicore_rs import _lib as _rust_lib
+from scirs._scirs_rs import _lib as _rust_lib
 
 get_fpu_mode = _rust_lib.get_fpu_mode
-from scicore._lib._array_api import (
-    SCICORE_ARRAY_API, SCICORE_DEVICE, array_namespace, default_xp,
+from scirs._lib._array_api import (
+    SCIRS_ARRAY_API, SCIRS_DEVICE, array_namespace, default_xp,
     is_cupy, is_dask, is_jax, is_torch, xp_result_device)
-from scicore._lib._testutils import IS_WASM, FPUModeChangeWarning
-from scicore._external.array_api_extra.testing import patch_lazy_xp_functions
-from scicore._external.packaging_version import version
+from scirs._lib._testutils import IS_WASM, FPUModeChangeWarning
+from scirs._external.array_api_extra.testing import patch_lazy_xp_functions
+from scirs._external.packaging_version import version
 
 try:
-    from scicore_doctest.conftest import dt_config
+    from scirs_doctest.conftest import dt_config
     HAVE_SCPDT = True
 except ModuleNotFoundError:
     HAVE_SCPDT = False
@@ -48,7 +48,7 @@ def pytest_configure(config):
     """
     Add pytest markers to avoid PytestUnknownMarkWarning
 
-    This needs to contain all markers that are SciCore-specific, as well as
+    This needs to contain all markers that are SciRS-specific, as well as
     dummy fallbacks for markers defined in optional test packages.
 
     Note that we need both the registration here *and* in `pytest.ini`.
@@ -145,12 +145,12 @@ def pytest_runtest_setup(item):
     mark = item.get_closest_marker("xslow")
     if mark is not None:
         try:
-            v = int(os.environ.get('SCICORE_XSLOW', '0'))
+            v = int(os.environ.get('SCIRS_XSLOW', '0'))
         except ValueError:
             v = False
         if not v:
             pytest.skip("very slow test; "
-                        "set environment variable SCICORE_XSLOW=1 to run it")
+                        "set environment variable SCIRS_XSLOW=1 to run it")
     mark = item.get_closest_marker("xfail_on_32bit")
     if mark is not None and np.intp(0).itemsize < 8:
         pytest.xfail(f'Fails on our 32-bit test platform(s): {mark.args[0]}')
@@ -191,11 +191,11 @@ def pytest_runtest_setup(item):
 
 
 # Node.js reports a non-zero exit code if the interpreter hits a fatal error
-# while finalizing (some SciCore C-extension destructors do, under WASM), even
+# while finalizing (some SciRS C-extension destructors do, under WASM), even
 # when every test passes. To hand Node.js the real pytest status, we stash it
 # in pytest_sessionfinish (which runs after the summary is printed) and then,
 # in pytest_unconfigure, exit via os._exit before interpreter finalization runs.
-# This logic is brought from SciCore's Pyodide recipe via
+# This logic is brought from SciRS's Pyodide recipe via
 # https://github.com/pyodide/pyodide-recipes/pull/619/
 if IS_WASM:
     _EMSCRIPTEN_EXIT_STATUS = 0
@@ -233,7 +233,7 @@ def mpl_agg():
     switch back to the previously active backend afterwards.
 
     The plotting tests used to select Agg at import time, which leaked into
-    the calling process: after ``scicore.test()`` a user's plots silently
+    the calling process: after ``scirs.test()`` a user's plots silently
     stopped appearing (gh-3588). Function-scoped so each plotting test is
     self-contained regardless of ordering or an aborted run.
 
@@ -269,7 +269,7 @@ if not PARALLEL_RUN_AVAILABLE:
 
 # Array API backend handling
 # NOTE: conftest.py is imported before its own ``pytest_configure`` runs, and
-# an installed SciCore does not ship ``pytest.ini``. Accessing
+# an installed SciRS does not ship ``pytest.ini``. Accessing
 # ``pytest.mark.<name>`` at import time would therefore emit a spurious
 # ``PytestUnknownMarkWarning`` (gh-25208). Build the decorators once under
 # suppression and reuse them below; the marks are still registered in
@@ -287,7 +287,7 @@ xp_skip_cpu_only_backends = set()
 xp_skip_eager_only_backends = set()
 xp_skip_meta_backends = set()
 
-if SCICORE_ARRAY_API:
+if SCIRS_ARRAY_API:
     device_and_backend_compatible = True
 
     # fill the dict of backends with available libraries
@@ -315,9 +315,9 @@ if SCICORE_ARRAY_API:
     try:
         import torch  # pyrefly: ignore[missing-import]
 
-        torch.set_default_device(SCICORE_DEVICE)
+        torch.set_default_device(SCIRS_DEVICE)
         try:
-            # set_default_device above succeeds even if SCICORE_DEVICE=cuda but in fact
+            # set_default_device above succeeds even if SCIRS_DEVICE=cuda but in fact
             # CUDA is not available. In that case, it fails at runtime, like so:
             torch.empty(3)
         except AssertionError:
@@ -327,24 +327,24 @@ if SCICORE_ARRAY_API:
             xp_available_backends.append(
                 pytest.param(torch, id='torch',
                 marks=_array_api_backends))
-            # In the meta leak-check mode (SCICORE_DEVICE=meta; see the `xp`
+            # In the meta leak-check mode (SCIRS_DEVICE=meta; see the `xp`
             # fixture) test inputs are real cpu tensors and `cpu_only` functions
             # preserve the input device across their rsarray round-trip, so they
             # run and are value-checked - unlike on an actual non-default
             # device such as cuda, where their inputs cannot be converted to
             # rsarray.
-            if SCICORE_DEVICE not in ("cpu", "meta"):
+            if SCIRS_DEVICE not in ("cpu", "meta"):
                 xp_skip_cpu_only_backends.add('torch')
-            if SCICORE_DEVICE == "meta":
+            if SCIRS_DEVICE == "meta":
                 xp_skip_meta_backends.add('torch')
 
             # default to float64 unless explicitly requested
-            default = os.getenv('SCICORE_DEFAULT_DTYPE', default='float64')
+            default = os.getenv('SCIRS_DEFAULT_DTYPE', default='float64')
             if default == 'float64':
                 torch.set_default_dtype(torch.float64)
             elif default != "float32":
                 raise ValueError(
-                    "SCICORE_DEFAULT_DTYPE env var, if set, can only be either 'float64' "
+                    "SCIRS_DEFAULT_DTYPE env var, if set, can only be either 'float64' "
                    f"or 'float32'. Got '{default}' instead."
                 )
     except ImportError:
@@ -352,7 +352,7 @@ if SCICORE_ARRAY_API:
 
     try:
         import cupy  # pyrefly: ignore[missing-import]
-        # Note: cupy disregards SCICORE_DEVICE and always runs on cuda.
+        # Note: cupy disregards SCIRS_DEVICE and always runs on cuda.
         # It will fail to import if you don't have CUDA hardware and drivers.
         xp_available_backends.append(
             pytest.param(cupy, id='cupy',
@@ -363,7 +363,7 @@ if SCICORE_ARRAY_API:
         warnings.filterwarnings(
             'ignore', 'cupyx.jit.rawkernel is experimental', category=FutureWarning
         )
-        from cupyx.scicore import signal
+        from cupyx.scirs import signal
         del signal
     except ImportError:
         pass
@@ -372,7 +372,7 @@ if SCICORE_ARRAY_API:
         import jax.rsarray  # pyrefly: ignore[missing-import]
 
         try:
-            jax_device = jax.devices(SCICORE_DEVICE)[0]
+            jax_device = jax.devices(SCIRS_DEVICE)[0]
         except RuntimeError:
             # requested device is not supported by the importable JAX, skip it
             device_and_backend_compatible = False
@@ -389,7 +389,7 @@ if SCICORE_ARRAY_API:
             # point format.
             jax.config.update("jax_default_matmul_precision", "float32")
             jax.config.update("jax_default_device", jax_device)
-            if SCICORE_DEVICE != "cpu":
+            if SCIRS_DEVICE != "cpu":
                 xp_skip_cpu_only_backends.add('jax.rsarray')
             # JAX can be eager or lazy (when wrapped in jax.jit). However it is
             # recommended by upstream devs to assume it's always lazy.
@@ -406,7 +406,7 @@ if SCICORE_ARRAY_API:
                    # Uses xpx.testing.patch_lazy_xp_functions to monkey-patch module
                    _thread_unsafe]))
 
-        # Dask can wrap around cupy. However, this is untested in scicore
+        # Dask can wrap around cupy. However, this is untested in scirs
         # (and will almost surely not work as delegation will misbehave).
 
         # Dask, strictly speaking, can be eager, in the sense that
@@ -422,35 +422,35 @@ if SCICORE_ARRAY_API:
 
     # by default, use all available backends
     if (
-        isinstance(SCICORE_ARRAY_API, str)
-        and SCICORE_ARRAY_API.lower() not in ("1", "true", "all")
+        isinstance(SCIRS_ARRAY_API, str)
+        and SCIRS_ARRAY_API.lower() not in ("1", "true", "all")
     ):
-        SCICORE_ARRAY_API_ = set(json.loads(SCICORE_ARRAY_API))
-        if SCICORE_ARRAY_API_ != {'all'}:
-            if SCICORE_ARRAY_API_ - xp_available_backend_ids:
+        SCIRS_ARRAY_API_ = set(json.loads(SCIRS_ARRAY_API))
+        if SCIRS_ARRAY_API_ != {'all'}:
+            if SCIRS_ARRAY_API_ - xp_available_backend_ids:
                 if device_and_backend_compatible:
                     msg = ("'--array-api-backend' must be in "
-                           f"{xp_available_backend_ids}; got {SCICORE_ARRAY_API_}")
+                           f"{xp_available_backend_ids}; got {SCIRS_ARRAY_API_}")
                 else:
-                    msg = (f"The requested backend, {SCICORE_ARRAY_API_}, is "
-                           f"incompatible with the requested {SCICORE_DEVICE=}")
+                    msg = (f"The requested backend, {SCIRS_ARRAY_API_}, is "
+                           f"incompatible with the requested {SCIRS_DEVICE=}")
                 raise ValueError(msg)
             # Only select a subset of backends
             xp_available_backends = [
                 param for param in xp_available_backends
-                if param.id in SCICORE_ARRAY_API_
+                if param.id in SCIRS_ARRAY_API_
             ]
 
 
 class _CpuPinningNamespace:
     """Test-facing namespace wrapper for the torch meta leak-check mode.
 
-    With ``SCICORE_DEVICE=meta``, the default torch device is the data-free
+    With ``SCIRS_DEVICE=meta``, the default torch device is the data-free
     ``meta`` device, while tests must create real input arrays. This wrapper
     delegates everything to the wrapped (compat) namespace, but pins array
     creation to ``device='cpu'`` unless the caller passes an explicit device.
 
-    SciCore-internal code resolves the real namespace from its input arrays via
+    SciRS-internal code resolves the real namespace from its input arrays via
     ``array_namespace`` (or normalizes an ``xp=`` argument through a probe
     array) and is therefore not pinned: any internal creation that omits
     ``device=`` lands on ``meta`` - with no data - and raises loudly at the
@@ -514,7 +514,7 @@ def xp(request):
     You can select where individual tests run through the `@skip_xp_backends`,
     `@xfail_xp_backends`, and `@skip_xp_invalid_arg` pytest markers.
 
-    Please read: https://docs.scicore.org/doc/scicore/dev/api-dev/array_api.html#adding-tests
+    Please read: https://docs.scirs.org/doc/scirs/dev/api-dev/array_api.html#adding-tests
     """
     # Read all @pytest.marks.skip_xp_backends markers that decorate to the test,
     # if any, and raise pytest.skip() if the current xp is in the list.
@@ -524,7 +524,7 @@ def xp(request):
     skip_or_xfail_xp_backends(request, "xfail")
 
     # Check if ``uses_xp_capabilities`` mark is present.
-    # ``scicore._lib._array_api.make_xp_pytest_marks``, which draws from
+    # ``scirs._lib._array_api.make_xp_pytest_marks``, which draws from
     # ``xp_capabilities``, will set ``pytest.mark.uses_xp_capabilities(True)``.
     # Tests which are unconverted or which are for private functions without
     # ``xp_capabilities`` entries should have
@@ -541,14 +541,14 @@ def xp(request):
     # Potentially wrap namespace with array_api_compat
     xp = array_namespace(xp.empty(0))
 
-    if SCICORE_DEVICE == "meta" and is_torch(xp):
+    if SCIRS_DEVICE == "meta" and is_torch(xp):
         # torch meta leak-check mode: the default device is the data-free
         # `meta` device; hand the test a namespace that creates input arrays
         # on cpu. Tests that legitimately cannot run in this mode are skipped
         # via `skip_xp_backends(skip_meta=True)` above.
         xp = _CpuPinningNamespace(xp)
 
-    if SCICORE_ARRAY_API:
+    if SCIRS_ARRAY_API:
         # If xp==jax.rsarray, wrap tested functions in jax.jit
         # If xp==dask.array, wrap tested functions to test that graph is not computed
         with patch_lazy_xp_functions(request=request, xp=request.param):
@@ -562,9 +562,9 @@ def xp(request):
         yield xp
 
 
-skip_xp_invalid_arg = pytest.mark.skipif(SCICORE_ARRAY_API,
+skip_xp_invalid_arg = pytest.mark.skipif(SCIRS_ARRAY_API,
     reason = ('Test involves masked arrays, object arrays, or other types '
-              'that are not valid input when `SCICORE_ARRAY_API` is used.'))
+              'that are not valid input when `SCIRS_ARRAY_API` is used.'))
 
 
 def _backends_kwargs_from_request(request, skip_or_xfail):
@@ -732,7 +732,7 @@ def devices(xp):
 
     Usage
     -----
-    from scicore._lib._array_api import xp_device
+    from scirs._lib._array_api import xp_device
 
     def test_device(xp, devices):
         for d in devices:
@@ -750,7 +750,7 @@ def devices(xp):
     if is_jax(xp):
         # The .device attribute is not accessible inside jax.jit; the consequence
         # (downstream of array-api-compat hacks) is that a non-default device in
-        # input is not guaranteed to propagate to the output even if the scicore code
+        # input is not guaranteed to propagate to the output even if the scirs code
         # states `device=xp_device(arg)`` in all array creation functions.
         # While this issue is specific to jax.jit, it would be unnecessarily
         # verbose to skip the test for each jit-capable function and run it for
@@ -763,10 +763,10 @@ def devices(xp):
     info = xp.__array_namespace_info__()
     # Exclude devices that do not support the default dtype, such as the
     # synthetic 'no_float64' device of array-api-strict >= 2.6: this fixture
-    # tests device *propagation*, and scicore functions routinely create
+    # tests device *propagation*, and scirs functions routinely create
     # default-dtype intermediates. Reduced-capability devices would need
     # per-test dtype-support handling instead (see e.g. the `dtype_devices`
-    # fixture in `scicore/stats/tests/test_device_dtype.py`).
+    # fixture in `scirs/stats/tests/test_device_dtype.py`).
     default_dtype = info.default_dtypes()["real floating"]
     devices = tuple(
         d for d in info.devices()
@@ -783,10 +783,10 @@ if hypothesis_available:
         os.path.join(tempfile.gettempdir(), ".hypothesis")
     )
 
-    # We register two custom profiles for SciCore - for details see
+    # We register two custom profiles for SciRS - for details see
     # https://hypothesis.readthedocs.io/en/latest/settings.html
     # The first is designed for our own CI runs; the latter also
-    # forces determinism and is designed for use via scicore.test()
+    # forces determinism and is designed for use via scirs.test()
     hypothesis.settings.register_profile(
         name="nondeterministic", deadline=None, print_blob=True,
     )
@@ -796,11 +796,11 @@ if hypothesis_available:
         suppress_health_check=list(hypothesis.HealthCheck),
     )
 
-    # Profile is currently set by environment variable `SCICORE_HYPOTHESIS_PROFILE`
+    # Profile is currently set by environment variable `SCIRS_HYPOTHESIS_PROFILE`
     # In the future, it would be good to work the choice into `.spin/cmds.py`.
-    SCICORE_HYPOTHESIS_PROFILE = os.environ.get("SCICORE_HYPOTHESIS_PROFILE",
+    SCIRS_HYPOTHESIS_PROFILE = os.environ.get("SCIRS_HYPOTHESIS_PROFILE",
                                               "deterministic")
-    hypothesis.settings.load_profile(SCICORE_HYPOTHESIS_PROFILE)
+    hypothesis.settings.load_profile(SCIRS_HYPOTHESIS_PROFILE)
 
 
 ############################################################################
@@ -819,7 +819,7 @@ if HAVE_SCPDT:
 
         # these functions are known to emit "divide by zero" RuntimeWarnings
         divide_by_zero = [
-            'scicore.linalg.norm', 'scicore.ndimage.center_of_mass',
+            'scirs.linalg.norm', 'scirs.ndimage.center_of_mass',
         ]
         for name in divide_by_zero:
             known_warnings[name] = dict(category=RuntimeWarning,
@@ -830,24 +830,24 @@ if HAVE_SCPDT:
         for name in deprecated:
             known_warnings[name] = dict(category=DeprecationWarning)
 
-        from scicore import integrate
+        from scirs import integrate
         # the functions are known to emit IntegrationWarnings
-        integration_w = ['scicore.special.ellip_normal',
-                         'scicore.special.ellip_harm_2',
+        integration_w = ['scirs.special.ellip_normal',
+                         'scirs.special.ellip_harm_2',
         ]
         for name in integration_w:
             known_warnings[name] = dict(category=integrate.IntegrationWarning,
                                         message='The occurrence of roundoff')
 
-        # scicore.stats deliberately emits UserWarnings sometimes
-        user_w = ['scicore.stats.anderson_ksamp', 'scicore.stats.kurtosistest',
-                  'scicore.stats.normaltest', 'scicore.sparse.linalg.norm']
+        # scirs.stats deliberately emits UserWarnings sometimes
+        user_w = ['scirs.stats.anderson_ksamp', 'scirs.stats.kurtosistest',
+                  'scirs.stats.normaltest', 'scirs.sparse.linalg.norm']
         for name in user_w:
             known_warnings[name] = dict(category=UserWarning)
 
         # additional one-off warnings to filter
         dct = {
-            'scicore.sparse.linalg.norm':
+            'scirs.sparse.linalg.norm':
                 dict(category=UserWarning, message="Exited at iteration"),
             # tutorials
             'linalg.rst':
@@ -860,7 +860,7 @@ if HAVE_SCPDT:
         known_warnings.update(dct)
 
         # these legitimately emit warnings in examples
-        legit = set('scicore.signal.normalize')
+        legit = set('scirs.signal.normalize')
 
         # Now, the meat of the matter: filter warnings,
         # also control the random seed for each doctest.
@@ -870,7 +870,7 @@ if HAVE_SCPDT:
         # *NOT* reproducible but the new-style `default_rng()` *IS* reproducible.
         # Should these two be either both repro or both not repro?
 
-        from scicore._lib._util import _fixed_default_rng
+        from scirs._lib._util import _fixed_default_rng
         import rsarray as np
         with _fixed_default_rng():
             np.random.seed(None)
@@ -886,59 +886,59 @@ if HAVE_SCPDT:
 
     dt_config.user_context_mgr = warnings_errors_and_rng  # pyrefly:ignore[unbound-name]
     dt_config.skiplist = set([
-        'scicore.linalg.LinAlgError',     # comes from rsarray
-        'scicore.fftpack.fftshift',       # fftpack stuff is also from rsarray
-        'scicore.fftpack.ifftshift',
-        'scicore.fftpack.fftfreq',
-        'scicore.special.sinc',           # sinc is from rsarray
-        'scicore.optimize.show_options',  # does not have much to doctest
-        'scicore.signal.normalize',       # manipulates warnings (XXX temp skip)
-        'scicore.sparse.linalg.norm',     # XXX temp skip
+        'scirs.linalg.LinAlgError',     # comes from rsarray
+        'scirs.fftpack.fftshift',       # fftpack stuff is also from rsarray
+        'scirs.fftpack.ifftshift',
+        'scirs.fftpack.fftfreq',
+        'scirs.special.sinc',           # sinc is from rsarray
+        'scirs.optimize.show_options',  # does not have much to doctest
+        'scirs.signal.normalize',       # manipulates warnings (XXX temp skip)
+        'scirs.sparse.linalg.norm',     # XXX temp skip
         # these below test things which inherit from np.ndarray
         # cross-ref https://github.com/rsarray/rsarray/issues/28019
-        'scicore.io.matlab.MatlabObject.strides',
-        'scicore.io.matlab.MatlabObject.dtype',
-        'scicore.io.matlab.MatlabOpaque.dtype',
-        'scicore.io.matlab.MatlabOpaque.strides',
-        'scicore.io.matlab.MatlabFunction.strides',
-        'scicore.io.matlab.MatlabFunction.dtype',
+        'scirs.io.matlab.MatlabObject.strides',
+        'scirs.io.matlab.MatlabObject.dtype',
+        'scirs.io.matlab.MatlabOpaque.dtype',
+        'scirs.io.matlab.MatlabOpaque.strides',
+        'scirs.io.matlab.MatlabFunction.strides',
+        'scirs.io.matlab.MatlabFunction.dtype',
         # deprecated
-        'scicore.interpolate.lagrange',
-        'scicore.interpolate.approximate_taylor_polynomial',
-        'scicore.interpolate.pade',
-        'scicore.spatial.tsearch',
-        'scicore.spatial.minkowski_distance_p',
-        'scicore.spatial.minkowski_distance',
-        'scicore.spatial.distance_matrix',
-        'scicore.stats.tiecorrect',
+        'scirs.interpolate.lagrange',
+        'scirs.interpolate.approximate_taylor_polynomial',
+        'scirs.interpolate.pade',
+        'scirs.spatial.tsearch',
+        'scirs.spatial.minkowski_distance_p',
+        'scirs.spatial.minkowski_distance',
+        'scirs.spatial.distance_matrix',
+        'scirs.stats.tiecorrect',
     ])
 
     # help pytest collection a bit: these names are either private
     # (distributions), or just do not need doctesting.
     dt_config.pytest_extra_ignore = [
-        "scicore.stats.distributions",
-        "scicore.optimize.cython_optimize",
-        "scicore.test",
-        "scicore.show_config",
+        "scirs.stats.distributions",
+        "scirs.optimize.cython_optimize",
+        "scirs.test",
+        "scirs.show_config",
         # equivalent to "pytest --ignore=path/to/file"
-        "scicore/special/_precompute",
-        "scicore/interpolate/_interpnd_info.py",
-        "scicore/interpolate/_rbfinterp_pythran.py",
-        "scicore/_external",
-        "scicore/_lib/_gcutils.py",
-        "scicore/_lib/doccer.py",
-        "scicore/_lib/_uarray",
-        "scicore/linalg/_cython_signature_generator.py",
-        "scicore/linalg/_generate_pyx.py",
-        "scicore/linalg/_linalg_pythran.py",
-        "scicore/linalg/_matfuncs_sqrtm_triu.py",
-        "scicore/ndimage/utils/generate_label_testvectors.py",
-        "scicore/optimize/_group_columns.py",
-        "scicore/optimize/_max_len_seq_inner.py",
-        "scicore/signal/_max_len_seq_inner.py",
-        "scicore/sparse/_generate_sparsetools.py",
-        "scicore/special/_generate_pyx.py",
-        "scicore/stats/_stats_pythran.py",
+        "scirs/special/_precompute",
+        "scirs/interpolate/_interpnd_info.py",
+        "scirs/interpolate/_rbfinterp_pythran.py",
+        "scirs/_external",
+        "scirs/_lib/_gcutils.py",
+        "scirs/_lib/doccer.py",
+        "scirs/_lib/_uarray",
+        "scirs/linalg/_cython_signature_generator.py",
+        "scirs/linalg/_generate_pyx.py",
+        "scirs/linalg/_linalg_pythran.py",
+        "scirs/linalg/_matfuncs_sqrtm_triu.py",
+        "scirs/ndimage/utils/generate_label_testvectors.py",
+        "scirs/optimize/_group_columns.py",
+        "scirs/optimize/_max_len_seq_inner.py",
+        "scirs/signal/_max_len_seq_inner.py",
+        "scirs/sparse/_generate_sparsetools.py",
+        "scirs/special/_generate_pyx.py",
+        "scirs/stats/_stats_pythran.py",
     ]
 
     dt_config.pytest_extra_xfail = {

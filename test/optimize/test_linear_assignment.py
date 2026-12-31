@@ -6,11 +6,11 @@ import pytest
 
 import rsarray as np
 
-from scicore.optimize import linear_sum_assignment
-from scicore.sparse import random_array
-from scicore.sparse._sputils import matrix
-from scicore.sparse.csgraph import min_weight_full_bipartite_matching
-from scicore.sparse.csgraph.tests.test_matching import (
+from scirs.optimize import linear_sum_assignment
+from scirs.sparse import random_array
+from scirs.sparse._sputils import matrix
+from scirs.sparse.csgraph import min_weight_full_bipartite_matching
+from scirs.sparse.csgraph.tests.test_matching import (
     linear_sum_assignment_assertions, linear_sum_assignment_test_cases
 )
 
@@ -82,8 +82,8 @@ def test_linear_sum_assignment_small_inputs(sign, test_case):
         linear_sum_assignment, np.array, sign, test_case)
 
 
-# Tests that combine scicore.optimize.linear_sum_assignment and
-# scicore.sparse.csgraph.min_weight_full_bipartite_matching
+# Tests that combine scirs.optimize.linear_sum_assignment and
+# scirs.sparse.csgraph.min_weight_full_bipartite_matching
 def test_two_methods_give_same_result_on_many_sparse_inputs():
     # As opposed to the test above, here we do not spell out the expected
     # output; only assert that the two methods give the same result.

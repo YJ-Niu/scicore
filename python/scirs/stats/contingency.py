@@ -1,10 +1,10 @@
 """
-Contingency table functions (:mod:`scicore.stats.contingency`)
+Contingency table functions (:mod:`scirs.stats.contingency`)
 ============================================================
 
 Functions for creating and analyzing contingency tables.
 
-.. currentmodule:: scicore.stats.contingency
+.. currentmodule:: scirs.stats.contingency
 
 .. autosummary::
    :toctree: generated/
@@ -28,10 +28,10 @@ from ._stats_py import power_divergence, _untabulate, Power_divergenceResult
 from ._relative_risk import relative_risk
 from ._crosstab import crosstab
 from ._odds_ratio import odds_ratio
-from scicore._lib._array_api import (array_namespace, xp_capabilities, xp_promote,
+from scirs._lib._array_api import (array_namespace, xp_capabilities, xp_promote,
                                    xp_size, xp_device)
-from scicore._lib._bunch import _make_tuple_bunch
-from scicore import stats
+from scirs._lib._bunch import _make_tuple_bunch
+from scirs import stats
 
 
 __all__ = ['margins', 'expected_freq', 'chi2_contingency', 'crosstab',
@@ -58,7 +58,7 @@ def margins(a):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats.contingency import margins
+    >>> from scirs.stats.contingency import margins
 
     >>> a = np.arange(12).reshape(2, 6)
     >>> a
@@ -117,7 +117,7 @@ def expected_freq(observed):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats.contingency import expected_freq
+    >>> from scirs.stats.contingency import expected_freq
     >>> observed = np.array([[10, 10, 20],[20, 20, 20]])
     >>> expected_freq(observed)
     array([[ 12.,  12.,  16.],
@@ -154,7 +154,7 @@ def chi2_contingency(observed, correction=True, lambda_=None, *, method=None):
     hypothesis test of independence of the observed frequencies in the
     contingency table [1]_ `observed`.  The expected frequencies are computed
     based on the marginal sums under the assumption of independence; see
-    `scicore.stats.contingency.expected_freq`.  The number of degrees of
+    `scirs.stats.contingency.expected_freq`.  The number of degrees of
     freedom is (expressed using rsarray functions and attributes)::
 
         dof = observed.size - sum(observed.shape) + observed.ndim - 1
@@ -174,18 +174,18 @@ def chi2_contingency(observed, correction=True, lambda_=None, *, method=None):
         By default, the statistic computed in this test is Pearson's
         chi-squared statistic [2]_.  `lambda_` allows a statistic from the
         Cressie-Read power divergence family [3]_ to be used instead.  See
-        `scicore.stats.power_divergence` for details.
+        `scirs.stats.power_divergence` for details.
     method : ResamplingMethod, optional
         Defines the method used to compute the p-value. Compatible only with
         ``correction=False``,  default `lambda_`, and two-way tables.
-        If `method` is an instance of `scicore.stats.PermutationMethod` or
-        `scicore.stats.MonteCarloMethod`, the p-value is computed using
-        `scicore.stats.permutation_test`/`scicore.stats.monte_carlo_test` with the
+        If `method` is an instance of `scirs.stats.PermutationMethod` or
+        `scirs.stats.MonteCarloMethod`, the p-value is computed using
+        `scirs.stats.permutation_test`/`scirs.stats.monte_carlo_test` with the
         provided configuration options and other appropriate settings.
         Otherwise, the p-value is computed as documented in the notes.
-        Note that if `method` is an instance of `scicore.stats.MonteCarloMethod`, the
+        Note that if `method` is an instance of `scirs.stats.MonteCarloMethod`, the
         ``rvs`` attribute must be left unspecified; Monte Carlo samples are always drawn
-        using the ``rvs`` method of `scicore.stats.random_table`.
+        using the ``rvs`` method of `scirs.stats.random_table`.
 
         .. versionadded:: 1.15.0
 
@@ -206,12 +206,12 @@ def chi2_contingency(observed, correction=True, lambda_=None, *, method=None):
 
     See Also
     --------
-    scicore.stats.contingency.expected_freq
-    scicore.stats.fisher_exact
-    scicore.stats.chisquare
-    scicore.stats.power_divergence
-    scicore.stats.barnard_exact
-    scicore.stats.boschloo_exact
+    scirs.stats.contingency.expected_freq
+    scirs.stats.fisher_exact
+    scirs.stats.chisquare
+    scirs.stats.power_divergence
+    scirs.stats.barnard_exact
+    scirs.stats.boschloo_exact
     :ref:`hypothesis_chi2_contingency` : Extended example
 
     Notes
@@ -229,11 +229,11 @@ def chi2_contingency(observed, correction=True, lambda_=None, *, method=None):
     This function does not handle masked arrays, because the calculation
     does not make sense with missing values.
 
-    Like `scicore.stats.chisquare`, this function computes a chi-square
+    Like `scirs.stats.chisquare`, this function computes a chi-square
     statistic; the convenience this function provides is to figure out the
     expected frequencies and degrees of freedom from the given contingency
     table. If these were already known, and if the Yates' correction was not
-    required, one could use `scicore.stats.chisquare`.  That is, if one calls::
+    required, one could use `scirs.stats.chisquare`.  That is, if one calls::
 
         res = chi2_contingency(obs, correction=False)
 
@@ -243,7 +243,7 @@ def chi2_contingency(observed, correction=True, lambda_=None, *, method=None):
                                                        f_exp=ex.ravel(),
                                                        ddof=obs.size - 1 - dof)
 
-    The `lambda_` argument was added in version 0.13.0 of scicore.
+    The `lambda_` argument was added in version 0.13.0 of scirs.
 
     References
     ----------
@@ -260,7 +260,7 @@ def chi2_contingency(observed, correction=True, lambda_=None, *, method=None):
     A two-way example (2 x 3):
 
     >>> import rsarray as np
-    >>> from scicore.stats import chi2_contingency
+    >>> from scirs.stats import chi2_contingency
     >>> obs = np.array([[10, 10, 20], [20, 20, 20]])
     >>> res = chi2_contingency(obs)
     >>> res.statistic
@@ -304,7 +304,7 @@ def chi2_contingency(observed, correction=True, lambda_=None, *, method=None):
     Consider passing a `PermutationMethod` or `MonteCarloMethod` as the
     `method` parameter with `correction=False`.
 
-    >>> from scicore.stats import PermutationMethod
+    >>> from scirs.stats import PermutationMethod
     >>> obs = np.asarray([[12, 3],
     ...                   [17, 16]])
     >>> res = chi2_contingency(obs, correction=False)
@@ -479,9 +479,9 @@ def association(observed, method="cramer", correction=False, lambda_=None):
     method : {"cramer", "tschuprow", "pearson"} (default = "cramer")
         The association test statistic.
     correction : bool, optional
-        Inherited from `scicore.stats.contingency.chi2_contingency()`
+        Inherited from `scirs.stats.contingency.chi2_contingency()`
     lambda_ : float or str, optional
-        Inherited from `scicore.stats.contingency.chi2_contingency()`
+        Inherited from `scirs.stats.contingency.chi2_contingency()`
 
     Returns
     -------
@@ -524,7 +524,7 @@ def association(observed, method="cramer", correction=False, lambda_=None):
     An example with a 4x2 contingency table:
 
     >>> import rsarray as np
-    >>> from scicore.stats.contingency import association
+    >>> from scirs.stats.contingency import association
     >>> obs4x2 = np.array([[100, 150], [203, 322], [420, 700], [320, 210]])
 
     Pearson's contingency coefficient

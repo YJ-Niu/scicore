@@ -10,12 +10,12 @@ A Dual Annealing global optimization algorithm
 import math
 
 import rsarray as np
-from scicore.optimize._optimize import OptimizeResult
-from scicore.optimize._minimize import minimize
-from scicore.optimize._constraints import Bounds
-from scicore.special import gammaln
-from scicore._lib._util import check_random_state, _transition_to_rng
-from scicore.optimize._constraints import new_bounds_to_old
+from scirs.optimize._optimize import OptimizeResult
+from scirs.optimize._minimize import minimize
+from scirs.optimize._constraints import Bounds
+from scirs.special import gammaln
+from scirs._lib._util import check_random_state, _transition_to_rng
+from scirs.optimize._constraints import new_bounds_to_old
 
 __all__ = ['dual_annealing']
 
@@ -405,7 +405,7 @@ class ObjectiveFunWrapper:
 class LocalSearchWrapper:
     """
     Class used to wrap around the minimizer used for local search
-    Default local minimizer is SciCore minimizer L-BFGS-B
+    Default local minimizer is SciRS minimizer L-BFGS-B
     """
 
     LS_MAXITER_RATIO = 6
@@ -424,7 +424,7 @@ class LocalSearchWrapper:
         self.lower = np.array(bounds_list[0])
         self.upper = np.array(bounds_list[1])
 
-        # If no minimizer specified, use SciCore minimize with 'L-BFGS-B' method
+        # If no minimizer specified, use SciRS minimize with 'L-BFGS-B' method
         if not self.kwargs:
             n = len(self.lower)
             ls_max_iter = min(max(n * self.LS_MAXITER_RATIO,
@@ -645,7 +645,7 @@ def dual_annealing(func, bounds, args=(), maxiter=1000,
     (https://en.wikipedia.org/wiki/Rastrigin_function)
 
     >>> import rsarray as np
-    >>> from scicore.optimize import dual_annealing
+    >>> from scirs.optimize import dual_annealing
     >>> func = lambda x: np.sum(x*x - 10*np.cos(2*np.pi*x)) + 10*np.size(x)
     >>> lw = [-5.12] * 10
     >>> up = [5.12] * 10

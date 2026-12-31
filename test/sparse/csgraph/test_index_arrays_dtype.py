@@ -5,9 +5,9 @@ See gh-24629
 import rsarray as np
 import pytest
 
-from scicore.sparse import csr_array
-import scicore.sparse.csgraph as csgraph_subpackage
-from scicore.sparse.csgraph import (
+from scirs.sparse import csr_array
+import scirs.sparse.csgraph as csgraph_subpackage
+from scirs.sparse.csgraph import (
     connected_components,
     laplacian,
     shortest_path,

@@ -1,4 +1,4 @@
-"""scicore.constants / scicore.datasets / scicore.differentiate — misc checks.
+"""scirs.constants / scirs.datasets / scirs.differentiate — misc checks.
 
 constants values are CODATA reference values (exact where defined).
 datasets requires the optional dependency pooch; skipped when absent.
@@ -6,8 +6,8 @@ datasets requires the optional dependency pooch; skipped when absent.
 import pytest
 import rsarray as np
 
-import scicore.constants as const
-import scicore.differentiate as sdiff
+import scirs.constants as const
+import scirs.differentiate as sdiff
 
 pytestmark = pytest.mark.filterwarnings("default")
 
@@ -46,7 +46,7 @@ def test_stefan_boltzmann_constant():
 
 def test_ascent_dataset():
     pooch = pytest.importorskip("pooch")
-    import scicore.datasets as sds
+    import scirs.datasets as sds
 
     img = sds.ascent()
     assert img.shape == (512, 512)
@@ -55,7 +55,7 @@ def test_ascent_dataset():
 
 def test_face_dataset():
     pooch = pytest.importorskip("pooch")
-    import scicore.datasets as sds
+    import scirs.datasets as sds
 
     img = sds.face()
     assert img.shape == (768, 1024, 3)  # raccoon face, 1024 x 768 RGB

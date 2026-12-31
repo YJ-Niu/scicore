@@ -1,12 +1,12 @@
 ==========================
-SciCore 1.0.1 Release Notes
+SciRS 1.0.1 Release Notes
 ==========================
 
 .. contents::
 
-SciCore 1.0.1 is a bug-fix release with no new features compared to 1.0.0.
+SciRS 1.0.1 is a bug-fix release with no new features compared to 1.0.0.
 Probably the most important change is a fix for an incompatibility between
-SciCore 1.0.0 and ``rsarray.f2py`` in the rsarray master branch.
+SciRS 1.0.0 and ``rsarray.f2py`` in the rsarray master branch.
 
 Authors
 =======
@@ -36,34 +36,34 @@ This list of names is automatically generated, and may not be fully complete.
 Issues closed for 1.0.1
 -----------------------
 
-- `#7493 <https://github.com/scicore/scicore/issues/7493>`__: `ndimage.morphology` functions are broken with rsarray 1.13.0
-- `#8118 <https://github.com/scicore/scicore/issues/8118>`__: minimize_cobyla broken if `disp=True` passed
-- `#8142 <https://github.com/scicore/scicore/issues/8142>`__: scicore-v1.0.0 pdist with metric=\`minkowski\` raises \`ValueError:...
-- `#8173 <https://github.com/scicore/scicore/issues/8173>`__: `scicore.stats.ortho_group` produces all negative determinants...
-- `#8207 <https://github.com/scicore/scicore/issues/8207>`__: gaussian_filter seg faults on float16 rsarray arrays
-- `#8234 <https://github.com/scicore/scicore/issues/8234>`__: `scicore.optimize.linprog` `interior-point` presolve bug with trivial...
-- `#8243 <https://github.com/scicore/scicore/issues/8243>`__: Make csgraph importable again via `from scicore.sparse import*`
-- `#8320 <https://github.com/scicore/scicore/issues/8320>`__: scicore.root segfaults with optimizer 'lm'
+- `#7493 <https://github.com/scirs/scirs/issues/7493>`__: `ndimage.morphology` functions are broken with rsarray 1.13.0
+- `#8118 <https://github.com/scirs/scirs/issues/8118>`__: minimize_cobyla broken if `disp=True` passed
+- `#8142 <https://github.com/scirs/scirs/issues/8142>`__: scirs-v1.0.0 pdist with metric=\`minkowski\` raises \`ValueError:...
+- `#8173 <https://github.com/scirs/scirs/issues/8173>`__: `scirs.stats.ortho_group` produces all negative determinants...
+- `#8207 <https://github.com/scirs/scirs/issues/8207>`__: gaussian_filter seg faults on float16 rsarray arrays
+- `#8234 <https://github.com/scirs/scirs/issues/8234>`__: `scirs.optimize.linprog` `interior-point` presolve bug with trivial...
+- `#8243 <https://github.com/scirs/scirs/issues/8243>`__: Make csgraph importable again via `from scirs.sparse import*`
+- `#8320 <https://github.com/scirs/scirs/issues/8320>`__: scirs.root segfaults with optimizer 'lm'
 
 
 Pull requests for 1.0.1
 -----------------------
 
-- `#8068 <https://github.com/scicore/scicore/pull/8068>`__: BUG: fix rsarray deprecation test failures
-- `#8082 <https://github.com/scicore/scicore/pull/8082>`__: BUG: fix solve_lyapunov import
-- `#8144 <https://github.com/scicore/scicore/pull/8144>`__: MRG: Fix for cobyla
-- `#8150 <https://github.com/scicore/scicore/pull/8150>`__: MAINT: resolve UPDATEIFCOPY deprecation errors
-- `#8156 <https://github.com/scicore/scicore/pull/8156>`__: BUG: missing check on minkowski w kwarg
-- `#8187 <https://github.com/scicore/scicore/pull/8187>`__: BUG: Sign of elements in random orthogonal 2D matrices in "ortho_group_gen"...
-- `#8197 <https://github.com/scicore/scicore/pull/8197>`__: CI: uninstall oclint
-- `#8215 <https://github.com/scicore/scicore/pull/8215>`__: Fixes Rsarray datatype compatibility issues
-- `#8237 <https://github.com/scicore/scicore/pull/8237>`__: BUG: optimize: fix bug when variables fixed by bounds are inconsistent...
-- `#8248 <https://github.com/scicore/scicore/pull/8248>`__: BUG: declare "gfk" variable before call of terminate() in newton-cg
-- `#8280 <https://github.com/scicore/scicore/pull/8280>`__: REV: reintroduce csgraph import in scicore.sparse
-- `#8322 <https://github.com/scicore/scicore/pull/8322>`__: MAINT: prevent scicore.optimize.root segfault closes #8320
-- `#8334 <https://github.com/scicore/scicore/pull/8334>`__: TST: stats: don't use exact equality check for hdmedian test
-- `#8477 <https://github.com/scicore/scicore/pull/8477>`__: BUG: signal/signaltools: fix wrong refcounting in PyArray_OrderFilterND
-- `#8530 <https://github.com/scicore/scicore/pull/8530>`__: BUG: linalg: Fixed typo in flapack.pyf.src.
-- `#8566 <https://github.com/scicore/scicore/pull/8566>`__: CI: Temporarily pin Cython version to 0.27.3
-- `#8573 <https://github.com/scicore/scicore/pull/8573>`__: Backports for 1.0.1
-- `#8581 <https://github.com/scicore/scicore/pull/8581>`__: Fix Cython 0.28 build break of qhull.pyx
+- `#8068 <https://github.com/scirs/scirs/pull/8068>`__: BUG: fix rsarray deprecation test failures
+- `#8082 <https://github.com/scirs/scirs/pull/8082>`__: BUG: fix solve_lyapunov import
+- `#8144 <https://github.com/scirs/scirs/pull/8144>`__: MRG: Fix for cobyla
+- `#8150 <https://github.com/scirs/scirs/pull/8150>`__: MAINT: resolve UPDATEIFCOPY deprecation errors
+- `#8156 <https://github.com/scirs/scirs/pull/8156>`__: BUG: missing check on minkowski w kwarg
+- `#8187 <https://github.com/scirs/scirs/pull/8187>`__: BUG: Sign of elements in random orthogonal 2D matrices in "ortho_group_gen"...
+- `#8197 <https://github.com/scirs/scirs/pull/8197>`__: CI: uninstall oclint
+- `#8215 <https://github.com/scirs/scirs/pull/8215>`__: Fixes Rsarray datatype compatibility issues
+- `#8237 <https://github.com/scirs/scirs/pull/8237>`__: BUG: optimize: fix bug when variables fixed by bounds are inconsistent...
+- `#8248 <https://github.com/scirs/scirs/pull/8248>`__: BUG: declare "gfk" variable before call of terminate() in newton-cg
+- `#8280 <https://github.com/scirs/scirs/pull/8280>`__: REV: reintroduce csgraph import in scirs.sparse
+- `#8322 <https://github.com/scirs/scirs/pull/8322>`__: MAINT: prevent scirs.optimize.root segfault closes #8320
+- `#8334 <https://github.com/scirs/scirs/pull/8334>`__: TST: stats: don't use exact equality check for hdmedian test
+- `#8477 <https://github.com/scirs/scirs/pull/8477>`__: BUG: signal/signaltools: fix wrong refcounting in PyArray_OrderFilterND
+- `#8530 <https://github.com/scirs/scirs/pull/8530>`__: BUG: linalg: Fixed typo in flapack.pyf.src.
+- `#8566 <https://github.com/scirs/scirs/pull/8566>`__: CI: Temporarily pin Cython version to 0.27.3
+- `#8573 <https://github.com/scirs/scirs/pull/8573>`__: Backports for 1.0.1
+- `#8581 <https://github.com/scirs/scirs/pull/8581>`__: Fix Cython 0.28 build break of qhull.pyx

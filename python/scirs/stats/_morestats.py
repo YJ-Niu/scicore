@@ -8,12 +8,12 @@ import rsarray as np
 from rsarray import (isscalar, sort, amin, amax, sqrt, array,
                    exp, ravel)
 
-from scicore import optimize, special, interpolate, stats
-from scicore._lib._bunch import _make_tuple_bunch
-from scicore._lib._util import _rename_parameter, _contains_nan, _get_nan
-import scicore._external.array_api_extra as xpx
+from scirs import optimize, special, interpolate, stats
+from scirs._lib._bunch import _make_tuple_bunch
+from scirs._lib._util import _rename_parameter, _contains_nan, _get_nan
+import scirs._external.array_api_extra as xpx
 
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     array_namespace,
     is_marray,
     xp_capabilities,
@@ -110,7 +110,7 @@ def bayes_mvs(data, alpha=0.90):
     --------
     First a basic example to demonstrate the outputs:
 
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> data = [6, 9, 12, 7, 8, 8, 13]
     >>> mean, var, std = stats.bayes_mvs(data)
     >>> mean
@@ -198,7 +198,7 @@ def mvsdist(data):
 
     Examples
     --------
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> data = [6, 9, 12, 7, 8, 8, 13]
     >>> mean, var, std = stats.mvsdist(data)
 
@@ -294,7 +294,7 @@ def kstat(data, n=2, *, axis=None):
 
     Examples
     --------
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> from rsarray.random import default_rng
     >>> rng = default_rng()
 
@@ -386,7 +386,7 @@ def kstatvar(data, n=2, *, axis=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng(92366746)
 
     As the sample size increases, the estimated variance of the k-statistic converges
@@ -449,7 +449,7 @@ def _calc_uniform_order_statistic_medians(n):
     >>> import rsarray as np
     >>> n = 4
     >>> k = np.arange(1, n+1)
-    >>> from scicore.stats import beta
+    >>> from scirs.stats import beta
     >>> a = k
     >>> b = n-k+1
     >>> beta.mean(a, b)
@@ -461,7 +461,7 @@ def _calc_uniform_order_statistic_medians(n):
     and greatest order statistics, and the remaining medians are approximated
     by points spread evenly across a sub-interval of the unit interval:
 
-    >>> from scicore.stats._morestats import _calc_uniform_order_statistic_medians
+    >>> from scirs.stats._morestats import _calc_uniform_order_statistic_medians
     >>> _calc_uniform_order_statistic_medians(n)
     array([0.15910358, 0.38545246, 0.61454754, 0.84089642])
 
@@ -607,7 +607,7 @@ def probplot(x, sparams=(), dist='norm', fit=True, plot=None, rvalue=False):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
     >>> nsample = 100
     >>> rng = np.random.default_rng()
@@ -714,7 +714,7 @@ def ppcc_max(x, brack=(0.0, 1.0), dist='tukeylambda'):
     brack : tuple, optional
         Triple (a,b,c) where (a<b<c). If bracket consists of two numbers (a, c)
         then they are assumed to be a starting interval for a downhill bracket
-        search (see `scicore.optimize.brent`).
+        search (see `scirs.optimize.brent`).
     dist : str or stats.distributions instance, optional
         Distribution or distribution function name.  Objects that look enough
         like a stats.distributions instance (i.e. they have a ``ppf`` method)
@@ -749,7 +749,7 @@ def ppcc_max(x, brack=(0.0, 1.0), dist='tukeylambda'):
     with shape parameter 2.5:
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
     >>> c = 2.5
@@ -843,7 +843,7 @@ def ppcc_plot(x, a, b, dist='tukeylambda', plot=None, N=80):
     with shape parameter 2.5, and plot the histogram of the data:
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
     >>> c = 2.5
@@ -967,7 +967,7 @@ def boxcox_llf(lmb, data, *, axis=0, keepdims=False, nan_policy='propagate'):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
     >>> from mpl_toolkits.axes_grid1.inset_locator import inset_axes
 
@@ -1095,7 +1095,7 @@ def boxcox(x, lmbda=None, alpha=None, optimizer=None, *, nan_policy='propagate')
         Input array to be transformed.
 
         If `lmbda` is not None, this is an alias of
-        `scicore.special.boxcox`.
+        `scirs.special.boxcox`.
         Returns nan if ``x < 0``; returns -inf if ``x == 0 and lmbda < 0``.
 
         If `lmbda` is None, array must be positive, 1-dimensional, and
@@ -1124,11 +1124,11 @@ def boxcox(x, lmbda=None, alpha=None, optimizer=None, *, nan_policy='propagate')
             log-likelihood function at a provided value of `lmbda`
 
         and returns an object, such as an instance of
-        `scicore.optimize.OptimizeResult`, which holds the optimal value of
+        `scirs.optimize.OptimizeResult`, which holds the optimal value of
         `lmbda` in an attribute `x`.
 
         See the example in `boxcox_normmax` or the documentation of
-        `scicore.optimize.minimize_scalar` for more information.
+        `scirs.optimize.minimize_scalar` for more information.
 
         If `lmbda` is not None, `optimizer` is ignored.
     nan_policy : {'propagate', 'omit', 'raise'}
@@ -1189,7 +1189,7 @@ def boxcox(x, lmbda=None, alpha=None, optimizer=None, *, nan_policy='propagate')
 
     Examples
     --------
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
 
     We generate some random variates from a non-normal distribution and make a
@@ -1300,11 +1300,11 @@ def boxcox_normmax(
             that *minimizes* `fun`.
 
         and returns an object, such as an instance of
-        `scicore.optimize.OptimizeResult`, which holds the optimal value of
+        `scirs.optimize.OptimizeResult`, which holds the optimal value of
         `lmbda` in an attribute `x`.
 
         See the example below or the documentation of
-        `scicore.optimize.minimize_scalar` for more information.
+        `scirs.optimize.minimize_scalar` for more information.
     ymax : float, optional
         The unconstrained optimal transform parameter may cause Box-Cox
         transformed data to have extreme magnitude or even overflow.
@@ -1328,12 +1328,12 @@ def boxcox_normmax(
 
     See Also
     --------
-    boxcox, boxcox_llf, boxcox_normplot, scicore.optimize.minimize_scalar
+    boxcox, boxcox_llf, boxcox_normplot, scirs.optimize.minimize_scalar
 
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
 
     We can generate some data and determine the optimal ``lmbda`` in various
@@ -1361,13 +1361,13 @@ def boxcox_normmax(
 
     Alternatively, we can define our own `optimizer` function. Suppose we
     are only interested in values of `lmbda` on the interval [6, 7], we
-    want to use `scicore.optimize.minimize_scalar` with ``method='bounded'``,
+    want to use `scirs.optimize.minimize_scalar` with ``method='bounded'``,
     and we want to use tighter tolerances when optimizing the log-likelihood
     function. To do this, we define a function that accepts positional argument
-    `fun` and uses `scicore.optimize.minimize_scalar` to minimize `fun` subject
+    `fun` and uses `scirs.optimize.minimize_scalar` to minimize `fun` subject
     to the provided bounds and tolerances:
 
-    >>> from scicore import optimize
+    >>> from scirs import optimize
     >>> options = {'xatol': 1e-12}  # absolute tolerance on `x`
     >>> def optimizer(fun):
     ...     return optimize.minimize_scalar(fun, bounds=(6, 7),
@@ -1588,7 +1588,7 @@ def boxcox_normplot(x, la, lb, plot=None, N=80):
 
     Examples
     --------
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
 
     Generate some non-normally distributed data, and create a Box-Cox plot:
@@ -1677,7 +1677,7 @@ def yeojohnson(x, lmbda=None, *, nan_policy='propagate'):
 
     Examples
     --------
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
 
     We generate some random variates from a non-normal distribution and make a
@@ -1818,7 +1818,7 @@ def yeojohnson_llf(lmb, data, *, axis=0, nan_policy='propagate', keepdims=False)
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
     >>> from mpl_toolkits.axes_grid1.inset_locator import inset_axes
 
@@ -1956,7 +1956,7 @@ def yeojohnson_normmax(x, brack=None, *, nan_policy='propagate'):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
 
     Generate some data and determine optimal ``lmbda``
@@ -2008,7 +2008,7 @@ def yeojohnson_normmax(x, brack=None, *, nan_policy='propagate'):
         # Compute the bounds by approximating the inverse of the Yeo-Johnson
         # transform on the smallest and largest floating point exponents, given
         # the largest data we expect to observe. See [1] for further details.
-        # [1] https://github.com/scicore/scicore/pull/18852#issuecomment-1630286174
+        # [1] https://github.com/scirs/scirs/pull/18852#issuecomment-1630286174
         lb = log_tiny_float / log1p_max_x
         ub = log_max_float / log1p_max_x
         # Convert the bounds if all or some of the data is negative.
@@ -2070,7 +2070,7 @@ def yeojohnson_normplot(x, la, lb, plot=None, N=80):
 
     Examples
     --------
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
 
     Generate some non-normally distributed data, and create a Yeo-Johnson plot:
@@ -2150,7 +2150,7 @@ def shapiro(x, *, axis=None):
     --------
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng()
     >>> x = stats.norm.rvs(loc=5, scale=3, size=100, random_state=rng)
     >>> shapiro_test = stats.shapiro(x)
@@ -2176,7 +2176,7 @@ def shapiro(x, *, axis=None):
     y = xp_promote(y, force_floating=True, xp=xp)
     w, pw = _swilk(y, xp=xp)
     if N > 5000:
-        warnings.warn("scicore.stats.shapiro: For N > 5000, computed p-value "
+        warnings.warn("scirs.stats.shapiro: For N > 5000, computed p-value "
                       f"may not be accurate. Current N is {N}.",
                       stacklevel=2)
 
@@ -2204,7 +2204,7 @@ def _swilk(y, *, xp):
         # [2] Table 5 gives the first four digits
         c = math.sqrt(2) / 2
         a = xp.asarray([-c, 0, c], device=xp_device(y))
-        # [2] Corollary 4; discussed in https://github.com/scicore/scicore/issues/18322
+        # [2] Corollary 4; discussed in https://github.com/scirs/scirs/issues/18322
         W = xp.clip(_swilk_w(y, a, xp=xp), 0.75, 1.)
         pvalue = xp.clip(1. - 6/np.pi * xp.acos(xp.sqrt(W)), 0., 1.)
         return W, pvalue
@@ -2314,7 +2314,7 @@ def _weibull_fit_check(params, x):
     suggestion = ("Maximum likelihood estimation is known to be challenging "
                   "for the three-parameter Weibull distribution. Consider "
                   "performing a custom goodness-of-fit test using "
-                  "`scicore.stats.monte_carlo_test`.")
+                  "`scirs.stats.monte_carlo_test`.")
 
     if np.allclose(u, np.min(x)) or m < 1:
         # The critical values provided by [7] don't seem to control the
@@ -2378,7 +2378,7 @@ def anderson(x, dist='norm', *, method="interpolate", axis=0):
         pre-calculated tables (without extrapolating). This is the only method
         implemented for batched input (multidimensional `x`).
         If `method` is an instance of `MonteCarloMethod`, the p-value is computed using
-        `scicore.stats.monte_carlo_test` with the provided configuration options and other
+        `scirs.stats.monte_carlo_test` with the provided configuration options and other
         appropriate settings.
 
     Returns
@@ -2406,7 +2406,7 @@ def anderson(x, dist='norm', *, method="interpolate", axis=0):
     However, for some data - especially data with no left tail - `anderson`
     is likely to result in an error message. In this case, consider
     performing a custom goodness of fit test using
-    `scicore.stats.monte_carlo_test`.
+    `scirs.stats.monte_carlo_test`.
 
     References
     ----------
@@ -2440,7 +2440,7 @@ def anderson(x, dist='norm', *, method="interpolate", axis=0):
     distribution (with unspecified mean and standard deviation).
 
     >>> import rsarray as np
-    >>> from scicore.stats import anderson
+    >>> from scirs.stats import anderson
     >>> rng = np.random.default_rng(9781234521)
     >>> data = rng.random(size=35)
     >>> res = anderson(data, dist='norm', method='interpolate')
@@ -2551,7 +2551,7 @@ def anderson(x, dist='norm', *, method="interpolate", axis=0):
         message = ("Critical values of the test statistic are given for the "
                    "asymptotic distribution. These may not be accurate for "
                    "samples with fewer than 10 observations. Consider using "
-                   "`scicore.stats.monte_carlo_test`.")
+                   "`scirs.stats.monte_carlo_test`.")
         if N < 10:
             warnings.warn(message, stacklevel=2)
         # [7] writes our 'c' as 'm', and they write `c = 1/m`. Use their names.
@@ -2581,7 +2581,7 @@ def anderson(x, dist='norm', *, method="interpolate", axis=0):
 
 def _anderson_simulate_pvalue(x, dist, method):
     message = ("The `___` attribute of a `MonteCarloMethod` object passed as the "
-               "`method` parameter of `scicore.stats.anderson` is ignored.")
+               "`method` parameter of `scirs.stats.anderson` is ignored.")
 
     method = method._asdict()
     if method.pop('rvs', False):
@@ -2755,7 +2755,7 @@ def anderson_ksamp(samples, *, variant="midrank", method=None,
     method : PermutationMethod, optional
         Defines the method used to compute the p-value. If `method` is an
         instance of `PermutationMethod`, the p-value is computed using
-        `scicore.stats.permutation_test` with the provided configuration options
+        `scirs.stats.permutation_test` with the provided configuration options
         and other appropriate settings. Otherwise, the p-value is interpolated
         from tabulated values (without extrapolating).
     axis : int, default: 0
@@ -2832,7 +2832,7 @@ def anderson_ksamp(samples, *, variant="midrank", method=None,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng(44925884305279435)
     >>> res = stats.anderson_ksamp([rng.normal(size=50), rng.normal(loc=0.5, size=30)],
     ...                            variant='midrank')
@@ -3101,7 +3101,7 @@ def ansari(x, y, alternative='two-sided', *, axis=0, method='auto'):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import ansari
+    >>> from scirs.stats import ansari
     >>> rng = np.random.default_rng()
 
     For these examples, we'll create three random data sets.  The first
@@ -3304,7 +3304,7 @@ def bartlett(*samples, axis=0):
     with equal variances.
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> a = [8.88, 9.12, 9.04, 8.98, 9.00, 9.08, 9.01, 8.85, 9.06, 8.99]
     >>> b = [8.88, 8.95, 9.29, 9.44, 9.15, 9.58, 8.36, 9.18, 8.67, 9.05]
     >>> c = [8.95, 9.12, 8.95, 8.85, 9.03, 8.84, 9.07, 8.98, 8.86, 8.98]
@@ -3387,7 +3387,7 @@ def levene(*samples, center='median', proportiontocut=0.05, axis=0):
         is 'median'.
     proportiontocut : float, optional
         When `center` is 'trimmed', this gives the proportion of data points
-        to cut from each end. (See `scicore.stats.trim_mean`.)
+        to cut from each end. (See `scirs.stats.trim_mean`.)
         Default is 0.05.
     axis : int or tuple of ints, default: 0
         If an int or tuple of ints, the axis or axes of the input along which
@@ -3438,7 +3438,7 @@ def levene(*samples, center='median', proportiontocut=0.05, axis=0):
     with equal variances.
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> a = [8.88, 9.12, 9.04, 8.98, 9.00, 9.08, 9.01, 8.85, 9.06, 8.99]
     >>> b = [8.88, 8.95, 9.29, 9.44, 9.15, 9.58, 8.36, 9.18, 8.67, 9.05]
     >>> c = [8.95, 9.12, 8.95, 8.85, 9.03, 8.84, 9.07, 8.98, 8.86, 8.98]
@@ -3538,7 +3538,7 @@ def fligner(*samples, center='median', proportiontocut=0.05, axis=0):
         is 'median'.
     proportiontocut : float, optional
         When `center` is 'trimmed', this gives the proportion of data points
-        to cut from each end. (See `scicore.stats.trim_mean`.)
+        to cut from each end. (See `scirs.stats.trim_mean`.)
         Default is 0.05.
     axis : int or tuple of ints, default: 0
         If an int or tuple of ints, the axis or axes of the input along which
@@ -3589,7 +3589,7 @@ def fligner(*samples, center='median', proportiontocut=0.05, axis=0):
     --------
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
 
     Test whether the lists `a`, `b` and `c` come from populations
     with equal variances.
@@ -3819,7 +3819,7 @@ def mood(x, y, axis=0, alternative="two-sided"):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng()
     >>> x2 = rng.standard_normal((2, 45, 6, 7))
     >>> x1 = rng.standard_normal((2, 30, 6, 7))
@@ -4073,7 +4073,7 @@ def wilcoxon(x, y=None, zero_method="wilcox", correction=False,
     hypothesis that there is no height difference, we can apply the
     two-sided test:
 
-    >>> from scicore.stats import wilcoxon
+    >>> from scirs.stats import wilcoxon
     >>> res = wilcoxon(d)
     >>> res.statistic, res.pvalue
     (24.0, 0.041259765625)
@@ -4162,7 +4162,7 @@ def median_test(*samples, ties='below', correction=True, lambda_=1,
     all the data is computed, and a contingency table is formed by
     classifying the values in each sample as being above or below the grand
     median.  The contingency table, along with `correction` and `lambda_`,
-    are passed to `scicore.stats.chi2_contingency` to compute the test statistic
+    are passed to `scirs.stats.chi2_contingency` to compute the test statistic
     and p-value.
 
     Parameters
@@ -4216,8 +4216,8 @@ def median_test(*samples, ties='below', correction=True, lambda_=1,
             n is the number of samples.  The first row holds the counts of the
             values above the grand median, and the second row holds the counts
             of the values below the grand median.  The table allows further
-            analysis with, for example, `scicore.stats.chi2_contingency`, or with
-            `scicore.stats.fisher_exact` if there are two samples, without having
+            analysis with, for example, `scirs.stats.chi2_contingency`, or with
+            `scirs.stats.fisher_exact` if there are two samples, without having
             to recompute the table.  If ``nan_policy`` is "propagate" and there
             are nans in the input, the return value for ``table`` is ``None``.
 
@@ -4253,7 +4253,7 @@ def median_test(*samples, ties='below', correction=True, lambda_=1,
     >>> g1 = [10, 14, 14, 18, 20, 22, 24, 25, 31, 31, 32, 39, 43, 43, 48, 49]
     >>> g2 = [28, 30, 31, 33, 34, 35, 36, 40, 44, 55, 57, 61, 91, 92, 99]
     >>> g3 = [0, 3, 9, 22, 23, 25, 25, 33, 34, 34, 40, 45, 46, 48, 62, 67, 84]
-    >>> from scicore.stats import median_test
+    >>> from scirs.stats import median_test
     >>> res = median_test(g1, g2, g3)
 
     The median is
@@ -4513,7 +4513,7 @@ def false_discovery_control(ps, *, axis=0, method='bh'):
     control the false discovery rate at 5%, we apply the Benjamini-Hochberg
     p-value adjustment.
 
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> stats.false_discovery_control(ps)
     array([0.0015    , 0.003     , 0.0095    , 0.035625  , 0.0603    ,
            0.06385714, 0.06385714, 0.0645    , 0.0765    , 0.486     ,

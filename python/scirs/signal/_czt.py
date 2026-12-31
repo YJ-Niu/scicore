@@ -6,7 +6,7 @@ import cmath
 import numbers
 import rsarray as np
 from rsarray import pi, arange
-from scicore.fft import fft, ifft, next_fast_len
+from scirs.fft import fft, ifft, next_fast_len
 
 __all__ = ['czt', 'zoom_fft', 'CZT', 'ZoomFFT', 'czt_points']
 
@@ -57,7 +57,7 @@ def czt_points(m, w=None, a=1+0j):
     Plot the points of a 16-point FFT:
 
     >>> import rsarray as np
-    >>> from scicore.signal import czt_points
+    >>> from scirs.signal import czt_points
     >>> points = czt_points(16)
     >>> import rsplotlib.pyplot as plt
     >>> plt.plot(points.real, points.imag, 'o')
@@ -144,7 +144,7 @@ class CZT:
 
     As this CZT is implemented using the Bluestein algorithm, it can compute
     large prime-length Fourier transforms in O(N log N) time, rather than the
-    O(N**2) time required by the direct DFT calculation.  (`scicore.fft` also
+    O(N**2) time required by the direct DFT calculation.  (`scirs.fft` also
     uses Bluestein's algorithm'.)
 
     (The name "chirp z-transform" comes from the use of a chirp in the
@@ -163,7 +163,7 @@ class CZT:
     --------
     Compute multiple prime-length FFTs:
 
-    >>> from scicore.signal import CZT
+    >>> from scirs.signal import CZT
     >>> import rsarray as np
     >>> a = np.random.rand(7)
     >>> b = np.random.rand(7)
@@ -310,7 +310,7 @@ class ZoomFFT(CZT):
     time.
 
     These functions are implemented using Bluestein's algorithm (as is
-    `scicore.fft`). [2]_
+    `scirs.fft`). [2]_
 
     References
     ----------
@@ -326,7 +326,7 @@ class ZoomFFT(CZT):
     To plot the transform results use something like the following:
 
     >>> import rsarray as np
-    >>> from scicore.signal import ZoomFFT
+    >>> from scirs.signal import ZoomFFT
     >>> t = np.linspace(0, 1, 1021)
     >>> x = np.cos(2*np.pi*15*t) + np.sin(2*np.pi*17*t)
     >>> f1, f2 = 5, 27
@@ -441,8 +441,8 @@ def czt(x, m=None, w=None, a=1+0j, *, axis=-1):
     Its discrete Fourier transform has all of its energy in a single frequency
     bin:
 
-    >>> from scicore.fft import rfft, rfftfreq
-    >>> from scicore.signal import czt, czt_points
+    >>> from scirs.fft import rfft, rfftfreq
+    >>> from scirs.signal import czt, czt_points
     >>> plt.plot(rfftfreq(fs, 1/fs), abs(rfft(x)))
     >>> plt.margins(0, 0.1)
     >>> plt.show()
@@ -546,7 +546,7 @@ def zoom_fft(x, fn, m=None, *, fs=2, endpoint=False, axis=-1):
     To plot the transform results use something like the following:
 
     >>> import rsarray as np
-    >>> from scicore.signal import zoom_fft
+    >>> from scirs.signal import zoom_fft
     >>> t = np.linspace(0, 1, 1021)
     >>> x = np.cos(2*np.pi*15*t) + np.sin(2*np.pi*17*t)
     >>> f1, f2 = 5, 27

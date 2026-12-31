@@ -1,5 +1,5 @@
-from scicore.special._ufuncs import _mathieu_cem, _mathieu_sem
-from scicore.special._ufunc_tools import _with_cache_optimization
+from scirs.special._ufuncs import _mathieu_cem, _mathieu_sem
+from scirs.special._ufunc_tools import _with_cache_optimization
 
 __all__ = ["mathieu_cem", "mathieu_sem"]
 
@@ -50,15 +50,15 @@ _mathieu_cem_doc = (
     ----------
     .. [1] 'Mathieu function'. *Wikipedia*.
            https://en.wikipedia.org/wiki/Mathieu_function
-    .. [2] Stuart Brorson, A New Implementation of the Mathieu Functions for SciCore.
-           https://github.com/brorson/ScicoreMathieuPaper
+    .. [2] Stuart Brorson, A New Implementation of the Mathieu Functions for SciRS.
+           https://github.com/brorson/ScirsMathieuPaper
 
     Examples
     --------
     Plot even Mathieu functions of orders ``2`` and ``4``.
 
     >>> import rsarray as np
-    >>> from scicore import special
+    >>> from scirs import special
     >>> import rsplotlib.pyplot as plt
     >>> m = np.asarray([2, 4])
     >>> q = 50
@@ -82,7 +82,7 @@ mathieu_cem = _with_cache_optimization(
     docstring=_mathieu_cem_doc,
     ufunc=_mathieu_cem,
     cache_arg_indices=[0, 1],
-    module="scicore.special._mathieu",
+    module="scirs.special._mathieu",
 )
 
 
@@ -133,15 +133,15 @@ _mathieu_sem_doc = (
     ----------
     .. [1] 'Mathieu function'. *Wikipedia*.
            https://en.wikipedia.org/wiki/Mathieu_function
-    .. [2] Stuart Brorson, A New Implementation of the Mathieu Functions for SciCore.
-           https://github.com/brorson/ScicoreMathieuPaper
+    .. [2] Stuart Brorson, A New Implementation of the Mathieu Functions for SciRS.
+           https://github.com/brorson/ScirsMathieuPaper
 
     Examples
     --------
     Plot odd Mathieu functions of orders ``2`` and ``4``.
 
     >>> import rsarray as np
-    >>> from scicore import special
+    >>> from scirs import special
     >>> import rsplotlib.pyplot as plt
     >>> m = np.asarray([2, 4])
     >>> q = 50
@@ -164,5 +164,5 @@ mathieu_sem = _with_cache_optimization(
     docstring=_mathieu_sem_doc,
     ufunc=_mathieu_sem,
     cache_arg_indices=[0, 1],
-    module="scicore.special._mathieu",
+    module="scirs.special._mathieu",
 )

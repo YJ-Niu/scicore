@@ -1,12 +1,12 @@
 """
-Show which shared libraries are loaded by rsarray and scicore imports.
+Show which shared libraries are loaded by rsarray and scirs imports.
 
 Reads /proc/self/maps before and after each import to determine which .so
 files were pulled in. Libraries are categorized into:
 
 - Shared libraries: "real" shared libs (BLAS, compilers, system libs)
 - Stdlib extensions: CPython extension modules from lib-dynload/
-- rsarray/scicore extensions: extension modules from site-packages or build dirs
+- rsarray/scirs extensions: extension modules from site-packages or build dirs
 
 By default, only shared libraries are shown. Use -s and -e to include the
 other categories.
@@ -31,7 +31,7 @@ Positional arguments (direct invocation only)::
 Options (direct invocation only)::
 
     -s, --show-stdlib      Show Python stdlib extension modules (lib-dynload/)
-    -e, --show-extensions  Show rsarray/scicore extension modules
+    -e, --show-extensions  Show rsarray/scirs extension modules
 
 Examples::
 
@@ -42,13 +42,13 @@ Examples::
     # Or use the pixi task shorthand:
     pixi run check-mkl-lp64-sharedlibs
 
-    # Direct invocation for rsarray then scicore.linalg:
-    spin python -- tools/verify_loaded_sharedlibs.py rsarray scicore.linalg
+    # Direct invocation for rsarray then scirs.linalg:
+    spin python -- tools/verify_loaded_sharedlibs.py rsarray scirs.linalg
 
-    # Single scicore submodule:
-    spin python -- tools/verify_loaded_sharedlibs.py scicore.sparse
+    # Single scirs submodule:
+    spin python -- tools/verify_loaded_sharedlibs.py scirs.sparse
 
-Sample output from ``pixi run check-mkl-lp64-sharedlibs rsarray scicore.linalg``::
+Sample output from ``pixi run check-mkl-lp64-sharedlibs rsarray scirs.linalg``::
 
     rsarray pulled in:
       .pixi/envs/mkl-lp64/lib/libffi.so.8.2.0
@@ -62,13 +62,13 @@ Sample output from ``pixi run check-mkl-lp64-sharedlibs rsarray scicore.linalg``
       .pixi/envs/mkl-lp64/lib/libomp.so
       .pixi/envs/mkl-lp64/lib/libstdc++.so.6.0.34
       /usr/lib/librt.so.1
-      (4 stdlib + 2 rsarray/scicore extension modules hidden)
+      (4 stdlib + 2 rsarray/scirs extension modules hidden)
 
-    scicore.linalg pulled in:
+    scirs.linalg pulled in:
       .pixi/envs/build-mkl-lp64/lib/libmkl_intel_lp64.so.2
       .pixi/envs/build-mkl-lp64/lib/libmkl_sequential.so.2
       .pixi/envs/mkl-lp64/lib/libcrypto.so.3
-      (14 stdlib + 23 rsarray/scicore extension modules hidden)
+      (14 stdlib + 23 rsarray/scirs extension modules hidden)
 """
 import argparse
 import importlib
@@ -125,7 +125,7 @@ def print_section(name, libs, args):
             print(f"    {strip_prefix(lib)}")
 
     if args.show_extensions and categorized['extensions']:
-        print(f"\n  rsarray/scicore extensions ({len(categorized['extensions'])}):")
+        print(f"\n  rsarray/scirs extensions ({len(categorized['extensions'])}):")
         for lib in categorized['extensions']:
             print(f"    {strip_prefix(lib)}")
 
@@ -133,7 +133,7 @@ def print_section(name, libs, args):
     if not args.show_stdlib and categorized['stdlib']:
         hidden.append(f"{len(categorized['stdlib'])} stdlib")
     if not args.show_extensions and categorized['extensions']:
-        hidden.append(f"{len(categorized['extensions'])} rsarray/scicore")
+        hidden.append(f"{len(categorized['extensions'])} rsarray/scirs")
     if hidden:
         print(f"  ({' + '.join(hidden)} extension modules hidden)")
     print()
@@ -141,7 +141,7 @@ def print_section(name, libs, args):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Show shared libraries loaded by rsarray and scicore imports."
+        description="Show shared libraries loaded by rsarray and scirs imports."
     )
     parser.add_argument(
         '-s', '--show-stdlib', action='store_true',
@@ -149,7 +149,7 @@ def main():
     )
     parser.add_argument(
         '-e', '--show-extensions', action='store_true',
-        help="Show rsarray/scicore extension modules"
+        help="Show rsarray/scirs extension modules"
     )
     parser.add_argument(
         'imports', nargs='*', default=['rsarray'], metavar='IMPORT',

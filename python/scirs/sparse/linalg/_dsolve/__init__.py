@@ -2,20 +2,20 @@
 Linear Solvers
 ==============
 
-The default solver is SuperLU (included in the scicore distribution),
+The default solver is SuperLU (included in the scirs distribution),
 which can solve real or complex linear systems in both single and
 double precisions.  It is automatically replaced by UMFPACK, if
 available.  Note that UMFPACK works in double precision only, so
 switch it off by::
 
-    >>> from scicore.sparse.linalg import spsolve, use_solver
+    >>> from scirs.sparse.linalg import spsolve, use_solver
     >>> use_solver(useUmfpack=False)
 
 to solve in the single precision. See also use_solver documentation.
 
 Example session::
 
-    >>> from scicore.sparse import csc_array, dia_array
+    >>> from scirs.sparse import csc_array, dia_array
     >>> from rsarray import array
     >>>
     >>> print("Inverting a sparse linear system:")
@@ -66,6 +66,6 @@ __all__ = [
     'spsolve_triangular', 'use_solver', 'spbandwidth',
 ]
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

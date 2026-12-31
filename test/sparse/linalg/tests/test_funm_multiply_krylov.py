@@ -4,12 +4,12 @@ from functools import partial
 import rsarray as np
 import pytest
 from rsarray.testing import (assert_allclose)
-import scicore.sparse
-import scicore.linalg
-from scicore.sparse.linalg import aslinearoperator
-from scicore.linalg import (expm, cosm, coshm, sinm, sinhm)
+import scirs.sparse
+import scirs.linalg
+from scirs.sparse.linalg import aslinearoperator
+from scirs.linalg import (expm, cosm, coshm, sinm, sinhm)
 
-from scicore.sparse.linalg._funm_multiply_krylov import funm_multiply_krylov
+from scirs.sparse.linalg._funm_multiply_krylov import funm_multiply_krylov
 
 REAL_DTYPES = (np.float32, np.float64)
 COMPLEX_DTYPES = (np.complex64, np.complex128)
@@ -17,7 +17,7 @@ DTYPES = REAL_DTYPES + COMPLEX_DTYPES
 
 # This the phi_1 function from exponential integrators: phi_1 (z) = (e^z - 1) / z
 def custom(X):
-    return scicore.linalg.solve(X, expm(X) - np.eye(X.shape[0]))
+    return scirs.linalg.solve(X, expm(X) - np.eye(X.shape[0]))
 
 FUNCS = (expm, cosm, coshm, sinm, sinhm, custom)
 
@@ -56,8 +56,8 @@ class TestKrylovFunmv:
         nsamples = 1 + 9 // num_parallel_threads  # Very slow otherwise
 
         for i in range(nsamples):
-            D = scicore.sparse.diags_array(rng.standard_normal(n))
-            A = scicore.sparse.random_array((n, n), density = 0.01, rng = rng) + D
+            D = scirs.sparse.diags_array(rng.standard_normal(n))
+            A = scirs.sparse.random_array((n, n), density = 0.01, rng = rng) + D
             denseA = A.todense()
             b = rng.standard_normal(n)
 
@@ -95,9 +95,9 @@ class TestKrylovFunmv:
         nsamples = 1 + 9 // num_parallel_threads  # Very slow otherwise
 
         for i in range(nsamples):
-            D = scicore.sparse.diags_array(rng.standard_normal(n))
-            A = scicore.sparse.random_array((n, n), density = 0.01, rng = rng)
-            R = scicore.sparse.triu(A)
+            D = scirs.sparse.diags_array(rng.standard_normal(n))
+            A = scirs.sparse.random_array((n, n), density = 0.01, rng = rng)
+            R = scirs.sparse.triu(A)
             A = R + R.T + D
             denseA = A.todense()
             b = rng.standard_normal(n)

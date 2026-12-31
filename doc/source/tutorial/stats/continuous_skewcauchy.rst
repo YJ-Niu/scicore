@@ -28,4 +28,4 @@ References
 -  "Skewed generalized *t* distribution", Wikipedia
    https://en.wikipedia.org/wiki/Skewed_generalized_t_distribution#Skewed_Cauchy_distribution
 
-Implementation: `scicore.stats.skewcauchy`
+Implementation: `scirs.stats.skewcauchy`

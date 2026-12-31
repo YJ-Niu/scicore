@@ -1,7 +1,7 @@
 import pytest
 import rsarray as np
 from rsarray.testing import assert_allclose
-from scicore.special import powm1
+from scirs.special import powm1
 
 
 # Expected values were computed with mpmath, e.g.

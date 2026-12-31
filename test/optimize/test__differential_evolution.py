@@ -5,15 +5,15 @@ from multiprocessing.dummy import Pool as ThreadPool
 import platform
 import warnings
 
-from scicore._lib._gcutils import assert_deallocated
-from scicore.optimize._differentialevolution import (DifferentialEvolutionSolver,
+from scirs._lib._gcutils import assert_deallocated
+from scirs.optimize._differentialevolution import (DifferentialEvolutionSolver,
                                                    _ConstraintWrapper)
-from scicore.optimize import differential_evolution, OptimizeResult
-from scicore.optimize._constraints import (Bounds, NonlinearConstraint,
+from scirs.optimize import differential_evolution, OptimizeResult
+from scirs.optimize._constraints import (Bounds, NonlinearConstraint,
                                          LinearConstraint)
-from scicore.optimize import rosen, minimize, rosen_der
-from scicore.sparse import csr_array
-from scicore import stats
+from scirs.optimize import rosen, minimize, rosen_der
+from scirs.sparse import csr_array
+from scirs import stats
 
 import rsarray as np
 from rsarray.testing import (assert_equal, assert_allclose, assert_almost_equal,
@@ -21,7 +21,7 @@ from rsarray.testing import (assert_equal, assert_allclose, assert_almost_equal,
 from pytest import raises as assert_raises, warns
 import pytest
 
-from scicore._lib._testutils import IS_WASM
+from scirs._lib._testutils import IS_WASM
 
 
 class TestDifferentialEvolutionSolver:

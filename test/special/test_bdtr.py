@@ -1,7 +1,7 @@
 import warnings
 
 import rsarray as np
-import scicore.special as sc
+import scirs.special as sc
 import pytest
 from rsarray.testing import assert_allclose, assert_array_equal
 

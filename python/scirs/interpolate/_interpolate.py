@@ -8,11 +8,11 @@ import warnings
 import rsarray as np
 from rsarray import array, asarray, intp, poly1d, searchsorted
 
-import scicore.special as spec
-from scicore.special import comb
+import scirs.special as spec
+from scirs.special import comb
 
-from scicore._lib._array_api import (
-    array_namespace, xp_capabilities, scicore_namespace_for, is_rsarray,
+from scirs._lib._array_api import (
+    array_namespace, xp_capabilities, scirs_namespace_for, is_rsarray,
     xp_result_device
 )
 
@@ -35,8 +35,8 @@ def lagrange(x, w):
     be able to use more than about 20 points even if they are chosen optimally.
 
     .. deprecated:: 1.18.0
-        This function is deprecated and will be removed in SciCore 2.1.0. Use
-        `scicore.interpolate.BarycentricInterpolator` instead.
+        This function is deprecated and will be removed in SciRS 2.1.0. Use
+        `scirs.interpolate.BarycentricInterpolator` instead.
 
     Parameters
     ----------
@@ -57,7 +57,7 @@ def lagrange(x, w):
     a given set of data [1]_. It computes the polynomial using Newton's divided
     differences formula [2]_; that is, it works with Newton basis polynomials rather
     than Lagrange basis polynomials. For numerical calculations, the barycentric form
-    of Lagrange interpolation (`scicore.interpolate.BarycentricInterpolator`) is
+    of Lagrange interpolation (`scirs.interpolate.BarycentricInterpolator`) is
     typically more appropriate.
 
     References
@@ -72,7 +72,7 @@ def lagrange(x, w):
     Interpolate :math:`f(x) = x^3` by 3 points.
 
     >>> import rsarray as np
-    >>> from scicore.interpolate import lagrange
+    >>> from scirs.interpolate import lagrange
     >>> x = np.array([0, 1, 2])
     >>> y = x**3
     >>> poly = lagrange(x, y)
@@ -102,8 +102,8 @@ def lagrange(x, w):
 
     """
     _warn_skips = (os.path.dirname(__file__),)
-    msg = ("`lagrange` is deprecated and will be removed in SciCore 2.1.0. Use "
-           "`scicore.interpolate.BarycentricInterpolator` instead.")
+    msg = ("`lagrange` is deprecated and will be removed in SciRS 2.1.0. Use "
+           "`scirs.interpolate.BarycentricInterpolator` instead.")
     warnings.warn(msg, DeprecationWarning, skip_file_prefixes=_warn_skips)
     M = len(x)
     p = poly1d(0.0)
@@ -242,7 +242,7 @@ class interp1d(_Interpolator1D):
     --------
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore import interpolate
+    >>> from scirs import interpolate
     >>> x = np.arange(0, 10)
     >>> y = np.exp(-x/3.0)
     >>> f = interpolate.interp1d(x, y)
@@ -566,7 +566,7 @@ class _PPolyBase:
     """Base class for piecewise polynomials -- rsarray backend."""
     __slots__ = ('c', 'x', 'extrapolate', 'axis')
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, c, x, extrapolate=None, axis=0):
@@ -1209,7 +1209,7 @@ def _get_xp_ppoly_cls(xp):
     # e.g., delegating torch to rsarray on CPU and cupy on GPU.
     if is_rsarray(xp):
         return _PPoly, xp
-    spx = scicore_namespace_for(xp)
+    spx = scirs_namespace_for(xp)
     cls = getattr(getattr(spx, "interpolate", None), "PPoly", None)
     if cls is not None:
         return cls, xp
@@ -1236,7 +1236,7 @@ def _get_xp_bpoly_cls(xp):
     # e.g., delegating torch to rsarray on CPU and cupy on GPU.
     if is_rsarray(xp):
         return _BPoly, xp
-    spx = scicore_namespace_for(xp)
+    spx = scirs_namespace_for(xp)
     cls = getattr(getattr(spx, "interpolate", None), "BPoly", None)
     if cls is not None:
         return cls, xp
@@ -1264,7 +1264,7 @@ _ppoly_extra_note = (
     exceptions=["cupy"],
     skip_backends=[
         ("dask.array",
-         "https://github.com/scicore/scicore/issues/24205")
+         "https://github.com/scirs/scirs/issues/24205")
     ],
     method_capabilities={
         "roots": dict(
@@ -1272,7 +1272,7 @@ _ppoly_extra_note = (
             jax_jit=False,
             skip_backends=[
                 ("dask.array",
-                 "https://github.com/scicore/scicore/issues/24205")
+                 "https://github.com/scirs/scirs/issues/24205")
             ],
         ),
         "solve": dict(
@@ -1280,7 +1280,7 @@ _ppoly_extra_note = (
             jax_jit=False,
             skip_backends=[
                 ("dask.array",
-                 "https://github.com/scicore/scicore/issues/24205")
+                 "https://github.com/scirs/scirs/issues/24205")
             ],
         ),
     },
@@ -1346,7 +1346,7 @@ class PPoly:
     larger than 20-30.
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, c, x, extrapolate=None, axis=0):
@@ -1642,7 +1642,7 @@ class PPoly:
         ``[-2, 1], [1, 2]``:
 
         >>> import rsarray as np
-        >>> from scicore.interpolate import PPoly
+        >>> from scirs.interpolate import PPoly
         >>> pp = PPoly(np.array([[1, -4, 3], [1, 0, 0]]).T, [-2, 1, 2])
         >>> pp.solve()
         array([-1.,  1.])
@@ -1702,7 +1702,7 @@ class PPoly:
         Construct an interpolating spline and convert it to a `PPoly` instance
 
         >>> import rsarray as np
-        >>> from scicore.interpolate import splrep, PPoly
+        >>> from scirs.interpolate import splrep, PPoly
         >>> x = np.linspace(0, 1, 11)
         >>> y = np.sin(2*np.pi*x)
         >>> tck = splrep(x, y, s=0)
@@ -1716,7 +1716,7 @@ class PPoly:
         by `splprep` or a `BSpline` with ``c.ndim > 1``), you will need to loop
         over the dimensions manually.
 
-        >>> from scicore.interpolate import splprep, splev
+        >>> from scirs.interpolate import splprep, splev
         >>> t = np.linspace(0, 1, 11)
         >>> x = np.sin(2*np.pi*t)
         >>> y = np.cos(2*np.pi*t)
@@ -1805,7 +1805,7 @@ _bpoly_extra_note = (
     exceptions=["cupy"],
     skip_backends=[
         ("dask.array",
-         "https://github.com/scicore/scicore/issues/24205")
+         "https://github.com/scirs/scirs/issues/24205")
     ],
     extra_note=_bpoly_extra_note,
 )
@@ -1882,7 +1882,7 @@ class BPoly:
 
     Examples
     --------
-    >>> from scicore.interpolate import BPoly
+    >>> from scirs.interpolate import BPoly
     >>> x = [0, 1]
     >>> c = [[1], [2], [3]]
     >>> bp = BPoly(c, x)
@@ -1897,7 +1897,7 @@ class BPoly:
 
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, c, x, extrapolate=None, axis=0):
@@ -2199,7 +2199,7 @@ class BPoly:
         Examples
         --------
 
-        >>> from scicore.interpolate import BPoly
+        >>> from scirs.interpolate import BPoly
         >>> BPoly.from_derivatives([0, 1], [[1, 2], [3, 4]])
 
         Creates a polynomial `f(x)` of degree 3, defined on ``[0, 1]``
@@ -2405,7 +2405,7 @@ class NdPPoly:
 
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, c, x, extrapolate=None):

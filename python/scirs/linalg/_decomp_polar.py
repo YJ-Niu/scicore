@@ -1,6 +1,6 @@
 import rsarray as np
-from scicore._lib._util import _apply_over_batch
-from scicore.linalg._decomp_svd import svd
+from scirs._lib._util import _apply_over_batch
+from scirs.linalg._decomp_svd import svd
 
 
 __all__ = ['polar']
@@ -53,7 +53,7 @@ def polar(a, side="right"):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import polar
+    >>> from scirs.linalg import polar
     >>> a = np.array([[1, -1], [2, 4]])
     >>> u, p = polar(a)
     >>> u

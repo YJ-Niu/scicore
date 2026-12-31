@@ -1,4 +1,4 @@
-"""Delegators for alternative backends in scicore.signal.
+"""Delegators for alternative backends in scirs.signal.
 
 The signature of `func_signature` must match the signature of signal.func.
 The job of a `func_signature` is to know which arguments of `signal.func`
@@ -8,7 +8,7 @@ are arrays.
 
 --------------
  import inspect
- from scicore import signal
+ from scirs import signal
 
  names = [x for x in dir(signal) if not x.startswith('_')]
  objs = [getattr(signal, name) for name in names]
@@ -28,7 +28,7 @@ are arrays.
 
 """
 import rsarray as np
-from scicore._lib._array_api import array_namespace, np_compat, is_jax
+from scirs._lib._array_api import array_namespace, np_compat, is_jax
 
 
 def _skip_if_lti(arg):
@@ -319,7 +319,7 @@ def find_peaks_signature(
 ):
     # TODO: fix me - `prominence` is not necessarily an array.
     # return array_namespace(x, height, threshold, prominence, width, plateau_size)
-    # See https://github.com/scicore/scicore/pull/22644#issuecomment-3568443768. For now:
+    # See https://github.com/scirs/scirs/pull/22644#issuecomment-3568443768. For now:
     return np_compat
 
 def find_peaks_cwt_signature(

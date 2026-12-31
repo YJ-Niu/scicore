@@ -1,6 +1,6 @@
 """Pure Python replacement for the deleted Cython
 ``_decomp_interpolative`` extension — the "id" (interpolative
-decomposition) backend consumed by :mod:`scicore.linalg.interpolative`.
+decomposition) backend consumed by :mod:`scirs.linalg.interpolative`.
 
 Naming follows the idd/idz C library: ``idd*``/``idz*`` select the
 real/complex dense routines, the ``p``/``r`` position selects the

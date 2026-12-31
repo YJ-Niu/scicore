@@ -25,16 +25,16 @@ from ._highspy._core import(
     HighsModelStatus,
     simplex_constants as s_c,  # [1]
 )
-from scicore.sparse import csc_array, vstack, issparse
+from scirs.sparse import csc_array, vstack, issparse
 
 # [1]: Directly importing from "._highspy._core.simplex_constants"
 # causes problems when reloading.
-# See https://github.com/scicore/scicore/pull/22869 for details.
+# See https://github.com/scirs/scirs/pull/22869 for details.
 
-def _highs_to_scicore_status_message(highs_status, highs_message):
-    """Converts HiGHS status number/message to SciCore status number/message"""
+def _highs_to_scirs_status_message(highs_status, highs_message):
+    """Converts HiGHS status number/message to SciRS status number/message"""
 
-    scicore_statuses_messages = {
+    scirs_statuses_messages = {
         None: (4, "HiGHS did not provide a status code. "),
         HighsModelStatus.kNotset: (4, ""),
         HighsModelStatus.kLoadError: (4, ""),
@@ -53,12 +53,12 @@ def _highs_to_scicore_status_message(highs_status, highs_message):
         HighsModelStatus.kUnboundedOrInfeasible: (4, "The problem is unbounded "
                                                   "or infeasible. ")}
     unrecognized = (4, "The HiGHS status code was not recognized. ")
-    scicore_status, scicore_message = (
-        scicore_statuses_messages.get(highs_status, unrecognized))
+    scirs_status, scirs_message = (
+        scirs_statuses_messages.get(highs_status, unrecognized))
     hstat = int(highs_status) if highs_status is not None else None
-    scicore_message = (f"{scicore_message}"
+    scirs_message = (f"{scirs_message}"
                      f"(HiGHS Status {hstat}: {highs_message})")
-    return scicore_status, scicore_message
+    return scirs_status, scirs_message
 
 
 def _replace_inf(x):
@@ -104,7 +104,7 @@ def _linprog_highs(lp, solver, time_limit=None, presolve=True,
     Parameters
     ----------
     lp :  _LPProblem
-        A ``scicore.optimize._linprog_util._LPProblem`` ``namedtuple``.
+        A ``scirs.optimize._linprog_util._LPProblem`` ``namedtuple``.
     solver : "ipm" or "simplex" or None
         Which HiGHS solver to use.  If ``None``, "simplex" will be used.
 
@@ -378,10 +378,10 @@ def _linprog_highs(lp, solver, time_limit=None, presolve=True,
 
     # this needs to be updated if we start choosing the solver intelligently
 
-    # Convert to scicore-style status and message
+    # Convert to scirs-style status and message
     highs_status = res.get('status', None)
     highs_message = res.get('message', None)
-    status, message = _highs_to_scicore_status_message(highs_status,
+    status, message = _highs_to_scirs_status_message(highs_status,
                                                      highs_message)
 
     x = res['x'] # is None if not set

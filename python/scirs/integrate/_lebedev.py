@@ -29,7 +29,7 @@
 import rsarray as np
 from rsarray import pi, zeros, sqrt
 
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 
 
 __all__ = ['lebedev_rule']
@@ -5414,7 +5414,7 @@ def lebedev_rule(n):
 
     >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
-    >>> from scicore.integrate import lebedev_rule
+    >>> from scirs.integrate import lebedev_rule
     >>>
     >>> def f(x):
     ...     return np.exp(x[0])

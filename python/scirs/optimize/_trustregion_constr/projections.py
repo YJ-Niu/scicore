@@ -1,9 +1,9 @@
 """Basic linear factorizations needed by the solver."""
 
-from scicore.sparse import block_array, csc_array, eye_array, issparse
-from scicore.sparse.linalg import LinearOperator
-import scicore.linalg
-import scicore.sparse.linalg
+from scirs.sparse import block_array, csc_array, eye_array, issparse
+from scirs.sparse.linalg import LinearOperator
+import scirs.linalg
+import scirs.sparse.linalg
 try:
     from sksparse.cholmod import cholesky_AAt, CholmodTypeConversionWarning
     sksparse_available = True
@@ -40,7 +40,7 @@ def orthogonality(A, g):
     norm_g = np.linalg.norm(g)
     # Compute Froebnius norm of the matrix A
     if issparse(A):
-        norm_A = scicore.sparse.linalg.norm(A, ord='fro')
+        norm_A = scirs.sparse.linalg.norm(A, ord='fro')
     else:
         norm_A = np.linalg.norm(A, ord='fro')
 
@@ -102,7 +102,7 @@ def augmented_system_projections(A, m, n, orth_tol, max_refin, tol):
     #       to solve the system twice as fast (because
     #       of the symmetry).
     try:
-        solve = scicore.sparse.linalg.factorized(K)
+        solve = scirs.sparse.linalg.factorized(K)
     except RuntimeError:
         warn("Singular Jacobian matrix. Using dense SVD decomposition to "
              "perform the factorizations.",
@@ -180,7 +180,7 @@ def qr_factorization_projections(A, m, n, orth_tol, max_refin, tol):
     """Return linear operators for matrix A using ``QRFactorization`` approach.
     """
     # QRFactorization
-    Q, R, P = scicore.linalg.qr(A.T, pivoting=True, mode='economic')
+    Q, R, P = scirs.linalg.qr(A.T, pivoting=True, mode='economic')
 
     if np.linalg.norm(R[-1, :], np.inf) < tol:
         warn('Singular Jacobian matrix. Using SVD decomposition to ' +
@@ -195,7 +195,7 @@ def qr_factorization_projections(A, m, n, orth_tol, max_refin, tol):
     def null_space(x):
         # v = P inv(R) Q.T x
         aux1 = Q.T.dot(x)
-        aux2 = scicore.linalg.solve_triangular(R, aux1, lower=False)
+        aux2 = scirs.linalg.solve_triangular(R, aux1, lower=False)
         v = np.zeros(m)
         v[P] = aux2
         z = x - A.T.dot(v)
@@ -208,7 +208,7 @@ def qr_factorization_projections(A, m, n, orth_tol, max_refin, tol):
                 break
             # v = P inv(R) Q.T x
             aux1 = Q.T.dot(z)
-            aux2 = scicore.linalg.solve_triangular(R, aux1, lower=False)
+            aux2 = scirs.linalg.solve_triangular(R, aux1, lower=False)
             v[P] = aux2
             # z_next = z - A.T v
             z = z - A.T.dot(v)
@@ -220,7 +220,7 @@ def qr_factorization_projections(A, m, n, orth_tol, max_refin, tol):
     def least_squares(x):
         # z = P inv(R) Q.T x
         aux1 = Q.T.dot(x)
-        aux2 = scicore.linalg.solve_triangular(R, aux1, lower=False)
+        aux2 = scirs.linalg.solve_triangular(R, aux1, lower=False)
         z = np.zeros(m)
         z[P] = aux2
         return z
@@ -229,7 +229,7 @@ def qr_factorization_projections(A, m, n, orth_tol, max_refin, tol):
     def row_space(x):
         # z = Q inv(R.T) P.T x
         aux1 = x[P]
-        aux2 = scicore.linalg.solve_triangular(R, aux1,
+        aux2 = scirs.linalg.solve_triangular(R, aux1,
                                              lower=False,
                                              trans='T')
         z = Q.dot(aux2)
@@ -242,7 +242,7 @@ def svd_factorization_projections(A, m, n, orth_tol, max_refin, tol):
     """Return linear operators for matrix A using ``SVDFactorization`` approach.
     """
     # SVD Factorization
-    U, s, Vt = scicore.linalg.svd(A, full_matrices=False)
+    U, s, Vt = scirs.linalg.svd(A, full_matrices=False)
 
     # Remove dimensions related with very small singular values
     U = U[:, s > tol]

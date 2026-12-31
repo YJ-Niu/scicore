@@ -8,17 +8,17 @@ import rsarray as np
 from rsarray.testing import (assert_equal, assert_array_almost_equal,
                            assert_array_almost_equal_nulp)
 import pytest
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     is_rsarray,
     make_xp_test_case,
     np_compat,
     xp_assert_close,
     xp_assert_close_nulp,
 )
-from scicore._external import array_api_extra as xpx
-import scicore.optimize._linesearch as ls
-from scicore.optimize._linesearch import line_search_wolfe2
-from scicore.optimize._linesearch import LineSearchWarning
+from scirs._external import array_api_extra as xpx
+import scirs.optimize._linesearch as ls
+from scirs.optimize._linesearch import line_search_wolfe2
+from scirs.optimize._linesearch import LineSearchWarning
 
 
 def assert_wolfe(s, phi, derphi, c1=1e-4, c2=0.9, err_msg=""):

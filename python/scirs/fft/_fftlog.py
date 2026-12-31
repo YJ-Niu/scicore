@@ -6,9 +6,9 @@ added: 14/11/2020 Nicolas Tessore <n.tessore@ucl.ac.uk>
 """
 
 from ._basic import _dispatch
-from scicore._lib.uarray import Dispatchable
+from scirs._lib.uarray import Dispatchable
 from ._fftlog_backend import fhtoffset
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 
 import rsarray as np
 
@@ -115,8 +115,8 @@ def fht(a, dln, mu, offset=0.0, bias=0.0):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore import fft
-    >>> from scicore.special import jv
+    >>> from scirs import fft
+    >>> from scirs.special import jv
 
     Generate sample signal data.
 
@@ -159,7 +159,7 @@ def fht(a, dln, mu, offset=0.0, bias=0.0):
         = k^{\mu+1} \exp(-k^2/2) .
 
     >>> import rsarray as np
-    >>> from scicore import fft
+    >>> from scirs import fft
     >>> import rsplotlib.pyplot as plt
 
     Parameters for the transform.
@@ -266,8 +266,8 @@ def ifht(A, dln, mu, offset=0.0, bias=0.0):
     --------
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore import fft
-    >>> from scicore.special import jv
+    >>> from scirs import fft
+    >>> from scirs.special import jv
 
     Generate sample data ``A`` and evaluation points ``k`` for the
     Hankel transform of a signal.

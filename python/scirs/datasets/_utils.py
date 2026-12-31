@@ -2,7 +2,7 @@ import os
 import shutil
 from ._registry import method_files_map
 
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 
 try:
     import platformdirs
@@ -12,16 +12,16 @@ except ImportError:
 
 def _clear_cache(datasets, cache_dir=None, method_map=None):
     if method_map is None:
-        # Use SciCore Datasets method map
+        # Use SciRS Datasets method map
         method_map = method_files_map
     if cache_dir is None:
         # Use default cache_dir path
         if platformdirs is None:
             # platformdirs is pooch dependency
             raise ImportError("Missing optional dependency 'pooch' required "
-                              "for scicore.datasets module. Please use pip or "
+                              "for scirs.datasets module. Please use pip or "
                               "conda to install 'pooch'.")
-        cache_dir = platformdirs.user_cache_dir("scicore-data")
+        cache_dir = platformdirs.user_cache_dir("scirs-data")
 
     if not os.path.exists(cache_dir):
         print(f"Cache Directory {cache_dir} doesn't exist. Nothing to clear.")
@@ -60,7 +60,7 @@ def _clear_cache(datasets, cache_dir=None, method_map=None):
 @xp_capabilities(out_of_scope=True)
 def clear_cache(datasets=None):
     """
-    Cleans the SciCore datasets cache directory.
+    Cleans the SciRS datasets cache directory.
 
     Parameters
     ----------
@@ -70,7 +70,7 @@ def clear_cache(datasets=None):
 
     Examples
     --------
-    >>> from scicore import datasets
+    >>> from scirs import datasets
     >>> ascent_array = datasets.ascent()
     >>> ascent_array.shape
     (512, 512)

@@ -36,7 +36,7 @@
 """
 
 import rsarray as np
-from scicore.linalg import norm
+from scirs.linalg import norm
 from ._isolve.iterative import _get_atol_rtol
 
 __all__ = ['funm_multiply_krylov']
@@ -158,7 +158,7 @@ def funm_multiply_krylov(f, A, b, *, assume_a = "general", t = 1.0, atol = 0.0,
     A : {sparse array, ndarray, LinearOperator}
         A real or complex N-by-N matrix.
         Alternatively, `A` can be a linear operator which can
-        produce ``Ax`` using, e.g., ``scicore.sparse.linalg.LinearOperator``.
+        produce ``Ax`` using, e.g., ``scirs.sparse.linalg.LinearOperator``.
     b : ndarray
         A vector to multiply the ``f(tA)`` with.
     assume_a : str, optional
@@ -212,9 +212,9 @@ def funm_multiply_krylov(f, A, b, *, assume_a = "general", t = 1.0, atol = 0.0,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csr_array
-    >>> from scicore.sparse.linalg import funm_multiply_krylov
-    >>> from scicore.linalg import expm, solve
+    >>> from scirs.sparse import csr_array
+    >>> from scirs.sparse.linalg import funm_multiply_krylov
+    >>> from scirs.linalg import expm, solve
     >>> A = csr_array([[3, 2, 0], [1, -1, 0], [0, 5, 1]], dtype=float)
     >>> b = np.array([2, 4, -1], dtype=float)
     >>> t = 0.1
@@ -257,12 +257,12 @@ def funm_multiply_krylov(f, A, b, *, assume_a = "general", t = 1.0, atol = 0.0,
     """
 
     if assume_a not in {'hermitian', 'general', 'her', 'gen'}:
-        raise ValueError(f'scicore.sparse.linalg.funm_multiply_krylov: {assume_a} '
+        raise ValueError(f'scirs.sparse.linalg.funm_multiply_krylov: {assume_a} '
                          'is not a recognized matrix structure')
     is_hermitian = (assume_a == 'her') or (assume_a == 'hermitian')
 
     if len(b.shape) != 1:
-        raise ValueError("scicore.sparse.linalg.funm_multiply_krylov: "
+        raise ValueError("scirs.sparse.linalg.funm_multiply_krylov: "
                          "argument 'b' must be a 1D array.")
     n = b.shape[0]
 
@@ -273,11 +273,11 @@ def funm_multiply_krylov(f, A, b, *, assume_a = "general", t = 1.0, atol = 0.0,
     max_restarts = int(max_restarts)
 
     if restart_every_m <= 0:
-        raise ValueError("scicore.sparse.linalg.funm_multiply_krylov: "
+        raise ValueError("scirs.sparse.linalg.funm_multiply_krylov: "
                          "argument 'restart_every_m' must be positive.")
 
     if max_restarts <= 0:
-            raise ValueError("scicore.sparse.linalg.funm_multiply_krylov: "
+            raise ValueError("scirs.sparse.linalg.funm_multiply_krylov: "
                              "argument 'max_restarts' must be positive.")
 
     m = restart_every_m

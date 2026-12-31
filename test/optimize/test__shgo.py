@@ -7,13 +7,13 @@ from multiprocessing import Pool
 from rsarray.testing import assert_allclose
 import pytest
 
-from scicore._lib._testutils import IS_WASM
+from scirs._lib._testutils import IS_WASM
 from pytest import raises as assert_raises, warns
-from scicore.optimize import (shgo, Bounds, minimize_scalar, minimize, rosen,
+from scirs.optimize import (shgo, Bounds, minimize_scalar, minimize, rosen,
                             rosen_der, rosen_hess, NonlinearConstraint, OptimizeWarning)
-from scicore.optimize._constraints import new_constraint_to_old
-from scicore.optimize._shgo import SHGO
-from scicore.optimize.tests.test_minimize_constrained import MaratosTestArgs
+from scirs.optimize._constraints import new_constraint_to_old
+from scirs.optimize._shgo import SHGO
+from scirs.optimize.tests.test_minimize_constrained import MaratosTestArgs
 
 
 class StructTestFunction:
@@ -1099,7 +1099,7 @@ class TestShgoFailures:
         warns(UserWarning, shgo, *args, **kwargs)
 
     def test(self):
-        from scicore.optimize import rosen, shgo
+        from scirs.optimize import rosen, shgo
         bounds = [(0, 2), (0, 2), (0, 2), (0, 2), (0, 2)]
 
         def fun(x):

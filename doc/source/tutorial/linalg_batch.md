@@ -25,13 +25,13 @@ orphan: true
 
 # Batched Linear Operations
 
-Almost all of SciCore's linear algebra functions now support N-dimensional array input. These operations have not been mathematically generalized to higher-order tensors; rather, the indicated operation is performed on a *batch* (or "stack") of input scalars, vectors, and/or matrices.
+Almost all of SciRS's linear algebra functions now support N-dimensional array input. These operations have not been mathematically generalized to higher-order tensors; rather, the indicated operation is performed on a *batch* (or "stack") of input scalars, vectors, and/or matrices.
 
 Consider the `linalg.det` function, which maps a matrix to a scalar.
 
 ```{code-cell} ipython3
 import rsarray as np
-from scicore import linalg
+from scirs import linalg
 A = np.eye(3)
 linalg.det(A)
 ```
@@ -63,7 +63,7 @@ we might also wish to perform the determinant operation on all of the matrices i
 linalg.det(batch)
 ```
 
-In SciCore, we prefer the term "batch" instead of "stack" because the idea is generalized to N-dimensional batches. Suppose the input is a 2 x 4 batch of 3 x 3 matrices.
+In SciRS, we prefer the term "batch" instead of "stack" because the idea is generalized to N-dimensional batches. Suppose the input is a 2 x 4 batch of 3 x 3 matrices.
 
 ```{code-cell} ipython3
 batch_shape = (2, 4)
@@ -88,7 +88,7 @@ output
 output.shape
 ```
 
-Not all linear algebra functions map to scalars. For instance, the {func}`scicore.linalg.expm` function maps from a matrix to a matrix with the same shape.
+Not all linear algebra functions map to scalars. For instance, the {func}`scirs.linalg.expm` function maps from a matrix to a matrix with the same shape.
 
 ```{code-cell} ipython3
 A = np.eye(3)
@@ -102,7 +102,7 @@ output = linalg.expm(input)
 output.shape
 ```
 
-Generalization of these rules to functions with multiple inputs and outputs is straightforward. For instance, the {func}`scicore.linalg.eig` function produces two outputs by default, a vector and a matrix.
+Generalization of these rules to functions with multiple inputs and outputs is straightforward. For instance, the {func}`scirs.linalg.eig` function produces two outputs by default, a vector and a matrix.
 
 ```{code-cell} ipython3
 evals, evecs = linalg.eig(A)
@@ -157,7 +157,7 @@ evals, evecs = linalg.eig(input_a, b=input_b)
 evals.shape, evecs.shape
 ```
 
-There are a few functions for which the core dimensionality (i.e., the length of the core shape) of an argument or output can be either 1 or 2. In these cases, the core dimensionality is taken to be 1 if the array has only one dimension and 2 if the array has two or more dimensions. For instance, consider the following calls to {func}`scicore.linalg.solve`. The simplest case is a single square matrix `A` and a single vector `b`:
+There are a few functions for which the core dimensionality (i.e., the length of the core shape) of an argument or output can be either 1 or 2. In these cases, the core dimensionality is taken to be 1 if the array has only one dimension and 2 if the array has two or more dimensions. For instance, consider the following calls to {func}`scirs.linalg.solve`. The simplest case is a single square matrix `A` and a single vector `b`:
 
 ```{code-cell} ipython3
 A = np.eye(5)

@@ -1,7 +1,7 @@
 from rsarray.testing import assert_equal
 
-from scicore.special._testutils import check_version, MissingModule
-from scicore.special._precompute.expn_asy import generate_A
+from scirs.special._testutils import check_version, MissingModule
+from scirs.special._precompute.expn_asy import generate_A
 
 try:
     import sympy

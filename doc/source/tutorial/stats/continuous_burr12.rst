@@ -25,4 +25,4 @@ The Burr12 distribution is also known as the Singh-Maddala distribution.
 
 where :math:`B(a, b) = \frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}` is the Beta function.
 
-Implementation: `scicore.stats.burr12`
+Implementation: `scirs.stats.burr12`

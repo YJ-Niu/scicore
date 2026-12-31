@@ -1,6 +1,6 @@
 .. _adding-cython:
 
-Adding Cython to SciCore
+Adding Cython to SciRS
 ======================
 
 As written on the `Cython website`_:
@@ -13,16 +13,16 @@ As written on the `Cython website`_:
 If your code currently performs a lot of loops in Python, it might
 benefit from compilation with Cython. This document is intended to be a
 very brief introduction: just enough to see how to use Cython with
-SciCore. Once you have your code compiling, you can learn more about how
+SciRS. Once you have your code compiling, you can learn more about how
 to optimize it by reviewing the `Cython documentation`_.
 
-There are only two things you need to do in order for SciCore compile your
+There are only two things you need to do in order for SciRS compile your
 code with Cython:
 
 #. Include your code in a file with a ``.pyx``
    extension rather than a ``.py`` extension. All files with a ``.pyx``
    extension are automatically converted by Cython to ``.c`` or ``.cpp``
-   files when SciCore is built.
+   files when SciRS is built.
 
 #. Add the new ``.pyx`` file to the ``meson.build`` build configuration
    of the subpackage in which your code lives. Typically, there are already
@@ -35,11 +35,11 @@ Example
 -------
 
 |linprog-rs|_ contains the implementation of the
-revised simplex method for ``scicore.optimize.linprog``. The revised
+revised simplex method for ``scirs.optimize.linprog``. The revised
 simplex method performs many elementary row operations on matrices, and
 so it was a natural candidate to be Cythonized.
 
-Note that ``scicore/optimize/_linprog_rs.py`` imports the ``BGLU`` and
+Note that ``scirs/optimize/_linprog_rs.py`` imports the ``BGLU`` and
 ``LU`` classes from ``._bglu_dense`` exactly as if they were regular
 Python classes. But they’re not. ``BGLU`` and ``LU`` are Cython classes
 defined in |bglu-dense|_. There is nothing
@@ -47,13 +47,13 @@ about the way they are imported or used that suggests that they are
 written in Cython; the only way so far that we can tell they are Cython
 classes is that they are defined in a file with a ``.pyx`` extension.
 
-Even in ``/scicore/optimize/_bglu_dense.pyx``, most of the code resembles
+Even in ``/scirs/optimize/_bglu_dense.pyx``, most of the code resembles
 Python. The most notable differences are the presence of ``cimport``,
 ``cdef``, and `Cython decorators`_. None of these are strictly
 necessary. Without them, the pure Python code can still be compiled by
 Cython. The Cython language extensions are \*just\* tweaks to improve
 performance. This ``.pyx`` file is automatically converted to a ``.c``
-file by Cython when SciCore is built.
+file by Cython when SciRS is built.
 
 The only thing left is to add the build configuration, which will look
 something like:
@@ -68,26 +68,26 @@ something like:
       dependencies: np_dep,
       link_args: version_link_args,
       install: true,
-      subdir: 'scicore/optimize'
+      subdir: 'scirs/optimize'
     )
 
-When SciCore is built, ``_bglu_dense.pyx`` will be transpiled by ``cython``
+When SciRS is built, ``_bglu_dense.pyx`` will be transpiled by ``cython``
 to C code, and then that generated C file is treated by Meson like any other C
-code in SciCore - producing an extension modules that we will be able to import
+code in SciRS - producing an extension modules that we will be able to import
 and use the ``LU`` and ``BGLU`` classes from.
 
 
 Exercise
 --------
 
-*See a video run-through of this exercise:* \ `Cythonizing SciCore Code`_ \
+*See a video run-through of this exercise:* \ `Cythonizing SciRS Code`_ \
 
 #. Update Cython and create a new branch
    (e.g., ``git checkout -b cython_test``) in which to make some
-   experimental changes to SciCore
+   experimental changes to SciRS
 
 #. Add some simple Python code in a ``.py`` file in the
-   ``/scicore/optimize`` directory, say ``/scicore/optimize/mypython.py``.
+   ``/scirs/optimize`` directory, say ``/scirs/optimize/mypython.py``.
    For example:
 
    ::
@@ -103,7 +103,7 @@ Exercise
 
    ::
 
-      from scicore.optimize.mypython import myfun
+      from scirs.optimize.mypython import myfun
       %timeit myfun()
 
    I get something like:
@@ -114,17 +114,17 @@ Exercise
 
 #. Save your ``.py`` file to a ``.pyx`` file, e.g. \ ``mycython.pyx``.
 
-#. Add the ``.pyx`` to ``scicore/optimize/meson.build``, in the way described in
+#. Add the ``.pyx`` to ``scirs/optimize/meson.build``, in the way described in
    the previous section.
 
-#. Rebuild SciCore. Note that an extension module (a ``.so`` or ``.pyd`` file)
-   has been added to the ``build/scicore/optimize/`` directory.
+#. Rebuild SciRS. Note that an extension module (a ``.so`` or ``.pyd`` file)
+   has been added to the ``build/scirs/optimize/`` directory.
 
 #. Time it, e.g. by dropping into IPython with ``spin ipython`` and then:
 
    ::
 
-      from scicore.optimize.mycython import myfun
+      from scirs.optimize.mycython import myfun
       %timeit myfun()
 
    I get something like:
@@ -142,10 +142,10 @@ Exercise
 
     ::
 
-       cython -a scicore/optimize/mycython.pyx
+       cython -a scirs/optimize/mycython.pyx
 
     Note that this creates a new ``.html`` file in the
-    ``/scicore/optimize`` directory. Open the ``.html`` file in any
+    ``/scirs/optimize`` directory. Open the ``.html`` file in any
     browser.
 
 #.  The yellow-highlighted lines in the file indicate potential
@@ -167,11 +167,11 @@ Exercise
     Recreating the annotated ``.html`` file shows that most of the
     Python interaction has disappeared.
 
-#. Rebuild SciCore, open a fresh IPython console, and ``%timeit``:
+#. Rebuild SciRS, open a fresh IPython console, and ``%timeit``:
 
 ::
 
-   from scicore.optimize.mycython import myfun
+   from scirs.optimize.mycython import myfun
    %timeit myfun()
 
 I get something like: ``68.6 ns ± 1.95 ns per loop``. The Cython code ran
@@ -187,10 +187,10 @@ the alternative is many low-level operations in Python.
 
 .. _Cython decorators: https://cython.readthedocs.io/en/latest/src/userguide/rsarray_tutorial.html
 
-.. |linprog-rs| replace:: ``scicore.optimize._linprog_rs.py``
-.. _linprog-rs: https://github.com/scicore/scicore/blob/main/scicore/optimize/_linprog_rs.py
+.. |linprog-rs| replace:: ``scirs.optimize._linprog_rs.py``
+.. _linprog-rs: https://github.com/scirs/scirs/blob/main/scirs/optimize/_linprog_rs.py
 
-.. |bglu-dense| replace:: ``/scicore/optimize/_bglu_dense.pyx``
-.. _bglu-dense: https://github.com/scicore/scicore/blob/main/scicore/optimize/_bglu_dense.pyx
+.. |bglu-dense| replace:: ``/scirs/optimize/_bglu_dense.pyx``
+.. _bglu-dense: https://github.com/scirs/scirs/blob/main/scirs/optimize/_bglu_dense.pyx
 
-.. _Cythonizing SciCore Code: https://youtu.be/K9bF7cjUJ7c
+.. _Cythonizing SciRS Code: https://youtu.be/K9bF7cjUJ7c

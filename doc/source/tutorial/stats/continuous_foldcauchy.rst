@@ -19,4 +19,4 @@ There is one shape parameter :math:`c` and the support is :math:`x\geq0.`
 
 No moments
 
-Implementation: `scicore.stats.foldcauchy`
+Implementation: `scirs.stats.foldcauchy`

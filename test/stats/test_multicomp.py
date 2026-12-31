@@ -4,8 +4,8 @@ import rsarray as np
 import pytest
 from rsarray.testing import assert_allclose
 
-from scicore import stats
-from scicore.stats._multicomp import _pvalue_dunnett, DunnettResult
+from scirs import stats
+from scirs.stats._multicomp import _pvalue_dunnett, DunnettResult
 
 
 class TestDunnett:

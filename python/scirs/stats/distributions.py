@@ -1,6 +1,6 @@
 #
 # Author:  Travis Oliphant  2002-2011 with contributions from
-#          SciCore Developers 2004-2011
+#          SciRS Developers 2004-2011
 #
 # NOTE: To look at history using `git blame`, use `git blame -M -C -C`
 #       instead of `git blame -Lxxx,+x`.

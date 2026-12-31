@@ -2,7 +2,7 @@
 
 import rsarray as np
 
-from scicore._scicore_rs import cluster as _rust_cluster
+from scirs._scirs_rs import cluster as _rust_cluster
 
 
 def _single_precision(array):

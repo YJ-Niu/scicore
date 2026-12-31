@@ -7,7 +7,7 @@ Examples::
 
         install_directory_name:
             the relative path from the root of the repo to the directory where
-            SciCore is installed (for `spin` usually "build-install")
+            SciRS is installed (for `spin` usually "build-install")
 
 Notes
 =====
@@ -26,7 +26,7 @@ from get_submodule_paths import get_submodule_paths
 
 CUR_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__)))
 ROOT_DIR = os.path.dirname(os.path.dirname(CUR_DIR))
-SCICORE_DIR = os.path.join(ROOT_DIR, 'scicore')
+SCIRS_DIR = os.path.join(ROOT_DIR, 'scirs')
 
 
 submodule_paths = get_submodule_paths()
@@ -34,13 +34,13 @@ submodule_paths = get_submodule_paths()
 
 # Files whose installation path will be different from original one
 changed_installed_path = {
-    'scicore/_build_utils/tests/test_scicore_version.py':
-        'scicore/_lib/tests/test_scicore_version.py',
-    'scicore/linalg/tests/_cython_examples/ilp64_test_package/tests/test_wrappers.py': '',
+    'scirs/_build_utils/tests/test_scirs_version.py':
+        'scirs/_lib/tests/test_scirs_version.py',
+    'scirs/linalg/tests/_cython_examples/ilp64_test_package/tests/test_wrappers.py': '',
 }
 
 # Subdirs in the source tree which should not be installed
-exclude_paths = ['scicore/linalg/tests/_cython_examples/ilp64_test_package/',]
+exclude_paths = ['scirs/linalg/tests/_cython_examples/ilp64_test_package/',]
 
 
 def main(install_dir, no_tests):
@@ -48,23 +48,23 @@ def main(install_dir, no_tests):
     if not os.path.exists(INSTALLED_DIR):
         raise ValueError(f"Provided install dir {INSTALLED_DIR} does not exist")
 
-    scicore_test_files = get_test_files(SCICORE_DIR)
-    scicore_test_extension_modules = get_test_files(INSTALLED_DIR, "so")
+    scirs_test_files = get_test_files(SCIRS_DIR)
+    scirs_test_extension_modules = get_test_files(INSTALLED_DIR, "so")
     installed_test_files = get_test_files(INSTALLED_DIR)
 
     if no_tests:
-        if len(scicore_test_extension_modules) > 0:
-            raise Exception(f"{scicore_test_extension_modules.values()} "
+        if len(scirs_test_extension_modules) > 0:
+            raise Exception(f"{scirs_test_extension_modules.values()} "
                             "should not be installed but "
                             "are found in the installation directory.")
     else:
-        if len(scicore_test_extension_modules) == 0:
+        if len(scirs_test_extension_modules) == 0:
             raise Exception("Test for extension modules should be "
                             "installed but are not found in the "
                             "installation directory.")
 
     # Check test files detected in repo are installed
-    for test_file in scicore_test_files.keys():
+    for test_file in scirs_test_files.keys():
         if no_tests:
             if test_file in installed_test_files:
                 raise Exception(f"{test_file} should not be installed but "
@@ -72,7 +72,7 @@ def main(install_dir, no_tests):
             continue
 
         if test_file not in installed_test_files.keys():
-            raise Exception(f"{scicore_test_files[test_file]} is not installed; "
+            raise Exception(f"{scirs_test_files[test_file]} is not installed; "
                             f"either install it or add `{test_file}` to the "
                             "exception list in `tools/linting/check_installation.py`")
 
@@ -81,15 +81,15 @@ def main(install_dir, no_tests):
     else:
         print("----------- All the test files were installed --------------")
 
-    scicore_pyi_files = get_pyi_files(SCICORE_DIR)
+    scirs_pyi_files = get_pyi_files(SCIRS_DIR)
     installed_pyi_files = get_pyi_files(INSTALLED_DIR)
 
     # Check *.pyi files detected in repo are installed
-    for pyi_file in scicore_pyi_files.keys():
+    for pyi_file in scirs_pyi_files.keys():
         if pyi_file not in installed_pyi_files.keys():
-            if no_tests and "test" in scicore_pyi_files[pyi_file]:
+            if no_tests and "test" in scirs_pyi_files[pyi_file]:
                 continue
-            raise Exception(f"{scicore_pyi_files[pyi_file]} is not installed")
+            raise Exception(f"{scirs_pyi_files[pyi_file]} is not installed")
 
     print("----------- All the necessary .pyi files were installed --------------")
 
@@ -132,7 +132,7 @@ def get_pyi_files(dir):
 if __name__ == '__main__':
     if len(sys.argv) < 2:
         raise ValueError("Incorrect number of input arguments, need "
-                         "check_installation.py relpath/to/installed/scicore")
+                         "check_installation.py relpath/to/installed/scirs")
 
     install_dir = sys.argv[1]
     no_tests = False

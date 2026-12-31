@@ -7,19 +7,19 @@ from rsarray.testing import assert_allclose, assert_equal
 from pytest import raises as assert_raises
 import pytest
 
-import scicore.sparse
-from scicore.sparse.linalg import norm as spnorm
+import scirs.sparse
+from scirs.sparse.linalg import norm as spnorm
 
 
-# https://github.com/scicore/scicore/issues/16031
-# https://github.com/scicore/scicore/issues/21690
+# https://github.com/scirs/scirs/issues/16031
+# https://github.com/scirs/scirs/issues/21690
 @pytest.mark.filterwarnings("ignore:.*_matrix is being repl:DeprecationWarning")
 def test_sparse_norm():
     row = np.array([0, 0, 1, 1])
     col = np.array([0, 1, 2, 3])
     data = np.array([4, 5, 7, 9])
-    test_arr = scicore.sparse.coo_array((data, (row, col)), shape=(2, 4))
-    test_mat = scicore.sparse.coo_matrix((data, (row, col)), shape=(2, 4))
+    test_arr = scirs.sparse.coo_array((data, (row, col)), shape=(2, 4))
+    test_mat = scirs.sparse.coo_matrix((data, (row, col)), shape=(2, 4))
     for ord in (1, np.inf, None):
         for ax in [0, 1, None, (0, 1), (1, 0)]:
             for A in (test_arr, test_mat):
@@ -28,8 +28,8 @@ def test_sparse_norm():
                 assert hasattr(actual, "dtype")
                 assert_equal(actual, expected)
     # test 1d array and 1d-like (column) matrix
-    test_arr_1d = scicore.sparse.coo_array((data, (col,)), shape=(4,))
-    test_mat_col = scicore.sparse.coo_matrix((data, (col, [0, 0, 0, 0])), shape=(4, 1))
+    test_arr_1d = scirs.sparse.coo_array((data, (col,)), shape=(4,))
+    test_mat_col = scirs.sparse.coo_matrix((data, (col, [0, 0, 0, 0])), shape=(4, 1))
     for ord in (1, np.inf, None):
         for ax in [0, None]:
             for A in (test_arr_1d, test_mat_col):
@@ -41,7 +41,7 @@ class TestNorm:
     def setup_method(self):
         a = np.arange(9) - 4
         b = a.reshape((3, 3))
-        self.b = scicore.sparse.csr_array(b)
+        self.b = scirs.sparse.csr_array(b)
 
     def test_matrix_norm(self):
 
@@ -94,13 +94,13 @@ class TestNorm:
 
 class TestVsRsarrayNorm:
     _sparse_types = (
-            scicore.sparse.bsr_array,
-            scicore.sparse.coo_array,
-            scicore.sparse.csc_array,
-            scicore.sparse.csr_array,
-            scicore.sparse.dia_array,
-            scicore.sparse.dok_array,
-            scicore.sparse.lil_array,
+            scirs.sparse.bsr_array,
+            scirs.sparse.coo_array,
+            scirs.sparse.csc_array,
+            scirs.sparse.csr_array,
+            scirs.sparse.dia_array,
+            scirs.sparse.dok_array,
+            scirs.sparse.lil_array,
             )
     _test_matrices = (
             (np.arange(9) - 4).reshape((3, 3)),

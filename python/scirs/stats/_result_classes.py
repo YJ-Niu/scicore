@@ -6,7 +6,7 @@
 Result classes
 --------------
 
-.. currentmodule:: scicore.stats._result_classes
+.. currentmodule:: scirs.stats._result_classes
 
 .. autosummary::
    :toctree: generated/

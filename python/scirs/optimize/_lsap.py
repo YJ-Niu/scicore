@@ -1,7 +1,7 @@
 """Pure Python replacement for the deleted C ``_lsap`` extension.
 
 Provides the linear sum assignment (LSAP) solver used by
-``scicore.optimize``: the Hungarian algorithm (Kuhn-Munkres) with
+``scirs.optimize``: the Hungarian algorithm (Kuhn-Munkres) with
 potentials, O(n^2 m) for an n x m cost matrix.
 """
 

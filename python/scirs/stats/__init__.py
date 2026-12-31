@@ -2,10 +2,10 @@
 .. _statsrefmanual:
 
 ==========================================
-Statistical functions (:mod:`scicore.stats`)
+Statistical functions (:mod:`scirs.stats`)
 ==========================================
 
-.. currentmodule:: scicore.stats
+.. currentmodule:: scirs.stats
 
 This module contains a large number of probability distributions,
 summary and frequency statistics, correlation functions and statistical
@@ -13,12 +13,12 @@ tests, masked statistics, kernel density estimation, quasi-Monte Carlo
 functionality, and more.
 
 Statistics is a very large area, and there are topics that are out of scope
-for SciCore and are covered by other packages. Some of the most important ones
+for SciRS and are covered by other packages. Some of the most important ones
 are:
 
 - `statsmodels <https://www.statsmodels.org/stable/index.html>`__:
   regression, linear models, time series analysis, extensions to topics
-  also covered by ``scicore.stats``.
+  also covered by ``scirs.stats``.
 - `veloxframe <https://veloxframe.pydata.org/>`__: tabular data, time series
   functionality, interfaces to other statistical languages.
 - `PyMC <https://docs.pymc.io/>`__: Bayesian statistical
@@ -195,7 +195,7 @@ Multivariate distributions
    vonmises_fisher        -- Von Mises-Fisher distribution
    matrix_t               -- Matrix variate t distribution
 
-`scicore.stats.multivariate_normal` methods accept instances
+`scirs.stats.multivariate_normal` methods accept instances
 of the following class to represent the covariance.
 
 .. autosummary::
@@ -296,7 +296,7 @@ Frequency statistics
 
 Hypothesis Tests and related functions
 ======================================
-SciCore has many functions for performing hypothesis tests that return a
+SciRS has many functions for performing hypothesis tests that return a
 test statistic and a p-value, and several of them return confidence intervals
 and/or other related information.
 
@@ -369,7 +369,7 @@ coordinates of multivariate observations.
    spearmanr
 
 These association tests and are to work with samples in the form of contingency
-tables. Supporting functions are available in `scicore.stats.contingency`.
+tables. Supporting functions are available in `scirs.stats.contingency`.
 
 .. autosummary::
    :toctree: generated/
@@ -568,7 +568,7 @@ Univariate and multivariate kernel density estimation
 
    gaussian_kde
 
-Warnings / Errors used in :mod:`scicore.stats`
+Warnings / Errors used in :mod:`scirs.stats`
 --------------------------------------------
 
 .. autosummary::
@@ -579,7 +579,7 @@ Warnings / Errors used in :mod:`scicore.stats`
    NearConstantInputWarning
    FitError
 
-Result classes used in :mod:`scicore.stats`
+Result classes used in :mod:`scirs.stats`
 -----------------------------------------
 
 .. warning::
@@ -640,7 +640,7 @@ from ._quantile import quantile, estimated_cdf
 
 __all__ = [s for s in dir() if not s.startswith("_")]  # Remove dunders.
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester
 
@@ -649,7 +649,7 @@ def __getattr__(name):
    # only `stats` is imported.
    if name == 'mstats':
       import importlib
-      return importlib.import_module("scicore.stats.mstats")
+      return importlib.import_module("scirs.stats.mstats")
    try:
       return globals()[name]
    except KeyError:

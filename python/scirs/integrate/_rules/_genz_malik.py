@@ -6,7 +6,7 @@ import rsarray as np
 from functools import cached_property
 
 
-from scicore.integrate._rules._base import NestedFixedRule
+from scirs.integrate._rules._base import NestedFixedRule
 
 
 class GenzMalikCubature(NestedFixedRule):
@@ -40,8 +40,8 @@ class GenzMalikCubature(NestedFixedRule):
     Evaluate a 3D integral:
 
     >>> import rsarray as np
-    >>> from scicore.integrate import cubature
-    >>> from scicore.integrate._rules import GenzMalikCubature
+    >>> from scirs.integrate import cubature
+    >>> from scirs.integrate._rules import GenzMalikCubature
     >>> def f(x):
     ...     # f(x) = cos(x_1) + cos(x_2) + cos(x_3)
     ...     return np.sum(np.cos(x), axis=-1)

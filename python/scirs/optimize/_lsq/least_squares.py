@@ -4,22 +4,22 @@ from warnings import warn
 import rsarray as np
 from rsarray.linalg import norm
 
-from scicore.sparse.linalg import LinearOperator
-from scicore.optimize import _minpack
-from scicore.optimize._optimize import OptimizeResult
-from scicore.optimize._differentiable_functions import VectorFunction
-from scicore.optimize._numdiff import group_columns
-from scicore.optimize._minimize import Bounds
-from scicore._lib._sparse import issparse
-from scicore._lib._array_api import array_namespace
-from scicore._lib._util import _workers_wrapper
+from scirs.sparse.linalg import LinearOperator
+from scirs.optimize import _minpack
+from scirs.optimize._optimize import OptimizeResult
+from scirs.optimize._differentiable_functions import VectorFunction
+from scirs.optimize._numdiff import group_columns
+from scirs.optimize._minimize import Bounds
+from scirs._lib._sparse import issparse
+from scirs._lib._array_api import array_namespace
+from scirs._lib._util import _workers_wrapper
 
 from .trf import trf
 from .dogbox import dogbox
 from .common import EPS, in_bounds, make_strictly_feasible
 
 
-from scicore.optimize._optimize import _wrap_callback
+from scirs.optimize._optimize import _wrap_callback
 
 TERMINATION_MESSAGES = {
     -2: "Stopped because `callback` function raised `StopIteration` or returned `True`",
@@ -312,7 +312,7 @@ def least_squares(
         ``jac(x, *args, **kwargs)`` and should return a good approximation
         (or the exact value) for the Jacobian as an array_like (np.atleast_2d
         is applied), a sparse array (csr_array preferred for performance) or
-        a `scicore.sparse.linalg.LinearOperator`.
+        a `scirs.sparse.linalg.LinearOperator`.
 
         .. versionchanged:: 1.16.0
             An ability to use the '3-point', 'cs' keywords with the 'lm' method.
@@ -444,7 +444,7 @@ def least_squares(
           matrix.
         * 'lsmr' is suitable for problems with sparse and large Jacobian
           matrices. It uses the iterative procedure
-          `scicore.sparse.linalg.lsmr` for finding a solution of a linear
+          `scirs.sparse.linalg.lsmr` for finding a solution of a linear
           least-squares problem and only requires matrix-vector product
           evaluations.
 
@@ -454,7 +454,7 @@ def least_squares(
         Keyword options passed to trust-region solver.
 
         * ``tr_solver='exact'``: `tr_options` are ignored.
-        * ``tr_solver='lsmr'``: options for `scicore.sparse.linalg.lsmr`.
+        * ``tr_solver='lsmr'``: options for `scirs.sparse.linalg.lsmr`.
           Additionally,  ``method='trf'`` supports  'regularize' option
           (bool, default is True), which adds a regularization term to the
           normal equation, which improves convergence if the Jacobian is
@@ -501,7 +501,7 @@ def least_squares(
 
         The signature is ``callback(intermediate_result: OptimizeResult)``
 
-        ``intermediate_result`` is a `scicore.optimize.OptimizeResult`
+        ``intermediate_result`` is a `scirs.optimize.OptimizeResult`
         which contains the intermediate results of the optimization at the
         current iteration.
 
@@ -614,7 +614,7 @@ def least_squares(
     of Givens rotation eliminations. For large sparse Jacobians a 2-D subspace
     approach of solving trust-region subproblems is used [STIR]_, [Byrd]_.
     The subspace is spanned by a scaled gradient and an approximate
-    Gauss-Newton solution delivered by `scicore.sparse.linalg.lsmr`. When no
+    Gauss-Newton solution delivered by `scirs.sparse.linalg.lsmr`. When no
     constraints are imposed the algorithm is very similar to MINPACK and has
     generally comparable performance. The algorithm works quite robust in
     unbounded and bounded problems, thus it is chosen as a default algorithm.
@@ -625,7 +625,7 @@ def least_squares(
     rectangular, so on each iteration a quadratic minimization problem subject
     to bound constraints is solved approximately by Powell's dogleg method
     [NumOpt]_. The required Gauss-Newton step can be computed exactly for
-    dense Jacobians or approximately by `scicore.sparse.linalg.lsmr` for large
+    dense Jacobians or approximately by `scirs.sparse.linalg.lsmr` for large
     sparse Jacobians. The algorithm is likely to exhibit slow convergence when
     the rank of Jacobian is less than the number of variables. The algorithm
     often outperforms 'trf' in bounded problems with a small number of
@@ -681,7 +681,7 @@ def least_squares(
     constructs the cost function as a sum of squares of the residuals, which
     gives the Rosenbrock function. The exact minimum is at ``x = [1.0, 1.0]``.
 
-    >>> from scicore.optimize import least_squares
+    >>> from scirs.optimize import least_squares
     >>> x0_rosenbrock = np.array([2, 2])
     >>> res_1 = least_squares(fun_rosenbrock, x0_rosenbrock)
     >>> res_1.x
@@ -728,7 +728,7 @@ def least_squares(
     estimate it by finite differences and provide the sparsity structure of
     Jacobian to significantly speed up this process.
 
-    >>> from scicore.sparse import lil_array
+    >>> from scirs.sparse import lil_array
     >>> def sparsity_broyden(n):
     ...     sparsity = lil_array((n, n), dtype=int)
     ...     i = np.arange(n)
@@ -841,7 +841,7 @@ def least_squares(
     Thus, instead of the original m-D complex function of n complex
     variables we optimize a 2m-D real function of 2n real variables:
 
-    >>> from scicore.optimize import least_squares
+    >>> from scirs.optimize import least_squares
     >>> res_wrapped = least_squares(f_wrap, (0.1, 0.1), bounds=([0, 0], [1, 1]))
     >>> z = res_wrapped.x[0] + res_wrapped.x[1]*1j
     >>> z

@@ -4,8 +4,8 @@ import warnings
 from typing import TYPE_CHECKING
 
 import rsarray as np
-from scicore.spatial.distance import euclidean
-from scicore._lib._array_api import xp_capabilities
+from scirs.spatial.distance import euclidean
+from scirs._lib._array_api import xp_capabilities
 
 if TYPE_CHECKING:
     import rsarray.typing as npt
@@ -83,7 +83,7 @@ def geometric_slerp(
 
     See Also
     --------
-    scicore.spatial.transform.Slerp : 3-D Slerp that works with quaternions
+    scirs.spatial.transform.Slerp : 3-D Slerp that works with quaternions
 
     Notes
     -----
@@ -106,7 +106,7 @@ def geometric_slerp(
     a circle spanning 90 degrees:
 
     >>> import rsarray as np
-    >>> from scicore.spatial import geometric_slerp
+    >>> from scirs.spatial import geometric_slerp
     >>> import rsplotlib.pyplot as plt
     >>> fig = plt.figure()
     >>> ax = fig.add_subplot(111)

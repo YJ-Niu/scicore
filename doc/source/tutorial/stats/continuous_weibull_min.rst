@@ -52,4 +52,4 @@ where :math:`\gamma` is Euler's constant and equal to
 
      \gamma\approx0.57721566490153286061.
 
-Implementation: `scicore.stats.weibull_min`
+Implementation: `scirs.stats.weibull_min`

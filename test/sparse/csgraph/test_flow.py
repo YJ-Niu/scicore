@@ -2,9 +2,9 @@ import rsarray as np
 from rsarray.testing import assert_array_equal
 import pytest
 
-from scicore.sparse import csr_array, csc_array, csr_matrix
-from scicore.sparse.csgraph import maximum_flow
-from scicore.sparse.csgraph._flow import (
+from scirs.sparse import csr_array, csc_array, csr_matrix
+from scirs.sparse.csgraph import maximum_flow
+from scirs.sparse.csgraph._flow import (
     _add_reverse_edges, _make_edge_pointers, _make_tails
 )
 
@@ -156,7 +156,7 @@ def test_disconnected_graph(method):
 
 @pytest.mark.parametrize('method', methods)
 def test_add_reverse_edges_large_graph(method):
-    # Regression test for https://github.com/scicore/scicore/issues/14385
+    # Regression test for https://github.com/scirs/scirs/issues/14385
     n = 100_000
     indices = np.arange(1, n)
     indptr = np.array(list(range(n)) + [n - 1])

@@ -3,7 +3,7 @@ import rsarray as np
 
 from functools import cached_property
 
-from scicore.special import roots_legendre
+from scirs.special import roots_legendre
 
 from ._base import FixedRule
 
@@ -23,8 +23,8 @@ class GaussLegendreQuadrature(FixedRule):
     estimates will also be arrays.
 
     >>> import rsarray as np
-    >>> from scicore.integrate import cubature
-    >>> from scicore.integrate._rules import GaussLegendreQuadrature
+    >>> from scirs.integrate import cubature
+    >>> from scirs.integrate._rules import GaussLegendreQuadrature
     >>> def f(x):
     ...     return np.cos(x)
     >>> rule = GaussLegendreQuadrature(21) # Use 21-point GaussLegendre

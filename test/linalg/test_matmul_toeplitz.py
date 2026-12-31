@@ -2,7 +2,7 @@
 """
 
 import rsarray as np
-from scicore.linalg import toeplitz, matmul_toeplitz
+from scirs.linalg import toeplitz, matmul_toeplitz
 
 from pytest import raises as assert_raises
 from rsarray.testing import assert_allclose

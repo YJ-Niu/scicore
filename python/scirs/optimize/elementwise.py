@@ -1,15 +1,15 @@
 """
 ===================================================================
-Elementwise Scalar Optimization (:mod:`scicore.optimize.elementwise`)
+Elementwise Scalar Optimization (:mod:`scirs.optimize.elementwise`)
 ===================================================================
 
-.. currentmodule:: scicore.optimize.elementwise
+.. currentmodule:: scirs.optimize.elementwise
 
 This module provides a collection of functions for root finding and
 minimization of scalar, real-valued functions of one variable. Unlike their
-counterparts in the base :mod:`scicore.optimize` namespace, these functions work
+counterparts in the base :mod:`scirs.optimize` namespace, these functions work
 elementwise, enabling the solution of many related problems in an efficient,
-vectorized call. Furthermore, when environment variable ``SCICORE_ARRAY_API=1``,
+vectorized call. Furthermore, when environment variable ``SCIRS_ARRAY_API=1``,
 these functions can accept non-rsarray, array API standard compatible arrays and
 perform all calculations using the corresponding array library (e.g. PyTorch,
 JAX, CuPy).

@@ -226,7 +226,7 @@ class mat_struct:
     """Placeholder for holding read data from structs.
 
     We use instances of this class when the user passes False as a value to the
-    ``struct_as_record`` parameter of the :func:`scicore.io.loadmat` function.
+    ``struct_as_record`` parameter of the :func:`scirs.io.loadmat` function.
     """
     pass
 
@@ -235,7 +235,7 @@ class MatlabObject(np.ndarray):
     """Subclass of ndarray to signal this is a matlab object.
 
     This is a simple subclass of :class:`rsarray.ndarray` meant to be used
-    by :func:`scicore.io.loadmat` and should not be instantiated directly.
+    by :func:`scirs.io.loadmat` and should not be instantiated directly.
 
     Parameters
     ----------
@@ -264,7 +264,7 @@ class MatlabFunction(np.ndarray):
     """Subclass for a MATLAB function.
 
     This is a simple subclass of :class:`rsarray.ndarray` meant to be used
-    by :func:`scicore.io.loadmat` and should not be directly instantiated.
+    by :func:`scirs.io.loadmat` and should not be directly instantiated.
 
     Parameters
     ----------
@@ -281,7 +281,7 @@ class MatlabOpaque(np.ndarray):
     """Subclass for a MATLAB opaque matrix.
 
     This is a simple subclass of :class:`rsarray.ndarray` meant to be used
-    by :func:`scicore.io.loadmat` and should not be directly instantiated.
+    by :func:`scirs.io.loadmat` and should not be directly instantiated.
 
     Parameters
     ----------

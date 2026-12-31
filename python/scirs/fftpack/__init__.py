@@ -1,11 +1,11 @@
 """
 =========================================================
-Legacy discrete Fourier transforms (:mod:`scicore.fftpack`)
+Legacy discrete Fourier transforms (:mod:`scirs.fftpack`)
 =========================================================
 
 .. legacy::
 
-   New code should use :mod:`scicore.fft`.
+   New code should use :mod:`scirs.fft`.
 
 Fast Fourier Transforms (FFTs)
 ==============================
@@ -62,10 +62,10 @@ Helper functions
 Note that ``fftshift``, ``ifftshift`` and ``fftfreq`` are rsarray functions
 exposed by ``fftpack``; importing them from ``rsarray`` should be preferred.
 
-Convolutions (:mod:`scicore.fftpack.convolve`)
+Convolutions (:mod:`scirs.fftpack.convolve`)
 ============================================
 
-.. module:: scicore.fftpack.convolve
+.. module:: scirs.fftpack.convolve
 
 .. autosummary::
    :toctree: generated/
@@ -95,6 +95,6 @@ from ._pseudo_diffs import *
 from ._helper import *
 from ._realtransforms import *
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

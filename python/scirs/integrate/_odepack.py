@@ -1,10 +1,10 @@
-"""Pure-Python ODEPACK interface for scicore.
+"""Pure-Python ODEPACK interface for scirs.
 
 Replaces the deleted C ``_odepack`` extension with pure-Python implementations:
 
 - ``odeint``: adaptive Runge-Kutta (RK4 step doubling) integrator.
 - ``lsoda``:  the full LSODA algorithm (ODEPACK) as a line-faithful port of the
-  scicore C sources ``lsoda.c`` / ``lsoda.h`` (which themselves replace the
+  scirs C sources ``lsoda.c`` / ``lsoda.h`` (which themselves replace the
   original Fortran LAMBDASP/LSODA).  Adams (non-stiff) + BDF (stiff) methods
   with automatic switching, user- or finite-difference Jacobians, full and
   banded Jacobian support, and state persistence between calls via
@@ -121,7 +121,7 @@ def dvode(*args, **kwargs):
 
 
 # ============================================================================
-# LSODA — pure-Python port of scicore integrate/src/lsoda.c + lsoda.h
+# LSODA — pure-Python port of scirs integrate/src/lsoda.c + lsoda.h
 #
 # The C sources are themselves a port of the original Fortran ODEPACK
 # (LAMBDASP + LSODA by C. Hindmarsh).  Field ordering of the state struct
@@ -477,7 +477,7 @@ def _prja(cb, S, rw, iw, y, neq):
                 rw[lwm + 2 + i + j * n] = row[j] * con
     elif miter == 4:
         # user-supplied banded Jacobian, compressed (mband, n): row i holds
-        # subdiagonal (i - mu), i.e. A[j + i - mu, j]  (scicore convention).
+        # subdiagonal (i - mu), i.e. A[j + i - mu, j]  (scirs convention).
         ml = iw[0]
         mu = iw[1]
         J = cb.jac(S['tn'], y)

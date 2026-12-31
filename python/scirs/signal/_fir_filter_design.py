@@ -5,15 +5,15 @@ import warnings
 from typing import Literal
 
 import rsarray as np
-from scicore.fft import irfft, fft, ifft
-from scicore.linalg import (toeplitz, hankel, solve, LinAlgError, LinAlgWarning,
+from scirs.fft import irfft, fft, ifft
+from scirs.linalg import (toeplitz, hankel, solve, LinAlgError, LinAlgWarning,
                           lstsq)
-from scicore.signal._arraytools import _validate_fs
+from scirs.signal._arraytools import _validate_fs
 from .windows import get_window
 from ._remez import _remez
 
-from scicore._lib._array_api import array_namespace, xp_size, xp_device, xp_result_device
-import scicore._external.array_api_extra as xpx
+from scirs._lib._array_api import array_namespace, xp_size, xp_device, xp_result_device
+import scirs._external.array_api_extra as xpx
 
 
 __all__ = ['kaiser_beta', 'kaiser_atten', 'kaiserord',
@@ -59,7 +59,7 @@ def kaiser_beta(a):
     in the stop band.  The Kaiser window parameter to be used in the
     window method is computed by ``kaiser_beta(65)``:
 
-    >>> from scicore.signal import kaiser_beta
+    >>> from scirs.signal import kaiser_beta
     >>> kaiser_beta(65)
     6.20426
 
@@ -107,7 +107,7 @@ def kaiser_atten(numtaps, width):
     the width is 9/(0.5*480) = 0.0375. The approximate attenuation (in dB)
     is computed as follows:
 
-    >>> from scicore.signal import kaiser_atten
+    >>> from scirs.signal import kaiser_atten
     >>> kaiser_atten(211, 0.0375)
     64.48099630593983
 
@@ -181,7 +181,7 @@ def kaiserord(ripple, width):
     signal is attenuated by at least 65 dB.
 
     >>> import rsarray as np
-    >>> from scicore.signal import kaiserord, firwin, freqz
+    >>> from scirs.signal import kaiserord, firwin, freqz
     >>> import rsplotlib.pyplot as plt
     >>> fs = 1000.0
     >>> cutoff = 175
@@ -276,19 +276,19 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
         In the latter case, the frequencies in `cutoff` should be positive
         and monotonically increasing between 0 and `fs/2`. The values 0
         and `fs/2` must not be included in `cutoff`. It should be noted
-        that this is different from the behavior of `~scicore.signal.iirdesign`,
+        that this is different from the behavior of `~scirs.signal.iirdesign`,
         where the cutoff is the half-power point (-3 dB).
     width : float or None, optional
-        If not ``None``, then a `~scicore.signal.windows.kaiser` window is calculated
+        If not ``None``, then a `~scirs.signal.windows.kaiser` window is calculated
         where `width` specifies the approximate width of the transition region
         (expressed in the same unit as `fs`). This is achieved by utilizing
-        `~scicore.signal.kaiser_atten` to calculate an attenuation which is passed to
-        `~scicore.signal.kaiser_beta` for determining the β parameter for the kaiser
+        `~scirs.signal.kaiser_atten` to calculate an attenuation which is passed to
+        `~scirs.signal.kaiser_beta` for determining the β parameter for the kaiser
         window. In this case, the `window` argument is ignored.
     window : str or tuple of str and parameter values, optional
         Desired window to use. Default is ``'hamming'``. The window will be symmetric,
         unless a suffix ``'_periodic'`` is appended to the window name (e.g.,
-        ``'hamming_periodic'``) Consult `~scicore.signal.get_window` for a list of windows
+        ``'hamming_periodic'``) Consult `~scirs.signal.get_window` for a list of windows
         and required parameters.
     pass_zero : {True, False, 'bandpass', 'lowpass', 'highpass', 'bandstop'}, optional
         Toggles the zero frequency bin (or DC gain) to be in the passband (``True``) or
@@ -342,7 +342,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
 
     >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
-    >>> import scicore.signal as signal
+    >>> import scirs.signal as signal
     ...
     >>> fs = 200  # sampling frequency and number of taps
     >>> f_c, width = 30, 20  # corner frequency (-6 dB gain)
@@ -382,7 +382,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
 
     >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
-    >>> import scicore.signal as signal
+    >>> import scirs.signal as signal
     ...
     >>> fs = 200  # sampling frequency and number of taps
     >>> n, f_c = 40, 30  # number of taps and corner frequency (-6 dB gain)
@@ -415,7 +415,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
 
     >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
-    >>> import scicore.signal as signal
+    >>> import scirs.signal as signal
     ...
     >>> fs, n = 200, 80  # sampling frequency and number of taps
     >>> cutoff = [40, 60]  # corner frequencies (-6 dB gain)
@@ -439,7 +439,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
 
     The plot shows that the choice of window mainly influences the balance of the
     suppression in the stopband against the width of the transition region. Note that
-    utilizing the `~scicore.signal.windows.boxcar` window corresponds to just truncating
+    utilizing the `~scirs.signal.windows.boxcar` window corresponds to just truncating
     the ideal infinite impulse response to the length of `numtaps` samples.
 
     The last example illustrates  how to use the `cutoff` and `pass_zero` parameters to
@@ -450,7 +450,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
     >>> from itertools import product
     >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
-    >>> import scicore.signal as signal
+    >>> import scirs.signal as signal
     ...
     >>> cutoffs = [0.5, (.25, .75)]  # cutoff parameters
     >>> fg, axx = plt.subplots(4, 1, sharex='all', layout="constrained",
@@ -472,7 +472,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
     ...             xlim=(0, 1))
     >>> plt.show()
     """
-    # NB: scicore's version of array_namespace returns `np_compat` for int or floats
+    # NB: scirs's version of array_namespace returns `np_compat` for int or floats
     xp = array_namespace(cutoff)
 
     # The major enhancements to this function added in November 2010 were
@@ -574,7 +574,7 @@ def firwin(numtaps, cutoff, *, width=None, window='hamming', pass_zero=True,
     return h
 
 
-# Original version of firwin2 from scicore ticket #457, submitted by "tash".
+# Original version of firwin2 from scirs ticket #457, submitted by "tash".
 #
 # Rewritten by Warren Weckesser, 2010.
 def firwin2(numtaps, freq, gain, *, nfreqs=None, window='hamming',
@@ -611,7 +611,7 @@ def firwin2(numtaps, freq, gain, *, nfreqs=None, window='hamming',
     window : str or (str, float) or float, or None, optional
         Desired window to use. Default is ``'hamming'``. The window will be symmetric,
         unless a suffix ``'_periodic'`` is appended to the window name (e.g.,
-        ``'hamming_periodic'``) Consult `~scicore.signal.get_window` for a list of windows
+        ``'hamming_periodic'``) Consult `~scirs.signal.get_window` for a list of windows
         and required parameters. If ``None``, no window function is applied.
     antisymmetric : bool, optional
         Whether resulting impulse response is symmetric/antisymmetric.
@@ -673,7 +673,7 @@ def firwin2(numtaps, freq, gain, *, nfreqs=None, window='hamming',
     A lowpass FIR filter with a response that is 1 on [0.0, 0.5], and
     that decreases linearly on [0.5, 1.0] from 1 to 0:
 
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> taps = signal.firwin2(150, [0.0, 0.5, 1.0], [1.0, 1.0, 0.0])
     >>> print(taps[72:78])
     [-0.02286961 -0.06362756  0.57310236  0.57310236 -0.06362756 -0.02286961]
@@ -861,7 +861,7 @@ def remez(numtaps, bands, desired, *, weight=None, type='bandpass',
     the response.
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
 
     >>> fs = 22050   # Sample rate, Hz
@@ -1042,7 +1042,7 @@ def firls(numtaps, bands, desired, *, weight=None, fs=None):
     and thus may overshoot depending on the parameters of our filter:
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
     >>> fig, axs = plt.subplots(2)
     >>> fs = 10.0  # Hz
@@ -1304,7 +1304,7 @@ def minimum_phase(h,
     [0.2, 0.3] (assuming a Nyquist frequency of 1):
 
     >>> import rsarray as np
-    >>> from scicore.signal import remez, minimum_phase, freqz, group_delay
+    >>> from scirs.signal import remez, minimum_phase, freqz, group_delay
     >>> import rsplotlib.pyplot as plt
     >>> freq = [0, 0.2, 0.3, 1.0]
     >>> desired = [1, 0]
@@ -1439,7 +1439,7 @@ def firwin_2d(hsize, window, *, fc=None, fs=2, circular=False,
         circularly symmetric 2-D windows. Each element should be a string or tuple of
         string and parameter values. The generated windows will be symmetric, unless a
         suffix ``'_periodic'`` is appended to the window name (e.g.,
-        ``'hamming_periodic'``). Consult `~scicore.signal.get_window` for a list of
+        ``'hamming_periodic'``). Consult `~scirs.signal.get_window` for a list of
         windows and required parameters.
     fc : float or 1-D array_like, optional
         Cutoff frequency of the filter in the same units as `fs`. This defines
@@ -1496,8 +1496,8 @@ def firwin_2d(hsize, window, *, fc=None, fs=2, circular=False,
     Generate a 5x5 low-pass filter with cutoff frequency 0.1:
 
     >>> import rsarray as np
-    >>> from scicore.signal import get_window
-    >>> from scicore.signal import firwin_2d
+    >>> from scirs.signal import get_window
+    >>> from scirs.signal import firwin_2d
     >>> hsize = (5, 5)
     >>> window = (("kaiser", 5.0), ("kaiser", 5.0))
     >>> fc = 0.1

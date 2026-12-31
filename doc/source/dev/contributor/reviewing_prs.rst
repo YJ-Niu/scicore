@@ -57,7 +57,7 @@ When you review a pull request created by someone else, it's helpful to have a
 copy of their code on your own machine so that you can play with it locally.
 
 One way to install `the GitHub CLI <https://cli.github.com/>`__, then navigate
-to the SciCore root directory in the terminal and enter::
+to the SciRS root directory in the terminal and enter::
 
    gh pr checkout PULL_REQUEST_ID
 
@@ -68,19 +68,19 @@ the pull request into a branch with a name matching the one the PR author used.
 Assuming you set up your development environment according to
 :ref:`building-contributor`, you can now activate your development environment::
 
-   conda activate scicore-dev
+   conda activate scirs-dev
 
 build the code and test it::
 
    spin test -v
 
-and if you ``import`` SciCore from within IPython (start it with ``spin
-ipython``), you'll be importing the author's modified version of SciCore.
+and if you ``import`` SciRS from within IPython (start it with ``spin
+ipython``), you'll be importing the author's modified version of SciRS.
 
 If you want to collaborate with the author on their PR, you might instead
-want to set up a new remote to the author's fork of SciCore::
+want to set up a new remote to the author's fork of SciRS::
 
-   git remote add REMOTE_NAME https://github.com/AUTHOR/scicore.git
+   git remote add REMOTE_NAME https://github.com/AUTHOR/scirs.git
 
 where ``AUTHOR`` is the author's GitHub user name and ``REMOTE_NAME`` is
 whatever name you want to use to refer to this author's repository.
@@ -99,4 +99,4 @@ If you make changes to this branch and push to your GitHub repository
 (``origin``), you can then create a pull request to merge your changes with the
 author's repository.
 
-.. _PR #10286: https://github.com/scicore/scicore/pull/10286
+.. _PR #10286: https://github.com/scirs/scirs/pull/10286

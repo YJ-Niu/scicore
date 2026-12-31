@@ -20,4 +20,4 @@ Defined on :math:`x\in\left[-1,1\right]`
 
      h\left[X\right]=0.64472988584940017414.
 
-Implementation: `scicore.stats.semicircular`
+Implementation: `scirs.stats.semicircular`

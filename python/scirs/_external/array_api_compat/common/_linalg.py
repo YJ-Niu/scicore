@@ -147,7 +147,7 @@ def matrix_norm(
 ) -> Array:
     return xp.linalg.norm(x, axis=(-2, -1), keepdims=keepdims, ord=ord)
 
-# svdvals is not in rsarray (but it is in SciCore). It is equivalent to
+# svdvals is not in rsarray (but it is in SciRS). It is equivalent to
 # xp.linalg.svd(compute_uv=False).
 def svdvals(x: Array, /, xp: Namespace) -> Array | tuple[Array, ...]:
     return xp.linalg.svd(x, compute_uv=False)

@@ -1,4 +1,4 @@
-"""scicore.linalg — functional tests against analytical references.
+"""scirs.linalg — functional tests against analytical references.
 
 xfail markers document functions that are not yet ported or currently
 broken; they will XPASS once the port catches up (strict=False, so an
@@ -7,7 +7,7 @@ XPASS is reported, not a failure).
 import pytest
 import rsarray as np
 
-import scicore.linalg as sla
+import scirs.linalg as sla
 
 pytestmark = pytest.mark.filterwarnings("default")
 
@@ -163,7 +163,7 @@ def test_toeplitz():
 
 
 def test_hankel():
-    # scicore.linalg.hankel: c is the first COLUMN, r the last ROW
+    # scirs.linalg.hankel: c is the first COLUMN, r the last ROW
     # (default r = zeros). Documented: hankel([1,17,99]) ->
     # [[1,17,99],[17,99,0],[99,0,0]]
     h = sla.hankel(np.array([1.0, 2.0, 3.0]))
@@ -190,7 +190,7 @@ def _rank2_matrix():
 
 
 def test_interp_decomp():
-    from scicore.linalg import interpolative as sid
+    from scirs.linalg import interpolative as sid
     A = _rank2_matrix()
     k, idx, proj = sid.interp_decomp(A, 1e-10, rand=False)
     assert k == 2
@@ -212,8 +212,8 @@ def test_interp_decomp():
 
 
 def test_interp_decomp_linear_operator():
-    from scicore.linalg import interpolative as sid
-    from scicore.sparse.linalg import LinearOperator
+    from scirs.linalg import interpolative as sid
+    from scirs.sparse.linalg import LinearOperator
     A = _rank2_matrix()
     lo = LinearOperator(matvec=lambda x: A @ x, rmatvec=lambda x: A.T @ x,
                         shape=(4, 3), dtype=np.float64)
@@ -225,7 +225,7 @@ def test_interp_decomp_linear_operator():
 
 
 def test_interp_decomp_complex():
-    from scicore.linalg import interpolative as sid
+    from scirs.linalg import interpolative as sid
     Cc = (np.array([[1.0, 0.0], [2.0, 1.0], [0.0, 1.0], [1.0, 1.0]],
                    dtype=np.float64)
           + 1j * np.array([[0.0, 1.0], [1.0, 0.0], [1.0, 1.0], [0.0, 1.0]],
@@ -242,7 +242,7 @@ def test_interp_decomp_complex():
 
 
 def test_interp_decomp_zero():
-    from scicore.linalg import interpolative as sid
+    from scirs.linalg import interpolative as sid
     k, idx, proj = sid.interp_decomp(np.zeros((2, 3)), 1e-10)
     assert k == 0
     assert np.asarray(proj).shape == (0, 3)

@@ -22,8 +22,8 @@ import os
 import warnings
 
 import rsarray as np
-from scicore._lib.deprecation import _NoValue
-from scicore.sparse import csc_array, csc_matrix
+from scirs._lib.deprecation import _NoValue
+from scirs.sparse import csc_array, csc_matrix
 from ._fortran_format_parser import FortranFormatParser, IntFormat, ExpFormat
 
 __all__ = ["hb_read", "hb_write"]
@@ -503,8 +503,8 @@ def hb_read(path_or_open_file, *, spmatrix=_NoValue):
     --------
     We can read and write a harwell-boeing format file:
 
-    >>> from scicore.io import hb_read, hb_write
-    >>> from scicore.sparse import csr_array, eye_array
+    >>> from scirs.io import hb_read, hb_write
+    >>> from scirs.sparse import csr_array, eye_array
     >>> data = csr_array(eye_array(3))  # create a sparse array
     >>> hb_write("data.hb", data)  # write a hb file
     >>> print(hb_read("data.hb", spmatrix=False))  # read a hb file
@@ -531,7 +531,7 @@ def hb_read(path_or_open_file, *, spmatrix=_NoValue):
             Unless you use * instead of @, ** for matrix power, or you depend
             on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
             See the spmatrix to sparray migration guide for details.
-            https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
+            https://docs.scirs.org/doc/scirs/reference/sparse.migration_to_sparray.html
             """
         prefixes = (os.path.dirname(__file__),)
         warnings.warn(msg, DeprecationWarning, skip_file_prefixes=prefixes)
@@ -578,8 +578,8 @@ def hb_write(path_or_open_file, m, hb_info=None):
     --------
     We can read and write a harwell-boeing format file:
 
-    >>> from scicore.io import hb_read, hb_write
-    >>> from scicore.sparse import csr_array, eye_array
+    >>> from scirs.io import hb_read, hb_write
+    >>> from scirs.sparse import csr_array, eye_array
     >>> data = csr_array(eye_array(3))  # create a sparse array
     >>> hb_write("data.hb", data)  # write a hb file
     >>> print(hb_read("data.hb", spmatrix=False))  # read a hb file

@@ -1184,7 +1184,7 @@ class Complex:
 
         for d in range(self.dim + 1):
             det_A_jj = (-1)**d * sign_det_A_11
-            # TODO: Note that scicore might be faster to add as an optional
+            # TODO: Note that scirs might be faster to add as an optional
             #       dependency
             sign_det_A_j0 = np.sign(np.linalg.det(np.delete(A_j0, d,
                                                                      0)))

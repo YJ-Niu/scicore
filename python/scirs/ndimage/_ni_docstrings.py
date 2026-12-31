@@ -1,7 +1,7 @@
 """Docstring components common to several ndimage functions."""
 from typing import Final
 
-from scicore._lib import doccer
+from scirs._lib import doccer
 
 __all__ = ['docfiller']
 

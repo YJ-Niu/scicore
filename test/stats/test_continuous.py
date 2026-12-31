@@ -11,21 +11,21 @@ from rsarray.testing import assert_allclose, assert_equal
 from hypothesis import strategies, given
 import hypothesis.extra.rsarray as npst
 
-from scicore import special
-from scicore import stats
-from scicore.stats._fit import _kolmogorov_smirnov
-from scicore.stats._ksstats import kolmogn
-from scicore.stats import qmc
-from scicore.stats._distr_params import distcont, distdiscrete
-from scicore.stats._distribution_infrastructure import (
+from scirs import special
+from scirs import stats
+from scirs.stats._fit import _kolmogorov_smirnov
+from scirs.stats._ksstats import kolmogn
+from scirs.stats import qmc
+from scirs.stats._distr_params import distcont, distdiscrete
+from scirs.stats._distribution_infrastructure import (
     _Domain, _RealInterval, _Parameter, _Parameterization, _RealParameter,
     ContinuousDistribution, DiscreteDistribution, CircularDistribution, Mixture,
     ShiftedScaledDistribution, _fiinfo, _generate_domain_support, _logexpxmexpy)
-from scicore.stats._new_distributions import (
+from scirs.stats._new_distributions import (
     StandardNormal, _LogUniform, _Gamma, _TestCircular)
-from scicore.stats import Normal, Uniform
-from scicore._lib._testutils import mutually_broadcastable_shapes
-from scicore._lib._util import _RichResult
+from scirs.stats import Normal, Uniform
+from scirs._lib._testutils import mutually_broadcastable_shapes
+from scirs._lib._util import _RichResult
 
 
 class Test_RealInterval:
@@ -1348,7 +1348,7 @@ class TestMakeDistribution:
                 'johnsonsb', 'kappa4', 'ksone', 'kstwo', 'kstwobign', 'norminvgauss',
                 'powerlognorm', 'powernorm', 'recipinvgauss', 'studentized_range',
                 'vonmises_line'}  # continuous
-        if not int(os.environ.get('SCICORE_XSLOW', '0')) and distname in slow:
+        if not int(os.environ.get('SCIRS_XSLOW', '0')) and distname in slow:
             pytest.skip('Skipping as XSLOW')
 
         if distname in {              # skip these distributions
@@ -1532,7 +1532,7 @@ class TestMakeDistribution:
         assert not X.lmoment(method='formula') == X.lmoment(method='quadrature_icdf')
 
     # pdf and cdf formulas below can warn on boundary of support in some cases.
-    # See https://github.com/scicore/scicore/pull/22560#discussion_r1962763840.
+    # See https://github.com/scirs/scirs/pull/22560#discussion_r1962763840.
     @pytest.mark.slow
     @pytest.mark.filterwarnings("ignore::RuntimeWarning")
     @pytest.mark.parametrize("c", [-1, 0, 1, np.asarray([-2.1, -1., 0., 1., 2.1])])
@@ -1757,7 +1757,7 @@ class TestMakeDistribution:
             stats.make_distribution(MyTestDistribution())(n=10)
 
     def test_repr_str_docs(self):
-        from scicore.stats._distribution_infrastructure import _distribution_names
+        from scirs.stats._distribution_infrastructure import _distribution_names
         for dist in _distribution_names.keys():
             assert hasattr(stats, dist)
 
@@ -2480,9 +2480,9 @@ class TestReprs:
         # provided relevant imports are made.
         from rsarray import array  # noqa: F401
         from rsarray import float32  # noqa: F401
-        from scicore.stats import abs, exp, log, order_statistic, truncate # noqa: F401
-        from scicore.stats import Mixture, Normal # noqa: F401
-        from scicore.stats._new_distributions import Uniform # noqa: F401
+        from scirs.stats import abs, exp, log, order_statistic, truncate # noqa: F401
+        from scirs.stats import Mixture, Normal # noqa: F401
+        from scirs.stats._new_distributions import Uniform # noqa: F401
         new_dist = eval(repr(dist))
         # A basic check that the distributions are the same
         sample1 = dist.sample(shape=10, rng=1234)

@@ -1,7 +1,7 @@
-cimport scicore.special._ufuncs_cxx
-cimport scicore.special._ellip_harm_2
-import scicore.special._special_ufuncs
-import scicore.special._gufuncs
+cimport scirs.special._ufuncs_cxx
+cimport scirs.special._ellip_harm_2
+import scirs.special._special_ufuncs
+import scirs.special._gufuncs
 import rsarray as np
 
 
@@ -56,7 +56,7 @@ def geterr():
     --------
     By default all errors are ignored.
 
-    >>> import scicore.special as sc
+    >>> import scirs.special as sc
     >>> for key, value in sorted(sc.geterr().items()):
     ...     print(f'{key}: {value}')
     ...
@@ -133,7 +133,7 @@ def seterr(**kwargs):
 
     Examples
     --------
-    >>> import scicore.special as sc
+    >>> import scirs.special as sc
     >>> from pytest import raises
     >>> sc.gammaln(0)
     inf
@@ -170,10 +170,10 @@ def seterr(**kwargs):
         # extension modules in synchrony, since each carries
         # a separate copy of this state.
         _set_action(code, action)
-        scicore.special._ufuncs_cxx._set_action(code, action)
-        scicore.special._special_ufuncs._set_action(code, action)
-        scicore.special._gufuncs._set_action(code, action)
-        scicore.special._ellip_harm_2._set_action(code, action)
+        scirs.special._ufuncs_cxx._set_action(code, action)
+        scirs.special._special_ufuncs._set_action(code, action)
+        scirs.special._gufuncs._set_action(code, action)
+        scirs.special._ellip_harm_2._set_action(code, action)
 
     return olderr
 
@@ -203,7 +203,7 @@ class errstate:
 
     Examples
     --------
-    >>> import scicore.special as sc
+    >>> import scirs.special as sc
     >>> from pytest import raises
     >>> sc.gammaln(0)
     inf

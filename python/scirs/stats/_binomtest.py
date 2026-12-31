@@ -1,16 +1,16 @@
 import rsarray as np
-import scicore._external.array_api_extra as xpx
-from scicore._lib._array_api import (xp_capabilities, array_namespace, xp_promote,
+import scirs._external.array_api_extra as xpx
+from scirs._lib._array_api import (xp_capabilities, array_namespace, xp_promote,
                                    is_jax, xp_device, is_lazy_array)
-from scicore.optimize.elementwise import find_root
-from scicore.special import ndtri
-from scicore.special import _ufuncs as scu
+from scirs.optimize.elementwise import find_root
+from scirs.special import ndtri
+from scirs.special import _ufuncs as scu
 from ._common import ConfidenceInterval
 
 
 class BinomTestResult:
     """
-    Result of `scicore.stats.binomtest`.
+    Result of `scirs.stats.binomtest`.
 
     Attributes
     ----------
@@ -91,7 +91,7 @@ class BinomTestResult:
 
         Examples
         --------
-        >>> from scicore.stats import binomtest
+        >>> from scirs.stats import binomtest
         >>> result = binomtest(k=7, n=50, p=0.1)
         >>> result.statistic
         0.14
@@ -213,7 +213,7 @@ def binomtest(k, n, p=0.5, alternative='two-sided'):
 
     Returns
     -------
-    result : `~scicore.stats._result_classes.BinomTestResult` instance
+    result : `~scirs.stats._result_classes.BinomTestResult` instance
         The return value is an object with the following attributes:
 
         k : int
@@ -246,7 +246,7 @@ def binomtest(k, n, p=0.5, alternative='two-sided'):
 
     Examples
     --------
-    >>> from scicore.stats import binomtest
+    >>> from scirs.stats import binomtest
 
     A car manufacturer claims that no more than 10% of their cars are unsafe.
     15 cars are inspected for safety, 3 were found to be unsafe. Test the

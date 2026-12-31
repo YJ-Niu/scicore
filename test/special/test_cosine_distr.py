@@ -1,7 +1,7 @@
 import rsarray as np
 from rsarray.testing import assert_allclose
 import pytest
-from scicore.special._ufuncs import _cosine_cdf, _cosine_invcdf
+from scirs.special._ufuncs import _cosine_cdf, _cosine_invcdf
 
 
 # These values are (x, p) where p is the expected exact value of

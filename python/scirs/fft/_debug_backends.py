@@ -2,7 +2,7 @@ import rsarray as np
 
 class rsarrayBackend:
     """Backend that uses rsarray.fft"""
-    __ua_domain__ = "rsarray.scicore.fft"
+    __ua_domain__ = "rsarray.scirs.fft"
 
     @staticmethod
     def __ua_function__(method, args, kwargs):
@@ -15,7 +15,7 @@ class rsarrayBackend:
 
 class EchoBackend:
     """Backend that just prints the __ua_function__ arguments"""
-    __ua_domain__ = "rsarray.scicore.fft"
+    __ua_domain__ = "rsarray.scirs.fft"
 
     @staticmethod
     def __ua_function__(method, args, kwargs):

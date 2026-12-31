@@ -1,7 +1,7 @@
 """Stub replacement for the deleted C++ ``_biteopt`` extension.
 
 Provides the BiteOpt derivative-free global optimizer used by
-``scicore.optimize._biteopt_py``.
+``scirs.optimize._biteopt_py``.
 This is a stub: real BiteOpt should be ported to Rust under ``rust/src/``.
 """
 

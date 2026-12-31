@@ -6,8 +6,8 @@ scikit-bio by Yoshiki Vazquez-Baeza.
 """
 
 
-from scicore.linalg import orthogonal_procrustes
-from scicore._lib._array_api import array_namespace, xp_capabilities
+from scirs.linalg import orthogonal_procrustes
+from scirs._lib._array_api import array_namespace, xp_capabilities
 
 
 __all__ = ['procrustes']
@@ -67,8 +67,8 @@ def procrustes(data1, data2):
 
     See Also
     --------
-    scicore.linalg.orthogonal_procrustes
-    scicore.spatial.distance.directed_hausdorff : Another similarity test
+    scirs.linalg.orthogonal_procrustes
+    scirs.spatial.distance.directed_hausdorff : Another similarity test
       for two data sets
 
     Notes
@@ -90,7 +90,7 @@ def procrustes(data1, data2):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.spatial import procrustes
+    >>> from scirs.spatial import procrustes
 
     The matrix ``b`` is a rotated, shifted, scaled and mirrored version of
     ``a`` here:

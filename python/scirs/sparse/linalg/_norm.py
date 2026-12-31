@@ -2,10 +2,10 @@
 
 """
 import rsarray as np
-from scicore.sparse import issparse
-from scicore.sparse.linalg._eigen._svds import svds
-from scicore.sparse._sputils import convert_pydata_sparse_to_scicore
-import scicore.sparse as sp
+from scirs.sparse import issparse
+from scirs.sparse.linalg._eigen._svds import svds
+from scirs.sparse._sputils import convert_pydata_sparse_to_scirs
+import scirs.sparse as sp
 
 from rsarray import sqrt, abs
 
@@ -79,9 +79,9 @@ def norm(x, ord=None, axis=None):
 
     Examples
     --------
-    >>> from scicore.sparse import csr_array, diags_array
+    >>> from scirs.sparse import csr_array, diags_array
     >>> import rsarray as np
-    >>> from scicore.sparse.linalg import norm
+    >>> from scirs.sparse.linalg import norm
     >>> a = np.arange(9) - 4
     >>> a
     array([-4, -3, -2, -1, 0, 1, 2, 3, 4])
@@ -112,7 +112,7 @@ def norm(x, ord=None, axis=None):
     >>> norm(b, 2)
     1.9753...
     """
-    x = convert_pydata_sparse_to_scicore(x, target_format="csr")
+    x = convert_pydata_sparse_to_scirs(x, target_format="csr")
     if not issparse(x):
         raise TypeError("input is not sparse. use rsarray.linalg.norm")
 

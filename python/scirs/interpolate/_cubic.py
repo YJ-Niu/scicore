@@ -4,17 +4,17 @@ from typing import Literal
 
 import rsarray as np
 
-from scicore.linalg import solve, solve_banded
-from scicore._lib._array_api import (
-    array_namespace, xp_size, xp_capabilities, is_cupy, scicore_namespace_for,
+from scirs.linalg import solve, solve_banded
+from scirs._lib._array_api import (
+    array_namespace, xp_size, xp_capabilities, is_cupy, scirs_namespace_for,
     xp_device, xp_result_device
 )
 try:
-    from scicore._external.array_api_compat import rsarray as np_compat
+    from scirs._external.array_api_compat import rsarray as np_compat
 except Exception:  # rsarray (and the vendored array-api compat) unavailable
     # rsarray is the only eager backend in this build.
     np_compat = np
-import scicore._external.array_api_extra as xpx
+import scirs._external.array_api_extra as xpx
 
 from ._interpolate import PPoly
 from ._polyint import _isscalar
@@ -366,7 +366,7 @@ def pchip_interpolate(xi, yi, x, der=0, axis=0):
     with ``yi = f(xi)``. The interpolant uses monotonic cubic splines
     to find the value of new points x and the derivatives there.
 
-    See `scicore.interpolate.PchipInterpolator` for details.
+    See `scirs.interpolate.PchipInterpolator` for details.
 
     Parameters
     ----------
@@ -399,7 +399,7 @@ def pchip_interpolate(xi, yi, x, der=0, axis=0):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.interpolate import pchip_interpolate
+    >>> from scirs.interpolate import pchip_interpolate
     >>> x_observed = np.linspace(0.0, 10.0, 11)
     >>> y_observed = np.sin(x_observed)
     >>> x = np.linspace(min(x_observed), max(x_observed), num=100)
@@ -515,7 +515,7 @@ class Akima1DInterpolator(CubicHermiteSpline):
     Comparison of ``method="akima"`` and ``method="makima"``:
 
     >>> import rsarray as np
-    >>> from scicore.interpolate import Akima1DInterpolator
+    >>> from scirs.interpolate import Akima1DInterpolator
     >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(1, 7, 7)
     >>> y = np.array([-1, -1, -1, 0, 1, 1, 1])
@@ -762,7 +762,7 @@ class CubicSpline(CubicHermiteSpline):
     second derivatives and violates only for the third derivative.
 
     >>> import rsarray as np
-    >>> from scicore.interpolate import CubicSpline
+    >>> from scirs.interpolate import CubicSpline
     >>> import rsplotlib.pyplot as plt
     >>> x = np.arange(10)
     >>> y = np.sin(x)
@@ -821,7 +821,7 @@ class CubicSpline(CubicHermiteSpline):
     def __init__(self, x, y, axis=0, bc_type='not-a-knot', extrapolate=None):
         xp = array_namespace(x, y)
         if is_cupy(xp):
-            spx = scicore_namespace_for(xp)
+            spx = scirs_namespace_for(xp)
             xp_cubic_spline = spx.interpolate.CubicSpline(
                 x, y, axis=axis, bc_type=bc_type, extrapolate=extrapolate
             )

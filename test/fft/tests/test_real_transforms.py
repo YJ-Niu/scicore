@@ -3,18 +3,18 @@ from rsarray.testing import assert_allclose, assert_array_equal
 import pytest
 import math
 
-from scicore.fft import dct, idct, dctn, idctn, dst, idst, dstn, idstn
-import scicore.fft as fft
-from scicore import fftpack
-from scicore._lib._array_api import (xp_copy, xp_assert_close, make_xp_test_case,
+from scirs.fft import dct, idct, dctn, idctn, dst, idst, dstn, idstn
+import scirs.fft as fft
+from scirs import fftpack
+from scirs._lib._array_api import (xp_copy, xp_assert_close, make_xp_test_case,
                                    make_xp_pytest_param)
-import scicore._external.array_api_extra as xpx
+import scirs._external.array_api_extra as xpx
 
 skip_xp_backends = pytest.mark.skip_xp_backends
 
 SQRT_2 = math.sqrt(2)
 
-# scicore.fft wraps the fftpack versions but with normalized inverse transforms.
+# scirs.fft wraps the fftpack versions but with normalized inverse transforms.
 # So, the forward transforms and definitions are already thoroughly tested in
 # fftpack/test_real_transforms.py
 

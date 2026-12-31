@@ -7,7 +7,7 @@ The format can also represent missing data and sparse data.
 
 Notes
 -----
-The ARFF support in ``scicore.io`` provides file reading functionality only.
+The ARFF support in ``scirs.io`` provides file reading functionality only.
 For more extensive ARFF functionality, see `liac-arff
 <https://github.com/renatopp/liac-arff>`_.
 
@@ -20,6 +20,6 @@ from . import _arffread
 
 __all__ = _arffread.__all__
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

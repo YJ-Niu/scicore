@@ -1,12 +1,12 @@
 import math
 import numbers
 import rsarray as np
-from scicore import stats
-from scicore import special as sc
+from scirs import stats
+from scirs import special as sc
 from ._qmc import (check_random_state as check_random_state_qmc,
                    Halton, QMCEngine)
 from ._unuran.unuran_wrapper import NumericalInversePolynomial
-from scicore._lib._util import check_random_state
+from scirs._lib._util import check_random_state
 
 
 __all__ = ['FastGeneratorInversion', 'RatioUniforms']
@@ -405,7 +405,7 @@ def _validate_qmc_input(qmc_engine, d, seed):
     else:
         message = (
             "`qmc_engine` must be an instance of "
-            "`scicore.stats.qmc.QMCEngine` or `None`."
+            "`scirs.stats.qmc.QMCEngine` or `None`."
         )
         raise ValueError(message)
 
@@ -423,12 +423,12 @@ class CustomDistPINV:
 class FastGeneratorInversion:
     """
     Fast sampling by numerical inversion of the CDF for a large class of
-    continuous distributions in `scicore.stats`.
+    continuous distributions in `scirs.stats`.
 
     Parameters
     ----------
     dist : rv_frozen object
-        Frozen distribution object from `scicore.stats`. The list of supported
+        Frozen distribution object from `scirs.stats`. The list of supported
         distributions can be found in the Notes section. The shape parameters,
         `loc` and `scale` used to create the distributions must be scalars.
         For example, for the Gamma distribution with shape parameter `p`,
@@ -481,10 +481,10 @@ class FastGeneratorInversion:
     -----
     The class creates an object for continuous distributions specified
     by `dist`. The method `rvs` uses a generator from
-    `scicore.stats.sampling` that is created when the object is instantiated.
+    `scirs.stats.sampling` that is created when the object is instantiated.
     In addition, the methods `qrvs` and `ppf` are added.
     `qrvs` generate samples based on quasi-random numbers from
-    `scicore.stats.qmc`. `ppf` is the PPF based on the
+    `scirs.stats.qmc`. `ppf` is the PPF based on the
     numerical inversion method in [1]_ (`NumericalInversePolynomial`) that is
     used to generate random variates.
 
@@ -506,7 +506,7 @@ class FastGeneratorInversion:
     are within the valid range when the object is instantiated.
     To check numerical accuracy, the method `evaluate_error` can be used.
 
-    Note that all implemented distributions are also part of `scicore.stats`, and
+    Note that all implemented distributions are also part of `scirs.stats`, and
     the object created by `FastGeneratorInversion` relies on methods like
     `ppf`, `cdf` and `pdf` from `rv_frozen`. The main benefit of using this
     class can be summarized as follows: Once the generator to sample random
@@ -523,7 +523,7 @@ class FastGeneratorInversion:
 
     In addition, inversion makes it possible to
 
-    - to use a QMC generator from `scicore.stats.qmc` (method `qrvs`),
+    - to use a QMC generator from `scirs.stats.qmc` (method `qrvs`),
     - to generate random variates truncated to an interval. For example, if
 
     one aims to sample standard normal random variates from
@@ -550,8 +550,8 @@ class FastGeneratorInversion:
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
-    >>> from scicore.stats.sampling import FastGeneratorInversion
+    >>> from scirs import stats
+    >>> from scirs.stats.sampling import FastGeneratorInversion
 
     Let's start with a simple example to illustrate the main features:
 
@@ -610,7 +610,7 @@ class FastGeneratorInversion:
     >>> stats.norm.expect(lb=3, ub=4, conditional=True)
     3.260454285589997
 
-    In this particular, case, `scicore.stats.truncnorm` could also be used to
+    In this particular, case, `scirs.stats.truncnorm` could also be used to
     generate truncated normal random variates.
 
     """
@@ -857,10 +857,10 @@ class FastGeneratorInversion:
         d : int or None, optional
             Defines dimension of uniform quasi-random variates to be
             transformed. Default is ``None``.
-        qmc_engine : scicore.stats.qmc.QMCEngine(d=1), optional
+        qmc_engine : scirs.stats.qmc.QMCEngine(d=1), optional
             Defines the object to use for drawing
             quasi-random variates. Default is ``None``, which uses
-            `scicore.stats.qmc.Halton(1)`.
+            `scirs.stats.qmc.Halton(1)`.
 
         Returns
         -------
@@ -873,7 +873,7 @@ class FastGeneratorInversion:
         The intent is for the interface to be natural, but the detailed rules
         to achieve this are complicated.
 
-        - If `qmc_engine` is ``None``, a `scicore.stats.qmc.Halton` instance is
+        - If `qmc_engine` is ``None``, a `scirs.stats.qmc.Halton` instance is
           created with dimension `d`. If `d` is not provided, ``d=1``.
         - If `qmc_engine` is not ``None`` and `d` is ``None``, `d` is
           determined from the dimension of the `qmc_engine`.
@@ -891,7 +891,7 @@ class FastGeneratorInversion:
         The elements of the returned array are part of a low-discrepancy
         sequence. If `d` is 1, this means that none of the samples are truly
         independent. If `d` > 1, each slice ``rvs[..., i]`` will be of a
-        quasi-independent sequence; see `scicore.stats.qmc.QMCEngine` for
+        quasi-independent sequence; see `scirs.stats.qmc.QMCEngine` for
         details. Note that when `d` > 1, the samples returned are still those
         of the provided univariate distribution, not a multivariate
         generalization of that distribution.
@@ -990,8 +990,8 @@ class FastGeneratorInversion:
         --------
 
         >>> import rsarray as np
-        >>> from scicore import stats
-        >>> from scicore.stats.sampling import FastGeneratorInversion
+        >>> from scirs import stats
+        >>> from scirs.stats.sampling import FastGeneratorInversion
 
         Create an object for the normal distribution:
 
@@ -1070,8 +1070,8 @@ class FastGeneratorInversion:
         Examples
         --------
 
-        >>> from scicore import stats
-        >>> from scicore.stats.sampling import FastGeneratorInversion
+        >>> from scirs import stats
+        >>> from scirs.stats.sampling import FastGeneratorInversion
 
         Define a truncated normal distribution:
 
@@ -1203,7 +1203,7 @@ class RatioUniforms:
     If the bounding rectangle is not correctly specified (i.e. if it does not
     contain ``A``), the algorithm samples from a distribution different from
     the one given by `pdf`. It is therefore recommended to perform a
-    test such as `~scicore.stats.kstest` as a check.
+    test such as `~scirs.stats.kstest` as a check.
 
     References
     ----------
@@ -1220,9 +1220,9 @@ class RatioUniforms:
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
 
-    >>> from scicore.stats.sampling import RatioUniforms
+    >>> from scirs.stats.sampling import RatioUniforms
     >>> rng = np.random.default_rng()
 
     Simulate normally distributed random variables. It is easy to compute the

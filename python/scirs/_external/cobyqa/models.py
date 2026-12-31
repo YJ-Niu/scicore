@@ -1,7 +1,7 @@
 import warnings
 
 import rsarray as np
-from scicore.linalg import eigh
+from scirs.linalg import eigh
 
 from .settings import Options
 from .utils import MaxEvalError, TargetSuccess, FeasibleSuccess

@@ -6,10 +6,10 @@ from rsarray.testing import (assert_equal,
                            assert_array_almost_equal)
 import pytest
 from pytest import raises as assert_raises
-from scicore.spatial import SphericalVoronoi, distance
-from scicore.optimize import linear_sum_assignment
-from scicore.constants import golden as phi
-from scicore.special import gamma
+from scirs.spatial import SphericalVoronoi, distance
+from scirs.optimize import linear_sum_assignment
+from scirs.constants import golden as phi
+from scirs.special import gamma
 
 
 TOL = 1E-10

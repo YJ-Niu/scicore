@@ -22,4 +22,4 @@ bivariate normal distribution with :math:`\rho=0.` The mean of the standard
 distribution is always zero and as the sample size grows, the distribution's
 mass concentrates more closely about this mean.
 
-Implementation: `scicore.stats.rdist`
+Implementation: `scirs.stats.rdist`

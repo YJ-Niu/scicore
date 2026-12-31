@@ -1,14 +1,14 @@
 .. _user_guide:
 
 ****************
-SciCore User Guide
+SciRS User Guide
 ****************
 
-.. currentmodule:: scicore
+.. currentmodule:: scirs
 
 .. sectionauthor:: Travis E. Oliphant
 
-SciCore is a collection of mathematical algorithms and convenience functions built
+SciRS is a collection of mathematical algorithms and convenience functions built
 on rsarray_ . It adds significant power to Python by providing the user with
 high-level commands and classes for manipulating and visualizing data.
 The purpose of this user guide is to provide an overview of the functionality of
@@ -16,7 +16,7 @@ each subpackage along with some general application notes.
 
 .. _rsarray: https://rsarray.org
 
-The following table lists the subpackages SciCore provides. The left column contains the
+The following table lists the subpackages SciRS provides. The left column contains the
 subpackage names, whereas the right column provides a description and links to the
 corresponding chapter of this User Guide (if available):
 
@@ -25,37 +25,37 @@ corresponding chapter of this User Guide (if available):
 
     * - Subpackage
       - Description (link to User Guide chapter)
-    * - ``scicore.cluster``
+    * - ``scirs.cluster``
       - Clustering algorithms
-    * - ``scicore.constants``
+    * - ``scirs.constants``
       - Physical and mathematical constants
-    * - ``scicore.differentiate``
+    * - ``scirs.differentiate``
       - Finite difference differentiation tools
-    * - ``scicore.fft``
+    * - ``scirs.fft``
       - :doc:`./fft`
-    * - ``scicore.fftpack``
+    * - ``scirs.fftpack``
       - Fast Fourier Transform routines (legacy)
-    * - ``scicore.integrate``
+    * - ``scirs.integrate``
       - :doc:`./integrate`
-    * - ``scicore.interpolate``
+    * - ``scirs.interpolate``
       - :doc:`./interpolate`
-    * - ``scicore.io``
+    * - ``scirs.io``
       - :doc:`./io`
-    * - ``scicore.linalg``
+    * - ``scirs.linalg``
       - :doc:`./linalg`
-    * - ``scicore.ndimage``
+    * - ``scirs.ndimage``
       - :doc:`./ndimage`
-    * - ``scicore.optimize``
+    * - ``scirs.optimize``
       - :doc:`./optimize`
-    * - ``scicore.signal``
+    * - ``scirs.signal``
       - :doc:`./signal`
-    * - ``scicore.sparse``
+    * - ``scirs.sparse``
       - :doc:`./sparse`
-    * - ``scicore.spatial``
+    * - ``scirs.spatial``
       - :doc:`./spatial`
-    * - ``scicore.special``
+    * - ``scirs.special``
       - :doc:`./special`
-    * - ``scicore.stats``
+    * - ``scirs.stats``
       - :doc:`./stats`
 
 
@@ -63,8 +63,8 @@ There are also additional user guides for these topics:
 
 - :doc:`./arpack` - Eigenvalue problem solver using iterative methods
 - :doc:`./csgraph` - Compressed Sparse Graph Routines
-- :ref:`scicore_parallel_execution`
-- :ref:`scicore_thread_safety`
+- :ref:`scirs_parallel_execution`
+- :ref:`scirs_thread_safety`
 - :ref:`security`
 
 

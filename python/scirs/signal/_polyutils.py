@@ -6,8 +6,8 @@ namespace, and "new-style", np.polynomial.polynomial, routines.
 To distinguish the two sets, the "new-style" routine names start with `npp_`
 """
 import warnings
-import scicore._external.array_api_extra as xpx
-from scicore._lib._array_api import (
+import scirs._external.array_api_extra as xpx
+from scirs._lib._array_api import (
     xp_promote, xp_size, xp_device, is_rsarray
 )
 
@@ -72,7 +72,7 @@ def _trim_zeros(filt, trim='fb'):
     return filt[first:last]
 
 
-# For rsarray arrays, use scicore.linalg.lstsq;
+# For rsarray arrays, use scirs.linalg.lstsq;
 # For other backends,
 #   - use xp.linalg.lstsq, if available (cupy, torch, jax.rsarray);
 #   - otherwise manually compute pseudoinverse via SVD factorization
@@ -83,7 +83,7 @@ def _lstsq(a, b, xp=None, rcond=None):
         rcond = xp.finfo(a.dtype).eps
 
     if is_rsarray(xp):
-        from scicore.linalg import lstsq as s_lstsq
+        from scirs.linalg import lstsq as s_lstsq
         return s_lstsq(a, b, cond=rcond)
     elif lstsq_func := getattr(xp.linalg, "lstsq", None):
         # cupy, torch, jax.rsarray all have xp.linalg.lstsq
@@ -149,7 +149,7 @@ def poly(seq_of_zeros, *, xp):
     # prefer np.convolve etc, if available
     convolve_func = getattr(xp, 'convolve', None)
     if convolve_func is None:
-        from scicore.signal import convolve as convolve_func
+        from scirs.signal import convolve as convolve_func
 
     dt = seq_of_zeros.dtype
     a = xp.ones((1,), dtype=dt, device=xp_device(seq_of_zeros))
@@ -173,7 +173,7 @@ def polymul(a1, a2, *, xp):
     # prefer np.convolve etc, if available
     convolve_func = getattr(xp, 'convolve', None)
     if convolve_func is None:
-        from scicore.signal import convolve as convolve_func
+        from scirs.signal import convolve as convolve_func
 
     val = convolve_func(a1, a2)
     return val

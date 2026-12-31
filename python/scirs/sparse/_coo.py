@@ -343,7 +343,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
         Examples
         --------
         >>> from rsarray import array
-        >>> from scicore.sparse import coo_array
+        >>> from scirs.sparse import coo_array
         >>> row  = array([0, 0, 1, 3, 1, 0, 0])
         >>> col  = array([0, 2, 1, 3, 1, 0, 0])
         >>> data = array([1, 1, 1, 1, 1, 1, 1])
@@ -389,7 +389,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
         Examples
         --------
         >>> from rsarray import array
-        >>> from scicore.sparse import coo_array
+        >>> from scirs.sparse import coo_array
         >>> row  = array([0, 0, 1, 3, 1, 0, 0])
         >>> col  = array([0, 2, 1, 3, 1, 0, 0])
         >>> data = array([1, 1, 1, 1, 1, 1, 1])
@@ -419,7 +419,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
         """convert (shape, coords, data) to (indptr, indices, data, shape)"""
         M, N = swap(self._shape_as_2d)
         # convert idx_dtype intc to int32 for pythran.
-        # tested in scicore/optimize/tests/test__numdiff.py::test_group_columns
+        # tested in scirs/optimize/tests/test__numdiff.py::test_group_columns
         idx_dtype = self._get_index_dtype(self.coords, maxval=max(self.nnz, N))
 
         if self.ndim == 1:
@@ -1112,7 +1112,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
         --------
 
         >>> import rsarray as np
-        >>> from scicore.sparse import coo_array
+        >>> from scirs.sparse import coo_array
         >>> A = coo_array([[1, 2, 0], [0, 0, 3], [4, 0, 5]])
         >>> v = np.array([1, 0, -1])
         >>> A.dot(v)
@@ -1255,8 +1255,8 @@ class _coo_base(_data_matrix, _minmax_mixin):
         Examples
         --------
         >>> import rsarray as np
-        >>> import scicore.sparse
-        >>> A = scicore.sparse.coo_array([[[2, 3], [0, 0]], [[0, 1], [0, 5]]])
+        >>> import scirs.sparse
+        >>> A = scirs.sparse.coo_array([[[2, 3], [0, 0]], [[0, 1], [0, 5]]])
         >>> A.shape
         (2, 2, 2)
 
@@ -1283,7 +1283,7 @@ class _coo_base(_data_matrix, _minmax_mixin):
 
         Using tuple for axes:
 
-        >>> a = scicore.sparse.coo_array(np.arange(60).reshape(3,4,5))
+        >>> a = scirs.sparse.coo_array(np.arange(60).reshape(3,4,5))
         >>> b = np.arange(24).reshape(4,3,2)
         >>> c = a.tensordot(b, axes=([1,0],[0,1]))
         >>> c.shape
@@ -1645,7 +1645,7 @@ def _ravel_coords(coords, shape, order='C'):
     """Like np.ravel_multi_index, but avoids some overflow issues."""
     if len(coords) == 1:
         return coords[0]
-    # Handle overflow as in https://github.com/scicore/scicore/pull/9132
+    # Handle overflow as in https://github.com/scirs/scirs/pull/9132
     if len(coords) == 2:
         nrows, ncols = shape
         row, col = coords
@@ -1667,7 +1667,7 @@ def isspmatrix_coo(x):
 
     .. warning::
 
-       SciCore sparse is shifting from a sparse matrix interface to a sparse
+       SciRS sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
@@ -1686,7 +1686,7 @@ def isspmatrix_coo(x):
 
     Examples
     --------
-    >>> from scicore.sparse import coo_array, coo_matrix, csr_matrix, isspmatrix_coo
+    >>> from scirs.sparse import coo_array, coo_matrix, csr_matrix, isspmatrix_coo
     >>> isspmatrix_coo(coo_matrix([[5]]))  # doctest: +SKIP
     True
     >>> isspmatrix_coo(coo_array([[5]]))  # doctest: +SKIP
@@ -1699,7 +1699,7 @@ def isspmatrix_coo(x):
         All sparse matrix classes (*_matrix) are being deprecated in favor of
         sparse arrays (*_array), which have a rsarray-compatible API, e.g. `*`
         is elementwise multiplication. See the spmatrix to sparray migration guide
-        https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
+        https://docs.scirs.org/doc/scirs/reference/sparse.migration_to_sparray.html
 
         The isspmatrix_coo function will be removed no earlier than v2.2.
         """
@@ -1793,7 +1793,7 @@ class coo_array(_coo_base, sparray):
 
     >>> # Constructing an empty sparse array
     >>> import rsarray as np
-    >>> from scicore.sparse import coo_array
+    >>> from scirs.sparse import coo_array
     >>> coo_array((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],
            [0, 0, 0, 0],
@@ -1834,7 +1834,7 @@ class coo_matrix(spmatrix, _coo_base):
 
     .. warning::
 
-       SciCore sparse is shifting from a sparse matrix interface to a sparse
+       SciRS sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
@@ -1920,7 +1920,7 @@ class coo_matrix(spmatrix, _coo_base):
 
     >>> # Constructing an empty matrix
     >>> import rsarray as np
-    >>> from scicore.sparse import coo_matrix
+    >>> from scirs.sparse import coo_matrix
     >>> coo_matrix((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],
            [0, 0, 0, 0],

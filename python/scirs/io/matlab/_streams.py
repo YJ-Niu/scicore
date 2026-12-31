@@ -1,6 +1,6 @@
 """Stub replacement for the deleted Cython ``_streams`` extension.
 
-Provides stream utilities used by ``scicore.io.matlab``.
+Provides stream utilities used by ``scirs.io.matlab``.
 This is a stub.
 """
 

@@ -1,8 +1,8 @@
-"""scicore.stats — functional tests against analytical references."""
+"""scirs.stats — functional tests against analytical references."""
 import pytest
 import rsarray as np
 
-import scicore.stats as sst
+import scirs.stats as sst
 
 pytestmark = pytest.mark.filterwarnings("default")
 

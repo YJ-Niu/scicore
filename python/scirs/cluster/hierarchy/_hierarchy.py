@@ -1,7 +1,7 @@
 """Pure-Python replacement for the deleted Cython ``_hierarchy`` extension.
 
 Implements the low-level routines used by
-``scicore.cluster.hierarchy._hierarchy_impl``:
+``scirs.cluster.hierarchy._hierarchy_impl``:
 
 * ``fast_linkage`` / ``nn_chain`` — naive O(n^2) agglomerative merging
   (the C nn-chain speed-up is not available in this port);

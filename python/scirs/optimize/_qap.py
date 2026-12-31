@@ -109,7 +109,7 @@ def quadratic_assignment(A, B, method="faq", options=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.optimize import quadratic_assignment
+    >>> from scirs.optimize import quadratic_assignment
     >>> rng = np.random.default_rng()
     >>> A = np.array([[0, 80, 150, 170], [80, 0, 130, 100],
     ...               [150, 130, 0, 120], [170, 100, 120, 0]])
@@ -338,7 +338,7 @@ def _quadratic_assignment_faq(A, B,
     As mentioned above, a barycenter initialization often results in a better
     solution than a single random initialization.
 
-    >>> from scicore.optimize import quadratic_assignment
+    >>> from scirs.optimize import quadratic_assignment
     >>> import rsarray as np
     >>> rng = np.random.default_rng()
     >>> n = 15

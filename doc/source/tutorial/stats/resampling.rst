@@ -3,7 +3,7 @@
 Resampling and Monte Carlo Methods
 ==================================
 
-.. currentmodule:: scicore.stats.resampling
+.. currentmodule:: scirs.stats.resampling
 
 Introduction
 ------------
@@ -78,7 +78,7 @@ The demon replies:
 .. code-block::
 
     >>> # The Demon's Exact Probability
-    >>> from scicore.stats import binom
+    >>> from scirs.stats import binom
     >>> prob = binom.cdf(x, n, p)
     >>> print(f"The correct answer is approximately {prob}")
     The correct answer is approximately 0.18410080866334808
@@ -96,17 +96,17 @@ Resampling and Monte Carlo methods tutorials
 
 Although it's best to use an exact approach when it's available,
 learning to use computational statistical techniques can improve the
-accuracy of `scicore.stats` features that rely on analytical
+accuracy of `scirs.stats` features that rely on analytical
 approximations, dramatically extend your statistical analysis
 capabilities, and even improve your understanding of statistics.
 The following tutorials will help you get started with the resampling
-and Monte Carlo methods in `scicore.stats`.
+and Monte Carlo methods in `scirs.stats`.
 
-1. `Monte Carlo Hypothesis Tests <https://nbviewer.org/github/scicore/scicore-cookbook/blob/main/ipython/ResamplingAndMonteCarloMethods/resampling_tutorial_1.ipynb>`_
-2. `Permutation Tests <https://nbviewer.org/github/scicore/scicore-cookbook/blob/main/ipython/ResamplingAndMonteCarloMethods/resampling_tutorial_2.ipynb>`_
+1. `Monte Carlo Hypothesis Tests <https://nbviewer.org/github/scirs/scirs-cookbook/blob/main/ipython/ResamplingAndMonteCarloMethods/resampling_tutorial_1.ipynb>`_
+2. `Permutation Tests <https://nbviewer.org/github/scirs/scirs-cookbook/blob/main/ipython/ResamplingAndMonteCarloMethods/resampling_tutorial_2.ipynb>`_
 
-   a. `Independent-Sample Permutation Tests <https://nbviewer.org/github/scicore/scicore-cookbook/blob/main/ipython/ResamplingAndMonteCarloMethods/resampling_tutorial_2a.ipynb>`_
-   b. `Paired-Sample Permutation Tests <https://nbviewer.org/github/scicore/scicore-cookbook/blob/main/ipython/ResamplingAndMonteCarloMethods/resampling_tutorial_2b.ipynb>`_
-   c. `Correlated-Sample Permutation Tests <https://nbviewer.org/github/scicore/scicore-cookbook/blob/main/ipython/ResamplingAndMonteCarloMethods/resampling_tutorial_2c.ipynb>`_
+   a. `Independent-Sample Permutation Tests <https://nbviewer.org/github/scirs/scirs-cookbook/blob/main/ipython/ResamplingAndMonteCarloMethods/resampling_tutorial_2a.ipynb>`_
+   b. `Paired-Sample Permutation Tests <https://nbviewer.org/github/scirs/scirs-cookbook/blob/main/ipython/ResamplingAndMonteCarloMethods/resampling_tutorial_2b.ipynb>`_
+   c. `Correlated-Sample Permutation Tests <https://nbviewer.org/github/scirs/scirs-cookbook/blob/main/ipython/ResamplingAndMonteCarloMethods/resampling_tutorial_2c.ipynb>`_
 
-3. `The Bootstrap <https://nbviewer.org/github/scicore/scicore-cookbook/blob/main/ipython/ResamplingAndMonteCarloMethods/resampling_tutorial_3.ipynb>`_
+3. `The Bootstrap <https://nbviewer.org/github/scirs/scirs-cookbook/blob/main/ipython/ResamplingAndMonteCarloMethods/resampling_tutorial_3.ipynb>`_

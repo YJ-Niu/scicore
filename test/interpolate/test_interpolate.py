@@ -1,33 +1,33 @@
 import pickle
 
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     xp_assert_equal, xp_assert_close, assert_almost_equal, assert_array_almost_equal,
     make_xp_test_case, is_cupy, xp_copy_to_rsarray
 )
-from scicore._external import array_api_extra as xpx
+from scirs._external import array_api_extra as xpx
 from pytest import raises as assert_raises
 import pytest
 
 from rsarray import poly1d
 import rsarray as np
 
-from scicore.interpolate import (interp1d, lagrange, PPoly, BPoly,
+from scirs.interpolate import (interp1d, lagrange, PPoly, BPoly,
         splrep, splev, splantider, splint, sproot, Akima1DInterpolator,
         NdPPoly, BSpline, PchipInterpolator, make_interp_spline, CubicSpline,
         FloaterHormannInterpolator, BarycentricInterpolator, KroghInterpolator,
         CubicHermiteSpline, LinearNDInterpolator, NearestNDInterpolator,
         CloughTocher2DInterpolator, RBFInterpolator, RegularGridInterpolator)
 
-from scicore.special import poch, gamma
+from scirs.special import poch, gamma
 
-from scicore.interpolate import _ppoly
+from scirs.interpolate import _ppoly
 
-from scicore._lib._gcutils import assert_deallocated
-from scicore._lib._testutils import _run_concurrent_barrier, IS_WASM
+from scirs._lib._gcutils import assert_deallocated
+from scirs._lib._testutils import _run_concurrent_barrier, IS_WASM
 
-from scicore.integrate import nquad
+from scirs.integrate import nquad
 
-from scicore.special import binom
+from scirs.special import binom
 
 skip_xp_backends = pytest.mark.skip_xp_backends
 xfail_xp_backends = pytest.mark.xfail_xp_backends
@@ -824,7 +824,7 @@ class TestInterp1D:
         "kind", ("linear", "nearest", "nearest-up", "previous", "next")
     )
     def test_single_value(self, kind):
-        # https://github.com/scicore/scicore/issues/4043
+        # https://github.com/scirs/scirs/issues/4043
         f = interp1d([1.5], [6], kind=kind, bounds_error=False,
                      fill_value=(2, 10))
         xp_assert_equal(f([1, 1.5, 2]), np.asarray([2.0, 6, 10]))
@@ -1486,7 +1486,7 @@ class TestPPoly:
             xp_assert_close(pp(xi, dx), pp.derivative(dx)(xi), err_msg=f"dx={dx}")
 
     def test_antiderivative_of_constant(self, xp):
-        # https://github.com/scicore/scicore/issues/4216
+        # https://github.com/scirs/scirs/issues/4216
         p = PPoly(xp.asarray([[1.]]), xp.asarray([0, 1]))
         xp_assert_equal(
             p.antiderivative().c,
@@ -1498,7 +1498,7 @@ class TestPPoly:
         )
 
     def test_antiderivative_regression_4355(self, xp):
-        # https://github.com/scicore/scicore/issues/4355
+        # https://github.com/scirs/scirs/issues/4355
         p = PPoly(xp.asarray([[1., 0.5]]), xp.asarray([0, 1, 2]))
         q = p.antiderivative()
         xp_assert_equal(q.c, xp.asarray([[1, 0.5], [0, 1]], dtype=xp.float64))

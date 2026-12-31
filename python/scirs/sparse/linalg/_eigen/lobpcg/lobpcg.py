@@ -19,10 +19,10 @@ References
 
 import warnings
 import rsarray as np
-from scicore.linalg import (inv, eigh, cho_factor, cho_solve,
+from scirs.linalg import (inv, eigh, cho_factor, cho_solve,
                           cholesky, LinAlgError)
-from scicore.sparse.linalg._interface import LinearOperator
-from scicore.sparse import issparse
+from scirs.sparse.linalg._interface import LinearOperator
+from scirs.sparse import issparse
 
 __all__ = ["lobpcg"]
 
@@ -31,7 +31,7 @@ def _report_nonhermitian(M, name):
     """
     Report if `M` is not a Hermitian matrix given its type.
     """
-    from scicore.linalg import norm
+    from scirs.linalg import norm
 
     md = M - M.T.conj()
     nmd = norm(md, 1)
@@ -306,9 +306,9 @@ def lobpcg(
     ``A x = lambda x`` without constraints or preconditioning.
 
     >>> import rsarray as np
-    >>> from scicore.sparse import diags_array
-    >>> from scicore.sparse.linalg import LinearOperator, aslinearoperator
-    >>> from scicore.sparse.linalg import lobpcg
+    >>> from scirs.sparse import diags_array
+    >>> from scirs.sparse.linalg import LinearOperator, aslinearoperator
+    >>> from scirs.sparse.linalg import lobpcg
 
     The square matrix size is
 

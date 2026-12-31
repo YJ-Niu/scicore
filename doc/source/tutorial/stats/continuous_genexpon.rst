@@ -13,4 +13,4 @@ Three positive shape parameters :math:`a,b,c>0` with support :math:`x\geq0`.
     F\left(x;a,b,c\right) & = & 1-\exp\left(ax-bx+\frac{b}{c}\left(1-e^{-cx}\right)\right)\\
     G\left(q;a,b,c\right) & = & F^{-1}\end{eqnarray*}
 
-Implementation: `scicore.stats.genexpon`
+Implementation: `scirs.stats.genexpon`

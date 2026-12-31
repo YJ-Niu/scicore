@@ -28,4 +28,4 @@ where :math:`\textrm{Li}_{-n}\left(z\right)` is the polylogarithm function of or
 
     h\left[X\right]=-\log\left(\tanh\left(\frac{a}{2}\right)\right)+\frac{a}{\sinh a}
 
-Implementation: `scicore.stats.dlaplace`
+Implementation: `scirs.stats.dlaplace`

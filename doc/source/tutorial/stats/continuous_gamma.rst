@@ -38,4 +38,4 @@ where
 
      \Psi\left(a\right)=\frac{\Gamma^{\prime}\left(a\right)}{\Gamma\left(a\right)}.
 
-Implementation: `scicore.stats.gamma`
+Implementation: `scirs.stats.gamma`

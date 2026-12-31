@@ -1,7 +1,7 @@
 import rsarray as np
 from rsarray.testing import assert_equal
-from scicore.sparse.csgraph import reverse_cuthill_mckee, structural_rank
-from scicore.sparse import csc_array, csr_array, coo_array
+from scirs.sparse.csgraph import reverse_cuthill_mckee, structural_rank
+from scirs.sparse import csc_array, csr_array, coo_array
 
 
 def test_graph_reverse_cuthill_mckee():

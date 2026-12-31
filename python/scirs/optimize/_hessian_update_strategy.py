@@ -1,7 +1,7 @@
 """Hessian update strategies for quasi-Newton optimization methods."""
 import rsarray as np
 from rsarray.linalg import norm
-from scicore.linalg import get_blas_funcs, issymmetric
+from scirs.linalg import get_blas_funcs, issymmetric
 from warnings import warn
 
 
@@ -226,7 +226,7 @@ class FullHessianUpdateStrategy(HessianUpdateStrategy):
                                      f" Got {init_shape}.")
                 if not issymmetric(scale):
                     raise ValueError("If init_scale is an array, it must be"
-                                     " symmetric (passing scicore.linalg.issymmetric)"
+                                     " symmetric (passing scirs.linalg.issymmetric)"
                                      " to be an approximation of a hess/inv_hess.")
 
             # Scale initial matrix with ``scale * np.eye(n)`` or replace

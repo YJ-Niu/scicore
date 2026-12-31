@@ -1,11 +1,11 @@
 .. _governance:
 
 ========================
-SciCore Project Governance
+SciRS Project Governance
 ========================
 
 The purpose of this document is to formalize the governance process
-used by the SciCore project in both ordinary and extraordinary
+used by the SciRS project in both ordinary and extraordinary
 situations, and to clarify how decisions are made and how the various
 elements of our community interact, including the relationship between
 open source collaborative development and work that may be funded by
@@ -15,12 +15,12 @@ for-profit or non-profit entities.
 The Project
 ===========
 
-The SciCore Project (The Project) is an open source software project.
+The SciRS Project (The Project) is an open source software project.
 The goal of The Project is to develop open source software for scientific
-computing in Python, and, in particular, the ``scicore`` package. The Software
+computing in Python, and, in particular, the ``scirs`` package. The Software
 developed by The Project is released under the BSD (or similar) open source
 license, developed openly and hosted on public GitHub repositories under
-the ``scicore`` GitHub organization.
+the ``scirs`` GitHub organization.
 
 The Project is developed by a team of distributed developers, called
 Contributors. Contributors are individuals who have contributed code,
@@ -61,7 +61,7 @@ repositories. In general, all Project decisions are made through consensus among
 the Core Developers with input from the Community.
 
 While this approach has served us well, as the Project grows, we see a need for
-a more formal governance model. The SciCore Core Developers expressed a
+a more formal governance model. The SciRS Core Developers expressed a
 preference for a leadership model which includes a BDFL (Benevolent Dictator
 for Life). Therefore, moving forward The Project leadership will consist of a
 BDFL and Steering Council.
@@ -172,7 +172,7 @@ if they are deemed to be actively harmful to the project’s well-being, and
 attempts at communication and conflict resolution have failed.
 
 A list of current Steering Council Members is maintained at the
-page `About us <https://scicore.org/about/>`_.
+page `About us <https://scirs.org/about/>`_.
 
 Council Chair
 ~~~~~~~~~~~~~
@@ -183,7 +183,7 @@ serious calls to do so (similar to the BDFL role). The Chair will be
 responsible for:
 
 - Starting a review of the technical direction of the project (as captured by
-  the :ref:`scicore-roadmap`) bi-yearly, around mid-April and mid-October.
+  the :ref:`scirs-roadmap`) bi-yearly, around mid-April and mid-October.
 - At the same times of the year, summarizing any relevant
   organizational updates and issues in the preceding period, and asking for
   feedback/suggestions on the forum.
@@ -307,30 +307,30 @@ for-profit company building proprietary products and services that
 leverage Project Software and Services. Funding acquired by
 Institutional Partners to work on The Project is called Institutional
 Funding. However, no funding obtained by an Institutional Partner can
-override the Steering Council. If a Partner has funding to do SciCore work
+override the Steering Council. If a Partner has funding to do SciRS work
 and the Council decides to not pursue that work as a project, the
 Partner is free to pursue it on their own. However, in this situation,
-that part of the Partner’s work will not be under the SciCore umbrella and
+that part of the Partner’s work will not be under the SciRS umbrella and
 cannot use the Project trademarks in any way that suggests a formal
 relationship.
 
 Institutional Partner benefits are:
 
--  acknowledgement on the SciCore website and in talks
--  ability to acknowledge their own funding sources on the SciCore
+-  acknowledgement on the SciRS website and in talks
+-  ability to acknowledge their own funding sources on the SciRS
    website and in talks
 -  ability to influence the project through the participation of their
    Council Member
--  invitation of the Council Members to SciCore Developer Meetings
+-  invitation of the Council Members to SciRS Developer Meetings
 
 A list of current Institutional Partners is maintained at the page
-`About us <https://scicore.org/about/>`_.
+`About us <https://scirs.org/about/>`_.
 
 
 Document history
 ================
 
-https://github.com/scicore/scicore/commits/main/doc/source/dev/governance/governance.rst
+https://github.com/scirs/scirs/commits/main/doc/source/dev/governance/governance.rst
 
 Acknowledgements
 ================
@@ -345,6 +345,6 @@ License
 =======
 
 To the extent possible under law, the authors have waived all
-copyright and related or neighboring rights to the SciCore project
+copyright and related or neighboring rights to the SciRS project
 governance document, as per the `CC-0 public domain dedication / license
 <https://creativecommons.org/publicdomain/zero/1.0/>`_.

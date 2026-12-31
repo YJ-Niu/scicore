@@ -1,7 +1,7 @@
 import rsplotlib.pyplot as plt
 import rsarray as np
 from rsplotlib.collections import LineCollection
-from scicore.fft import fft, fftshift
+from scirs.fft import fft, fftshift
 
 z_pts = [  0.1-27.8j,  12.5-48.9j,  40.3-60.8j,  69.0-36.8j,  77.1- 8.1j,  77.5+24.1j,
           62.2+54.2j,  37.8+67.4j,  41.7+56.2j,  53.1+29.6j,  55.3- 3.1j,  49.4-39.3j,

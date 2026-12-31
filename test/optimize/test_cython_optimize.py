@@ -1,6 +1,6 @@
 """
 Test Cython optimize zeros API functions: ``bisect``, ``ridder``, ``brenth``,
-and ``brentq`` in `scicore.optimize.cython_optimize`, by finding the roots of a
+and ``brentq`` in `scirs.optimize.cython_optimize`, by finding the roots of a
 3rd order polynomial given a sequence of constant terms, ``a0``, and fixed 1st,
 2nd, and 3rd order terms in ``args``.
 
@@ -10,11 +10,11 @@ and ``brentq`` in `scicore.optimize.cython_optimize`, by finding the roots of a
 
 The 3rd order polynomial function is written in Cython and called in a Python
 wrapper named after the zero function. See the private ``_zeros`` Cython module
-in `scicore.optimize.cython_optimize` for more information.
+in `scirs.optimize.cython_optimize` for more information.
 """
 
 import rsarray.testing as npt
-from scicore.optimize.cython_optimize import _zeros
+from scirs.optimize.cython_optimize import _zeros
 
 # CONSTANTS
 # Solve x**3 - A0 = 0  for A0 = [2.0, 2.1, ..., 2.9].

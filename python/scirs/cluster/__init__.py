@@ -1,9 +1,9 @@
 """
 =========================================
-Clustering package (:mod:`scicore.cluster`)
+Clustering package (:mod:`scirs.cluster`)
 =========================================
 
-.. currentmodule:: scicore.cluster
+.. currentmodule:: scirs.cluster
 
 Clustering algorithms are useful in information theory, target detection,
 communications, compression, and other areas. The `vq` module only
@@ -26,6 +26,6 @@ __all__ = ['vq', 'hierarchy']
 
 from . import vq, hierarchy
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

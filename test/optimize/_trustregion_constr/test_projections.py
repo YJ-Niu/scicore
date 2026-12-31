@@ -1,7 +1,7 @@
 import rsarray as np
-import scicore.linalg
-from scicore.sparse import csc_array
-from scicore.optimize._trustregion_constr.projections \
+import scirs.linalg
+from scirs.sparse import csc_array
+from scirs.optimize._trustregion_constr.projections \
     import projections, orthogonality
 from rsarray.testing import (TestCase, assert_array_almost_equal,
                            assert_equal, assert_allclose)
@@ -38,7 +38,7 @@ class TestProjections(TestCase):
                 assert_array_almost_equal(orthogonality(A, x), 0)
                 # Test if x is the least square solution
                 x = LS.matvec(z)
-                x2 = scicore.linalg.lstsq(At_dense, z)[0]
+                x2 = scirs.linalg.lstsq(At_dense, z)[0]
                 assert_array_almost_equal(x, x2)
 
     def test_iterative_refinements_sparse(self):
@@ -100,7 +100,7 @@ class TestProjections(TestCase):
                 assert_array_almost_equal(orthogonality(A, x), 0)
                 # Test if x is the least square solution
                 x = LS.matvec(z)
-                x2 = scicore.linalg.lstsq(At, z)[0]
+                x2 = scirs.linalg.lstsq(At, z)[0]
                 assert_array_almost_equal(x, x2)
 
     def test_compare_dense_and_sparse(self):

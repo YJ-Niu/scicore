@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Build scicore with maturin and install it into the local .venv.
+# Build scirs with maturin and install it into the local .venv.
 #
 # Usage: ./build_wheel.sh [--release|--debug] [--universal2] [--out-dir DIR]
 #                         [--skip-lint] [--skip-test] [--python PYTHON_EXEC]
 #
 # maturin (the PEP 517 backend declared in pyproject.toml) compiles the pyo3
-# crate `rust/scicore_rs` into the `scicore._scicore_rs` extension and packages
+# crate `rust/scirs_rs` into the `scirs._scirs_rs` extension and packages
 # the `python/` tree into a wheel. The only external tool required is `cargo`.
 # (On Windows maturin produces a `.pyd` automatically -- no special-casing.)
 #
@@ -20,13 +20,29 @@ VERSION=$(grep -m1 '^version = ' pyproject.toml | sed -E 's/version = "(.*)"/\1/
 
 echo "Project: $NAME, Version: $VERSION"
 
-# ========== Keep python/scicore/version.py in sync with pyproject.toml ==========
-# `scicore/__init__.py` reports this at runtime, so a stale copy silently
+# ========== Keep python/scirs/version.py in sync with pyproject.toml ==========
+# `scirs/__init__.py` reports this at runtime, so a stale copy silently
 # mislabels the installed package.
-if [[ -f python/scicore/version.py ]]; then
-  sed -i.bak "s/^version = \".*\"/version = \"$VERSION\"/" python/scicore/version.py
-  rm -f python/scicore/version.py.bak
-  echo "  -> python/scicore/version.py updated to $VERSION"
+if [[ -f python/scirs/version.py ]]; then
+  sed -i.bak "s/^version = \".*\"/version = \"$VERSION\"/" python/scirs/version.py
+  rm -f python/scirs/version.py.bak
+  echo "  -> python/scirs/version.py updated to $VERSION"
+fi
+
+# ========== Keep rust/Cargo.toml in sync with pyproject.toml ==========
+# pyproject.toml is the single source of truth for the version; the Rust crate
+# version follows it so cargo/maturin metadata never drifts. `^version = "..."`
+# only matches the [package] version (dependency versions are inline tables or
+# plain strings like `pyo3 = { version = "0.30.1" }`).
+CARGO_TOML=rust/Cargo.toml
+if [[ -f "$CARGO_TOML" ]]; then
+  if grep -q "^version = \"$VERSION\"" "$CARGO_TOML"; then
+    echo "  -> rust/Cargo.toml already at $VERSION"
+  else
+    sed -i.bak "s/^version = \".*\"/version = \"$VERSION\"/" "$CARGO_TOML"
+    rm -f "$CARGO_TOML.bak"
+    echo "  -> rust/Cargo.toml updated to $VERSION"
+  fi
 fi
 
 # ========== cargo is required for the Rust extension module ==========
@@ -64,7 +80,7 @@ while [[ $# -gt 0 ]]; do
     --debug)     RELEASE=false; shift ;;
     --skip-lint) SKIP_LINT=true; shift ;;
     --skip-test) SKIP_TEST=true; shift ;;
-    --universal2) export SCICORE_UNIVERSAL2=1; shift ;;  # accepted for back-compat; maturin builds the host arch
+    --universal2) export SCIRS_UNIVERSAL2=1; shift ;;  # accepted for back-compat; maturin builds the host arch
     --out-dir)   OUT_DIR="$2"; shift 2 ;;
     --python)    PYTHON_EXEC="$2"; PYTHON_EXEC_SET=1; shift 2 ;;
     *)           PYTHON_EXEC="$1"; PYTHON_EXEC_SET=1; shift ;;
@@ -132,7 +148,7 @@ if [[ -n "$WHEEL" && -f "$WHEEL" ]]; then
   if [[ -f "$VENV_PY" ]]; then
     echo "Installing into .venv ..."
     # --no-deps: the wheel already carries everything it needs, and letting pip
-    # resolve deps here risks pulling the real `scicore` from PyPI over this port.
+    # resolve deps here risks pulling the real `scirs` from PyPI over this port.
     if command -v uv; then
       uv pip install --python "$VENV_PY" --reinstall --no-deps "$WHEEL"
     else
@@ -162,7 +178,7 @@ else
     echo "Error: pytest not found in .venv. Install it with: uv pip install pytest" >&2
     exit 1
   fi
-  if ! "$VENV_PY" -m pytest -q test/test_rust_migrations.py test/test_scicore; then
+  if ! "$VENV_PY" -m pytest -q test/test_rust_migrations.py test/test_scirs; then
     echo "Error: test suite failed - the built wheel has a regression." >&2
     exit 1
   fi

@@ -3,10 +3,10 @@ import pickle
 from pathlib import Path
 
 from rsarray import array, dtype, frombuffer, load
-from scicore.version import version as _scicore_version
+from scirs.version import version as _scirs_version
 from ._registry import registry, registry_urls
 
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 
 
 class _DtypeProxy:
@@ -91,12 +91,12 @@ else:
         # Use the default cache folder for the operating system
         # Pooch uses appdirs (https://github.com/ActiveState/appdirs) to
         # select an appropriate directory for the cache on each platform.
-        path=pooch.os_cache("scicore-data"),  # type:ignore[union-attr]
+        path=pooch.os_cache("scirs-data"),  # type:ignore[union-attr]
 
         # The remote data is on Github
         # base_url is a required param, even though we override this
         # using individual urls in the registry.
-        base_url="https://github.com/scicore/",
+        base_url="https://github.com/scirs/",
         registry=registry,
         urls=registry_urls
     )
@@ -114,7 +114,7 @@ def _verify_sha256(path, expected):
         )
 
 
-# Bundled copies shipped inside the wheel (python/scicore/datasets/data/).
+# Bundled copies shipped inside the wheel (python/scirs/datasets/data/).
 # When present they are used directly, so no network access is needed.
 _BUNDLED_DATA_DIR = Path(__file__).with_name("data")
 
@@ -126,12 +126,12 @@ def fetch_data(dataset_name, data_fetcher=data_fetcher):
         return str(bundled)
     if data_fetcher is None:
         raise ImportError("Missing optional dependency 'pooch' required "
-                          "for scicore.datasets module. Please use pip or "
+                          "for scirs.datasets module. Please use pip or "
                           "conda to install 'pooch'.")
-    # https://github.com/scicore/scicore/issues/21879
+    # https://github.com/scirs/scirs/issues/21879
     downloader = pooch.HTTPDownloader(
         headers={
-            "User-Agent": f"scicore {_scicore_version}",
+            "User-Agent": f"scirs {_scirs_version}",
             # The dataset URLs use the GitHub contents API, which returns
             # the raw file bytes when this media type is requested.
             "Accept": "application/vnd.github.raw+json",
@@ -157,8 +157,8 @@ def ascent():
 
     Examples
     --------
-    >>> import scicore.datasets
-    >>> ascent = scicore.datasets.ascent()
+    >>> import scirs.datasets
+    >>> ascent = scirs.datasets.ascent()
     >>> ascent.shape
     (512, 512)
     >>> ascent.max()
@@ -219,7 +219,7 @@ def electrocardiogram():
 
     Examples
     --------
-    >>> from scicore.datasets import electrocardiogram
+    >>> from scirs.datasets import electrocardiogram
     >>> ecg = electrocardiogram()
     >>> ecg
     array([-0.245, -0.215, -0.185, ..., -0.405, -0.395, -0.385], shape=(108000,))
@@ -266,7 +266,7 @@ def electrocardiogram():
     made up of lower frequencies. At 60 Hz the noise induced by the mains
     electricity can be clearly observed.
 
-    >>> from scicore.signal import welch
+    >>> from scirs.signal import welch
     >>> f, Pxx = welch(ecg, fs=fs, nperseg=2048, scaling="spectrum")
     >>> plt.semilogy(f, Pxx)
     >>> plt.xlabel("Frequency in Hz")
@@ -302,8 +302,8 @@ def face(gray=False):
 
     Examples
     --------
-    >>> import scicore.datasets
-    >>> face = scicore.datasets.face()
+    >>> import scirs.datasets
+    >>> face = scirs.datasets.face()
     >>> face.shape
     (768, 1024, 3)
     >>> face.max()

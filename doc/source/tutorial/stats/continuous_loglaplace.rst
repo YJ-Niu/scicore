@@ -35,4 +35,4 @@ One shape parameter :math:`c>0`.   The support is :math:`x\geq0`.
      h\left[X\right]=\log\left(\frac{2e}{c}\right)
 
 
-Implementation: `scicore.stats.loglaplace`
+Implementation: `scirs.stats.loglaplace`

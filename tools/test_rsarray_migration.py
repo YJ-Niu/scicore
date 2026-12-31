@@ -1,11 +1,11 @@
-"""Verification suite for the ``rsarray`` compatibility layer of SciCore.
+"""Verification suite for the ``rsarray`` compatibility layer of SciRS.
 
 Run it with::
 
     python -m pytest tools/test_rsarray_migration.py -v
 
 It is deliberately self-contained: it loads
-``python/scicore/_rsarray_compat.py`` by path so it can also be executed before
+``python/scirs/_rsarray_compat.py`` by path so it can also be executed before
 the compiled extension modules are built.
 """
 
@@ -22,7 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 @pytest.fixture(scope='module')
 def compat():
     """Import (and thereby install) the rsarray compatibility layer."""
-    path = ROOT / 'python' / 'scicore' / '_rsarray_compat.py'
+    path = ROOT / 'python' / 'scirs' / '_rsarray_compat.py'
     spec = importlib.util.spec_from_file_location('_rsarray_compat', path)
     module = importlib.util.module_from_spec(spec)
     sys.modules['_rsarray_compat'] = module
@@ -36,9 +36,9 @@ def compat():
 
 def test_all_python_sources_compile():
     ok = compileall.compile_dir(
-        str(ROOT / 'python' / 'scicore'), quiet=2, force=True,
+        str(ROOT / 'python' / 'scirs'), quiet=2, force=True,
     )
-    assert ok, 'some SciCore sources do not byte-compile'
+    assert ok, 'some SciRS sources do not byte-compile'
 
 
 # --------------------------------------------------------------------------
@@ -95,7 +95,7 @@ def test_assertion_helpers_raise_on_mismatch(compat):
 
 
 def test_rsarray_bug_workarounds(compat):
-    """rsarray 1.2.4 ships two bugs that break SciCore; both are patched here."""
+    """rsarray 1.2.4 ships two bugs that break SciRS; both are patched here."""
     import rsarray as np
 
     a = np.array([1.0, 1.0, 1.0])
@@ -144,7 +144,7 @@ def test_foreign_array_adoption(compat):
 
 
 # --------------------------------------------------------------------------
-# 3. numerical smoke test of the array API SciCore depends on
+# 3. numerical smoke test of the array API SciRS depends on
 # --------------------------------------------------------------------------
 
 def test_rsarray_numerical_smoke(compat):

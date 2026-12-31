@@ -5,15 +5,15 @@
 #mesondefine HAVE___DECLSPEC_THREAD_
 
 #ifdef __cplusplus
-    #define SCICORE_TLS thread_local
+    #define SCIRS_TLS thread_local
 #elif defined(HAVE_THREAD_LOCAL)
-    #define SCICORE_TLS thread_local
+    #define SCIRS_TLS thread_local
 #elif defined(HAVE__THREAD_LOCAL)
-    #define SCICORE_TLS _Thread_local
+    #define SCIRS_TLS _Thread_local
 #elif defined(HAVE___THREAD)
-    #define SCICORE_TLS __thread
+    #define SCIRS_TLS __thread
 #elif defined(HAVE___DECLSPEC_THREAD_)
-    #define SCICORE_TLS __declspec(thread)
+    #define SCIRS_TLS __declspec(thread)
 #else
-    #define SCICORE_TLS
+    #define SCIRS_TLS
 #endif

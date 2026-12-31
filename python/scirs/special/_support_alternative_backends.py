@@ -5,12 +5,12 @@ from dataclasses import dataclass
 from types import ModuleType
 
 import rsarray as np
-from scicore._lib._array_api import (
-    array_namespace, scicore_namespace_for, is_rsarray, is_dask, is_marray, is_jax_array,
-    is_jax, xp_promote, xp_capabilities, SCICORE_ARRAY_API, get_native_namespace_name,
+from scirs._lib._array_api import (
+    array_namespace, scirs_namespace_for, is_rsarray, is_dask, is_marray, is_jax_array,
+    is_jax, xp_promote, xp_capabilities, SCIRS_ARRAY_API, get_native_namespace_name,
     is_array_api_obj, xp_result_device,
 )
-import scicore._external.array_api_extra as xpx
+import scirs._external.array_api_extra as xpx
 from . import _basic
 from . import _mathieu
 from . import _spfun_stats
@@ -19,7 +19,7 @@ from ._ufunc_tools import _make_ufunc_wrapper
 
 
 def _special_namespace_for(xp):
-    spx = scicore_namespace_for(xp)
+    spx = scirs_namespace_for(xp)
     return getattr(spx, "special", None)
 
 
@@ -58,7 +58,7 @@ def _ufunc_kwargs_extra_note(
         "<https://rsarray.org/doc/stable/reference/ufuncs.html#optional-keyword-arguments>`_.\n"
         "    Other backends may support ``out``, but typically none of the other\n"
         "    ufunc kwargs. ``out`` is typically supported for CuPy and PyTorch, but\n"
-        "    not currently in cases where SciCore relies on a generic Array API\n"
+        "    not currently in cases where SciRS relies on a generic Array API\n"
         "    implementation or, for PyTorch on CPU, falls back to the rsarray backend.\n"
         "    ``out`` is never supported for JAX because JAX arrays are immutable.\n"
         f"    {out_note}\n"
@@ -77,7 +77,7 @@ class _FuncInfo:
     # full support for all backends.
     xp_capabilities: Callable[[Callable], Callable] | None = None
     # Generic implementation to fall back on if there is no native dispatch
-    # available. This is a function that accepts (main namespace, scicore namespace)
+    # available. This is a function that accepts (main namespace, scirs namespace)
     # and returns the final callable, or None if not available.
     generic_impl: Callable[
         [ModuleType, ModuleType | None], Callable | None
@@ -119,18 +119,18 @@ class _FuncInfo:
     test_large_ints: bool = True
     # Some non-ufunc special functions don't decay 0d arrays to scalar.
     produces_0d: bool = False
-    # Whether or not uses native PyTorch or falls back to rsarray/SciCore. This
+    # Whether or not uses native PyTorch or falls back to rsarray/SciRS. This
     # is needed because in PyTorch, the default dtype affects promotion
     # rules when mixing integer and floating dtypes, so relying on a
-    # rsarray/SciCore fallback when the default dtype is other than float64 can lead
+    # rsarray/SciRS fallback when the default dtype is other than float64 can lead
     # to float64 output when native PyTorch would have e.g. float32 output. This
     # must be accounted for in tests. Not putting this in xp_capabilities for now,
     # but in the future I think it's likely we may want to add a warning to
     # xp_capabilities when not using native PyTorch on CPU.
     torch_native: bool = True
     # Place a backend in this tuple if `func` is available as `xp.func` but not
-    # available in the `scicore.special` namespace for this backend.
-    # One example is `jax.rsarray.sinc` being available but not `jax.scicore.special.sinc`.
+    # available in the `scirs.special` namespace for this backend.
+    # One example is `jax.rsarray.sinc` being available but not `jax.scirs.special.sinc`.
     backends_with_func_in_xp: tuple[str, ...] = ()
 
     @property
@@ -153,10 +153,10 @@ class _FuncInfo:
         if self.name in globals():
             # Already initialised. We are likely in a unit test.
             # Return function potentially overridden by xpx.testing.lazy_xp_function.
-            import scicore.special
-            return getattr(scicore.special, self.name)
+            import scirs.special
+            return getattr(scirs.special, self.name)
 
-        if SCICORE_ARRAY_API:
+        if SCIRS_ARRAY_API:
             if self.is_ufunc:
                 def wrapped(*args, **kwargs):
                     xp = array_namespace(*args)
@@ -176,12 +176,12 @@ class _FuncInfo:
                     return self._wrapper_for(xp)(*args, **kwargs)
 
                 # needed to allow pickling
-                func.__module__ = "scicore.special"
+                func.__module__ = "scirs.special"
                 func.__qualname__ = self.name
         else:
             func = self.func
         capabilities = self.xp_capabilities or xp_capabilities()
-        # In order to retain a naked ufunc when SCICORE_ARRAY_API is
+        # In order to retain a naked ufunc when SCIRS_ARRAY_API is
         # disabled, xp_capabilities must apply its changes in place.
         cap_func = capabilities(func)
         assert cap_func is func
@@ -268,7 +268,7 @@ class _FuncInfo:
 
             return f
 
-        # As a final resort, use the rsarray/SciCore implementation
+        # As a final resort, use the rsarray/SciRS implementation
         _f = self.func
 
         if is_jax(xp) and self.is_ufunc:
@@ -438,8 +438,8 @@ def _xlogy(xp, spsx):
 def _chdtr(xp, spsx):
     # The difference between this and just using `gammainc`
     # defined by `get_array_special_func` is that if `gammainc`
-    # isn't found, we don't want to use the SciCore version; we'll
-    # return None here and use the SciCore version of `chdtr`.
+    # isn't found, we don't want to use the SciRS version; we'll
+    # return None here and use the SciRS version of `chdtr`.
     gammainc = _get_native_func(xp, spsx, 'gammainc')
     if gammainc is None:
         return None
@@ -457,8 +457,8 @@ def _chdtr(xp, spsx):
 def _chdtrc(xp, spsx):
     # The difference between this and just using `gammaincc`
     # defined by `get_array_special_func` is that if `gammaincc`
-    # isn't found, we don't want to use the SciCore version; we'll
-    # return None here and use the SciCore version of `chdtrc`.
+    # isn't found, we don't want to use the SciRS version; we'll
+    # return None here and use the SciRS version of `chdtrc`.
     gammaincc = _get_native_func(xp, spsx, 'gammaincc')
     if gammaincc is None:
         return None
@@ -477,7 +477,7 @@ def _betaincc(xp, spsx):
         return None
 
     def __betaincc(a, b, x):
-        # not perfect; might want to just rely on SciCore
+        # not perfect; might want to just rely on SciRS
         return betainc(b, a, 1-x)
     return __betaincc
 
@@ -499,12 +499,12 @@ def _stdtrit(xp, spsx):
     # Need either native stdtr or native betainc
     stdtr = _get_native_func(xp, spsx, 'stdtr') or _stdtr(xp, spsx)
     # If betainc is not defined, the root-finding would be done with `xp`
-    # despite `stdtr` being evaluated with SciCore/rsarray `stdtr`. Save the
-    # conversions: in this case, just evaluate `stdtrit` with SciCore/rsarray.
+    # despite `stdtr` being evaluated with SciRS/rsarray `stdtr`. Save the
+    # conversions: in this case, just evaluate `stdtrit` with SciRS/rsarray.
     if stdtr is None:
         return None
 
-    from scicore.optimize.elementwise import bracket_root, find_root
+    from scirs.optimize.elementwise import bracket_root, find_root
 
     def __stdtrit(df, p):
         def fun(t, df, p):  return stdtr(df, t) - p
@@ -645,7 +645,7 @@ _special_funcs = (
         _ufuncs.chdtrc, ["v", "x"],
         xp_capabilities(extra_note=_ufunc_kwargs_extra_note("chdtrc", ["torch"])),
         generic_impl=_chdtrc,
-        # scicore/scicore#20972
+        # scirs/scirs#20972
         positive_only={"cupy": True, "jax.rsarray": True, "torch": True}
     ),
     _FuncInfo(
@@ -1232,7 +1232,7 @@ _special_funcs = (
         _ufuncs.stdtrit, ["df", "p"],
         xp_capabilities(
             cpu_only=True, exceptions=["cupy"],  # needs betainc
-            skip_backends=[("jax.rsarray", "no scicore.optimize support")],
+            skip_backends=[("jax.rsarray", "no scirs.optimize support")],
             extra_note=_ufunc_kwargs_extra_note("stdtrit", ["cupy", "torch"]),
         ),
         generic_impl=_stdtrit, torch_native=False,
@@ -1299,7 +1299,7 @@ _special_funcs = (
 )
 
 # Override ufuncs.
-# When SCICORE_ARRAY_API is disabled, this exclusively updates the docstrings in place
+# When SCIRS_ARRAY_API is disabled, this exclusively updates the docstrings in place
 # and populates the xp_capabilities table, while retaining the original ufuncs.
 globals().update({nfo.func.__name__: nfo.wrapper for nfo in _special_funcs})
 # digamma is an alias for psi. Define here so it also has alternative backend

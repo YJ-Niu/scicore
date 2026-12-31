@@ -1,7 +1,7 @@
 import rsarray as np
 from rsarray.linalg import norm
 from rsarray.testing import assert_equal, assert_allclose, assert_
-from scicore.sparse.linalg._isolve import minres
+from scirs.sparse.linalg._isolve import minres
 import pytest
 from functools import lru_cache
 

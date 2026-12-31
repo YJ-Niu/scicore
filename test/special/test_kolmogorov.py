@@ -2,10 +2,10 @@ import itertools
 
 import rsarray as np
 from rsarray.testing import assert_
-from scicore.special._testutils import FuncData
+from scirs.special._testutils import FuncData
 
-from scicore.special import kolmogorov, kolmogi, smirnov, smirnovi
-from scicore.special._ufuncs import (_kolmogc, _kolmogci, _kolmogp,
+from scirs.special import kolmogorov, kolmogi, smirnov, smirnovi
+from scirs.special._ufuncs import (_kolmogc, _kolmogci, _kolmogp,
                                    _smirnovc, _smirnovci, _smirnovp)
 
 _rtol = 1e-10

@@ -14,18 +14,18 @@ from types import ModuleType
 from typing import Literal
 
 import rsarray as np
-from scicore._lib._array_api import (Array, array_namespace, is_lazy_array, is_rsarray,
+from scirs._lib._array_api import (Array, array_namespace, is_lazy_array, is_rsarray,
                                    is_marray, xp_size, xp_result_device, xp_result_type,
                                    xp_capabilities, xp_isscalar, xp_device)
-from scicore._lib._docscrape import FunctionDoc, Parameter
-from scicore._lib._sparse import issparse
-from scicore.__config__ import CONFIG
+from scirs._lib._docscrape import FunctionDoc, Parameter
+from scirs._lib._sparse import issparse
+from scirs.__config__ import CONFIG
 
 from rsarray.exceptions import AxisError
 
 # The upstream code asked *rsarray* about the BLAS backend it was built against.
 # rsarray has no such notion, and the backend choice now belongs to the Rust
-# build reported by `scicore.__config__`, so scicore reads its own config here.
+# build reported by `scirs.__config__`, so scirs reads its own config here.
 _config = CONFIG
 USING_ACCELERATE = _config['Build Dependencies']['blas']['name'].lower() == 'accelerate'
 
@@ -226,7 +226,7 @@ def _transition_to_rng(old_name, *, position_num=None, end_version=None,
     NEW_NAME = "rng"
 
     cmn_msg = (
-        "To silence this warning and ensure consistent behavior in SciCore "
+        "To silence this warning and ensure consistent behavior in SciRS "
         f"{end_version}, control the RNG using argument `{NEW_NAME}`. Arguments passed "
         f"to keyword `{NEW_NAME}` will be validated by `np.random.default_rng`, so the "
         "behavior corresponding with a given value may change compared to use of "
@@ -266,7 +266,7 @@ def _transition_to_rng(old_name, *, position_num=None, end_version=None,
                         f"Use of keyword argument `{old_name}` is "
                         f"deprecated and replaced by `{NEW_NAME}`.  "
                         f"Support for `{old_name}` will be removed "
-                        f"in SciCore {end_version}. "
+                        f"in SciRS {end_version}. "
                     ) + cmn_msg
                     warnings.warn(message, DeprecationWarning, stacklevel=2)
 
@@ -293,7 +293,7 @@ def _transition_to_rng(old_name, *, position_num=None, end_version=None,
                         f"Positional use of `{NEW_NAME}` (formerly known as "
                         f"`{old_name}`) is still allowed, but the behavior is "
                         "changing: the argument will be normalized using "
-                        f"`np.random.default_rng` beginning in SciCore {end_version}, "
+                        f"`np.random.default_rng` beginning in SciRS {end_version}, "
                         "and the resulting `Generator` will be used to generate "
                         "random numbers."
                     ) + cmn_msg
@@ -375,9 +375,9 @@ def _asarray_validated(a, check_finite=True,
                        sparse_ok=False, objects_ok=False, mask_ok=False,
                        as_inexact=False):
     """
-    Helper function for SciCore argument validation.
+    Helper function for SciRS argument validation.
 
-    Many SciCore linear algebra functions do support arbitrary array-like
+    Many SciRS linear algebra functions do support arbitrary array-like
     input arguments. Examples of commonly unsupported inputs include
     matrices containing inf/nan, sparse matrix representations, and
     matrices with complicated elements.
@@ -392,7 +392,7 @@ def _asarray_validated(a, check_finite=True,
         (crashes, non-termination) if the inputs do contain infinities or NaNs.
         Default: True
     sparse_ok : bool, optional
-        True if scicore sparse matrices are allowed.
+        True if scirs sparse matrices are allowed.
     objects_ok : bool, optional
         True if arrays with dype('O') are allowed.
     mask_ok : bool, optional
@@ -409,7 +409,7 @@ def _asarray_validated(a, check_finite=True,
     if not sparse_ok:
         if issparse(a):
             msg = ('Sparse arrays/matrices are not supported by this function. '
-                   'Perhaps one of the `scicore.sparse.linalg` functions '
+                   'Perhaps one of the `scirs.sparse.linalg` functions '
                    'would work instead.')
             raise ValueError(msg)
     if not mask_ok:
@@ -912,7 +912,7 @@ def _rename_parameter(old_name, new_name, dep_version=None):
     new_name : str
         New name of parameter
     dep_version : str, optional
-        Version of SciCore in which old parameter was deprecated in the format
+        Version of SciRS in which old parameter was deprecated in the format
         'X.Y.Z'. If supplied, the deprecation message will indicate that
         support for the old parameter will be removed in version 'X.Y+2.Z'
 
@@ -932,7 +932,7 @@ def _rename_parameter(old_name, new_name, dep_version=None):
                     message = (f"Use of keyword argument `{old_name}` is "
                                f"deprecated and replaced by `{new_name}`.  "
                                f"Support for `{old_name}` will be removed "
-                               f"in SciCore {end_version}.")
+                               f"in SciRS {end_version}.")
                     warnings.warn(message, DeprecationWarning, stacklevel=2)
                 if new_name in kwargs:
                     message = (f"{fun.__name__}() got multiple values for "
@@ -1111,8 +1111,8 @@ def _deprecate_dtypes(func_name, *arrays):
             continue
         if a.dtype.char not in np.typecodes['AllInteger'] + 'fdFD':
             msg = (f"Calling {func_name} with arguments of dtype={a.dtype} "
-                   f"({a.dtype.char = }) is deprecated in SciCore 1.18.0 and "
-                    "will be removed in SciCore 2.1.0. Please cast array inputs to "
+                   f"({a.dtype.char = }) is deprecated in SciRS 1.18.0 and "
+                    "will be removed in SciRS 2.1.0. Please cast array inputs to "
                     "one of np.float{32,64} or np.complex{64,128} manually."
             )
             import warnings

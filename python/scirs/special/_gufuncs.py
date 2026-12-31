@@ -1,6 +1,6 @@
 """Stub replacement for the deleted Cython ``_gufuncs`` extension.
 
-Provides generalized ufuncs used by ``scicore.special`` and other modules,
+Provides generalized ufuncs used by ``scirs.special`` and other modules,
 implemented on top of :mod:`rsarray`.  This is a stub: real special-function
 implementations should later be ported to Rust under ``rust/src/``.
 """
@@ -57,7 +57,7 @@ def _stub(*args, **kwargs):
     return float('nan')
 
 
-# Functions imported by other SciCore modules
+# Functions imported by other SciRS modules
 _for_stub = [
     # from _spfun_stats.py
     '_poisson_binom_pmf', '_poisson_binom_cdf',

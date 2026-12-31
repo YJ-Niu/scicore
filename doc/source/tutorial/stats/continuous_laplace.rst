@@ -34,4 +34,4 @@ Replace :math:`\hat{L}` with :math:`L` if it is known. If :math:`L` is known the
 
     \begin{eqnarray*} h\left[X\right] & = & \log\left(2e\right)\\  & \approx & 1.6931471805599453094.\end{eqnarray*}
 
-Implementation: `scicore.stats.laplace`
+Implementation: `scirs.stats.laplace`

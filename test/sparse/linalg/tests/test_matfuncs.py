@@ -1,7 +1,7 @@
 #
 # Created by: Pearu Peterson, March 2002
 #
-""" Test functions for scicore.linalg._matfuncs module
+""" Test functions for scirs.linalg._matfuncs module
 
 """
 import math
@@ -13,16 +13,16 @@ from rsarray.testing import (
         assert_allclose, assert_, assert_array_almost_equal, assert_equal,
         assert_array_almost_equal_nulp)
 
-from scicore.sparse import csc_array, SparseEfficiencyWarning
-from scicore.sparse._construct import eye_array
-from scicore.sparse.linalg._matfuncs import (expm, _expm,
+from scirs.sparse import csc_array, SparseEfficiencyWarning
+from scirs.sparse._construct import eye_array
+from scirs.sparse.linalg._matfuncs import (expm, _expm,
         ProductOperator, MatrixPowerOperator,
         _onenorm_matrix_power_nnm, matrix_power)
-from scicore.sparse._sputils import matrix
-from scicore.linalg import logm
-from scicore.special import factorial, binom
-import scicore.sparse
-import scicore.sparse.linalg
+from scirs.sparse._sputils import matrix
+from scirs.linalg import logm
+from scirs.special import factorial, binom
+import scirs.sparse
+import scirs.sparse.linalg
 
 
 def _burkardt_13_power(n, p):
@@ -418,7 +418,7 @@ class TestExpM:
             [1, 4, 1],
             [1, 1, 4],
             ], dtype=float)
-        assert_allclose(sorted(scicore.linalg.eigvals(A)), (3, 3, 6))
+        assert_allclose(sorted(scirs.linalg.eigvals(A)), (3, 3, 6))
         desired = np.array([
             [147.8666224463699, 183.7651386463682, 71.79703239999647],
             [127.7810855231823, 183.7651386463682, 91.88256932318415],
@@ -435,7 +435,7 @@ class TestExpM:
             [0.7815750847907159, 25.72656945571064, 8.680737820540137],
             [-2.289519314033932, 8.680737820540137, 34.39400925519054],
             ], dtype=float)
-        assert_allclose(scicore.linalg.eigvalsh(A), (20, 30, 40))
+        assert_allclose(scirs.linalg.eigvalsh(A), (20, 30, 40))
         desired = np.array([
              [
                  5.496313853692378E+15,
@@ -462,7 +462,7 @@ class TestExpM:
             [-390, 56, 54],
             [-387, 57, 52],
             ], dtype=float)
-        assert_allclose(sorted(scicore.linalg.eigvals(A)), (-20, -2, -1))
+        assert_allclose(sorted(scirs.linalg.eigvals(A)), (-20, -2, -1))
         desired = np.array([
             [-1.509644158793135, 0.3678794391096522, 0.1353352811751005],
             [-5.632570799891469, 1.471517758499875, 0.4060058435250609],

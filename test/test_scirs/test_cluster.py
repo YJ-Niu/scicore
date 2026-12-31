@@ -1,9 +1,9 @@
-"""scicore.cluster — functional tests against analytical references."""
+"""scirs.cluster — functional tests against analytical references."""
 import pytest
 import rsarray as np
 
-import scicore.cluster.hierarchy as shier
-import scicore.cluster.vq as svq
+import scirs.cluster.hierarchy as shier
+import scirs.cluster.vq as svq
 
 pytestmark = pytest.mark.filterwarnings("default")
 

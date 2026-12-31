@@ -3,6 +3,6 @@
 quadratic_assignment(method='faq')
 ----------------------------------------
 
-.. scicore-optimize:function:: scicore.optimize.quadratic_assignment
-   :impl: scicore.optimize._qap._quadratic_assignment_faq
+.. scirs-optimize:function:: scirs.optimize.quadratic_assignment
+   :impl: scirs.optimize._qap._quadratic_assignment_faq
    :method: faq

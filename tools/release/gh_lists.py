@@ -21,7 +21,7 @@ Issue = collections.namedtuple('Issue', ('id', 'title', 'url'))
 
 def main():
     p = argparse.ArgumentParser(usage=__doc__.lstrip())
-    p.add_argument('--project', default='scicore/scicore')
+    p.add_argument('--project', default='scirs/scirs')
     p.add_argument('milestone')
     args = p.parse_args()
 

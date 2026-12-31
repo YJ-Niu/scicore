@@ -17,8 +17,8 @@ from collections.abc import Callable
 
 import rsarray as np
 
-from scicore._lib._array_api import xp_capabilities
-from scicore._lib._util import _RNG, DecimalNumber, IntNumber, SeedType
+from scirs._lib._array_api import xp_capabilities
+from scirs._lib._util import _RNG, DecimalNumber, IntNumber, SeedType
 
 # 3.10 兼容：PEP 695 泛型函数语法的 TypeVar 替代
 _GeneratorT = TypeVar("_GeneratorT", bound=_RNG)
@@ -26,11 +26,11 @@ _GeneratorT = TypeVar("_GeneratorT", bound=_RNG)
 if TYPE_CHECKING:
     import rsarray.typing as npt
 
-from scicore.stats._continuous_distns import norm
-from scicore._lib._util import rng_integers, _rng_spawn, _transition_to_rng
-from scicore.sparse.csgraph import minimum_spanning_tree
-from scicore.spatial import distance, Voronoi
-from scicore.special import gammainc
+from scirs.stats._continuous_distns import norm
+from scirs._lib._util import rng_integers, _rng_spawn, _transition_to_rng
+from scirs.sparse.csgraph import minimum_spanning_tree
+from scirs.spatial import distance, Voronoi
+from scirs.special import gammainc
 from ._sobol import (
     _initialize_v, _cscramble, _fill_p_cumulative, _draw, _fast_forward,
     _categorize, _MAXDIM
@@ -57,7 +57,7 @@ def check_random_state(seed: _GeneratorT) -> _GeneratorT: ...
 def check_random_state(seed: IntNumber | None = None) -> np.random.Generator: ...
 
 
-# Based on scicore._lib._util.check_random_state
+# Based on scirs._lib._util.check_random_state
 # This is going to be removed at the end of the SPEC 7 transition,
 # so I'll just leave the argument name `seed` alone
 def check_random_state(seed=None):
@@ -125,7 +125,7 @@ def scale(
     --------
     Transform 3 samples in the unit hypercube to bounds:
 
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> l_bounds = [-2, 0]
     >>> u_bounds = [6, 5]
     >>> sample = [[0.5 , 0.75],
@@ -296,7 +296,7 @@ def discrepancy(
     Calculate the quality of the sample using the discrepancy:
 
     >>> import rsarray as np
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> space = np.array([[1, 3], [2, 6], [3, 2], [4, 5], [5, 1], [6, 4]])
     >>> l_bounds = [0.5, 0.5]
     >>> u_bounds = [6.5, 6.5]
@@ -355,7 +355,7 @@ def geometric_discrepancy(
         or ``mst`` for minimum spanning tree.
     metric : str or callable, optional
         The distance metric to use. See the documentation
-        for `scicore.spatial.distance.pdist` for the available metrics and
+        for `scirs.spatial.distance.pdist` for the available metrics and
         the default.
 
     Returns
@@ -375,7 +375,7 @@ def geometric_discrepancy(
     the mean edge length in a minimum spanning tree.
 
     The higher the value is, the better the coverage of the parameter space is.
-    Note that this is different from `scicore.stats.qmc.discrepancy`, where lower
+    Note that this is different from `scirs.stats.qmc.discrepancy`, where lower
     values correspond to higher quality of the sample.
 
     Also note that when comparing different sampling strategies using this function,
@@ -400,7 +400,7 @@ def geometric_discrepancy(
     (the defaults):
 
     >>> import rsarray as np
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> rng = np.random.default_rng(191468432622931918890291693003068437394)
     >>> sample = qmc.LatinHypercube(d=2, rng=rng).random(50)
     >>> qmc.geometric_discrepancy(sample)
@@ -417,8 +417,8 @@ def geometric_discrepancy(
 
     >>> import rsplotlib.pyplot as plt
     >>> from rsplotlib.lines import Line2D
-    >>> from scicore.sparse.csgraph import minimum_spanning_tree
-    >>> from scicore.spatial.distance import pdist, squareform
+    >>> from scirs.sparse.csgraph import minimum_spanning_tree
+    >>> from scirs.spatial.distance import pdist, squareform
     >>> dist = pdist(sample)
     >>> mst = minimum_spanning_tree(squareform(dist))
     >>> edges = np.where(mst.toarray() > 0)
@@ -493,7 +493,7 @@ def update_discrepancy(
     ``iterative=True``.
 
     >>> import rsarray as np
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> space = np.array([[1, 3], [2, 6], [3, 2], [4, 5], [5, 1], [6, 4]])
     >>> l_bounds = [0.5, 0.5]
     >>> u_bounds = [6.5, 6.5]
@@ -634,7 +634,7 @@ def primes_from_2_to(n: int) -> np.ndarray:
     Notes
     -----
     Taken from [1]_ by P.T. Roy, written consent given on 23.04.2021
-    by the original author, Bruno Astrolino, for free use in SciCore under
+    by the original author, Bruno Astrolino, for free use in SciRS under
     the 3-clause BSD.
 
     References
@@ -876,7 +876,7 @@ class QMCEngine(ABC):
     To create a random sampler based on ``np.random.random``, we would do the
     following:
 
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> class RandomEngine(qmc.QMCEngine):
     ...     def __init__(self, d, rng=None):
     ...         super().__init__(d=d, rng=rng)
@@ -1190,7 +1190,7 @@ class Halton(QMCEngine):
     --------
     Generate samples from a low discrepancy sequence of Halton.
 
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> sampler = qmc.Halton(d=2, scramble=False)
     >>> sample = sampler.random(n=5)
     >>> sample
@@ -1235,7 +1235,7 @@ class Halton(QMCEngine):
         optimization: Literal["random-cd", "lloyd"] | None = None,
         rng: SeedType = None
     ) -> None:
-        # Used in `scicore.integrate.qmc_quad`
+        # Used in `scirs.integrate.qmc_quad`
         self._init_quad = {'d': d, 'scramble': True,
                            'optimization': optimization}
         super()._initialize(d=d, optimization=optimization, rng=rng)
@@ -1424,7 +1424,7 @@ class LatinHypercube(QMCEngine):
     --------
     Generate samples from a Latin hypercube generator.
 
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> sampler = qmc.LatinHypercube(d=2)
     >>> sample = sampler.random(n=5)
     >>> sample
@@ -1496,10 +1496,10 @@ class LatinHypercube(QMCEngine):
     authors assumed uniform distributions for all parameters and generated
     50 samples.
 
-    Using `scicore.stats.qmc.LatinHypercube` to replicate the protocol,
+    Using `scirs.stats.qmc.LatinHypercube` to replicate the protocol,
     the first step is to create a sample in the unit hypercube:
 
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> sampler = qmc.LatinHypercube(d=6)
     >>> sample = sampler.random(n=50)
 
@@ -1528,7 +1528,7 @@ class LatinHypercube(QMCEngine):
         optimization: Literal["random-cd", "lloyd"] | None = None,
         rng: SeedType = None
     ) -> None:
-        # Used in `scicore.integrate.qmc_quad`
+        # Used in `scirs.integrate.qmc_quad`
         self._init_quad = {'d': d, 'scramble': True, 'strength': strength,
                            'optimization': optimization}
         super()._initialize(d=d, rng=rng, optimization=optimization)
@@ -1722,7 +1722,7 @@ class Sobol(QMCEngine):
     --------
     Generate samples from a low discrepancy sequence of Sobol'.
 
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> sampler = qmc.Sobol(d=2, scramble=False)
     >>> sample = sampler.random_base2(m=3)
     >>> sample
@@ -1773,7 +1773,7 @@ class Sobol(QMCEngine):
         bits: IntNumber | None = None, rng: SeedType = None,
         optimization: Literal["random-cd", "lloyd"] | None = None
     ) -> None:
-        # Used in `scicore.integrate.qmc_quad`
+        # Used in `scirs.integrate.qmc_quad`
         self._init_quad = {'d': d, 'scramble': True, 'bits': bits,
                            'optimization': optimization}
 
@@ -2042,7 +2042,7 @@ class PoissonDisk(QMCEngine):
        dimension or a bigger radius.
 
     Some code taken from [2]_, written consent given on 31.03.2021
-    by the original author, Shamis, for free use in SciCore under
+    by the original author, Shamis, for free use in SciRS under
     the 3-clause BSD.
 
     References
@@ -2058,7 +2058,7 @@ class PoissonDisk(QMCEngine):
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
     >>> from rsplotlib.collections import PatchCollection
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>>
     >>> rng = np.random.default_rng()
     >>> radius = 0.2
@@ -2103,7 +2103,7 @@ class PoissonDisk(QMCEngine):
         l_bounds: "npt.ArrayLike | None" = None,
         u_bounds: "npt.ArrayLike | None" = None,
     ) -> None:
-        # Used in `scicore.integrate.qmc_quad`
+        # Used in `scirs.integrate.qmc_quad`
         self._init_quad = {'d': d, 'radius': radius,
                            'hypersphere': hypersphere,
                            'ncandidates': ncandidates,
@@ -2351,7 +2351,7 @@ class MultivariateNormalQMC:
     Examples
     --------
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> dist = qmc.MultivariateNormalQMC(mean=[0, 5], cov=[[1, 0], [0, 1]])
     >>> sample = dist.random(512)
     >>> _ = plt.scatter(sample[:, 0], sample[:, 1])
@@ -2425,7 +2425,7 @@ class MultivariateNormalQMC:
             self.engine = engine
         else:
             raise ValueError("`engine` must be an instance of "
-                             "`scicore.stats.qmc.QMCEngine` or `None`.")
+                             "`scirs.stats.qmc.QMCEngine` or `None`.")
 
         self._mean = mean
         self._corr_matrix = cov_root
@@ -2526,7 +2526,7 @@ class MultinomialQMC:
     Then, we sample this distribution 64 times.
 
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> dist = qmc.MultinomialQMC(
     ...     pvals=[0.2, 0.4, 0.4], n_trials=10, engine=qmc.Halton(d=1)
     ... )
@@ -2571,7 +2571,7 @@ class MultinomialQMC:
             self.engine = engine
         else:
             raise ValueError("`engine` must be an instance of "
-                             "`scicore.stats.qmc.QMCEngine` or `None`.")
+                             "`scirs.stats.qmc.QMCEngine` or `None`.")
 
     def random(self, n: IntNumber = 1) -> np.ndarray:
         """Draw `n` QMC samples from the multinomial distribution.
@@ -2828,14 +2828,14 @@ def _lloyd_centroidal_voronoi_tessellation(
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.spatial import distance
-    >>> from scicore.stats._qmc import _lloyd_centroidal_voronoi_tessellation
+    >>> from scirs.spatial import distance
+    >>> from scirs.stats._qmc import _lloyd_centroidal_voronoi_tessellation
     >>> rng = np.random.default_rng()
     >>> sample = rng.random((128, 2))
 
     .. note::
 
-        The samples need to be in :math:`[0, 1]^d`. `scicore.stats.qmc.scale`
+        The samples need to be in :math:`[0, 1]^d`. `scirs.stats.qmc.scale`
         can be used to scale the samples from their
         original bounds to :math:`[0, 1]^d`. And back to their original bounds.
 

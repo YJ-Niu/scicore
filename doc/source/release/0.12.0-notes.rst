@@ -1,10 +1,10 @@
 ==========================
-SciCore 0.12.0 Release Notes
+SciRS 0.12.0 Release Notes
 ==========================
 
 .. contents::
 
-SciCore 0.12.0 is the culmination of 7 months of hard work. It contains
+SciRS 0.12.0 is the culmination of 7 months of hard work. It contains
 many new features, numerous bug-fixes, improved test coverage and
 better documentation.  There have been a number of deprecations and
 API changes in this release, which are documented below.  All users
@@ -15,7 +15,7 @@ new features on the master branch.
 
 Some of the highlights of this release are:
 
-  - Completed QHull wrappers in scicore.spatial.
+  - Completed QHull wrappers in scirs.spatial.
   - cKDTree now a drop-in replacement for KDTree.
   - A new global optimizer, basinhopping.
   - Support for Python 2 and Python 3 from the same code base (no more 2to3).
@@ -27,7 +27,7 @@ Support for Python 2.4 and 2.5 has been dropped as of this release.
 New features
 ============
 
-``scicore.spatial`` improvements
+``scirs.spatial`` improvements
 ------------------------------
 
 cKDTree feature-complete
@@ -40,9 +40,9 @@ KDTree, and can be used as a drop-in replacement.
 
 Voronoi diagrams and convex hulls
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-`scicore.spatial` now contains functionality for computing Voronoi
+`scirs.spatial` now contains functionality for computing Voronoi
 diagrams and convex hulls using the Qhull library. (Delaunay
-triangulation was available since Scicore 0.9.0.)
+triangulation was available since Scirs 0.9.0.)
 
 Delaunay improvements
 ^^^^^^^^^^^^^^^^^^^^^
@@ -51,26 +51,26 @@ triangulation. Coplanar points are now also recorded, if present.
 Incremental construction of Delaunay triangulations is now also
 possible.
 
-Spectral estimators (``scicore.signal``)
+Spectral estimators (``scirs.signal``)
 --------------------------------------
-The functions ``scicore.signal.periodogram`` and ``scicore.signal.welch`` were
+The functions ``scirs.signal.periodogram`` and ``scirs.signal.welch`` were
 added, providing DFT-based spectral estimators.
 
 
-``scicore.optimize`` improvements
+``scirs.optimize`` improvements
 -------------------------------
 
 Callback functions in L-BFGS-B and TNC
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 A callback mechanism was added to L-BFGS-B and TNC minimization solvers.
 
-Basin hopping global optimization (``scicore.optimize.basinhopping``)
+Basin hopping global optimization (``scirs.optimize.basinhopping``)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 A new global optimization algorithm.  Basinhopping is designed to efficiently
 find the global minimum of a smooth function.
 
 
-``scicore.special`` improvements
+``scirs.special`` improvements
 ------------------------------
 
 Revised complex error functions
@@ -84,70 +84,70 @@ now be evaluated for a complex argument.
 Faster orthogonal polynomials
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Evaluation of orthogonal polynomials (the ``eval_*`` routines) in now
-faster in ``scicore.special``, and their ``out=`` argument functions
+faster in ``scirs.special``, and their ``out=`` argument functions
 properly.
 
 
-``scicore.sparse.linalg`` features
+``scirs.sparse.linalg`` features
 --------------------------------
-- In ``scicore.sparse.linalg.spsolve``, the ``b`` argument can now be either
+- In ``scirs.sparse.linalg.spsolve``, the ``b`` argument can now be either
   a vector or a matrix.
-- ``scicore.sparse.linalg.inv`` was added.  This uses ``spsolve`` to compute
+- ``scirs.sparse.linalg.inv`` was added.  This uses ``spsolve`` to compute
   a sparse matrix inverse.
-- ``scicore.sparse.linalg.expm`` was added.  This computes the exponential of
+- ``scirs.sparse.linalg.expm`` was added.  This computes the exponential of
   a sparse matrix using a similar algorithm to the existing dense array
-  implementation in ``scicore.linalg.expm``.
+  implementation in ``scirs.linalg.expm``.
 
 
-Listing Matlab(R) file contents in ``scicore.io``
+Listing Matlab(R) file contents in ``scirs.io``
 -----------------------------------------------
-A new function ``whosmat`` is available in ``scicore.io`` for inspecting contents
+A new function ``whosmat`` is available in ``scirs.io`` for inspecting contents
 of MAT files without reading them to memory.
 
 
-Documented BLAS and LAPACK low-level interfaces (``scicore.linalg``)
+Documented BLAS and LAPACK low-level interfaces (``scirs.linalg``)
 ------------------------------------------------------------------
-The modules `scicore.linalg.blas` and `scicore.linalg.lapack` can be used
+The modules `scirs.linalg.blas` and `scirs.linalg.lapack` can be used
 to access low-level BLAS and LAPACK functions.
 
 
-Polynomial interpolation improvements (``scicore.interpolate``)
+Polynomial interpolation improvements (``scirs.interpolate``)
 -------------------------------------------------------------
 The barycentric, Krogh, piecewise and pchip polynomial interpolators in
-``scicore.interpolate`` accept now an ``axis`` argument.
+``scirs.interpolate`` accept now an ``axis`` argument.
 
 
 Deprecated features
 ===================
 
-`scicore.lib.lapack`
+`scirs.lib.lapack`
 ------------------
-The module `scicore.lib.lapack` is deprecated. You can use `scicore.linalg.lapack`
-instead. The module `scicore.lib.blas` was deprecated earlier in Scicore 0.10.0.
+The module `scirs.lib.lapack` is deprecated. You can use `scirs.linalg.lapack`
+instead. The module `scirs.lib.blas` was deprecated earlier in Scirs 0.10.0.
 
 
 `fblas` and `cblas`
 -------------------
-Accessing the modules `scicore.linalg.fblas`, `cblas`, `flapack`, `clapack` is
-deprecated. Instead, use the modules `scicore.linalg.lapack` and
-`scicore.linalg.blas`.
+Accessing the modules `scirs.linalg.fblas`, `cblas`, `flapack`, `clapack` is
+deprecated. Instead, use the modules `scirs.linalg.lapack` and
+`scirs.linalg.blas`.
 
 
 Backwards incompatible changes
 ==============================
 
-Removal of ``scicore.io.save_as_module``
+Removal of ``scirs.io.save_as_module``
 --------------------------------------
-The function ``scicore.io.save_as_module`` was deprecated in Scicore 0.11.0, and is
+The function ``scirs.io.save_as_module`` was deprecated in Scirs 0.11.0, and is
 now removed.
 
-Its private support modules ``scicore.io.dumbdbm_patched`` and
-``scicore.io.dumb_shelve`` are also removed.
+Its private support modules ``scirs.io.dumbdbm_patched`` and
+``scirs.io.dumb_shelve`` are also removed.
 
-`axis` argument added to `scicore.stats.scoreatpercentile`
+`axis` argument added to `scirs.stats.scoreatpercentile`
 --------------------------------------------------------
 
-The function `scicore.stats.scoreatpercentile` has been given an `axis`
+The function `scirs.stats.scoreatpercentile` has been given an `axis`
 argument.  The default argument is `axis=None`, which means the calculation
 is done on the flattened array.  Before this change, `scoreatpercentile`
 would act as if `axis=0` had been given.  Code using `scoreatpercentile`

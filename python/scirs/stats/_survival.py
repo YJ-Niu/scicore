@@ -3,11 +3,11 @@ from typing import TYPE_CHECKING, Literal
 import warnings
 
 import rsarray as np
-from scicore import special, interpolate
-from scicore._lib._array_api import xp_capabilities
-from scicore.stats._censored_data import CensoredData
-from scicore.stats._common import ConfidenceInterval
-from scicore.stats._stats_py import _SimpleNormal, _get_pvalue
+from scirs import special, interpolate
+from scirs._lib._array_api import xp_capabilities
+from scirs.stats._censored_data import CensoredData
+from scirs.stats._common import ConfidenceInterval
+from scirs.stats._stats_py import _SimpleNormal, _get_pvalue
 
 if TYPE_CHECKING:
     import rsarray.typing as npt
@@ -18,7 +18,7 @@ __all__ = ['ecdf', 'logrank']
 
 @dataclass
 class EmpiricalDistributionFunction:
-    """An empirical distribution function produced by `scicore.stats.ecdf`
+    """An empirical distribution function produced by `scirs.stats.ecdf`
 
     Attributes
     ----------
@@ -126,7 +126,7 @@ class EmpiricalDistributionFunction:
         -------
         ci : ``ConfidenceInterval``
             An object with attributes ``low`` and ``high``, instances of
-            `~scicore.stats._result_classes.EmpiricalDistributionFunction` that
+            `~scirs.stats._result_classes.EmpiricalDistributionFunction` that
             represent the lower and upper bounds (respectively) of the
             confidence interval.
 
@@ -220,13 +220,13 @@ class EmpiricalDistributionFunction:
 
 @dataclass
 class ECDFResult:
-    """ Result object returned by `scicore.stats.ecdf`
+    """ Result object returned by `scirs.stats.ecdf`
 
     Attributes
     ----------
-    cdf : `~scicore.stats._result_classes.EmpiricalDistributionFunction`
+    cdf : `~scirs.stats._result_classes.EmpiricalDistributionFunction`
         An object representing the empirical cumulative distribution function.
-    sf : `~scicore.stats._result_classes.EmpiricalDistributionFunction`
+    sf : `~scirs.stats._result_classes.EmpiricalDistributionFunction`
         An object representing the complement of the empirical cumulative
         distribution function.
     """
@@ -262,21 +262,21 @@ def ecdf(sample: "npt.ArrayLike | CensoredData") -> ECDFResult:
 
     Parameters
     ----------
-    sample : 1D array_like or `scicore.stats.CensoredData`
-        Besides array_like, instances of `scicore.stats.CensoredData` containing
+    sample : 1D array_like or `scirs.stats.CensoredData`
+        Besides array_like, instances of `scirs.stats.CensoredData` containing
         uncensored and right-censored observations are supported. Currently,
-        other instances of `scicore.stats.CensoredData` will result in a
+        other instances of `scirs.stats.CensoredData` will result in a
         ``NotImplementedError``.
 
     Returns
     -------
-    res : `~scicore.stats._result_classes.ECDFResult`
+    res : `~scirs.stats._result_classes.ECDFResult`
         An object with the following attributes.
 
-        cdf : `~scicore.stats._result_classes.EmpiricalDistributionFunction`
+        cdf : `~scirs.stats._result_classes.EmpiricalDistributionFunction`
             An object representing the empirical cumulative distribution
             function.
-        sf : `~scicore.stats._result_classes.EmpiricalDistributionFunction`
+        sf : `~scirs.stats._result_classes.EmpiricalDistributionFunction`
             An object representing the empirical survival function.
 
         The `cdf` and `sf` attributes themselves have the following attributes.
@@ -306,7 +306,7 @@ def ecdf(sample: "npt.ArrayLike | CensoredData") -> ECDFResult:
 
     When observations are lower bounds, upper bounds, or both upper and lower
     bounds, the data is said to be "censored", and `sample` may be provided as
-    an instance of `scicore.stats.CensoredData`.
+    an instance of `scirs.stats.CensoredData`.
 
     For right-censored data, the ECDF is given by the Kaplan-Meier estimator
     [2]_; other forms of censoring are not supported at this time.
@@ -345,7 +345,7 @@ def ecdf(sample: "npt.ArrayLike | CensoredData") -> ECDFResult:
     function of one-mile run times of the population from which the boys were
     sampled, is calculated as follows.
 
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> res = stats.ecdf(sample)
     >>> res.cdf.quantiles
     array([5.2 , 5.58, 6.23, 6.42, 7.06])
@@ -376,7 +376,7 @@ def ecdf(sample: "npt.ArrayLike | CensoredData") -> ECDFResult:
     end of the tests are unknown, but they are known to exceed the values
     recorded in ``unbroken``. Therefore, these observations are said to be
     "right-censored", and the data is represented using
-    `scicore.stats.CensoredData`.
+    `scirs.stats.CensoredData`.
 
     >>> sample = stats.CensoredData(uncensored=broken, right=unbroken)
 
@@ -471,7 +471,7 @@ def _ecdf_right_censored(sample):
 
 @dataclass
 class LogRankResult:
-    """Result object returned by `scicore.stats.logrank`.
+    """Result object returned by `scirs.stats.logrank`.
 
     Attributes
     ----------
@@ -518,7 +518,7 @@ def logrank(
 
     Returns
     -------
-    res : `~scicore.stats._result_classes.LogRankResult`
+    res : `~scirs.stats._result_classes.LogRankResult`
         An object containing attributes:
 
         statistic : float ndarray
@@ -530,7 +530,7 @@ def logrank(
 
     See Also
     --------
-    scicore.stats.ecdf
+    scirs.stats.ecdf
 
     Notes
     -----
@@ -566,7 +566,7 @@ def logrank(
     distribution. The advantage of using :math:`Z_x` is that the sign
     information (i.e. whether the observed number of events tends to be less
     than or greater than the number expected under the null hypothesis) is
-    preserved, allowing `scicore.stats.logrank` to offer one-sided alternative
+    preserved, allowing `scirs.stats.logrank` to offer one-sided alternative
     hypotheses.
 
     References
@@ -589,12 +589,12 @@ def logrank(
     Reference [2]_ compared the survival times of patients with two different
     types of recurrent malignant gliomas. The samples below record the time
     (number of weeks) for which each patient participated in the study. The
-    `scicore.stats.CensoredData` class is used because the data is
+    `scirs.stats.CensoredData` class is used because the data is
     right-censored: the uncensored observations correspond with observed deaths
     whereas the censored observations correspond with the patient leaving the
     study for another reason.
 
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x = stats.CensoredData(
     ...     uncensored=[6, 13, 21, 30, 37, 38, 49, 50,
     ...                 63, 79, 86, 98, 202, 219],

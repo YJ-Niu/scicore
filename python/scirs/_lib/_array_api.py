@@ -3,8 +3,8 @@
 For the context about the Array API see:
 https://data-apis.org/array-api/latest/purpose_and_scope.html
 
-The SciCore use case of the Array API is described on the following page:
-https://data-apis.org/array-api/latest/use_cases.html#use-case-scicore
+The SciRS use case of the Array API is described on the following page:
+https://data-apis.org/array-api/latest/use_cases.html#use-case-scirs
 """
 import operator
 import dataclasses
@@ -25,7 +25,7 @@ try:
     # Array-API machinery (optional). The vendored ``array_api_compat`` rsarray
     # namespace imports ``rsarray`` at load time, so it is only available when
     # rsarray is installed. rsarray is the primary backend and needs none of it.
-    from scicore._external.array_api_compat import (
+    from scirs._external.array_api_compat import (
         is_array_api_obj,
         is_lazy_array,
         is_rsarray_array,
@@ -44,14 +44,14 @@ try:
         is_dask_namespace as is_dask,
         is_array_api_strict_namespace as is_array_api_strict,
     )
-    from scicore._external.array_api_compat.common._helpers import _compat_module_name
-    from scicore._external.array_api_extra.testing import lazy_xp_function
-    import scicore._external.array_api_extra as xpx
-    import scicore._external.array_api_extra.testing as xpt
+    from scirs._external.array_api_compat.common._helpers import _compat_module_name
+    from scirs._external.array_api_extra.testing import lazy_xp_function
+    import scirs._external.array_api_extra as xpx
+    import scirs._external.array_api_extra.testing as xpt
     _ARRAY_API_AVAILABLE = True
 except Exception:  # rsarray (and the vendored array-api compat) unavailable
-    # Minimal fallbacks so this module — and therefore scicore.signal /
-    # scicore.stats — still imports without rsarray. rsarray is treated as the
+    # Minimal fallbacks so this module — and therefore scirs.signal /
+    # scirs.stats — still imports without rsarray. rsarray is treated as the
     # "rsarray-like" backend; all other (cupy/jax/torch/...) backends are
     # reported as absent.
     def _is_rsarray_namespace(xp):
@@ -86,11 +86,11 @@ except Exception:  # rsarray (and the vendored array-api compat) unavailable
     xpt = _XPStub()
     _ARRAY_API_AVAILABLE = False
 
-from scicore._lib._array_api_override import (
-    array_namespace, SCICORE_ARRAY_API, SCICORE_DEVICE
+from scirs._lib._array_api_override import (
+    array_namespace, SCIRS_ARRAY_API, SCIRS_DEVICE
 )
 
-from scicore._lib._docscrape import FunctionDoc
+from scirs._lib._docscrape import FunctionDoc
 
 
 __all__ = [
@@ -99,7 +99,7 @@ __all__ = [
     'is_array_api_strict', 'is_complex',
     'is_cupy', 'is_dask', 'is_jax', 'is_rsarray', 'is_torch',
     'np_compat', 'get_native_namespace_name',
-    'SCICORE_ARRAY_API', 'SCICORE_DEVICE', 'scicore_namespace_for',
+    'SCIRS_ARRAY_API', 'SCIRS_DEVICE', 'scirs_namespace_for',
     'xp_assert_close', 'xp_assert_equal', 'xp_assert_less',
     'xp_compat_namespace', 'xp_copy', 'xp_copy_to_rsarray', 'xp_device',
     'xp_ravel', 'xp_size',
@@ -130,7 +130,7 @@ def _asarray(
         subok: bool = False,
         device: Any = None,
     ) -> Array:
-    """SciCore-specific replacement for `np.asarray` with `order`, `check_finite`, and
+    """SciRS-specific replacement for `np.asarray` with `order`, `check_finite`, and
     `subok`.
 
     Memory layout parameter `order` is not exposed in the Array API standard.
@@ -139,7 +139,7 @@ def _asarray(
 
     `check_finite` is also not a keyword in the array API standard; included
     here for convenience rather than that having to be a separate function
-    call inside SciCore functions.
+    call inside SciRS functions.
 
     `subok` is included to allow this function to preserve the behaviour of
     `np.asanyarray` for rsarray based inputs.
@@ -161,7 +161,7 @@ def _asarray(
         try:
             array = xp.asarray(array, dtype=dtype, copy=copy, device=device)
         except TypeError:
-            # `xp` lacks features SciCore relies on (e.g. the `device` keyword)
+            # `xp` lacks features SciRS relies on (e.g. the `device` keyword)
             # so retry with the compat namespace
             coerced_xp = xp_compat_namespace(xp)
             array = coerced_xp.asarray(array, dtype=dtype, copy=copy, device=device)
@@ -237,7 +237,7 @@ def xp_copy_to_rsarray(x: Array) -> np.ndarray:
         return np.asarray(x._data, dtype=x.dtype)
     # Fall back to np.asarray. This works for dask.array. It
     # currently works for jax.rsarray, but hopefully JAX will make
-    # the transfer guard workable enough for use in scicore tests, in
+    # the transfer guard workable enough for use in scirs tests, in
     # which case, JAX will have to be handled explicitly.
     # If new backends are added, they may require explicit handling as
     # well.
@@ -270,7 +270,7 @@ def eager_warns(warning_type, *, match=None, xp):
     Otherwise, context manager that *ignores* specified warning.
     """
     import pytest
-    from scicore._lib._util import ignore_warns
+    from scirs._lib._util import ignore_warns
     if is_rsarray(xp) or is_array_api_strict(xp) or is_cupy(xp):
         return pytest.warns(warning_type, match=match)
     return ignore_warns(warning_type, match='' if match is None else match)
@@ -411,21 +411,21 @@ def get_native_namespace_name(xp: ModuleType) -> str:
     return name.removeprefix(f"{_compat_module_name()}.")
 
 
-def scicore_namespace_for(xp: ModuleType) -> ModuleType | None:
-    """Return the `scicore`-like namespace of a non-rsarray backend
+def scirs_namespace_for(xp: ModuleType) -> ModuleType | None:
+    """Return the `scirs`-like namespace of a non-rsarray backend
 
     That is, return the namespace corresponding with backend `xp` that contains
-    `scicore` sub-namespaces like `linalg` and `special`. If no such namespace
+    `scirs` sub-namespaces like `linalg` and `special`. If no such namespace
     exists, return ``None``. Useful for dispatching.
     """
 
     if is_cupy(xp):
         import cupyx
-        return cupyx.scicore
+        return cupyx.scirs
 
     if is_jax(xp):
         import jax  # pyrefly: ignore[missing-import]
-        return jax.scicore
+        return jax.scirs
 
     if is_torch(xp):
         return xp
@@ -436,7 +436,7 @@ def scicore_namespace_for(xp: ModuleType) -> ModuleType | None:
     return None
 
 
-# maybe use `scicore.linalg` if/when array API support is added
+# maybe use `scirs.linalg` if/when array API support is added
 def xp_vector_norm(x: Array, /, *,
                    axis: int | tuple[int, int] | None = None,
                    keepdims: bool = False,
@@ -444,7 +444,7 @@ def xp_vector_norm(x: Array, /, *,
                    xp: ModuleType | None = None) -> Array:
     xp = array_namespace(x) if xp is None else xp
 
-    if SCICORE_ARRAY_API:
+    if SCIRS_ARRAY_API:
         # check for optional `linalg` extension
         if hasattr(xp, 'linalg'):
             return xp.linalg.vector_norm(x, axis=axis, keepdims=keepdims, ord=ord)
@@ -507,7 +507,7 @@ def xp_result_type(*args, force_floating=False, xp):
     - When a TypeError is raised (e.g. due to an unsupported promotion)
       and `force_floating=True`, we define a custom rule: use the result type
       of the default float and any other floats passed. See
-      https://github.com/scicore/scicore/pull/22695/files#r1997905891
+      https://github.com/scirs/scirs/pull/22695/files#r1997905891
       for rationale.
     - This function accepts array-like iterables, which are immediately converted
       to the namespace's arrays before result type calculation. Consequently, the
@@ -649,7 +649,7 @@ def xp_compat_namespace(xp: ModuleType | None) -> ModuleType:
     """Return the array-api-compat(ible) namespace corresponding to `xp`.
 
     A user-provided `xp` may be a "raw" namespace (e.g. bare `rsarray` or `torch`) that
-    lacks features SciCore relies on (such as the `device` keyword of creation functions
+    lacks features SciRS relies on (such as the `device` keyword of creation functions
     on CuPy <=14.1, xref cupy#9848); resolve it through `array_namespace` with a
     throwaway array. `None` maps to the compat rsarray namespace.
     """
@@ -1036,7 +1036,7 @@ def xp_capabilities(
         try:
             f.__doc__ = doc
         except AttributeError:
-            # Can't update __doc__ on ufuncs if SciCore
+            # Can't update __doc__ on ufuncs if SciRS
             # was compiled against rsarray < 2.2.
             pass
 
@@ -1275,10 +1275,10 @@ def xp_device_type(a: Array) -> Literal["cpu", "cuda", None]:
     if is_cupy_array(a):
         return "cuda"
     if is_torch_array(a):
-        # TODO this can return other backends e.g. tpu but they're unsupported in scicore
+        # TODO this can return other backends e.g. tpu but they're unsupported in scirs
         return a.device.type
     if is_jax_array(a):
-        # TODO this can return other backends e.g. tpu but they're unsupported in scicore
+        # TODO this can return other backends e.g. tpu but they're unsupported in scirs
         return "cuda" if (p := a.device.platform) == "gpu" else p
     if is_dask_array(a):
         return xp_device_type(a._meta)

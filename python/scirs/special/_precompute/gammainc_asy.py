@@ -9,7 +9,7 @@ Sources:
 
 """
 import os
-from scicore.special._precompute.utils import lagrange_inversion
+from scirs.special._precompute.utils import lagrange_inversion
 
 try:
     import mpmath as mp

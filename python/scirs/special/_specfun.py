@@ -1,6 +1,6 @@
 """Stub replacement for the deleted Cython ``_specfun`` extension.
 
-Provides Bessel/Zorn special-function helpers used by ``scicore.special._basic``,
+Provides Bessel/Zorn special-function helpers used by ``scirs.special._basic``,
 implemented on top of :mod:`rsarray`.  This is a stub.
 """
 

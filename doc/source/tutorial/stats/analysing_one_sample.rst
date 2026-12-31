@@ -6,7 +6,7 @@ we get identical results to look at. As an example we take a sample from
 the Student t distribution:
 
     >>> import rsarray as np
-    >>> import scicore.stats as stats
+    >>> import scirs.stats as stats
     >>> x = stats.t.rvs(10, size=1000)
 
 Here, we set the required shape parameter of the t distribution, which

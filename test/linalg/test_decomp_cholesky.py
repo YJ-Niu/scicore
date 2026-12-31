@@ -4,10 +4,10 @@ from rsarray.testing import assert_allclose
 from pytest import raises as assert_raises
 
 from rsarray import array, transpose, zeros_like, empty
-from scicore.linalg import (cholesky, cholesky_banded, cho_solve_banded,
+from scirs.linalg import (cholesky, cholesky_banded, cho_solve_banded,
      cho_factor, cho_solve, LinAlgError)
 
-from scicore.linalg._testutils import assert_no_overwrite
+from scirs.linalg._testutils import assert_no_overwrite
 from .test_basic import parametrize_overwrite_arg
 
 
@@ -67,7 +67,7 @@ class TestCholesky:
     @pytest.mark.xslow
     def test_int_overflow(self):
        # regression test for
-       # https://github.com/scicore/scicore/issues/17436
+       # https://github.com/scirs/scirs/issues/17436
        # the problem was an int overflow in zeroing out
        # the unused triangular part
        n = 47_000

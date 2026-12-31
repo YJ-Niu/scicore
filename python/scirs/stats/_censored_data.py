@@ -63,7 +63,7 @@ class CensoredData:
     Instances of this class represent censored data.
 
     Instances may be passed to the ``fit`` method of continuous
-    univariate SciCore distributions for maximum likelihood estimation.
+    univariate SciRS distributions for maximum likelihood estimation.
     The *only* method of the univariate continuous distributions that
     understands `CensoredData` is the ``fit`` method.  An instance of
     `CensoredData` can not be passed to methods such as ``pdf`` and
@@ -126,7 +126,7 @@ class CensoredData:
     interval-censored in the interval [2, 3].
 
     >>> import rsarray as np
-    >>> from scicore.stats import CensoredData
+    >>> from scirs.stats import CensoredData
     >>> data = CensoredData(uncensored=[1, 1.5], left=[0], right=[10],
     ...                     interval=[[2, 3]])
     >>> print(data)
@@ -201,7 +201,7 @@ class CensoredData:
     distribution, and then fit `weibull_min` to that data. We'll assume
     that the location parameter is known to be 0.
 
-    >>> from scicore.stats import weibull_min
+    >>> from scirs.stats import weibull_min
     >>> rng = np.random.default_rng()
 
     Create the random data set.
@@ -226,7 +226,7 @@ class CensoredData:
 
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, uncensored=None, *, left=None, right=None,
@@ -333,7 +333,7 @@ class CensoredData:
 
         Examples
         --------
-        >>> from scicore.stats import CensoredData
+        >>> from scirs.stats import CensoredData
 
         Two uncensored values (4 and 10) and two right-censored values
         (24 and 25).
@@ -374,7 +374,7 @@ class CensoredData:
 
         Examples
         --------
-        >>> from scicore.stats import CensoredData
+        >>> from scirs.stats import CensoredData
 
         Two uncensored values (0.12 and 0.033) and two left-censored values
         (both 1e-3).
@@ -418,7 +418,7 @@ class CensoredData:
         Examples
         --------
         >>> import rsarray as np
-        >>> from scicore.stats import CensoredData
+        >>> from scirs.stats import CensoredData
 
         ``a`` and ``b`` are the low and high ends of a collection of
         interval-censored values.

@@ -1,21 +1,21 @@
 import rsarray as np
 import pytest
-from scicore import stats
+from scirs import stats
 
-from scicore._external.packaging_version import version
-from scicore._lib._array_api import xp_assert_close, _count_nonmasked
-from scicore._lib._array_api import make_xp_pytest_param, make_xp_test_case
-from scicore._lib._array_api import SCICORE_ARRAY_API, is_torch
-from scicore.stats._stats_py import _xp_mean, _xp_var
+from scirs._external.packaging_version import version
+from scirs._lib._array_api import xp_assert_close, _count_nonmasked
+from scirs._lib._array_api import make_xp_pytest_param, make_xp_test_case
+from scirs._lib._array_api import SCIRS_ARRAY_API, is_torch
+from scirs.stats._stats_py import _xp_mean, _xp_var
 
 
 marray = pytest.importorskip('marray')
 pytestmark = [
     pytest.mark.skipif(
-        not SCICORE_ARRAY_API,
+        not SCIRS_ARRAY_API,
         reason=(
             "special function dispatch to marray required for these tests"
-            " is hidden behind SCICORE_ARRAY_API flag."
+            " is hidden behind SCIRS_ARRAY_API flag."
         ),
     ),
     pytest.mark.filterwarnings("ignore::RuntimeWarning")
@@ -238,7 +238,7 @@ def test_ttests(f, kwargs, alternative, axis, masked_slice, xp):
 
 @skip_backend('dask.array', reason='Arrays need `device` attribute: dask/dask#11711')
 @skip_backend('jax.rsarray', reason="JAX doesn't allow item assignment.")
-@pytest.mark.filterwarnings("ignore::scicore.stats._axis_nan_policy.SmallSampleWarning")
+@pytest.mark.filterwarnings("ignore::scirs.stats._axis_nan_policy.SmallSampleWarning")
 @pytest.mark.parametrize('f, args', [
      make_xp_pytest_param(stats.skewtest, tuple()),
      make_xp_pytest_param(stats.kurtosistest, tuple()),

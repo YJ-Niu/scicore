@@ -6,9 +6,9 @@ from rsarray.testing import (assert_equal, assert_,
         assert_array_equal, assert_array_almost_equal_nulp)
 import pytest
 from pytest import raises as assert_raises
-from scicore._lib._testutils import check_free_memory
+from scirs._lib._testutils import check_free_memory
 
-from scicore.sparse import (csr_matrix, coo_matrix,
+from scirs.sparse import (csr_matrix, coo_matrix,
                           csr_array, coo_array,
                           csc_array, bsr_array,
                           dia_array, dok_array,
@@ -16,7 +16,7 @@ from scicore.sparse import (csr_matrix, coo_matrix,
                           bsr_matrix, dia_matrix,
                           lil_matrix, sparray, spmatrix,
                           _construct as construct)
-from scicore.sparse._construct import rand as sprand
+from scirs.sparse._construct import rand as sprand
 
 sparse_formats = ['csr','csc','coo','bsr','dia','lil','dok']
 
@@ -48,7 +48,7 @@ class TestConstructUtils:
         with pytest.raises(
             ValueError,
             match=(
-                'scicore sparse array classes do not support '
+                'scirs sparse array classes do not support '
                 'instantiation from a scalar'
             )
         ):
@@ -61,10 +61,10 @@ class TestConstructUtils:
     ])
     def test_singleton_matrix_constructor(self, cls):
         """
-        This test is for backwards compatibility post scicore 1.13.
+        This test is for backwards compatibility post scirs 1.13.
         The behavior observed here is what is to be expected
         with the older matrix classes. This test comes with the
-        exception of dok_matrix, which was not working pre scicore1.12
+        exception of dok_matrix, which was not working pre scirs1.12
         (unlike the rest of these).
         """
         assert cls(0).shape == (1, 1)
@@ -315,7 +315,7 @@ class TestConstructUtils:
         for m in [3, 5]:
             for n in [3, 5]:
                 for k in range(-5,6):
-                    # scicore.sparse.eye deviates from np.eye here. np.eye will
+                    # scirs.sparse.eye deviates from np.eye here. np.eye will
                     # create arrays of all 0's when the diagonal offset is
                     # greater than the size of the array. For sparse arrays
                     # this makes less sense, especially as it results in dia

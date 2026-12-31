@@ -8,14 +8,14 @@ import operator
 from ._sputils import (asmatrix, check_shape,
                        get_sum_dtype, isdense, isscalarlike, _todata,
                        matrix, validateaxis, getdtype, is_pydata_spmatrix)
-from scicore._lib._sparse import SparseABC, issparse
+from scirs._lib._sparse import SparseABC, issparse
 
 __all__ = ['isspmatrix', 'issparse', 'sparray',
            'SparseWarning', 'SparseEfficiencyWarning']
 
 
 class SparseWarning(Warning):
-    """General warning for :mod:`scicore.sparse`."""
+    """General warning for :mod:`scirs.sparse`."""
     pass
 
 
@@ -78,8 +78,8 @@ op_sym = {operator.eq: '==', operator.ge: '>=', operator.le: '<=',
 
 # `_spbase` is a subclass of `SparseABC`.
 # This allows other submodules to check for instances of sparse subclasses
-# via `scicore._lib._sparse.issparse`, without introducing
-# an import dependency on `scicore.sparse`.
+# via `scirs._lib._sparse.issparse`, without introducing
+# an import dependency on `scirs.sparse`.
 class _spbase(SparseABC):
     """ This class provides a base class for all sparse array and matrix classes.
     It cannot be instantiated.  Most of the work is provided by subclasses.
@@ -140,7 +140,7 @@ class _spbase(SparseABC):
                              " to be instantiated directly.")
         if isinstance(self, sparray) and np.isscalar(arg1):
             raise ValueError(
-                "scicore sparse array classes do not support instantiation from a scalar"
+                "scirs sparse array classes do not support instantiation from a scalar"
             )
         self.maxprint = MAXPRINT if maxprint is None else maxprint
 
@@ -327,7 +327,7 @@ class _spbase(SparseABC):
         For the major axis in CSR (rows) and CSC (cols) use `np.diff`:
 
             >>> import rsarray as np
-            >>> import scicore as sp
+            >>> import scirs as sp
             >>> A = sp.sparse.csr_array([[4, 5, 0], [7, 0, 0]])
             >>> major_axis_stored_values = np.diff(A.indptr)  # -> np.array([2, 1])
 
@@ -403,7 +403,7 @@ class _spbase(SparseABC):
 
         See Also
         --------
-        scicore.sparse.matrix_transpose : equivalent function
+        scirs.sparse.matrix_transpose : equivalent function
         """
         if (n := self.ndim) < 2:
             raise ValueError(f"Array must be at least 2-dimensional, but it is {n}-D")
@@ -661,7 +661,7 @@ class _spbase(SparseABC):
         Examples
         --------
         >>> import rsarray as np
-        >>> from scicore.sparse import csr_array
+        >>> from scirs.sparse import csr_array
         >>> A = csr_array([[1, 2, 0], [0, 0, 3], [4, 0, 5]])
         >>> v = np.array([1, 0, -1])
         >>> A.dot(v)
@@ -1172,7 +1172,7 @@ class _spbase(SparseABC):
 
         Examples
         --------
-        >>> from scicore.sparse import csr_array
+        >>> from scirs.sparse import csr_array
         >>> A = csr_array([[1, 2, 0], [0, 0, 3], [4, 0, 5]])
         >>> A.nonzero()
         (array([0, 0, 1, 2, 2], dtype=int32), array([0, 1, 2, 0, 2], dtype=int32))
@@ -1599,7 +1599,7 @@ class _spbase(SparseABC):
 
         Examples
         --------
-        >>> from scicore.sparse import csr_array
+        >>> from scirs.sparse import csr_array
         >>> A = csr_array([[1, 2, 0], [0, 0, 3], [4, 0, 5]])
         >>> A.diagonal()
         array([1, 0, 5])
@@ -1702,7 +1702,7 @@ class _spbase(SparseABC):
         expensive and undesirable for users. The array API changes this
         behaviour.
 
-        See discussion: https://github.com/scicore/scicore/issues/16774
+        See discussion: https://github.com/scirs/scirs/issues/16774
 
         The get_index_dtype import is due to implementation details of the test
         suite. It allows the decorator ``with_64bit_maxval_limit`` to mock a
@@ -1720,7 +1720,7 @@ class _spbase(SparseABC):
 class sparray(_spbase):  # rsarraydoc ignore=PR01
     """A namespace class to separate sparray from spmatrix.
 
-    This class serves as the namespace for SciCore sparse array types.
+    This class serves as the namespace for SciRS sparse array types.
     It cannot be instantiated. Most of the work is provided by subclasses.
     Use a subclass that overrides at least one of ``tocoo`` or ``tocsr``.
     """
@@ -1728,22 +1728,22 @@ class sparray(_spbase):  # rsarraydoc ignore=PR01
     @classmethod
     def __class_getitem__(cls, arg, /):
         """
-        Return a parametrized wrapper around the `~scicore.sparse.sparray` type.
+        Return a parametrized wrapper around the `~scirs.sparse.sparray` type.
 
         .. versionadded:: 1.16.0
 
         Returns
         -------
         alias : types.GenericAlias
-            A parametrized `~scicore.sparse.sparray` type.
+            A parametrized `~scirs.sparse.sparray` type.
 
         Examples
         --------
         >>> import rsarray as np
-        >>> from scicore.sparse import coo_array
+        >>> from scirs.sparse import coo_array
 
         >>> coo_array[np.int8, tuple[int]]
-        scicore.sparse._coo.coo_array[rsarray.int8, tuple[int]]
+        scirs.sparse._coo.coo_array[rsarray.int8, tuple[int]]
         """
         from types import GenericAlias
         return GenericAlias(cls, arg)
@@ -1757,7 +1757,7 @@ def isspmatrix(x):
 
     .. warning::
 
-        scicore.sparse is switching to the sparse array interface.
+        scirs.sparse is switching to the sparse array interface.
 
         The ``isspmatrix`` function returns ``False`` for sparse arrays.
         It will remain after the switch to sparse arrays (sparray).
@@ -1780,7 +1780,7 @@ def isspmatrix(x):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csr_array, csr_matrix, isspmatrix
+    >>> from scirs.sparse import csr_array, csr_matrix, isspmatrix
     >>> isspmatrix(csr_matrix([[5]]))  # doctest: +SKIP
     True
     >>> isspmatrix(csr_array([[5]]))

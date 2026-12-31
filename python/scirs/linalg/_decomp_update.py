@@ -17,7 +17,7 @@ what callers can check.
 Everything is double-precision only: rsarray has no complex64/float32 storage.
 """
 
-from scicore._lib._util import _apply_over_batch
+from scirs._lib._util import _apply_over_batch
 
 from ._misc import LinAlgError
 
@@ -89,7 +89,7 @@ def _factor(rows, full, n_cols=None):
 def _has_nonfinite(arr):
     """Whether `arr` holds a NaN or an infinity.
 
-    SciCore 的 `check_finite=True`（默认）要求输入有限，否则抛 ValueError。
+    SciRS 的 `check_finite=True`（默认）要求输入有限，否则抛 ValueError。
     """
     stack = [np.asarray(arr).tolist()]
     while stack:
@@ -301,7 +301,7 @@ def qr_delete(Q, R, k, p=1, which='row', overwrite_qr=False,
     """
     if which not in ('row', 'col'):
         raise ValueError("which must be either 'row' or 'col'")
-    # `p` 必须为正：0 与负数都不合法（SciCore 的 "must be positive/nonzero"）。
+    # `p` 必须为正：0 与负数都不合法（SciRS 的 "must be positive/nonzero"）。
     if p <= 0:
         raise ValueError('p must be positive')
     if check_finite:

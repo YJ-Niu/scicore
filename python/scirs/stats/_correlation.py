@@ -1,14 +1,14 @@
 import rsarray as np
 import math
-from scicore import stats, special
-from scicore._external import array_api_extra as xpx
-from scicore._lib._array_api import (xp_capabilities, array_namespace, xp_promote,
+from scirs import stats, special
+from scirs._external import array_api_extra as xpx
+from scirs._lib._array_api import (xp_capabilities, array_namespace, xp_promote,
                                    is_rsarray, _share_masks, _count_nonmasked, is_marray,
                                    xp_device)
-from scicore.stats._stats_py import (_SimpleNormal, SignificanceResult, _get_pvalue,
+from scirs.stats._stats_py import (_SimpleNormal, SignificanceResult, _get_pvalue,
                                    _rankdata)
-from scicore.stats._axis_nan_policy import _axis_nan_policy_factory
-from scicore.stats._stats_mstats_common import (TheilslopesResult, _n_samples_optional_x,
+from scirs.stats._axis_nan_policy import _axis_nan_policy_factory
+from scirs.stats._stats_mstats_common import (TheilslopesResult, _n_samples_optional_x,
                                               SiegelslopesResult)
 
 
@@ -137,7 +137,7 @@ def chatterjeexi(x, y, *, axis=0, y_continuous=False, method='asymptotic'):
 
     See Also
     --------
-    scicore.stats.pearsonr, scicore.stats.spearmanr, scicore.stats.kendalltau
+    scirs.stats.pearsonr, scirs.stats.spearmanr, scirs.stats.kendalltau
 
     Notes
     -----
@@ -163,7 +163,7 @@ def chatterjeexi(x, y, *, axis=0, y_continuous=False, method='asymptotic'):
     nearly 1.0.
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng(348932549825235)
     >>> x = rng.uniform(0, 10, size=100)
     >>> y = np.sin(x)
@@ -283,7 +283,7 @@ def spearmanrho(x, y, /, *, alternative='two-sided', method=None, axis=0):
         Defines the method used to compute the p-value. If `method` is an
         instance of `PermutationMethod`/`MonteCarloMethod`, the p-value is
         computed using
-        `scicore.stats.permutation_test`/`scicore.stats.monte_carlo_test` with the
+        `scirs.stats.permutation_test`/`scirs.stats.monte_carlo_test` with the
         provided configuration options and other appropriate settings.
         Otherwise, the p-value is computed using an asymptotic approximation of
         the null distribution.
@@ -292,7 +292,7 @@ def spearmanrho(x, y, /, *, alternative='two-sided', method=None, axis=0):
         observations in the rows. If axis=1, the relationship is transposed:
         each row represents a variable, while the columns contain observations.
         If axis=None, then both arrays will be raveled.
-        Like other `scicore.stats` functions, `axis` is interpreted after the
+        Like other `scirs.stats` functions, `axis` is interpreted after the
         arrays are broadcasted.
 
     Returns
@@ -309,13 +309,13 @@ def spearmanrho(x, y, /, *, alternative='two-sided', method=None, axis=0):
 
     Warns
     -----
-    `~scicore.stats.ConstantInputWarning`
+    `~scirs.stats.ConstantInputWarning`
         Raised if an input is a constant array.  The correlation coefficient
         is not defined in this case, so ``np.nan`` is returned.
 
     Notes
     -----
-    `spearmanrho` was created to make improvements to SciCore's implementation of
+    `spearmanrho` was created to make improvements to SciRS's implementation of
     the Spearman correlation test without making backward-incompatible changes
     to `spearmanr`. Advantages of `spearmanrho` over `spearmanr` include:
 
@@ -341,7 +341,7 @@ def spearmanrho(x, y, /, *, alternative='two-sided', method=None, axis=0):
     Univariate samples, approximate p-value.
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x = [1, 2, 3, 4, 5]
     >>> y = [5, 6, 7, 8, 7]
     >>> res = stats.spearmanrho(x, y)
@@ -458,7 +458,7 @@ def theilslopes(y, x=None, alpha=0.95, method='separate', *, axis=None):
     parameter ``method``. A confidence interval for the intercept is not
     given as this question is not addressed in [1]_.
 
-    For compatibility with older versions of SciCore, the return value acts
+    For compatibility with older versions of SciRS, the return value acts
     like a ``namedtuple`` of length 4, with fields ``slope``, ``intercept``,
     ``low_slope``, and ``high_slope``, so one can continue to write::
 
@@ -478,7 +478,7 @@ def theilslopes(y, x=None, alpha=0.95, method='separate', *, axis=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
 
     >>> x = np.linspace(-5, 5, num=150)
@@ -576,7 +576,7 @@ def siegelslopes(y, x=None, method='hierarchical', *, axis=None):
     which can be slow for large vectors. There are more efficient algorithms
     (see [2]_) which are not implemented here.
 
-    For compatibility with older versions of SciCore, the return value acts
+    For compatibility with older versions of SciRS, the return value acts
     like a ``namedtuple`` of length 2, with fields ``slope`` and
     ``intercept``, so one can continue to write::
 
@@ -594,7 +594,7 @@ def siegelslopes(y, x=None, method='hierarchical', *, axis=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
 
     >>> x = np.linspace(-5, 5, num=150)

@@ -10,14 +10,14 @@ from typing import Literal
 
 from rsarray._typing import ArrayLike
 
-from scicore.spatial import cKDTree
+from scirs.spatial import cKDTree
 from ._ltisys import dlti
 from ._upfirdn import upfirdn, _output_len, _upfirdn_modes
-from scicore import linalg, fft as sp_fft
-from scicore import ndimage
-from scicore.fft._helper import _init_nd_shape_and_axes
+from scirs import linalg, fft as sp_fft
+from scirs import ndimage
+from scirs.fft._helper import _init_nd_shape_and_axes
 import rsarray as np
-from scicore.special import lambertw
+from scirs.special import lambertw
 from .windows import get_window
 from ._arraytools import axis_slice, axis_reverse, odd_ext, even_ext, const_ext
 from ._filter_design import cheby1, _validate_sos, zpk2sos
@@ -28,11 +28,11 @@ from ._lfilter import _linear_filter_adapter
 from ._convolve2d import _convolve2d
 from ._correlate_nd import _correlate_nd
 
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     xp_result_device, array_namespace, is_torch, is_rsarray, xp_copy, xp_size,
     xp_promote, xp_result_type, xp_swapaxes, xp_device,)
-from scicore._external.array_api_compat import is_array_api_obj
-import scicore._external.array_api_extra as xpx
+from scirs._external.array_api_compat import is_array_api_obj
+import scirs._external.array_api_extra as xpx
 
 
 __all__ = ['correlate', 'correlation_lags', 'correlate2d',
@@ -186,7 +186,7 @@ def correlate(in1, in2, mode='full', method='auto'):
     that has passed through a noisy channel.
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
@@ -268,7 +268,7 @@ def correlate(in1, in2, mode='full', method='auto'):
             out = np.correlate(a_in1, a_in2, mode)
             return xp.asarray(out, device=device)
 
-        # Match SciCore's direct-correlation input ordering and undo full-mode swaps.
+        # Match SciRS's direct-correlation input ordering and undo full-mode swaps.
         swapped_inputs = ((mode == 'full') and (xp_size(in2) > xp_size(in1)) or
                           _inputs_swap_needed(mode, in1.shape, in2.shape))
 
@@ -342,7 +342,7 @@ def correlation_lags(in1_len, in2_len, mode='full'):
     Cross-correlation of a signal with its time-delayed self.
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> rng = np.random.default_rng()
     >>> x = rng.standard_normal(1000)
     >>> y = np.concatenate([rng.standard_normal(100), x])
@@ -626,7 +626,7 @@ def fftconvolve(in1, in2, mode="full", axes=None):
     Autocorrelation of white noise is an impulse.
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> rng = np.random.default_rng()
     >>> sig = rng.standard_normal(1000)
     >>> autocorr = signal.fftconvolve(sig, sig[::-1], mode='full')
@@ -645,7 +645,7 @@ def fftconvolve(in1, in2, mode="full", axes=None):
     The `convolve2d` function allows for other types of image boundaries,
     but is far slower.
 
-    >>> from scicore import datasets
+    >>> from scirs import datasets
     >>> face = datasets.face(gray=True)
     >>> kernel = np.outer(signal.windows.gaussian(70, 8),
     ...                   signal.windows.gaussian(70, 8))
@@ -896,7 +896,7 @@ def oaconvolve(in1, in2, mode="full", axes=None):
     Convolve a 100,000 sample signal with a 512-sample filter.
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> rng = np.random.default_rng()
     >>> sig = rng.standard_normal(100000)
     >>> filt = signal.firwin(512, 0.01)
@@ -1134,7 +1134,7 @@ def _fftconv_faster(x, h, mode):
     See docstring of `choose_conv_method` for details on tuning hardware.
 
     See pull request 11031 for more detail:
-    https://github.com/scicore/scicore/pull/11031.
+    https://github.com/scirs/scirs/pull/11031.
 
     """
     fft_ops, direct_ops = _conv_ops(x.shape, h.shape, mode)
@@ -1177,7 +1177,7 @@ def _np_conv_ok(volume, kernel, mode, xp):
     """
     See if rsarray supports convolution of `volume` and `kernel` (i.e. both are
     1D ndarrays and of the appropriate shape).  rsarray's 'same' mode uses the
-    size of the larger input, while SciCore's uses the size of the first input.
+    size of the larger input, while SciRS's uses the size of the first input.
 
     Invalid mode strings will return False and be caught by the calling func.
     """
@@ -1315,7 +1315,7 @@ def choose_conv_method(in1, in2, mode='full', measure=False):
     Estimate the fastest method for a given input:
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> rng = np.random.default_rng()
     >>> img = rng.random((32, 32))
     >>> filter = rng.random((8, 8))
@@ -1453,7 +1453,7 @@ def convolve(in1, in2, mode='full', method='auto'):
     Smooth a square pulse using a Hann window:
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> sig = np.repeat([0., 1., 0.], 100)
     >>> win = signal.windows.hann(50)
     >>> filtered = signal.convolve(sig, win, mode='same') / sum(win)
@@ -1551,7 +1551,7 @@ def order_filter(a, domain, rank):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> x = np.arange(25).reshape(5, 5)
     >>> domain = np.identity(3)
     >>> x
@@ -1621,15 +1621,15 @@ def medfilt(volume, kernel_size=None):
 
     See Also
     --------
-    scicore.ndimage.median_filter
-    scicore.signal.medfilt2d
+    scirs.ndimage.median_filter
+    scirs.signal.medfilt2d
 
     Examples
     --------
     Apply a 1-D median filter to an array containing noise spikes.
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> x = np.array([1, 2, 100, 2, 1, 1, 35, 30, 1])
 
     Apply a filter with a kernel size of 3:
@@ -1716,8 +1716,8 @@ def wiener(im, mysize=None, noise=None):
 
     Examples
     --------
-    >>> from scicore.datasets import face
-    >>> from scicore.signal import wiener
+    >>> from scirs.datasets import face
+    >>> from scirs.signal import wiener
     >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
     >>> rng = np.random.default_rng()
@@ -1813,8 +1813,8 @@ def convolve2d(in1, in2, mode='full', boundary='fill', fillvalue=0):
     boundaries.
 
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore import datasets
+    >>> from scirs import signal
+    >>> from scirs import datasets
     >>> ascent = datasets.ascent()
     >>> scharr = np.array([[ -3-3j, 0-10j,  +3 -3j],
     ...                    [-10+0j, 0+ 0j, +10 +0j],
@@ -1911,7 +1911,7 @@ def correlate2d(in1, in2, mode='full', boundary='fill', fillvalue=0):
     image:
 
     >>> import rsarray as np
-    >>> from scicore import signal, datasets, ndimage
+    >>> from scirs import signal, datasets, ndimage
     >>> rng = np.random.default_rng()
     >>> face = datasets.face(gray=True) - datasets.face(gray=True).mean()
     >>> face = ndimage.zoom(face[30:500, 400:950], 0.5)  # extract the face
@@ -1987,19 +1987,19 @@ def medfilt2d(input, kernel_size=3):
 
     See Also
     --------
-    scicore.ndimage.median_filter
+    scirs.ndimage.median_filter
 
     Notes
     -----
     This is faster than `medfilt` when the input dtype is ``uint8``,
     ``float32``, or ``float64``; for other types, this falls back to
-    `medfilt`. In some situations, `scicore.ndimage.median_filter` may be
+    `medfilt`. In some situations, `scirs.ndimage.median_filter` may be
     faster than this function.
 
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> x = np.arange(25).reshape(5, 5)
     >>> x
     array([[ 0,  1,  2,  3,  4],
@@ -2157,7 +2157,7 @@ def lfilter(b, a, x, axis=-1, zi=None):
     Generate a noisy signal to be filtered:
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
     >>> t = np.linspace(-1, 1, 201)
@@ -2412,7 +2412,7 @@ def deconvolve(signal, divisor):
     --------
     Deconvolve a signal that's been filtered:
 
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> original = [0, 1, 0, 0, 1, 1, 0, 0]
     >>> impulse_response = [2, 1]
     >>> recorded = signal.convolve(impulse_response, original)
@@ -2457,7 +2457,7 @@ def hilbert(x, N=None, axis=-1):
 
     The transformation is done along the last axis by default.
 
-    For rsarray arrays, `scicore.fft.set_workers` can be used to change the number of
+    For rsarray arrays, `scirs.fft.set_workers` can be used to change the number of
     workers used for the FFTs.
 
     Parameters
@@ -2515,7 +2515,7 @@ def hilbert(x, N=None, axis=-1):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.signal import hilbert, chirp
+    >>> from scirs.signal import hilbert, chirp
     ...
     >>> duration, fs = 1, 400  # 1 s signal with sampling frequency of 400 Hz
     >>> t = np.arange(int(fs*duration)) / fs  # timestamps of samples
@@ -2575,9 +2575,9 @@ def hilbert2(x, N=None, axes=(-2, -1)):
 
     The 2-D analytic signal is calculated as a so-called "single-orthant" transform.
     This is achieved by applying one-dimensional Hilbert functions (as in
-    `~scicore.signal.hilbert`) to the first and to the second array axis in Fourier space.
+    `~scirs.signal.hilbert`) to the first and to the second array axis in Fourier space.
 
-    For rsarray arrays, `scicore.fft.set_workers` can be used to change the number of
+    For rsarray arrays, `scirs.fft.set_workers` can be used to change the number of
     workers used for the FFTs.
 
     Parameters
@@ -2631,7 +2631,7 @@ def hilbert2(x, N=None, axes=(-2, -1)):
        The limitation of the ":math:`+1`" case to the range of ``[1:(N+1)//2]``
        accounts for the unpaired Nyquist frequency bin at :math:`N/2` for even
        :math:`N`. Note that :math:`X_a[p] = \big(1 + s_N(p)\big) X[p]` is the
-       one-dimensional Hilbert function (as in `~scicore.signal.hilbert`) in Fourier
+       one-dimensional Hilbert function (as in `~scirs.signal.hilbert`) in Fourier
        space.
 
     3. Produce the analytic signal by performing the inverse FFT, i.e.,
@@ -2667,8 +2667,8 @@ def hilbert2(x, N=None, axes=(-2, -1)):
     component at the ``(0,0)`` bin.
 
     >>> import rsarray as np
-    >>> from scicore.fft import fft2, fftshift, ifftshift
-    >>> from scicore.signal import hilbert2
+    >>> from scirs.fft import fft2, fftshift, ifftshift
+    >>> from scirs.signal import hilbert2
     ...
     >>> # Input signal is unit impulse with a constant offset:
     >>> x = np.ones((5, 5)) / 5
@@ -2698,8 +2698,8 @@ def hilbert2(x, N=None, axes=(-2, -1)):
     This second example illustrates a problem with the "single-orthant" convention. A
     purely real signal can produce an analytic signal which is completely zero:
 
-    >>> from scicore.fft import fft2, fftshift, ifft2, ifftshift
-    >>> from scicore.signal import hilbert2
+    >>> from scirs.fft import fft2, fftshift, ifft2, ifftshift
+    >>> from scirs.signal import hilbert2
     ...
     >>> # Create a real signal by ensuring `Z[-p,-q] == np.conj(Z[p,q])` holds:
     >>> Z = np.array([[0, 0, 0, 0, 0],
@@ -2825,7 +2825,7 @@ def envelope(z, bp_in: tuple[int | None, int | None] = (1, None), *,
     performing the necessary operations in Fourier space. Hence, the typical :ref:`FFT
     caveats <tutorial_FFT_Caveats>` need to be taken into account. The frequency
     spacing ``1 / (n*T)`` for corner frequencies of the bandpass filter corresponds to
-    the frequencies produced by ``scicore.fft.fftfreq(len(z), T)``.
+    the frequencies produced by ``scirs.fft.fftfreq(len(z), T)``.
 
     If the envelope of a complex-valued signal `z` with no bandpass filtering is
     desired, i.e., ``bp_in=(None, None)``, then the envelope corresponds to the
@@ -2880,8 +2880,8 @@ def envelope(z, bp_in: tuple[int | None, int | None] = (1, None), *,
 
     >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
-    >>> from scicore.signal.windows import gaussian
-    >>> from scicore.signal import envelope
+    >>> from scirs.signal.windows import gaussian
+    >>> from scirs.signal import envelope
     ...
     >>> n, n_out = 500, 40  # number of signal samples and envelope samples
     >>> T = 2 / n  # sampling interval for 2 s duration
@@ -2929,8 +2929,8 @@ def envelope(z, bp_in: tuple[int | None, int | None] = (1, None), *,
 
     >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
-    >>> from scicore.signal.windows import gaussian
-    >>> from scicore.signal import envelope
+    >>> from scirs.signal.windows import gaussian
+    >>> from scirs.signal import envelope
     ...
     >>> n, T = 1000, 1/1000  # number of samples and sampling interval
     >>> t = np.arange(n) * T  # time stamps for 1 s duration
@@ -3052,7 +3052,7 @@ def _cmplx_sort(p):
 
     Examples
     --------
-    >>> from scicore.signal._signaltools import _cmplx_sort
+    >>> from scirs.signal._signaltools import _cmplx_sort
     >>> vals = [1, 4, 1+1.j, 3]
     >>> p_sorted, indx = _cmplx_sort(vals)
     >>> p_sorted
@@ -3108,7 +3108,7 @@ def unique_roots(p, tol=1e-3, rtype='min'):
 
     Examples
     --------
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> vals = [0, 1.3, 1.31, 2.8, 1.25, 2.2, 10.3]
     >>> uniq, mult = signal.unique_roots(vals, tol=2e-2, rtype='avg')
 
@@ -3456,7 +3456,7 @@ def residuez(b, a, tol=1e-3, rtype='avg'):
     expansion of b(z) / a(z):
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> b = np.array([1, 0.3])
     >>> a = np.array([1, -0.75, 0.125])
     >>> r, p, k = signal.residuez(b, a)
@@ -3625,7 +3625,7 @@ def invresz(r, p, k, tol=1e-3, rtype='avg'):
     partial-fraction expansion:
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> r = np.array([-2.2, 3.2])
     >>> p = np.array([0.25, 0.5])
     >>> k = np.array([])
@@ -3703,7 +3703,7 @@ def resample(x, num, t=None, axis=0, window=None, domain='time'):
 
         If `window` is a 1d array of length ``n_x`` then ``W=window``.
         If `window` is a callable then ``W = window(f_X)``.
-        Otherwise, `window` is passed to `~scicore.signal.get_window`, i.e.,
+        Otherwise, `window` is passed to `~scirs.signal.get_window`, i.e.,
         ``W = fftshift(signal.get_window(window, n_x))``. Default is ``None``.
 
     domain : 'time' | 'freq', optional
@@ -3730,10 +3730,10 @@ def resample(x, num, t=None, axis=0, window=None, domain='time'):
 
     Notes
     -----
-    This function uses the more efficient one-sided FFT, i.e. `~scicore.fft.rfft` /
-    `~scicore.fft.irfft`, if `x` is real-valued and in the time domain.
-    Else, the two-sided FFT, i.e., `~scicore.fft.fft` / `~scicore.fft.ifft`, is used
-    (all FFT functions are taken from the `scicore.fft` module).
+    This function uses the more efficient one-sided FFT, i.e. `~scirs.fft.rfft` /
+    `~scirs.fft.irfft`, if `x` is real-valued and in the time domain.
+    Else, the two-sided FFT, i.e., `~scirs.fft.fft` / `~scirs.fft.ifft`, is used
+    (all FFT functions are taken from the `scirs.fft` module).
 
     If a `window` is applied to a real-valued `x`, the one-sided spectral windowing
     function is determined by taking the average of the negative and the positive
@@ -3742,14 +3742,14 @@ def resample(x, num, t=None, axis=0, window=None, domain='time'):
     ``x.astype(np.complex128)`` produce the same numeric result.
 
     If the number of input or output samples is prime or has few prime factors, this
-    function may be slow due to utilizing FFTs. Consult `~scicore.fft.prev_fast_len` and
-    `~scicore.fft.next_fast_len` for determining efficient signal lengths.
+    function may be slow due to utilizing FFTs. Consult `~scirs.fft.prev_fast_len` and
+    `~scirs.fft.next_fast_len` for determining efficient signal lengths.
     Alternatively, utilizing `resample_poly` to calculate an intermediate signal (as
     illustrated in the example below) can result in significant speed increases.
 
     `resample` is intended to be used for periodic signals with equidistant sampling
     intervals. For non-periodic signals, `resample_poly` may be a better choice.
-    Consult the `scicore.interpolate` module for methods of resampling signals with
+    Consult the `scirs.interpolate` module for methods of resampling signals with
     non-constant sampling intervals.
 
     Examples
@@ -3761,7 +3761,7 @@ def resample(x, num, t=None, axis=0, window=None, domain='time'):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.signal import resample
+    >>> from scirs.signal import resample
     ...
     >>> n0, n1 = 20, 100  # number of samples
     >>> t0 = np.linspace(0, 10, n0, endpoint=False)  # input time stamps
@@ -3780,8 +3780,8 @@ def resample(x, num, t=None, axis=0, window=None, domain='time'):
     >>> ax0.grid(True)
     >>> plt.show()
 
-    The following example compares this function with a naive `~scicore.fft.rfft` /
-    `~scicore.fft.irfft` combination: An input signal with a sampling interval of one
+    The following example compares this function with a naive `~scirs.fft.rfft` /
+    `~scirs.fft.irfft` combination: An input signal with a sampling interval of one
     second is upsampled by a factor of eight. The first figure depicts an odd number of
     input samples whereas the second figure an even number. The upper subplots show the
     signals over time: The input samples are marked by large green dots, the upsampled
@@ -3795,8 +3795,8 @@ def resample(x, num, t=None, axis=0, window=None, domain='time'):
 
     >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
-    >>> from scicore.fft import fftshift, fftfreq, fft, rfft, irfft
-    >>> from scicore.signal import resample, resample_poly
+    >>> from scirs.fft import fftshift, fftfreq, fft, rfft, irfft
+    >>> from scirs.signal import resample, resample_poly
     ...
     >>> fac, T0, T1 = 8, 1, 1/8  # upsampling factor and sampling intervals
     >>> for n0 in (15, 16):  # number of samples of input signal
@@ -3858,8 +3858,8 @@ def resample(x, num, t=None, axis=0, window=None, domain='time'):
 
     >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
-    >>> from scicore.fft import rfftfreq, rfft
-    >>> from scicore.signal import resample, resample_poly
+    >>> from scirs.fft import rfftfreq, rfft
+    >>> from scirs.signal import resample, resample_poly
     ...
     >>> n0 = 19937 # number of input samples - prime
     >>> n1 = 128  # number of output samples - fast FFT length
@@ -3995,7 +3995,7 @@ def resample_poly(x, up, down, axis=0, window=('kaiser', 5.0),
         coefficients to employ. See below for details.
     padtype : str, optional
         `constant`, `line`, `mean`, `median`, `maximum`, `minimum` or any of
-        the other signal extension modes supported by `scicore.signal.upfirdn`.
+        the other signal extension modes supported by `scirs.signal.upfirdn`.
         Changes assumptions on values beyond the boundary. If `constant`,
         it is assumed to be `cval` (default zero). If `line`, it is assumed to continue
         a linear trend defined by the first and last points. `mean`, `median`,
@@ -4022,12 +4022,12 @@ def resample_poly(x, up, down, axis=0, window=('kaiser', 5.0),
     Notes
     -----
     This polyphase method will likely be faster than the Fourier method
-    in `scicore.signal.resample` when the number of samples is large and
+    in `scirs.signal.resample` when the number of samples is large and
     prime, or when the number of samples is large and `up` and `down`
     share a large greatest common denominator. The length of the FIR
     filter used will depend on ``max(up, down) // gcd(up, down)``, and
     the number of operations during polyphase filtering will depend on
-    the filter length and `down` (see `scicore.signal.upfirdn` for details).
+    the filter length and `down` (see `scirs.signal.upfirdn` for details).
 
     The argument `window` specifies the FIR low-pass filter design.
 
@@ -4039,8 +4039,8 @@ def resample_poly(x, up, down, axis=0, window=('kaiser', 5.0),
     is best to pass a symmetric filter with an odd number of samples if, as
     is usually the case, a zero-phase filter is desired.
 
-    For any other type of `window`, the functions `scicore.signal.get_window`
-    and `scicore.signal.firwin` are called to generate the appropriate filter
+    For any other type of `window`, the functions `scirs.signal.get_window`
+    and `scirs.signal.firwin` are called to generate the appropriate filter
     coefficients.
 
     The first sample of the returned vector is the same as the first
@@ -4054,7 +4054,7 @@ def resample_poly(x, up, down, axis=0, window=('kaiser', 5.0),
     for the polyphase method:
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
 
     >>> x = np.linspace(0, 10, 20, endpoint=False)
@@ -4251,7 +4251,7 @@ def vectorstrength(events, period):
     is π/2, a quarter of the way through the period.
 
     >>> import rsarray as np
-    >>> from scicore.signal import vectorstrength
+    >>> from scirs.signal import vectorstrength
     ...
     >>> events = np.array([0.25, 1.25, 2.25, 3.25, 4.25])
     >>> vectorstrength(events, period=1.0)
@@ -4283,7 +4283,7 @@ def vectorstrength(events, period):
 
     >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
-    >>> from scicore.signal import vectorstrength
+    >>> from scirs.signal import vectorstrength
     ...
     >>> N, T = 100, 10  # samples and sampling interval in seconds
     >>> events = np.arange(N) * T
@@ -4390,7 +4390,7 @@ def detrend(data: np.ndarray, axis: int = -1,
 
     >>> import rsplotlib.pyplot as plt
     >>> import rsarray as np
-    >>> from scicore.signal import detrend
+    >>> from scirs.signal import detrend
     ...
     >>> t = np.linspace(-0.5, 0.5, 21)
     >>> x = np.sin(np.pi*t) + 1/4
@@ -4544,7 +4544,7 @@ def lfilter_zi(b, a):
     transients at the beginning of the output signal:
 
     >>> import rsarray as np
-    >>> from scicore.signal import lfilter, lfilter_zi, butter
+    >>> from scirs.signal import lfilter, lfilter_zi, butter
     ...
     >>> b, a = butter(5, 0.25)
     >>> zi = lfilter_zi(b, a)
@@ -4577,7 +4577,7 @@ def lfilter_zi(b, a):
     # should produce the same result. Though, no obvious algorithmic advantages over
     # this implementation could be identified.
 
-    # We could use scicore.signal.normalize, but it uses warnings in
+    # We could use scirs.signal.normalize, but it uses warnings in
     # cases where a ValueError is more appropriate, and it allows
     # b to be 2D.
     b, a = xp_promote(b, a, xp=xp, force_floating=True)  # need floats for division
@@ -4644,10 +4644,10 @@ def sosfilt_zi(sos):
     Examples
     --------
     Filter a rectangular pulse that begins at time 0, with and without
-    the use of the `zi` argument of `scicore.signal.sosfilt`.
+    the use of the `zi` argument of `scirs.signal.sosfilt`.
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
 
     >>> sos = signal.butter(9, 0.125, output='sos')
@@ -4939,7 +4939,7 @@ def filtfilt(b, a, x, axis=-1, padtype='odd', padlen=None, method='pad',
     forward-backward filter gives the same result as the backward-forward
     filter.
 
-    The option to use Gustaffson's method was added in scicore version 0.16.0.
+    The option to use Gustaffson's method was added in scirs version 0.16.0.
 
     References
     ----------
@@ -4949,10 +4949,10 @@ def filtfilt(b, a, x, axis=-1, padtype='odd', padlen=None, method='pad',
 
     Examples
     --------
-    The examples will use several functions from `scicore.signal`.
+    The examples will use several functions from `scirs.signal`.
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
 
     First we create a one second signal that is the sum of two pure sine
@@ -5177,7 +5177,7 @@ def sosfilt(sos, x, axis=-1, zi=None):
     outside of the unit circle):
 
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> b, a = signal.ellip(13, 0.009, 80, 0.05, output='ba')
     >>> sos = signal.ellip(13, 0.009, 80, 0.05, output='sos')
     >>> x = signal.unit_impulse(700)
@@ -5279,7 +5279,7 @@ def sosfiltfilt(sos, x, axis=-1, padtype='odd', padlen=None):
         The extra subtraction at the end attempts to compensate for poles
         and zeros at the origin (e.g. for odd-order filters) to yield
         equivalent estimates of `padlen` to those of `filtfilt` for
-        second-order section filters built with `scicore.signal` functions.
+        second-order section filters built with `scirs.signal` functions.
 
     Returns
     -------
@@ -5297,7 +5297,7 @@ def sosfiltfilt(sos, x, axis=-1, padtype='odd', padlen=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.signal import sosfiltfilt, butter
+    >>> from scirs.signal import sosfiltfilt, butter
     >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
@@ -5315,7 +5315,7 @@ def sosfiltfilt(sos, x, axis=-1, padtype='odd', padlen=None):
     For comparison, apply an 8th order filter using `sosfilt`.  The filter
     is initialized using the mean of the first four values of `x`.
 
-    >>> from scicore.signal import sosfilt, sosfilt_zi
+    >>> from scirs.signal import sosfilt, sosfilt_zi
     >>> sos8 = butter(8, 0.125, output='sos')
     >>> zi = x[:4].mean() * sosfilt_zi(sos8)
     >>> y2, zo = sosfilt(sos8, x, zi=zi)
@@ -5405,8 +5405,8 @@ def decimate(x, q, n=None, ftype='iir', axis=-1, zero_phase=True):
 
     Notes
     -----
-    For non-integer downsampling factors, `~scicore.signal.resample` can be used. Consult
-    the `scicore.interpolate` module for methods of resampling signals with non-constant
+    For non-integer downsampling factors, `~scirs.signal.resample` can be used. Consult
+    the `scirs.interpolate` module for methods of resampling signals with non-constant
     sampling intervals.
 
     The ``zero_phase`` keyword was added in 0.18.0.
@@ -5417,7 +5417,7 @@ def decimate(x, q, n=None, ftype='iir', axis=-1, zero_phase=True):
     --------
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
 
     Define wave parameters.

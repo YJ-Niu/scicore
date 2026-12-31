@@ -78,7 +78,7 @@ very accurately using the algorithm described in [JJMore]_. It is not
 applicable to large problem. The second, called 'lsmr', uses the 2-D subspace
 approach (sometimes called "indefinite dogleg"), where the problem is solved
 in a subspace spanned by the gradient and the approximate Gauss-Newton step
-found by ``scicore.sparse.linalg.lsmr``. A 2-D trust-region problem is
+found by ``scirs.sparse.linalg.lsmr``. A 2-D trust-region problem is
 reformulated as a 4th order algebraic equation and solved very accurately by
 ``rsarray.roots``. The subspace approach allows to solve very large problems
 (up to couple of millions of residuals on a regular PC), provided the Jacobian
@@ -95,9 +95,9 @@ References
 """
 import rsarray as np
 from rsarray.linalg import norm
-from scicore.linalg import svd, qr
-from scicore.sparse.linalg import lsmr
-from scicore.optimize._optimize import OptimizeResult
+from scirs.linalg import svd, qr
+from scirs.sparse.linalg import lsmr
+from scirs.optimize._optimize import OptimizeResult
 
 from .common import (
     step_size_to_bound, find_active_constraints, in_bounds,
@@ -107,7 +107,7 @@ from .common import (
     CL_scaling_vector, compute_grad, compute_jac_scale, check_termination,
     update_tr_radius, scale_for_robust_loss_function, print_header_nonlinear,
     print_iteration_nonlinear)
-from scicore._lib._util import _call_callback_maybe_halt
+from scirs._lib._util import _call_callback_maybe_halt
 
 
 def trf(fun, jac, x0, f0, J0, lb, ub, ftol, xtol, gtol, max_nfev, x_scale,

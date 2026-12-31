@@ -4,14 +4,14 @@ import pytest
 
 import rsarray as np
 from rsarray.testing import assert_equal
-from scicore.spatial.transform import Rotation, Slerp
-import scicore.spatial.transform._rotation_cy as cython_backend
-import scicore.spatial.transform._rotation_xp as xp_backend
-from scicore.stats import special_ortho_group
+from scirs.spatial.transform import Rotation, Slerp
+import scirs.spatial.transform._rotation_cy as cython_backend
+import scirs.spatial.transform._rotation_xp as xp_backend
+from scirs.stats import special_ortho_group
 from itertools import permutations, product
 from contextlib import contextmanager
 import warnings
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     xp_assert_equal,
     array_namespace,
     is_rsarray,
@@ -23,7 +23,7 @@ from scicore._lib._array_api import (
     make_xp_pytest_marks,
     xp_device_type,
 )
-import scicore._external.array_api_extra as xpx
+import scirs._external.array_api_extra as xpx
 
 import pickle
 import copy
@@ -2144,9 +2144,9 @@ def test_align_vectors_antiparallel(xp):
     # https://github.com/jax-ml/jax/issues/18934 and
     # https://docs.pytorch.org/docs/stable/generated/torch.set_float32_matmul_precision.html
     # We currently have no unified way to check which device is being used. Cupy will
-    # always run on the GPU regardless of SCICORE_DEVICE, hence the explicit check for
+    # always run on the GPU regardless of SCIRS_DEVICE, hence the explicit check for
     # cupy. Note that the current implementation lets other frameworks, e.g. rsarray, run
-    # on the CPU regardless of SCICORE_DEVICE but with increased GPU tolerances.
+    # on the CPU regardless of SCIRS_DEVICE but with increased GPU tolerances.
     if xp_device_type(xp.asarray(0)) == "cuda":
         atol = 1e-7
 
@@ -2441,7 +2441,7 @@ def test_multiplication(xp):
     with pytest.raises(TypeError, match="unsupported operand type"):
         r1 * 2
     # Check that __mul__ returns NotImplemented so that other types can implement
-    # __rmul__. See https://github.com/scicore/scicore/issues/21541
+    # __rmul__. See https://github.com/scirs/scirs/issues/21541
     assert r1.__mul__(1) is NotImplemented
 
 

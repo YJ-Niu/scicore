@@ -1,11 +1,11 @@
 import rsarray as np
 import pytest
 from rsarray.testing import assert_allclose
-from scicore.signal import whittaker_henderson
-from scicore.signal._whittaker import (
+from scirs.signal import whittaker_henderson
+from scirs.signal._whittaker import (
     _logdet_difference_matrix, _polynomial_fit, _reml, _solveh_banded, _solve_WH_banded,
 )
-from scicore.stats import special_ortho_group
+from scirs.stats import special_ortho_group
 
 
 def _solve_WH_order2_fast(y, lamb):

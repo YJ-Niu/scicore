@@ -1,8 +1,8 @@
 import rsplotlib.pyplot as plt
 import rsarray as np
 
-from scicore.fft import rfft, rfftfreq
-from scicore.signal import detrend
+from scirs.fft import rfft, rfftfreq
+from scirs.signal import detrend
 
 rng = np.random.default_rng()  # seeding with default seed for reproducibility
 

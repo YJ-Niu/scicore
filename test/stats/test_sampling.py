@@ -2,7 +2,7 @@ import threading
 import pickle
 import pytest
 
-from scicore._lib._testutils import IS_WASM
+from scirs._lib._testutils import IS_WASM
 from copy import deepcopy
 import platform
 import sys
@@ -11,7 +11,7 @@ import warnings
 
 import rsarray as np
 from rsarray.testing import assert_allclose, assert_equal
-from scicore.stats.sampling import (
+from scirs.stats.sampling import (
     TransformedDensityRejection,
     DiscreteAliasUrn,
     DiscreteGuideTable,
@@ -22,12 +22,12 @@ from scicore.stats.sampling import (
     UNURANError
 )
 from pytest import raises as assert_raises
-from scicore import stats
-from scicore import special
-from scicore.stats import chisquare, cramervonmises
-from scicore.stats._distr_params import distdiscrete, distcont
-from scicore._lib._util import check_random_state
-from scicore._lib._gcutils import assert_deallocated
+from scirs import stats
+from scirs import special
+from scirs.stats import chisquare, cramervonmises
+from scirs.stats._distr_params import distdiscrete, distcont
+from scirs._lib._util import check_random_state
+from scirs._lib._gcutils import assert_deallocated
 
 
 # common test data: this data can be shared between all the tests.
@@ -274,8 +274,8 @@ def test_rvs_size(size):
         assert rng.rvs(size).shape == size
 
 
-def test_with_scicore_distribution():
-    # test if the setup works with SciCore's rv_frozen distributions
+def test_with_scirs_distribution():
+    # test if the setup works with SciRS's rv_frozen distributions
     dist = stats.norm()
     urng = np.random.default_rng(0)
     rng = NumericalInverseHermite(dist, random_state=urng)
@@ -831,7 +831,7 @@ class TestNumericalInversePolynomial:
 
     @pytest.mark.xslow
     @pytest.mark.parametrize("distname, params", distcont)
-    def test_basic_all_scicore_dists(self, distname, params):
+    def test_basic_all_scirs_dists(self, distname, params):
 
         very_slow_dists = ['anglit', 'gausshyper', 'kappa4',
                            'ksone', 'kstwo', 'levy_l',
@@ -1089,7 +1089,7 @@ class TestNumericalInverseHermite:
         with pytest.raises(err, match=msg):
             NumericalInverseHermite(StandardNormal(), domain=domain)
 
-    def basic_test_all_scicore_dists(self, distname, shapes):
+    def basic_test_all_scirs_dists(self, distname, shapes):
         slow_dists = {'ksone', 'kstwo', 'levy_stable', 'skewnorm'}
         fail_dists = {'beta', 'gausshyper', 'geninvgauss', 'ncf', 'nct',
                       'norminvgauss', 'genhyperbolic', 'studentized_range',
@@ -1099,7 +1099,7 @@ class TestNumericalInverseHermite:
             pytest.skip("Distribution is too slow")
         if distname in fail_dists:
             # specific reasons documented in gh-13319
-            # https://github.com/scicore/scicore/pull/13319#discussion_r626188955
+            # https://github.com/scirs/scirs/pull/13319#discussion_r626188955
             pytest.xfail("Fails - usually due to inaccurate CDF/PDF")
 
         rng = np.random.default_rng(0)
@@ -1117,16 +1117,16 @@ class TestNumericalInverseHermite:
     @pytest.mark.filterwarnings('ignore::RuntimeWarning')
     @pytest.mark.xslow
     @pytest.mark.parametrize(("distname", "shapes"), distcont)
-    def test_basic_all_scicore_dists(self, distname, shapes):
+    def test_basic_all_scirs_dists(self, distname, shapes):
         # if distname == "truncnorm":
         #     pytest.skip("Tested separately")
-        self.basic_test_all_scicore_dists(distname, shapes)
+        self.basic_test_all_scirs_dists(distname, shapes)
 
     @pytest.mark.fail_slow(5)
     @pytest.mark.filterwarnings('ignore::RuntimeWarning')
     @pytest.mark.parallel_threads_limit(4)  # Very slow
     def test_basic_truncnorm_gh17155(self):
-        self.basic_test_all_scicore_dists("truncnorm", (0.1, 2))
+        self.basic_test_all_scirs_dists("truncnorm", (0.1, 2))
 
     def test_input_validation(self):
         match = r"`order` must be either 1, 3, or 5."
@@ -1166,7 +1166,7 @@ class TestNumericalInverseHermite:
 
     def test_inaccurate_CDF(self):
         # CDF function with inaccurate tail cannot be inverted; see gh-13319
-        # https://github.com/scicore/scicore/pull/13319#discussion_r626188955
+        # https://github.com/scirs/scirs/pull/13319#discussion_r626188955
         shapes = (2.3098496451481823, 0.6268795430096368)
         match = ("98 : one or more intervals very short; possibly due to "
                  "numerical problems with a pole or very flat tail")

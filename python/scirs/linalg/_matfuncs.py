@@ -7,8 +7,8 @@ import rsarray as np
 from rsarray import (dot, diag, prod, logical_not, ravel, transpose,
                    conjugate, absolute, amax, sign, isfinite, triu)
 
-from scicore._lib._util import _apply_over_batch, _deprecate_dtypes
-from scicore._lib._array_api import array_namespace, xp_size, xp_capabilities
+from scirs._lib._util import _apply_over_batch, _deprecate_dtypes
+from scirs._lib._array_api import array_namespace, xp_size, xp_capabilities
 
 # Local imports
 from ._misc import LinAlgError, LinAlgWarning, norm
@@ -125,7 +125,7 @@ def fractional_matrix_power(A, t):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import fractional_matrix_power
+    >>> from scirs.linalg import fractional_matrix_power
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> b = fractional_matrix_power(a, 0.5)
     >>> b
@@ -137,10 +137,10 @@ def fractional_matrix_power(A, t):
 
     """
     # This fixes some issue with imports;
-    # this function calls onenormest which is in scicore.sparse.
+    # this function calls onenormest which is in scirs.sparse.
     A = _asarray_square(A)
-    import scicore.linalg._matfuncs_inv_ssq
-    return scicore.linalg._matfuncs_inv_ssq._fractional_matrix_power(A, t)
+    import scirs.linalg._matfuncs_inv_ssq
+    return scirs.linalg._matfuncs_inv_ssq._fractional_matrix_power(A, t)
 
 
 @_apply_over_batch(('A', 2), signature='(i,i)->(i,i)')
@@ -181,7 +181,7 @@ def logm(A):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import logm, expm
+    >>> from scirs.linalg import logm, expm
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> b = logm(a)
     >>> b
@@ -194,8 +194,8 @@ def logm(A):
     """
     A = np.asarray(A)  # squareness checked in `_logm`
     # Avoid circular import ... this is OK, right?
-    import scicore.linalg._matfuncs_inv_ssq
-    F = scicore.linalg._matfuncs_inv_ssq._logm(A)
+    import scirs.linalg._matfuncs_inv_ssq
+    F = scirs.linalg._matfuncs_inv_ssq._logm(A)
     F = _maybe_real(A, F)
     errtol = 1000*eps
     # TODO use a better error approximation
@@ -252,7 +252,7 @@ def expm(A):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import expm, sinm, cosm
+    >>> from scirs.linalg import expm, sinm, cosm
 
     Matrix version of the formula exp(0) = 1:
 
@@ -311,13 +311,13 @@ def expm(A):
     if info != 0:
         if info <= -11:
             # We raise it from failed mallocs; negative LAPACK codes > -7
-            raise MemoryError("scicore.linalg.expm could not allocate "
+            raise MemoryError("scirs.linalg.expm could not allocate "
                             "sufficient memory while trying to compute the "
                             f"exponential (error code {info}).")
         else:
             # LAPACK wrong argument error or exact singularity.
             # Neither should happen.
-            raise RuntimeError("scicore.linalg.expm: Internal LAPACK "
+            raise RuntimeError("scirs.linalg.expm: Internal LAPACK "
                                 "error during the exponential computation "
                                 f"(error code {info})")
     return eA
@@ -375,7 +375,7 @@ def sqrtm(A):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import sqrtm
+    >>> from scirs.linalg import sqrtm
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> r = sqrtm(a)
     >>> r
@@ -415,12 +415,12 @@ def sqrtm(A):
         a = a.astype(np.float64)
 
     if a.dtype.char not in 'fdFD':
-        raise TypeError("scicore.linalg.sqrtm is not supported for the data type"
+        raise TypeError("scirs.linalg.sqrtm is not supported for the data type"
                         f" {a.dtype}")
 
     res, isIllconditioned, isSingular, info = recursive_schur_sqrtm(a)
     if info < 0:
-        raise LinAlgError(f"Internal error in scicore.linalg.sqrtm: {info}")
+        raise LinAlgError(f"Internal error in scirs.linalg.sqrtm: {info}")
 
     if isSingular or isIllconditioned:
         if isSingular:
@@ -454,7 +454,7 @@ def cosm(A):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import expm, sinm, cosm
+    >>> from scirs.linalg import expm, sinm, cosm
 
     Euler's identity (exp(i*theta) = cos(theta) + i*sin(theta))
     applied to a matrix:
@@ -495,7 +495,7 @@ def sinm(A):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import expm, sinm, cosm
+    >>> from scirs.linalg import expm, sinm, cosm
 
     Euler's identity (exp(i*theta) = cos(theta) + i*sin(theta))
     applied to a matrix:
@@ -536,7 +536,7 @@ def tanm(A):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import tanm, sinm, cosm
+    >>> from scirs.linalg import tanm, sinm, cosm
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> t = tanm(a)
     >>> t
@@ -576,7 +576,7 @@ def coshm(A):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import tanhm, sinhm, coshm
+    >>> from scirs.linalg import tanhm, sinhm, coshm
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> c = coshm(a)
     >>> c
@@ -616,7 +616,7 @@ def sinhm(A):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import tanhm, sinhm, coshm
+    >>> from scirs.linalg import tanhm, sinhm, coshm
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> s = sinhm(a)
     >>> s
@@ -656,7 +656,7 @@ def tanhm(A):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import tanhm, sinhm, coshm
+    >>> from scirs.linalg import tanhm, sinhm, coshm
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> t = tanhm(a)
     >>> t
@@ -718,7 +718,7 @@ def funm(A, func, disp=True):
     eigendecomposition is likely to be faster. For example, if your matrix is
     Hermitian, you can do
 
-    >>> from scicore.linalg import eigh
+    >>> from scirs.linalg import eigh
     >>> def funm_herm(a, func, check_finite=False):
     ...     w, v = eigh(a, check_finite=check_finite)
     ...     ## if you further know that your matrix is positive semidefinite,
@@ -734,7 +734,7 @@ def funm(A, func, disp=True):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import funm
+    >>> from scirs.linalg import funm
     >>> a = np.array([[1.0, 3.0], [1.0, 4.0]])
     >>> funm(a, lambda x: x*x)
     array([[  4.,  15.],
@@ -794,7 +794,7 @@ def signm(A):
 
     Examples
     --------
-    >>> from scicore.linalg import signm, eigvals
+    >>> from scirs.linalg import signm, eigvals
     >>> a = [[1,2,3], [1,2,1], [1,1,1]]
     >>> eigvals(a)
     array([ 4.12488542+0.j, -0.76155718+0.j,  0.63667176+0.j])
@@ -881,7 +881,7 @@ def khatri_rao(a, b):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> a = np.array([[1, 2, 3], [4, 5, 6]])
     >>> b = np.array([[3, 4, 5], [6, 7, 8], [2, 3, 9]])
     >>> linalg.khatri_rao(a, b)

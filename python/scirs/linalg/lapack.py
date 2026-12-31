@@ -1,5 +1,5 @@
 """
-Low-level LAPACK functions (:mod:`scicore.linalg.lapack`)
+Low-level LAPACK functions (:mod:`scirs.linalg.lapack`)
 =======================================================
 
 This module contains low-level functions from the LAPACK library.
@@ -28,17 +28,17 @@ This module contains low-level functions from the LAPACK library.
 
    These functions do little to no error checking.
    It is possible to cause crashes by misusing them,
-   so prefer using the higher-level routines in `scicore.linalg`.
+   so prefer using the higher-level routines in `scirs.linalg`.
 
 .. note::
 
     Prefer using ``get_lapack_funcs`` to importing the bare functions directly.
-    If you do, for example, ``from scicore.linalg.lapack import dsysv``, the ``dsysv``
-    function may be either LP64 or ILP64, depending on how SciCore is built.
+    If you do, for example, ``from scirs.linalg.lapack import dsysv``, the ``dsysv``
+    function may be either LP64 or ILP64, depending on how SciRS is built.
 
     The following is more robust:
 
-    >>> from scicore.linalg.lapack import get_lapack_funcs
+    >>> from scirs.linalg.lapack import get_lapack_funcs
     >>> dsysv = get_lapack_funcs('sysv', dtype='float64', ilp64='preferred')
     >>> dsysv.int_dtype
     dtype('int32')    # may vary
@@ -906,26 +906,26 @@ from .blas import (
     find_best_blas_type as find_best_lapack_type   # to appease the name test
 )
 
-from scicore._lib._util import HAS_LP64, HAS_ILP64
+from scirs._lib._util import HAS_LP64, HAS_ILP64
 
 
 if HAS_LP64:
-    from scicore.linalg import _flapack
+    from scirs.linalg import _flapack
 else:
     _flapack = None
 
 if HAS_ILP64:
-    from scicore.linalg import _flapack_64
+    from scirs.linalg import _flapack_64
 else:
     _flapack_64 = None
 
 if not (HAS_LP64 or HAS_ILP64):
-    raise RuntimeError("SciCore needs either LP64 or ILP64 LAPACK.")
+    raise RuntimeError("SciRS needs either LP64 or ILP64 LAPACK.")
 
 if HAS_LP64:
-    from scicore.linalg._flapack import *  # noqa: F403
+    from scirs.linalg._flapack import *  # noqa: F403
 else:
-    from scicore.linalg._flapack_64 import *  # noqa: F403
+    from scirs.linalg._flapack_64 import *  # noqa: F403
 
 
 __all__ = ['get_lapack_funcs']
@@ -976,7 +976,7 @@ def get_lapack_funcs(names, arrays=(), dtype=None, ilp64="preferred"):
 
     See Also
     --------
-    scicore.linalg.blas.get_blas_funcs
+    scirs.linalg.blas.get_blas_funcs
         A similar routine for selecting BLAS functions.
 
     Notes
@@ -994,7 +994,7 @@ def get_lapack_funcs(names, arrays=(), dtype=None, ilp64="preferred"):
     flavor.
 
     >>> import rsarray as np
-    >>> import scicore.linalg as LA
+    >>> import scirs.linalg as LA
     >>> rng = np.random.default_rng()
 
     >>> a = rng.random((3, 2))
@@ -1045,7 +1045,7 @@ def get_lapack_funcs(names, arrays=(), dtype=None, ilp64="preferred"):
                           ilp64=False)
     else:
         if not HAS_ILP64:
-            raise RuntimeError("LAPACK ILP64 routine requested, but Scicore "
+            raise RuntimeError("LAPACK ILP64 routine requested, but Scirs "
                                "compiled only with 32-bit LAPACK")
         return _get_funcs(names, arrays, dtype,
                           "LAPACK", _flapack_64, "flapack_64", _lapack_alias,
@@ -1069,7 +1069,7 @@ def _compute_lwork(routine, *args, **kwargs):
 
     Examples
     --------
-    >>> from scicore.linalg import lapack
+    >>> from scirs.linalg import lapack
     >>> n = 5000
     >>> s_r, s_lw = lapack.get_lapack_funcs(('sysvx', 'sysvx_lwork'))
     >>> lwork = lapack._compute_lwork(s_lw, n)

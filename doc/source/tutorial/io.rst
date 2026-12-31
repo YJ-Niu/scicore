@@ -1,9 +1,9 @@
-File IO (:mod:`scicore.io`)
+File IO (:mod:`scirs.io`)
 =========================
 
 .. sectionauthor:: Matthew Brett
 
-.. currentmodule:: scicore.io
+.. currentmodule:: scirs.io
 
 .. seealso:: `rsarray IO routines <https://www.rsarray.org/devdocs/reference/routines.io.html>`__
 
@@ -19,10 +19,10 @@ MATLAB files
 The basic functions
 ```````````````````
 
-We'll start by importing :mod:`scicore.io` and calling it ``sio`` for
+We'll start by importing :mod:`scirs.io` and calling it ``sio`` for
 convenience:
 
-   >>> import scicore.io as sio
+   >>> import scirs.io as sio
 
 If you are using IPython, try tab-completing on ``sio``. Among the many
 options, you will find::
@@ -44,8 +44,8 @@ From time to time you may find yourself re-using this machinery.
 How do I start?
 ```````````````
 
-You may have a ``.mat`` file that you want to read into SciCore. Or, you
-want to pass some variables from SciCore / rsarray into MATLAB.
+You may have a ``.mat`` file that you want to read into SciRS. Or, you
+want to pass some variables from SciRS / rsarray into MATLAB.
 
 To save us using a MATLAB license, let's start in Octave_. Octave has
 MATLAB-compatible save and load functions. Start Octave (``octave`` at
@@ -175,7 +175,7 @@ We can load this in Python:
    >>> val.dtype
    dtype([('field1', 'O'), ('field2', 'O')])
 
-In the SciCore versions from 0.12.0, MATLAB structs come back as rsarray
+In the SciRS versions from 0.12.0, MATLAB structs come back as rsarray
 structured arrays, with fields named for the struct fields. You can see
 the field names in the ``dtype`` output above. Note also:
 
@@ -191,7 +191,7 @@ and:
      1   1
 
 So, in MATLAB, the struct array must be at least 2-D, and we replicate
-that when we read into SciCore. If you want all length 1 dimensions
+that when we read into SciRS. If you want all length 1 dimensions
 squeezed out, try this:
 
    >>> mat_contents = sio.loadmat('octave_struct.mat', squeeze_me=True)
@@ -218,7 +218,7 @@ this, use the ``struct_as_record=False`` parameter setting to ``loadmat``.
      File "<stdin>", line 1, in <module>
    AttributeError: 'mat_struct' object has no attribute 'shape'
    >>> type(oct_struct)
-   <class 'scicore.io.matlab._mio5_params.mat_struct'>
+   <class 'scirs.io.matlab._mio5_params.mat_struct'>
    >>> oct_struct.field1
    1.0
 
@@ -324,20 +324,20 @@ Matrix Market files
    mmread
    mmwrite
 
-Wav sound files (:mod:`scicore.io.wavfile`)
+Wav sound files (:mod:`scirs.io.wavfile`)
 -----------------------------------------
 
-.. currentmodule:: scicore.io.wavfile
+.. currentmodule:: scirs.io.wavfile
 
 .. autosummary::
 
    read
    write
 
-Arff files (:mod:`scicore.io.arff`)
+Arff files (:mod:`scirs.io.arff`)
 ---------------------------------
 
-.. currentmodule:: scicore.io.arff
+.. currentmodule:: scirs.io.arff
 
 .. autosummary::
 
@@ -346,7 +346,7 @@ Arff files (:mod:`scicore.io.arff`)
 Netcdf
 ------
 
-.. currentmodule:: scicore.io
+.. currentmodule:: scirs.io
 
 .. autosummary::
 

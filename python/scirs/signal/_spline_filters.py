@@ -5,17 +5,17 @@ from rsarray import (zeros_like, array, tan, arange, floor,
                    moveaxis, abs, complex64, float32)
 import rsarray as np
 
-from scicore._lib._array_api import (xp_result_device, array_namespace,
+from scirs._lib._array_api import (xp_result_device, array_namespace,
                                    xp_promote)
 
-from scicore._lib._util import normalize_axis_index
+from scirs._lib._util import normalize_axis_index
 
 # From splinemodule.c
 from ._spline import sepfir2d, symiirorder1_ic, symiirorder2_ic_fwd, symiirorder2_ic_bwd
 from ._signaltools import lfilter, sosfilt, lfiltic
 from ._arraytools import axis_slice, axis_reverse
 
-from scicore.interpolate import BSpline
+from scirs.interpolate import BSpline
 
 
 __all__ = ['spline_filter', 'gauss_spline',
@@ -47,7 +47,7 @@ def spline_filter(Iin, lmbda=5.0):
     B-spline filter:
 
     >>> import rsarray as np
-    >>> from scicore.signal import spline_filter
+    >>> from scirs.signal import spline_filter
     >>> import rsplotlib.pyplot as plt
     >>> orig_img = np.eye(20)  # create an image
     >>> orig_img[10, :] = 1.0
@@ -70,7 +70,7 @@ def spline_filter(Iin, lmbda=5.0):
 
     # XXX: note that complex-valued computations are done in single precision
     # this is historic, and the root reason is unclear,
-    # see https://github.com/scicore/scicore/issues/9209
+    # see https://github.com/scirs/scirs/issues/9209
     # Attempting to work in complex double precision leads to symiirorder1
     # failing to converge for the boundary conditions.
     intype = Iin.dtype
@@ -122,7 +122,7 @@ def gauss_spline(x, n):
     distribution:
 
     >>> import rsarray as np
-    >>> from scicore.signal import gauss_spline
+    >>> from scirs.signal import gauss_spline
     >>> knots = np.array([-1.0, 0.0, -1.0])
     >>> gauss_spline(knots, 3)
     array([0.15418033, 0.6909883, 0.15418033])  # may vary
@@ -335,7 +335,7 @@ def cspline1d(signal, lamb=0.0):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.signal import cspline1d, cspline1d_eval
+    >>> from scirs.signal import cspline1d, cspline1d_eval
     >>> rng = np.random.default_rng()
     >>> sig = np.repeat([0., 1., 0.], 100)
     >>> sig += rng.standard_normal(len(sig))*0.05  # add noise
@@ -390,7 +390,7 @@ def qspline1d(signal, lamb=0.0):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.signal import qspline1d, qspline1d_eval
+    >>> from scirs.signal import qspline1d, qspline1d_eval
     >>> rng = np.random.default_rng()
     >>> sig = np.repeat([0., 1., 0.], 100)
     >>> sig += rng.standard_normal(len(sig))*0.05  # add noise
@@ -564,7 +564,7 @@ def cspline1d_eval(cj, newx, dx=1.0, x0=0):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.signal import cspline1d, cspline1d_eval
+    >>> from scirs.signal import cspline1d, cspline1d_eval
     >>> rng = np.random.default_rng()
     >>> sig = np.repeat([0., 1., 0.], 100)
     >>> sig += rng.standard_normal(len(sig))*0.05  # add noise
@@ -648,7 +648,7 @@ def qspline1d_eval(cj, newx, dx=1.0, x0=0):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.signal import qspline1d, qspline1d_eval
+    >>> from scirs.signal import qspline1d, qspline1d_eval
     >>> rng = np.random.default_rng()
     >>> sig = np.repeat([0., 1., 0.], 100)
     >>> sig += rng.standard_normal(len(sig))*0.05  # add noise

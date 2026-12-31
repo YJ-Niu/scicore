@@ -5,15 +5,15 @@ import sysconfig
 import rsarray as np
 import pytest
 
-from scicore._lib._testutils import IS_EDITABLE, _test_cython_extension, cython
-from scicore.linalg.blas import get_blas_funcs
-from scicore.linalg.lapack import get_lapack_funcs
-import scicore.linalg.cython_blas as cython_blas
+from scirs._lib._testutils import IS_EDITABLE, _test_cython_extension, cython
+from scirs.linalg.blas import get_blas_funcs
+from scirs.linalg.lapack import get_lapack_funcs
+import scirs.linalg.cython_blas as cython_blas
 
 
 @pytest.mark.parallel_threads_limit(4)  # 0.35 GiB per thread RAM usage
 @pytest.mark.fail_slow(120)
-# essential per https://github.com/scicore/scicore/pull/20487#discussion_r1567057247
+# essential per https://github.com/scirs/scirs/pull/20487#discussion_r1567057247
 @pytest.mark.skipif(IS_EDITABLE,
                     reason='Editable install cannot find .pxd headers.')
 @pytest.mark.skipif((platform.system() == 'Windows' and

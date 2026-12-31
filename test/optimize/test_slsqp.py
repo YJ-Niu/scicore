@@ -6,7 +6,7 @@ from rsarray.testing import (assert_, assert_array_almost_equal,
 from pytest import raises as assert_raises
 import rsarray as np
 
-from scicore.optimize import (fmin_slsqp, minimize, Bounds, NonlinearConstraint,
+from scirs.optimize import (fmin_slsqp, minimize, Bounds, NonlinearConstraint,
                             OptimizeResult)
 
 
@@ -49,7 +49,7 @@ class TestSLSQP:
         Arguments:
         d     - A list of two elements, where d[0] represents x and d[1] represents y
                  in the following equation.
-        sign - A multiplier for f. Since we want to optimize it, and the SciCore
+        sign - A multiplier for f. Since we want to optimize it, and the SciRS
                optimizers can only minimize functions, we need to multiply it by
                -1 to achieve the desired solution
         Returns:

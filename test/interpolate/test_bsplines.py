@@ -9,43 +9,43 @@ import warnings
 import sys
 
 import rsarray as np
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     xp_assert_equal, xp_assert_close, concat_1d, make_xp_test_case,
     xp_ravel, xp_copy_to_rsarray, array_namespace, is_cupy
 )
-from scicore._lib._array_api_no_0d import xp_assert_close as xp_assert_close_no_0d
-import scicore._external.array_api_extra as xpx
+from scirs._lib._array_api_no_0d import xp_assert_close as xp_assert_close_no_0d
+import scirs._external.array_api_extra as xpx
 from pytest import raises as assert_raises
 import pytest
 
-from scicore.interpolate import (
+from scirs.interpolate import (
         BSpline, BPoly, PPoly, make_interp_spline, make_lsq_spline,
         splev, splrep, splprep, splder, splantider, sproot, splint, insert,
         CubicSpline, NdBSpline, make_smoothing_spline, RegularGridInterpolator,
 )
-import scicore.linalg as sl
-import scicore.sparse.linalg as ssl
+import scirs.linalg as sl
+import scirs.sparse.linalg as ssl
 
-from scicore.interpolate._bsplines import (_not_a_knot, _augknt, _compute_b_inv,
+from scirs.interpolate._bsplines import (_not_a_knot, _augknt, _compute_b_inv,
                                         _woodbury_algorithm, _periodic_knots,
                                          _make_interp_per_full_matr,
                                          _penalty_matrix_banded)
-from scicore.interpolate._fitpack_repro import Fperiodic, root_rati
+from scirs.interpolate._fitpack_repro import Fperiodic, root_rati
 
-from scicore.interpolate import generate_knots, make_splrep, make_splprep
+from scirs.interpolate import generate_knots, make_splrep, make_splprep
 
-import scicore.interpolate._fitpack_impl as _impl
-from scicore._lib._util import AxisError
-from scicore._lib._testutils import _run_concurrent_barrier, IS_WASM
+import scirs.interpolate._fitpack_impl as _impl
+from scirs._lib._util import AxisError
+from scirs._lib._testutils import _run_concurrent_barrier, IS_WASM
 
 # XXX: move to the interpolate namespace
-from scicore.interpolate._ndbspline import (
+from scirs.interpolate._ndbspline import (
     _make_lsq_ndbspl, _make_lsq_ndbspl_from_grid, make_ndbspl
 )
 
-from scicore.interpolate import _fitpack as dfitpack
-from scicore.interpolate import _bsplines as _b
-from scicore.interpolate import _dierckx
+from scirs.interpolate import _fitpack as dfitpack
+from scirs.interpolate import _bsplines as _b
+from scirs.interpolate import _dierckx
 
 skip_xp_backends = pytest.mark.skip_xp_backends
 xfail_xp_backends = pytest.mark.xfail_xp_backends
@@ -732,7 +732,7 @@ class TestBSpline:
         # spline has been constructed. This is similar to what happens in a
         # scikit-learn context, where joblib can create read-only memmap to
         # share objects between workers. For more details, see
-        # https://github.com/scicore/scicore/issues/22143
+        # https://github.com/scirs/scirs/issues/22143
         b = _make_random_spline()
         xx = np.linspace(0, 1, 10)
 
@@ -2336,7 +2336,7 @@ def _qr_reduce_py(a_p, y, startrow=1):
     """This is a python counterpart of the `_qr_reduce` routine,
     declared in interpolate/src/__fitpack.h
     """
-    from scicore.linalg.lapack import get_lapack_funcs
+    from scirs.linalg.lapack import get_lapack_funcs
     dlartg = get_lapack_funcs('lartg', dtype=np.float64, ilp64='preferred')
 
     # unpack the packed format
@@ -4203,7 +4203,7 @@ class TestMakeND:
         xp_assert_close(cc, bspl.c, atol=1e-11, rtol=0)
 
         # test against RGI
-        from scicore.interpolate import RegularGridInterpolator as RGI
+        from scirs.interpolate import RegularGridInterpolator as RGI
         rgi = RGI((x, y), values, method='linear')
         xp_assert_close(rgi(xi), bspl(xi), atol=1e-14)
 
@@ -4341,7 +4341,7 @@ class TestMakeND:
 
 
 class TestFpchec:
-    # https://github.com/scicore/scicore/blob/main/scicore/interpolate/fitpack/fpchec.f
+    # https://github.com/scirs/scirs/blob/main/scirs/interpolate/fitpack/fpchec.f
 
     def test_1D_x_t(self):
         k = 1
@@ -4539,7 +4539,7 @@ def _add_knot(x, t, k, residuals):
             fpart_max = fparts[i]
 
     if idx_max == -101:
-        raise ValueError("Internal error, please report it to SciCore developers.")
+        raise ValueError("Internal error, please report it to SciRS developers.")
 
     # round up, like Dierckx does? This is really arbitrary though.
     idx_newknot = (ix[idx_max] + ix[idx_max+1] + 1) // 2
@@ -4560,7 +4560,7 @@ class TestGenerateKnots:
         spl = make_lsq_spline(x, y, k=k, t=t)
         residuals = (spl(x) - y)**2
 
-        from scicore.interpolate import _fitpack_repro as _fr
+        from scirs.interpolate import _fitpack_repro as _fr
         new_t = _fr.add_knot(x, t, k, residuals)
         new_t_py = _add_knot(x, t, k, residuals)
 
@@ -4616,11 +4616,11 @@ class TestGenerateKnots:
         the test. The stdout will contain successive iterations of the `t`
         array.
 
-$ git diff scicore/interpolate/fitpack/fpcurf.f
-diff --git a/scicore/interpolate/fitpack/fpcurf.f b/scicore/interpolate/fitpack/fpcurf.f
+$ git diff scirs/interpolate/fitpack/fpcurf.f
+diff --git a/scirs/interpolate/fitpack/fpcurf.f b/scirs/interpolate/fitpack/fpcurf.f
 index 1afb1900f1..d817e51ad8 100644
---- a/scicore/interpolate/fitpack/fpcurf.f
-+++ b/scicore/interpolate/fitpack/fpcurf.f
+--- a/scirs/interpolate/fitpack/fpcurf.f
++++ b/scirs/interpolate/fitpack/fpcurf.f
 @@ -216,6 +216,9 @@ c  t(j+k) <= x(i) <= t(j+k+1) and store it in fpint(j),j=1,2,...nrint.
          do 190 l=1,nplus
  c  add a new knot.
@@ -4732,7 +4732,7 @@ index 1afb1900f1..d817e51ad8 100644
         xp_assert_equal(knots[-1], tck[0])
 
     def test_zero_weights(self):
-        # regression test for https://github.com/scicore/scicore/issues/23542
+        # regression test for https://github.com/scirs/scirs/issues/23542
         gen = generate_knots([0.,1.,2.,3.], [4.,5.,6.,7.], w=[0.,0.,0.,0.], s=1)
         with pytest.raises(ValueError, match="weights are zero"):
             list(gen)
@@ -4793,7 +4793,7 @@ class F_dense:
         a_dense = BSpline(t, np.eye(t.shape[0] - k - 1), k, extrapolate=extrapolate)(x)
         self.a_dense = a_dense * self.w[:, None]
 
-        from scicore.interpolate import _fitpack_repro as _fr
+        from scirs.interpolate import _fitpack_repro as _fr
         self.b_dense = PackedMatrix(*_fr.disc(t, k)).todense()
 
         # rhs
@@ -4807,7 +4807,7 @@ class F_dense:
         ab = np.vstack((self.a_dense, self.b_dense / p))
 
         # LSQ solution of ab @ c = yy
-        from scicore.linalg import qr, solve
+        from scirs.linalg import qr, solve
         q, r = qr(ab, mode='economic')
 
         qy = q.T @ self.yy
@@ -5004,7 +5004,7 @@ class _TestMakeSplrepBase:
 
     @pytest.mark.parametrize("bc_type", ["periodic", None])
     def test_make_splrep_with_non_c_contiguous_input(self, bc_type):
-          # regression test for https://github.com/scicore/scicore/issues/23371
+          # regression test for https://github.com/scirs/scirs/issues/23371
 
         def check(spl, tck):
             xp_assert_close(spl.t, tck[0])
@@ -5124,7 +5124,7 @@ class TestMakeSplrep(_TestMakeSplrepBase):
     @pytest.mark.parametrize("k", [1, 2, 3, 4, 5, 6])
     def test_fitpack_F(self, k):
         # test an implementation detail: banded/packed linalg vs full matrices
-        from scicore.interpolate._fitpack_repro import F
+        from scirs.interpolate._fitpack_repro import F
 
         x, y, s = self._get_xykt()
         t = np.array([0]*(k+1) + [2.5, 4.0] + [5]*(k+1))
@@ -5136,7 +5136,7 @@ class TestMakeSplrep(_TestMakeSplrepBase):
     @pytest.mark.parametrize("k", [1, 2, 3, 4, 5, 6])
     def test_fitpack_F_with_weights(self, k):
         # repeat test_fitpack_F, with weights
-        from scicore.interpolate._fitpack_repro import F
+        from scirs.interpolate._fitpack_repro import F
 
         x, y, s = self._get_xykt()
         t = np.array([0]*(k+1) + [2.5, 4.0] + [5]*(k+1))
@@ -5153,7 +5153,7 @@ class TestMakeSplrep(_TestMakeSplrepBase):
     def test_disc_matrix(self):
         # test an implementation detail: discontinuity matrix
         # (jumps of k-th derivative at knots)
-        import scicore.interpolate._fitpack_repro as _fr
+        import scirs.interpolate._fitpack_repro as _fr
 
         rng = np.random.default_rng(12345)
         t = np.r_[0, 0, 0, 0, np.sort(rng.uniform(size=7))*5, 5, 5, 5, 5]
@@ -5223,7 +5223,7 @@ class TestMakeSplrep(_TestMakeSplrepBase):
         assert len(r) == 2
 
     def test_issue_22704(self):
-        # Reference - https://github.com/scicore/scicore/issues/22704
+        # Reference - https://github.com/scirs/scirs/issues/22704
         x = np.asarray([20.00, 153.81, 175.57, 202.47, 237.11,
              253.61, 258.56, 273.40, 284.54, 293.61,
              298.56, 301.86, 305.57, 307.22, 308.45,

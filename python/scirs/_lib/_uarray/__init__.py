@@ -113,4 +113,4 @@ will not be possible.
 """
 
 from ._backend import *
-__version__ = '0.8.8.dev0+aa94c5a4.scicore'
+__version__ = '0.8.8.dev0+aa94c5a4.scirs'

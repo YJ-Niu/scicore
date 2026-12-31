@@ -2,7 +2,7 @@
 
 Array API Standard Support: ``signal``
 ======================================
-This page explains some caveats of the `~scicore.signal` module and provides (currently
+This page explains some caveats of the `~scirs.signal` module and provides (currently
 incomplete) tables about the
 :ref:`CPU <array_api_support_signal_cpu>`,
 :ref:`GPU <array_api_support_signal_gpu>` and
@@ -13,9 +13,9 @@ incomplete) tables about the
 
 Caveats
 -------
-`JAX <https://docs.jax.dev/en/latest/jax.scicore.html>`__ and `CuPy
-<https://docs.cupy.dev/en/stable/reference/scicore_signal.html>`__ provide alternative
-implementations for some `~scicore.signal` functions. When such a function is called, a
+`JAX <https://docs.jax.dev/en/latest/jax.scirs.html>`__ and `CuPy
+<https://docs.cupy.dev/en/stable/reference/scirs_signal.html>`__ provide alternative
+implementations for some `~scirs.signal` functions. When such a function is called, a
 decorator decides which implementation to use by inspecting the `xp` parameter.
 
 Hence, there can be, especially during CI testing, discrepancies in behavior between
@@ -24,17 +24,17 @@ incompatible backends in unit tests, as described in the
 :ref:`dev-arrayapi_adding_tests` section, is the currently recommended workaround.
 
 The functions are decorated by the code in file
-``scicore/signal/_support_alternative_backends.py``:
+``scirs/signal/_support_alternative_backends.py``:
 
-.. literalinclude:: ../../../../../scicore/signal/_support_alternative_backends.py
+.. literalinclude:: ../../../../../scirs/signal/_support_alternative_backends.py
     :lineno-match:
 
 Note that a function will only be decorated if the environment variable
-``SCICORE_ARRAY_API`` is set and its signature is listed in the file
-``scicore/signal/_delegators.py``. E.g., for `~scicore.signal.firwin`, the signature
+``SCIRS_ARRAY_API`` is set and its signature is listed in the file
+``scirs/signal/_delegators.py``. E.g., for `~scirs.signal.firwin`, the signature
 function looks like this:
 
-.. literalinclude:: ../../../../../scicore/signal/_delegators.py
+.. literalinclude:: ../../../../../scirs/signal/_delegators.py
     :pyobject: firwin_signature
     :lineno-match:
 

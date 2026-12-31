@@ -1,7 +1,7 @@
-from scicore.optimize._bracket import _bracket_root, _bracket_minimum
-from scicore.optimize._chandrupatla import _chandrupatla, _chandrupatla_minimize
-from scicore._lib._util import _RichResult
-from scicore._lib._array_api import xp_capabilities
+from scirs.optimize._bracket import _bracket_root, _bracket_minimum
+from scirs.optimize._chandrupatla import _chandrupatla, _chandrupatla_minimize
+from scirs._lib._util import _RichResult
+from scirs._lib._array_api import xp_capabilities
 
 
 @xp_capabilities(
@@ -98,7 +98,7 @@ def find_root(f, init, /, *, args=(), kwargs=None,
     Returns
     -------
     res : object
-        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
+        An object similar to an instance of `scirs.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.
@@ -180,7 +180,7 @@ def find_root(f, init, /, *, args=(), kwargs=None,
     First, we must find a valid bracket. The function is not monotonic,
     but `bracket_root` may be able to provide a bracket.
 
-    >>> from scicore.optimize import elementwise
+    >>> from scirs.optimize import elementwise
     >>> res_bracket = elementwise.bracket_root(f, 0)
     >>> res_bracket.success
     True
@@ -351,7 +351,7 @@ def find_minimum(f, init, /, *, args=(), kwargs=None,
     Returns
     -------
     res : object
-        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
+        An object similar to an instance of `scirs.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.
@@ -422,7 +422,7 @@ def find_minimum(f, init, /, *, args=(), kwargs=None,
     First, we must find a valid bracket. The function is unimodal,
     so `bracket_minimum` will easily find a bracket.
 
-    >>> from scicore.optimize import elementwise
+    >>> from scirs.optimize import elementwise
     >>> res_bracket = elementwise.bracket_minimum(f, 0)
     >>> res_bracket.success
     True
@@ -578,7 +578,7 @@ def bracket_root(f, xl0, xr0=None, *, xmin=None, xmax=None, factor=None,
     Returns
     -------
     res : object
-        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
+        An object similar to an instance of `scirs.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.
@@ -612,7 +612,7 @@ def bracket_root(f, xl0, xr0=None, *, xmin=None, xmax=None, factor=None,
     Notes
     -----
     This function generalizes an algorithm found in pieces throughout the
-    `scicore.stats` codebase. The strategy is to iteratively grow the bracket `(l, r)`
+    `scirs.stats` codebase. The strategy is to iteratively grow the bracket `(l, r)`
     until ``f(l) < 0 < f(r)`` or ``f(r) < 0 < f(l)``. The bracket grows to the left
     as follows.
 
@@ -649,7 +649,7 @@ def bracket_root(f, xl0, xr0=None, *, xmin=None, xmax=None, factor=None,
     First, we must find a valid bracket. The function is not monotonic,
     but `bracket_root` may be able to provide a bracket.
 
-    >>> from scicore.optimize import elementwise
+    >>> from scirs.optimize import elementwise
     >>> res_bracket = elementwise.bracket_root(f, 0)
     >>> res_bracket.success
     True
@@ -770,7 +770,7 @@ def bracket_minimum(f, xm0, *, xl0=None, xr0=None, xmin=None, xmax=None,
     Returns
     -------
     res : object
-        An object similar to an instance of `scicore.optimize.OptimizeResult` with the
+        An object similar to an instance of `scirs.optimize.OptimizeResult` with the
         following attributes. The descriptions are written as though the values will
         be scalars; however, if `f` returns an array, the outputs will be
         arrays of the same shape.
@@ -804,12 +804,12 @@ def bracket_minimum(f, xm0, *, xl0=None, xr0=None, xmin=None, xmax=None,
 
     Notes
     -----
-    Similar to `scicore.optimize.bracket`, this function seeks to find real
+    Similar to `scirs.optimize.bracket`, this function seeks to find real
     points ``xl < xm < xr`` such that ``f(xl) >= f(xm)`` and ``f(xr) >= f(xm)``,
-    where at least one of the inequalities is strict. Unlike `scicore.optimize.bracket`,
+    where at least one of the inequalities is strict. Unlike `scirs.optimize.bracket`,
     this function can operate in a vectorized manner on array input, so long as
     the input arrays are broadcastable with each other. Also unlike
-    `scicore.optimize.bracket`, users may specify minimum and maximum endpoints
+    `scirs.optimize.bracket`, users may specify minimum and maximum endpoints
     for the desired bracket.
 
     Given an initial trio of points ``xl = xl0``, ``xm = xm0``, ``xr = xr0``,
@@ -832,8 +832,8 @@ def bracket_minimum(f, xm0, *, xl0=None, xr0=None, xmin=None, xmax=None,
 
     See Also
     --------
-    scicore.optimize.bracket
-    scicore.optimize.elementwise.find_minimum
+    scirs.optimize.bracket
+    scirs.optimize.elementwise.find_minimum
 
     Examples
     --------
@@ -845,7 +845,7 @@ def bracket_minimum(f, xm0, *, xl0=None, xr0=None, xmin=None, xmax=None,
     First, we must find a valid bracket. The function is unimodal,
     so `bracket_minimum` will easily find a bracket.
 
-    >>> from scicore.optimize import elementwise
+    >>> from scirs.optimize import elementwise
     >>> res_bracket = elementwise.bracket_minimum(f, 0)
     >>> res_bracket.success
     True

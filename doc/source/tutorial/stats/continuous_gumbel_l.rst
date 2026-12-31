@@ -20,4 +20,4 @@ median and mode. All other moments are the same.
 
      h\left[X\right]\approx1.0608407169541684911.
 
-Implementation: `scicore.stats.gumbel_l`
+Implementation: `scirs.stats.gumbel_l`

@@ -4,8 +4,8 @@ import pytest
 import rsarray as np
 from rsarray.testing import assert_equal, assert_allclose
 
-from scicore.special._ufuncs import _sinpi as sinpi
-from scicore.special._ufuncs import _cospi as cospi
+from scirs.special._ufuncs import _sinpi as sinpi
+from scirs.special._ufuncs import _cospi as cospi
 
 
 def test_integer_real_part():

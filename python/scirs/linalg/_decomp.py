@@ -20,9 +20,9 @@ import rsarray as np
 from rsarray import (array, isfinite, inexact, nonzero, asarray, argsort, empty,
                     iscomplex, zeros, einsum, eye, inf)
 # Local imports
-from scicore._lib._util import _asarray_validated, _apply_over_batch, _deprecate_dtypes
+from scirs._lib._util import _asarray_validated, _apply_over_batch, _deprecate_dtypes
 from ._misc import LinAlgError, _datacopied
-from scicore.linalg._misc import norm   # noqa: F401  (backwards compat)
+from scirs.linalg._misc import norm   # noqa: F401  (backwards compat)
 from .lapack import (
     _normalize_lapack_dtype, _ensure_aligned_and_native, _ensure_dtype_cdsz
 )
@@ -147,7 +147,7 @@ def eig(a, b=None, left=False, right=True, overwrite_a=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> a = np.array([[0., -1.],
     ...               [1.,  0.]])
 
@@ -438,7 +438,7 @@ def eigh(a, b=None, *, lower=True, eigvals_only=False, overwrite_a=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import eigh
+    >>> from scirs.linalg import eigh
     >>> A = np.array([[6, 3, 1, 5], [3, 0, 5, 1], [1, 5, 6, 2], [5, 1, 2, 2]])
     >>> w, v = eigh(A)
     >>> np.allclose(A @ v - v @ np.diag(w), np.zeros((4, 4)))
@@ -733,7 +733,7 @@ def eig_banded(a_band, lower=False, eigvals_only=False, overwrite_a_band=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import eig_banded
+    >>> from scirs.linalg import eig_banded
     >>> A = np.array([[1, 5, 2, 0], [5, 2, 5, 2], [2, 5, 3, 5], [0, 2, 5, 4]])
     >>> Ab = np.array([[1, 2, 3, 4], [5, 5, 5, 0], [2, 2, 0, 0]])
     >>> w, v = eig_banded(Ab, lower=True)
@@ -884,7 +884,7 @@ def eigvals(a, b=None, overwrite_a=False, overwrite_b=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> a = np.array([[0., -1.],
     ...               [1.,  0.]])
 
@@ -989,7 +989,7 @@ def eigvalsh(a, b=None, *, lower=True, overwrite_a=False,
         Defines which LAPACK driver should be used. Valid options are "ev",
         "evd", "evr", "evx" for standard problems and "gv", "gvd", "gvx" for
         generalized (where b is not None) problems. See the Notes section of
-        `scicore.linalg.eigh`.
+        `scirs.linalg.eigh`.
 
     Returns
     -------
@@ -1019,7 +1019,7 @@ def eigvalsh(a, b=None, *, lower=True, overwrite_a=False,
     in order to allow for representing arrays with only their upper/lower
     triangular parts.
 
-    This function serves as a one-liner shorthand for `scicore.linalg.eigh` with
+    This function serves as a one-liner shorthand for `scirs.linalg.eigh` with
     the option ``eigvals_only=True`` to get the eigenvalues and not the
     eigenvectors. Here it is kept as a legacy convenience. It might be
     beneficial to use the main function to have full control and to be a bit
@@ -1027,10 +1027,10 @@ def eigvalsh(a, b=None, *, lower=True, overwrite_a=False,
 
     Examples
     --------
-    For more examples see `scicore.linalg.eigh`.
+    For more examples see `scirs.linalg.eigh`.
 
     >>> import rsarray as np
-    >>> from scicore.linalg import eigvalsh
+    >>> from scirs.linalg import eigvalsh
     >>> A = np.array([[6, 3, 1, 5], [3, 0, 5, 1], [1, 5, 6, 2], [5, 1, 2, 2]])
     >>> w = eigvalsh(A)
     >>> w
@@ -1126,7 +1126,7 @@ def eigvals_banded(a_band, lower=False, overwrite_a_band=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import eigvals_banded
+    >>> from scirs.linalg import eigvals_banded
     >>> A = np.array([[1, 5, 2, 0], [5, 2, 5, 2], [2, 5, 3, 5], [0, 2, 5, 4]])
     >>> Ab = np.array([[1, 2, 3, 4], [5, 5, 5, 0], [2, 2, 0, 0]])
     >>> w = eigvals_banded(Ab, lower=True)
@@ -1206,7 +1206,7 @@ def eigvalsh_tridiagonal(d, e, select='a', select_range=None,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import eigvalsh_tridiagonal, eigvalsh
+    >>> from scirs.linalg import eigvalsh_tridiagonal, eigvalsh
     >>> d = 3*np.ones(4)
     >>> e = -1*np.ones(3)
     >>> w = eigvalsh_tridiagonal(d, e)
@@ -1312,7 +1312,7 @@ def eigh_tridiagonal(d, e, eigvals_only=False, select='a', select_range=None,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import eigh_tridiagonal
+    >>> from scirs.linalg import eigh_tridiagonal
     >>> d = 3*np.ones(4)
     >>> e = -1*np.ones(3)
     >>> w, v = eigh_tridiagonal(d, e)
@@ -1461,7 +1461,7 @@ def hessenberg(a, calc_q=False, overwrite_a=False, check_finite=True):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import hessenberg
+    >>> from scirs.linalg import hessenberg
     >>> A = np.array([[2, 5, 8, 7], [5, 2, 2, 8], [7, 5, 6, 6], [5, 4, 4, 8]])
     >>> H, Q = hessenberg(A, calc_q=True)
     >>> H
@@ -1563,7 +1563,7 @@ def cdf2rdf(w, v):
     Notes
     -----
     ``w``, ``v`` must be the eigenstructure for some *real* matrix ``X``.
-    For example, obtained by ``w, v = scicore.linalg.eig(X)`` or
+    For example, obtained by ``w, v = scirs.linalg.eig(X)`` or
     ``w, v = rsarray.linalg.eig(X)`` in which case ``X`` can also represent
     stacked arrays.
 
@@ -1578,7 +1578,7 @@ def cdf2rdf(w, v):
            [ 0,  4,  5],
            [ 0, -5,  4]])
 
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> w, v = linalg.eig(X)
     >>> w
     array([ 1.+0.j,  4.+5.j,  4.-5.j])

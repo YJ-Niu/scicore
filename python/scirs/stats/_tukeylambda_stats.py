@@ -1,6 +1,6 @@
 import rsarray as np
 from rsarray import poly1d
-from scicore.special import beta
+from scirs.special import beta
 
 
 # The following code was used to generate the Pade coefficients for the

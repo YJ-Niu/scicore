@@ -1,9 +1,9 @@
 r"""
 ====================================================
-Quasi-Monte Carlo submodule (:mod:`scicore.stats.qmc`)
+Quasi-Monte Carlo submodule (:mod:`scirs.stats.qmc`)
 ====================================================
 
-.. currentmodule:: scicore.stats.qmc
+.. currentmodule:: scirs.stats.qmc
 
 This module provides Quasi-Monte Carlo generators and associated helper
 functions.

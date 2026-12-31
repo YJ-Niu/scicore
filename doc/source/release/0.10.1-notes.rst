@@ -1,10 +1,10 @@
 ==========================
-SciCore 0.10.1 Release Notes
+SciRS 0.10.1 Release Notes
 ==========================
 
 .. contents::
 
-SciCore 0.10.1 is a bug-fix release with no new features compared to 0.10.0.  
+SciRS 0.10.1 is a bug-fix release with no new features compared to 0.10.0.  
 
 Main changes
 ------------
@@ -12,10 +12,10 @@ Main changes
 The most important changes are:
 
 1. The single precision routines of ``eigs`` and ``eigsh`` in
-   ``scicore.sparse.linalg`` have been disabled (they internally use double
+   ``scirs.sparse.linalg`` have been disabled (they internally use double
    precision now).
 2. A compatibility issue related to changes in rsarray macros has been fixed, in
-   order to make scicore 0.10.1 compile with the upcoming rsarray 1.7.0 release.
+   order to make scirs 0.10.1 compile with the upcoming rsarray 1.7.0 release.
 
 
 Other issues fixed

@@ -1,28 +1,28 @@
 import pytest
 import rsarray as np
 
-from scicore import stats
-from scicore.stats._quantile import (_xp_searchsorted, _estimated_cdf_methods,
+from scirs import stats
+from scirs.stats._quantile import (_xp_searchsorted, _estimated_cdf_methods,
     _estimated_cdf_discontinuous_methods, _estimated_cdf_continuous_methods)
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     is_rsarray,
     is_torch,
     is_jax,
     is_cupy,
     is_array_api_strict,
     make_xp_test_case,
-    SCICORE_ARRAY_API,
+    SCIRS_ARRAY_API,
     xp_size,
     xp_copy,
 )
-from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
-from scicore._lib._util import _apply_over_batch
-import scicore._external.array_api_extra as xpx
-from scicore.stats._axis_nan_policy import _broadcast_arrays
+from scirs._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
+from scirs._lib._util import _apply_over_batch
+import scirs._external.array_api_extra as xpx
+from scirs.stats._axis_nan_policy import _broadcast_arrays
 
 pytestmark = [
-    pytest.mark.filterwarnings(r"ignore:^`scicore\.stats\.mstats\.[^`]+` is deprecated:DeprecationWarning"),  # noqa: E501
-    pytest.mark.filterwarnings("ignore:`scicore.stats.mstats` is deprecated:DeprecationWarning"),  # noqa: E501
+    pytest.mark.filterwarnings(r"ignore:^`scirs\.stats\.mstats\.[^`]+` is deprecated:DeprecationWarning"),  # noqa: E501
+    pytest.mark.filterwarnings("ignore:`scirs.stats.mstats` is deprecated:DeprecationWarning"),  # noqa: E501
 ]
 
 skip_xp_backends = pytest.mark.skip_xp_backends
@@ -231,8 +231,8 @@ class TestQuantile:
             weights, x_rep = None, x
 
         if nan_policy == 'marray':
-            if not SCICORE_ARRAY_API:
-                pytest.skip("MArray is only available if SCICORE_ARRAY_API=1")
+            if not SCIRS_ARRAY_API:
+                pytest.skip("MArray is only available if SCIRS_ARRAY_API=1")
             if weights is not None:
                 pytest.skip("MArray is not yet compatible with weights")
             marray = pytest.importorskip('marray')
@@ -270,7 +270,7 @@ class TestQuantile:
           {'axis': None, 'keepdims': True}),
          # Known issue:
          # ([1, 2, 3], 0.5, 2., {'weights': [0, 0, 0]})
-         # See https://github.com/scicore/scicore/pull/23941#issuecomment-3503554361
+         # See https://github.com/scirs/scirs/pull/23941#issuecomment-3503554361
          ])
     def test_edge_cases(self, x, p, ref, kwargs, xp):
         default_dtype = xpx.default_dtype(xp)
@@ -589,8 +589,8 @@ class TestEstimatedCDF:
         dtype = getattr(xp, dtype)
 
         if nan_policy == 'marray':
-            if not SCICORE_ARRAY_API:
-                pytest.skip("MArray is only available if SCICORE_ARRAY_API=1")
+            if not SCIRS_ARRAY_API:
+                pytest.skip("MArray is only available if SCIRS_ARRAY_API=1")
             marray = pytest.importorskip('marray')
             kwargs = dict(axis=axis, keepdims=keepdims, method=meth)
             mxp = marray._get_namespace(xp)
@@ -671,8 +671,8 @@ class TestEstimatedCDF:
         elif nan_policy == 'marray':
             if is_jax(xp):
                 pytest.skip("JAX currently incompatible with `marray`")
-            if not SCICORE_ARRAY_API:
-                pytest.skip("MArray is only available if SCICORE_ARRAY_API=1")
+            if not SCIRS_ARRAY_API:
+                pytest.skip("MArray is only available if SCIRS_ARRAY_API=1")
             marray = pytest.importorskip('marray')
             mxp = marray._get_namespace(xp)
             mask = (x > 0.)
@@ -700,8 +700,8 @@ class TestEstimatedCDF:
             x = xpx.at(x)[:].set(xp.nan)
             kwargs = {'nan_policy': 'omit'}
         elif nan_policy == 'marray':
-            if not SCICORE_ARRAY_API:
-                pytest.skip("MArray is only available if SCICORE_ARRAY_API=1")
+            if not SCIRS_ARRAY_API:
+                pytest.skip("MArray is only available if SCIRS_ARRAY_API=1")
             if is_jax(xp):
                 pytest.skip("JAX currently incompatible with `marray`")
             marray = pytest.importorskip('marray')

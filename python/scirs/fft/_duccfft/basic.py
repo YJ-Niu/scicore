@@ -13,7 +13,7 @@ def c2c(forward, x, n=None, axis=-1, norm=None, overwrite_x=False,
     """ Return discrete Fourier transform of real or complex sequence. """
     if plan is not None:
         raise NotImplementedError('Passing a precomputed plan is not yet '
-                                  'supported by scicore.fft functions')
+                                  'supported by scirs.fft functions')
     tmp = _asfarray(x)
     overwrite_x = overwrite_x or _datacopied(tmp, x)
     norm = _normalization(norm, forward)
@@ -44,7 +44,7 @@ def r2c(forward, x, n=None, axis=-1, norm=None, overwrite_x=False,
     """
     if plan is not None:
         raise NotImplementedError('Passing a precomputed plan is not yet '
-                                  'supported by scicore.fft functions')
+                                  'supported by scirs.fft functions')
     tmp = _asfarray(x)
     norm = _normalization(norm, forward)
     workers = _workers(workers)
@@ -74,7 +74,7 @@ def c2r(forward, x, n=None, axis=-1, norm=None, overwrite_x=False,
     """
     if plan is not None:
         raise NotImplementedError('Passing a precomputed plan is not yet '
-                                  'supported by scicore.fft functions')
+                                  'supported by scirs.fft functions')
     tmp = _asfarray(x)
     norm = _normalization(norm, forward)
     workers = _workers(workers)
@@ -108,7 +108,7 @@ def hfft2(x, s=None, axes=(-2,-1), norm=None, overwrite_x=False, workers=None,
     """
     if plan is not None:
         raise NotImplementedError('Passing a precomputed plan is not yet '
-                                  'supported by scicore.fft functions')
+                                  'supported by scirs.fft functions')
     return hfftn(x, s, axes, norm, overwrite_x, workers)
 
 
@@ -119,7 +119,7 @@ def ihfft2(x, s=None, axes=(-2,-1), norm=None, overwrite_x=False, workers=None,
     """
     if plan is not None:
         raise NotImplementedError('Passing a precomputed plan is not yet '
-                                  'supported by scicore.fft functions')
+                                  'supported by scirs.fft functions')
     return ihfftn(x, s, axes, norm, overwrite_x, workers)
 
 
@@ -130,7 +130,7 @@ def c2cn(forward, x, s=None, axes=None, norm=None, overwrite_x=False,
     """
     if plan is not None:
         raise NotImplementedError('Passing a precomputed plan is not yet '
-                                  'supported by scicore.fft functions')
+                                  'supported by scirs.fft functions')
     tmp = _asfarray(x)
 
     shape, axes = _init_nd_shape_and_axes(tmp, s, axes)
@@ -159,7 +159,7 @@ def r2cn(forward, x, s=None, axes=None, norm=None, overwrite_x=False,
     """Return multidimensional discrete Fourier transform of real input"""
     if plan is not None:
         raise NotImplementedError('Passing a precomputed plan is not yet '
-                                  'supported by scicore.fft functions')
+                                  'supported by scirs.fft functions')
     tmp = _asfarray(x)
 
     if not np.isrealobj(tmp):
@@ -188,7 +188,7 @@ def c2rn(forward, x, s=None, axes=None, norm=None, overwrite_x=False,
     """Multidimensional inverse discrete fourier transform with real output"""
     if plan is not None:
         raise NotImplementedError('Passing a precomputed plan is not yet '
-                                  'supported by scicore.fft functions')
+                                  'supported by scirs.fft functions')
     tmp = _asfarray(x)
 
     # TODO: Optimize for hermitian and real?

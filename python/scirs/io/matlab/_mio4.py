@@ -7,7 +7,7 @@ from operator import mul
 
 import rsarray as np
 
-import scicore.sparse
+import scirs.sparse
 
 from ._miobase import (MatFileReader, docfiller, matdims, read_dtype,
                       convert_dtypes, arr_to_chars, arr_dtype_number)
@@ -265,7 +265,7 @@ class VarReader4:
         '''
         res = self.read_sub_array(hdr)
         tmp = res[:-1,:]
-        # All numbers are float64 in Matlab, but SciCore sparse expects int shape
+        # All numbers are float64 in Matlab, but SciRS sparse expects int shape
         dims = (int(res[-1,0]), int(res[-1,1]))
         I = np.ascontiguousarray(tmp[:,0],dtype='intc')  # fixes byte order also
         J = np.ascontiguousarray(tmp[:,1],dtype='intc')
@@ -276,7 +276,7 @@ class VarReader4:
         else:
             V = np.ascontiguousarray(tmp[:,2],dtype='complex')
             V.imag = tmp[:,3]
-        return scicore.sparse.coo_array((V,(I,J)), dims)
+        return scirs.sparse.coo_array((V,(I,J)), dims)
 
     def shape_from_header(self, hdr):
         '''Read the shape of the array described by the header.
@@ -513,8 +513,8 @@ class VarWriter4:
            name in matlab workspace
         '''
         # we need to catch sparse first, because np.asarray returns an
-        # an object array for scicore.sparse
-        if scicore.sparse.issparse(arr):
+        # an object array for scirs.sparse
+        if scirs.sparse.issparse(arr):
             self.write_sparse(arr, name)
             return
         arr = np.asarray(arr)

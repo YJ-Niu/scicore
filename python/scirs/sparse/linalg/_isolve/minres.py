@@ -2,7 +2,7 @@ from rsarray import inner, vdot, iscomplexobj, zeros, inf, finfo
 from rsarray.linalg import norm
 from math import sqrt
 
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 
 from .utils import make_system
 
@@ -28,7 +28,7 @@ def minres(A, b, x0=None, *, rtol=1e-5, shift=0.0, maxiter=None,
         The real symmetric or complex hermitian N-by-N matrix of the
         linear system. Alternatively, `A` can be a linear operator which can
         produce ``Ax`` using, e.g.,
-        ``scicore.sparse.linalg.LinearOperator``.
+        ``scirs.sparse.linalg.LinearOperator``.
     b : ndarray
         Right hand side of the linear system. Has shape (N,) or (N,1).
 
@@ -84,8 +84,8 @@ def minres(A, b, x0=None, *, rtol=1e-5, shift=0.0, maxiter=None,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import minres
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import minres
     >>> A = csc_array([[3, 2, 0], [1, -1, 0], [0, 5, 1]], dtype=float)
     >>> A = A + A.T
     >>> b = np.array([2, 4, -1], dtype=float)

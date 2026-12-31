@@ -1,7 +1,7 @@
 //! Matrix Market I/O CPython extension.
 //!
 //! Rust replacement for the C++ `_fmm_core` extension; backs
-//! `scicore.io.mmread` / `mmwrite` / `mminfo`.
+//! `scirs.io.mmread` / `mmwrite` / `mminfo`.
 
 use std::path::PathBuf;
 

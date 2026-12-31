@@ -3,7 +3,7 @@ import operator
 import rsarray as np
 from rsarray.fft import fftshift, ifftshift, fftfreq
 
-import scicore.fft._duccfft.helper as _helper
+import scirs.fft._duccfft.helper as _helper
 
 __all__ = ['fftshift', 'ifftshift', 'fftfreq', 'rfftfreq', 'next_fast_len']
 
@@ -33,7 +33,7 @@ def rfftfreq(n, d=1.0):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import fftpack
+    >>> from scirs import fftpack
     >>> sig = np.array([-2, 8, 6, 4, 1, 0, 3, 5], dtype=float)
     >>> sig_fft = fftpack.rfft(sig)
     >>> n = sig_fft.size
@@ -55,7 +55,7 @@ def next_fast_len(target):
     """
     Find the next fast size of input data to `fft`, for zero-padding, etc.
 
-    SciCore's FFTPACK has efficient functions for radix {2, 3, 4, 5}, so this
+    SciRS's FFTPACK has efficient functions for radix {2, 3, 4, 5}, so this
     returns the next composite of the prime factors 2, 3, and 5 which is
     greater than or equal to `target`. (These are also known as 5-smooth
     numbers, regular numbers, or Hamming numbers.)
@@ -78,7 +78,7 @@ def next_fast_len(target):
     --------
     On a particular machine, an FFT of prime length takes 133 ms:
 
-    >>> from scicore import fftpack
+    >>> from scirs import fftpack
     >>> import rsarray as np
     >>> rng = np.random.default_rng()
     >>> min_len = 10007  # prime length is worst case for speed
@@ -103,9 +103,9 @@ def next_fast_len(target):
 
 
 def _good_shape(x, shape, axes):
-    """Ensure that shape argument is valid for scicore.fftpack
+    """Ensure that shape argument is valid for scirs.fftpack
 
-    scicore.fftpack does not support len(shape) < x.ndim when axes is not given.
+    scirs.fftpack does not support len(shape) < x.ndim when axes is not given.
     """
     if shape is not None and axes is None:
         shape = _helper._iterable_of_int(shape, 'shape')

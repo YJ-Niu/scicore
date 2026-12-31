@@ -48,11 +48,11 @@ large_dose = np.array([
 ])
 ```
 
-The {func}`scicore.stats.bartlett` statistic is sensitive to differences in
+The {func}`scirs.stats.bartlett` statistic is sensitive to differences in
 variances between the samples.
 
 ```{code-cell}
-from scicore import stats
+from scirs import stats
 res = stats.bartlett(small_dose, medium_dose, large_dose)
 res.statistic
 ```
@@ -156,7 +156,7 @@ ref.pvalue  # randomized test p-value
 ```
 
 Note that there is significant disagreement between the p-value calculated here
-and the asymptotic approximation returned by {func}`scicore.stats.bartlett` above.
+and the asymptotic approximation returned by {func}`scirs.stats.bartlett` above.
 The statistical inferences that can be drawn rigorously from a permutation test
 are limited; nonetheless, they may be the preferred approach in many
 circumstances [^3].

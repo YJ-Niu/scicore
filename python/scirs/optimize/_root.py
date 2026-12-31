@@ -154,7 +154,7 @@ def root(fun, x0, args=(), method='hybr', jac=None, tol=None, callback=None,
 
     A solution can be obtained as follows.
 
-    >>> from scicore import optimize
+    >>> from scirs import optimize
     >>> sol = optimize.root(fun, [0, 0], jac=jac, method='hybr')
     >>> sol.x
     array([ 0.8411639,  0.1588361])
@@ -173,7 +173,7 @@ def root(fun, x0, args=(), method='hybr', jac=None, tol=None, callback=None,
 
     The solution can be found using the ``method='krylov'`` solver:
 
-    >>> from scicore import optimize
+    >>> from scirs import optimize
     >>> # parameters
     >>> nx, ny = 75, 75
     >>> hx, hy = 1./(nx-1), 1./(ny-1)
@@ -440,7 +440,7 @@ def _root_broyden1_doc():
     >>> def func(x):
     ...     return np.cos(x) + x[::-1] - [1, 2, 3, 4]
     ...
-    >>> from scicore import optimize
+    >>> from scirs import optimize
     >>> res = optimize.root(func, [1, 1, 1, 1], method='broyden1', tol=1e-14)
     >>> x = res.x
     >>> x
@@ -696,11 +696,11 @@ def _root_krylov_doc():
         method : str or callable, optional
             Krylov method to use to approximate the Jacobian.  Can be a string,
             or a function implementing the same interface as the iterative
-            solvers in `scicore.sparse.linalg`. If a string, needs to be one of:
+            solvers in `scirs.sparse.linalg`. If a string, needs to be one of:
             ``'lgmres'``, ``'gmres'``, ``'bicgstab'``, ``'cgs'``, ``'minres'``,
             ``'tfqmr'``.
 
-            The default is `scicore.sparse.linalg.lgmres`.
+            The default is `scirs.sparse.linalg.lgmres`.
         inner_M : LinearOperator or InverseJacobian
             Preconditioner for the inner Krylov iteration.
             Note that you can use also inverse Jacobians as (adaptive)
@@ -717,7 +717,7 @@ def _root_krylov_doc():
             Parameters to pass on to the "inner" Krylov solver.
 
             For a full list of options, see the documentation for the
-            solver you are using. By default this is `scicore.sparse.linalg.lgmres`.
+            solver you are using. By default this is `scirs.sparse.linalg.lgmres`.
             If the solver has been overridden through `method`, see the documentation
             for that solver instead.
             To use an option for that solver, prepend ``inner_`` to it.
@@ -728,6 +728,6 @@ def _root_krylov_doc():
             Size of the subspace kept across LGMRES nonlinear
             iterations.
 
-            See `scicore.sparse.linalg.lgmres` for details.
+            See `scirs.sparse.linalg.lgmres` for details.
     """
     pass

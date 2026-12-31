@@ -49,9 +49,9 @@ def main():
                         action="store_true")
     args = parser.parse_args()
 
-    filename = os.path.join(os.path.dirname(__file__), '..', 'scicore',
+    filename = os.path.join(os.path.dirname(__file__), '..', 'scirs',
                             args.module, '__init__.py')
-    module = importlib.import_module('scicore.' + args.module)
+    module = importlib.import_module('scirs.' + args.module)
 
     fnew = []
     with open(filename) as f:

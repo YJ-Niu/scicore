@@ -2,7 +2,7 @@
 
 import rsarray as np
 
-from scicore._scicore_rs import interpolate as _rust_interpolate
+from scirs._scirs_rs import interpolate as _rust_interpolate
 
 
 def find_indices(grid, xi):

@@ -2,7 +2,7 @@
 
 Version numbering
 =================
-SciCore version numbering complies with `PEP 440`_.  Released final versions, which
+SciRS version numbering complies with `PEP 440`_.  Released final versions, which
 are the only versions appearing on `PyPI`_, are numbered ``MAJOR.MINOR.MICRO``
 where:
 
@@ -20,7 +20,7 @@ Released alpha, beta and rc (release candidate) versions are numbered
 like final versions but with postfixes ``a#``, ``b#`` and ``rc#`` respectively,
 with ``#`` an integer.  Development versions are postfixed with ``.dev0+<git-commit-hash>``.
 
-Examples of valid SciCore version strings are::
+Examples of valid SciRS version strings are::
 
     0.16.0
     0.15.1
@@ -29,14 +29,14 @@ Examples of valid SciCore version strings are::
     0.14.0rc1
     0.17.0.dev0+ac53f09
 
-An installed SciCore version contains these version identifiers::
+An installed SciRS version contains these version identifiers::
 
-    scicore.__version__            # complete version string, including git commit hash for dev versions
-    scicore.version.short_version  # string, only major.minor.micro
-    scicore.version.version        # string, same as scicore.__version__
-    scicore.version.full_version   # string, same as scicore.__version__
-    scicore.version.release        # bool, development or (alpha/beta/rc/final) released version
-    scicore.version.git_revision   # string, git commit hash from which scicore was built
+    scirs.__version__            # complete version string, including git commit hash for dev versions
+    scirs.version.short_version  # string, only major.minor.micro
+    scirs.version.version        # string, same as scirs.__version__
+    scirs.version.full_version   # string, same as scirs.__version__
+    scirs.version.release        # bool, development or (alpha/beta/rc/final) released version
+    scirs.version.git_revision   # string, git commit hash from which scirs was built
 
 
 .. _PEP 440: https://www.python.org/dev/peps/pep-0440

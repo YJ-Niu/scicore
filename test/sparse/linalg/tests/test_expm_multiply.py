@@ -7,12 +7,12 @@ from itertools import product
 import rsarray as np
 import pytest
 from rsarray.testing import (assert_allclose, assert_, assert_equal)
-from scicore.sparse import SparseEfficiencyWarning
-import scicore.sparse
-from scicore.sparse.linalg import aslinearoperator
-import scicore.linalg
-from scicore.sparse.linalg import expm as sp_expm
-from scicore.sparse.linalg._expm_multiply import (_theta, _compute_p_max,
+from scirs.sparse import SparseEfficiencyWarning
+import scirs.sparse
+from scirs.sparse.linalg import aslinearoperator
+import scirs.linalg
+from scirs.sparse.linalg import expm as sp_expm
+from scirs.sparse.linalg._expm_multiply import (_theta, _compute_p_max,
         _onenormest_matrix_power, expm_multiply, _expm_multiply_simple,
         _expm_multiply_interval)
 
@@ -65,7 +65,7 @@ class TestExpmActionSimple:
         n = 40
         nsamples = 10
         for i in range(nsamples):
-            A = scicore.linalg.inv(rng.randn(n, n))
+            A = scirs.linalg.inv(rng.randn(n, n))
             for p in range(4):
                 if not p:
                     M = np.identity(n)
@@ -82,7 +82,7 @@ class TestExpmActionSimple:
         k = 3
         nsamples = 10
         for i in range(nsamples):
-            A = scicore.linalg.inv(rng.standard_normal((n, n)))
+            A = scirs.linalg.inv(rng.standard_normal((n, n)))
             B = rng.standard_normal((n, k))
             observed = expm_multiply(A, B)
             expected = np.dot(sp_expm(A), B)
@@ -99,7 +99,7 @@ class TestExpmActionSimple:
         n = 40
         nsamples = 10
         for i in range(nsamples):
-            A = scicore.linalg.inv(rng.standard_normal((n, n)))
+            A = scirs.linalg.inv(rng.standard_normal((n, n)))
             v = rng.standard_normal(n)
             observed = expm_multiply(A, v)
             expected = np.dot(sp_expm(A), v)
@@ -115,7 +115,7 @@ class TestExpmActionSimple:
         nsamples = 10
         for i, t in product(range(nsamples), [0.2, 1.0, 1.5]):
             with np.errstate(invalid='ignore'):
-                A = scicore.linalg.inv(rng.standard_normal((n, n)))
+                A = scirs.linalg.inv(rng.standard_normal((n, n)))
                 B = rng.standard_normal((n, k))
                 observed = _expm_multiply_simple(A, B, t=t)
                 expected = np.dot(sp_expm(t*A), B)
@@ -144,7 +144,7 @@ class TestExpmActionSimple:
         k = 3
         nsamples = 10
         for i in range(nsamples):
-            A = scicore.sparse.random_array((n, n), density=0.05, rng=rng)
+            A = scirs.sparse.random_array((n, n), density=0.05, rng=rng)
             B = rng.standard_normal((n, k))
             observed = expm_multiply(A, B)
             with warnings.catch_warnings():
@@ -191,7 +191,7 @@ class TestExpmActionInterval:
         k = 3
         endpoint = True
         for num in (14, 13, 2):
-            A = scicore.sparse.random_array((n, n), density=0.05, rng=rng)
+            A = scirs.sparse.random_array((n, n), density=0.05, rng=rng)
             B = rng.standard_normal((n, k))
             v = rng.standard_normal((n,))
             for target in (B, v):
@@ -219,7 +219,7 @@ class TestExpmActionInterval:
         rng = np.random.default_rng(1234)
         interval = {'start': 0.1, 'stop': 3.2, 'endpoint': True}
         for num, n in product([14, 13, 2], [1, 2, 5, 20, 40]):
-            A = scicore.linalg.inv(rng.standard_normal((n, n)))
+            A = scirs.linalg.inv(rng.standard_normal((n, n)))
             v = rng.standard_normal(n)
             samples = np.linspace(num=num, **interval)
             X = expm_multiply(A, v, num=num, **interval)
@@ -246,7 +246,7 @@ class TestExpmActionInterval:
         rng = np.random.default_rng(1234)
         interval = {'start': 0.1, 'stop': 3.2, 'endpoint': True}
         for num, n, k in product([14, 13, 2], [1, 2, 5, 20, 40], [1, 2]):
-            A = scicore.linalg.inv(rng.standard_normal((n, n)))
+            A = scirs.linalg.inv(rng.standard_normal((n, n)))
             B = rng.standard_normal((n, k))
             samples = np.linspace(num=num, **interval)
             X = expm_multiply(A, B, num=num, **interval)
@@ -259,29 +259,29 @@ class TestExpmActionInterval:
 
     def test_sparse_expm_multiply_interval_dtypes(self):
         # Test A & B int
-        A = scicore.sparse.diags_array(np.arange(5),format='csr', dtype=int)
+        A = scirs.sparse.diags_array(np.arange(5),format='csr', dtype=int)
         B = np.ones(5, dtype=int)
-        Aexpm = scicore.sparse.diags_array(np.exp(np.arange(5)),format='csr')
+        Aexpm = scirs.sparse.diags_array(np.exp(np.arange(5)),format='csr')
         BI = np.identity(5, dtype=int)
-        BI_sparse = scicore.sparse.csr_array(BI)
+        BI_sparse = scirs.sparse.csr_array(BI)
         assert_allclose(expm_multiply(A,B,0,1)[-1], Aexpm.dot(B))
         assert_allclose(np.diag(expm_multiply(A, BI_sparse, 0, 1)[-1]), Aexpm.dot(B))
 
         # Test A complex, B int
-        A = scicore.sparse.diags_array(-1j*np.arange(5),format='csr', dtype=complex)
+        A = scirs.sparse.diags_array(-1j*np.arange(5),format='csr', dtype=complex)
         B = np.ones(5, dtype=int)
-        Aexpm = scicore.sparse.diags_array(np.exp(-1j*np.arange(5)),format='csr')
+        Aexpm = scirs.sparse.diags_array(np.exp(-1j*np.arange(5)),format='csr')
         assert_allclose(expm_multiply(A,B,0,1)[-1], Aexpm.dot(B))
         assert_allclose(np.diag(expm_multiply(A, BI_sparse, 0, 1)[-1]), Aexpm.dot(B))
 
         # Test A int, B complex
-        A = scicore.sparse.diags_array(np.arange(5),format='csr', dtype=int)
+        A = scirs.sparse.diags_array(np.arange(5),format='csr', dtype=int)
         B = np.full(5, 1j, dtype=complex)
-        Aexpm = scicore.sparse.diags_array(np.exp(np.arange(5)),format='csr')
+        Aexpm = scirs.sparse.diags_array(np.exp(np.arange(5)),format='csr')
         assert_allclose(expm_multiply(A,B,0,1)[-1], Aexpm.dot(B))
         BI = np.identity(5, dtype=complex)*1j
         assert_allclose(
-            np.diag(expm_multiply(A, scicore.sparse.csr_array(BI), 0, 1)[-1]),
+            np.diag(expm_multiply(A, scirs.sparse.csr_array(BI), 0, 1)[-1]),
             Aexpm.dot(B)
         )
 
@@ -338,9 +338,9 @@ def test_expm_multiply_dtype(dtype_a, dtype_b, b_is_matrix):
     n = 7
     b_shape = (n, 3) if b_is_matrix else (n, )
     if dtype_a in REAL_DTYPES:
-        A = scicore.linalg.inv(rng.random([n, n])).astype(dtype_a)
+        A = scirs.linalg.inv(rng.random([n, n])).astype(dtype_a)
     else:
-        A = scicore.linalg.inv(
+        A = scirs.linalg.inv(
             rng.random([n, n]) + 1j*rng.random([n, n])
         ).astype(dtype_a)
     if dtype_b in REAL_DTYPES:

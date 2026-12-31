@@ -1,7 +1,7 @@
 import warnings
 
 import rsarray as np
-from scicore.optimize import lsq_linear
+from scirs.optimize import lsq_linear
 
 from .models import Models, Quadratic
 from .settings import Options, Constants

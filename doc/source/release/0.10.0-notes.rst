@@ -1,10 +1,10 @@
 ==========================
-SciCore 0.10.0 Release Notes
+SciRS 0.10.0 Release Notes
 ==========================
 
 .. contents::
 
-SciCore 0.10.0 is the culmination of 8 months of hard work. It contains
+SciRS 0.10.0 is the culmination of 8 months of hard work. It contains
 many new features, numerous bug-fixes, improved test coverage and
 better documentation.  There have been a limited number of deprecations
 and backwards-incompatible changes in this release, which are documented
@@ -28,64 +28,64 @@ New features
 Bento: new optional build system
 --------------------------------
 
-Scicore can now be built with `Bento <http://cournape.github.com/Bento/>`_.
+Scirs can now be built with `Bento <http://cournape.github.com/Bento/>`_.
 Bento has some nice features like parallel builds and partial rebuilds, that
 are not possible with the default build system (distutils).  For usage
-instructions see BENTO_BUILD.txt in the scicore top-level directory.
+instructions see BENTO_BUILD.txt in the scirs top-level directory.
 
-Currently Scicore has three build systems, distutils, numscons and bento.
+Currently Scirs has three build systems, distutils, numscons and bento.
 Numscons is deprecated and is planned and will likely be removed in the next
 release.
 
 
-Generalized and shift-invert eigenvalue problems in ``scicore.sparse.linalg``
+Generalized and shift-invert eigenvalue problems in ``scirs.sparse.linalg``
 ---------------------------------------------------------------------------
 
 The sparse eigenvalue problem solver functions
-``scicore.sparse.eigs/eigh`` now support generalized eigenvalue
+``scirs.sparse.eigs/eigh`` now support generalized eigenvalue
 problems, and all shift-invert modes available in ARPACK.
 
 
-Discrete-Time Linear Systems (``scicore.signal``)
+Discrete-Time Linear Systems (``scirs.signal``)
 -----------------------------------------------
 
 Support for simulating discrete-time linear systems, including
-``scicore.signal.dlsim``, ``scicore.signal.dimpulse``, and ``scicore.signal.dstep``,
-has been added to SciCore.  Conversion of linear systems from continuous-time to
+``scirs.signal.dlsim``, ``scirs.signal.dimpulse``, and ``scirs.signal.dstep``,
+has been added to SciRS.  Conversion of linear systems from continuous-time to
 discrete-time representations is also present via the
-``scicore.signal.cont2discrete`` function.
+``scirs.signal.cont2discrete`` function.
 
 
-Enhancements to ``scicore.signal``
+Enhancements to ``scirs.signal``
 --------------------------------
 
 A Lomb-Scargle periodogram can now be computed with the new function
-``scicore.signal.lombscargle``.
+``scirs.signal.lombscargle``.
 
-The forward-backward filter function ``scicore.signal.filtfilt`` can now
+The forward-backward filter function ``scirs.signal.filtfilt`` can now
 filter the data in a given axis of an n-dimensional rsarray array.
 (Previously it only handled a 1-dimensional array.)  Options have been
 added to allow more control over how the data is extended before filtering.
 
-FIR filter design with ``scicore.signal.firwin2`` now has options to create
+FIR filter design with ``scirs.signal.firwin2`` now has options to create
 filters of type III (zero at zero and Nyquist frequencies) and IV (zero at zero
 frequency).
 
 
-Additional decomposition options (``scicore.linalg``)
+Additional decomposition options (``scirs.linalg``)
 ---------------------------------------------------
 
 A sort keyword has been added to the Schur decomposition routine 
-(``scicore.linalg.schur``) to allow the sorting of eigenvalues in
+(``scirs.linalg.schur``) to allow the sorting of eigenvalues in
 the resultant Schur form.
 
-Additional special matrices (``scicore.linalg``)
+Additional special matrices (``scirs.linalg``)
 ----------------------------------------------
 
-The functions ``hilbert`` and ``invhilbert`` were added to ``scicore.linalg``.
+The functions ``hilbert`` and ``invhilbert`` were added to ``scirs.linalg``.
 
 
-Enhancements to ``scicore.stats``
+Enhancements to ``scirs.stats``
 -------------------------------
 
 * The *one-sided form* of Fisher's exact test is now also implemented in
@@ -96,12 +96,12 @@ Enhancements to ``scicore.stats``
   ``stats.contingency.expected_freq``.
 
 
-Enhancements to ``scicore.special``
+Enhancements to ``scirs.special``
 ---------------------------------
 
 The functions ``logit(p) = log(p/(1-p))``
 and ``expit(x) = 1/(1+exp(-x))`` have been implemented as
-``scicore.special.logit`` and ``scicore.special.expit`` respectively.
+``scirs.special.logit`` and ``scirs.special.expit`` respectively.
 
 
 Basic support for Harwell-Boeing file format for sparse matrices
@@ -109,7 +109,7 @@ Basic support for Harwell-Boeing file format for sparse matrices
 
 Both read and write are support through a simple function-based API, as well as
 a more complete API to control number format. The functions may be found in
-scicore.sparse.io.
+scirs.sparse.io.
 
 The following features are supported:
 
@@ -120,21 +120,21 @@ The following features are supported:
 Deprecated features
 ===================
 
-``scicore.maxentropy``
+``scirs.maxentropy``
 --------------------
 
 The maxentropy module is unmaintained, rarely used and has not been functioning
 well for several releases.  Therefore it has been deprecated for this release,
-and will be removed for scicore 0.11.  Logistic regression in scikits.learn is a
-good alternative for this functionality.  The ``scicore.maxentropy.logsumexp``
-function has been moved to ``scicore.misc``.
+and will be removed for scirs 0.11.  Logistic regression in scikits.learn is a
+good alternative for this functionality.  The ``scirs.maxentropy.logsumexp``
+function has been moved to ``scirs.misc``.
 
 
-``scicore.lib.blas``
+``scirs.lib.blas``
 ------------------
 
-There are similar BLAS wrappers in ``scicore.linalg`` and ``scicore.lib``.  These
-have now been consolidated as ``scicore.linalg.blas``, and ``scicore.lib.blas`` is
+There are similar BLAS wrappers in ``scirs.linalg`` and ``scirs.lib``.  These
+have now been consolidated as ``scirs.linalg.blas``, and ``scirs.lib.blas`` is
 deprecated.
 
 
@@ -142,16 +142,16 @@ Numscons build system
 ---------------------
 
 The numscons build system is being replaced by Bento, and will be removed in
-one of the next scicore releases.
+one of the next scirs releases.
 
 
 Backwards-incompatible changes
 ==============================
 
-The deprecated name `invnorm` was removed from ``scicore.stats.distributions``,
+The deprecated name `invnorm` was removed from ``scirs.stats.distributions``,
 this distribution is available as `invgauss`.
 
-The following deprecated nonlinear solvers from ``scicore.optimize`` have been
+The following deprecated nonlinear solvers from ``scirs.optimize`` have been
 removed::
 
   - ``broyden_modified`` (bad performance)
@@ -165,7 +165,7 @@ removed::
 Other changes
 =============
 
-``scicore.constants`` has been updated with the CODATA 2010 constants.
+``scirs.constants`` has been updated with the CODATA 2010 constants.
 
 ``__all__`` dicts have been added to all modules, which has cleaned up the
 namespaces (particularly useful for interactive work).

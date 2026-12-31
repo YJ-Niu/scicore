@@ -1,7 +1,7 @@
-"""cProfile breakdown of the scicore hot paths.
+"""cProfile breakdown of the scirs hot paths.
 
 For each case: total self-time, user-callback self-time fraction, and the
-top internal functions. This shows how much of the scicore runtime is
+top internal functions. This shows how much of the scirs runtime is
 pure-Python inner loop (Rust-movable) vs user callback (stays Python).
 """
 import cProfile
@@ -15,9 +15,9 @@ from bench1_walltime import (  # noqa: E402
     y_heat, y_osc, heat_jac_b, heat_rhs, fsys, osc_rhs,
 )
 import rsarray as np  # noqa: E402
-import scicore.integrate as si  # noqa: E402
-import scicore.optimize as so  # noqa: E402
-import scicore.ndimage as snd  # noqa: E402
+import scirs.integrate as si  # noqa: E402
+import scirs.optimize as so  # noqa: E402
+import scirs.ndimage as snd  # noqa: E402
 
 USER_FUNCS = {
     'osc_rhs', 'heat_rhs', 'heat_jac_b', 'fsys', 'rb2_res', 'rb2_jac',

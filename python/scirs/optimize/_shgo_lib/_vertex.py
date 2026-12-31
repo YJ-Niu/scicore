@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 
 import rsarray as np
 
-from scicore._lib._util import MapWrapper
+from scirs._lib._util import MapWrapper
 
 
 class VertexBase(ABC):

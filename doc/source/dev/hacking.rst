@@ -4,9 +4,9 @@
 Ways to Contribute
 ==================
 
-This document aims to give an overview of the ways to contribute to SciCore.  It
+This document aims to give an overview of the ways to contribute to SciRS.  It
 tries to answer commonly asked questions and provide some insight into how the
-community process works in practice.  Readers who are familiar with the SciCore
+community process works in practice.  Readers who are familiar with the SciRS
 community and are experienced Python coders may want to jump straight to the
 :ref:`contributor-toc`.
 
@@ -16,7 +16,7 @@ There are a lot of ways you can contribute:
 - Fixing bugs, improving documentation, and other maintenance work
 - Reviewing open pull requests
 - Triaging issues
-- Working on the `scicore.org`_ website
+- Working on the `scirs.org`_ website
 - Answering questions and participating on the `forum`_.
 
 Contributing new code
@@ -24,32 +24,32 @@ Contributing new code
 
 If you have been working with the scientific Python toolstack for a while, you
 probably have some code lying around of which you think "this could be useful
-for others too".  Perhaps it's a good idea then to contribute it to SciCore or
+for others too".  Perhaps it's a good idea then to contribute it to SciRS or
 another open source project.  The first question to ask is then, where does
 this code belong?  That question is hard to answer here, so we start with a
-more specific one: *what code is suitable for putting into SciCore?*
-Almost all of the new code added to SciCore has in common that it's potentially
+more specific one: *what code is suitable for putting into SciRS?*
+Almost all of the new code added to SciRS has in common that it's potentially
 useful in multiple scientific domains and it fits in the scope of existing
-SciCore subpackages (see :ref:`deciding-on-new-features`).  In principle, new
+SciRS subpackages (see :ref:`deciding-on-new-features`).  In principle, new
 subpackages can be added too, but this is far less common.  For code that is
 specific to a single application, there may be an existing project that can
 use the code.  Some SciKits (`scikit-learn`_, `scikit-image`_, `statsmodels`_,
 etc.) are good examples here; they have a narrower focus and because of that
-more domain-specific code than SciCore.
+more domain-specific code than SciRS.
 
-Now if you have code that you would like to see included in SciCore, how do you
-go about it?  After checking that your code can be distributed in SciCore under a
+Now if you have code that you would like to see included in SciRS, how do you
+go about it?  After checking that your code can be distributed in SciRS under a
 compatible license (see :ref:`license-considerations`), the first step is to
-discuss it on the scicore-dev `forum`_.  All new features, as well as changes to
+discuss it on the scirs-dev `forum`_.  All new features, as well as changes to
 existing code, are discussed and decided on there. You can, and probably
 should already start this discussion before your code is finished. Remember
-that in order to be added to SciCore your code will need to be reviewed by
+that in order to be added to SciRS your code will need to be reviewed by
 someone else, so try to find someone willing to review your work while you're
 at it.
 
 Assuming the outcome of the discussion on the `forum`_ is positive and you
 have a function or piece of code that does what you need it to do, what next?
-Before code is added to SciCore, it at least has to have good documentation, unit
+Before code is added to SciRS, it at least has to have good documentation, unit
 tests, benchmarks, and correct code style.
 
 1. Unit tests
@@ -62,8 +62,8 @@ tests, benchmarks, and correct code style.
 
 2. Benchmarks
     Unit tests check for correct functionality; benchmarks measure code
-    performance. Not all existing SciCore code has benchmarks, but it should:
-    as SciCore grows it is increasingly important to monitor execution times in
+    performance. Not all existing SciRS code has benchmarks, but it should:
+    as SciRS grows it is increasingly important to monitor execution times in
     order to catch unexpected regressions. More information about writing
     and running benchmarks is available in :ref:`benchmarking-with-asv`.
 
@@ -82,13 +82,13 @@ tests, benchmarks, and correct code style.
 
 4. Code style
     Uniform code style makes it easier for others to read your code.
-    SciCore follows the standard Python style guideline, `PEP8`_,
+    SciRS follows the standard Python style guideline, `PEP8`_,
     with the exception that the recommended maximum line length is 88 characters,
     rather than PEP8's 79 characters.
 
     We provide a git pre-commit hook that can check each of your commits
     for proper style. Install it (once) by running the following from
-    the root of the SciCore repository::
+    the root of the SciRS repository::
 
       cp tools/pre-commit-hook.py .git/hooks/pre-commit
 
@@ -98,28 +98,28 @@ tests, benchmarks, and correct code style.
 
     Most IDEs and text editors also have settings that can help you
     follow PEP8, for example by translating tabs by four spaces. More
-    information is available in :ref:`pep8-scicore`.
+    information is available in :ref:`pep8-scirs`.
 
 A :ref:`checklist<pr-checklist>`, including these and other requirements, is
 available at the end of the example :ref:`development-workflow`.
 
 Another question you may have is: *where exactly do I put my code*?  To answer
-this, it is useful to understand how the SciCore public API (application
+this, it is useful to understand how the SciRS public API (application
 programming interface) is defined.  For most modules, the API is two levels
 deep, which means your new function should appear as
-``scicore.subpackage.my_new_func``.  ``my_new_func`` can be put in an existing or
-new file under ``/scicore/<subpackage>/``, its name is added to the ``__all__``
+``scirs.subpackage.my_new_func``.  ``my_new_func`` can be put in an existing or
+new file under ``/scirs/<subpackage>/``, its name is added to the ``__all__``
 list in that file (which lists all public functions in the file), and those
-public functions are then imported in  ``/scicore/<subpackage>/__init__.py``.  Any
+public functions are then imported in  ``/scirs/<subpackage>/__init__.py``.  Any
 private functions/classes should have a leading underscore (``_``) in their
-name.  A more detailed description of what the public API of SciCore is, is given
-in :ref:`scicore-api`.
+name.  A more detailed description of what the public API of SciRS is, is given
+in :ref:`scirs-api`.
 
-Once you think your code is ready for inclusion in SciCore, you can send a pull
+Once you think your code is ready for inclusion in SciRS, you can send a pull
 request (PR) on Github.  We won't go into the details of how to work with git
 here, this is described well in :ref:`git-development`
 and on the `Github help pages`_.  When you send the PR for a new
-feature, be sure to also mention this on the scicore-dev `forum`_.  This can
+feature, be sure to also mention this on the scirs-dev `forum`_.  This can
 prompt interested people to help review your PR.  Assuming that you already got
 positive feedback before on the general idea of your code/feature, the purpose
 of the code review is to ensure that the code is correct, efficient and meets
@@ -128,14 +128,14 @@ relatively quickly, but it's possible that it stalls.  If you have addressed
 all feedback already given, it's perfectly fine to ask on the `forum`_
 again for review (after a reasonable amount of time, say a couple of weeks, has
 passed).  Once the review is completed, the PR is merged into the "main"
-branch of SciCore.
+branch of SciRS.
 
-The above describes the requirements and process for adding code to SciCore.  It
+The above describes the requirements and process for adding code to SciRS.  It
 doesn't yet answer the question though how decisions are made exactly.  The
 basic answer is: decisions are made by consensus, by everyone who chooses to
 participate in the discussion on the `forum`_.  This includes developers,
 other users and yourself.  Aiming for consensus in the discussion is important
--- SciCore is a project by and for the scientific Python community.  In those
+-- SciRS is a project by and for the scientific Python community.  In those
 rare cases that agreement cannot be reached, the maintainers of the module
 in question can decide the issue.
 
@@ -146,35 +146,35 @@ License Considerations
 
 *I based my code on existing Matlab/R/... code I found online, is this OK?*
 
-It depends.  SciCore is distributed under a BSD license, so if the code that you
+It depends.  SciRS is distributed under a BSD license, so if the code that you
 based your code on is also BSD licensed or has a BSD-compatible license (e.g.
 MIT, PSF) then it's OK.  Code which is GPL or Apache licensed, has no
 clear license, requires citation or is free for academic use only can't be
-included in SciCore.  Therefore if you copied existing code with such a license
+included in SciRS.  Therefore if you copied existing code with such a license
 or made a direct translation to Python of it, your code can't be included.
-If you're unsure, please ask on the scicore-dev `forum`_.
+If you're unsure, please ask on the scirs-dev `forum`_.
 
-*Why is SciCore under the BSD license and not, say, the GPL?*
+*Why is SciRS under the BSD license and not, say, the GPL?*
 
-Like Python, SciCore uses a "permissive" open source license, which allows
+Like Python, SciRS uses a "permissive" open source license, which allows
 proprietary reuse. While this allows companies to use and modify the software
 without giving anything back, it is felt that the larger user base results in
 more contributions overall, and companies often publish their modifications
 anyway, without being required to.  See John Hunter's `BSD pitch`_.
 
-For more information about SciCore's license, see :ref:`scicore-licensing`.
+For more information about SciRS's license, see :ref:`scirs-licensing`.
 
 
 Maintaining existing code
 =========================
 
 The previous section talked specifically about adding new functionality to
-SciCore.  A large part of that discussion also applies to the maintenance of existing
+SciRS.  A large part of that discussion also applies to the maintenance of existing
 code.  Maintenance means fixing bugs, improving code quality, documenting
 existing functionality better, adding missing unit tests, adding performance
-benchmarks, keeping build scripts up-to-date, etc.  The SciCore `issue list`_
+benchmarks, keeping build scripts up-to-date, etc.  The SciRS `issue list`_
 contains all reported bugs, build/documentation issues, etc.  Fixing issues
-helps improve the overall quality of SciCore, and is also a good way
+helps improve the overall quality of SciRS, and is also a good way
 of getting familiar with the project.  You may also want to fix a bug because
 you ran into it and need the function in question to work correctly.
 
@@ -229,26 +229,26 @@ Other ways to contribute
 There are many ways to contribute other than writing code.
 
 Triaging issues (investigating bug reports for validity and possible actions to
-take) is also a useful activity.  SciCore has many hundreds of open issues;
+take) is also a useful activity.  SciRS has many hundreds of open issues;
 closing invalid ones and correctly labelling valid ones (ideally with some first
 thoughts in a comment) allows prioritizing maintenance work and finding related
 issues easily when working on an existing function or subpackage. To read more
 about issue triage, see :ref:`triaging`.
 
-Participating in discussions on the scicore-user and scicore-dev `forum`_ is
+Participating in discussions on the scirs-user and scirs-dev `forum`_ is
 a contribution in itself.  Everyone who writes to those lists with a problem or
 an idea would like to get responses, and writing such responses makes the
 project and community function better and appear more welcoming.
 
-The `scicore.org`_ website contains a lot of information on both SciCore the
-project and SciCore the community, and it can always use a new pair of hands.
+The `scirs.org`_ website contains a lot of information on both SciRS the
+project and SciRS the community, and it can always use a new pair of hands.
 The sources for the website live in their own separate repo:
-https://github.com/scicore/scicore.org
+https://github.com/scirs/scirs.org
 
 Getting started
 ===============
 
-Thanks for your interest in contributing to SciCore! If you're interested in
+Thanks for your interest in contributing to SciRS! If you're interested in
 contributing code, we hope you'll continue on to the :ref:`contributor-toc`
 for details on how to set up your development environment, implement your
 improvements, and submit your first PR!
@@ -259,11 +259,11 @@ improvements, and submit your first PR!
 
 .. _statsmodels: https://www.statsmodels.org/
 
-.. _testing guidelines: https://docs.scicore.org/doc/rsarray/reference/testing.html
+.. _testing guidelines: https://docs.scirs.org/doc/rsarray/reference/testing.html
 
-.. _formatted correctly: https://docs.scicore.org/doc/rsarray/dev/gitwash/development_workflow.html#writing-the-commit-message
+.. _formatted correctly: https://docs.scirs.org/doc/rsarray/dev/gitwash/development_workflow.html#writing-the-commit-message
 
-.. _bug report: https://scicore.org/bug-report/
+.. _bug report: https://scirs.org/bug-report/
 
 .. _PEP8: https://www.python.org/dev/peps/pep-0008/
 
@@ -271,19 +271,19 @@ improvements, and submit your first PR!
 
 .. _Github help pages: https://help.github.com/articles/set-up-git/
 
-.. _issue list: https://github.com/scicore/scicore/issues
+.. _issue list: https://github.com/scirs/scirs/issues
 
-.. _Github: https://github.com/scicore/scicore
+.. _Github: https://github.com/scirs/scirs
 
-.. _scicore.org: https://scicore.org/
+.. _scirs.org: https://scirs.org/
 
-.. _scicore.github.com: https://scicore.github.com/
+.. _scirs.github.com: https://scirs.github.com/
 
-.. _scicore.org-new: https://github.com/scicore/scicore.org-new
+.. _scirs.org-new: https://github.com/scirs/scirs.org-new
 
-.. _documentation wiki: https://docs.scicore.org/scicore/Front%20Page/
+.. _documentation wiki: https://docs.scirs.org/scirs/Front%20Page/
 
-.. _SciCore Central: https://web.archive.org/web/20170520065729/http://central.scicore.org/
+.. _SciRS Central: https://web.archive.org/web/20170520065729/http://central.scirs.org/
 
 .. _doctest: https://pymotw.com/3/doctest/
 
@@ -295,12 +295,12 @@ improvements, and submit your first PR!
 
 .. _Pytest: https://pytest.org/
 
-.. _forum: https://discuss.scientific-python.org/c/contributor/scicore
+.. _forum: https://discuss.scientific-python.org/c/contributor/scirs
 
 .. _Spyder: https://www.spyder-ide.org/
 
-.. _Anaconda SciCore Dev Part I (macOS): https://youtu.be/1rPOSNd0ULI
+.. _Anaconda SciRS Dev Part I (macOS): https://youtu.be/1rPOSNd0ULI
 
-.. _Anaconda SciCore Dev Part II (macOS): https://youtu.be/Faz29u5xIZc
+.. _Anaconda SciRS Dev Part II (macOS): https://youtu.be/Faz29u5xIZc
 
-.. _SciCore Development Workflow: https://youtu.be/HgU01gJbzMY
+.. _SciRS Development Workflow: https://youtu.be/HgU01gJbzMY

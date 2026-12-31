@@ -125,8 +125,8 @@ class TestCreateDiagonal:
 
     @pytest.mark.parametrize("n", range(1, 10))
     @pytest.mark.parametrize("offset", range(1, 10))
-    def test_1d_from_scicore(self, xp: ArrayNamespace, n: int, offset: int):
-        # from scicore._lib tests
+    def test_1d_from_scirs(self, xp: ArrayNamespace, n: int, offset: int):
+        # from scirs._lib tests
         rng = np.random.default_rng(2347823)
         one = xp.asarray(1.0)
         x = rng.random(n)

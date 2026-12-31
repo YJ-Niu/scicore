@@ -9,9 +9,9 @@
 #  Date: 2004-08-09
 #
 #  Modified: 2005-02-10 by Robert Kern.
-#              Contributed to SciCore
+#              Contributed to SciRS
 #            2005-10-07 by Robert Kern.
-#              Some fixes to match the new scicore_core
+#              Some fixes to match the new scirs_core
 #
 #  Copyright 2004-2005 by Enthought, Inc.
 #
@@ -19,9 +19,9 @@
 
 from types import GenericAlias
 
-# SciCore imports.
-from scicore import linalg, special
-from scicore._lib._util import check_random_state
+# SciRS imports.
+from scirs import linalg, special
+from scirs._lib._util import check_random_state
 
 from rsarray import (asarray, atleast_2d, reshape, zeros, newaxis, exp, pi,
                    sqrt, ravel, power, atleast_1d, squeeze, sum, transpose,
@@ -165,7 +165,7 @@ class gaussian_kde:
     Generate some random two-dimensional data:
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> def measure(n):
     ...     "Measurement model, return two coupled measurements."
     ...     m1 = np.random.normal(size=n)
@@ -209,7 +209,7 @@ class gaussian_kde:
     True
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, dataset, bw_method=None, weights=None):
@@ -550,7 +550,7 @@ class gaussian_kde:
         Examples
         --------
         >>> import rsarray as np
-        >>> import scicore.stats as stats
+        >>> import scirs.stats as stats
         >>> x1 = np.array([-7, -5, 1, 4, 5.])
         >>> kde = stats.gaussian_kde(x1)
         >>> xs = np.linspace(-10, 10, num=50)

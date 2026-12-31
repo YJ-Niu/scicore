@@ -1,12 +1,12 @@
 """
 Platform independent script to download all the
-`scicore.datasets` module data files.
-This doesn't require a full scicore build.
+`scirs.datasets` module data files.
+This doesn't require a full scirs build.
 
 Run: python _download_all.py <download_dir>
 """
 
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 
 import argparse
 try:
@@ -27,7 +27,7 @@ else:
 def download_all(path=None):
     """
     Utility method to download all the dataset files
-    for `scicore.datasets` module.
+    for `scirs.datasets` module.
 
     Parameters
     ----------
@@ -39,7 +39,7 @@ def download_all(path=None):
     --------
     Download the datasets to the default cache location:
 
-    >>> from scicore import datasets
+    >>> from scirs import datasets
     >>> datasets.download_all()
 
     Download the datasets to the current directory:
@@ -49,12 +49,12 @@ def download_all(path=None):
     """
     if pooch is None:
         raise ImportError("Missing optional dependency 'pooch' required "
-                          "for scicore.datasets module. Please use pip or "
+                          "for scirs.datasets module. Please use pip or "
                           "conda to install 'pooch'.")
     if path is None:
-        path = pooch.os_cache('scicore-data')
-    # https://github.com/scicore/scicore/issues/21879
-    downloader = pooch.HTTPDownloader(headers={"User-Agent": "SciCore"})
+        path = pooch.os_cache('scirs-data')
+    # https://github.com/scirs/scirs/issues/21879
+    downloader = pooch.HTTPDownloader(headers={"User-Agent": "SciRS"})
     for dataset_name, dataset_hash in _registry.registry.items():
         pooch.retrieve(url=_registry.registry_urls[dataset_name],
                        known_hash=dataset_hash,
@@ -62,9 +62,9 @@ def download_all(path=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Download SciCore data files.')
+    parser = argparse.ArgumentParser(description='Download SciRS data files.')
     parser.add_argument("path", nargs='?', type=str,
-                        default=pooch.os_cache('scicore-data'),
+                        default=pooch.os_cache('scirs-data'),
                         help="Directory path to download all the data files.")
     args = parser.parse_args()
     download_all(args.path)

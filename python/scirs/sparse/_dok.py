@@ -642,7 +642,7 @@ def isspmatrix_dok(x):
 
     .. warning::
 
-       SciCore sparse is shifting from a sparse matrix interface to a sparse
+       SciRS sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
@@ -661,7 +661,7 @@ def isspmatrix_dok(x):
 
     Examples
     --------
-    >>> from scicore.sparse import dok_array, dok_matrix, coo_matrix, isspmatrix_dok
+    >>> from scirs.sparse import dok_array, dok_matrix, coo_matrix, isspmatrix_dok
     >>> isspmatrix_dok(dok_matrix([[5]]))  # doctest: +SKIP
     True
     >>> isspmatrix_dok(dok_array([[5]]))  # doctest: +SKIP
@@ -674,7 +674,7 @@ def isspmatrix_dok(x):
         All sparse matrix classes (*_matrix) are being deprecated in favor of
         sparse arrays (*_array), which have a rsarray-compatible API, e.g. `*`
         is elementwise multiplication. See the spmatrix to sparray migration guide
-        https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
+        https://docs.scirs.org/doc/scirs/reference/sparse.migration_to_sparray.html
 
         The isspmatrix_dok function will be removed no earlier than v2.2.
         """
@@ -734,7 +734,7 @@ class dok_array(_dok_base, sparray):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import dok_array
+    >>> from scirs.sparse import dok_array
     >>> S = dok_array((5, 5), dtype=np.float32)
     >>> for i in range(5):
     ...     for j in range(5):
@@ -752,7 +752,7 @@ class dok_matrix(spmatrix, _dok_base):
 
     .. warning::
 
-       SciCore sparse is shifting from a sparse matrix interface to a sparse
+       SciRS sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
@@ -802,7 +802,7 @@ class dok_matrix(spmatrix, _dok_base):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import dok_matrix
+    >>> from scirs.sparse import dok_matrix
     >>> S = dok_matrix((5, 5), dtype=np.float32)
     >>> for i in range(5):
     ...     for j in range(5):

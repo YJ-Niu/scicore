@@ -2,9 +2,9 @@ __all__ = ['_svdp']
 
 import rsarray as np
 
-from scicore.sparse.linalg._interface import aslinearoperator
-from scicore.linalg import LinAlgError
-from scicore._lib._util import HAS_ILP64
+from scirs.sparse.linalg._interface import aslinearoperator
+from scirs.linalg import LinAlgError
+from scirs._lib._util import HAS_ILP64
 
 from . import _propack
 

@@ -1,6 +1,6 @@
 #
 # Author:  Travis Oliphant  2002-2011 with contributions from
-#          SciCore Developers 2004-2011
+#          SciRS Developers 2004-2011
 #
 import warnings
 from collections.abc import Iterable
@@ -10,19 +10,19 @@ import operator
 
 import rsarray as np
 from rsarray.polynomial import Polynomial
-from scicore.interpolate import BSpline
-from scicore._lib.doccer import (extend_notes_in_docstring,
+from scirs.interpolate import BSpline
+from scirs._lib.doccer import (extend_notes_in_docstring,
                                replace_notes_in_docstring,
                                inherit_docstring_from)
-from scicore._lib._ccallback import LowLevelCallable
-from scicore import optimize
-from scicore import integrate
-import scicore.special as sc
+from scirs._lib._ccallback import LowLevelCallable
+from scirs import optimize
+from scirs import integrate
+import scirs.special as sc
 
-import scicore.special._ufuncs as scu
-from scicore._lib._util import _lazyselect
-import scicore._external.array_api_extra as xpx
-from scicore._lib._array_api import xp_promote
+import scirs.special._ufuncs as scu
+from scirs._lib._util import _lazyselect
+import scirs._external.array_api_extra as xpx
+from scirs._lib._array_api import xp_promote
 
 from . import _stats
 from ._tukeylambda_stats import (tukeylambda_variance as _tlvar,
@@ -34,9 +34,9 @@ from ._ksstats import kolmogn, kolmognp, kolmogni
 from ._constants import (_XMIN, _LOGXMIN, _EULER, _ZETA3, _SQRT_PI,
                          _SQRT_2_OVER_PI, _LOG_PI, _LOG_SQRT_2_OVER_PI)
 from ._censored_data import CensoredData
-from scicore.optimize import root_scalar
-from scicore.stats._warnings_errors import FitError
-import scicore.stats as stats
+from scirs.optimize import root_scalar
+from scirs.stats._warnings_errors import FitError
+import scirs.stats as stats
 
 def _remove_optimizer_parameters(kwds):
     """
@@ -139,7 +139,7 @@ class ksone_gen(rv_continuous):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import ksone
+    >>> from scirs.stats import ksone
     >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
 
@@ -231,7 +231,7 @@ class kstwo_gen(rv_continuous):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import kstwo
+    >>> from scirs.stats import kstwo
     >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
 
@@ -725,7 +725,7 @@ class beta_gen(rv_continuous):
                           {\Gamma(a) \Gamma(b)}
 
     for :math:`0 <= x <= 1`, :math:`a > 0`, :math:`b > 0`, where
-    :math:`\Gamma` is the gamma function (`scicore.special.gamma`).
+    :math:`\Gamma` is the gamma function (`scirs.special.gamma`).
 
     `beta` takes :math:`a` and :math:`b` as shape parameters.
 
@@ -739,7 +739,7 @@ class beta_gen(rv_continuous):
     chosen to make the minimum and maximum elements of the data coincide with the
     endpoints of the support, and the shape parameters may be chosen to make the PDF at
     these points infinite. For best results, pass ``floc`` and ``fscale`` keyword
-    arguments to fix the location and scale, or use `scicore.stats.fit` with
+    arguments to fix the location and scale, or use `scirs.stats.fit` with
     ``method='mse'``.
 
     %(after_notes)s
@@ -989,7 +989,7 @@ class betaprime_gen(rv_continuous):
         f(x, a, b) = \frac{x^{a-1} (1+x)^{-a-b}}{\beta(a, b)}
 
     for :math:`x >= 0`, :math:`a > 0`, :math:`b > 0`, where
-    :math:`\beta(a, b)` is the beta function (see `scicore.special.beta`).
+    :math:`\beta(a, b)` is the beta function (see `scirs.special.beta`).
 
     `betaprime` takes ``a`` and ``b`` as shape parameters.
 
@@ -1004,7 +1004,7 @@ class betaprime_gen(rv_continuous):
     with parameters ``d1 = 2*a``, ``d2 = 2*b`` and ``scale = (a/b)*s``.
     For example,
 
-    >>> from scicore.stats import betaprime, f
+    >>> from scirs.stats import betaprime, f
     >>> x = [1, 2, 5, 10]
     >>> a = 12
     >>> b = 5
@@ -1544,7 +1544,7 @@ class chi_gen(rv_continuous):
 
     for :math:`x >= 0` and :math:`k > 0` (degrees of freedom, denoted ``df``
     in the implementation). :math:`\Gamma` is the gamma function
-    (`scicore.special.gamma`).
+    (`scirs.special.gamma`).
 
     Special cases of `chi` are:
 
@@ -1794,7 +1794,7 @@ class dgamma_gen(rv_continuous):
         f(x, a) = \frac{1}{2\Gamma(a)} |x|^{a-1} \exp(-|x|)
 
     for a real number :math:`x` and :math:`a > 0`. :math:`\Gamma` is the
-    gamma function (`scicore.special.gamma`).
+    gamma function (`scirs.special.gamma`).
 
     `dgamma` takes ``a`` as a shape parameter for :math:`a`.
 
@@ -3863,11 +3863,11 @@ class gengamma_gen(rv_continuous):
         f(x, a, c) = \frac{|c| x^{c a-1} \exp(-x^c)}{\Gamma(a)}
 
     for :math:`x \ge 0`, :math:`a > 0`, and :math:`c \ne 0`.
-    :math:`\Gamma` is the gamma function (`scicore.special.gamma`).
+    :math:`\Gamma` is the gamma function (`scirs.special.gamma`).
 
     `gengamma` takes :math:`a` and :math:`c` as shape parameters.
 
-    The SciCore distribution `halfgennorm` is a special case of
+    The SciRS distribution `halfgennorm` is a special case of
     `gengamma`: ``halfgennorm(beta) = gengamma(a=1/beta, c=beta)``.
 
     %(after_notes)s
@@ -4048,7 +4048,7 @@ class genhyperbolic_gen(rv_continuous):
     :math:`|b| < a` if :math:`p \ge 0`,
     :math:`|b| \le a` if :math:`p < 0`.
     :math:`K_{p}(.)` denotes the modified Bessel function of the second
-    kind and order :math:`p` (`scicore.special.kv`)
+    kind and order :math:`p` (`scirs.special.kv`)
 
     `genhyperbolic` takes ``p`` as a tail parameter,
     ``a`` as a shape parameter,
@@ -4074,7 +4074,7 @@ class genhyperbolic_gen(rv_continuous):
     :math:`\delta > 0, |\beta| \le \alpha` if :math:`\lambda < 0`.
 
     The location-scale-based parameterization implemented in
-    SciCore is based on [2]_, where :math:`a = \alpha\delta`,
+    SciRS is based on [2]_, where :math:`a = \alpha\delta`,
     :math:`b = \beta\delta`, :math:`p = \lambda`,
     :math:`scale=\delta` and :math:`loc=\mu`
 
@@ -4176,7 +4176,7 @@ class genhyperbolic_gen(rv_continuous):
             intgrl = integrate.quad(llc, x0, x1,
                                     epsrel=epsrel, epsabs=epsabs)[0]
         if np.isnan(intgrl):
-            msg = ("Infinite values encountered in scicore.special.kve. "
+            msg = ("Infinite values encountered in scirs.special.kve. "
                    "Values replaced by NaN to avoid incorrect results.")
             warnings.warn(msg, RuntimeWarning, stacklevel=3)
         return max(0.0, min(1.0, intgrl))
@@ -4908,7 +4908,7 @@ class gausshyper_gen(rv_continuous):
     for :math:`0 \le x \le 1`, :math:`a,b > 0`, :math:`c` a real number,
     :math:`z > -1`, and :math:`C = \frac{1}{B(a, b) F[2, 1](c, a; a+b; -z)}`.
     :math:`F[2, 1]` is the Gauss hypergeometric function
-    `scicore.special.hyp2f1`.
+    `scirs.special.hyp2f1`.
 
     `gausshyper` takes :math:`a`, :math:`b`, :math:`c` and :math:`z` as shape
     parameters.
@@ -4965,7 +4965,7 @@ class invgamma_gen(rv_continuous):
         f(x, a) = \frac{x^{-a-1}}{\Gamma(a)} \exp(-\frac{1}{x})
 
     for :math:`x >= 0`, :math:`a > 0`. :math:`\Gamma` is the gamma function
-    (`scicore.special.gamma`).
+    (`scirs.special.gamma`).
 
     `invgamma` takes ``a`` as a shape parameter for :math:`a`.
 
@@ -5166,7 +5166,7 @@ class invgauss_gen(rv_continuous):
         '''
         Source: Statistical Distributions, 3rd Edition. Evans, Hastings,
         and Peacock (2000), Page 121. Their shape parameter is equivalent to
-        SciCore's with the conversion `fshape_s = fshape / scale`.
+        SciRS's with the conversion `fshape_s = fshape / scale`.
 
         MLE formulas are not used in 3 conditions:
 
@@ -5222,7 +5222,7 @@ class geninvgauss_gen(rv_continuous):
 
     where ``x > 0``, `p` is a real number and ``b > 0``\([1]_).
     :math:`K_p` is the modified Bessel function of second kind of order `p`
-    (`scicore.special.kv`).
+    (`scirs.special.kv`).
 
     %(after_notes)s
 
@@ -5263,7 +5263,7 @@ class geninvgauss_gen(rv_continuous):
 
         z = logpdf_single(x, p, b)
         if np.isnan(z).any():
-            msg = ("Infinite values encountered in scicore.special.kve(p, b). "
+            msg = ("Infinite values encountered in scirs.special.kve(p, b). "
                    "Values replaced by NaN to avoid incorrect results.")
             warnings.warn(msg, RuntimeWarning, stacklevel=3)
         return z
@@ -5513,7 +5513,7 @@ class geninvgauss_gen(rv_continuous):
         inf_vals = np.isinf(num) | np.isinf(denom)
         if inf_vals.any():
             msg = ("Infinite values encountered in the moment calculation "
-                   "involving scicore.special.kve. Values replaced by NaN to "
+                   "involving scirs.special.kve. Values replaced by NaN to "
                    "avoid incorrect results.")
             warnings.warn(msg, RuntimeWarning, stacklevel=3)
             m = np.full_like(num, np.nan, dtype=np.float64)
@@ -5561,7 +5561,7 @@ class norminvgauss_gen(rv_continuous):
     heaviness and :math:`b` is the asymmetry parameter satisfying
     :math:`a > 0` and :math:`|b| < a`.
     :math:`K_1` is the modified Bessel function of second kind
-    (`scicore.special.k1`).
+    (`scirs.special.k1`).
 
     %(after_notes)s
 
@@ -5581,7 +5581,7 @@ class norminvgauss_gen(rv_continuous):
         {\pi \sqrt{\delta^2 + (x - \mu)^2}} \,
         e^{\delta \sqrt{\alpha^2 - \beta^2} + \beta (x - \mu)}
 
-    In SciCore, this corresponds to
+    In SciRS, this corresponds to
     :math:`a=\alpha \delta, b=\beta \delta, \text{loc}=\mu, \text{scale}=\delta`.
 
     References
@@ -5773,7 +5773,7 @@ class jf_skew_t_gen(rv_continuous):
 
     for real numbers :math:`a>0` and :math:`b>0`, where
     :math:`C_{a,b} = 2^{a+b-1}B(a,b)(a+b)^{1/2}`, and :math:`B` denotes the
-    beta function (`scicore.special.beta`).
+    beta function (`scirs.special.beta`).
 
     When :math:`a<b`, the distribution is negatively skewed, and when
     :math:`a>b`, the distribution is positively skewed. If :math:`a=b`, then
@@ -6039,7 +6039,7 @@ class landau_gen(rv_continuous):
     Often (e.g. [2]_), the Landau distribution is parameterized in terms of a
     location parameter :math:`\mu` and scale parameter :math:`c`, the latter of
     which *also* introduces a location shift. If ``mu`` and ``c`` are used to
-    represent these parameters, this corresponds with SciCore's parameterization
+    represent these parameters, this corresponds with SciRS's parameterization
     with ``loc = mu + 2*c / np.pi * np.log(c)`` and ``scale = c``.
 
     This distribution uses routines from the Boost Math C++ library for
@@ -6213,7 +6213,7 @@ class laplace_asymmetric_gen(rv_continuous):
     %(after_notes)s
 
     Note that the scale parameter of some references is the reciprocal of
-    SciCore's ``scale``. For example, :math:`\lambda = 1/2` in the
+    SciRS's ``scale``. For example, :math:`\lambda = 1/2` in the
     parameterization of [1]_ is equivalent to ``scale = 2`` with
     `laplace_asymmetric`.
 
@@ -6361,7 +6361,7 @@ class levy_gen(rv_continuous):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import levy
+    >>> from scirs.stats import levy
     >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
 
@@ -6464,7 +6464,7 @@ class levy_l_gen(rv_continuous):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import levy_l
+    >>> from scirs.stats import levy_l
     >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
 
@@ -6676,7 +6676,7 @@ class loggamma_gen(rv_continuous):
                        {\Gamma(c)}
 
     for real :math:`x` and :math:`c > 0`. Here, :math:`\Gamma` is the
-    gamma function (`scicore.special.gamma`).
+    gamma function (`scirs.special.gamma`).
 
     `loggamma` takes ``c`` as a shape parameter for :math:`c`.
 
@@ -6933,7 +6933,7 @@ class lognorm_gen(rv_continuous):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> fig, ax = plt.subplots(1, 1)
     >>> mu, sigma = 2, 0.5
     >>> X = stats.norm(loc=mu, scale=sigma)
@@ -7364,10 +7364,10 @@ class kappa4_gen(rv_continuous):
         Four are described here:
         https://en.wikipedia.org/wiki/Generalized_logistic_distribution
         The "fifth" one is the one kappa4 should match which currently
-        isn't implemented in scicore:
+        isn't implemented in scirs:
         https://en.wikipedia.org/wiki/Talk:Generalized_logistic_distribution
         https://www.mathwave.com/help/easyfit/html/analyses/distributions/gen_logistic.html
-    (2) This distribution is currently not in scicore.
+    (2) This distribution is currently not in scirs.
 
     References
     ----------
@@ -7855,7 +7855,7 @@ class nakagami_gen(rv_continuous):
         if args is None:
             args = (1.0,) * self.numargs
         # Analytical justified estimates
-        # see: https://docs.scicore.org/doc/scicore/reference/tutorial/stats/continuous_nakagami.html
+        # see: https://docs.scirs.org/doc/scirs/reference/tutorial/stats/continuous_nakagami.html
         loc = np.min(data)
         scale = np.sqrt(np.sum((data - loc)**2) / len(data))
         return args + (loc, scale)
@@ -7900,7 +7900,7 @@ class ncx2_gen(rv_continuous):
     implementation) and :math:`\lambda` is the non-centrality parameter
     (denoted ``nc`` in the implementation). :math:`I_\nu` denotes the
     modified Bessel function of first order of degree :math:`\nu`
-    (`scicore.special.iv`).
+    (`scirs.special.iv`).
 
     `ncx2` takes ``df`` and ``nc`` as shape parameters.
 
@@ -7984,7 +7984,7 @@ class ncf_gen(rv_continuous):
 
     See Also
     --------
-    scicore.stats.f : Fisher distribution
+    scirs.stats.f : Fisher distribution
 
     Notes
     -----
@@ -8100,7 +8100,7 @@ class t_gen(rv_continuous):
     where :math:`x` is a real number and the degrees of freedom parameter
     :math:`\nu` (denoted ``df`` in the implementation) satisfies
     :math:`\nu > 0`. :math:`\Gamma` is the gamma function
-    (`scicore.special.gamma`).
+    (`scirs.special.gamma`).
 
     %(after_notes)s
 
@@ -8512,7 +8512,7 @@ class pearson3_gen(rv_continuous):
 
             \zeta = -\frac{\alpha}{\beta} = -\beta
 
-    :math:`\Gamma` is the gamma function (`scicore.special.gamma`).
+    :math:`\Gamma` is the gamma function (`scirs.special.gamma`).
     Pass the skew :math:`\kappa` into `pearson3` as the shape parameter
     ``skew``.
 
@@ -9382,7 +9382,7 @@ class reciprocal_gen(rv_continuous):
 
     # Details related to the decision of not defining
     # the survival function for this distribution can be
-    # found in the PR: https://github.com/scicore/scicore/pull/18614
+    # found in the PR: https://github.com/scirs/scirs/pull/18614
 
 
 loguniform = reciprocal_gen(name="loguniform")
@@ -9405,7 +9405,7 @@ class rice_gen(rv_continuous):
         f(x, b) = x \exp(- \frac{x^2 + b^2}{2}) I_0(x b)
 
     for :math:`x \geq 0`, :math:`b \geq 0`. :math:`I_0` is the modified Bessel
-    function of order zero (`scicore.special.i0`).
+    function of order zero (`scirs.special.i0`).
 
     `rice` takes ``b`` as a shape parameter for :math:`b`.
 
@@ -9515,11 +9515,11 @@ class irwinhall_gen(rv_continuous):
     @replace_notes_in_docstring(rv_continuous, notes="""\
         Raises a ``NotImplementedError`` for the Irwin-Hall distribution because
         the generic `fit` implementation is unreliable and no custom implementation
-        is available. Consider using `scicore.stats.fit`.\n\n""")
+        is available. Consider using `scirs.stats.fit`.\n\n""")
     def fit(self, data, *args, **kwds):
         fit_notes = ("The generic `fit` implementation is unreliable for this "
                      "distribution, and no custom implementation is available. "
-                     "Consider using `scicore.stats.fit`.")
+                     "Consider using `scirs.stats.fit`.")
         raise NotImplementedError(fit_notes)
 
     def _argcheck(self, n):
@@ -9925,7 +9925,7 @@ class skewnorm_gen(rv_continuous):
         variance to the sample skewness and variance; no attempt will be made
         to match the means or minimize a norm of the errors.
         Note that the maximum possible skewness magnitude of a
-        `scicore.stats.skewnorm` distribution is approximately 0.9952717; if the
+        `scirs.stats.skewnorm` distribution is approximately 0.9952717; if the
         magnitude of the data's sample skewness exceeds this, the returned
         shape parameter ``a`` will be infinite.
         \n\n""")
@@ -10082,7 +10082,7 @@ class trapezoid_gen(rv_continuous):
         #     E[X^n] = h/(n+1)/(n+2) [(b^{n+2}-d^{n+2})/(b-d)
         #                             - ((c^{n+2} - a^{n+2})/(c-a)]
         # with h = 2/((b-a) - (d-c)). The corresponding parameterization
-        # in scicore, has a'=loc, c'=loc+c*scale, d'=loc+d*scale, b'=loc+scale,
+        # in scirs, has a'=loc, c'=loc+c*scale, d'=loc+d*scale, b'=loc+scale,
         # which for standard form reduces to a'=0, b'=1, c'=c, d'=d.
         # Substituting into E[X^n] gives the bd' term as (1 - d^{n+2})/(1 - d)
         # and the ac' term as c^{n-1} for the standard form. The bd' term has
@@ -11068,7 +11068,7 @@ class uniform_gen(rv_continuous):
         Examples
         --------
         >>> import rsarray as np
-        >>> from scicore.stats import uniform
+        >>> from scirs.stats import uniform
 
         We'll fit the uniform distribution to `x`:
 
@@ -11194,7 +11194,7 @@ class vonmises_gen(rv_continuous):
 
     See Also
     --------
-    scicore.stats.vonmises_fisher : Von-Mises Fisher distribution on a
+    scirs.stats.vonmises_fisher : Von-Mises Fisher distribution on a
                                   hypersphere
 
     Notes
@@ -11206,11 +11206,11 @@ class vonmises_gen(rv_continuous):
         f(x, \kappa) = \frac{ \exp(\kappa \cos(x)) }{ 2 \pi I_0(\kappa) }
 
     for :math:`-\pi \le x \le \pi`, :math:`\kappa \ge 0`. :math:`I_0` is the
-    modified Bessel function of order zero (`scicore.special.i0`).
+    modified Bessel function of order zero (`scirs.special.i0`).
 
     `vonmises` is a circular distribution which does not restrict the
     distribution to a fixed interval. Currently, there is no circular
-    distribution framework in SciCore. The ``cdf`` is implemented such that
+    distribution framework in SciRS. The ``cdf`` is implemented such that
     ``cdf(x + 2*np.pi) == cdf(x) + 1``.
 
     `vonmises_line` is the same distribution, defined on :math:`[-\pi, \pi]`
@@ -11234,7 +11234,7 @@ class vonmises_gen(rv_continuous):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.stats import vonmises
+    >>> from scirs.stats import vonmises
 
     Define distribution parameters.
 
@@ -11573,7 +11573,7 @@ class gennorm_gen(rv_continuous):
         f(x, \beta) = \frac{\beta}{2 \Gamma(1/\beta)} \exp(-|x|^\beta),
 
     where :math:`x` is a real number, :math:`\beta > 0` and
-    :math:`\Gamma` is the gamma function (`scicore.special.gamma`).
+    :math:`\Gamma` is the gamma function (`scirs.special.gamma`).
 
     `gennorm` takes ``beta`` as a shape parameter for :math:`\beta`.
     For :math:`\beta = 1`, it is identical to a Laplace distribution.
@@ -11681,7 +11681,7 @@ class halfgennorm_gen(rv_continuous):
         f(x, \beta) = \frac{\beta}{\Gamma(1/\beta)} \exp(-|x|^\beta)
 
     for :math:`x, \beta > 0`. :math:`\Gamma` is the gamma function
-    (`scicore.special.gamma`).
+    (`scirs.special.gamma`).
 
     `halfgennorm` takes ``beta`` as a shape parameter for :math:`\beta`.
     For :math:`\beta = 1`, it is identical to an exponential distribution.
@@ -11692,7 +11692,7 @@ class halfgennorm_gen(rv_continuous):
     random variable [1]_.
 
     `halfgennorm` is a special case of the generalized gamma distribution [2]_,
-    which is implemented in SciCore as `gengamma`:
+    which is implemented in SciRS as `gengamma`:
     ``halfgennorm(beta) = gengamma(a=1/beta, c=beta)``.
 
     References
@@ -12187,16 +12187,16 @@ class rv_histogram(rv_continuous):
     Examples
     --------
 
-    Create a scicore.stats distribution from a rsarray histogram
+    Create a scirs.stats distribution from a rsarray histogram
 
-    >>> import scicore.stats
+    >>> import scirs.stats
     >>> import rsarray as np
-    >>> data = scicore.stats.norm.rvs(size=100000, loc=0, scale=1.5,
+    >>> data = scirs.stats.norm.rvs(size=100000, loc=0, scale=1.5,
     ...                             random_state=123)
     >>> hist = np.histogram(data, bins=100)
-    >>> hist_dist = scicore.stats.rv_histogram(hist, density=False)
+    >>> hist_dist = scirs.stats.rv_histogram(hist, density=False)
 
-    Behaves like an ordinary scicore rv_continuous distribution
+    Behaves like an ordinary scirs rv_continuous distribution
 
     >>> hist_dist.pdf(1.0)
     0.20538577847618705
@@ -12368,7 +12368,7 @@ class studentized_range_gen(rv_continuous):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import studentized_range
+    >>> from scirs.stats import studentized_range
     >>> import rsplotlib.pyplot as plt
     >>> fig, ax = plt.subplots(1, 1)
 
@@ -12407,7 +12407,7 @@ class studentized_range_gen(rv_continuous):
     >>> a, b
     0, 7.41058083802274
 
-    >>> from scicore.interpolate import interp1d
+    >>> from scirs.interpolate import interp1d
     >>> rng = np.random.default_rng()
     >>> xs = np.linspace(a, b, 50)
     >>> cdf = studentized_range.cdf(xs, k, df)
@@ -12544,7 +12544,7 @@ class rel_breitwigner_gen(rv_continuous):
     to model resonances [1]_. It gives the uncertainty in the invariant mass,
     :math:`M` [2]_, of a resonance with characteristic mass :math:`M_0` and
     decay-width :math:`\Gamma`, where :math:`M`, :math:`M_0` and :math:`\Gamma`
-    are expressed in natural units. In SciCore's parametrization, the shape
+    are expressed in natural units. In SciRS's parametrization, the shape
     parameter :math:`\rho` is equal to :math:`M_0/\Gamma` and takes values in
     :math:`(0, \infty)`.
 

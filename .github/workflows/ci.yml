@@ -67,7 +67,7 @@ jobs:
           python -m maturin --version
           cargo --version
 
-      # scicore's only runtime dependency.  The wheel is installed with
+      # scirs's only runtime dependency.  The wheel is installed with
       # --no-deps below, so the smoke test needs rsarray from PyPI (its
       # universal2 macOS wheels cover Intel + Apple Silicon).  Pinned to the
       # version whose fixes the test suite relies on (complex convolve/prod,
@@ -88,9 +88,9 @@ jobs:
       - name: Smoke test
         shell: bash
         run: |
-          python -c "import scicore; print('scicore', scicore.__version__)"
-          python -c "import scicore.linalg, scicore.io, scicore.signal, scicore.stats, scicore.spatial, scicore.interpolate, scicore.optimize, scicore.special, scicore.integrate, scicore.sparse, scicore.cluster, scicore.fft, scicore.ndimage, scicore.constants; print('all 14 submodules import OK')"
-          python -m pytest -q test/test_rust_migrations.py test/test_scicore
+          python -c "import scirs; print('scirs', scirs.__version__)"
+          python -c "import scirs.linalg, scirs.io, scirs.signal, scirs.stats, scirs.spatial, scirs.interpolate, scirs.optimize, scirs.special, scirs.integrate, scirs.sparse, scirs.cluster, scirs.fft, scirs.ndimage, scirs.constants; print('all 14 submodules import OK')"
+          python -m pytest -q test/test_rust_migrations.py test/test_scirs
 
   lint:
     name: Lint (rustfmt + clippy)

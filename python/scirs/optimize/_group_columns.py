@@ -2,7 +2,7 @@
 
 import rsarray as np
 
-from scicore._scicore_rs import optimize as _rust_optimize
+from scirs._scirs_rs import optimize as _rust_optimize
 
 
 def group_dense(m, n, A):

@@ -22,7 +22,7 @@ from time import time
 import rsarray as np
 from rsarray import pi
 
-from scicore.special._mptestutils import mpf2float
+from scirs.special._mptestutils import mpf2float
 
 try:
     import mpmath as mp

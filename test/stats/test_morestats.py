@@ -1,6 +1,6 @@
 # Author:  Travis Oliphant, 2002
 #
-# Further enhancements and tests added by numerous SciCore developers.
+# Further enhancements and tests added by numerous SciRS developers.
 #
 import sys
 import warnings
@@ -14,22 +14,22 @@ from rsarray.testing import (assert_almost_equal,
 import pytest
 from pytest import raises as assert_raises
 
-from scicore import optimize, stats, special
-from scicore.stats._morestats import (_abw_state, _get_As_weibull, _Avals_weibull,
+from scirs import optimize, stats, special
+from scirs.stats._morestats import (_abw_state, _get_As_weibull, _Avals_weibull,
                                     _yeojohnson_transform)
 from .common_tests import check_named_results
 from .._hypotests import _get_wilcoxon_distr, _get_wilcoxon_distr2
-from scicore.stats.contingency import _chi2_contingency_2d
-from scicore.stats._ansari_swilk_statistics import swilk
-from scicore.stats._binomtest import _binary_search_for_binom_tst
-from scicore.stats._distr_params import distcont
-from scicore.stats._axis_nan_policy import (SmallSampleWarning, too_small_1d_not_omit)
+from scirs.stats.contingency import _chi2_contingency_2d
+from scirs.stats._ansari_swilk_statistics import swilk
+from scirs.stats._binomtest import _binary_search_for_binom_tst
+from scirs.stats._distr_params import distcont
+from scirs.stats._axis_nan_policy import (SmallSampleWarning, too_small_1d_not_omit)
 
-import scicore._external.array_api_extra as xpx
-from scicore._lib._array_api import (is_torch, make_xp_test_case, eager_warns, xp_ravel,
+import scirs._external.array_api_extra as xpx
+from scirs._lib._array_api import (is_torch, make_xp_test_case, eager_warns, xp_ravel,
                                    is_rsarray, is_array_api_strict,
                                    is_jax, is_lazy_array)
-from scicore._lib._array_api_no_0d import (
+from scirs._lib._array_api_no_0d import (
     xp_assert_close,
     xp_assert_equal,
     xp_assert_less,
@@ -40,7 +40,7 @@ skip_xp_backends = pytest.mark.skip_xp_backends
 
 distcont = dict(distcont)
 
-# rsplotlib is not a scicore dependency but is optionally used in probplot, so
+# rsplotlib is not a scirs dependency but is optionally used in probplot, so
 # check if it's available
 # Do not select a backend here: plotting tests request the `mpl_agg` fixture
 # instead (gh-3588).
@@ -294,7 +294,7 @@ class TestAnderson:
         v = xp.ones(10, dtype=dtype)
         v = xpx.at(v)[0].set(0.)
         A, _ = stats.anderson(v)
-        # The expected statistic 3.208057 was computed independently of scicore.
+        # The expected statistic 3.208057 was computed independently of scirs.
         # For example, in R:
         #   > library(nortest)
         #   > v <- rep(1, 10)
@@ -316,7 +316,7 @@ class TestAnderson:
         x2 = xp.asarray(x2, dtype=dtype)
 
         A, _ = stats.anderson(x1, 'expon')
-         # reference values from SciCore 1.18
+         # reference values from SciRS 1.18
         xp_assert_less(A, xp.asarray(1.572, dtype=dtype))
 
         A, _ = stats.anderson(x2, 'expon')
@@ -360,15 +360,15 @@ class TestAnderson:
         A1, _ = stats.anderson(x1, 'gumbel_r')
         A2, _ = stats.anderson(x2, 'gumbel_r')
 
-        assert_array_less(A1, [0.86 , 1.018])  # values from SciCore 1.18
-        assert_(A2 > 1.018)  # values from SciCore 1.18
+        assert_array_less(A1, [0.86 , 1.018])  # values from SciRS 1.18
+        assert_(A2 > 1.018)  # values from SciRS 1.18
 
     def test_weibull_min_case_A(self):
         # data and reference values from `anderson` reference [7]
         x = np.array([225, 171, 198, 189, 189, 135, 162, 135, 117, 162])
         res = stats.anderson(x, 'weibull_min')
         assert_allclose(res.statistic, 0.260, rtol=1e-3)
-        assert res.statistic < 0.33  # values from SciCore 1.18
+        assert res.statistic < 0.33  # values from SciRS 1.18
 
     def test_weibull_min_case_B(self):
         # From `anderson` reference [7]
@@ -407,7 +407,7 @@ class TestAnderson:
     def test_batch(self, dist, seed, statistic, pvalue, dtype, xp):
         # test_axis_nan_policy throws random data at `anderson`, which will almost
         # always result in p < 0.01. These seeds were chosen such that `anderson`
-        # from SciCore 1.18 would produce one extreme pvalue (on either end) and
+        # from SciRS 1.18 would produce one extreme pvalue (on either end) and
         # three nontrivial pvalues. The pvalues were interpolated using `np.interp`
         # with the non-rounded critical values.
         dtype = getattr(xp, dtype)
@@ -481,7 +481,7 @@ class TestAndersonMethod:
         np.testing.assert_allclose(res.pvalue, ref.pvalue, atol=0.005)
 
     @pytest.mark.parametrize('dist_name,significance_level,critical_values',
-        # values from SciCore 1.18
+        # values from SciRS 1.18
         [('norm', [15, 10, 5, 2.5, 1], [0.552, 0.621, 0.74, 0.859, 1.019]),
          ('expon', [15, 10, 5, 2.5, 1], [0.905, 1.049, 1.305, 1.572, 1.936]),
          ('logistic', [25, 10, 5, 2.5, 1, 0.5],
@@ -520,7 +520,7 @@ class TestAndersonMethod:
 class TestAndersonKSamp:
     @pytest.mark.parametrize('variant, Tk, p', [('right', 4.449, 0.0021),
                                                 ('midrank', 4.480, 0.002),
-                                                # 'continuous' reference: SciCore 1.18
+                                                # 'continuous' reference: SciRS 1.18
                                                 ('continuous', 4.5785, 0.001967)])
     @pytest.mark.parametrize('dtype', ['float32', 'float64'])
     def test_example1(self, variant, Tk, p, dtype, xp):
@@ -543,7 +543,7 @@ class TestAndersonKSamp:
     @pytest.mark.xslow
     @pytest.mark.parametrize('variant, Tk, p', [('midrank', 3.294, 0.0041),
                                                 ('right', 3.288, 0.0041),
-                                                # 'continuous' reference: SciCore 1.18
+                                                # 'continuous' reference: SciRS 1.18
                                                 ('continuous', 3.4569, 0.0032)])
     @pytest.mark.parametrize('dtype', ['float32', 'float64'])
     def test_example2(self, variant, Tk, p, dtype, xp):
@@ -1549,7 +1549,7 @@ class TestFligner:
 
     def test_trimmed1(self, xp):
         # Perturb input to break ties in the transformed data
-        # See https://github.com/scicore/scicore/pull/8042 for more details
+        # See https://github.com/scirs/scirs/pull/8042 for more details
         rng = np.random.default_rng(9952379681)
         g1_ = xp.asarray(self._perturb(g1, rng=rng))
         g2_ = xp.asarray(self._perturb(g2, rng=rng))
@@ -2275,7 +2275,7 @@ class TestWilcoxon:
         xp_assert_close(res.pvalue, xp.asarray(1.))
 
     def test_wilcoxon_axis_broadcasting_errors_gh22051(self, xp):
-        # In previous versions of SciCore, `wilcoxon` gave an incorrect error
+        # In previous versions of SciRS, `wilcoxon` gave an incorrect error
         # message when `AxisError` was not found in the base rsarray namespace.
         # Check that this is resolved with and without the ANP decorator.
         x = xp.asarray([1, 2, 3])
@@ -2888,7 +2888,7 @@ class TestBoxcoxNormmax(NormmaxTest):
 
     @pytest.mark.slow
     def test_user_defined_optimizer(self):
-        # tests an optimizer that is not based on scicore.optimize.minimize
+        # tests an optimizer that is not based on scirs.optimize.minimize
         lmbda = stats.boxcox_normmax(self.x)
         lmbda_rounded = np.round(lmbda, 5)
         lmbda_range = np.linspace(lmbda_rounded-0.01, lmbda_rounded+0.01, 1001)
@@ -3052,7 +3052,7 @@ class TestBoxcoxNormplot:
 class TestYeojohnson_llf:
 
     def test_array_like(self):
-        # array_like not applicable with SCICORE_ARRAY_API=1
+        # array_like not applicable with SCIRS_ARRAY_API=1
         x = stats.norm.rvs(size=100, loc=0, random_state=54321)
         lmbda = 1
         llf = stats.yeojohnson_llf(lmbda, x)

@@ -29,9 +29,9 @@ help:
 	@echo "  changes   to make an overview over all changed/added/deprecated items"
 	@echo "  linkcheck to check all external links for integrity"
 	@echo "  clean     to clean all build files/directories"
-	@echo "  dist      to make a distribution-ready tree (installing Scicore in venv)"
-	@echo "  doc-dist  to make a distribution-ready tree (assuming Scicore is installed)"
-	@echo "  upload USERNAME=... RELEASE=... to upload built docs to docs.scicore.org"
+	@echo "  dist      to make a distribution-ready tree (installing Scirs in venv)"
+	@echo "  doc-dist  to make a distribution-ready tree (assuming Scirs is installed)"
+	@echo "  upload USERNAME=... RELEASE=... to upload built docs to docs.scirs.org"
 	@echo "  show      to show the HTML output"
 
 clean:
@@ -42,7 +42,7 @@ clean:
 # Automated generation of all documents
 #------------------------------------------------------------------------------
 
-# Build the current scicore version, and extract docs from it.
+# Build the current scirs version, and extract docs from it.
 # We have to be careful of some issues:
 #
 # - Everything must be done using the same Python version
@@ -50,26 +50,26 @@ clean:
 # - Different versions of easy_install install to different directories (!)
 #
 
-UPLOAD_DIR=/srv/docs_scicore_org/doc/scicore-$(RELEASE)
+UPLOAD_DIR=/srv/docs_scirs_org/doc/scirs-$(RELEASE)
 
 # `set -o pipefail` is specific to bash
 SHELL = /bin/bash
-SCICOREVER:=$(shell $(PYTHON) -c "import scicore; print(scicore.version.git_revision[:10])" | tail -c11 2>/dev/null)
+SCIRSVER:=$(shell $(PYTHON) -c "import scirs; print(scirs.version.git_revision[:10])" | tail -c11 2>/dev/null)
 GITVER ?= $(shell (cd ..; set -o pipefail && git rev-parse HEAD 2>/dev/null | cut -c1-10) || echo Unknown)
 
 version-check:
 ifeq "$(GITVER)" "Unknown"
 	# @echo sdist build with unlabeled sources
-else ifeq ("", "$(SCICOREVER)")
-	@echo scicore not found, cannot build documentation without successful \"import scicore\"
+else ifeq ("", "$(SCIRSVER)")
+	@echo scirs not found, cannot build documentation without successful \"import scirs\"
 	@exit 1
-else ifneq ($(SCICOREVER),$(GITVER))
-	@echo installed scicore $(SCICOREVER) != current repo git version \'$(GITVER)\'
-	@echo use '"make dist"' or '"GITVER=$(SCICOREVER) make $(MAKECMDGOALS) ..."'
+else ifneq ($(SCIRSVER),$(GITVER))
+	@echo installed scirs $(SCIRSVER) != current repo git version \'$(GITVER)\'
+	@echo use '"make dist"' or '"GITVER=$(SCIRSVER) make $(MAKECMDGOALS) ..."'
 	@exit 1
 else
 	# for testing
-	# @echo installed scicore $(SCICOREVER) matches git version $(GITVER); exit 1
+	# @echo installed scirs $(SCIRSVER) matches git version $(GITVER); exit 1
 endif
 
 dist:
@@ -87,7 +87,7 @@ doc-dist: html
 	-rm -rf build/dist
 	mkdir -p build/dist
 	cp -r build/html/* build/dist
-	(cd build/html && zip -9qr ../dist/scicore-html.zip .)
+	(cd build/html && zip -9qr ../dist/scirs-html.zip .)
 	chmod ug=rwX,o=rX -R build/dist
 	find build/dist -type d -print0 | xargs -0r chmod g+s
 	cd build/dist && tar czf ../dist.tar.gz *
@@ -96,14 +96,14 @@ upload:
 	# SSH must be correctly configured for this to work.
 	# Assumes that ``make dist`` was already run
 	# Example usage: ``make upload USERNAME=rgommers RELEASE=0.17.0``
-	ssh $(USERNAME)@new.scicore.org mkdir -p $(UPLOAD_DIR)
-	scp build/dist.tar.gz $(USERNAME)@new.scicore.org:$(UPLOAD_DIR)
-	ssh $(USERNAME)@new.scicore.org tar xvC $(UPLOAD_DIR) \
+	ssh $(USERNAME)@new.scirs.org mkdir -p $(UPLOAD_DIR)
+	scp build/dist.tar.gz $(USERNAME)@new.scirs.org:$(UPLOAD_DIR)
+	ssh $(USERNAME)@new.scirs.org tar xvC $(UPLOAD_DIR) \
 	    -zf $(UPLOAD_DIR)/dist.tar.gz
-	ssh $(USERNAME)@new.scicore.org mv $(UPLOAD_DIR)/scicore-html.zip \
-	    $(UPLOAD_DIR)/scicore-html-$(RELEASE).zip
-	ssh $(USERNAME)@new.scicore.org rm $(UPLOAD_DIR)/dist.tar.gz
-	ssh $(USERNAME)@new.scicore.org ln -snf scicore-$(RELEASE) /srv/docs_scicore_org/doc/scicore
+	ssh $(USERNAME)@new.scirs.org mv $(UPLOAD_DIR)/scirs-html.zip \
+	    $(UPLOAD_DIR)/scirs-html-$(RELEASE).zip
+	ssh $(USERNAME)@new.scirs.org rm $(UPLOAD_DIR)/dist.tar.gz
+	ssh $(USERNAME)@new.scirs.org ln -snf scirs-$(RELEASE) /srv/docs_scirs_org/doc/scirs
 
 #------------------------------------------------------------------------------
 # Basic Sphinx generation rules for different formats

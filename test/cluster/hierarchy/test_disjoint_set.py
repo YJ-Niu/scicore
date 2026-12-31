@@ -1,7 +1,7 @@
 import pytest
 from pytest import raises as assert_raises
 import rsarray as np
-from scicore.cluster.hierarchy import DisjointSet
+from scirs.cluster.hierarchy import DisjointSet
 import string
 
 

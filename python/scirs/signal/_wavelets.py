@@ -1,5 +1,5 @@
 import rsarray as np
-from scicore.signal._signaltools import convolve
+from scirs.signal._signaltools import convolve
 
 
 def _ricker(points, a):

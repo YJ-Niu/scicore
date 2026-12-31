@@ -3,8 +3,8 @@ import pytest
 import rsarray as np
 from rsarray.testing import assert_allclose, assert_array_equal
 
-import scicore.special as sc
-from scicore.special._testutils import FuncData
+import scirs.special as sc
+from scirs.special._testutils import FuncData
 
 
 INVALID_POINTS = [

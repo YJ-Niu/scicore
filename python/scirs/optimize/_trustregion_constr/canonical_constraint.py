@@ -1,5 +1,5 @@
 import rsarray as np
-import scicore.sparse as sps
+import scirs.sparse as sps
 
 
 class CanonicalConstraint:

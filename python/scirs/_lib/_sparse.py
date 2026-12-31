@@ -29,7 +29,7 @@ def issparse(x):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csr_array, csr_matrix, issparse
+    >>> from scirs.sparse import csr_array, csr_matrix, issparse
     >>> issparse(csr_matrix([[5]]))  # doctest: +SKIP
     True
     >>> issparse(csr_array([[5]]))

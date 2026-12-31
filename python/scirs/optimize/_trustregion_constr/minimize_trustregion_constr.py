@@ -1,6 +1,6 @@
 import time
 import rsarray as np
-from scicore.sparse.linalg import LinearOperator
+from scirs.sparse.linalg import LinearOperator
 from .._differentiable_functions import VectorFunction
 from .._constraints import (
     NonlinearConstraint, LinearConstraint, PreparedConstraint, Bounds, strict_bounds)

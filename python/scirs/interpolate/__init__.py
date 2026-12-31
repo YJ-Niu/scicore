@@ -1,9 +1,9 @@
 """
 ========================================
-Interpolation (:mod:`scicore.interpolate`)
+Interpolation (:mod:`scirs.interpolate`)
 ========================================
 
-.. currentmodule:: scicore.interpolate
+.. currentmodule:: scirs.interpolate
 
 Sub-package for functions and objects used in interpolation.
 
@@ -58,7 +58,7 @@ Multivariate interpolation
 
 .. seealso::
 
-    `scicore.ndimage.map_coordinates`,
+    `scirs.ndimage.map_coordinates`,
     :ref:`An example wrapper for map_coordinates <tutorial-interpolate_cartesian-grids>`
 
 
@@ -184,8 +184,8 @@ Additional tools
 
 .. seealso::
 
-   `scicore.ndimage.map_coordinates`,
-   `scicore.ndimage.spline_filter`,
+   `scirs.ndimage.map_coordinates`,
+   `scirs.ndimage.spline_filter`,
 
 """
 from ._interpolate import *
@@ -217,7 +217,7 @@ from ._bary_rational import *
 
 __all__ = [s for s in dir() if not s.startswith('_')]
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester
 

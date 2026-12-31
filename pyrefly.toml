@@ -1,15 +1,15 @@
-project-includes = ["scicore"]
-project-excludes = ["scicore/*/tests/**"]
+project-includes = ["scirs"]
+project-excludes = ["scirs/*/tests/**"]
 
 ignore-missing-imports = [
     # pyrefly can't find these on some machines
-    "scicore.__config__",
-    "scicore.version",
+    "scirs.__config__",
+    "scirs.version",
     # vendoring
-    "scicore._external.*",
+    "scirs._external.*",
     # deps with no types
     "pytest_run_parallel",
-    "scicore_doctest.*",
+    "scirs_doctest.*",
     "sksparse.*",
     # missing deps
     "cupyx.*",
@@ -19,54 +19,54 @@ ignore-missing-imports = [
     "convert",
     "tempita",
     # extension modules with no stubs
-    "scicore._scicore_rs",
-    "scicore._lib._uarray._uarray",
-    "scicore.fft._duccfft.pyduccfft",
-    "scicore.integrate._dop",
-    "scicore.integrate._odepack",
-    "scicore.integrate._quadpack",
-    "scicore.integrate._vode",
-    "scicore.interpolate._dierckx",
-    "scicore.interpolate._fitpack",
-    "scicore.linalg._batched_linalg",
-    "scicore.linalg._decomp_update",
-    "scicore.linalg._fblas",
-    "scicore.linalg._fblas_64",
-    "scicore.linalg._flapack",
-    "scicore.linalg._flapack_64",
-    "scicore.linalg._internal_matfuncs",
-    "scicore.optimize._highspy._core",
-    "scicore.optimize._lbfgsb",
-    "scicore.optimize._lsap",
-    "scicore.optimize._minpack",
-    "scicore.optimize._moduleTNC",
-    "scicore.optimize._pava_pybind",
-    "scicore.optimize._slsqplib",
-    "scicore.optimize._zeros",
-    "scicore.ndimage._nd_image",
-    "scicore.ndimage._ni_label",
-    "scicore.ndimage._rank_filter_1d",
-    "scicore.signal._sigtools",
-    "scicore.sparse._sparsetools",
-    "scicore.sparse.linalg._dsolve._superlu",
-    "scicore.sparse.linalg._eigen.arpack._arpacklib",
-    "scicore.spatial.distance._distance_pybind",
-    "scicore.spatial.distance._distance_wrap",
-    "scicore.spatial.cKDTree", # TODO(lucascolley): figure out why this is needed, I can't reproduce locally
-    "scicore.special._gufuncs",
-    "scicore.special._special_ufuncs",
+    "scirs._scirs_rs",
+    "scirs._lib._uarray._uarray",
+    "scirs.fft._duccfft.pyduccfft",
+    "scirs.integrate._dop",
+    "scirs.integrate._odepack",
+    "scirs.integrate._quadpack",
+    "scirs.integrate._vode",
+    "scirs.interpolate._dierckx",
+    "scirs.interpolate._fitpack",
+    "scirs.linalg._batched_linalg",
+    "scirs.linalg._decomp_update",
+    "scirs.linalg._fblas",
+    "scirs.linalg._fblas_64",
+    "scirs.linalg._flapack",
+    "scirs.linalg._flapack_64",
+    "scirs.linalg._internal_matfuncs",
+    "scirs.optimize._highspy._core",
+    "scirs.optimize._lbfgsb",
+    "scirs.optimize._lsap",
+    "scirs.optimize._minpack",
+    "scirs.optimize._moduleTNC",
+    "scirs.optimize._pava_pybind",
+    "scirs.optimize._slsqplib",
+    "scirs.optimize._zeros",
+    "scirs.ndimage._nd_image",
+    "scirs.ndimage._ni_label",
+    "scirs.ndimage._rank_filter_1d",
+    "scirs.signal._sigtools",
+    "scirs.sparse._sparsetools",
+    "scirs.sparse.linalg._dsolve._superlu",
+    "scirs.sparse.linalg._eigen.arpack._arpacklib",
+    "scirs.spatial.distance._distance_pybind",
+    "scirs.spatial.distance._distance_wrap",
+    "scirs.spatial.cKDTree", # TODO(lucascolley): figure out why this is needed, I can't reproduce locally
+    "scirs.special._gufuncs",
+    "scirs.special._special_ufuncs",
 ]
 replace-imports-with-any = [
     # missing attributes from modules
-    "scicore.linalg.blas.dtrsm",
-    "scicore.sparse.linalg._propack.*",
+    "scirs.linalg.blas.dtrsm",
+    "scirs.sparse.linalg._propack.*",
 ]
 
 check-unannotated-defs = false
 errors = { "redundant-cast" = "error" }
 
-# there are currently 960 `bad-override` errors in `scicore/stats/**`, most of which
+# there are currently 960 `bad-override` errors in `scirs/stats/**`, most of which
 # are caused by violations of Liskov's substitution principle in the distributions
 [[sub-config]]
-matches = "scicore/stats/**/*.py"
+matches = "scirs/stats/**/*.py"
 errors = { "bad-override" = "ignore" }

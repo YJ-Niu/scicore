@@ -2,7 +2,7 @@
 
 import rsarray as np
 
-from scicore._scicore_rs import signal as _rust_signal
+from scirs._scirs_rs import signal as _rust_signal
 
 _correlate_float = _rust_signal._correlate_nd_float
 _correlate_signed = _rust_signal._correlate_nd_signed

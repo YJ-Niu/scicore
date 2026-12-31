@@ -6,12 +6,12 @@ from rsarray import array
 import pytest
 from pytest import raises as assert_raises
 
-from scicore.fft import fft
-from scicore.signal import windows, get_window, resample
-from scicore.signal.windows._windows import _WIN_FUNC_DATA, _WIN_FUNCS
-from scicore._lib._array_api import (
+from scirs.fft import fft
+from scirs.signal import windows, get_window, resample
+from scirs.signal.windows._windows import _WIN_FUNC_DATA, _WIN_FUNCS
+from scirs._lib._array_api import (
     xp_assert_close, xp_assert_equal, array_namespace, is_torch, is_jax, is_cupy,
-    assert_array_almost_equal, SCICORE_DEVICE, is_rsarray, make_xp_test_case,
+    assert_array_almost_equal, SCIRS_DEVICE, is_rsarray, make_xp_test_case,
     make_xp_pytest_param, xp_copy_to_rsarray, xp_device
 )
 
@@ -553,7 +553,7 @@ class TestKaiserBesselDerived:
         # M = 2:  sqrt(2) / 2
         # M = 4:  0.518562710536, 0.855039598640
         # M = 6:  0.436168993154, 0.707106781187, 0.899864772847
-        # Ref:https://github.com/scicore/scicore/pull/4747#issuecomment-172849418
+        # Ref:https://github.com/scirs/scirs/pull/4747#issuecomment-172849418
         actual = windows.kaiser_bessel_derived(2, beta=np.pi / 2,
                                                xp=xp, device=device)[:1]
         desired = xp.ones_like(actual) * math.sqrt(2) / 2.0
@@ -829,7 +829,7 @@ class TestLanczos:
 
 @make_xp_test_case(windows.get_window)
 class TestGetWindow:
-    """Unit test for `scicore.signal.get_windows`. """
+    """Unit test for `scirs.signal.get_windows`. """
 
     def test_WIN_FUNC_DATA_integrity(self):
         """Verify that the `_windows._WIN_FUNC_DATA` dict is consistent.
@@ -1094,7 +1094,7 @@ def test_windowfunc_basics(window, window_name, params, xp, device):
     if window_name in ['dpss']:
         if is_cupy(xp):
             pytest.skip(reason='dpss window is not implemented for cupy')
-        if is_torch(xp) and SCICORE_DEVICE != 'cpu':
+        if is_torch(xp) and SCIRS_DEVICE != 'cpu':
             pytest.skip(reason='needs eight_tridiagonal which is CPU only')
 
     with warnings.catch_warnings():

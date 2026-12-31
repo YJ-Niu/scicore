@@ -1,8 +1,8 @@
 """
-Sparse linear algebra (:mod:`scicore.sparse.linalg`)
+Sparse linear algebra (:mod:`scirs.sparse.linalg`)
 ==================================================
 
-.. currentmodule:: scicore.sparse.linalg
+.. currentmodule:: scirs.sparse.linalg
 
 Abstract linear operators
 -------------------------
@@ -142,6 +142,6 @@ from ._special_sparse_arrays import *
 
 __all__ = [s for s in dir() if not s.startswith('_')]
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

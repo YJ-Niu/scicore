@@ -1,9 +1,9 @@
 from collections.abc import Iterable
 import rsarray as np
 
-from scicore._lib._util import _asarray_validated, _apply_over_batch
-from scicore.linalg._special_matrices import block_diag
-from scicore.linalg._misc import LinAlgError
+from scirs._lib._util import _asarray_validated, _apply_over_batch
+from scirs.linalg._special_matrices import block_diag
+from scirs.linalg._misc import LinAlgError
 from .lapack import _compute_lwork, get_lapack_funcs
 
 __all__ = ['cossin']
@@ -94,8 +94,8 @@ def cossin(X, p=None, q=None, separate=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import cossin
-    >>> from scicore.stats import unitary_group
+    >>> from scirs.linalg import cossin
+    >>> from scirs.stats import unitary_group
     >>> x = unitary_group.rvs(4)
     >>> u, cs, vdh = cossin(x, p=2, q=2)
     >>> np.allclose(x, u @ cs @ vdh)

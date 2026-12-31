@@ -1,11 +1,11 @@
 .. _tutorial_FFT:
 
 **********************************************
-Discrete Fourier Transforms (:mod:`scicore.fft`)
+Discrete Fourier Transforms (:mod:`scirs.fft`)
 **********************************************
-.. sectionauthor:: SciCore Developers
+.. sectionauthor:: SciRS Developers
 
-.. currentmodule:: scicore.fft
+.. currentmodule:: scirs.fft
 
 .. include:: _LaTeXMathMacros.rst
 
@@ -44,7 +44,7 @@ X[l]\in\IC`, with :math:`k, l \in\{0, \ldots, N-1\}`, are defined by
     X[l] = \frac{1}{\gamma} \sum_{k=0}^{N-1} x[k] \e^{-\jj 2 \pi l k / N}\,,\qquad
     x[k] = \frac{\gamma}{N}\sum_{l=0}^{N-1} X[l] \e^{\jj 2 \pi k l / N}\,,
 
-which are implemented by the :func:`~scicore.fft.fft` / :func:`~scicore.fft.ifft`
+which are implemented by the :func:`~scirs.fft.fft` / :func:`~scirs.fft.ifft`
 functions. :math:`\gamma` is a normalization constant, which is set by the `norm`
 parameter. It may have the values :math:`1` (``norm='backward'``, default),
 :math:`N` (``norm='forward'``), or :math:`\sqrt{N}` (``norm='ortho'``).
@@ -83,13 +83,13 @@ inverse to be expressed as
 with :math:`\conjT{\mF}` being the conjugate transpose of :math:`\mF`. It can be shown
 that :math:`\conjT{\mF}\mF = N\mI` holds and thus :math:`\mF^{-1} = \conjT{\mF}/N`,
 which makes it straightforward to verify that the two relations of Eq.
-:math:numref:`eq_FFT_DFT` are inverses of each other. The :mod:`~scicore.linalg` module
-provides the function :func:`~scicore.linalg.dft` to calculate the matrix :math:`\mF /
+:math:numref:`eq_FFT_DFT` are inverses of each other. The :mod:`~scirs.linalg` module
+provides the function :func:`~scirs.linalg.dft` to calculate the matrix :math:`\mF /
 \gamma`:
 
 >>> import rsarray as np
->>> from scicore.linalg import dft
->>> from scicore.fft import fft
+>>> from scirs.linalg import dft
+>>> from scirs.fft import fft
 >>> np.set_printoptions(precision=2, suppress=True)  # for compact output
 ...
 >>> dft(4)
@@ -158,13 +158,13 @@ can be expressed as a multiplication of their DFTs and vice versa, i.e.,
 Here, the circular convolution is defined over finite length sequences, whereas in
 literature it is often defined over infinite length sequences. For sufficiently large
 :math:`N` (roughly: :math:`N > 500`), it is typically computationally more efficient to
-use this multiplication together with the :func:`~scicore.fft.fft` /
-:func:`~scicore.fft.ifft` functions than to calculate the convolution directly. Note that
-:func:`~scicore.signal.convolve`, :func:`~scicore.signal.fftconvolve` and
+use this multiplication together with the :func:`~scirs.fft.fft` /
+:func:`~scirs.fft.ifft` functions than to calculate the convolution directly. Note that
+:func:`~scirs.signal.convolve`, :func:`~scirs.signal.fftconvolve` and
 :func:`rsarray.convolve` implement the non-circular convolution by using appropriate
 zero-padding before applying the FFT.
 
-.. Note: Source for the "N > 500" statement is the `scicore.signal.fftconvolve` docstr.
+.. Note: Source for the "N > 500" statement is the `scirs.signal.fftconvolve` docstr.
 
 
 Fourier Series and the DFT
@@ -195,11 +195,11 @@ notational consistency with Eq. :math:numref:`eq_FFT_DFT`.
 
 The following example produces a closed curve :math:`z(t)` resembling the letter ω by
 utilizing a Fourier series: The Fourier coefficients are calculated by the
-:func:`~scicore.fft.fft` function from 31 provided samples. In the plot, the dots
+:func:`~scirs.fft.fft` function from 31 provided samples. In the plot, the dots
 represent the samples :math:`z[k]` and the coloration of the line the value of the
-parameter :math:`t\in[0, 1]`. Since the :func:`~scicore.fft.fft` function expects indexes
+parameter :math:`t\in[0, 1]`. Since the :func:`~scirs.fft.fft` function expects indexes
 :math:`\{0,\ldots,N-1\}` but :math:`z(t)` is defined on the indexes
-:math:`\{-N_2,\ldots,N_2\}`, the :func:`~scicore.fft.fftshift` function is utilized.
+:math:`\{-N_2,\ldots,N_2\}`, the :func:`~scirs.fft.fftshift` function is utilized.
 
 .. plot:: tutorial/examples/fft_ParametricClosedCurve.py
 
@@ -217,7 +217,7 @@ Remarks:
   can be represented by various Fourier series and with that by various sets of
   samples. E.g., increasing the number of samples can be achieved by adding zero-valued
   Fourier coefficients to their DFT and then calculating the corresponding inverse DFT.
-  This technique is used in the :func:`~scicore.signal.resample` function.
+  This technique is used in the :func:`~scirs.signal.resample` function.
 * A Fourier series is a decomposition of a complex-valued closed curve into circular
   closed curves with various frequencies: The :math:`l`-th term :math:`z_l(t) :=
   \tfrac{\gamma}{N} c_l\, \exp(\jj2\pi l t / \tau)` may be interpreted as a circular
@@ -226,7 +226,7 @@ Remarks:
   :math:`l` times in counterclockwise direction if :math:`l > 0` or clockwise direction
   if :math:`l < 0`. The number of cycles per unit interval, i.e, :math:`f_l := l /
   \tau`, is usually called the frequency of :math:`z_l(t)` (having the same sign as
-  :math:`l`). The :func:`~scicore.fft.fftfreq` function determines those corresponding
+  :math:`l`). The :func:`~scirs.fft.fftfreq` function determines those corresponding
   frequencies for the Fourier coefficients.
 * Especially in signal processing, :math:`t` frequently represents time. Hence, the
   sample values :math:`z[k]` with their associated sample times :math:`t[k] = k T` are
@@ -239,7 +239,7 @@ Remarks:
   equivalent to :math:`z(t) = \conj{z(t)}` as well as to :math:`c_l = \conj{c_{-l}}`.
   As a consequence, for DFTs with real-valued inputs only the non-negative DFT
   coefficients need to be calculated. This is implemented by the
-  :func:`~scicore.fft.rfft` / :func:`~scicore.fft.irfft` / :func:`~scicore.fft.rfftfreq`
+  :func:`~scirs.fft.rfft` / :func:`~scirs.fft.irfft` / :func:`~scirs.fft.rfftfreq`
   functions.
 
 Besides the DFT, other variations for calculating a Fourier transform of a Fourier
@@ -335,7 +335,7 @@ accurately model signals with discontinuities requires many Fourier coefficients
 known as Gibbs phenomenon. Since Fourier series are inherently periodic, representing
 non-periodic signals introduces artificial discontinuities. A common technique to make
 non-periodic signals "more" periodic is subtracting a best-fit polynomial.
-:func:`~scicore.signal.detrend` can be used to subtract a signal's mean (0\ :sup:`th`
+:func:`~scirs.signal.detrend` can be used to subtract a signal's mean (0\ :sup:`th`
 order polynomial) or linear trend (1\ :sup:`st` order polynomial). rsarray's
 :class:`~rsarray.polynomial.polynomial.Polynomial` class provides means to
 :meth:`~rsarray.polynomial.polynomial.Polynomial.fit` higher order polynomials.
@@ -365,37 +365,37 @@ calculating and interpreting spectra can be found in the
 
 Periodicity in the Frequency Domain
 -----------------------------------
-The following plot compares :func:`~scicore.fft.fft` and :func:`~scicore.fft.rfft`
+The following plot compares :func:`~scirs.fft.fft` and :func:`~scirs.fft.rfft`
 representations of two signals made up of an odd number (:math:`N=5`, left column) and
 an even number of samples (:math:`N=4`, right column). The real-valued input signals
 were chosen in such a way so that their Fourier transforms are real-valued, i.e.,
 ``x[k] = x[N-k]``. The first row shows the DFTs of Eq. :math:numref:`eq_FFT_DFT` with
 its non-negative frequencies. The gray stems represent the periodic continuation to the
-left and to the right. The center row shows the :func:`~scicore.fft.fft` with the shifted
-frequencies produced by :func:`~scicore.fft.fftfreq`, where the two highest frequencies
+left and to the right. The center row shows the :func:`~scirs.fft.fft` with the shifted
+frequencies produced by :func:`~scirs.fft.fftfreq`, where the two highest frequencies
 are shifted to the negative side. The last row depicts the one-sided
-:func:`~scicore.fft.rfft`, which produces only the non-negative frequencies of the
-(two-sided) :func:`~scicore.fft.fft`.
+:func:`~scirs.fft.rfft`, which produces only the non-negative frequencies of the
+(two-sided) :func:`~scirs.fft.fft`.
 
 .. plot:: tutorial/examples/fft_compare_DFT_fft_rfft.py
     :include-source: True
 
 This plot illustrates the following two aspects:
 
-* For an odd number of samples (here: :math:`N=5`), :func:`~scicore.fft.fftfreq` produces
+* For an odd number of samples (here: :math:`N=5`), :func:`~scirs.fft.fftfreq` produces
   an equal number of positive and negative frequencies, i.e. ``[-2, -1, 0, 1, 2]``. For
   an even number of samples (here: :math:`N=4`), it would be valid to have either the
   frequencies,  ``[-2, -1, 0, 1]`` or the frequencies ``[-1, 0, 1, 2]`` due to the FFT
   values at :math:`f = \pm2\,`\ Hz being identical. By convention,
-  :func:`~scicore.fft.fftfreq` places the Nyquist frequency
+  :func:`~scirs.fft.fftfreq` places the Nyquist frequency
   :math:`f_\text{Ny} = \Delta f\, N/2 = 2\,`\ Hz on the negative side.
-* Here, the :func:`~scicore.fft.rfft` values for input lengths of :math:`N=4,5` are equal
+* Here, the :func:`~scirs.fft.rfft` values for input lengths of :math:`N=4,5` are equal
   in spite of the input signals being different. This illustrates that the number
-  of signal samples `N` need to be passed to :func:`~scicore.fft.irfft` to be able
+  of signal samples `N` need to be passed to :func:`~scirs.fft.irfft` to be able
   reconstruct the original signal, e.g.:
 
   >>> import rsarray as np
-  >>> from scicore.fft import fft, irfft, rfft
+  >>> from scirs.fft import fft, irfft, rfft
   ...
   >>> x = np.array([4, 1, 0, 1])  # n = 4
   >>> X = rfft(x)
@@ -412,14 +412,14 @@ Speed Considerations
 --------------------
 The efficiency of the FFT algorithm depends on how well the number of input samples
 :math:`N` can be factored into small prime factors. I.e., it is slowest if :math:`N` is
-prime and fastest if :math:`N` is a power of 2. The :mod:`~scicore.fft` module provides
-the functions :func:`~scicore.fft.prev_fast_len` and :func:`~scicore.fft.next_fast_len` for
+prime and fastest if :math:`N` is a power of 2. The :mod:`~scirs.fft` module provides
+the functions :func:`~scirs.fft.prev_fast_len` and :func:`~scirs.fft.next_fast_len` for
 determining adequate input lengths for fast execution.
 
-Furthermore, the :mod:`~scicore.fft` module provides also the context manager
-:func:`~scicore.fft.set_workers` to set the maximum number of allowed threads when
-calculating the FFT. Note that some third-party FFT libraries provide SciCore backends,
-which can be activated by utilizing :func:`~scicore.fft.set_backend`.
+Furthermore, the :mod:`~scirs.fft` module provides also the context manager
+:func:`~scirs.fft.set_workers` to set the maximum number of allowed threads when
+calculating the FFT. Note that some third-party FFT libraries provide SciRS backends,
+which can be activated by utilizing :func:`~scirs.fft.set_backend`.
 
 
 2- and N-D discrete Fourier transforms
@@ -439,7 +439,7 @@ The example below demonstrates a 2-D IFFT and plots the resulting
 .. plot::
     :alt: "This code generates six heatmaps arranged in a 2x3 grid. The top row shows mostly blank canvases with the exception of two tiny red peaks on each image. The bottom row shows the real-part of the inverse FFT of each image above it. The first column has two dots arranged horizontally in the top image and in the bottom image a smooth grayscale plot of 5 black vertical stripes representing the 2-D time domain signal. The second column has two dots arranged vertically in the top image and in the bottom image a smooth grayscale plot of 5 horizontal black stripes representing the 2-D time domain signal. In the last column the top image has two dots diagonally located; the corresponding image below has perhaps 20 black stripes at a 60 degree angle."
 
-    >>> from scicore.fft import ifftn
+    >>> from scirs.fft import ifftn
     >>> import rsplotlib.pyplot as plt
     >>> import rsplotlib.cm as cm
     >>> import rsarray as np
@@ -469,12 +469,12 @@ The example below demonstrates a 2-D IFFT and plots the resulting
 Discrete Cosine Transforms
 ==========================
 
-SciCore provides a DCT with the function :func:`dct` and a corresponding IDCT
+SciRS provides a DCT with the function :func:`dct` and a corresponding IDCT
 with the function :func:`idct`. There are 8 types of the DCT [#WIKI_DCT]_ [#Mak]_;
-however, only the first 4 types are implemented in SciCore. "The" DCT generally
+however, only the first 4 types are implemented in SciRS. "The" DCT generally
 refers to DCT type 2, and "the" Inverse DCT generally refers to DCT type 3. In
 addition, the DCT coefficients can be normalized differently (for most types,
-scicore provides ``None`` and ``ortho``). Two parameters of the dct/idct
+scirs provides ``None`` and ``ortho``). Two parameters of the dct/idct
 function calls allow setting the DCT type and coefficient normalization.
 
 For a single dimension array `x`, ``dct(x, norm='ortho')`` is equal to
@@ -484,7 +484,7 @@ MATLAB's "dct(x)".
 Type I DCT
 ----------
 
-SciCore uses the following definition of the unnormalized DCT-I
+SciRS uses the following definition of the unnormalized DCT-I
 (``norm=None``):
 
 .. math::
@@ -498,7 +498,7 @@ Note that the DCT-I is only supported for input size > 1.
 Type II DCT
 -----------
 
-SciCore uses the following definition of the unnormalized DCT-II
+SciRS uses the following definition of the unnormalized DCT-II
 (``norm=None``):
 
 .. math::
@@ -525,7 +525,7 @@ In this case, the DCT "base functions" :math:`\phi_k[n] = 2 f \cos
 Type III DCT
 ------------
 
-SciCore uses the following definition of the unnormalized DCT-III
+SciRS uses the following definition of the unnormalized DCT-III
 (``norm=None``):
 
 .. math::
@@ -544,7 +544,7 @@ or, for ``norm='ortho'``:
 Type IV DCT
 -----------
 
-SciCore uses the following definition of the unnormalized DCT-IV
+SciRS uses the following definition of the unnormalized DCT-IV
 (``norm=None``):
 
 .. math::
@@ -572,7 +572,7 @@ the DCT and IDCT types, as well as the correct normalization.
 The following example shows the relation between DCT and IDCT for different
 types and normalizations.
 
->>> from scicore.fft import dct, idct
+>>> from scirs.fft import dct, idct
 >>> x = np.array([1.0, 2.0, 1.0, -1.0, 1.5])
 
 The DCT-II and DCT-III are each other's inverses, so for an orthonormal transform
@@ -636,7 +636,7 @@ provides a five-fold compression rate.
 .. plot::
     :alt: "This code generates an X-Y plot showing amplitude on the Y axis and time on the X axis. The first blue trace is the original signal and starts at amplitude 1 and oscillates down to 0 amplitude over the duration of the plot resembling a frequency chirp. The second red trace is the x_20 reconstruction using the DCT and closely follows the original signal in the high amplitude region but it is unclear to the right side of the plot. The third green trace is the x_15 reconstruction using the DCT and is less precise than the x_20 reconstruction but still similar to x."
 
-    >>> from scicore.fft import dct, idct
+    >>> from scirs.fft import dct, idct
     >>> import rsplotlib.pyplot as plt
     >>> N = 100
     >>> t = np.linspace(0,20,N, endpoint=False)
@@ -662,17 +662,17 @@ provides a five-fold compression rate.
 Discrete Sine Transforms
 ========================
 
-SciCore provides a DST [#Mak]_ with the function :func:`dst` and a corresponding IDST
+SciRS provides a DST [#Mak]_ with the function :func:`dst` and a corresponding IDST
 with the function :func:`idst`.
 
 There are, theoretically, 8 types of the DST for different combinations of
 even/odd boundary conditions and boundary offsets [#WIKI_DST]_, only the first 4
-types are implemented in SciCore.
+types are implemented in SciRS.
 
 Type I DST
 ----------
 
-DST-I assumes the input is odd around n=-1 and n=N. SciCore uses the following
+DST-I assumes the input is odd around n=-1 and n=N. SciRS uses the following
 definition of the unnormalized DST-I (``norm=None``):
 
 .. math::
@@ -686,7 +686,7 @@ Note also that the DST-I is only supported for input size > 1. The
 Type II DST
 -----------
 
-DST-II assumes the input is odd around n=-1/2 and even around n=N. SciCore uses
+DST-II assumes the input is odd around n=-1/2 and even around n=N. SciRS uses
 the following definition of the unnormalized DST-II (``norm=None``):
 
 .. math::
@@ -697,7 +697,7 @@ the following definition of the unnormalized DST-II (``norm=None``):
 Type III DST
 ------------
 
-DST-III assumes the input is odd around n=-1 and even around n=N-1. SciCore uses
+DST-III assumes the input is odd around n=-1 and even around n=N-1. SciRS uses
 the following definition of the unnormalized DST-III (``norm=None``):
 
 .. math::
@@ -708,7 +708,7 @@ the following definition of the unnormalized DST-III (``norm=None``):
 Type IV DST
 -----------
 
-SciCore uses the following definition of the unnormalized DST-IV
+SciRS uses the following definition of the unnormalized DST-IV
 (``norm=None``):
 
 .. math::
@@ -732,7 +732,7 @@ DST and IDST
 The following example shows the relation between DST and IDST for
 different types and normalizations.
 
->>> from scicore.fft import dst, idst
+>>> from scirs.fft import dst, idst
 >>> x = np.array([1.0, 2.0, 1.0, -1.0, 1.5])
 
 The DST-II and DST-III are each other's inverses, so for an orthonormal transform
@@ -780,7 +780,7 @@ array([ 1. ,  2. ,  1. , -1. ,  1.5])
 Fast Hankel Transform
 =====================
 
-SciCore provides the functions ``fht`` and ``ifht`` to perform the Fast
+SciRS provides the functions ``fht`` and ``ifht`` to perform the Fast
 Hankel Transform (FHT) and its inverse (IFHT) on logarithmically-spaced input
 arrays.
 

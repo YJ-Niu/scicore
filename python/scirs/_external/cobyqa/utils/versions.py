@@ -29,7 +29,7 @@ def _get_deps_info():
     dict
         Versions of the dependencies.
     """
-    deps = ["cobyqa", "rsarray", "scicore", "setuptools", "pip"]
+    deps = ["cobyqa", "rsarray", "scirs", "setuptools", "pip"]
     deps_info = {}
     for module in deps:
         try:

@@ -5,7 +5,7 @@ from types import GenericAlias
 
 class _ProbabilityDistribution(ABC):
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     @abstractmethod
@@ -91,7 +91,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
         Retrieve the support of the distribution:
@@ -141,14 +141,14 @@ class _ProbabilityDistribution(ABC):
             Not all `method` options are available for all distributions.
             If the selected `method` is not available, a `NotImplementedError``
             will be raised.
-        rng : `rsarray.random.Generator` or `scicore.stats.qmc.QMCEngine`, optional
+        rng : `rsarray.random.Generator` or `scirs.stats.qmc.QMCEngine`, optional
             Pseudo- or quasi-random number generator state. When `rng` is None,
             a new `rsarray.random.Generator` is created using entropy from the
             operating system. Types other than `rsarray.random.Generator` and
-            `scicore.stats.qmc.QMCEngine` are passed to `rsarray.random.default_rng`
+            `scirs.stats.qmc.QMCEngine` are passed to `rsarray.random.default_rng`
             to instantiate a ``Generator``.
 
-            If `rng` is an instance of `scicore.stats.qmc.QMCEngine` configured to use
+            If `rng` is an instance of `scirs.stats.qmc.QMCEngine` configured to use
             scrambling and `shape` is not empty, then each slice along the zeroth
             axis of the result is a "quasi-independent", low-discrepancy sequence;
             that is, they are distinct sequences that can be treated as statistically
@@ -168,7 +168,7 @@ class _ProbabilityDistribution(ABC):
         Instantiate a distribution with the desired parameters:
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=0., b=1.)
 
         Generate a pseudorandom sample:
@@ -280,7 +280,7 @@ class _ProbabilityDistribution(ABC):
         -----
         Not all distributions have finite moments of all orders; moments of some
         orders may be undefined or infinite. If a formula for the moment is not
-        specifically implemented for the chosen distribution, SciCore will attempt
+        specifically implemented for the chosen distribution, SciRS will attempt
         to compute the moment via a generic method, which may yield a finite
         result where none exists. This is not a critical bug, but an opportunity
         for an enhancement.
@@ -339,7 +339,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Normal(mu=1., sigma=2.)
 
         Evaluate the first raw moment:
@@ -441,12 +441,12 @@ class _ProbabilityDistribution(ABC):
         for discrete and circular distributions, it raises a ``NotImplementedError``.
 
         L-moments are only defined for distributions with finite mean. If a formula for
-        the L-moment is not specifically implemented for the chosen distribution, SciCore
+        the L-moment is not specifically implemented for the chosen distribution, SciRS
         will attempt to compute the moment via a generic method, which may yield a
         finite result where none exists. This is not a critical bug, but an opportunity
         for an enhancement.
 
-        SciCore offers only basic capabilities for working with L-moments. For more advanced
+        SciRS offers only basic capabilities for working with L-moments. For more advanced
         features, consider the ``lmo`` package [2]_.
 
         References
@@ -460,7 +460,7 @@ class _ProbabilityDistribution(ABC):
         Instantiate a distribution with the desired parameters:
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Normal(mu=1., sigma=2.)
 
         Evaluate the first L-moment:
@@ -524,7 +524,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Normal(mu=1., sigma=2.)
 
         Evaluate the variance:
@@ -599,7 +599,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=0., b=10.)
 
         Compute the median:
@@ -668,7 +668,7 @@ class _ProbabilityDistribution(ABC):
         #. return a local maximum which may or may not be a global maximum.
 
         If a formula for the mode is not specifically implemented for the
-        chosen distribution, SciCore will attempt to compute the mode
+        chosen distribution, SciRS will attempt to compute the mode
         numerically, which may not meet the user's preferred definition of a
         mode. In such cases, the user is encouraged to subclass the
         distribution and override ``mode``.
@@ -682,7 +682,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Normal(mu=1., sigma=2.)
 
         Evaluate the mode:
@@ -748,7 +748,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Normal(mu=1., sigma=2.)
 
         Evaluate the variance:
@@ -801,7 +801,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Normal(mu=1., sigma=2.)
 
         Evaluate the standard deviation:
@@ -856,7 +856,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Normal(mu=1., sigma=2.)
 
         Evaluate the skewness:
@@ -926,7 +926,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Normal(mu=1., sigma=2.)
 
         Evaluate the kurtosis:
@@ -1011,7 +1011,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=-1., b=1.)
 
         Evaluate the PDF at the desired argument:
@@ -1098,7 +1098,7 @@ class _ProbabilityDistribution(ABC):
         Instantiate a distribution with the desired parameters:
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=-1.0, b=1.0)
 
         Evaluate the log-PDF at the desired argument:
@@ -1168,7 +1168,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Binomial(n=10, p=0.5)
 
         Evaluate the PMF at the desired argument:
@@ -1248,7 +1248,7 @@ class _ProbabilityDistribution(ABC):
         Instantiate a distribution with the desired parameters:
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Binomial(n=10, p=0.5)
 
         Evaluate the log-PMF at the desired argument:
@@ -1374,7 +1374,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
         Evaluate the CDF at the desired argument:
@@ -1466,7 +1466,7 @@ class _ProbabilityDistribution(ABC):
         Instantiate a distribution with the desired parameters:
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
         Evaluate the inverse CDF at the desired argument:
@@ -1594,7 +1594,7 @@ class _ProbabilityDistribution(ABC):
         Instantiate a distribution with the desired parameters:
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
         Evaluate the CCDF at the desired argument:
@@ -1680,7 +1680,7 @@ class _ProbabilityDistribution(ABC):
         Instantiate a distribution with the desired parameters:
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
         Evaluate the inverse CCDF at the desired argument:
@@ -1802,7 +1802,7 @@ class _ProbabilityDistribution(ABC):
         Instantiate a distribution with the desired parameters:
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
         Evaluate the log-CDF at the desired argument:
@@ -1889,7 +1889,7 @@ class _ProbabilityDistribution(ABC):
         Instantiate a distribution with the desired parameters:
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
         Evaluate the inverse log-CDF at the desired argument:
@@ -2002,7 +2002,7 @@ class _ProbabilityDistribution(ABC):
         Instantiate a distribution with the desired parameters:
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
         Evaluate the log-CCDF at the desired argument:
@@ -2088,7 +2088,7 @@ class _ProbabilityDistribution(ABC):
         Instantiate a distribution with the desired parameters:
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=-0.5, b=0.5)
 
         Evaluate the inverse log-CCDF at the desired argument:
@@ -2164,7 +2164,7 @@ class _ProbabilityDistribution(ABC):
         Instantiate a distribution with the desired parameters:
 
         >>> import rsarray as np
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=-1., b=1.)
 
         Evaluate the log-entropy:
@@ -2243,7 +2243,7 @@ class _ProbabilityDistribution(ABC):
         --------
         Instantiate a distribution with the desired parameters:
 
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Uniform(a=-1., b=1.)
 
         Evaluate the entropy:

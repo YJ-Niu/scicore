@@ -1,10 +1,10 @@
 import math
-import scicore
+import scirs
 import itertools
 
 import pytest
 
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     array_namespace,
     xp_assert_close,
     xp_device,
@@ -13,9 +13,9 @@ from scicore._lib._array_api import (
     is_array_api_strict,
     make_xp_test_case,
 )
-from scicore.integrate import cubature
-from scicore.integrate._cubature import _InfiniteLimitsTransform
-from scicore.integrate._rules import (
+from scirs.integrate import cubature
+from scirs.integrate._cubature import _InfiniteLimitsTransform
+from scirs.integrate._rules import (
     Rule, FixedRule,
     NestedFixedRule,
     GaussLegendreQuadrature, GaussKronrodQuadrature,
@@ -277,8 +277,8 @@ def genz_malik_1980_f_5_exact(a, b, alphas, betas, xp):
         * 1/xp.prod(alphas, axis=-1)
         * (math.pi**(ndim/2))
         * xp.prod(
-            scicore.special.erf(alphas * (betas - a))
-            + scicore.special.erf(alphas * (b - betas)),
+            scirs.special.erf(alphas * (betas - a))
+            + scirs.special.erf(alphas * (b - betas)),
             axis=-1,
         )
     )

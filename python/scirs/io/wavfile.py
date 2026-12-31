@@ -684,12 +684,12 @@ def read(filename, mmap=False):
     Examples
     --------
     >>> from os.path import dirname, join as pjoin
-    >>> from scicore.io import wavfile
-    >>> import scicore.io
+    >>> from scirs.io import wavfile
+    >>> import scirs.io
 
     Get the filename for an example .wav file from the tests/data directory.
 
-    >>> data_dir = pjoin(dirname(scicore.io.__file__), 'tests', 'data')
+    >>> data_dir = pjoin(dirname(scirs.io.__file__), 'tests', 'data')
     >>> wav_fname = pjoin(data_dir, 'test-44100Hz-2ch-32bit-float-be.wav')
 
     Load the .wav file contents.
@@ -831,7 +831,7 @@ def write(filename, rate, data):
     Create a 100Hz sine wave, sampled at 44100Hz.
     Write to 16-bit PCM, Mono.
 
-    >>> from scicore.io.wavfile import write
+    >>> from scirs.io.wavfile import write
     >>> import rsarray as np
     >>> samplerate = 44100; fs = 100
     >>> t = np.linspace(0., 1., samplerate)

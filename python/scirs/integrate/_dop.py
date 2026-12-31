@@ -1,8 +1,8 @@
 """Pure-Python replacement for the deleted C ``_dop`` extension.
 
 Implements the DOPRI5 (5(4)) and DOP853 (8(5)) explicit Runge-Kutta
-integrators with the interface of scicore's C ``dop`` module
-(``scicore/integrate/src/dop.c``): the right-hand side is called as
+integrators with the interface of scirs's C ``dop`` module
+(``scirs/integrate/src/dop.c``): the right-hand side is called as
 ``func(t, y, *f_params)``, the ``solout`` callback (when ``iout`` is
 nonzero) is invoked once before the first step and after every
 accepted step, and the returned ``istate`` follows the C ``ierr``
@@ -73,7 +73,7 @@ def _flat_result(r, n):
 
 
 def _hinit(n, fcn, x, y, posneg, f0, hmax, atol, rtol, iord):
-    """First step-size guess (scicore dop.c hinit / hinit853, identical
+    """First step-size guess (scirs dop.c hinit / hinit853, identical
     except for iord)."""
     dnf = 0.0
     dny = 0.0
@@ -170,7 +170,7 @@ def dopri5(func, t0, y0, t1, rtol, atol, solout, iout, work, iwork,
            nsteps, verbosity, f_params):
     """DOPRI5 (Dormand-Prince 5(4)) integrator.
 
-    Follows the scicore C ``dopri5`` driver: returns ``(x, y, istate)``
+    Follows the scirs C ``dopri5`` driver: returns ``(x, y, istate)``
     with ``x`` the final time and ``y`` the state at ``x``.
     """
     y0 = np.asarray(y0, dtype=np.float64)
@@ -227,7 +227,7 @@ def dopri5(func, t0, y0, t1, rtol, atol, solout, iout, work, iwork,
     else:
         irtrn = 0
 
-    # Butcher tableau (scicore dop.c dopcor constants)
+    # Butcher tableau (scirs dop.c dopcor constants)
     C2, C3, C4, C5 = 0.2, 0.3, 0.8, 8.0 / 9.0
     A21 = 0.2
     A31, A32 = 3.0 / 40.0, 9.0 / 40.0
@@ -356,7 +356,7 @@ def dopri5(func, t0, y0, t1, rtol, atol, solout, iout, work, iwork,
 
 def dopri853(func, t0, y0, t1, rtol, atol, solout, iout, work, iwork,
              nsteps, verbosity, f_params):
-    """DOP853 (Hairer-Wanner 8(5)) integrator, scicore C ``dopri853``
+    """DOP853 (Hairer-Wanner 8(5)) integrator, scirs C ``dopri853``
     driver interface; returns ``(x, y, istate)``."""
     y0 = np.asarray(y0, dtype=np.float64)
     if y0.ndim != 1 or y0.size == 0:
@@ -412,7 +412,7 @@ def dopri853(func, t0, y0, t1, rtol, atol, solout, iout, work, iwork,
         if (solout(x, np.array(y, dtype=np.float64)) or 0) < 0:
             return x, np.array(y, dtype=np.float64), -3
 
-    # Butcher tableau (scicore dop.c dp86co constants)
+    # Butcher tableau (scirs dop.c dp86co constants)
     c2 = 0.526001519587677318785587544488e-01
     c3 = 0.789002279381515978178381316732e-01
     c4 = 0.118350341907227396726757197510e+00

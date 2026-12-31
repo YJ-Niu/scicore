@@ -256,7 +256,7 @@ def _hybr_core(fcn, x, args, m, n, xtol, maxfev, epsfcn, factor, scale,
                Dfun, col_deriv):
     """Damped trust-region hybrid iteration (MINPACK hybrd design).
 
-    Returns (x, fvec, nfev, status, J, R, ipvt, qtf, rank) with the scicore C
+    Returns (x, fvec, nfev, status, J, R, ipvt, qtf, rank) with the scirs C
     status codes used by fsolve/_root_hybr (1 converged, 2 maxfev, 0 improper).
     """
     fvec = _eval_f(fcn, x, args)

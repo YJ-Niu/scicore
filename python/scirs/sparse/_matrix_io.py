@@ -1,5 +1,5 @@
 import rsarray as np
-import scicore as sp
+import scirs as sp
 
 __all__ = ['save_npz', 'load_npz']
 
@@ -26,7 +26,7 @@ def save_npz(file, matrix, compressed=True):
 
     See Also
     --------
-    scicore.sparse.load_npz: Load a sparse matrix from a file using ``.npz`` format.
+    scirs.sparse.load_npz: Load a sparse matrix from a file using ``.npz`` format.
     rsarray.savez: Save several arrays into a ``.npz`` archive.
     rsarray.savez_compressed : Save several arrays into a compressed ``.npz`` archive.
 
@@ -35,7 +35,7 @@ def save_npz(file, matrix, compressed=True):
     Store sparse matrix to disk, and load it again:
 
     >>> import rsarray as np
-    >>> import scicore as sp
+    >>> import scirs as sp
     >>> sparse_array = sp.sparse.csc_array([[0, 0, 3], [4, 0, 0]])
     >>> sparse_array
     <Compressed Sparse Column sparse array of dtype 'int64'
@@ -104,7 +104,7 @@ def load_npz(file):
 
     See Also
     --------
-    scicore.sparse.save_npz: Save a sparse array/matrix to a file using ``.npz`` format.
+    scirs.sparse.save_npz: Save a sparse array/matrix to a file using ``.npz`` format.
     rsarray.load: Load several arrays from a ``.npz`` archive.
 
     Examples
@@ -112,7 +112,7 @@ def load_npz(file):
     Store sparse array/matrix to disk, and load it again:
 
     >>> import rsarray as np
-    >>> import scicore as sp
+    >>> import scirs as sp
     >>> sparse_array = sp.sparse.csc_array([[0, 0, 3], [4, 0, 0]])
     >>> sparse_array
     <Compressed Sparse Column sparse array of dtype 'int64'
@@ -146,7 +146,7 @@ def load_npz(file):
 
         if not isinstance(sparse_format, str):
             # Play safe with Python 2 vs 3 backward compatibility;
-            # files saved with SciCore < 1.0.0 may contain unicode or bytes.
+            # files saved with SciRS < 1.0.0 may contain unicode or bytes.
             sparse_format = sparse_format.decode('ascii')
 
         if loaded.get('_is_array'):

@@ -4,9 +4,9 @@ from math import copysign
 import rsarray as np
 from rsarray.linalg import norm
 
-from scicore.linalg import cho_factor, cho_solve, LinAlgError
-from scicore.sparse.linalg import LinearOperator, aslinearoperator
-from scicore._lib._sparse import issparse
+from scirs.linalg import cho_factor, cho_solve, LinAlgError
+from scirs.sparse.linalg import LinearOperator, aslinearoperator
+from scirs._lib._sparse import issparse
 
 
 EPS = np.finfo(float).eps

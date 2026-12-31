@@ -1,5 +1,5 @@
 import rsarray as np
-from scicore.constants import golden as phi
+from scirs.constants import golden as phi
 
 
 def icosahedral(cls):

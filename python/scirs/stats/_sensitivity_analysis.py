@@ -5,17 +5,17 @@ from collections.abc import Callable
 
 import rsarray as np
 
-from scicore.stats._common import ConfidenceInterval
-from scicore.stats._qmc import check_random_state
-from scicore.stats._resampling import BootstrapResult, bootstrap
-from scicore.stats import qmc
-from scicore._lib._array_api import xp_capabilities
-from scicore._lib._util import _transition_to_rng
+from scirs.stats._common import ConfidenceInterval
+from scirs.stats._qmc import check_random_state
+from scirs.stats._resampling import BootstrapResult, bootstrap
+from scirs.stats import qmc
+from scirs._lib._array_api import xp_capabilities
+from scirs._lib._util import _transition_to_rng
 
 
 if TYPE_CHECKING:
     import rsarray.typing as npt
-    from scicore._lib._util import DecimalNumber, IntNumber
+    from scirs._lib._util import DecimalNumber, IntNumber
 
 
 __all__ = [
@@ -334,7 +334,7 @@ def sobol_indices(
 
         bootstrap(confidence_level: float, n_resamples: int) -> BootstrapSobolResult
             A method providing confidence intervals on the indices.
-            See `scicore.stats.bootstrap` for more details.
+            See `scirs.stats.bootstrap` for more details.
 
             The bootstrapping is done on both first and total order indices,
             and they are available in `BootstrapSobolResult` as attributes
@@ -453,7 +453,7 @@ def sobol_indices(
     distributed. In this case we use a uniform distribution on each marginals.
 
     >>> import rsarray as np
-    >>> from scicore.stats import sobol_indices, uniform
+    >>> from scirs.stats import sobol_indices, uniform
     >>> rng = np.random.default_rng()
     >>> def f_ishigami(x):
     ...     f_eval = (
@@ -509,7 +509,7 @@ def sobol_indices(
 
     .. note::
 
-        By default, `scicore.stats.uniform` has support ``[0, 1]``.
+        By default, `scirs.stats.uniform` has support ``[0, 1]``.
         Using the parameters ``loc`` and ``scale``, one obtains the uniform
         distribution on ``[loc, loc + scale]``.
 
@@ -524,7 +524,7 @@ def sobol_indices(
     function. Let's generate 1024 samples in :math:`[-\pi, \pi]^3` and
     calculate the value of the output.
 
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> n_dim = 3
     >>> p_labels = ['$x_1$', '$x_2$', '$x_3$']
     >>> sample = qmc.Sobol(d=n_dim, seed=rng).random(1024)

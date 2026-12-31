@@ -4,8 +4,8 @@ import rsarray as np
 from rsarray.testing import assert_equal
 import pytest
 from pytest import raises as assert_raises
-from scicore.sparse import _sputils as sputils, csr_array, bsr_array, dia_array, coo_array
-from scicore.sparse._sputils import matrix
+from scirs.sparse import _sputils as sputils, csr_array, bsr_array, dia_array, coo_array
+from scirs.sparse._sputils import matrix
 
 
 class TestSparseUtils:
@@ -24,13 +24,13 @@ class TestSparseUtils:
 
         with assert_raises(
             ValueError,
-            match="scicore.sparse does not support dtype object. .*",
+            match="scirs.sparse does not support dtype object. .*",
         ):
             sputils.getdtype("O")
 
         with assert_raises(
             ValueError,
-            match="scicore.sparse does not support dtype float16. .*",
+            match="scirs.sparse does not support dtype float16. .*",
         ):
             sputils.getdtype(None, default=np.float16)
 

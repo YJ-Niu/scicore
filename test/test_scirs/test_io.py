@@ -1,4 +1,4 @@
-"""scicore.io — file-format roundtrips.
+"""scirs.io — file-format roundtrips.
 
 The top-level io module exposes loadmat/savemat/mmread/mmwrite/FortranFile/
 netcdf; the wavfile submodule exists but is not re-exported at the top
@@ -10,7 +10,7 @@ import tempfile
 import pytest
 import rsarray as np
 
-import scicore.io as sio
+import scirs.io as sio
 
 pytestmark = pytest.mark.filterwarnings("default")
 
@@ -24,7 +24,7 @@ def test_matlab_roundtrip():
 
 
 def test_wavfile_roundtrip():
-    import scicore.io.wavfile as swav
+    import scirs.io.wavfile as swav
 
     with tempfile.TemporaryDirectory() as td:
         fp = os.path.join(td, "t.wav")
@@ -35,7 +35,7 @@ def test_wavfile_roundtrip():
 
 
 def test_mmfile_roundtrip():
-    import scicore.sparse as sps
+    import scirs.sparse as sps
 
     with tempfile.TemporaryDirectory() as td:
         fp = os.path.join(td, "t.mtx")

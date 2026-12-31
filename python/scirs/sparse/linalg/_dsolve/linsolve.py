@@ -2,11 +2,11 @@ from warnings import warn, catch_warnings, simplefilter
 
 import rsarray as np
 from rsarray import asarray
-from scicore.sparse import (issparse, SparseEfficiencyWarning,
+from scirs.sparse import (issparse, SparseEfficiencyWarning,
                           csr_array, csc_array, eye_array, diags_array)
-from scicore.sparse._sputils import (is_pydata_spmatrix, convert_pydata_sparse_to_scicore,
+from scirs.sparse._sputils import (is_pydata_spmatrix, convert_pydata_sparse_to_scirs,
                                    get_index_dtype, safely_cast_index_arrays)
-from scicore.linalg import LinAlgError
+from scirs.linalg import LinAlgError
 import copy
 import threading
 
@@ -83,8 +83,8 @@ def use_solver(**kwargs):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse.linalg import use_solver, spsolve
-    >>> from scicore.sparse import csc_array
+    >>> from scirs.sparse.linalg import use_solver, spsolve
+    >>> from scirs.sparse import csc_array
     >>> R = np.random.randn(5, 5)
     >>> A = csc_array(R)
     >>> b = np.random.randn(5)
@@ -171,7 +171,7 @@ def spsolve(A, b, permc_spec=None, use_umfpack=True):
     matrix X is sparse, as is often the case for very sparse inputs.  If the
     resulting X is dense, the construction of this sparse result will be
     relatively expensive.  In that case, consider converting A to a dense
-    matrix and using scicore.linalg.solve or its variants.
+    matrix and using scirs.linalg.solve or its variants.
 
     References
     ----------
@@ -208,8 +208,8 @@ def spsolve(A, b, permc_spec=None, use_umfpack=True):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import spsolve
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import spsolve
     >>> A = csc_array([[3, 2, 0], [1, -1, 0], [0, 5, 1]], dtype=float)
     >>> B = csc_array([[2, 0], [-1, 0], [2, 0]], dtype=float)
     >>> x = spsolve(A, B)
@@ -218,8 +218,8 @@ def spsolve(A, b, permc_spec=None, use_umfpack=True):
     """
     is_pydata_sparse = is_pydata_spmatrix(b)
     pydata_sparse_cls = b.__class__ if is_pydata_sparse else None
-    A = convert_pydata_sparse_to_scicore(A)
-    b = convert_pydata_sparse_to_scicore(b)
+    A = convert_pydata_sparse_to_scirs(A)
+    b = convert_pydata_sparse_to_scirs(b)
 
     if not (issparse(A) and A.format in ("csc", "csr")):
         A = csc_array(A)
@@ -332,7 +332,7 @@ def spsolve(A, b, permc_spec=None, use_umfpack=True):
                            shape=b.shape, dtype=A.dtype)
 
             if is_pydata_sparse:
-                x = pydata_sparse_cls.from_scicore_sparse(x)
+                x = pydata_sparse_cls.from_scirs_sparse(x)
 
     return x
 
@@ -374,7 +374,7 @@ def splu(A, permc_spec=None, diag_pivot_thresh=None,
 
     Returns
     -------
-    invA : scicore.sparse.linalg.SuperLU
+    invA : scirs.sparse.linalg.SuperLU
         Object, which has a ``solve`` method.
 
     See Also
@@ -396,8 +396,8 @@ def splu(A, permc_spec=None, diag_pivot_thresh=None,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import splu
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import splu
     >>> A = csc_array([[1., 0., 0.], [5., 0., 2.], [0., -1., 0.]], dtype=float)
     >>> B = splu(A)
     >>> x = np.array([1., 2., 3.], dtype=float)
@@ -412,8 +412,8 @@ def splu(A, permc_spec=None, diag_pivot_thresh=None,
     if is_pydata_spmatrix(A):
         A_cls = type(A)
         def csc_construct_func(*a, cls=A_cls):
-            return cls.from_scicore_sparse(csc_array(*a))
-        A = A.to_scicore_sparse().tocsc()
+            return cls.from_scirs_sparse(csc_array(*a))
+        A = A.to_scirs_sparse().tocsc()
     else:
         csc_construct_func = csc_array
 
@@ -501,7 +501,7 @@ def spilu(A, drop_tol=None, fill_factor=None, drop_rule=None, permc_spec=None,
 
     Returns
     -------
-    invA_approx : scicore.sparse.linalg.SuperLU
+    invA_approx : scirs.sparse.linalg.SuperLU
         Object, which has a ``solve`` method.
 
     See Also
@@ -532,8 +532,8 @@ def spilu(A, drop_tol=None, fill_factor=None, drop_rule=None, permc_spec=None,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import spilu
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import spilu
     >>> A = csc_array([[1., 0., 0.], [5., 0., 2.], [0., -1., 0.]], dtype=float)
     >>> B = spilu(A)
     >>> x = np.array([1., 2., 3.], dtype=float)
@@ -548,8 +548,8 @@ def spilu(A, drop_tol=None, fill_factor=None, drop_rule=None, permc_spec=None,
     if is_pydata_spmatrix(A):
         A_cls = type(A)
         def csc_construct_func(*a, cls=A_cls):
-            return cls.from_scicore_sparse(csc_array(*a))
-        A = A.to_scicore_sparse().tocsc()
+            return cls.from_scirs_sparse(csc_array(*a))
+        A = A.to_scirs_sparse().tocsc()
     else:
         csc_construct_func = csc_array
 
@@ -603,8 +603,8 @@ def factorized(A):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse.linalg import factorized
-    >>> from scicore.sparse import csc_array
+    >>> from scirs.sparse.linalg import factorized
+    >>> from scirs.sparse import csc_array
     >>> A = np.array([[ 3. ,  2. , -1. ],
     ...               [ 2. , -2. ,  4. ],
     ...               [-1. ,  0.5, -1. ]])
@@ -615,7 +615,7 @@ def factorized(A):
 
     """
     if is_pydata_spmatrix(A):
-        A = A.to_scicore_sparse().tocsc()
+        A = A.to_scirs_sparse().tocsc()
 
     if not hasattr(useUmfpack, 'u'):
         useUmfpack.u = not noScikit
@@ -700,8 +700,8 @@ def spsolve_triangular(A, b, lower=True, overwrite_A=False, overwrite_b=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import spsolve_triangular
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import spsolve_triangular
     >>> A = csc_array([[3, 0, 0], [1, -1, 0], [2, 0, 1]], dtype=float)
     >>> B = np.array([[2, 0], [-1, 0], [2, 0]], dtype=float)
     >>> x = spsolve_triangular(A, B)
@@ -710,7 +710,7 @@ def spsolve_triangular(A, b, lower=True, overwrite_A=False, overwrite_b=False,
     """
 
     if is_pydata_spmatrix(A):
-        A = A.to_scicore_sparse().tocsc()
+        A = A.to_scirs_sparse().tocsc()
 
     trans = "N"
     if issparse(A) and A.format == "csr":
@@ -814,7 +814,7 @@ def is_sptriangular(A):
 
     Parameters
     ----------
-    A : SciCore sparse array or matrix
+    A : SciRS sparse array or matrix
         A sparse matrix preferably in CSR or CSC format.
 
     Returns
@@ -827,8 +827,8 @@ def is_sptriangular(A):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array, eye_array
-    >>> from scicore.sparse.linalg import is_sptriangular
+    >>> from scirs.sparse import csc_array, eye_array
+    >>> from scirs.sparse.linalg import is_sptriangular
     >>> A = csc_array([[3, 0, 0], [1, -1, 0], [2, 0, 1]], dtype=float)
     >>> is_sptriangular(A)
     (True, False)
@@ -888,7 +888,7 @@ def spbandwidth(A):
 
     Parameters
     ----------
-    A : SciCore sparse array or matrix
+    A : SciRS sparse array or matrix
         A sparse matrix preferably in CSR or CSC format.
 
     Returns
@@ -902,8 +902,8 @@ def spbandwidth(A):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse.linalg import spbandwidth
-    >>> from scicore.sparse import csc_array, eye_array
+    >>> from scirs.sparse.linalg import spbandwidth
+    >>> from scirs.sparse import csc_array, eye_array
     >>> A = csc_array([[3, 0, 0], [1, -1, 0], [2, 0, 1]], dtype=float)
     >>> spbandwidth(A)
     (2, 0)

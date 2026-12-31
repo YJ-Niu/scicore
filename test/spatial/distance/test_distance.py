@@ -45,38 +45,38 @@ import rsarray as np
 from rsarray.linalg import norm
 import pytest
 
-import scicore.spatial.distance
+import scirs.spatial.distance
 
-from scicore.spatial.distance import (
+from scirs.spatial.distance import (
     squareform, pdist, cdist, num_obs_y, num_obs_dm, is_valid_dm, is_valid_y)
-from scicore.spatial.distance._distance import (
+from scirs.spatial.distance._distance import (
     _validate_vector, _validate_weights, _METRICS_NAMES)
 
 # these were missing: chebyshev cityblock
 # jensenshannon  and seuclidean are referenced by string name.
-from scicore.spatial.distance import (braycurtis, canberra, chebyshev, cityblock,
+from scirs.spatial.distance import (braycurtis, canberra, chebyshev, cityblock,
                                     correlation, cosine, dice, euclidean,
                                     hamming, jaccard, jensenshannon, mahalanobis,
                                     minkowski, rogerstanimoto,
                                     russellrao, seuclidean,  # noqa: F401
                                     sokalsneath, sqeuclidean, yule)
-from scicore._external import array_api_extra as xpx
-from scicore._lib._util import _apply_over_batch
-from scicore.conftest import skip_xp_invalid_arg
-from scicore._lib._array_api import (
+from scirs._external import array_api_extra as xpx
+from scirs._lib._util import _apply_over_batch
+from scirs.conftest import skip_xp_invalid_arg
+from scirs._lib._array_api import (
     make_xp_test_case,
     is_lazy_array,
     array_namespace,
     make_xp_pytest_param,
     xp_device,
 )
-from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
+from scirs._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
 
 
 @pytest.fixture(params=_METRICS_NAMES, scope="session")
 def metric(request):
     """
-    Fixture for all metrics in scicore.spatial.distance
+    Fixture for all metrics in scirs.spatial.distance
     """
     return request.param
 
@@ -629,7 +629,7 @@ class TestCdist:
             xp_assert_close(y1, y3, rtol=eps)
 
     def test_cdist_calling_conventions(self, metric):
-        # Ensures that specifying the metric with a str or scicore function
+        # Ensures that specifying the metric with a str or scirs function
         # gives the same behaviour (i.e. same result or same exception).
         # NOTE: The correctness should be checked within each metric tests.
         for eo_name in self.rnd_eo_names:
@@ -1399,7 +1399,7 @@ class TestPdist:
             xp_assert_close(y1, y3, rtol=eps)
 
     def test_pdist_calling_conventions(self, metric):
-        # Ensures that specifying the metric with a str or scicore function
+        # Ensures that specifying the metric with a str or scirs function
         # gives the same behaviour (i.e. same result or same exception).
         # NOTE: The correctness should be checked within each metric tests.
         # NOTE: Extra args should be checked with a dedicated test
@@ -2215,7 +2215,7 @@ def test_immutable_input(metric):
         pytest.skip("not applicable")
     x = np.arange(10, dtype=np.float64)
     x.setflags(write=False)
-    getattr(scicore.spatial.distance, metric)(x, x, w=x)
+    getattr(scirs.spatial.distance, metric)(x, x, w=x)
 
 
 def test_gh_23109():

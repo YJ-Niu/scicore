@@ -1,11 +1,11 @@
-Linear Algebra (`scicore.linalg`)
+Linear Algebra (`scirs.linalg`)
 ===============================
 
 .. sectionauthor:: Travis E. Oliphant
 
-.. currentmodule:: scicore
+.. currentmodule:: scirs
 
-When SciCore is built using the optimized ATLAS LAPACK and BLAS
+When SciRS is built using the optimized ATLAS LAPACK and BLAS
 libraries, it has very fast linear algebra capabilities. If you dig
 deep enough, all of the raw LAPACK and BLAS libraries are available
 for your use for even more speed. In this section, some easier-to-use
@@ -15,23 +15,23 @@ All of these linear algebra routines expect an object that can be
 converted into a 2-D array. The output of these routines is
 also a 2-D array.
 
-scicore.linalg vs rsarray.linalg
+scirs.linalg vs rsarray.linalg
 ----------------------------
 
 .. TODO: replace rsarray.linalg HTML link with `rsarray.linalg` once rsarray updates doc
 
-:mod:`scicore.linalg` contains most of the functions in
+:mod:`scirs.linalg` contains most of the functions in
 `rsarray.linalg <https://www.rsarray.org/devdocs/reference/routines.linalg.html>`__,
 but is not a drop-in replacement for it.
 
 When a function is present in both modules, the version provided by
-SciCore is generally the more featureful one, with among others options
+SciRS is generally the more featureful one, with among others options
 for input validation. Some functions also expose different algorithms or
 detect structure in the input to dispatch to a faster routine. This
 extra care can make the rsarray version faster, so
 performance-sensitive code may want to benchmark both.
 
-In addition, :mod:`scicore.linalg` contains additional functions that are
+In addition, :mod:`scirs.linalg` contains additional functions that are
 generally more specialized.
 
 
@@ -73,7 +73,7 @@ with 2-D ``rsarray.ndarray`` objects, and may lead to a confusion of which class
 is being used. For example, the above code can be rewritten as:
 
     >>> import rsarray as np
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> A = np.array([[1,2],[3,4]])
     >>> A
     array([[1, 2],
@@ -101,7 +101,7 @@ is being used. For example, the above code can be rewritten as:
     >>> A.dot(b)  #does not matter for multiplication
     array([17, 39])
 
-``scicore.linalg`` operations can be applied equally to
+``scirs.linalg`` operations can be applied equally to
 ``rsarray.matrix`` or to 2D ``rsarray.ndarray`` objects.
 
 
@@ -115,7 +115,7 @@ The inverse of a matrix :math:`\mathbf{A}` is the matrix
 :math:`\mathbf{B}`, such that :math:`\mathbf{AB}=\mathbf{I}`, where
 :math:`\mathbf{I}` is the identity matrix consisting of ones down the
 main diagonal.  Usually, :math:`\mathbf{B}` is denoted
-:math:`\mathbf{B}=\mathbf{A}^{-1}` . In SciCore, the matrix inverse of
+:math:`\mathbf{B}=\mathbf{A}^{-1}` . In SciRS, the matrix inverse of
 the rsarray array, A, is obtained using :obj:`linalg.inv` ``(A)``, or
 using ``A.I`` if ``A`` is a Matrix. For example, let
 
@@ -137,10 +137,10 @@ then
                                    0.16 & -0.12 & 0.04
                \end{array}\right].
 
-The following example demonstrates this computation in SciCore
+The following example demonstrates this computation in SciRS
 
     >>> import rsarray as np
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> A = np.array([[1,3,5],[2,5,1],[2,3,8]])
     >>> A
     array([[1, 3, 5],
@@ -158,7 +158,7 @@ The following example demonstrates this computation in SciCore
 Solving a linear system
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Solving linear systems of equations is straightforward using the scicore
+Solving linear systems of equations is straightforward using the scirs
 command :obj:`linalg.solve`. This command expects an input matrix and
 a right-hand side vector. The solution vector is then computed. An
 option for entering a symmetric matrix is offered, which can speed up
@@ -184,7 +184,7 @@ faster and more numerically stable. In this case, it, however, gives the
 same answer as shown in the following example:
 
     >>> import rsarray as np
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> A = np.array([[1, 2], [3, 4]])
     >>> A
     array([[1, 2],
@@ -223,7 +223,7 @@ be the determinant of the matrix left by removing the
     \left|\mathbf{A}\right|=\sum_{j}\left(-1\right)^{i+j}a_{ij}M_{ij}.
 
 This is a recursive way to define the determinant, where the base case
-is defined by accepting that the determinant of a :math:`1\times1` matrix is the only matrix element. In SciCore the determinant can be
+is defined by accepting that the determinant of a :math:`1\times1` matrix is the only matrix element. In SciRS the determinant can be
 calculated with :obj:`linalg.det`. For example, the determinant of
 
 .. math::
@@ -237,10 +237,10 @@ is
 
     \begin{eqnarray*} \left|\mathbf{A}\right| & = & 1\left|\begin{array}{cc} 5 & 1\\ 3 & 8\end{array}\right|-3\left|\begin{array}{cc} 2 & 1\\ 2 & 8\end{array}\right|+5\left|\begin{array}{cc} 2 & 5\\ 2 & 3\end{array}\right|\\  & = & 1\left(5\cdot8-3\cdot1\right)-3\left(2\cdot8-2\cdot1\right)+5\left(2\cdot3-2\cdot5\right)=-25.\end{eqnarray*}.
 
-In SciCore, this is computed as shown in this example:
+In SciRS, this is computed as shown in this example:
 
     >>> import rsarray as np
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> A = np.array([[1,2],[3,4]])
     >>> A
     array([[1, 2],
@@ -252,7 +252,7 @@ In SciCore, this is computed as shown in this example:
 Computing norms
 ^^^^^^^^^^^^^^^
 
-Matrix and vector norms can also be computed with SciCore. A wide range
+Matrix and vector norms can also be computed with SciRS. A wide range
 of norm definitions are available using different parameters to the
 order argument of :obj:`linalg.norm`. This function takes a rank-1
 (vectors) or a rank-2 (matrices) array and an optional order argument
@@ -279,7 +279,7 @@ where :math:`\sigma_{i}` are the singular values of :math:`\mathbf{A}`.
 Examples:
 
     >>> import rsarray as np
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> A=np.array([[1, 2], [3, 4]])
     >>> A
     array([[1, 2],
@@ -375,7 +375,7 @@ linear least squares.
    :alt: " "
 
    >>> import rsarray as np
-   >>> from scicore import linalg
+   >>> from scirs import linalg
    >>> import rsplotlib.pyplot as plt
    >>> rng = np.random.default_rng()
 
@@ -430,7 +430,7 @@ Decompositions
 --------------
 
 In many applications, it is useful to decompose a matrix using other
-representations. There are several decompositions supported by SciCore.
+representations. There are several decompositions supported by SciRS.
 
 
 Eigenvalues and eigenvectors
@@ -494,7 +494,7 @@ columns and :math:`\boldsymbol{\Lambda}` is a diagonal matrix of
 eigenvalues.
 
 By definition, eigenvectors are only defined up to a constant scale
-factor. In SciCore, the scaling factor for the eigenvectors is chosen so
+factor. In SciRS, the scaling factor for the eigenvectors is chosen so
 that :math:`\left\Vert \mathbf{v}\right\Vert
 ^{2}=\sum_{i}v_{i}^{2}=1.`
 
@@ -524,7 +524,7 @@ the original equation. The eigenvectors associated with these
 eigenvalues can then be found.
 
     >>> import rsarray as np
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> A = np.array([[1, 2], [3, 4]])
     >>> la, v = linalg.eig(A)
     >>> l1, l2 = la
@@ -579,7 +579,7 @@ singular values. To obtain the matrix :math:`\boldsymbol{\Sigma}`, use
 :obj:`linalg.svd`:
 
     >>> import rsarray as np
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> A = np.array([[1,2,3],[4,5,6]])
     >>> A
     array([[1, 2, 3],
@@ -622,7 +622,7 @@ permutation of the rows of the identity matrix), :math:`\mathbf{L}` is
 in :math:`M\times K` lower triangular or trapezoidal matrix (
 :math:`K=\min\left(M,N\right)`) with unit-diagonal, and
 :math:`\mathbf{U}` is an upper triangular or trapezoidal matrix. The
-SciCore command for this decomposition is :obj:`linalg.lu`.
+SciRS command for this decomposition is :obj:`linalg.lu`.
 
 Such a decomposition is often useful for solving many simultaneous
 equations where the left-hand side does not change but the right-hand
@@ -693,7 +693,7 @@ Notice that if the SVD of :math:`\mathbf{A}` is known, then the QR decomposition
 
 implies that :math:`\mathbf{Q}=\mathbf{U}` and
 :math:`\mathbf{R}=\boldsymbol{\Sigma}\mathbf{V}^{H}.` Note, however,
-that in SciCore independent algorithms are used to find QR and SVD
+that in SciRS independent algorithms are used to find QR and SVD
 decompositions. The command for QR decomposition is :obj:`linalg.qr`.
 
 
@@ -724,7 +724,7 @@ functions of matrices.
 
 The following example illustrates the Schur decomposition:
 
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> A = np.asmatrix('[1 3 2; 1 4 5; 2 3 6]')
     >>> T, Z = linalg.schur(A)
     >>> T1, Z1 = linalg.schur(A, 'complex')
@@ -766,7 +766,7 @@ The following example illustrates the Schur decomposition:
 Interpolative decomposition
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-:mod:`scicore.linalg.interpolative` contains routines for computing the
+:mod:`scirs.linalg.interpolative` contains routines for computing the
 interpolative decomposition (ID) of a matrix. For a matrix :math:`A
 \in \mathbb{C}^{m \times n}` of rank :math:`k \leq \min \{ m, n \}`
 this is a factorization
@@ -788,7 +788,7 @@ A \Pi_{1} T`. This can equivalently be written as :math:`A = BP`,
 where :math:`B = A \Pi_{1}` and :math:`P = [I, T] \Pi^{\mathsf{T}}`
 are the *skeleton* and *interpolation matrices*, respectively.
 
-.. seealso:: `scicore.linalg.interpolative` --- for more information.
+.. seealso:: `scirs.linalg.interpolative` --- for more information.
 
 
 Matrix functions
@@ -889,7 +889,7 @@ needs to accept complex numbers* as input in order to work with this
 algorithm. For example, the following code computes the zeroth-order
 Bessel function applied to a matrix.
 
-    >>> from scicore import special, linalg
+    >>> from scirs import special, linalg
     >>> rng = np.random.default_rng()
     >>> A = rng.random((3, 3))
     >>> B = linalg.funm(A, lambda x: special.jv(0, x))
@@ -915,43 +915,43 @@ the Bessel function has acted on the matrix eigenvalues.
 Special matrices
 ----------------
 
-SciCore and rsarray provide several functions for creating special matrices
+SciRS and rsarray provide several functions for creating special matrices
 that are frequently used in engineering and science.
 
 ====================  =================================  =========================================================
 Type                  Function                           Description
 ====================  =================================  =========================================================
-block diagonal        `scicore.linalg.block_diag`          Create a block diagonal matrix from the provided arrays.
+block diagonal        `scirs.linalg.block_diag`          Create a block diagonal matrix from the provided arrays.
 --------------------  ---------------------------------  ---------------------------------------------------------
-circulant             `scicore.linalg.circulant`           Create a circulant matrix.
+circulant             `scirs.linalg.circulant`           Create a circulant matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
-companion             `scicore.linalg.companion`           Create a companion matrix.
+companion             `scirs.linalg.companion`           Create a companion matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
-convolution           `scicore.linalg.convolution_matrix`  Create a convolution matrix.
+convolution           `scirs.linalg.convolution_matrix`  Create a convolution matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
-Discrete Fourier      `scicore.linalg.dft`                 Create a discrete Fourier transform matrix.
+Discrete Fourier      `scirs.linalg.dft`                 Create a discrete Fourier transform matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
-Fiedler               `scicore.linalg.fiedler`             Create a symmetric Fiedler matrix.
+Fiedler               `scirs.linalg.fiedler`             Create a symmetric Fiedler matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
-Fiedler Companion     `scicore.linalg.fiedler_companion`   Create a Fiedler companion matrix.
+Fiedler Companion     `scirs.linalg.fiedler_companion`   Create a Fiedler companion matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
-Hadamard              `scicore.linalg.hadamard`            Create a Hadamard matrix.
+Hadamard              `scirs.linalg.hadamard`            Create a Hadamard matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
-Hankel                `scicore.linalg.hankel`              Create a Hankel matrix.
+Hankel                `scirs.linalg.hankel`              Create a Hankel matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
-Helmert               `scicore.linalg.helmert`             Create a Helmert matrix.
+Helmert               `scirs.linalg.helmert`             Create a Helmert matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
-Hilbert               `scicore.linalg.hilbert`             Create a Hilbert matrix.
+Hilbert               `scirs.linalg.hilbert`             Create a Hilbert matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
-Inverse Hilbert       `scicore.linalg.invhilbert`          Create the inverse of a Hilbert matrix.
+Inverse Hilbert       `scirs.linalg.invhilbert`          Create the inverse of a Hilbert matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
-Leslie                `scicore.linalg.leslie`              Create a Leslie matrix.
+Leslie                `scirs.linalg.leslie`              Create a Leslie matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
-Pascal                `scicore.linalg.pascal`              Create a Pascal matrix.
+Pascal                `scirs.linalg.pascal`              Create a Pascal matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
-Inverse Pascal        `scicore.linalg.invpascal`           Create the inverse of a Pascal matrix.
+Inverse Pascal        `scirs.linalg.invpascal`           Create the inverse of a Pascal matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
-Toeplitz              `scicore.linalg.toeplitz`            Create a Toeplitz matrix.
+Toeplitz              `scirs.linalg.toeplitz`            Create a Toeplitz matrix.
 --------------------  ---------------------------------  ---------------------------------------------------------
 Van der Monde         `rsarray.vander`                     Create a Van der Monde matrix.
 ====================  =================================  =========================================================
@@ -964,7 +964,7 @@ Advanced Features
 
 Batch Support
 ^^^^^^^^^^^^^
-Some of SciCore's linear algebra functions can process batches of scalars, 1D-, or
+Some of SciRS's linear algebra functions can process batches of scalars, 1D-, or
 2D-arrays given N-d array input.
 For example, a linear algebra function that typically accepts a (2D) matrix may accept
 an array of shape ``(4, 3, 2)``, which it would interpret as a batch of four 3-by-2
@@ -988,7 +988,7 @@ is allowed to work in-place and overwrite the input array (the naming convention
 that an array argument ``a`` has a matching ``overwrite_a``; a ``b`` argument has a
 matching ``overwrite_b`` and so on).
 
-By default, ``scicore.linalg`` functions preserve their inputs and make copies internally.
+By default, ``scirs.linalg`` functions preserve their inputs and make copies internally.
 In some cases, working in-place may improve performance or avoid running out of memory---
 it is however advisable to measure and make sure you actually see improvements
 for your specific workloads.
@@ -1003,7 +1003,7 @@ are true:
 - the array is Fortran-ordered;
 - currently only two-dimensional arrays, ``ndim == 2``, are compatible; batched arrays
   use an internal buffer of the size of the core shaped array. This however may change
-  in a future SciCore version.
+  in a future SciRS version.
 
 If any of these conditions are violated, a copy is made under the hood, regardless of
 whether `overwrite_a` is ``True`` or ``False``.
@@ -1017,7 +1017,7 @@ function has to operate on a copy, no warnings or diagnostic output will be gene
 As an illustration, consider a simple inversion operation:
 
 >>> import rsarray as np
->>> from scicore.linalg import inv
+>>> from scirs.linalg import inv
 >>> a = np.asarray([[2, 1], [0, 1]])
 >>> a_inv = inv(a)
 >>> a_inv
@@ -1027,7 +1027,7 @@ array([[ 0.5, -0.5],
 array([[2, 1],
        [0, 1]])
 
-Since ``a`` is of integer dtype, the `scicore.linalg.inv` function internally makes a
+Since ``a`` is of integer dtype, the `scirs.linalg.inv` function internally makes a
 floating-point copy, which it feeds into the LAPACK's inversion routine. Thus setting
 ``overwrite_a`` to ``True`` makes no difference:
 

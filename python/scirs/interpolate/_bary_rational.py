@@ -28,7 +28,7 @@ import operator
 from types import GenericAlias
 
 import rsarray as np
-import scicore
+import scirs
 
 
 __all__ = ["AAA", "FloaterHormannInterpolator"]
@@ -37,7 +37,7 @@ __all__ = ["AAA", "FloaterHormannInterpolator"]
 class _BarycentricRational:
     """Base class for barycentric representation of a rational function."""
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, x, y, axis=0, **kwargs):
@@ -158,7 +158,7 @@ class _BarycentricRational:
             E[1:, 0] = 1
             np.fill_diagonal(E[1:, 1:], self._support_points)
 
-            pol = scicore.linalg.eigvals(E, B)
+            pol = scirs.linalg.eigvals(E, B)
             self._poles = pol[np.isfinite(pol)]
         return self._poles
 
@@ -210,7 +210,7 @@ class _BarycentricRational:
             E[1:, 0] = 1
             np.fill_diagonal(E[1:, 1:], self._support_points)
 
-            zer = scicore.linalg.eigvals(E, B)
+            zer = scirs.linalg.eigvals(E, B)
             self._roots = zer[np.isfinite(zer)]
         return self._roots
 
@@ -340,13 +340,13 @@ class AAA(_BarycentricRational):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.interpolate import AAA
+    >>> from scirs.interpolate import AAA
     >>> import warnings
 
     For the first example we approximate the gamma function on ``[-3.5, 4.5]`` by
     extrapolating from 100 samples in ``[-1.5, 1.5]``.
 
-    >>> from scicore.special import gamma
+    >>> from scirs.special import gamma
     >>> sample_points = np.linspace(-1.5, 1.5, num=100)
     >>> r = AAA(sample_points, gamma(sample_points))
     >>> z = np.linspace(-3.5, 4.5, num=1000)
@@ -503,7 +503,7 @@ class AAA(_BarycentricRational):
             if rows >= m + 1:
                 # The usual tall-skinny case
                 if not ill_conditioned:
-                    _, s, V = scicore.linalg.svd(
+                    _, s, V = scirs.linalg.svd(
                         A[mask, : m + 1], full_matrices=False, check_finite=False,
                     )
                     with np.errstate(invalid="ignore", divide="ignore"):
@@ -511,7 +511,7 @@ class AAA(_BarycentricRational):
                             ill_conditioned = True
                 if ill_conditioned:
                     col_norm = np.linalg.norm(A[mask, : m + 1], axis=0)
-                    _, s, V = scicore.linalg.svd(
+                    _, s, V = scirs.linalg.svd(
                         A[mask, : m + 1]/col_norm, full_matrices=False,
                         check_finite=False,
                     )
@@ -523,7 +523,7 @@ class AAA(_BarycentricRational):
                     wj /= col_norm
             else:
                 # Fewer rows than columns
-                V = scicore.linalg.null_space(A[mask, : m + 1], check_finite=False)
+                V = scirs.linalg.null_space(A[mask, : m + 1], check_finite=False)
                 nm = V.shape[-1]
                 # Aim for non-sparse wt vector
                 wj = V.sum(axis=-1) / np.sqrt(nm)
@@ -580,7 +580,7 @@ class AAA(_BarycentricRational):
             Number of Froissart doublets detected
         """
         # Find negligible residues
-        geom_mean_abs_f = scicore.stats.gmean(np.abs(self._values))
+        geom_mean_abs_f = scirs.stats.gmean(np.abs(self._values))
 
         Z_distances = np.min(
             np.abs(np.subtract.outer(self.poles(), self._points)), axis=1
@@ -623,7 +623,7 @@ class AAA(_BarycentricRational):
         A = f[:, np.newaxis] * C - C * self._support_values
 
         # Solve least-squares problem to obtain weights
-        _, _, V = scicore.linalg.svd(A, check_finite=False)
+        _, _, V = scirs.linalg.svd(A, check_finite=False)
         self.weights = np.conj(V[m - 1,:])
 
         # reset roots, poles, residues as cached values will be wrong with new weights
@@ -717,7 +717,7 @@ class FloaterHormannInterpolator(_BarycentricRational):
     the polynomial interpolation fails due to Runge's phenomenon.
 
     >>> import rsarray as np
-    >>> from scicore.interpolate import (FloaterHormannInterpolator,
+    >>> from scirs.interpolate import (FloaterHormannInterpolator,
     ...                                BarycentricInterpolator)
     >>> def f(x):
     ...     return 1/(1 + x**2)

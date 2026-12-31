@@ -1,4 +1,4 @@
-.. automodule:: scicore.sparse.linalg
+.. automodule:: scirs.sparse.linalg
    :no-members:
    :no-inherited-members:
    :no-special-members:

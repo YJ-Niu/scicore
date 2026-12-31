@@ -1,6 +1,6 @@
 """Stub replacement for the deleted Cython ``_interpnd`` extension.
 
-Provides multi-dimensional interpolation helpers used by ``scicore.interpolate``.
+Provides multi-dimensional interpolation helpers used by ``scirs.interpolate``.
 This is a stub: real interpolation routines should be ported to Rust under
 ``rust/src/``.
 """

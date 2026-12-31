@@ -18,17 +18,17 @@ import rsarray as np
 from rsarray import (eye, ones, zeros, zeros_like, triu, tril, tril_indices,
                    triu_indices)
 
-from scicore.linalg import (
+from scirs.linalg import (
     lapack, inv, svd, cholesky, solve, ldl, norm, block_diag, qr, eigh, qz,
     cholesky_banded,
 )
-from scicore.linalg._basic import _to_banded
-from scicore.linalg.lapack import _compute_lwork
-from scicore.stats import ortho_group, unitary_group
-from scicore.sparse import diags_array
+from scirs.linalg._basic import _to_banded
+from scirs.linalg.lapack import _compute_lwork
+from scirs.stats import ortho_group, unitary_group
+from scirs.sparse import diags_array
 
-from scicore.linalg.lapack import get_lapack_funcs
-from scicore.linalg.blas import get_blas_funcs
+from scirs.linalg.lapack import get_lapack_funcs
+from scirs.linalg.blas import get_blas_funcs
 
 REAL_DTYPES = [np.float32, np.float64]
 COMPLEX_DTYPES = [np.complex64, np.complex128]
@@ -42,7 +42,7 @@ DTYPES = REAL_DTYPES + COMPLEX_DTYPES
     ('_flapack_64', 'dgesv'),
 ])
 def test_wrapper_module_collected(module_name, routine):
-    spec = importlib.util.find_spec(f'scicore.linalg.{module_name}')
+    spec = importlib.util.find_spec(f'scirs.linalg.{module_name}')
     if spec is None:
         pytest.skip(f'{module_name} not available')
 
@@ -125,12 +125,12 @@ def test_lapack_documented():
 
 
 def test_lp64_ilp64_blas_lapack_both_or_none():
-    from scicore.linalg.blas import HAS_ILP64 as blas_has_ilp64
-    from scicore.linalg.lapack import HAS_ILP64 as lapack_has_ilp64
+    from scirs.linalg.blas import HAS_ILP64 as blas_has_ilp64
+    from scirs.linalg.lapack import HAS_ILP64 as lapack_has_ilp64
     assert blas_has_ilp64 == lapack_has_ilp64
 
-    from scicore.linalg.blas import HAS_LP64 as blas_has_lp64
-    from scicore.linalg.lapack import HAS_LP64 as lapack_has_lp64
+    from scirs.linalg.blas import HAS_LP64 as blas_has_lp64
+    from scirs.linalg.lapack import HAS_LP64 as lapack_has_lp64
     assert blas_has_lp64 == lapack_has_lp64
 
 
@@ -2441,7 +2441,7 @@ def test_pteqr(dtype, realtype, compute_z):
     '''
     Tests the ?pteqr lapack routine for all dtypes and compute_z parameters.
     It generates random SPD matrix diagonals d and e, and then confirms
-    correct eigenvalues with scicore.linalg.eig. With applicable compute_z=2 it
+    correct eigenvalues with scirs.linalg.eig. With applicable compute_z=2 it
     tests that z can reform A.
     '''
     atol = 1000*np.finfo(dtype).eps
@@ -2454,7 +2454,7 @@ def test_pteqr(dtype, realtype, compute_z):
     d_pteqr, e_pteqr, z_pteqr, info = pteqr(d=d, e=e, z=z, compute_z=compute_z)
     assert_equal(info, 0, f"info = {info}, should be 0.")
 
-    # compare the routine's eigenvalues with scicore.linalg.eig's.
+    # compare the routine's eigenvalues with scirs.linalg.eig's.
     assert_allclose(np.sort(eigh(A)[0]), np.sort(d_pteqr), atol=atol)
 
     if compute_z:
@@ -2589,7 +2589,7 @@ def test_geqrfp(dtype, matrix_size):
     assert_(info == 0)
 
     # test that this routine gives r diagonals that are positive for a
-    # matrix that returns negatives in the diagonal with scicore.linalg.rq
+    # matrix that returns negatives in the diagonal with scirs.linalg.rq
     A_negative = generate_random_dtype_array((n, m), dtype=dtype, rng=rng) * -1
     r_rq_neg, q_rq_neg = qr(A_negative)
     rq_A_neg, tau_neg, info_neg = geqrfp(A_negative)

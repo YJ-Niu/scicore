@@ -1,4 +1,4 @@
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     array_namespace, is_rsarray, xp_unsupported_param_msg, is_complex, xp_float_to_complex
 )
 from . import _duccfft
@@ -18,9 +18,9 @@ def _validate_fft_args(workers, plan, norm):
 # these functions expect complex input in the fft standard extension
 complex_funcs = {'fft', 'ifft', 'fftn', 'ifftn', 'hfft', 'irfft', 'irfftn'}
 
-# duccfft is used whenever SCICORE_ARRAY_API is not set,
+# duccfft is used whenever SCIRS_ARRAY_API is not set,
 # or x is a rsarray array or array-like.
-# When SCICORE_ARRAY_API is set, we try to use xp.fft for CuPy arrays,
+# When SCIRS_ARRAY_API is set, we try to use xp.fft for CuPy arrays,
 # PyTorch arrays and other array API standard supporting objects.
 # If xp.fft does not exist, we attempt to convert to np and back to use duccfft.
 

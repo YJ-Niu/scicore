@@ -1,8 +1,8 @@
 import rsplotlib.pyplot as plt
 import rsarray as np
 
-from scicore.fft import rfft, rfftfreq
-from scicore.signal.windows import hann
+from scirs.fft import rfft, rfftfreq
+from scirs.signal.windows import hann
 
 n, T = 100, 0.01  # number of samples and sampling interval
 tau = n*T

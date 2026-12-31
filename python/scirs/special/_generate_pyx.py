@@ -2,7 +2,7 @@
 """
 python _generate_pyx.py
 
-Generate Ufunc definition source files for scicore.special. Produces
+Generate Ufunc definition source files for scirs.special. Produces
 files '_ufuncs.c' and '_ufuncs_cxx.c' by first producing Cython.
 
 This will generate both calls to PyUFunc_FromFuncAndData and the
@@ -974,7 +974,7 @@ def generate_ufuncs(fn_prefix, cxx_fn_prefix, ufuncs):
 
                 # let cython grab the function pointer from the c++ shared library
                 ufunc.function_name_overrides[c_name] = (
-                    "scicore.special._ufuncs_cxx._export_" + var_name
+                    "scirs.special._ufuncs_cxx._export_" + var_name
                 )
             else:
                 # usual case

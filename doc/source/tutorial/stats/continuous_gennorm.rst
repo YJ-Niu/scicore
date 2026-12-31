@@ -55,4 +55,4 @@ Sources
 * https://en.wikipedia.org/wiki/Generalized_normal_distribution#Version_1
 * https://en.wikipedia.org/wiki/Incomplete_gamma_function#Lower_incomplete_Gamma_function
 
-Implementation: `scicore.stats.gennorm`
+Implementation: `scirs.stats.gennorm`

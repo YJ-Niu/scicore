@@ -1,6 +1,6 @@
 """Stub replacement for the deleted C ``_propack`` extension.
 
-Provides PROPACK SVD solver wrappers used by ``scicore.sparse.linalg._svdp``.
+Provides PROPACK SVD solver wrappers used by ``scirs.sparse.linalg._svdp``.
 This is a stub: real PROPACK bindings should be ported to Rust under
 ``rust/src/``.
 """

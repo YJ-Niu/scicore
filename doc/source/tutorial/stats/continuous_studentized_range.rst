@@ -43,4 +43,4 @@ When :math:`\nu` exceeds 100,000, the asymptotic approximation of :math:`F(x; k,
     \end{eqnarray*}
 
 
-Implementation: `scicore.stats.studentized_range`
+Implementation: `scirs.stats.studentized_range`

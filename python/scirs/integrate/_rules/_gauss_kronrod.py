@@ -44,8 +44,8 @@ class GaussKronrodQuadrature(NestedFixedRule):
     estimates will also be arrays, despite the fact that this is a 1D problem.
 
     >>> import rsarray as np
-    >>> from scicore.integrate import cubature
-    >>> from scicore.integrate._rules import GaussKronrodQuadrature
+    >>> from scirs.integrate import cubature
+    >>> from scirs.integrate._rules import GaussKronrodQuadrature
     >>> def f(x):
     ...     return np.cos(x)
     >>> rule = GaussKronrodQuadrature(21) # Use 21-point GaussKronrod
@@ -59,8 +59,8 @@ class GaussKronrodQuadrature(NestedFixedRule):
     estimates will also be floats.
 
     >>> import rsarray as np
-    >>> from scicore.integrate import cubature
-    >>> from scicore.integrate._rules import (
+    >>> from scirs.integrate import cubature
+    >>> from scirs.integrate._rules import (
     ...     ProductNestedFixed, GaussKronrodQuadrature
     ... )
     >>> def f(x):

@@ -33,12 +33,12 @@ import rsarray as np
 x = np.array([148, 154, 158, 160, 161, 162, 166, 170, 182, 195, 236])
 ```
 
-The normality test {func}`scicore.stats.shapiro` of [^1] and [^2] begins by
+The normality test {func}`scirs.stats.shapiro` of [^1] and [^2] begins by
 computing a statistic based on the relationship between the observations and the
 expected order statistics of a normal distribution.
 
 ```{code-cell}
-from scicore import stats
+from scirs import stats
 res = stats.shapiro(x)
 res.statistic
 ```

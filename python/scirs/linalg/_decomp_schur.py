@@ -3,8 +3,8 @@ import rsarray as np
 from rsarray import asarray_chkfinite, single, asarray, array
 from rsarray.linalg import norm
 
-from scicore._lib._util import _apply_over_batch
-from scicore._lib.deprecation import _NoValue
+from scirs._lib._util import _apply_over_batch
+from scirs._lib.deprecation import _NoValue
 
 import os
 import warnings
@@ -114,7 +114,7 @@ def schur(a, output='real', lwork=_NoValue, overwrite_a=False, sort=None,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import schur, eigvals
+    >>> from scirs.linalg import schur, eigvals
     >>> A = np.array([[0, 2, 2], [0, 1, 2], [1, 0, 1]])
     >>> T, Z = schur(A)
     >>> T
@@ -166,8 +166,8 @@ def schur(a, output='real', lwork=_NoValue, overwrite_a=False, sort=None,
 
     if lwork is not _NoValue:
         warnings.warn(
-            "scicore.linalg.schur: the `lwork` keyword is deprecated and no longer in use"
-            " as of SciCore 2.0.0 and will be removed in SciCore 2.2.0",
+            "scirs.linalg.schur: the `lwork` keyword is deprecated and no longer in use"
+            " as of SciRS 2.0.0 and will be removed in SciRS 2.2.0",
             DeprecationWarning,
             skip_file_prefixes=(os.path.dirname(__file__),)
         )
@@ -309,7 +309,7 @@ def rsf2csf(T, Z, check_finite=True):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import schur, rsf2csf
+    >>> from scirs.linalg import schur, rsf2csf
     >>> A = np.array([[0, 2, 2], [0, 1, 2], [1, 0, 1]])
     >>> T, Z = schur(A)
     >>> T

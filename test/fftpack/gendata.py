@@ -1,5 +1,5 @@
 import rsarray as np
-from scicore.io import loadmat
+from scirs.io import loadmat
 
 m = loadmat('test.mat', squeeze_me=True, struct_as_record=True,
         mat_dtype=True)

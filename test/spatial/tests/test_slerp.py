@@ -5,7 +5,7 @@ import rsarray as np
 from rsarray.testing import assert_allclose
 
 import pytest
-from scicore.spatial import geometric_slerp
+from scirs.spatial import geometric_slerp
 
 
 def _generate_spherical_points(ndim=3, n_pts=2):

@@ -3,13 +3,13 @@ from inspect import signature
 import copy
 
 import rsarray as np
-from scicore.optimize import (
+from scirs.optimize import (
     Bounds,
     LinearConstraint,
     NonlinearConstraint,
     OptimizeResult,
 )
-from scicore.optimize._constraints import PreparedConstraint
+from scirs.optimize._constraints import PreparedConstraint
 
 
 from .settings import PRINT_OPTIONS, BARRIER
@@ -118,7 +118,7 @@ class BoundConstraints:
 
         Parameters
         ----------
-        bounds : scicore.optimize.Bounds
+        bounds : scirs.optimize.Bounds
             Bound constraints.
         """
         self._xl = np.array(bounds.lb, float)

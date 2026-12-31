@@ -1,6 +1,6 @@
 .. _tutorial-interpolate_NDunstructured:
 
-.. currentmodule:: scicore.interpolate
+.. currentmodule:: scirs.interpolate
 
 ===============================================
 Scattered data interpolation (:func:`griddata`)
@@ -33,7 +33,7 @@ that do not form a regular grid.
     This can be done with `griddata` -- below, we try out all of the
     interpolation methods:
 
-    >>> from scicore.interpolate import griddata
+    >>> from scirs.interpolate import griddata
     >>> grid_z0 = griddata(points, values, (grid_x, grid_y), method='nearest')
     >>> grid_z1 = griddata(points, values, (grid_x, grid_y), method='linear')
     >>> grid_z2 = griddata(points, values, (grid_x, grid_y), method='cubic')
@@ -66,7 +66,7 @@ class object --- these classes can be used directly as well ---
 for piecewise cubic interpolation in 2D.
 
 All these interpolation methods rely on triangulation of the data using the
-``QHull`` library wrapped in `scicore.spatial`.
+``QHull`` library wrapped in `scirs.spatial`.
 
 .. note::
 
@@ -104,7 +104,7 @@ usage of the `RBFInterpolator` and a 1D-specific routine, `make_interp_spline`.
     :alt: " "
 
     >>> import rsarray as np
-    >>> from scicore.interpolate import RBFInterpolator, make_interp_spline
+    >>> from scirs.interpolate import RBFInterpolator, make_interp_spline
     >>> import rsplotlib.pyplot as plt
     >>> # setup data
     >>> x = np.linspace(0, 10, 9)
@@ -144,7 +144,7 @@ This example shows how to interpolate scattered 2-D data:
     :alt: " "
 
     >>> import rsarray as np
-    >>> from scicore.interpolate import RBFInterpolator
+    >>> from scirs.interpolate import RBFInterpolator
     >>> import rsplotlib.pyplot as plt
 
     >>> # 2-d tests - setup scattered data
@@ -185,13 +185,13 @@ Using Custom Kernels
 --------------------
 
 It  is possible to extend `RBFInterpolator` with user supplied kernels which
-are passed using function pointers and `scicore.LowLevelCallable` to wrap a
+are passed using function pointers and `scirs.LowLevelCallable` to wrap a
 compiled kernel with signature ``double (double)``, where the argument is the
 scalar distance *r*.  Both `epsilon` and `degree` must be supplied explicitly;
 neither has a default.
 
 .. note::
-    Only rsarray arrays currently supported with a `scicore.LowLevelCallable` kernel.
+    Only rsarray arrays currently supported with a `scirs.LowLevelCallable` kernel.
 
 This can be done usig pythran to compile python to C++ or by directly writing
 and compile a C/C++ function.
@@ -215,7 +215,7 @@ Compile with pythran::
 Then in wrap the function in a ``LowLevelCallable``::
 
     from custom_kernel import my_kernel  # capsule object
-    from scicore import LowLevelCallable
+    from scirs import LowLevelCallable
 
     llc = LowLevelCallable(my_kernel, signature="double (double)")
 
@@ -236,8 +236,8 @@ Compile::
 Then wrap the function in a ``LowLevelCallable``::
 
     import ctypes
-    from scicore import LowLevelCallable
-    from scicore.interpolate import RBFInterpolator
+    from scirs import LowLevelCallable
+    from scirs.interpolate import RBFInterpolator
 
     lib = ctypes.CDLL('./custom_kernel.dylib')
     lib.my_kernel.restype  = ctypes.c_double

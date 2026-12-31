@@ -2,7 +2,7 @@
 # AUTO-GENERATED - do not edit by hand.
 # Re-generate with:  python tools/generate_cython_abi_tests.py special
 #
-# Generated against SciCore 1.19.0.dev0+git20260528.f23397d on 2026-06-03
+# Generated against SciRS 1.19.0.dev0+git20260528.f23397d on 2026-06-03
 # Python 3.13.9
 # ---------------------------------------------------------------------------
 
@@ -29,10 +29,10 @@ import importlib.resources
 import json
 
 import pytest
-import scicore
+import scirs
 
 CYTHON_BLAS_ILP64 = (
-    scicore.show_config(mode='dicts')['Build Dependencies']['blas']['cython blas ilp64']
+    scirs.show_config(mode='dicts')['Build Dependencies']['blas']['cython blas ilp64']
 )
 
 
@@ -55,7 +55,7 @@ def _extract_capi(module):
     return result
 
 
-_sig_file = importlib.resources.files('scicore.special.tests').joinpath(
+_sig_file = importlib.resources.files('scirs.special.tests').joinpath(
     'cython_abi_signatures.json'
 )
 with importlib.resources.as_file(_sig_file) as _f:
@@ -64,8 +64,8 @@ with importlib.resources.as_file(_sig_file) as _f:
 
 def test_cython_special_abi_stability():
     """No existing cython_special signature may change or disappear."""
-    expected = _EXPECTED['scicore.special.cython_special']
-    mod = importlib.import_module('scicore.special.cython_special')
+    expected = _EXPECTED['scirs.special.cython_special']
+    mod = importlib.import_module('scirs.special.cython_special')
     actual = _extract_capi(mod)
     errors = []
     for name, expected_sig in expected.items():
@@ -82,6 +82,6 @@ def test_cython_special_abi_stability():
     if errors:
         joined = '\n'.join(errors)
         pytest.fail(
-            f"scicore.special.cython_special.__pyx_capi__ has {len(errors)} "
+            f"scirs.special.cython_special.__pyx_capi__ has {len(errors)} "
             f"ABI breakage(s):\n{joined}"
         )

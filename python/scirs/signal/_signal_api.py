@@ -1,4 +1,4 @@
-"""This is the 'bare' scicore.signal API.
+"""This is the 'bare' scirs.signal API.
 
 This --- private! --- module only collects implementations of public  API
 for _support_alternative_backends.

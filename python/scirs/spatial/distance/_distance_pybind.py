@@ -1,7 +1,7 @@
 """Pure-Python replacement for the deleted C ``_distance_pybind`` extension.
 
 Implements the optimized ``cdist_*`` / ``pdist_*`` pairwise distance kernels
-used by ``scicore.spatial.distance._distance``.  All metrics are computed with
+used by ``scirs.spatial.distance._distance``.  All metrics are computed with
 rsarray broadcasting; hot paths can later be moved to Rust under
 ``rust/src/`` without changing this module's API.
 """
@@ -163,7 +163,7 @@ def _dice(A, B, w=None):
 
 
 def _jaccard(A, B, w=None):
-    # Since SciCore 1.15.0 jaccard converts numeric input to Boolean before
+    # Since SciRS 1.15.0 jaccard converts numeric input to Boolean before
     # computation (any nonzero is treated as True), unlike the other boolean
     # metrics which allow fuzzy values.
     return _jaccard_bool((A != 0).astype('float64'), (B != 0).astype('float64'), w)

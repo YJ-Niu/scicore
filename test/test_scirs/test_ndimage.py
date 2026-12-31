@@ -1,10 +1,10 @@
-"""scicore.ndimage — functional tests against analytical references."""
+"""scirs.ndimage — functional tests against analytical references."""
 import math
 
 import pytest
 import rsarray as np
 
-import scicore.ndimage as ndi
+import scirs.ndimage as ndi
 
 pytestmark = pytest.mark.filterwarnings("default")
 
@@ -29,7 +29,7 @@ def test_sobel():
 
 
 def test_median_filter():
-    # scicore requires size or footprint; majority-1s image has median 1.0
+    # scirs requires size or footprint; majority-1s image has median 1.0
     img = np.array([[1.0, 1.0, 1.0], [1.0, 0.0, 1.0], [1.0, 1.0, 1.0]])
     assert ndi.median_filter(img, size=3)[1, 1] == 1.0
 
@@ -63,7 +63,7 @@ def test_binary_dilation():
 
 
 def test_morphological_gradient():
-    # scicore requires one of size/footprint/structure
+    # scirs requires one of size/footprint/structure
     out = ndi.morphological_gradient(np.ones((3, 3), dtype=int), size=(3, 3))
     # interior of a uniform block has zero gradient
     assert out[1, 1] == 0
@@ -214,11 +214,11 @@ def test_fourier_gaussian_real_fft_path():
 # ---------------- generic filters ----------------
 
 def test_boundary_index_modes():
-    # scicore conventions — follow the C implementation (ni_support.c
-    # NI_ExtendLine); the ASCII patterns in the scicore docs are swapped:
+    # scirs conventions — follow the C implementation (ni_support.c
+    # NI_ExtendLine); the ASCII patterns in the scirs docs are swapped:
     # reflect (abcddcba|abcd|dcbaabcd, period 2*n, edge duplicated)
     # mirror  (cbabcdcb|abcd|cbabcdcb, period 2*(n-1), edge not duplicated)
-    from scicore.ndimage._nd_image import _boundary_index
+    from scirs.ndimage._nd_image import _boundary_index
     assert [_boundary_index(i, 5, 2) for i in (-2, -1, 5, 6)] == [1, 0, 4, 3]
     assert [_boundary_index(i, 5, 3) for i in (-2, -1, 5, 6)] == [2, 1, 3, 2]
     assert [_boundary_index(i, 3, 2) for i in (-2, -1, 3, 4)] == [1, 0, 2, 1]
@@ -288,7 +288,7 @@ def test_generic_filter_median():
 
     out = ndi.generic_filter(img, med, size=3)
     assert out[1, 1] == 5.0
-    # scicore reflect (edge duplicated) at the corner: window is
+    # scirs reflect (edge duplicated) at the corner: window is
     # {1, 1, 2, 1, 1, 2, 4, 4, 5}; along the top edge:
     # {1, 2, 3, 1, 2, 3, 4, 5, 6}
     assert out[0, 0] == 2.0
@@ -309,7 +309,7 @@ def test_generic_filter_cross_footprint():
     fp = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=bool)
     out = ndi.generic_filter(img, lambda b: float(np.sum(b)), footprint=fp)
     assert out[1, 1] == 25.0
-    # (0,1): cross with scicore reflect (edge duplicated) extension
+    # (0,1): cross with scirs reflect (edge duplicated) extension
     # {2, 1, 2, 3, 5}
     assert out[0, 1] == 13.0
 

@@ -1,7 +1,7 @@
 import rsarray as np
 
-import scicore.special as sc
-from scicore.special._testutils import FuncData
+import scirs.special as sc
+from scirs.special._testutils import FuncData
 
 
 def test_sici_consistency():

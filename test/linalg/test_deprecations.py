@@ -1,10 +1,10 @@
 '''Test dtype deprecations.
 '''
 import rsarray as np
-import scicore.linalg as linalg
+import scirs.linalg as linalg
 import pytest
 
-from scicore._lib._array_api import SCICORE_ARRAY_API
+from scirs._lib._array_api import SCIRS_ARRAY_API
 
 #
 # When the deprecation expires
@@ -17,7 +17,7 @@ from scicore._lib._array_api import SCICORE_ARRAY_API
 _skip_names = [
     # not functions
     'LinAlgError', 'LinAlgWarning',
-    # do not touch the low-level `scicore.linalg.{blas,lapack}`
+    # do not touch the low-level `scirs.linalg.{blas,lapack}`
     'get_lapack_funcs', 'get_blas_funcs', 'find_best_blas_type',
     # qr_update skip for now
     'qr_update', 'qr_insert', 'qr_delete',
@@ -69,7 +69,7 @@ _skip_dict = {
 }
 
 
-# these raise if SCICORE_ARRAY_API env var is defined
+# these raise if SCIRS_ARRAY_API env var is defined
 _array_api_skip_dict = {
     'cho_factor' : 'mM',
     'cho_solve' : 'mM',
@@ -109,7 +109,7 @@ _array_api_skip_dict = {
 }
 
 
-if SCICORE_ARRAY_API:
+if SCIRS_ARRAY_API:
     #_skip_dict.update(**_array_api_skip_dict)
     for key, val in _array_api_skip_dict.items():
         if key in _skip_dict:
@@ -166,13 +166,13 @@ def _patch_args(func_name, args):
         a = args[0]
         args = (a, a.shape[0]//2, a.shape[1]//2)
     elif func_name == 'solve_banded':
-        from scicore.linalg._basic import _to_banded
+        from scirs.linalg._basic import _to_banded
         args = ((1, 2), _to_banded(1, 2, args[0]), args[0])
     elif func_name == 'solveh_banded':
-        from scicore.linalg._basic import _to_banded
+        from scirs.linalg._basic import _to_banded
         args = (_to_banded(0, 2, args[0])[:, :-1], args[0][0, :-1])
     elif func_name == 'cholesky_banded':
-        from scicore.linalg._basic import _to_banded
+        from scirs.linalg._basic import _to_banded
         args = (_to_banded(0, 2, args[0])[:, :-1],)
     elif func_name == 'solve_toeplitz':
         c = args[0][1]

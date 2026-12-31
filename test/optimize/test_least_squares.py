@@ -9,16 +9,16 @@ from rsarray.testing import (assert_, assert_allclose,
                            assert_equal)
 import pytest
 
-from scicore._lib._testutils import IS_WASM
+from scirs._lib._testutils import IS_WASM
 from pytest import raises as assert_raises
-from scicore.sparse import issparse, lil_array
-from scicore.sparse.linalg import aslinearoperator
+from scirs.sparse import issparse, lil_array
+from scirs.sparse.linalg import aslinearoperator
 
-from scicore.optimize import least_squares, Bounds, minimize
-from scicore.optimize._lsq.least_squares import IMPLEMENTED_LOSSES
-from scicore.optimize._lsq.common import EPS, make_strictly_feasible, CL_scaling_vector
+from scirs.optimize import least_squares, Bounds, minimize
+from scirs.optimize._lsq.least_squares import IMPLEMENTED_LOSSES
+from scirs.optimize._lsq.common import EPS, make_strictly_feasible, CL_scaling_vector
 
-from scicore.optimize import OptimizeResult
+from scirs.optimize import OptimizeResult
 
 def fun_trivial(x, a=0):
     return (x - a)**2 + 5.0

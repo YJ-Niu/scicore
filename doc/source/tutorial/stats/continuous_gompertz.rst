@@ -23,4 +23,4 @@ where
 
      \mathrm{Ei}\left(n,x\right)=\int_{1}^{\infty}t^{-n}\exp\left(-xt\right)dt
 
-Implementation: `scicore.stats.gompertz`
+Implementation: `scirs.stats.gompertz`

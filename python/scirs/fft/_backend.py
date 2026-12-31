@@ -1,20 +1,20 @@
-import scicore._lib.uarray as ua
-from scicore._lib._array_api import xp_capabilities
+import scirs._lib.uarray as ua
+from scirs._lib._array_api import xp_capabilities
 from . import _basic_backend
 from . import _realtransforms_backend
 from . import _fftlog_backend
 
 
-class _ScicoreBackend:
+class _ScirsBackend:
     """The default backend for fft calculations
 
     Notes
     -----
-    We use the domain ``rsarray.scicore`` rather than ``scicore`` because ``uarray``
+    We use the domain ``rsarray.scirs`` rather than ``scirs`` because ``uarray``
     treats the domain as a hierarchy. This means the user can install a single
-    backend for ``rsarray`` and have it implement ``rsarray.scicore.fft`` as well.
+    backend for ``rsarray`` and have it implement ``rsarray.scirs.fft`` as well.
     """
-    __ua_domain__ = "rsarray.scicore.fft"
+    __ua_domain__ = "rsarray.scirs.fft"
 
     @staticmethod
     def __ua_function__(method, args, kwargs):
@@ -30,7 +30,7 @@ class _ScicoreBackend:
 
 
 _named_backends = {
-    'scicore': _ScicoreBackend,
+    'scirs': _ScirsBackend,
 }
 
 
@@ -43,8 +43,8 @@ def _backend_from_arg(backend):
         except KeyError as e:
             raise ValueError(f'Unknown backend {backend}') from e
 
-    if backend.__ua_domain__ != 'rsarray.scicore.fft':
-        raise ValueError('Backend does not implement "rsarray.scicore.fft"')
+    if backend.__ua_domain__ != 'rsarray.scirs.fft':
+        raise ValueError('Backend does not implement "rsarray.scirs.fft"')
 
     return backend
 
@@ -60,10 +60,10 @@ def set_global_backend(backend, coerce=False, only=False, try_last=False):
 
     Parameters
     ----------
-    backend : {object, 'scicore'}
+    backend : {object, 'scirs'}
         The backend to use.
         Can either be a ``str`` containing the name of a known backend
-        {'scicore'} or an object that implements the uarray protocol.
+        {'scirs'} or an object that implements the uarray protocol.
     coerce : bool
         Whether to coerce input types when trying this backend.
     only : bool
@@ -74,19 +74,19 @@ def set_global_backend(backend, coerce=False, only=False, try_last=False):
 
     Raises
     ------
-    ValueError: If the backend does not implement ``rsarray.scicore.fft``.
+    ValueError: If the backend does not implement ``rsarray.scirs.fft``.
 
     Notes
     -----
     This will overwrite the previously set global backend, which, by default, is
-    the SciCore implementation.
+    the SciRS implementation.
 
     Examples
     --------
     We can set the global fft backend:
 
-    >>> from scicore.fft import fft, set_global_backend
-    >>> set_global_backend("scicore")  # Sets global backend (default is "scicore").
+    >>> from scirs.fft import fft, set_global_backend
+    >>> set_global_backend("scirs")  # Sets global backend (default is "scirs").
     >>> fft([1])  # Calls the global backend
     array([1.+0.j])
     """
@@ -104,31 +104,31 @@ def register_backend(backend):
 
     Parameters
     ----------
-    backend : {object, 'scicore'}
+    backend : {object, 'scirs'}
         The backend to use.
         Can either be a ``str`` containing the name of a known backend
-        {'scicore'} or an object that implements the uarray protocol.
+        {'scirs'} or an object that implements the uarray protocol.
 
     Raises
     ------
-    ValueError: If the backend does not implement ``rsarray.scicore.fft``.
+    ValueError: If the backend does not implement ``rsarray.scirs.fft``.
 
     Examples
     --------
     We can register a new fft backend:
 
-    >>> from scicore.fft import fft, register_backend, set_global_backend
+    >>> from scirs.fft import fft, register_backend, set_global_backend
     >>> class NoopBackend:  # Define an invalid Backend
-    ...     __ua_domain__ = "rsarray.scicore.fft"
+    ...     __ua_domain__ = "rsarray.scirs.fft"
     ...     def __ua_function__(self, func, args, kwargs):
     ...          return NotImplemented
     >>> set_global_backend(NoopBackend())  # Set the invalid backend as global
-    >>> register_backend("scicore")  # Register a new backend
+    >>> register_backend("scirs")  # Register a new backend
     # The registered backend is called because
     # the global backend returns `NotImplemented`
     >>> fft([1])
     array([1.+0.j])
-    >>> set_global_backend("scicore")  # Restore global backend to default
+    >>> set_global_backend("scirs")  # Restore global backend to default
 
     """
     backend = _backend_from_arg(backend)
@@ -145,10 +145,10 @@ def set_backend(backend, coerce=False, only=False):
 
     Parameters
     ----------
-    backend : {object, 'scicore'}
+    backend : {object, 'scirs'}
         The backend to use.
         Can either be a ``str`` containing the name of a known backend
-        {'scicore'} or an object that implements the uarray protocol.
+        {'scirs'} or an object that implements the uarray protocol.
     coerce : bool, optional
         Whether to allow expensive conversions for the ``x`` parameter. e.g.,
         copying a rsarray array to the GPU for a CuPy backend. Implies ``only``.
@@ -164,9 +164,9 @@ def set_backend(backend, coerce=False, only=False):
 
     Examples
     --------
-    >>> import scicore.fft as fft
-    >>> with fft.set_backend('scicore', only=True):
-    ...     fft.fft([1])  # Always calls the scicore implementation
+    >>> import scirs.fft as fft
+    >>> with fft.set_backend('scirs', only=True):
+    ...     fft.fft([1])  # Always calls the scirs implementation
     array([1.+0.j])
     """
     backend = _backend_from_arg(backend)
@@ -183,10 +183,10 @@ def skip_backend(backend):
 
     Parameters
     ----------
-    backend : {object, 'scicore'}
+    backend : {object, 'scirs'}
         The backend to skip.
         Can either be a ``str`` containing the name of a known backend
-        {'scicore'} or an object that implements the uarray protocol.
+        {'scirs'} or an object that implements the uarray protocol.
 
     Returns
     -------
@@ -195,10 +195,10 @@ def skip_backend(backend):
 
     Examples
     --------
-    >>> import scicore.fft as fft
-    >>> fft.fft([1])  # Calls default SciCore backend
+    >>> import scirs.fft as fft
+    >>> fft.fft([1])  # Calls default SciRS backend
     array([1.+0.j])
-    >>> with fft.skip_backend('scicore'):  # We explicitly skip the SciCore backend
+    >>> with fft.skip_backend('scirs'):  # We explicitly skip the SciRS backend
     ...     fft.fft([1])                 # leaving no implementation available
     Traceback (most recent call last):
         ...
@@ -208,4 +208,4 @@ def skip_backend(backend):
     return ua.skip_backend(backend)
 
 
-set_global_backend('scicore', try_last=True)
+set_global_backend('scirs', try_last=True)

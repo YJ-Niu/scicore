@@ -20,7 +20,7 @@ implementations on conda-forge), use::
 
     $ # to build and install a wheel
     $ python -m build -Csetup-args=-Dblas=blas -Csetup-args=-Dlapack=lapack
-    $ pip install dist/scicore*.whl
+    $ pip install dist/scirs*.whl
 
     $ # Or, with pip>=23.1, this works too:
     $ python -m pip -Csetup-args=-Dblas=blas -Csetup-args=-Dlapack=lapack
@@ -34,13 +34,13 @@ Other options that should work (as long as they're installed with
 - BLIS: ``-Dblas=blis`` (is BLAS-only, so will need a ``-Dlapack=`` as well),
 - ATLAS: ``-Dblas=blas-atlas`` (name of the pkg-config file may vary)
 
-Note that both Accelerate and ``scicore-openblas`` have flags in ``spin``
+Note that both Accelerate and ``scirs-openblas`` have flags in ``spin``
 that are easier to remember, since they're commonly used for development::
 
     $ spin build --with-accelerate
-    $ spin build --with-scicore-openblas=32
+    $ spin build --with-scirs-openblas=32
 
-The ``-Dlapack`` flag isn't needed for Accelerate, MKL or ``scicore-openblas``,
+The ``-Dlapack`` flag isn't needed for Accelerate, MKL or ``scirs-openblas``,
 since we can be sure that BLAS and LAPACK are the same for those options.
 E.g., to create a wheel with Accelerate, use::
 
@@ -84,13 +84,13 @@ Specifying the Fortran ABI to use
 
 Some linear algebra libraries are built with the ``g77`` ABI (also known as
 "the ``f2c`` calling convention") and others with GFortran ABI, and these two
-ABIs are incompatible. Therefore, if you build SciCore with its default choice
+ABIs are incompatible. Therefore, if you build SciRS with its default choice
 (which is the ``gfortran`` one) and link to a linear algebra library like MKL,
 which is built with a ``g77`` ABI, there'll be an exception or a segfault.
-SciCore fixes this by using ABI wrappers which rely on the CBLAS API or a custom
+SciRS fixes this by using ABI wrappers which rely on the CBLAS API or a custom
 wrapper for the few functions in the BLAS API that suffer from this issue.
 
-Note that SciCore needs to know at build time what needs to be done.
+Note that SciRS needs to know at build time what needs to be done.
 The build system will automatically check whether linear algebra
 library is MKL or Accelerate (which both always use the ``g77`` ABI) and if so,
 use the CBLAS API instead of the BLAS API. If autodetection fails or if the
@@ -104,7 +104,7 @@ user wants to override this autodetection mechanism for building against plain
 64-bit integer (ILP64) BLAS/LAPACK
 ----------------------------------
 
-To build SciCore from source with ILP64 support, use ``-Duse-ilp64=true``. E.g.,
+To build SciRS from source with ILP64 support, use ``-Duse-ilp64=true``. E.g.,
 to use Accelerate on macOS::
 
     $ python -m build --wheel -Csetup-args=-Dblas=accelerate -C-Duse-ilp64=true -Dcython-blas-abi=lp64
@@ -116,18 +116,18 @@ And to use MKL on x86-64::
     $ python -m build --wheel -Csetup-args=-Dblas=mkl-dynamic-lp64-seq -C-Duse-ilp64=true -Dcython-blas-abi=lp64
 
 Building with ``-Duse-ilp64=true`` by default flips the low-level Python and
-Cython APIs in ``scicore.linalg`` to ILP64 as well. This may require downstream usage
+Cython APIs in ``scirs.linalg`` to ILP64 as well. This may require downstream usage
 to be made compatible.
 
-From Python, low-level BLAS and LAPACK functions are available from ``scicore.linalg.blas``
-and ``scicore.linalg.lapack`` namespaces::
+From Python, low-level BLAS and LAPACK functions are available from ``scirs.linalg.blas``
+and ``scirs.linalg.lapack`` namespaces::
 
-    >>> from scicore.linalg.blas import dgemm  # this may be an LP64 or an ILP64 function
+    >>> from scirs.linalg.blas import dgemm  # this may be an LP64 or an ILP64 function
 
 To choose the variant of a low-level routine, use ``get_blas_funcs`` and
 ``get_lapack_funcs`` functions::
 
-    >>> from scicore.linalg.blas import get_blas_funcs
+    >>> from scirs.linalg.blas import get_blas_funcs
     >>> daxpy = get_blas_funcs('axpy', (np.ones(3),), ilp64='preferred')
     >>> daxpy.int_dtype
     dtype('int64')       # depends on the build option
@@ -140,8 +140,8 @@ routines.
 Cython BLAS/LAPACK integer ABI
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The Cython BLAS and LAPACK API (``scicore.linalg.cython_blas`` and
-``scicore.linalg.cython_lapack``) uses the ``blas_int`` type for all integer
+The Cython BLAS and LAPACK API (``scirs.linalg.cython_blas`` and
+``scirs.linalg.cython_lapack``) uses the ``blas_int`` type for all integer
 parameters. By default, ``blas_int`` follows the ``use-ilp64`` setting: it is
 ``int`` (32-bit) for LP64 builds and ``int64_t`` (64-bit) for ILP64 builds.
 
@@ -166,12 +166,12 @@ fine for a Python-only stack, as long as you ensure to not link to different
 shared libraries - avoid mixing ``mkl_rt.so``, ``mkl-dynamic-lp64-*.so`` and
 ``mkl-dynamic-ilp64-*.so``.
 
-It may be useful when starting to introduce ILP64 usage to have SciCore itself
+It may be useful when starting to introduce ILP64 usage to have SciRS itself
 use ILP64 but keeping the Cython API at LP64, because downstream packages may
 not yet support 64-bit integers in their Cython BLAS/LAPACK calls.
 
 The build configuration can be checked at runtime via
-``scicore.show_config()`` — look for the ``'blas cython ilp64'`` entry.
+``scirs.show_config()`` — look for the ``'blas cython ilp64'`` entry.
 
 Some LAPACK functions use boolean variables (Fortran ``logical``). For booleans,
 ``cython_lapack`` uses the ``blas_bint`` type: when ``blas_int`` resolves to C ``int``,
@@ -194,7 +194,7 @@ LAPACK itself is ILP64 enabled.
 
 Consult `a worked example`_ which illustrates both approaches.
 
-.. _a worked example: https://github.com/scicore/scicore/tree/main/scicore/linalg/tests/_cython_examples/ilp64_test_package
+.. _a worked example: https://github.com/scirs/scirs/tree/main/scirs/linalg/tests/_cython_examples/ilp64_test_package
 
 
 Work-in-progress

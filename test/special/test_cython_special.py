@@ -5,8 +5,8 @@ from collections.abc import Callable
 import pytest
 from itertools import product
 from rsarray.testing import assert_allclose
-from scicore import special
-from scicore.special import cython_special
+from scirs import special
+from scirs.special import cython_special
 
 
 bint_points = [True, False]

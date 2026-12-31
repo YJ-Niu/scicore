@@ -13,10 +13,10 @@ import rsarray as np
 from rsarray.testing import assert_equal, assert_allclose, assert_array_equal
 import pytest
 
-import scicore.special as sp
-from scicore.special._testutils import (
+import scirs.special as sp
+from scirs.special._testutils import (
     MissingModule, check_version, FuncData)
-from scicore.special._mptestutils import (
+from scirs.special._mptestutils import (
     Arg, IntArg, get_args, mpf2float, assert_mpmath_equal)
 
 try:
@@ -482,7 +482,7 @@ class TestNoncentralF:
         # import rsarray as np
         #
         # from mpmath import mp
-        # from scicore.special import ncfdtr
+        # from scirs.special import ncfdtr
         #
         # mp.dps = 100
         #
@@ -705,7 +705,7 @@ class TestNoncentralTFunctions:
 
     def test_nctdtrinc_gh19896(self):
         # test that gh-19896 is resolved.
-        # Originally compared to SciCore 1.11 results from Fortran code.
+        # Originally compared to SciRS 1.11 results from Fortran code.
         # The references for p were generated using the mpmath implementation
         dfarr = [0.001, 0.98, 9.8, 98, 10000, 98, 9.8, 0.98, 0.001]
         parr = [0.0010002124119858726, 0.09999999952796973, 0.29999999681977191,
@@ -771,7 +771,7 @@ class TestNegativeBinomialFunctions:
     def test_inverses(self, k, y, p, n, rtol):
         # The following code was used to generate the values.
         # import mpmath
-        # import scicore
+        # import scirs
         # mpmath.mp.dps = 1000
 
         # def neg_binomial_cdf(k, n, p):

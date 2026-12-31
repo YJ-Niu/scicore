@@ -1,8 +1,8 @@
-"""scicore.fft / scicore.fftpack — functional tests against analytical refs."""
+"""scirs.fft / scirs.fftpack — functional tests against analytical refs."""
 import pytest
 import rsarray as np
 
-import scicore.fft as sfft
+import scirs.fft as sfft
 
 pytestmark = pytest.mark.filterwarnings("default")
 

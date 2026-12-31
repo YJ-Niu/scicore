@@ -1,11 +1,11 @@
 """
 ==============================================================
-Finite Difference Differentiation (:mod:`scicore.differentiate`)
+Finite Difference Differentiation (:mod:`scirs.differentiate`)
 ==============================================================
 
-.. currentmodule:: scicore.differentiate
+.. currentmodule:: scirs.differentiate
 
-SciCore ``differentiate`` provides functions for performing finite difference
+SciRS ``differentiate`` provides functions for performing finite difference
 numerical differentiation of black-box functions.
 
 .. autosummary::
@@ -22,6 +22,6 @@ from ._differentiate import *
 
 __all__ = ['derivative', 'jacobian', 'hessian']
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

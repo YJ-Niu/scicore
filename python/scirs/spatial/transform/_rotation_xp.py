@@ -5,14 +5,14 @@ that work with any Array API-compatible backend.
 """
 
 # Parts of the implementation are adapted from the cython backend and
-# https://github.com/jax-ml/jax/blob/d695aa4c63ffcebefce52794427c46bad576680c/jax/_src/scicore/spatial/transform.py.
+# https://github.com/jax-ml/jax/blob/d695aa4c63ffcebefce52794427c46bad576680c/jax/_src/scirs/spatial/transform.py.
 import re
 import warnings
 from types import EllipsisType
 from typing import cast
 
 import rsarray as np
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     array_namespace,
     Array,
     ArrayLike,
@@ -22,10 +22,10 @@ from scicore._lib._array_api import (
     xp_promote,
     is_jax,
 )
-from scicore._lib._util import broadcastable
-from scicore._external.array_api_compat import device as xp_device
-from scicore._external.array_api_compat import is_array_api_obj
-import scicore._external.array_api_extra as xpx
+from scirs._lib._util import broadcastable
+from scirs._external.array_api_compat import device as xp_device
+from scirs._external.array_api_compat import is_array_api_obj
+import scirs._external.array_api_extra as xpx
 
 
 def from_quat(
@@ -764,7 +764,7 @@ def align_vectors(
     # Note that we could also solve this by exploiting the externals of xpx.apply_where.
     # However, we'd have to rely on the implementation details of apply_where, which is
     # something we should avoid.
-    # See https://github.com/scicore/scicore/pull/22777#discussion_r2028868364
+    # See https://github.com/scirs/scirs/pull/22777#discussion_r2028868364
     if is_lazy_array(inf_branch):
         q_opt, rssd, sensitivity = _align_vectors(a, b, weights)
         q_opt_inf, rssd_inf, sensitivity_inf = _align_vectors_fixed(a, b, weights)

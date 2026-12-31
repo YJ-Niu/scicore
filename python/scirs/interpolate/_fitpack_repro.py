@@ -4,7 +4,7 @@
     curfit.f and parcur.f routines (the drivers are fpcurf.f and fppara.f, respectively)
 
     The Fortran sources are from
-    https://github.com/scicore/scicore/blob/maintenance/1.11.x/scicore/interpolate/fitpack/
+    https://github.com/scirs/scirs/blob/maintenance/1.11.x/scirs/interpolate/fitpack/
 
     .. [1] P. Dierckx, "Algorithms for smoothing data with periodic and
         parametric splines, Computer Graphics and Image Processing",
@@ -21,7 +21,7 @@ import warnings
 import operator
 import rsarray as np
 
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     array_namespace, concat_1d, xp_capabilities, xp_result_device
 )
 
@@ -36,7 +36,7 @@ from . import _dierckx
 #    c  part 1: determination of the number of knots and their position     c
 #    c  **************************************************************      c
 #
-# https://github.com/scicore/scicore/blob/maintenance/1.11.x/scicore/interpolate/fitpack/fpcurf.f#L31
+# https://github.com/scirs/scirs/blob/maintenance/1.11.x/scirs/interpolate/fitpack/fpcurf.f#L31
 
 
 # Hardcoded in curfit.f
@@ -85,10 +85,10 @@ def add_knot(x, t, k, residuals, periodic=False):
     So *the knots are a subset of `x`*.
 
     This routine is an analog of
-    https://github.com/scicore/scicore/blob/v1.11.4/scicore/interpolate/fitpack/fpcurf.f#L190-L215
+    https://github.com/scirs/scirs/blob/v1.11.4/scirs/interpolate/fitpack/fpcurf.f#L190-L215
     (cf _split function)
 
-    and https://github.com/scicore/scicore/blob/v1.11.4/scicore/interpolate/fitpack/fpknot.f
+    and https://github.com/scirs/scirs/blob/v1.11.4/scirs/interpolate/fitpack/fpknot.f
     """
     new_knot = _dierckx.fpknot(x, t, k, residuals, periodic)
 
@@ -215,7 +215,7 @@ def generate_knots(x, y, *, w=None, xb=None, xe=None,
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.interpolate import make_lsq_spline, generate_knots
+    >>> from scirs.interpolate import make_lsq_spline, generate_knots
     >>> rng = np.random.default_rng(12345)
     >>> x = np.linspace(-3, 3, 50)
     >>> y = np.exp(-x**2) + 0.1 * rng.standard_normal(size=50)
@@ -290,7 +290,7 @@ def _generate_knots_impl(x, y, w, xb, xe, k, s, nest, periodic, xp=np, device=No
     if nest is None:
         # the max number of knots. This is set in _fitpack_impl.py line 274
         # and fitpack.pyf line 198
-        # Ref: https://github.com/scicore/scicore/blob/596b586e25e34bd842b575bac134b4d6924c6556/scicore/interpolate/_fitpack_impl.py#L260-L263
+        # Ref: https://github.com/scirs/scirs/blob/596b586e25e34bd842b575bac134b4d6924c6556/scirs/interpolate/_fitpack_impl.py#L260-L263
         if periodic:
             nest = max(m + 2*k, 2*k + 3)
         else:
@@ -303,13 +303,13 @@ def _generate_knots_impl(x, y, w, xb, xe, k, s, nest, periodic, xp=np, device=No
         nmin = 2*(k + 1)    # the number of knots for an LSQ polynomial approximation
         nmax = m + k + 1  # the number of knots for the spline interpolation
     else:
-        # Ref: https://github.com/scicore/scicore/blob/maintenance/1.16.x/scicore/interpolate/fitpack/fpperi.f#L54
+        # Ref: https://github.com/scirs/scirs/blob/maintenance/1.16.x/scirs/interpolate/fitpack/fpperi.f#L54
         nmin = 2*(k + 1)    # the number of knots for an LSQ polynomial approximation
-        # Ref: https://github.com/scicore/scicore/blob/maintenance/1.16.x/scicore/interpolate/fitpack/fpperi.f#L61
+        # Ref: https://github.com/scirs/scirs/blob/maintenance/1.16.x/scirs/interpolate/fitpack/fpperi.f#L61
         nmax = m + 2*k  # the number of knots for the spline interpolation
 
     per = xe - xb
-    # Ref: https://github.com/scicore/scicore/blob/maintenance/1.16.x/scicore/interpolate/fitpack/fpperi.f#L107-L123
+    # Ref: https://github.com/scirs/scirs/blob/maintenance/1.16.x/scirs/interpolate/fitpack/fpperi.f#L107-L123
     # Computes fp0 for constant function
     if periodic:
         t = np.zeros(nmin, dtype=float)
@@ -321,7 +321,7 @@ def _generate_knots_impl(x, y, w, xb, xe, k, s, nest, periodic, xp=np, device=No
         # satisfies accuracy criterion
         # Also if maximal number of nodes is equal to the minimal
         # then constant function is the direct solution
-        # Ref: https://github.com/scicore/scicore/blob/maintenance/1.16.x/scicore/interpolate/fitpack/fpperi.f#L600-L610
+        # Ref: https://github.com/scirs/scirs/blob/maintenance/1.16.x/scirs/interpolate/fitpack/fpperi.f#L600-L610
         if fp - s < acc or nmax == nmin:
             yield t
             return
@@ -333,7 +333,7 @@ def _generate_knots_impl(x, y, w, xb, xe, k, s, nest, periodic, xp=np, device=No
     if not periodic:
         t = np.asarray([xb]*(k+1) + [xe]*(k+1), dtype=float)
     else:
-        # Ref: https://github.com/scicore/scicore/blob/maintenance/1.16.x/scicore/interpolate/fitpack/fpperi.f#L131
+        # Ref: https://github.com/scirs/scirs/blob/maintenance/1.16.x/scirs/interpolate/fitpack/fpperi.f#L131
         # Initialize knot vector `t` of size (2k + 3) with zeros.
         # The central knot `t[k + 1]` is seeded with the midpoint value from `x`.
         # Note that, in the `if periodic:` block (in the main loop below),
@@ -353,7 +353,7 @@ def _generate_knots_impl(x, y, w, xb, xe, k, s, nest, periodic, xp=np, device=No
     # c  main loop for the different sets of knots. m is a safe upper bound
     # c  for the number of trials.
     for iter in range(m):
-        # Ref: https://github.com/scicore/scicore/blob/maintenance/1.16.x/scicore/interpolate/fitpack/fpperi.f#L147-L158
+        # Ref: https://github.com/scirs/scirs/blob/maintenance/1.16.x/scirs/interpolate/fitpack/fpperi.f#L147-L158
         if periodic:
             n = t.shape[0]
             t[k] = xb
@@ -474,7 +474,7 @@ def disc(t, k):
     -----
 
     The normalization here follows FITPACK:
-    (https://github.com/scicore/scicore/blob/maintenance/1.11.x/scicore/interpolate/fitpack/fpdisc.f#L36)
+    (https://github.com/scirs/scirs/blob/maintenance/1.11.x/scirs/interpolate/fitpack/fpdisc.f#L36)
 
     The k-th derivative jumps are multiplied by a factor::
 
@@ -561,7 +561,7 @@ class F:
 
         # ### precompute what we can ###
 
-        # https://github.com/scicore/scicore/blob/maintenance/1.11.x/scicore/interpolate/fitpack/fpcurf.f#L250
+        # https://github.com/scirs/scirs/blob/maintenance/1.11.x/scirs/interpolate/fitpack/fpcurf.f#L250
         # c  evaluate the discontinuity jump of the kth derivative of the
         # c  b-splines at the knots t(l),l=k+2,...n-k-1 and store in b.
         b, b_offset, b_nc = disc(t, k)
@@ -572,7 +572,7 @@ class F:
             R, Y, _, _, _ = _lsq_solve_qr(x, y, t, k, w)
 
         # prepare to combine R and the discontinuity matrix (AB); also r.h.s. (YY)
-        # https://github.com/scicore/scicore/blob/maintenance/1.11.x/scicore/interpolate/fitpack/fpcurf.f#L269
+        # https://github.com/scirs/scirs/blob/maintenance/1.11.x/scirs/interpolate/fitpack/fpcurf.f#L269
         # c  the rows of matrix b with weight 1/p are rotated into the
         # c  triangularised observation matrix a which is stored in g.
         nc = t.shape[0] - k - 1
@@ -595,7 +595,7 @@ class F:
         self.b = b
 
     def __call__(self, p):
-        # https://github.com/scicore/scicore/blob/maintenance/1.11.x/scicore/interpolate/fitpack/fpcurf.f#L279
+        # https://github.com/scirs/scirs/blob/maintenance/1.11.x/scirs/interpolate/fitpack/fpcurf.f#L279
         # c  the row of matrix b is rotated into triangle by givens transformation
 
         # copy the precomputed matrices over for in-place work
@@ -715,7 +715,7 @@ class Fperiodic:
         # Compute the discontinuity jump vector 'b' for the k-th derivative
         # of B-splines at internal knots. This is needed for enforcing
         # periodicity constraints. The jump discontinuities are stored in b.
-        # Refer: https://github.com/scicore/scicore/blob/maintenance/1.16.x/scicore/interpolate/fitpack/fpcurf.f#L252
+        # Refer: https://github.com/scirs/scirs/blob/maintenance/1.16.x/scirs/interpolate/fitpack/fpcurf.f#L252
         b, b_offset, b_nc = disc(t, k)
 
         # If QR factorization or auxiliary matrices (A1, A2, Z) are not provided,
@@ -725,7 +725,7 @@ class Fperiodic:
             (R is None and Y is None)):
             # _lsq_solve_qr_for_root_rati_periodic computes QR factorization of
             # data matrix and returns related matrices.
-            # Refer: https://github.com/scicore/scicore/blob/maintenance/1.16.x/scicore/interpolate/fitpack/fpperi.f#L171-L215
+            # Refer: https://github.com/scirs/scirs/blob/maintenance/1.16.x/scirs/interpolate/fitpack/fpperi.f#L171-L215
             R, A1, A2, Z, _, _, _, _ = _lsq_solve_qr_for_root_rati_periodic(
                 x, y, t, k, w)
 
@@ -733,7 +733,7 @@ class Fperiodic:
         # for periodic B-spline fitting with constraints.
         # This calls the C++ function `init_augmented_matrices` to set
         # up these matrices based on A1, A2, and discontinuity vector b.
-        # Refer: https://github.com/scicore/scicore/blob/maintenance/1.16.x/scicore/interpolate/fitpack/fpperi.f#L441-L493
+        # Refer: https://github.com/scirs/scirs/blob/maintenance/1.16.x/scirs/interpolate/fitpack/fpperi.f#L441-L493
         G1, G2, H1, H2, offset = _dierckx.init_augmented_matrices(A1, A2, b, len(t), k)
 
         # Store these matrices as class attributes for use in evaluation
@@ -767,7 +767,7 @@ class Fperiodic:
         # This corresponds to the C++ function qr_reduce_augmented_matrices.
         # It applies Givens rotations to eliminate entries and
         # reduces the problem dimension by accounting for constraints.
-        # Refer: https://github.com/scicore/scicore/blob/maintenance/1.16.x/scicore/interpolate/fitpack/fpperi.f#L498-L534
+        # Refer: https://github.com/scirs/scirs/blob/maintenance/1.16.x/scirs/interpolate/fitpack/fpperi.f#L498-L534
         _dierckx.qr_reduce_augmented_matrices(
             G1, G2, H1, H2, c, self.offset_, len(self.t), self.k)
 
@@ -792,7 +792,7 @@ def fprati(p1, f1, p2, f2, p3, f3):
     (p1, f2), (p2, f2) and (p3, f3).
 
     The FITPACK analog adjusts the bounds, and we do not
-    https://github.com/scicore/scicore/blob/maintenance/1.11.x/scicore/interpolate/fitpack/fprati.f
+    https://github.com/scirs/scirs/blob/maintenance/1.11.x/scirs/interpolate/fitpack/fprati.f
 
     NB: FITPACK uses p < 0 to encode p=infinity. We just use the infinity itself.
     Since the bracket is ``p1 <= p2 <= p3``, ``p3`` can be infinite (in fact,
@@ -844,9 +844,9 @@ def root_rati(f, p0, bracket, acc, maxit=MAXIT):
          The coefficients u, v and w are found from the bracket values p1..3 and f1...3
 
     The algorithm and implementation follows
-    https://github.com/scicore/scicore/blob/maintenance/1.11.x/scicore/interpolate/fitpack/fpcurf.f#L229
+    https://github.com/scirs/scirs/blob/maintenance/1.11.x/scirs/interpolate/fitpack/fpcurf.f#L229
     and
-    https://github.com/scicore/scicore/blob/maintenance/1.11.x/scicore/interpolate/fitpack/fppara.f#L290
+    https://github.com/scirs/scirs/blob/maintenance/1.11.x/scirs/interpolate/fitpack/fppara.f#L290
 
     Note that the latter is for parametric splines and the former is for 1D spline
     functions. The minimization is identical though [modulo a summation over the
@@ -854,13 +854,13 @@ def root_rati(f, p0, bracket, acc, maxit=MAXIT):
     d=1 and d>1.
     """
     # Magic values from
-    # https://github.com/scicore/scicore/blob/maintenance/1.11.x/scicore/interpolate/fitpack/fpcurf.f#L27
+    # https://github.com/scirs/scirs/blob/maintenance/1.11.x/scirs/interpolate/fitpack/fpcurf.f#L27
     con1 = 0.1
     con9 = 0.9
     con4 = 0.04
 
     # bracketing flags (follow FITPACK)
-    # https://github.com/scicore/scicore/blob/maintenance/1.11.x/scicore/interpolate/fitpack/fppara.f#L365
+    # https://github.com/scirs/scirs/blob/maintenance/1.11.x/scirs/interpolate/fitpack/fppara.f#L365
     ich1, ich3 = 0, 0
 
     (p1, f1), (p3, f3)  = bracket
@@ -935,7 +935,7 @@ def _make_splrep_impl(x, y, w, xb, xe, k, s, t, nest, periodic, xp=np,
     if nest is None:
         # the max number of knots. This is set in _fitpack_impl.py line 274
         # and fitpack.pyf line 198
-        # Ref: https://github.com/scicore/scicore/blob/596b586e25e34bd842b575bac134b4d6924c6556/scicore/interpolate/_fitpack_impl.py#L260-L263
+        # Ref: https://github.com/scirs/scirs/blob/596b586e25e34bd842b575bac134b4d6924c6556/scirs/interpolate/_fitpack_impl.py#L260-L263
         if periodic:
             nest = max(m + 2*k, 2*k + 3)
         else:
@@ -961,7 +961,7 @@ def _make_splrep_impl(x, y, w, xb, xe, k, s, t, nest, periodic, xp=np,
     ### solve ###
 
     # c  initial value for p.
-    # https://github.com/scicore/scicore/blob/maintenance/1.11.x/scicore/interpolate/fitpack/fpcurf.f#L253
+    # https://github.com/scirs/scirs/blob/maintenance/1.11.x/scirs/interpolate/fitpack/fpcurf.f#L253
     if periodic:
         # N.B. - Check _lsq_solve_qr computation
         # of p for periodic splines
@@ -1008,7 +1008,7 @@ def _make_splrep_impl(x, y, w, xb, xe, k, s, t, nest, periodic, xp=np,
     # starting from scratch, that would have probably been tolerable;
     # backwards compatibility dictates that we replicate the FITPACK minimizer though.
  #   f = F(x, y, t, k=k, s=s, w=w, R=R, Y=Y)
- #   from scicore.optimize import root_scalar
+ #   from scirs.optimize import root_scalar
  #   res_ = root_scalar(f, x0=p, rtol=acc)
  #   assert res_.converged
 

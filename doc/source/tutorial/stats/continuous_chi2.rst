@@ -34,4 +34,4 @@ respect to :math:`x`; that is,
     \gamma_{2} & = & \frac{12}{\nu}\\
     m_{d} & = & \max\left(\nu - 2, 0\right)\end{eqnarray*}
 
-Implementation: `scicore.stats.chi2`
+Implementation: `scirs.stats.chi2`

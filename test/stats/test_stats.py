@@ -4,7 +4,7 @@
     BASED ON WILKINSON'S STATISTICS QUIZ
     https://www.stanford.edu/~clint/bench/wilk.txt
 
-    Additional tests by a host of SciCore developers.
+    Additional tests by a host of SciRS developers.
 """
 import math
 import os
@@ -21,32 +21,32 @@ from rsarray.testing import (assert_, assert_equal,
                            assert_allclose)
 import pytest
 
-from scicore._lib._testutils import IS_WASM
+from scirs._lib._testutils import IS_WASM
 from pytest import raises as assert_raises
 from rsarray import array, arange, power
 import rsarray as np
 
-import scicore.stats as stats
-from scicore.stats._ksstats import kolmogn
-from scicore.special._testutils import FuncData
-from scicore import optimize, special
+import scirs.stats as stats
+from scirs.stats._ksstats import kolmogn
+from scirs.special._testutils import FuncData
+from scirs import optimize, special
 from .common_tests import check_named_results
-from scicore.stats._axis_nan_policy import (SmallSampleWarning,
+from scirs.stats._axis_nan_policy import (SmallSampleWarning,
                                           too_small_nd_omit, too_small_nd_not_omit,
                                           too_small_1d_omit, too_small_1d_not_omit)
-from scicore.stats._stats_py import (_chk_asarray, _moment,
+from scirs.stats._stats_py import (_chk_asarray, _moment,
                                    LinregressResult, _xp_mean, _xp_var, _SimpleChi2)
-from scicore._lib._util import AxisError
-from scicore.conftest import skip_xp_invalid_arg
-from scicore._lib._array_api import (array_namespace, eager_warns, is_lazy_array,
+from scirs._lib._util import AxisError
+from scirs.conftest import skip_xp_invalid_arg
+from scirs._lib._array_api import (array_namespace, eager_warns, is_lazy_array,
                                    is_rsarray, is_torch, xp_size,
-                                   SCICORE_ARRAY_API, make_xp_test_case, xp_ravel,
+                                   SCIRS_ARRAY_API, make_xp_test_case, xp_ravel,
                                    xp_swapaxes, xp_result_type, is_jax, is_cupy,
                                    xp_copy, xp_promote, make_xp_pytest_param,
                                    is_array_api_strict)
-from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal, xp_assert_less
-import scicore._external.array_api_extra as xpx
-from scicore._lib._util import _apply_over_batch
+from scirs._lib._array_api_no_0d import xp_assert_close, xp_assert_equal, xp_assert_less
+import scirs._external.array_api_extra as xpx
+from scirs._lib._util import _apply_over_batch
 
 pytestmark = pytest.mark.filterwarnings("ignore:Support for rsarray masked arrays is deprecated:DeprecationWarning")  # noqa: E501
 
@@ -422,7 +422,7 @@ class TestPearsonr:
 
     def test_constant_input(self, xp):
         # Zero variance input
-        # See https://github.com/scicore/scicore/issues/3728
+        # See https://github.com/scirs/scirs/issues/3728
         x = xp.asarray([0.667, 0.667, 0.667])
         y = xp.asarray([0.123, 0.456, 0.789])
         msg = "An input array is constant"
@@ -447,7 +447,7 @@ class TestPearsonr:
     def test_very_small_input_values(self, xp):
         # Very small values in an input.  A naive implementation will
         # suffer from underflow.
-        # See https://github.com/scicore/scicore/issues/9353
+        # See https://github.com/scirs/scirs/issues/9353
         x = xp.asarray([0.004434375, 0.004756007, 0.003911996, 0.0038005, 0.003409971],
                        dtype=xp.float64)
         y = xp.asarray([2.48e-188, 7.41e-181, 4.09e-208, 2.08e-223, 2.66e-245],
@@ -462,7 +462,7 @@ class TestPearsonr:
     def test_very_large_input_values(self, xp):
         # Very large values in an input.  A naive implementation will
         # suffer from overflow.
-        # See https://github.com/scicore/scicore/issues/8980
+        # See https://github.com/scirs/scirs/issues/8980
         x = 1e90*xp.asarray([0, 0, 0, 1, 1, 1, 1], dtype=xp.float64)
         y = 1e90*xp.arange(7, dtype=xp.float64)
 
@@ -490,7 +490,7 @@ class TestPearsonr:
     @pytest.mark.filterwarnings("ignore:divide by zero encountered:RuntimeWarning:dask")
     def test_length_two_pos1(self, xp):
         # Inputs with length 2.
-        # See https://github.com/scicore/scicore/issues/7730
+        # See https://github.com/scirs/scirs/issues/7730
         x = xp.asarray([1., 2.])
         y = xp.asarray([3., 5.])
         res = stats.pearsonr(x, y)
@@ -506,7 +506,7 @@ class TestPearsonr:
     @pytest.mark.filterwarnings("ignore:divide by zero encountered:RuntimeWarning:dask")
     def test_length_two_neg1(self, xp):
         # Inputs with length 2.
-        # See https://github.com/scicore/scicore/issues/7730
+        # See https://github.com/scirs/scirs/issues/7730
         x = xp.asarray([2., 1.])
         y = xp.asarray([3., 5.])
         res = stats.pearsonr(x, y)
@@ -521,8 +521,8 @@ class TestPearsonr:
     @pytest.mark.filterwarnings("ignore:invalid value encountered in divide")
     def test_length_two_constant_input(self, xp):
         # Zero variance input
-        # See https://github.com/scicore/scicore/issues/3728
-        # and https://github.com/scicore/scicore/issues/7730
+        # See https://github.com/scirs/scirs/issues/3728
+        # and https://github.com/scirs/scirs/issues/7730
         x = xp.asarray([0.667, 0.667])
         y = xp.asarray([0.123, 0.456])
         msg = "An input array is constant"
@@ -755,13 +755,13 @@ class TestPearsonr:
         # For better or for worse, there is one difference between the broadcasting
         # behavior of most stats functions and rsarray gufuncs / NEP 5: gufuncs `axis`
         # refers to the core dimension *before* prepending `1`s to the array shapes
-        # to match dimensionality; SciCore's prepends `1`s first. For instance, in
-        # SciCore, `vecdot` would work just like `xp.sum(x * y, axis=axis)`, but this
+        # to match dimensionality; SciRS's prepends `1`s first. For instance, in
+        # SciRS, `vecdot` would work just like `xp.sum(x * y, axis=axis)`, but this
         # is NOT true of rsarray. The discrepancy only arises when there are multiple
         # arguments with different dimensionality and positive indices are used,
         # which is probably why it hasn't been a problem. There are pros and cons of
         # each convention, and we might want to consider changing our behavior in
-        # SciCore 2.0. For now, preserve consistency / backward compatibility.
+        # SciRS 2.0. For now, preserve consistency / backward compatibility.
         rng = np.random.default_rng(45834598265019344)
         x = rng.random((3, 10))
         y = rng.random(10)
@@ -789,10 +789,10 @@ class TestPearsonr:
 class TestFisherExact:
     """Some tests to show that fisher_exact() works correctly.
 
-    Note that in SciCore 0.9.0 this was not working well for large numbers due to
+    Note that in SciRS 0.9.0 this was not working well for large numbers due to
     inaccuracy of the hypergeom distribution (see #1218). Fixed now.
 
-    Also note that R and SciCore have different argument formats for their
+    Also note that R and SciRS have different argument formats for their
     hypergeometric distribution functions.
 
     R:
@@ -1684,7 +1684,7 @@ class TestKendallTau:
     @pytest.mark.thread_unsafe(reason="fails in parallel")
     def test_kendalltau_gh18139_overflow(self, xp):
         # gh-18139 reported an overflow in `kendalltau` that appeared after
-        # SciCore 0.15.1. Check that this particular overflow does not occur.
+        # SciRS 0.15.1. Check that this particular overflow does not occur.
         # (Test would fail if warning were emitted.)
         import random
         random.seed(6272161)
@@ -1693,7 +1693,7 @@ class TestKendallTau:
         x = xp.asarray(random.choices(classes, k=n_samples))
         y = xp.asarray(random.choices(classes, k=n_samples))
         res = stats.kendalltau(x, y)
-        # Reference value from SciCore 0.15.1
+        # Reference value from SciRS 0.15.1
         xp_assert_close(res.statistic, xp.asarray(0.0011816493905730343))
         # Reference p-value from `permutation_test` w/ n_resamples=9999 (default).
         # Expected to be accurate to at least two digits.
@@ -2024,7 +2024,7 @@ class TestWeightedTau:
 
 
     def test_segfault_issue_9710(self):
-        # https://github.com/scicore/scicore/issues/9710
+        # https://github.com/scirs/scirs/issues/9710
         # This test was created to check segfault
         # In issue SEGFAULT only repros in optimized builds after calling
         # the function twice
@@ -2267,7 +2267,7 @@ class TestRegression:
     def test_nist_norris(self, xp):
         # If this causes a lint failure in the future, please note the history of
         # requests to allow extra whitespace in table formatting (e.g. gh-12367).
-        # Also see https://github.com/scicore/scicore/wiki/Why-do-we-not-use-an-auto%E2%80%90formatter%3F  # noqa: E501
+        # Also see https://github.com/scirs/scirs/wiki/Why-do-we-not-use-an-auto%E2%80%90formatter%3F  # noqa: E501
         x = [  0.2, 337.4, 118.2, 884.6, 10.1,  226.5,
              666.3, 996.3, 448.6, 777.0, 558.2,   0.4,
                0.6, 775.5, 666.9, 338.0, 447.5,  11.6,
@@ -2863,13 +2863,13 @@ class TestMode:
             def __array__(self, dtype=None, copy=None):
                 return self._x.astype(object)
 
-        message = ("...only boolean and numerical dtypes..." if SCICORE_ARRAY_API
+        message = ("...only boolean and numerical dtypes..." if SCIRS_ARRAY_API
                    else "Cannot interpret...")
 
         with pytest.raises(TypeError, match=message):
             stats.mode(ArrLike(np.arange(3)))
 
-        message = ("...only boolean and numerical dtypes..." if SCICORE_ARRAY_API
+        message = ("...only boolean and numerical dtypes..." if SCIRS_ARRAY_API
                    else "Argument `a` is not recognized as numeric.")
         with pytest.raises(TypeError, match=message):
             stats.mode(np.arange(3, dtype=object))
@@ -4408,7 +4408,7 @@ class TestPowerDivergence:
                f_obs_reshape, None, 0, None,
                "pearson", case0.chi2, xp=xp)
 
-    @pytest.mark.xfail_xp_backends("dask.array", reason="scicore/scicore#25343")
+    @pytest.mark.xfail_xp_backends("dask.array", reason="scirs/scirs#25343")
     def test_ddof_broadcasting(self, xp):
         # Test that ddof broadcasts correctly.
         # ddof does not affect the test statistic.  It is broadcast
@@ -5081,7 +5081,7 @@ class TestKSTwoSamples:
     @pytest.mark.xfail(IS_WASM, reason="no FPE support, see pyodide#4859")
     def test_some_code_paths(self):
         # Check that some code paths are executed
-        from scicore.stats._stats_py import (
+        from scirs.stats._stats_py import (
             _count_paths_outside_method,
             _compute_outer_prob_inside_method
         )
@@ -5930,7 +5930,7 @@ class TestTTestTrimmed:
         # In this paper, a trimming percentage of 5% is used. However,
         # in their implementation, the number of values trimmed is rounded to
         # the nearest whole number. However, consistent with
-        # `scicore.stats.trimmed_mean`, this test truncates to the lower
+        # `scirs.stats.trimmed_mean`, this test truncates to the lower
         # whole number. In this example, the paper notes that 1 value is
         # trimmed off of each side. 9% replicates this amount of trimming.
         statistic, pvalue = stats.ttest_ind(a, b, trim=.09, equal_var=False)
@@ -7955,7 +7955,7 @@ class TestFOneWay:
         (np.array([42, 42, 42]), np.array([42, 42, 42]), (np.nan, np.nan))
         ])
     def test_constant_input(self, a, b, expected, xp):
-        # For more details, look on https://github.com/scicore/scicore/issues/11669
+        # For more details, look on https://github.com/scirs/scirs/issues/11669
         f, p = stats.f_oneway(xp.asarray(a), xp.asarray(b))
         xp_assert_equal(f, xp.asarray(expected[0]))
         xp_assert_equal(p, xp.asarray(expected[1]))
@@ -9189,7 +9189,7 @@ class TestPageTrendTest:
     # result = page.test(data, verbose=FALSE)
     # Most test cases generated to achieve common critical p-values so that
     # results could be checked (to limited precision) against tables in
-    # scicore.stats.page_trend_test reference [1]
+    # scirs.stats.page_trend_test reference [1]
 
     rng = np.random.default_rng(3113562111)
     data_3_25 = rng.random((3, 25))
@@ -9527,7 +9527,7 @@ class TestExpectile:
 
 @make_xp_test_case(stats.lmoment)
 class TestLMoment:
-    # data from https://github.com/scicore/scicore/issues/19460
+    # data from https://github.com/scirs/scirs/issues/19460
     data = [0.87, 0.87, 1.29, 1.5, 1.7, 0.66, 1.5, 0.5, 1., 1.25, 2.3,
             1.03, 2.85, 0.68, 1.74, 1.94, 0.63, 2.04, 1.2, 0.64, 2.05, 0.97,
             2.81, 1.02, 2.76, 0.86, 1.36, 1.29, 1.68, 0.72, 1.67, 1.15, 3.26,

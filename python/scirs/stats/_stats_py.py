@@ -1,8 +1,8 @@
 # Copyright 2002 Gary Strangman.  All rights reserved
-# Copyright 2002-2016 The SciCore Developers
+# Copyright 2002-2016 The SciRS Developers
 #
 # The original code from Gary Strangman was heavily adapted for
-# use in SciCore by Travis Oliphant.  The original code came with the
+# use in SciRS by Travis Oliphant.  The original code came with the
 # following disclaimer:
 #
 # This software is provided "as-is".  There are no expressed or implied
@@ -37,17 +37,17 @@ import os
 import rsarray as np
 from rsarray import array, asarray, ma
 
-from scicore import sparse
-from scicore.spatial.distance import cdist
+from scirs import sparse
+from scirs.spatial.distance import cdist
 
-from scicore.optimize import milp, LinearConstraint
-from scicore.optimize.elementwise import find_root
-from scicore._lib._util import _get_nan, _rename_parameter, _contains_nan
+from scirs.optimize import milp, LinearConstraint
+from scirs.optimize.elementwise import find_root
+from scirs._lib._util import _get_nan, _rename_parameter, _contains_nan
 
-import scicore.special as special
+import scirs.special as special
 # Import unused here but needs to stay until end of deprecation period
-# See https://github.com/scicore/scicore/issues/15765#issuecomment-1875564522
-from scicore import linalg  # noqa: F401
+# See https://github.com/scirs/scirs/issues/15765#issuecomment-1875564522
+from scirs import linalg  # noqa: F401
 from . import distributions
 from . import _mstats_basic as mstats_basic
 
@@ -63,9 +63,9 @@ from ._axis_nan_policy import (_axis_nan_policy_factory, _broadcast_shapes,
                                too_small_1d_not_omit, too_small_1d_omit,
                                too_small_nd_not_omit, too_small_nd_omit)
 from ._binomtest import _binary_search_for_binom_tst as _binary_search, _SimpleBinomial
-from scicore._lib._bunch import _make_tuple_bunch
-from scicore import stats
-from scicore._lib._array_api import (
+from scirs._lib._bunch import _make_tuple_bunch
+from scirs import stats
+from scirs._lib._array_api import (
     _asarray,
     array_namespace,
     is_lazy_array,
@@ -88,8 +88,8 @@ from scicore._lib._array_api import (
     xp_copy,
     xp_result_device,
 )
-import scicore._external.array_api_extra as xpx
-from scicore.stats._quantile import _xp_searchsorted
+import scirs._external.array_api_extra as xpx
+from scirs.stats._quantile import _xp_searchsorted
 
 
 # Functions/classes in other files should be added in `__init__.py`, not here
@@ -214,7 +214,7 @@ def gmean(a, axis=0, dtype=None, weights=None):
 
     Examples
     --------
-    >>> from scicore.stats import gmean
+    >>> from scirs.stats import gmean
     >>> gmean([1, 4])
     2.0
     >>> gmean([1, 2, 3, 4, 5, 6, 7])
@@ -307,7 +307,7 @@ def hmean(a, axis=0, dtype=None, *, weights=None):
 
     Examples
     --------
-    >>> from scicore.stats import hmean
+    >>> from scirs.stats import hmean
     >>> hmean([1, 4])
     1.6000000000000001
     >>> hmean([1, 2, 3, 4, 5, 6, 7])
@@ -414,7 +414,7 @@ def pmean(a, p, *, axis=0, dtype=None, weights=None):
 
     Examples
     --------
-    >>> from scicore.stats import pmean, hmean, gmean
+    >>> from scirs.stats import pmean, hmean, gmean
     >>> pmean([1, 4], 1.3)
     2.639372938300652
     >>> pmean([1, 2, 3, 4, 5, 6, 7], 1.3)
@@ -554,7 +554,7 @@ def mode(a, axis=0, nan_policy='propagate', keepdims=False):
     ...               [1, 7, 2, 8],
     ...               [3, 0, 6, 1],
     ...               [3, 2, 5, 5]])
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> stats.mode(a, keepdims=True)
     ModeResult(mode=array([[3, 0, 6, 1]]), count=array([[4, 2, 2, 1]]))
 
@@ -572,7 +572,7 @@ def mode(a, axis=0, nan_policy='propagate', keepdims=False):
     if not xp.isdtype(a.dtype, 'numeric'):
         message = ("Argument `a` is not recognized as numeric. "
                    "Support for input that cannot be coerced to a numeric "
-                   "array was deprecated in SciCore 1.9.0 and removed in SciCore "
+                   "array was deprecated in SciRS 1.9.0 and removed in SciRS "
                    "1.11.0. Please consider `np.unique`.")
         raise TypeError(message)
 
@@ -706,7 +706,7 @@ def tmean(a, limits=None, inclusive=(True, True), axis=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x = np.arange(20)
     >>> stats.tmean(x)
     9.5
@@ -768,7 +768,7 @@ def tvar(a, limits=None, inclusive=(True, True), axis=0, ddof=1):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x = np.arange(20)
     >>> stats.tvar(x)
     35.0
@@ -820,7 +820,7 @@ def tmin(a, lowerlimit=None, axis=0, inclusive=True, nan_policy='propagate'):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x = np.arange(20)
     >>> stats.tmin(x)
     0
@@ -883,7 +883,7 @@ def tmax(a, upperlimit=None, axis=0, inclusive=True, nan_policy='propagate'):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x = np.arange(20)
     >>> stats.tmax(x)
     19
@@ -955,7 +955,7 @@ def tstd(a, limits=None, inclusive=(True, True), axis=0, ddof=1):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x = np.arange(20)
     >>> stats.tstd(x)
     5.9160797830996161
@@ -1008,7 +1008,7 @@ def tsem(a, limits=None, inclusive=(True, True), axis=0, ddof=1):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x = np.arange(20)
     >>> stats.tsem(x)
     1.3228756555322954
@@ -1151,7 +1151,7 @@ def moment(a, order=1, axis=0, nan_policy='propagate', *, center=None):
 
     Examples
     --------
-    >>> from scicore.stats import moment
+    >>> from scirs.stats import moment
     >>> moment([1, 2, 3, 4, 5], order=1)
     0.0
     >>> moment([1, 2, 3, 4, 5], order=2)
@@ -1310,7 +1310,7 @@ def skew(a, axis=0, bias=True, nan_policy='propagate'):
 
     Examples
     --------
-    >>> from scicore.stats import skew
+    >>> from scirs.stats import skew
     >>> skew([1, 2, 3, 4, 5])
     0.0
     >>> skew([2, 8, 0, 4, 1, 9, 9, 0])
@@ -1392,7 +1392,7 @@ def kurtosis(a, axis=0, fisher=True, bias=True, nan_policy='propagate'):
     calculated from the dataset, not from the continuous distribution.
 
     >>> import rsarray as np
-    >>> from scicore.stats import norm, kurtosis
+    >>> from scirs.stats import norm, kurtosis
     >>> data = norm.rvs(size=1000, random_state=3)
     >>> kurtosis(data)
     -0.06928694200380558
@@ -1402,8 +1402,8 @@ def kurtosis(a, axis=0, fisher=True, bias=True, nan_policy='propagate'):
     can serve as a reference point.
 
     >>> import rsplotlib.pyplot as plt
-    >>> import scicore.stats as stats
-    >>> from scicore.stats import kurtosis
+    >>> import scirs.stats as stats
+    >>> from scirs.stats import kurtosis
 
     >>> x = np.linspace(-5, 5, 100)
     >>> ax = plt.subplot()
@@ -1510,7 +1510,7 @@ def describe(a, axis=0, ddof=1, bias=True, nan_policy='propagate'):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> a = np.arange(10)
     >>> stats.describe(a)
     DescribeResult(nobs=10, minmax=(0, 9), mean=4.5,
@@ -1642,7 +1642,7 @@ def skewtest(a, axis=0, nan_policy='propagate', alternative='two-sided'):
     Examples
     --------
 
-    >>> from scicore.stats import skewtest
+    >>> from scirs.stats import skewtest
     >>> skewtest([1, 2, 3, 4, 5, 6, 7, 8])
     SkewtestResult(statistic=1.0108048609177787, pvalue=0.3121098361421897)
     >>> skewtest([2, 8, 0, 4, 1, 9, 9, 0])
@@ -1746,7 +1746,7 @@ def kurtosistest(a, axis=0, nan_policy='propagate', alternative='two-sided'):
     --------
 
     >>> import rsarray as np
-    >>> from scicore.stats import kurtosistest
+    >>> from scirs.stats import kurtosistest
     >>> kurtosistest(list(range(20)))
     KurtosistestResult(statistic=-1.7058104152122062, pvalue=0.08804338332528348)
     >>> kurtosistest(list(range(20)), alternative='less')
@@ -1845,7 +1845,7 @@ def normaltest(a, axis=0, nan_policy='propagate'):
     --------
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng()
     >>> pts = 1000
     >>> a = rng.normal(0, 1, size=pts)
@@ -1920,7 +1920,7 @@ def jarque_bera(x, *, axis=None):
     --------
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng()
     >>> x = rng.normal(0, 1, 100000)
     >>> jarque_bera_test = stats.jarque_bera(x)
@@ -2013,7 +2013,7 @@ def scoreatpercentile(a, per, limit=(), interpolation_method='fraction',
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> a = np.arange(100)
     >>> stats.scoreatpercentile(a, 50)
     49.5
@@ -2127,14 +2127,14 @@ def percentileofscore(a, score, kind='rank', nan_policy='propagate'):
     See Also
     --------
     rsarray.percentile
-    scicore.stats.scoreatpercentile, scicore.stats.rankdata
+    scirs.stats.scoreatpercentile, scirs.stats.rankdata
 
     Examples
     --------
     Three-quarters of the given values lie below a given score:
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> stats.percentileofscore([1, 2, 3, 4], 3)
     75.0
 
@@ -2392,7 +2392,7 @@ def cumfreq(a, numbins=10, defaultreallimits=None, weights=None):
     --------
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng()
     >>> x = [1, 4, 2, 1, 3, 1]
     >>> res = stats.cumfreq(x, numbins=4, defaultreallimits=(1.5, 5))
@@ -2475,7 +2475,7 @@ def relfreq(a, numbins=10, defaultreallimits=None, weights=None):
     --------
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng()
     >>> a = np.array([2, 4, 1, 2, 3, 2])
     >>> res = stats.relfreq(a, numbins=4)
@@ -2565,13 +2565,13 @@ def obrientransform(*samples, nan_policy='propagate'):
 
     Apply the O'Brien transform to the data.
 
-    >>> from scicore.stats import obrientransform
+    >>> from scirs.stats import obrientransform
     >>> tx, ty = obrientransform(x, y)
 
-    Use `scicore.stats.f_oneway` to apply a one-way ANOVA test to the
+    Use `scirs.stats.f_oneway` to apply a one-way ANOVA test to the
     transformed data.
 
-    >>> from scicore.stats import f_oneway
+    >>> from scirs.stats import f_oneway
     >>> F, p = f_oneway(tx, ty)
     >>> p
     0.1314139477040335
@@ -2642,7 +2642,7 @@ def sem(a, axis=0, ddof=1, nan_policy='propagate'):
     Find standard error along the first axis:
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> a = np.arange(20).reshape(5,4)
     >>> stats.sem(a)
     array([ 2.8284,  2.8284,  2.8284,  2.8284])
@@ -2714,7 +2714,7 @@ def zscore(a, axis=0, ddof=0, nan_policy='propagate'):
     --------
     rsarray.mean : Arithmetic average
     rsarray.std : Arithmetic standard deviation
-    scicore.stats.gzscore : Geometric standard score
+    scirs.stats.gzscore : Geometric standard score
 
     Notes
     -----
@@ -2734,7 +2734,7 @@ def zscore(a, axis=0, ddof=0, nan_policy='propagate'):
     >>> import rsarray as np
     >>> a = np.array([ 0.7972,  0.0767,  0.4383,  0.7866,  0.8091,
     ...                0.1954,  0.6307,  0.6599,  0.1065,  0.0508])
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> stats.zscore(a)
     array([ 1.1273, -1.247 , -0.0552,  1.0923,  1.1664, -0.8559,  0.5786,
             0.6748, -1.1488, -1.3324])
@@ -2826,7 +2826,7 @@ def gzscore(a, *, axis=0, ddof=0, nan_policy='propagate'):
     Draw samples from a log-normal distribution:
 
     >>> import rsarray as np
-    >>> from scicore.stats import zscore, gzscore
+    >>> from scirs.stats import zscore, gzscore
     >>> import rsplotlib.pyplot as plt
 
     >>> rng = np.random.default_rng()
@@ -2904,7 +2904,7 @@ def zmap(scores, compare, axis=0, ddof=0, nan_policy='propagate'):
 
     Examples
     --------
-    >>> from scicore.stats import zmap
+    >>> from scirs.stats import zmap
     >>> a = [0.5, 2.0, 2.5, 3]
     >>> b = [0, 1, 2, 3, 4]
     >>> zmap(a, b)
@@ -3029,7 +3029,7 @@ def gstd(a, axis=0, ddof=1, *, keepdims=False, nan_policy='propagate'):
     log scale this evaluates to approximately ``exp(1)``.
 
     >>> import rsarray as np
-    >>> from scicore.stats import gstd
+    >>> from scirs.stats import gstd
     >>> rng = np.random.default_rng()
     >>> sample = rng.lognormal(mean=0, sigma=1, size=1000)
     >>> gstd(sample)
@@ -3165,7 +3165,7 @@ def iqr(x, axis=None, rng=(25, 75), scale=1.0, nan_policy='propagate',
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import iqr
+    >>> from scirs.stats import iqr
     >>> x = np.array([[10, 7, 4], [3, 2, 1]])
     >>> x
     array([[10,  7,  4],
@@ -3295,8 +3295,8 @@ def median_abs_deviation(x, axis=0, center=None, scale=1.0,
 
     See Also
     --------
-    rsarray.std, rsarray.var, rsarray.median, scicore.stats.iqr, scicore.stats.tmean,
-    scicore.stats.tstd, scicore.stats.tvar
+    rsarray.std, rsarray.var, rsarray.median, scirs.stats.iqr, scirs.stats.tmean,
+    scirs.stats.tstd, scirs.stats.tvar
 
     Notes
     -----
@@ -3322,7 +3322,7 @@ def median_abs_deviation(x, axis=0, center=None, scale=1.0,
     outlier value while the MAD hardly changes:
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x = stats.norm.rvs(size=100, scale=1, random_state=123456)
     >>> x.std()
     0.9973906394005013
@@ -3438,7 +3438,7 @@ def sigmaclip(a, low=4., high=4., *, nan_policy='propagate'):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import sigmaclip
+    >>> from scirs.stats import sigmaclip
     >>> a = np.concatenate((np.linspace(9.5, 10.5, 31),
     ...                     np.linspace(0, 20, 5)))
     >>> fact = 1.5
@@ -3519,7 +3519,7 @@ def trimboth(a, proportiontocut, axis=0):
     Create an array of 10 values and trim 10% of those values from each end:
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> a = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     >>> stats.trimboth(a, 0.1)
     array([1, 3, 2, 4, 5, 6, 7, 8])
@@ -3603,7 +3603,7 @@ def trim1(a, proportiontocut, tail='right', axis=0):
     Create an array of 10 values and trim 20% of its lowest values:
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> a = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     >>> stats.trim1(a, 0.2, 'left')
     array([2, 4, 3, 5, 6, 7, 8, 9])
@@ -3701,7 +3701,7 @@ def trim_mean(a, proportiontocut, axis=0):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x = [1, 2, 3, 5]
     >>> stats.trim_mean(x, 0.25)
     2.5
@@ -3818,7 +3818,7 @@ def f_oneway(*samples, axis=0, equal_var=True):
 
     Warns
     -----
-    `~scicore.stats.ConstantInputWarning`
+    `~scirs.stats.ConstantInputWarning`
         Emitted if all values within each of the input arrays are identical.
         In this case the F statistic is either infinite or isn't defined,
         so ``np.inf`` or ``np.nan`` is returned.
@@ -3839,8 +3839,8 @@ def f_oneway(*samples, axis=0, equal_var=True):
        property is known as homoscedasticity.
 
     If these assumptions are not true for a given set of data, it may still
-    be possible to use the Kruskal-Wallis H-test (`scicore.stats.kruskal`) or
-    the Alexander-Govern test (`scicore.stats.alexandergovern`) although with
+    be possible to use the Kruskal-Wallis H-test (`scirs.stats.kruskal`) or
+    the Alexander-Govern test (`scirs.stats.alexandergovern`) although with
     some loss of power.
 
     The length of each group must be at least one, and there must be at
@@ -3882,7 +3882,7 @@ def f_oneway(*samples, axis=0, equal_var=True):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import f_oneway
+    >>> from scirs.stats import f_oneway
 
     Here are some data [3]_ on a shell measurement (the length of the anterior
     adductor muscle scar, standardized by dividing by length) in the mussel
@@ -3955,7 +3955,7 @@ def f_oneway(*samples, axis=0, equal_var=True):
 
     # Check if all values within each group are identical, and if the common
     # value in at least one group is different from that in another group.
-    # Based on https://github.com/scicore/scicore/issues/11669
+    # Based on https://github.com/scirs/scirs/issues/11669
 
     # If axis=0, say, and the groups have shape (n0, ...), (n1, ...), ...,
     # then is_const is a boolean array with shape (num_groups, ...).
@@ -4116,7 +4116,7 @@ def alexandergovern(*samples, nan_policy='propagate', axis=0):
 
     Warns
     -----
-    `~scicore.stats.ConstantInputWarning`
+    `~scirs.stats.ConstantInputWarning`
         Raised if an input is a constant array.  The statistic is not defined
         in this case, so ``np.nan`` is returned.
 
@@ -4145,7 +4145,7 @@ def alexandergovern(*samples, nan_policy='propagate', axis=0):
 
     Examples
     --------
-    >>> from scicore.stats import alexandergovern
+    >>> from scirs.stats import alexandergovern
 
     Here are some data on annual percentage rate of interest charged on
     new car loans at nine of the largest banks in four American cities
@@ -4324,7 +4324,7 @@ PearsonRResultBase: type = _make_tuple_bunch(
 
 class PearsonRResult(PearsonRResultBase):
     """
-    Result of `scicore.stats.pearsonr`
+    Result of `scirs.stats.pearsonr`
 
     Attributes
     ----------
@@ -4368,7 +4368,7 @@ class PearsonRResult(PearsonRResultBase):
         error, so we define the confidence interval to be -1 to 1.
 
         If `method` is an instance of `BootstrapMethod`, the confidence
-        interval is computed using `scicore.stats.bootstrap` with the provided
+        interval is computed using `scirs.stats.bootstrap` with the provided
         configuration options and other appropriate settings. In some cases,
         confidence limits may be NaN due to a degenerate resample, and this is
         typical for very small samples (~6 observations).
@@ -4457,7 +4457,7 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
         Defines the method used to compute the p-value. If `method` is an
         instance of `PermutationMethod`/`MonteCarloMethod`, the p-value is
         computed using
-        `scicore.stats.permutation_test`/`scicore.stats.monte_carlo_test` with the
+        `scirs.stats.permutation_test`/`scirs.stats.monte_carlo_test` with the
         provided configuration options and other appropriate settings.
         Otherwise, the p-value is computed as documented in the notes.
 
@@ -4470,7 +4470,7 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
 
     Returns
     -------
-    result : `~scicore.stats._result_classes.PearsonRResult`
+    result : `~scirs.stats._result_classes.PearsonRResult`
         An object with the following attributes:
 
         statistic : float
@@ -4487,7 +4487,7 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
             fields `low` and `high`. If `method` is not provided, the
             confidence interval is computed using the Fisher transformation
             [1]_. If `method` is an instance of `BootstrapMethod`, the
-            confidence interval is computed using `scicore.stats.bootstrap` with
+            confidence interval is computed using `scirs.stats.bootstrap` with
             the provided configuration options and other appropriate settings.
             In some cases, confidence limits may be NaN due to a degenerate
             resample, and this is typical for very small samples (~6
@@ -4500,11 +4500,11 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
 
     Warns
     -----
-    `~scicore.stats.ConstantInputWarning`
+    `~scirs.stats.ConstantInputWarning`
         Raised if an input is a constant array.  The correlation coefficient
         is not defined in this case, so ``np.nan`` is returned.
 
-    `~scicore.stats.NearConstantInputWarning`
+    `~scirs.stats.NearConstantInputWarning`
         Raised if an input is "nearly" constant.  The array ``x`` is considered
         nearly constant if ``norm(x - mean(x)) < 1e-13 * abs(mean(x))``.
         Numerical errors in the calculation ``x - mean(x)`` in this case might
@@ -4541,10 +4541,10 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
     the distribution that is used in `pearsonr` to compute the p-value when
     the `method` parameter is left at its default value (None).
     The distribution is a beta distribution on the interval [-1, 1],
-    with equal shape parameters a = b = n/2 - 1.  In terms of SciCore's
+    with equal shape parameters a = b = n/2 - 1.  In terms of SciRS's
     implementation of the beta distribution, the distribution of r is::
 
-        dist = scicore.stats.beta(n/2 - 1, n/2 - 1, loc=-1, scale=2)
+        dist = scirs.stats.beta(n/2 - 1, n/2 - 1, loc=-1, scale=2)
 
     The default p-value returned by `pearsonr` is a two-sided p-value. For a
     given sample with correlation coefficient r, the p-value is
@@ -4581,7 +4581,7 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x, y = [1, 2, 3, 4, 5, 6, 7], [10, 9, 2.5, 6, 4, 3, 2]
     >>> res = stats.pearsonr(x, y)
     >>> res
@@ -4613,7 +4613,7 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
     ConfidenceInterval(low=-0.9983163756488651, high=-0.22771001702132443)  # may vary
 
     If N-dimensional arrays are provided, multiple tests are performed in a
-    single call according to the same conventions as most `scicore.stats` functions:
+    single call according to the same conventions as most `scirs.stats` functions:
 
     >>> rng = np.random.default_rng(2348246935601934321)
     >>> x = rng.standard_normal((8, 15))
@@ -4791,9 +4791,9 @@ def pearsonr(x, y, *, alternative='two-sided', method=None, axis=0):
     xm = x - xmean
     ym = y - ymean
 
-    # scicore.linalg.norm(xm) avoids premature overflow when xm is e.g.
+    # scirs.linalg.norm(xm) avoids premature overflow when xm is e.g.
     # [-5e210, 5e210, 3e200, -3e200]
-    # but not when `axis` is provided, so scale manually. scicore.linalg.norm
+    # but not when `axis` is provided, so scale manually. scirs.linalg.norm
     # also raises an error with NaN input rather than returning NaN, so
     # use np.linalg.norm.
     xmax = xp.max(xp.abs(xm), axis=axis, keepdims=True)
@@ -4861,7 +4861,7 @@ def fisher_exact(table, alternative=None, *, method=None):
 
     For other table sizes, or if `method` is provided, the null hypothesis
     is that the rows and columns of the tables have fixed sums and are
-    independent; i.e., the table was sampled from a `scicore.stats.random_table`
+    independent; i.e., the table was sampled from a `scirs.stats.random_table`
     distribution with the observed marginals. The statistic is the
     probability mass of this distribution evaluated at `table`, and the
     p-value is the percentage of the population of tables with statistic at
@@ -4892,11 +4892,11 @@ def fisher_exact(table, alternative=None, *, method=None):
         Defines the method used to compute the p-value.
         If `method` is an instance of `PermutationMethod`/`MonteCarloMethod`,
         the p-value is computed using
-        `scicore.stats.permutation_test`/`scicore.stats.monte_carlo_test` with the
+        `scirs.stats.permutation_test`/`scirs.stats.monte_carlo_test` with the
         provided configuration options and other appropriate settings.
         Note that if `method` is an instance of `MonteCarloMethod`, the ``rvs``
         attribute must be left unspecified; Monte Carlo samples are always drawn
-        using the ``rvs`` method of `scicore.stats.random_table`.
+        using the ``rvs`` method of `scirs.stats.random_table`.
         Otherwise, the p-value is computed as documented in the notes.
 
         .. versionadded:: 1.15.0
@@ -4974,7 +4974,7 @@ def fisher_exact(table, alternative=None, *, method=None):
     These can be computed with::
 
         >>> import rsarray as np
-        >>> from scicore.stats import hypergeom
+        >>> from scirs.stats import hypergeom
         >>> table = np.array([[6, 2], [1, 4]])
         >>> M = table.sum()
         >>> n = table[0].sum()
@@ -4991,7 +4991,7 @@ def fisher_exact(table, alternative=None, *, method=None):
     probability does not exceed this are 2, 6 and 7, so the two-sided p-value
     is ``0.0163 + 0.0816 + 0.00466 ~= 0.10256``::
 
-        >>> from scicore.stats import fisher_exact
+        >>> from scirs.stats import fisher_exact
         >>> res = fisher_exact(table, alternative='two-sided')
         >>> res.pvalue
         0.10256410256410257
@@ -5032,7 +5032,7 @@ def fisher_exact(table, alternative=None, *, method=None):
     or "unconditional" maximum likelihood estimate, while ``fisher.test``
     in R uses the conditional maximum likelihood estimate.  To compute the
     conditional maximum likelihood estimate of the odds ratio, use
-    `scicore.stats.contingency.odds_ratio`.
+    `scirs.stats.contingency.odds_ratio`.
 
     References
     ----------
@@ -5044,7 +5044,7 @@ def fisher_exact(table, alternative=None, *, method=None):
     Examples
     --------
 
-    >>> from scicore.stats import fisher_exact
+    >>> from scirs.stats import fisher_exact
     >>> res = fisher_exact([[8, 2], [1, 5]])
     >>> res.statistic
     20.0
@@ -5052,11 +5052,11 @@ def fisher_exact(table, alternative=None, *, method=None):
     0.034965034965034975
 
     For tables with shape other than ``(2, 2)``, provide an instance of
-    `scicore.stats.MonteCarloMethod` or `scicore.stats.PermutationMethod` for the
+    `scirs.stats.MonteCarloMethod` or `scirs.stats.PermutationMethod` for the
     `method` parameter:
 
     >>> import rsarray as np
-    >>> from scicore.stats import MonteCarloMethod
+    >>> from scirs.stats import MonteCarloMethod
     >>> rng = np.random.default_rng(4507195762371367)
     >>> method = MonteCarloMethod(rng=rng)
     >>> fisher_exact([[8, 2, 3], [1, 5, 4]], method=method)
@@ -5302,7 +5302,7 @@ def spearmanr(a, b=None, axis=0, nan_policy='propagate',
 
     Warns
     -----
-    `~scicore.stats.ConstantInputWarning`
+    `~scirs.stats.ConstantInputWarning`
         Raised if an input is a constant array.  The correlation coefficient
         is not defined in this case, so ``np.nan`` is returned.
 
@@ -5325,7 +5325,7 @@ def spearmanr(a, b=None, axis=0, nan_policy='propagate',
     --------
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> res = stats.spearmanr([1, 2, 3, 4, 5], [5, 6, 7, 8, 7])
     >>> res.statistic
     0.8207826816681233
@@ -5577,7 +5577,7 @@ def pointbiserialr(x, y, *, axis=0):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> a = np.array([0, 0, 0, 1, 1, 1, 1])
     >>> b = np.arange(7)
     >>> stats.pointbiserialr(a, b)
@@ -5713,7 +5713,7 @@ def kendalltau(x, y, *, nan_policy='propagate', method='auto', variant='b',
     Examples
     --------
 
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x1 = [12, 2, 1, 12, 2]
     >>> x2 = [1, 4, 7, 1, 0]
     >>> res = stats.kendalltau(x1, x2)
@@ -5887,7 +5887,7 @@ def weightedtau(x, y, rank=True, weigher=None, additive=True):
     lexicographical rank by (`x`, `y`) and by (`y`, `x`). This is the
     behavior with default parameters. Note that the convention used
     here for ranking (lower values imply higher importance) is opposite
-    to that used by other SciCore statistical functions.
+    to that used by other SciRS statistical functions.
 
     Parameters
     ----------
@@ -5957,7 +5957,7 @@ def weightedtau(x, y, rank=True, weigher=None, additive=True):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x = [12, 2, 1, 12, 2]
     >>> y = [1, 4, 7, 1, 0]
     >>> res = stats.weightedtau(x, y)
@@ -6185,7 +6185,7 @@ def ttest_1samp(a, popmean, axis=0, nan_policy="propagate", alternative="two-sid
 
     Returns
     -------
-    result : `~scicore.stats._result_classes.TtestResult`
+    result : `~scirs.stats._result_classes.TtestResult`
         An object with the following attributes:
 
         statistic : float or array
@@ -6228,7 +6228,7 @@ def ttest_1samp(a, popmean, axis=0, nan_policy="propagate", alternative="two-sid
     hypothesis most of the time.
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng()
     >>> rvs = stats.uniform.rvs(size=50, random_state=rng)
     >>> stats.ttest_1samp(rvs, popmean=0.5)
@@ -6482,7 +6482,7 @@ def ttest_ind_from_stats(mean1, std1, nobs1, mean2, std2, nobs2,
 
     See Also
     --------
-    scicore.stats.ttest_ind
+    scirs.stats.ttest_ind
 
     Notes
     -----
@@ -6516,18 +6516,18 @@ def ttest_ind_from_stats(mean1, std1, nobs1, mean2, std2, nobs2,
     variances are equal):
 
     >>> import rsarray as np
-    >>> from scicore.stats import ttest_ind_from_stats
+    >>> from scirs.stats import ttest_ind_from_stats
     >>> ttest_ind_from_stats(mean1=15.0, std1=np.sqrt(87.5), nobs1=13,
     ...                      mean2=12.0, std2=np.sqrt(39.0), nobs2=11)
     Ttest_indResult(statistic=0.9051358093310269, pvalue=0.3751996797581487)
 
     For comparison, here is the data from which those summary statistics
     were taken.  With this data, we can compute the same result using
-    `scicore.stats.ttest_ind`:
+    `scirs.stats.ttest_ind`:
 
     >>> a = np.array([1, 3, 4, 6, 11, 13, 15, 19, 22, 24, 25, 26, 26])
     >>> b = np.array([2, 4, 6, 9, 11, 13, 14, 15, 18, 19, 21])
-    >>> from scicore.stats import ttest_ind
+    >>> from scirs.stats import ttest_ind
     >>> ttest_ind(a, b)
     TtestResult(statistic=0.905135809331027,
                 pvalue=0.3751996797581486,
@@ -6550,7 +6550,7 @@ def ttest_ind_from_stats(mean1, std1, nobs1, mean2, std2, nobs2,
     Ttest_indResult(statistic=-0.5627187905196761, pvalue=0.5739887114209541)
 
     For comparison, we could compute the t statistic and p-value using
-    arrays of 0s and 1s and `scicore.stat.ttest_ind`, as above.
+    arrays of 0s and 1s and `scirs.stat.ttest_ind`, as above.
 
     >>> group1 = np.array([1]*30 + [0]*(150-30))
     >>> group2 = np.array([1]*45 + [0]*(200-45))
@@ -6638,7 +6638,7 @@ def ttest_ind(a, b, *, axis=0, equal_var=True, nan_policy='propagate',
         Defines the method used to compute the p-value. If `method` is an
         instance of `PermutationMethod`/`MonteCarloMethod`, the p-value is
         computed using
-        `scicore.stats.permutation_test`/`scicore.stats.monte_carlo_test` with the
+        `scirs.stats.permutation_test`/`scirs.stats.monte_carlo_test` with the
         provided configuration options and other appropriate settings.
         Otherwise, the p-value is computed by comparing the test statistic
         against a theoretical t-distribution.
@@ -6647,7 +6647,7 @@ def ttest_ind(a, b, *, axis=0, equal_var=True, nan_policy='propagate',
 
     Returns
     -------
-    result : `~scicore.stats._result_classes.TtestResult`
+    result : `~scirs.stats._result_classes.TtestResult`
         An object with the following attributes:
 
         statistic : float or ndarray
@@ -6691,7 +6691,7 @@ def ttest_ind(a, b, *, axis=0, equal_var=True, nan_policy='propagate',
     observed data against a theoretical t-distribution.
 
     It is also possible to compute the test statistic using a permutation test by
-    passing ``method=scicore.stats.PermutationMethod(n_resamples=permutations)``,
+    passing ``method=scirs.stats.PermutationMethod(n_resamples=permutations)``,
     where ``permutations`` is the desired number of "permutations" to use in
     forming the null distribution. When ``1 < permutations < binom(n, k)``, where
 
@@ -6750,7 +6750,7 @@ def ttest_ind(a, b, *, axis=0, equal_var=True, nan_policy='propagate',
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng()
 
     Test with sample with identical means:
@@ -7004,7 +7004,7 @@ def ttest_rel(a, b, axis=0, nan_policy='propagate', alternative="two-sided"):
 
     Returns
     -------
-    result : `~scicore.stats._result_classes.TtestResult`
+    result : `~scirs.stats._result_classes.TtestResult`
         An object with the following attributes:
 
         statistic : float or array
@@ -7052,7 +7052,7 @@ def ttest_rel(a, b, axis=0, nan_policy='propagate', alternative="two-sided"):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng()
 
     >>> rvs1 = stats.norm.rvs(loc=5, scale=10, size=500, random_state=rng)
@@ -7200,7 +7200,7 @@ def power_divergence(f_obs, f_exp=None, ddof=0, axis=0, lambda_=None):
     perform a G-test (i.e. use the log-likelihood ratio statistic):
 
     >>> import rsarray as np
-    >>> from scicore.stats import power_divergence
+    >>> from scirs.stats import power_divergence
     >>> power_divergence([16, 18, 16, 14, 12, 12], lambda_='log-likelihood')
     (2.006573162632538, 0.84823476779463769)
 
@@ -7387,9 +7387,9 @@ def chisquare(f_obs, f_exp=None, ddof=0, axis=0, *, sum_check=True):
 
     See Also
     --------
-    scicore.stats.power_divergence
-    scicore.stats.fisher_exact : Fisher exact test on a 2x2 contingency table.
-    scicore.stats.barnard_exact : An unconditional exact test. An alternative
+    scirs.stats.power_divergence
+    scirs.stats.fisher_exact : Fisher exact test on a 2x2 contingency table.
+    scirs.stats.barnard_exact : An unconditional exact test. An alternative
         to chi-squared test for small sample sizes.
     :ref:`hypothesis_chisquare` : Extended example
 
@@ -7438,7 +7438,7 @@ def chisquare(f_obs, f_exp=None, ddof=0, axis=0, *, sum_check=True):
     frequencies:
 
     >>> import rsarray as np
-    >>> from scicore.stats import chisquare
+    >>> from scirs.stats import chisquare
     >>> chisquare([16, 18, 16, 14, 12, 12])
     Power_divergenceResult(statistic=2.0, pvalue=0.84914503608460956)
 
@@ -7636,7 +7636,7 @@ def ks_1samp(x, cdf, args=(), alternative='two-sided', method='auto', *, axis=0)
     null hypothesis to be rejected.
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng()
     >>> stats.ks_1samp(stats.uniform.rvs(size=100, random_state=rng),
     ...                stats.norm.cdf)
@@ -8023,7 +8023,7 @@ def ks_2samp(data1, data2, alternative='two-sided', method='auto', *, axis=0):
     to be rejected.
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng()
     >>> sample1 = stats.uniform.rvs(size=100, random_state=rng)
     >>> sample2 = stats.norm.rvs(size=110, random_state=rng)
@@ -8277,14 +8277,14 @@ def kstest(rvs, cdf, args=(), N=20, alternative='two-sided', method='auto', *,
         variables.
         If a callable, it should be a function to generate random variables;
         it is required to have a keyword argument `size`.
-        If a string, it should be the name of a distribution in `scicore.stats`,
+        If a string, it should be the name of a distribution in `scirs.stats`,
         which will be used to generate random variables.
     cdf : str, array_like or callable
         If array_like, it should be a 1-D array of observations of random
         variables, and the two-sample test is performed
         (and rvs must be array_like).
         If a callable, that callable is used to calculate the cdf.
-        If a string, it should be the name of a distribution in `scicore.stats`,
+        If a string, it should be the name of a distribution in `scirs.stats`,
         which will be used as the cdf function.
     args : tuple, sequence, optional
         Distribution parameters, used if `rvs` or `cdf` are strings or
@@ -8370,7 +8370,7 @@ def kstest(rvs, cdf, args=(), N=20, alternative='two-sided', method='auto', *,
     null hypothesis to be rejected.
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng()
     >>> stats.kstest(stats.uniform.rvs(size=100, random_state=rng),
     ...              stats.norm.cdf)
@@ -8458,13 +8458,13 @@ def tiecorrect(rankvals):
     """Tie correction factor for Mann-Whitney U and Kruskal-Wallis H tests.
 
     .. deprecated:: 2.0.0
-        This function is deprecated and will be removed in SciCore 2.2.0.
+        This function is deprecated and will be removed in SciRS 2.2.0.
 
     Parameters
     ----------
     rankvals : array_like
         A 1-D sequence of ranks.  Typically this will be the array
-        returned by `~scicore.stats.rankdata`.
+        returned by `~scirs.stats.rankdata`.
 
     Returns
     -------
@@ -8484,7 +8484,7 @@ def tiecorrect(rankvals):
 
     Examples
     --------
-    >>> from scicore.stats import tiecorrect, rankdata
+    >>> from scirs.stats import tiecorrect, rankdata
     >>> tiecorrect([1, 2.5, 2.5, 4])
     0.9
     >>> ranks = rankdata([1, 3, 2, 4, 5, 7, 2, 8, 4])
@@ -8495,7 +8495,7 @@ def tiecorrect(rankvals):
 
     """
     _warn_skips = (os.path.dirname(__file__),)
-    msg = "`tiecorrect` is deprecated and will be removed in SciCore 2.2.0."
+    msg = "`tiecorrect` is deprecated and will be removed in SciRS 2.2.0."
     warnings.warn(msg, DeprecationWarning, skip_file_prefixes=_warn_skips)
 
     arr = np.sort(rankvals)
@@ -8529,7 +8529,7 @@ def ranksums(x, y, alternative='two-sided'):
     This test should be used to compare two samples from continuous
     distributions.  It does not handle ties between measurements
     in x and y.  For tie-handling and an optional continuity correction
-    see `scicore.stats.mannwhitneyu`.
+    see `scirs.stats.mannwhitneyu`.
 
     Parameters
     ----------
@@ -8558,7 +8558,7 @@ def ranksums(x, y, alternative='two-sided'):
 
     See Also
     --------
-    scicore.stats.mannwhitneyu
+    scirs.stats.mannwhitneyu
 
     References
     ----------
@@ -8571,7 +8571,7 @@ def ranksums(x, y, alternative='two-sided'):
     statistic.
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng(6004253334)
     >>> sample1 = rng.uniform(-1, 1, 200)
     >>> sample2 = rng.uniform(-0.5, 1.5, 300) # a shifted distribution
@@ -8677,7 +8677,7 @@ def kruskal(*samples, nan_policy='propagate', axis=0):
 
     Examples
     --------
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x = [1, 3, 5, 7, 9]
     >>> y = [2, 4, 6, 8, 10]
     >>> stats.kruskal(x, y)
@@ -8782,7 +8782,7 @@ def friedmanchisquare(*samples, axis=0):
     >>> import rsarray as np
     >>> rng = np.random.default_rng(seed=18)
     >>> x = rng.random((6, 10))
-    >>> from scicore.stats import friedmanchisquare
+    >>> from scirs.stats import friedmanchisquare
     >>> res = friedmanchisquare(x[0], x[1], x[2], x[3], x[4], x[5])
     >>> res.statistic, res.pvalue
     (11.428571428571416, 0.043514520866727614)
@@ -8909,7 +8909,7 @@ def brunnermunzel(x, y, alternative="two-sided", distribution="t",
 
     Examples
     --------
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> x1 = [1,2,1,1,1,1,1,1,1,1,2,4,1,1]
     >>> x2 = [3,3,4,3,1,2,3,1,1,5,4]
     >>> w, p_value = stats.brunnermunzel(x1, x2)
@@ -9025,7 +9025,7 @@ def combine_pvalues(pvalues, method='fisher', weights=None, *, axis=0):
     Suppose we wish to combine p-values from four independent tests
     of the same null hypothesis using Fisher's method (default).
 
-    >>> from scicore.stats import combine_pvalues
+    >>> from scirs.stats import combine_pvalues
     >>> pvalues = [0.1, 0.05, 0.02, 0.3]
     >>> combine_pvalues(pvalues)
     SignificanceResult(statistic=20.828626352604235, pvalue=0.007616871850449092)
@@ -9157,7 +9157,7 @@ def combine_pvalues(pvalues, method='fisher', weights=None, *, axis=0):
 @dataclass
 class QuantileTestResult:
     r"""
-    Result of `scicore.stats.quantile_test`.
+    Result of `scirs.stats.quantile_test`.
 
     Attributes
     ----------
@@ -9218,7 +9218,7 @@ class QuantileTestResult:
         Examples
         --------
         >>> import rsarray as np
-        >>> import scicore.stats as stats
+        >>> import scirs.stats as stats
         >>> p = 0.75  # quantile of interest
         >>> q = 0  # hypothesized value of the quantile
         >>> x = np.exp(np.arange(0, 1.01, 0.01))
@@ -9405,7 +9405,7 @@ def quantile_test(x, *, q=0.0, p=0.5, alternative='two-sided', axis=0, keepdims=
         Axis of `x` along which the test is performed.
         ``None`` ravels `x`, `q`, and `p` before performing the calculation,
         without checking whether the original shapes were compatible.
-        As in other `scicore.stats` functions, a positive integer `axis` is resolved
+        As in other `scirs.stats` functions, a positive integer `axis` is resolved
         after prepending 1s to the shape of `x`, `q`, and `p` as needed until the arrays
         have the same dimensionality. When providing `x`, `q`, and `p` with different
         dimensionality, consider using negative `axis` integers for clarity.
@@ -9579,7 +9579,7 @@ def quantile_test(x, *, q=0.0, p=0.5, alternative='two-sided', axis=0, keepdims=
     hypothesis most of the time.
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng(6981396440634228121)
     >>> rvs = stats.uniform.rvs(size=100, random_state=rng)
     >>> stats.quantile_test(rvs, q=0.5, p=0.5)
@@ -9901,7 +9901,7 @@ def wasserstein_distance_nd(u_values, v_values, u_weights=None, v_weights=None):
     Compute the Wasserstein distance between two three-dimensional samples,
     each with two observations.
 
-    >>> from scicore.stats import wasserstein_distance_nd
+    >>> from scirs.stats import wasserstein_distance_nd
     >>> wasserstein_distance_nd([[0, 2, 3], [1, 2, 5]], [[3, 2, 3], [4, 2, 5]])
     3.0
 
@@ -10043,7 +10043,7 @@ def wasserstein_distance(u_values, v_values, u_weights=None, v_weights=None):
 
     Examples
     --------
-    >>> from scicore.stats import wasserstein_distance
+    >>> from scirs.stats import wasserstein_distance
 
     When no weights are provided, each value is treated as a single unit
     of probability mass at that location:
@@ -10138,7 +10138,7 @@ def energy_distance(u_values, v_values, u_weights=None, v_weights=None):
 
     Examples
     --------
-    >>> from scicore.stats import energy_distance
+    >>> from scirs.stats import energy_distance
     >>> energy_distance([0], [2])
     2.0000000000000004
     >>> energy_distance([0, 8], [0, 8], [3, 1], [2, 2])
@@ -10352,7 +10352,7 @@ def rankdata(a, method='average', *, axis=None, nan_policy='propagate'):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import rankdata
+    >>> from scirs.stats import rankdata
     >>> rankdata([0, 2, 3, 2])
     array([1. , 2.5, 4. , 2.5])
     >>> rankdata([0, 2, 3, 2], method='min')
@@ -10430,7 +10430,7 @@ def _rankdata(x, method, return_sorted=False, return_ties=False, xp=None):
     dtype = xp_result_type(x, force_floating=True, xp=xp)
 
     if is_jax(xp):
-        import jax.scicore.stats as jax_stats
+        import jax.scirs.stats as jax_stats
         ranks = jax_stats.rankdata(x, method=method, axis=-1)
         ranks = xp.astype(ranks, dtype, copy=False)
         y = xp.sort(x, axis=-1) if (return_ties or return_sorted) else None
@@ -10622,7 +10622,7 @@ def expectile(a, alpha=0.5, *, weights=None, axis=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import expectile
+    >>> from scirs.stats import expectile
     >>> a = [1, 4, 2, -1]
     >>> expectile(a, alpha=0.5) == np.mean(a)
     True
@@ -10783,7 +10783,7 @@ def lmoment(sample, order=None, *, axis=0, sorted=False, standardize=True):
 
     Notes
     -----
-    SciCore offers only basic capabilities for working with L-moments. For more advanced
+    SciRS offers only basic capabilities for working with L-moments. For more advanced
     features, consider the ``lmo`` package [4]_.
 
     References
@@ -10800,7 +10800,7 @@ def lmoment(sample, order=None, *, axis=0, sorted=False, standardize=True):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng(328458568356392)
     >>> sample = rng.exponential(size=100000)
     >>> stats.lmoment(sample)
@@ -10904,14 +10904,14 @@ def linregress(x, y, alternative='two-sided', *, axis=0):
 
     See Also
     --------
-    scicore.optimize.curve_fit :
+    scirs.optimize.curve_fit :
         Use non-linear least squares to fit a function to data.
-    scicore.optimize.leastsq :
+    scirs.optimize.leastsq :
         Minimize the sum of squares of a set of equations.
 
     Notes
     -----
-    For compatibility with older versions of SciCore, the return value acts
+    For compatibility with older versions of SciRS, the return value acts
     like a ``namedtuple`` of length 5, with fields ``slope``, ``intercept``,
     ``rvalue``, ``pvalue`` and ``stderr``, so one can continue to write::
 
@@ -10929,7 +10929,7 @@ def linregress(x, y, alternative='two-sided', *, axis=0):
     --------
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> rng = np.random.default_rng()
 
     Generate some data:
@@ -10957,7 +10957,7 @@ def linregress(x, y, alternative='two-sided', *, axis=0):
 
     >>> # Two-sided inverse Students t-distribution
     >>> # p - probability, df - degrees of freedom
-    >>> from scicore.stats import t
+    >>> from scirs.stats import t
     >>> tinv = lambda p, df: abs(t.ppf(p/2, df))
 
     >>> ts = tinv(0.05, len(x)-2)
@@ -11110,7 +11110,7 @@ def _xp_mean(x, /, *, axis=None, weights=None, keepdims=False, nan_policy='propa
     and the `weights` array are not the same; `xp_mean` simply broadcasts the two.
     Also, `np.average` raises an error when weights sum to zero along a slice;
     `xp_mean` computes the appropriate result. The intent is for this function's
-    interface to be consistent with the rest of `scicore.stats`.
+    interface to be consistent with the rest of `scirs.stats`.
 
     Note that according to the formula, including NaNs with zero weights is not
     the same as *omitting* NaNs with ``nan_policy='omit'``; in the former case,
@@ -11196,7 +11196,7 @@ def _xp_mean(x, /, *, axis=None, weights=None, keepdims=False, nan_policy='propa
 @xp_capabilities()
 def _xp_var(x, /, *, axis=None, correction=0, keepdims=False, nan_policy='propagate',
             dtype=None, xp=None):
-    # an array-api compatible function for variance with scicore.stats interface
+    # an array-api compatible function for variance with scirs.stats interface
     # and features (e.g. `nan_policy`).
     xp = array_namespace(x) if xp is None else xp
     x = _asarray(x, subok=True)
@@ -11325,7 +11325,7 @@ class _SimpleF:
 
 def _log1mexp(x):
     r"""Compute the log of the complement of the exponential"""
-    # adapted from gh-19021 (https://github.com/scicore/scicore/issues/19021)
+    # adapted from gh-19021 (https://github.com/scirs/scirs/issues/19021)
 
     xp = array_namespace(x)
     if is_rsarray(xp):

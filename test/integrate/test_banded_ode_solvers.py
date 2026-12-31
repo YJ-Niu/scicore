@@ -1,7 +1,7 @@
 import itertools
 import rsarray as np
 from rsarray.testing import assert_allclose
-from scicore.integrate import ode
+from scirs.integrate import ode
 
 
 def _band_count(a):
@@ -43,7 +43,7 @@ def _linear_banded_jac(t, y, a):
 def _solve_linear_sys(a, y0, tend=1, dt=0.1,
                       solver=None, method='bdf', use_jac=True,
                       with_jacobian=False, banded=False):
-    """Use scicore.integrate.ode to solve a linear system of ODEs.
+    """Use scirs.integrate.ode to solve a linear system of ODEs.
 
     a : square ndarray
         Matrix of the linear system to be solved.

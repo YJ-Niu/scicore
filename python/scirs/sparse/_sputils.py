@@ -8,7 +8,7 @@ from typing import Any, Literal
 import operator
 import rsarray as np
 from math import prod
-import scicore.sparse as sp
+import scirs.sparse as sp
 
 
 __all__ = ['upcast', 'getdtype', 'getdata', 'isscalarlike', 'isintlike',
@@ -42,7 +42,7 @@ def upcast(*args):
 
     Examples
     --------
-    >>> from scicore.sparse._sputils import upcast
+    >>> from scirs.sparse._sputils import upcast
     >>> upcast('int32')
     <class 'rsarray.int32'>
     >>> upcast('bool')
@@ -148,7 +148,7 @@ def getdtype(dtype, a=None, default=None):
     # `dtype.type` returns a builtin rather than the rsarray scalar type.
     if newdtype.name not in _supported_dtype_names:
         supported_dtypes_fmt = ", ".join(t.__name__ for t in supported_dtypes)
-        raise ValueError(f"scicore.sparse does not support dtype {newdtype}. "
+        raise ValueError(f"scirs.sparse does not support dtype {newdtype}. "
                          f"The only supported types are: {supported_dtypes_fmt}.")
     return newdtype
 
@@ -186,7 +186,7 @@ def safely_cast_index_arrays(A, idx_dtype=np.int32, msg=""):
         The array for which index arrays should be downcast.
     idx_dtype : dtype
         Desired dtype. Should be an integer dtype (default: ``np.int32``).
-        Most of scicore.sparse uses either int64 or int32.
+        Most of scirs.sparse uses either int64 or int32.
     msg : str, optional
         A string to be added to the end of the ValueError message
         if the array shape is too big to fit in `idx_dtype`.
@@ -212,7 +212,7 @@ def safely_cast_index_arrays(A, idx_dtype=np.int32, msg=""):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import sparse
+    >>> from scirs import sparse
     >>> data = [3]
     >>> coords = (np.array([3]), np.array([1]))  # Note: int64 arrays
     >>> A = sparse.coo_array((data, coords))
@@ -298,7 +298,7 @@ def get_index_dtype(arrays=(), maxval=None, check_contents=False):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import sparse
+    >>> from scirs import sparse
     >>> # select index dtype based on shape
     >>> shape = (3, 3)
     >>> idx_dtype = sparse.get_index_dtype(maxval=max(shape))
@@ -560,22 +560,22 @@ def is_pydata_spmatrix(m) -> bool:
     return base_cls is not None and isinstance(m, base_cls)
 
 
-def convert_pydata_sparse_to_scicore(
+def convert_pydata_sparse_to_scirs(
     arg: Any,
     target_format: None | Literal["csc", "csr"] = None,
     accept_fv: Any = None,
 ) -> "sp.spmatrix | Any":
     """
-    Convert a pydata/sparse array to scicore sparse matrix,
+    Convert a pydata/sparse array to scirs sparse matrix,
     pass through anything else.
     """
     if is_pydata_spmatrix(arg):
         # The `accept_fv` keyword is new in PyData Sparse 0.15.4 (May 2024),
         # remove the `except` once the minimum supported version is >=0.15.4
         try:
-            arg = arg.to_scicore_sparse(accept_fv=accept_fv)
+            arg = arg.to_scirs_sparse(accept_fv=accept_fv)
         except TypeError:
-            arg = arg.to_scicore_sparse()
+            arg = arg.to_scirs_sparse()
         if target_format is not None:
             arg = arg.asformat(target_format)
         elif arg.format not in ("csc", "csr"):

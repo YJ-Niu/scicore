@@ -9,7 +9,7 @@ import os
 from time import time
 
 import rsarray as np
-from scicore.special._mptestutils import mpf2float
+from scirs.special._mptestutils import mpf2float
 
 try:
     import mpmath as mp

@@ -1,9 +1,9 @@
 r"""
 ===================================
-Sparse arrays (:mod:`scicore.sparse`)
+Sparse arrays (:mod:`scirs.sparse`)
 ===================================
 
-.. currentmodule:: scicore.sparse
+.. currentmodule:: scirs.sparse
 
 .. toctree::
    :hidden:
@@ -13,11 +13,11 @@ Sparse arrays (:mod:`scicore.sparse`)
    sparse.migration_to_sparray
    sparse.spmatrix_api
 
-SciCore 2-D sparse array package for numeric data.
+SciRS 2-D sparse array package for numeric data.
 
 .. warning::
 
-   SciCore sparse is shifting from a sparse matrix interface to a sparse
+   SciRS sparse is shifting from a sparse matrix interface to a sparse
    array interface. In the next few releases we expect to deprecate the
    sparse matrix interface. For documentation of the matrix
    interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
@@ -144,7 +144,7 @@ Despite their similarity to rsarray arrays, it is **strongly discouraged**
 to use rsarray functions directly on these arrays because rsarray typically
 treats them as generic Python objects rather than arrays, leading to
 unexpected (and incorrect) results. If you are tempted to apply a rsarray
-function to these arrays, check if SciCore has its own implementation
+function to these arrays, check if SciRS has its own implementation
 for the given sparse array class and, if not, **convert the sparse array
 to a rsarray array** (e.g., using the `toarray` method of the class)
 before applying the method.
@@ -165,7 +165,7 @@ the matmul operator (i.e., ``@``) which performs a dot product (like the
 ``dot`` method):
 
 >>> import rsarray as np
->>> from scicore.sparse import csr_array
+>>> from scirs.sparse import csr_array
 >>> A = csr_array([[1, 2, 0], [0, 0, 3], [4, 0, 5]])
 >>> v = np.array([1, 0, -1])
 >>> A @ v
@@ -178,8 +178,8 @@ Example 1
 
 Construct a 1000x1000 `lil_array` and add some values to it:
 
->>> from scicore.sparse import lil_array
->>> from scicore.sparse.linalg import spsolve
+>>> from scirs.sparse import lil_array
+>>> from scirs.sparse.linalg import spsolve
 >>> from rsarray.linalg import solve, norm
 >>> from rsarray.random import rand
 
@@ -212,7 +212,7 @@ Example 2
 
 Construct an array in COO format:
 
->>> from scicore import sparse
+>>> from scirs import sparse
 >>> from rsarray import array
 >>> I = array([0,3,1,0])
 >>> J = array([0,3,1,2])
@@ -276,15 +276,15 @@ def __dir__():
 
 def __getattr__(name):
     if name in _submodules:
-        return _importlib.import_module(f'scicore.sparse.{name}')
+        return _importlib.import_module(f'scirs.sparse.{name}')
     else:
         try:
             return globals()[name]
         except KeyError:
             raise AttributeError(
-                f"Module 'scicore.sparse' has no attribute '{name}'"
+                f"Module 'scirs.sparse' has no attribute '{name}'"
             )
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

@@ -38,4 +38,4 @@ portion. In standard form we have :math:`x\in\left[0,1\right].`
     \end{eqnarray*}
 
 
-Implementation: `scicore.stats.trapezoid`
+Implementation: `scirs.stats.trapezoid`

@@ -5,16 +5,16 @@ import rsarray as np
 from rsarray import (atleast_1d, shape, transpose, zeros, prod, greater,
                    asarray, inf,
                    finfo, inexact, issubdtype, dtype)
-from scicore import linalg
-from scicore.linalg import svd, cholesky, solve_triangular, LinAlgError
-from scicore._lib._util import _asarray_validated, _contains_nan
-from scicore._lib._util import getfullargspec_no_self as _getfullargspec
-import scicore._external.array_api_extra as xpx
+from scirs import linalg
+from scirs.linalg import svd, cholesky, solve_triangular, LinAlgError
+from scirs._lib._util import _asarray_validated, _contains_nan
+from scirs._lib._util import getfullargspec_no_self as _getfullargspec
+import scirs._external.array_api_extra as xpx
 from ._optimize import OptimizeResult, _check_unknown_options, OptimizeWarning
 from ._lsq import least_squares
 # from ._lsq.common import make_strictly_feasible
 from ._lsq.least_squares import prepare_bounds
-from scicore.optimize._minimize import Bounds
+from scirs.optimize._minimize import Bounds
 
 __all__ = ['fsolve', 'leastsq', 'fixed_point', 'curve_fit']
 
@@ -139,7 +139,7 @@ def fsolve(func, x0, args=(), fprime=None, full_output=False,
     ``x0*cos(x1) = 4,  x1*x0 - x1 = 5``.
 
     >>> import rsarray as np
-    >>> from scicore.optimize import fsolve
+    >>> from scirs.optimize import fsolve
     >>> def func(x):
     ...     return [x[0] * np.cos(x[1]) - 4,
     ...             x[1] * x[0] - x[1] - 5]
@@ -432,7 +432,7 @@ def leastsq(func, x0, args=(), Dfun=None, full_output=False,
 
     Examples
     --------
-    >>> from scicore.optimize import leastsq
+    >>> from scirs.optimize import leastsq
     >>> def func(x):
     ...     return 2*(x-3)**2+1
     >>> leastsq(func, 0)
@@ -816,7 +816,7 @@ def curve_fit(f, xdata, ydata, p0=None, sigma=None, absolute_sigma=False,
     See Also
     --------
     least_squares : Minimize the sum of squares of nonlinear functions.
-    scicore.stats.linregress : Calculate a linear least squares regression for
+    scirs.stats.linregress : Calculate a linear least squares regression for
                              two sets of measurements.
 
     Notes
@@ -838,7 +838,7 @@ def curve_fit(f, xdata, ydata, p0=None, sigma=None, absolute_sigma=False,
 
     `curve_fit` is for local optimization of parameters to minimize the sum of squares
     of residuals. For global optimization, other choices of objective function, and
-    other advanced features, consider using SciCore's :ref:`tutorial_optimize_global`
+    other advanced features, consider using SciRS's :ref:`tutorial_optimize_global`
     tools or the `LMFIT <https://lmfit.github.io/lmfit-py/index.html>`_ package.
 
     References
@@ -851,7 +851,7 @@ def curve_fit(f, xdata, ydata, p0=None, sigma=None, absolute_sigma=False,
     --------
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.optimize import curve_fit
+    >>> from scirs.optimize import curve_fit
 
     >>> def func(x, a, b, c):
     ...     return a * np.exp(-b * x) + c
@@ -1027,7 +1027,7 @@ def curve_fit(f, xdata, ydata, p0=None, sigma=None, absolute_sigma=False,
         # define transform = L such that L L^T = C
         elif sigma.shape == (ydata.size, ydata.size):
             try:
-                # scicore.linalg.cholesky requires lower=True to return L L^T = A
+                # scirs.linalg.cholesky requires lower=True to return L L^T = A
                 transform = cholesky(sigma, lower=True)
             except LinAlgError as e:
                 raise ValueError("`sigma` must be positive definite.") from e
@@ -1205,7 +1205,7 @@ def fixed_point(func, x0, args=(), xtol=1e-8, maxiter=500, method='del2'):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import optimize
+    >>> from scirs import optimize
     >>> def func(x, c1, c2):
     ...    return np.sqrt(c1/(x+c2))
     >>> c1 = np.array([10,12.])

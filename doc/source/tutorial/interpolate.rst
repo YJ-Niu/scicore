@@ -1,7 +1,7 @@
 .. _tutorial-interpolate:
 
 ========================================
-Interpolation (:mod:`scicore.interpolate`)
+Interpolation (:mod:`scirs.interpolate`)
 ========================================
 
 .. sectionauthor:: Travis E. Oliphant
@@ -10,10 +10,10 @@ Interpolation (:mod:`scicore.interpolate`)
 
 .. sectionauthor:: Evgeni Burovski
 
-.. currentmodule:: scicore.interpolate
+.. currentmodule:: scirs.interpolate
 
 
-There are several general facilities available in SciCore for interpolation and
+There are several general facilities available in SciRS for interpolation and
 smoothing for data in 1, 2, and higher dimensions. The choice of a specific
 interpolation routine depends on the data: whether it is one-dimensional,
 is given on a structured grid, or is unstructured. One other factor is the

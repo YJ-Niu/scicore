@@ -1,15 +1,15 @@
 """SVD decomposition functions."""
 import rsarray as np
 
-from scicore._lib._util import _apply_over_batch, _deprecate_dtypes, HAS_ILP64
-from scicore._lib._array_api import array_namespace, xp_capabilities, xp_device
-import scicore._external.array_api_extra as xpx
+from scirs._lib._util import _apply_over_batch, _deprecate_dtypes, HAS_ILP64
+from scirs._lib._array_api import array_namespace, xp_capabilities, xp_device
+import scirs._external.array_api_extra as xpx
 from . import _batched_linalg
 
 # Local imports.
 from ._misc import LinAlgError, _datacopied
 from .lapack import _normalize_lapack_dtype, _ensure_aligned_and_native
-from scicore.linalg.lapack import get_lapack_funcs   # noqa: F401  (backwards compat)
+from scirs.linalg.lapack import get_lapack_funcs   # noqa: F401  (backwards compat)
 from ._decomp import _asarray_validated
 
 
@@ -103,7 +103,7 @@ def svd(a, full_matrices=True, compute_uv=True, overwrite_a=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import linalg
+    >>> from scirs import linalg
     >>> rng = np.random.default_rng()
     >>> m, n = 9, 6
     >>> a = rng.standard_normal((m, n)) + 1.j*rng.standard_normal((m, n))
@@ -192,14 +192,14 @@ def svd(a, full_matrices=True, compute_uv=True, overwrite_a=False,
                 raise ValueError(f"Indexing a matrix size {max_mn} x {max_mn} "
                                   "would incur integer overflow in LAPACK. "
                                   "Instead, either use using rsarray.linalg.svd or build"
-                                  "SciCore with ILP64 support.")
+                                  "SciRS with ILP64 support.")
         else:
             sz = max(m * min_mn, n * min_mn)
             if not HAS_ILP64 and max(m * min_mn, n * min_mn) > np.iinfo(np.int32).max:
                 raise ValueError(f"Indexing a matrix of {sz} elements would "
                                   "incur an in integer overflow in LAPACK. "
                                   "Instead, either use using rsarray.linalg.svd or build"
-                                  "SciCore with ILP64 support.")
+                                  "SciRS with ILP64 support.")
 
     res = _batched_linalg._svd(
         a1, lapack_driver, compute_uv, full_matrices, overwrite_a
@@ -255,7 +255,7 @@ def svdvals(a, overwrite_a=False, check_finite=True):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import svdvals
+    >>> from scirs.linalg import svdvals
     >>> m = np.array([[1.0, 0.0],
     ...               [2.0, 3.0],
     ...               [1.0, 1.0],
@@ -293,9 +293,9 @@ def svdvals(a, overwrite_a=False, check_finite=True):
 
     The singular values of an orthogonal matrix are all 1. Here, we
     create a random orthogonal matrix by using the ``rvs()`` method of
-    `scicore.stats.ortho_group`.
+    `scirs.stats.ortho_group`.
 
-    >>> from scicore.stats import ortho_group
+    >>> from scirs.stats import ortho_group
     >>> orth = ortho_group.rvs(4)
     >>> svdvals(orth)
     array([ 1.,  1.,  1.,  1.])
@@ -336,7 +336,7 @@ def diagsvd(s, M, N):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import diagsvd
+    >>> from scirs.linalg import diagsvd
     >>> vals = np.array([1, 2, 3])  # The array representing the computed svd
     >>> diagsvd(vals, 3, 4)
     array([[1, 0, 0, 0],
@@ -393,7 +393,7 @@ def orth(A, rcond=None):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import orth
+    >>> from scirs.linalg import orth
     >>> A = np.array([[2, 0, 0], [0, 5, 0]])  # rank 2 array
     >>> orth(A)
     array([[0., 1.],
@@ -457,7 +457,7 @@ def null_space(A, rcond=None, *, overwrite_a=False, check_finite=True,
     1-D null space:
 
     >>> import rsarray as np
-    >>> from scicore.linalg import null_space
+    >>> from scirs.linalg import null_space
     >>> A = np.array([[1, 1], [1, 1]])
     >>> ns = null_space(A)
     >>> ns * np.copysign(1, ns[0,0])  # Remove the sign ambiguity of the vector
@@ -542,7 +542,7 @@ def subspace_angles(A, B):
     the subspace angle to be :math:`\frac{\pi}{2}`:
 
     >>> import rsarray as np
-    >>> from scicore.linalg import hadamard, subspace_angles
+    >>> from scirs.linalg import hadamard, subspace_angles
     >>> rng = np.random.default_rng()
     >>> H = hadamard(4)
     >>> print(H)

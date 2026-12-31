@@ -3,6 +3,6 @@
 linprog(method='revised simplex')
 ----------------------------------------
 
-.. scicore-optimize:function:: scicore.optimize.linprog
-   :impl: scicore.optimize._linprog._linprog_rs_doc
+.. scirs-optimize:function:: scirs.optimize.linprog
+   :impl: scirs.optimize._linprog._linprog_rs_doc
    :method: revised_simplex

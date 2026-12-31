@@ -1,7 +1,7 @@
 import rsarray as np
-import scicore._lib._elementwise_iterative_method as eim
-from scicore._lib._util import _RichResult
-from scicore._lib._array_api import array_namespace, xp_device, xp_ravel, xp_promote
+import scirs._lib._elementwise_iterative_method as eim
+from scirs._lib._util import _RichResult
+from scirs._lib._array_api import array_namespace, xp_device, xp_ravel, xp_promote
 
 _ELIMITS = -1  # used in _bracket_root
 _ESTOPONESIDE = 2  # used in _bracket_root
@@ -119,7 +119,7 @@ def _bracket_root(func, xl0, xr0=None, *, xmin=None, xmax=None, factor=None,
     Returns
     -------
     res : _RichResult
-        An instance of `scicore._lib._util._RichResult` with the following
+        An instance of `scirs._lib._util._RichResult` with the following
         attributes. The descriptions are written as though the values will be
         scalars; however, if `func` returns an array, the outputs will be
         arrays of the same shape.
@@ -154,7 +154,7 @@ def _bracket_root(func, xl0, xr0=None, *, xmin=None, xmax=None, factor=None,
     Notes
     -----
     This function generalizes an algorithm found in pieces throughout
-    `scicore.stats`. The strategy is to iteratively grow the bracket ``(l, r)``
+    `scirs.stats`. The strategy is to iteratively grow the bracket ``(l, r)``
      until ``func(l) < 0 < func(r)``. The bracket grows to the left as follows.
 
     - If `xmin` is not provided, the distance between `xl0` and `l` is iteratively
@@ -569,7 +569,7 @@ def _bracket_minimum(func, xm0, *, xl0=None, xr0=None, xmin=None, xmax=None,
     Returns
     -------
     res : _RichResult
-        An instance of `scicore._lib._util._RichResult` with the following
+        An instance of `scirs._lib._util._RichResult` with the following
         attributes. The descriptions are written as though the values will be
         scalars; however, if `func` returns an array, the outputs will be
         arrays of the same shape.
@@ -601,12 +601,12 @@ def _bracket_minimum(func, xm0, *, xl0=None, xr0=None, xmin=None, xmax=None,
 
     Notes
     -----
-    Similar to `scicore.optimize.bracket`, this function seeks to find real
+    Similar to `scirs.optimize.bracket`, this function seeks to find real
     points ``xl < xm < xr`` such that ``f(xl) >= f(xm)`` and ``f(xr) >= f(xm)``,
-    where at least one of the inequalities is strict. Unlike `scicore.optimize.bracket`,
+    where at least one of the inequalities is strict. Unlike `scirs.optimize.bracket`,
     this function can operate in a vectorized manner on array input, so long as
     the input arrays are broadcastable with each other. Also unlike
-    `scicore.optimize.bracket`, users may specify minimum and maximum endpoints
+    `scirs.optimize.bracket`, users may specify minimum and maximum endpoints
     for the desired bracket.
 
     Given an initial trio of points ``xl = xl0``, ``xm = xm0``, ``xr = xr0``,

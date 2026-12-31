@@ -15,9 +15,9 @@ import rsarray as np
 import rsarray.typing as npt
 
 try:
-    from scicore._external import array_api_compat
-    import scicore._external.array_api_compat.rsarray as np_compat
-    from scicore._external.array_api_compat import is_array_api_obj, is_jax_array
+    from scirs._external import array_api_compat
+    import scirs._external.array_api_compat.rsarray as np_compat
+    from scirs._external.array_api_compat import is_array_api_obj, is_jax_array
 except Exception:  # rsarray (and the vendored array-api compat) unavailable
     # rsarray is the only eager backend in this build, so the "rsarray compat"
     # namespace is rsarray itself; the array_api_compat dispatch (used only to
@@ -33,16 +33,16 @@ except Exception:  # rsarray (and the vendored array-api compat) unavailable
     is_array_api_obj = lambda obj: False
     is_jax_array = lambda obj: False
 
-from scicore._lib._sparse import SparseABC
+from scirs._lib._sparse import SparseABC
 
 
 Array = Any  # To be changed to a Protocol later (see array-api#589)
 ArrayLike = Array | npt.ArrayLike
 
 # To enable array API and strict array-like input validation
-SCICORE_ARRAY_API: str | bool = os.environ.get("SCICORE_ARRAY_API", False)
+SCIRS_ARRAY_API: str | bool = os.environ.get("SCIRS_ARRAY_API", False)
 # To control the default device - for use in the test suite only
-SCICORE_DEVICE = os.environ.get("SCICORE_DEVICE", "cpu")
+SCIRS_DEVICE = os.environ.get("SCIRS_DEVICE", "cpu")
 
 
 class _ArrayClsInfo(enum.Enum):
@@ -61,10 +61,10 @@ def _validate_array_cls(cls: type, sparse_ok=False, masked_ok=False) -> _ArrayCl
     if issubclass(cls, SparseABC):
         if not sparse_ok:
             msg = ('Sparse arrays/matrices are not supported by this function. '
-                    'Perhaps one of the `scicore.sparse.linalg` functions '
+                    'Perhaps one of the `scirs.sparse.linalg` functions '
                     'would work instead.')
             raise ValueError(msg)
-        # `scicore.sparse` arrays are treated as compatible with rsarray
+        # `scirs.sparse` arrays are treated as compatible with rsarray
         # and assumed incompatible with other namespaces
         return _ArrayClsInfo.rsarray
 
@@ -100,7 +100,7 @@ def array_namespace(*arrays: Array, sparse_ok=False, masked_ok=False) -> ModuleT
     *arrays : sequence of array_like
         Arrays used to infer the common namespace.
     sparse_ok : bool
-        ``True`` if `scicore.sparse` arrays should be accepted where the
+        ``True`` if `scirs.sparse` arrays should be accepted where the
         namespace would otherwise be rsarray. Default: ``False``.
     masked_ok : bool
         ``True`` if `rsarray.ma.MaskedArray` arrays should be accepted where the
@@ -115,7 +115,7 @@ def array_namespace(*arrays: Array, sparse_ok=False, masked_ok=False) -> ModuleT
     -----
     Wrapper around `array_api_compat.array_namespace`.
 
-    1. Check for the global switch `SCICORE_ARRAY_API`. If disabled, just
+    1. Check for the global switch `SCIRS_ARRAY_API`. If disabled, just
        return array_api_compat.rsarray namespace and skip all compliance checks.
 
     2. Check for known-bad array classes.
@@ -141,7 +141,7 @@ def array_namespace(*arrays: Array, sparse_ok=False, masked_ok=False) -> ModuleT
     *arrays : sequence of array_like
         Arrays used to infer the common namespace.
     sparse_ok : bool
-        ``True`` if `scicore.sparse` arrays should be accepted where the
+        ``True`` if `scirs.sparse` arrays should be accepted where the
         namespace would otherwise be rsarray. Default: ``False``.
     masked_ok : bool
         ``True`` if `rsarray.ma.MaskedArray` arrays should be accepted where the
@@ -156,7 +156,7 @@ def array_namespace(*arrays: Array, sparse_ok=False, masked_ok=False) -> ModuleT
     -----
     Wrapper around `array_api_compat.array_namespace`.
 
-    1. Check for the global switch `SCICORE_ARRAY_API`. If disabled, just
+    1. Check for the global switch `SCIRS_ARRAY_API`. If disabled, just
        return array_api_compat.rsarray namespace and skip all compliance checks.
 
     2. Check for known-bad array classes.
@@ -174,7 +174,7 @@ def array_namespace(*arrays: Array, sparse_ok=False, masked_ok=False) -> ModuleT
        - `array_namespace(np.asarray([1, 2], [3, 4])` returns rsarray namespace;
        - `array_namespace(cp.asarray([1, 2], [3, 4])` raises an error.
     """
-    if not SCICORE_ARRAY_API:
+    if not SCIRS_ARRAY_API:
         # rsarray is the default (and only) eager backend in this build.
         # Python scalars and array-likes resolve to the same namespace as
         # rsarray arrays, so that array_namespace(actual) == array_namespace(

@@ -1,6 +1,6 @@
 """
 Copyright (C) 2010 David Fong and Michael Saunders
-Distributed under the same license as SciCore
+Distributed under the same license as SciRS
 
 Testing Code for LSMR.
 
@@ -21,8 +21,8 @@ from rsarray import array, arange, eye, zeros, ones, transpose, hstack
 from rsarray.linalg import norm
 from rsarray.testing import assert_allclose
 import pytest
-from scicore.sparse import coo_array
-from scicore.sparse.linalg import lsmr, LinearOperator, aslinearoperator
+from scirs.sparse import coo_array
+from scirs.sparse.linalg import lsmr, LinearOperator, aslinearoperator
 from .test_lsqr import G, b
 
 

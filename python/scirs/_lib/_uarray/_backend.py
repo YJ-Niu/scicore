@@ -1,7 +1,7 @@
 """Pure-Python replacement for the deleted C-backed ``_backend`` module.
 
 This implements a minimal uarray dispatch protocol on top of the
-pure-Python ``_uarray`` module, so that ``scicore._lib._uarray`` can be
+pure-Python ``_uarray`` module, so that ``scirs._lib._uarray`` can be
 imported without any C extension.  As Rust backends are added, individual
 dispatch paths can be migrated.
 """

@@ -1,8 +1,8 @@
 import rsarray as np
 
-from scicore._lib._array_api import xp_capabilities
-from scicore.special import ndtri
-from scicore.optimize import brentq
+from scirs._lib._array_api import xp_capabilities
+from scirs.special import ndtri
+from scirs.optimize import brentq
 from ._discrete_distns import nchypergeom_fisher
 from ._common import ConfidenceInterval
 
@@ -174,7 +174,7 @@ def _sample_odds_ratio_ci(table, confidence_level=0.95,
 
 class OddsRatioResult:
     """
-    Result of `scicore.stats.contingency.odds_ratio`.  See the
+    Result of `scirs.stats.contingency.odds_ratio`.  See the
     docstring for `odds_ratio` for more details.
 
     Attributes
@@ -199,7 +199,7 @@ class OddsRatioResult:
 
     def __init__(self, _table, _kind, statistic):
         # for now, no need to make _table and _kind public, since this sort of
-        # information is returned in very few `scicore.stats` results
+        # information is returned in very few `scirs.stats` results
         self._table = _table
         self._kind = _kind
         self.statistic = statistic
@@ -338,7 +338,7 @@ def odds_ratio(table, *, kind='conditional'):
 
     Returns
     -------
-    result : `~scicore.stats._result_classes.OddsRatioResult` instance
+    result : `~scirs.stats._result_classes.OddsRatioResult` instance
         The returned object has two computed attributes:
 
         statistic : float
@@ -356,7 +356,7 @@ def odds_ratio(table, *, kind='conditional'):
 
     See Also
     --------
-    scicore.stats.fisher_exact
+    scirs.stats.fisher_exact
     relative_risk
     :ref:`hypothesis_odds_ratio` : Extended example
 
@@ -417,7 +417,7 @@ def odds_ratio(table, *, kind='conditional'):
 
     Compute the odds ratio:
 
-    >>> from scicore.stats.contingency import odds_ratio
+    >>> from scirs.stats.contingency import odds_ratio
     >>> res = odds_ratio([[7, 15], [58, 472]])
     >>> res.statistic
     3.7836687705553493

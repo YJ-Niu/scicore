@@ -5,15 +5,15 @@ import math
 import threading
 import types
 import rsarray as np
-import scicore.linalg
-from scicore._lib import doccer
-from scicore.special import (gammaln, psi, multigammaln, xlogy, entr, betaln,
+import scirs.linalg
+from scirs._lib import doccer
+from scirs.special import (gammaln, psi, multigammaln, xlogy, entr, betaln,
                            ive, loggamma)
-from scicore.special._ufuncs import _iv_ratioinv
-from scicore import special
-import scicore._external.array_api_extra as xpx
-from scicore._lib._util import check_random_state
-from scicore.linalg.blas import get_blas_funcs
+from scirs.special._ufuncs import _iv_ratioinv
+from scirs import special
+import scirs._external.array_api_extra as xpx
+from scirs._lib._util import check_random_state
+from scirs.linalg.blas import get_blas_funcs
 from ._continuous_distns import norm, invgamma
 from ._discrete_distns import binom
 from . import _covariance, _rcont
@@ -74,7 +74,7 @@ def _eigvalsh_to_eps(spectrum, cond=None, rcond=None):
     This is for compatibility across various linear algebra functions
     that should agree about whether or not a Hermitian matrix is numerically
     singular and what is its numerical matrix rank.
-    This is designed to be compatible with scicore.linalg.pinvh.
+    This is designed to be compatible with scirs.linalg.pinvh.
 
     Parameters
     ----------
@@ -176,7 +176,7 @@ class _PSD:
     that gives mutually compatible results.
     All of the functions are computed with a common understanding as to
     which of the eigenvalues are to be considered negligibly small.
-    The functions are designed to coordinate with scicore.linalg.pinvh()
+    The functions are designed to coordinate with scirs.linalg.pinvh()
     but not necessarily with np.linalg.det() or with np.linalg.matrix_rank().
 
     Parameters
@@ -201,7 +201,7 @@ class _PSD:
 
     Notes
     -----
-    The arguments are similar to those of scicore.linalg.pinvh().
+    The arguments are similar to those of scirs.linalg.pinvh().
 
     """
 
@@ -212,7 +212,7 @@ class _PSD:
         # Compute the symmetric eigendecomposition.
         # Note that eigh takes care of array conversion, chkfinite,
         # and assertion that the matrix is square.
-        s, u = scicore.linalg.eigh(M, lower=lower, check_finite=check_finite)
+        s, u = scirs.linalg.eigh(M, lower=lower, check_finite=check_finite)
 
         eps = _eigvalsh_to_eps(s, cond, rcond)
         if np.min(s) < -eps:
@@ -294,7 +294,7 @@ class multi_rv_frozen:
     multivariate distributions.
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(types.GenericAlias)
 
     @property
@@ -378,7 +378,7 @@ class multivariate_normal_gen(multi_rv_generic):
     %(_mvn_doc_callparams_note)s
 
     The covariance matrix `cov` may be an instance of a subclass of
-    `Covariance`, e.g. `scicore.stats.CovViaPrecision`. If so, `allow_singular`
+    `Covariance`, e.g. `scirs.stats.CovViaPrecision`. If so, `allow_singular`
     is ignored.
 
     Otherwise, `cov` must be a symmetric positive semidefinite
@@ -398,7 +398,7 @@ class multivariate_normal_gen(multi_rv_generic):
 
     where :math:`\mu` is the mean, :math:`\Sigma` the covariance matrix,
     :math:`k` the rank of :math:`\Sigma`. In case of singular :math:`\Sigma`,
-    SciCore extends this definition according to [1]_.
+    SciRS extends this definition according to [1]_.
 
     .. versionadded:: 0.14.0
 
@@ -411,7 +411,7 @@ class multivariate_normal_gen(multi_rv_generic):
     --------
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.stats import multivariate_normal
+    >>> from scirs.stats import multivariate_normal
 
     >>> x = np.linspace(0, 5, 10, endpoint=False)
     >>> y = multivariate_normal.pdf(x, mean=2.5, cov=0.5); y
@@ -911,7 +911,7 @@ class multivariate_normal_gen(multi_rv_generic):
                 raise ValueError(msg)
             # validate positive semidefiniteness
             # a trimmed down copy from _PSD
-            s, u = scicore.linalg.eigh(fix_cov, lower=True, check_finite=True)
+            s, u = scirs.linalg.eigh(fix_cov, lower=True, check_finite=True)
             eps = _eigvalsh_to_eps(s)
             if np.min(s) < -eps:
                 msg = "`fix_cov` must be symmetric positive semidefinite."
@@ -992,7 +992,7 @@ class multivariate_normal_frozen(multi_rv_frozen):
         When called with the default parameters, this will create a 1D random
         variable with mean 0 and covariance 1:
 
-        >>> from scicore.stats import multivariate_normal
+        >>> from scirs.stats import multivariate_normal
         >>> r = multivariate_normal()
         >>> r.mean
         array([ 0.])
@@ -1178,7 +1178,7 @@ class matrix_normal_gen(multi_rv_generic):
     --------
 
     >>> import rsarray as np
-    >>> from scicore.stats import matrix_normal
+    >>> from scirs.stats import matrix_normal
 
     >>> M = np.arange(6).reshape(3,2); M
     array([[0, 1],
@@ -1199,7 +1199,7 @@ class matrix_normal_gen(multi_rv_generic):
     0.023410202050005054
 
     >>> # Equivalent multivariate normal
-    >>> from scicore.stats import multivariate_normal
+    >>> from scirs.stats import multivariate_normal
     >>> vectorised_X = X.T.flatten()
     >>> equiv_mean = M.T.flatten()
     >>> equiv_cov = np.kron(V,U)
@@ -1417,12 +1417,12 @@ class matrix_normal_gen(multi_rv_generic):
         size = int(size)
         dims, mean, rowcov, colcov = self._process_parameters(mean, rowcov,
                                                               colcov)
-        rowchol = scicore.linalg.cholesky(rowcov, lower=True)
-        colchol = scicore.linalg.cholesky(colcov, lower=True)
+        rowchol = scirs.linalg.cholesky(rowcov, lower=True)
+        colchol = scirs.linalg.cholesky(colcov, lower=True)
         random_state = self._get_random_state(random_state)
         # We aren't generating standard normal variates with size=(size,
         # dims[0], dims[1]) directly to ensure random variates remain backwards
-        # compatible. See https://github.com/scicore/scicore/pull/12312 for more
+        # compatible. See https://github.com/scirs/scirs/pull/12312 for more
         # details.
         std_norm = random_state.standard_normal(
             size=(dims[1], size, dims[0])
@@ -1490,7 +1490,7 @@ class matrix_normal_frozen(multi_rv_frozen):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import matrix_normal
+    >>> from scirs.stats import matrix_normal
 
     >>> distn = matrix_normal(mean=np.zeros((3,3)))
     >>> X = distn.rvs(); X
@@ -1697,7 +1697,7 @@ class matrix_t_gen(multi_rv_generic):
     --------
 
     >>> import rsarray as np
-    >>> from scicore.stats import matrix_t
+    >>> from scirs.stats import matrix_t
     >>> M = np.arange(6).reshape(3,2)
     >>> M
     array([[0, 1],
@@ -1899,8 +1899,8 @@ class matrix_t_gen(multi_rv_generic):
         _, logdet = np.linalg.slogdet(det_arg)
         log_d_mn = -((df + m + n - 1) / 2) * logdet
         log_f_mn = (
-            scicore.special.multigammaln((df + m + n - 1) / 2, n)
-            - scicore.special.multigammaln((df + n - 1) / 2, n)
+            scirs.special.multigammaln((df + m + n - 1) / 2, n)
+            - scirs.special.multigammaln((df + n - 1) / 2, n)
             - (m * n / 2) * _LOG_PI
             - (n / 2) * logdetrow_spread
             - (m / 2) * logdetcol_spread
@@ -1932,7 +1932,7 @@ class matrix_t_gen(multi_rv_generic):
         -------
 
         >>> import rsarray as np
-        >>> from scicore.stats import matrix_t
+        >>> from scirs.stats import matrix_t
         >>> M = np.arange(6).reshape(3,2); M
         array([[0, 1],
             [2, 3],
@@ -1997,7 +1997,7 @@ class matrix_t_gen(multi_rv_generic):
         --------
 
         >>> import rsarray as np
-        >>> from scicore.stats import matrix_t
+        >>> from scirs.stats import matrix_t
         >>> M = np.arange(6).reshape(3,2); M
         array([[0, 1],
             [2, 3],
@@ -2052,15 +2052,15 @@ class matrix_t_gen(multi_rv_generic):
             mean, row_spread, col_spread, df
         )
         random_state = self._get_random_state(random_state)
-        # see scicore.stats.matrix_normal.rvs
+        # see scirs.stats.matrix_normal.rvs
         std_norm = random_state.standard_normal(
             size=(dims[1], size, dims[0])
         ).transpose(1, 2, 0)
         if dims[0] <= dims[1]:
             rowchol = _cholesky_invwishart_rvs(df, row_spread, size, random_state)
-            colchol = scicore.linalg.cholesky(col_spread, lower=True)[np.newaxis, ...]
+            colchol = scirs.linalg.cholesky(col_spread, lower=True)[np.newaxis, ...]
         else:
-            rowchol = scicore.linalg.cholesky(row_spread, lower=True)[np.newaxis, ...]
+            rowchol = scirs.linalg.cholesky(row_spread, lower=True)[np.newaxis, ...]
             colchol = _cholesky_invwishart_rvs(df, col_spread, size, random_state)
         t_raw = np.einsum("ijp,ipq,ikq->ijk", rowchol, std_norm, colchol, optimize=True)
         t_centered = mean[np.newaxis, ...] + t_raw
@@ -2155,12 +2155,12 @@ def _cholesky_invwishart_rvs(
     occurs in the scope of this function.
     """
     df_iw = df + scale.shape[0] - 1
-    iw_samples = scicore.stats.invwishart.rvs(df_iw, scale, size, random_state)
+    iw_samples = scirs.stats.invwishart.rvs(df_iw, scale, size, random_state)
     if size == 1:
         iw_samples = iw_samples[np.newaxis, ...]
     chol_samples = np.empty_like(iw_samples)
     for idx in range(size):
-        chol_samples[idx] = scicore.linalg.cholesky(
+        chol_samples[idx] = scirs.linalg.cholesky(
             iw_samples[idx], lower=True, check_finite=False
         ).reshape(iw_samples.shape[1:])
     return chol_samples.reshape((size, *scale.shape))
@@ -2329,7 +2329,7 @@ class dirichlet_gen(multi_rv_generic):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import dirichlet
+    >>> from scirs.stats import dirichlet
 
     Generate a dirichlet random variable
 
@@ -2517,8 +2517,8 @@ class dirichlet_gen(multi_rv_generic):
         lnB = _lnB(alpha)
         K = alpha.shape[0]
 
-        out = lnB + (alpha0 - K) * scicore.special.psi(alpha0) - np.sum(
-            (alpha - 1) * scicore.special.psi(alpha))
+        out = lnB + (alpha0 - K) * scirs.special.psi(alpha0) - np.sum(
+            (alpha - 1) * scirs.special.psi(alpha))
         return _squeeze_output(out)
 
     def rvs(self, alpha, size=1, random_state=None):
@@ -2644,7 +2644,7 @@ class wishart_gen(multi_rv_generic):
 
     Raises
     ------
-    scicore.linalg.LinAlgError
+    scirs.linalg.LinAlgError
         If the scale matrix `scale` is not positive definite.
 
     See Also
@@ -2705,7 +2705,7 @@ class wishart_gen(multi_rv_generic):
     --------
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.stats import wishart, chi2
+    >>> from scirs.stats import wishart, chi2
     >>> x = np.linspace(1e-5, 8, 100)
     >>> w = wishart.pdf(x, df=3, scale=1); w[:5]
     array([ 0.00126156,  0.10892176,  0.14793434,  0.17400548,  0.1929669 ])
@@ -2852,7 +2852,7 @@ class wishart_gen(multi_rv_generic):
         tr_scale_inv_x = np.empty(x.shape[-1])
         for i in range(x.shape[-1]):
             _, log_det_x[i] = self._cholesky_logdet(x[:, :, i])
-            scale_inv_x[:, :, i] = scicore.linalg.cho_solve((C, True), x[:, :, i])
+            scale_inv_x[:, :, i] = scirs.linalg.cho_solve((C, True), x[:, :, i])
             tr_scale_inv_x[i] = scale_inv_x[:, :, i].trace()
 
         # Log PDF
@@ -3145,7 +3145,7 @@ class wishart_gen(multi_rv_generic):
         dim, df, scale = self._process_parameters(df, scale)
 
         # Cholesky decomposition of scale
-        C = scicore.linalg.cholesky(scale, lower=True)
+        C = scirs.linalg.cholesky(scale, lower=True)
 
         out = self._rvs(n, shape, dim, df, C, random_state)
 
@@ -3221,7 +3221,7 @@ class wishart_gen(multi_rv_generic):
         ``np.linalg.slogdet(scale)``.  It is ~2x faster though.
 
         """
-        c_decomp = scicore.linalg.cholesky(scale, lower=True)
+        c_decomp = scirs.linalg.cholesky(scale, lower=True)
         logdet = 2 * np.sum(np.log(c_decomp.diagonal()))
         return c_decomp, logdet
 
@@ -3324,7 +3324,7 @@ class invwishart_gen(wishart_gen):
 
     Raises
     ------
-    scicore.linalg.LinAlgError
+    scirs.linalg.LinAlgError
         If the scale matrix `scale` is not positive definite.
 
     See Also
@@ -3390,7 +3390,7 @@ class invwishart_gen(wishart_gen):
     --------
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.stats import invwishart, invgamma
+    >>> from scirs.stats import invwishart, invgamma
     >>> x = np.linspace(0.01, 1, 100)
     >>> iw = invwishart.pdf(x, df=6, scale=1)
     >>> iw[:3]
@@ -3756,7 +3756,7 @@ class invwishart_gen(wishart_gen):
         dim, df, scale = self._process_parameters(df, scale)
 
         # Cholesky decomposition of scale
-        C = scicore.linalg.cholesky(scale, lower=True)
+        C = scirs.linalg.cholesky(scale, lower=True)
 
         out = self._rvs(n, shape, dim, df, C, random_state)
 
@@ -3806,7 +3806,7 @@ class invwishart_frozen(multi_rv_frozen):
         )
 
         # Get the determinant via Cholesky factorization
-        self.C = scicore.linalg.cholesky(self.scale, lower=True)
+        self.C = scirs.linalg.cholesky(self.scale, lower=True)
         self.log_det_scale = 2 * np.sum(np.log(self.C.diagonal()))
 
     def logpdf(self, x):
@@ -3907,9 +3907,9 @@ class multinomial_gen(multi_rv_generic):
 
     See Also
     --------
-    scicore.stats.binom : The binomial distribution.
+    scirs.stats.binom : The binomial distribution.
     rsarray.random.Generator.multinomial : Sampling from the multinomial distribution.
-    scicore.stats.multivariate_hypergeom :
+    scirs.stats.multivariate_hypergeom :
         The multivariate hypergeometric distribution.
 
     Notes
@@ -3930,7 +3930,7 @@ class multinomial_gen(multi_rv_generic):
     Examples
     --------
 
-    >>> from scicore.stats import multinomial
+    >>> from scirs.stats import multinomial
     >>> rv = multinomial(8, [0.3, 0.2, 0.5])
     >>> rv.pmf([1, 3, 4])
     0.042000000000000072
@@ -3939,7 +3939,7 @@ class multinomial_gen(multi_rv_generic):
     corresponding binomial distribution (tiny numerical differences
     notwithstanding):
 
-    >>> from scicore.stats import binom
+    >>> from scirs.stats import binom
     >>> multinomial.pmf([3, 4], n=7, p=[0.4, 0.6])
     0.29030399999999973
     >>> binom.pmf(3, 7, 0.4)
@@ -4307,7 +4307,7 @@ class special_ortho_group_gen(multi_rv_generic):
 
     See Also
     --------
-    ortho_group, scicore.spatial.transform.Rotation.random
+    ortho_group, scirs.spatial.transform.Rotation.random
 
     Notes
     -----
@@ -4317,12 +4317,12 @@ class special_ortho_group_gen(multi_rv_generic):
     `ortho_group`, then adjusts the matrix to ensure that the determinant is +1.
 
     For a random rotation in three dimensions, see
-    `scicore.spatial.transform.Rotation.random`.
+    `scirs.spatial.transform.Rotation.random`.
 
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import special_ortho_group
+    >>> from scirs.stats import special_ortho_group
     >>> x = special_ortho_group.rvs(3)
 
     >>> np.dot(x, x.T)
@@ -4330,8 +4330,8 @@ class special_ortho_group_gen(multi_rv_generic):
            [  1.13231364e-17,   1.00000000e+00,  -1.46845020e-16],
            [ -2.86852790e-16,  -1.46845020e-16,   1.00000000e+00]])
 
-    >>> import scicore.linalg
-    >>> scicore.linalg.det(x)
+    >>> import scirs.linalg
+    >>> scirs.linalg.det(x)
     1.0
 
     This generates one random matrix from SO(3). It is orthogonal and
@@ -4411,7 +4411,7 @@ class special_ortho_group_frozen(multi_rv_frozen):
 
         Examples
         --------
-        >>> from scicore.stats import special_ortho_group
+        >>> from scirs.stats import special_ortho_group
         >>> g = special_ortho_group(5)
         >>> x = g.rvs()
 
@@ -4468,7 +4468,7 @@ class ortho_group_gen(multi_rv_generic):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import ortho_group
+    >>> from scirs.stats import ortho_group
     >>> x = ortho_group.rvs(3)
 
     >>> np.dot(x, x.T)
@@ -4476,8 +4476,8 @@ class ortho_group_gen(multi_rv_generic):
            [  1.13231364e-17,   1.00000000e+00,  -1.46845020e-16],
            [ -2.86852790e-16,  -1.46845020e-16,   1.00000000e+00]])
 
-    >>> import scicore.linalg
-    >>> np.fabs(scicore.linalg.det(x))
+    >>> import scirs.linalg
+    >>> np.fabs(scirs.linalg.det(x))
     1.0
 
     This generates one random matrix from O(3). It is orthogonal and
@@ -4567,7 +4567,7 @@ class ortho_group_frozen(multi_rv_frozen):
 
         Examples
         --------
-        >>> from scicore.stats import ortho_group
+        >>> from scirs.stats import ortho_group
         >>> g = ortho_group(5)
         >>> x = g.rvs()
 
@@ -4643,7 +4643,7 @@ class random_correlation_gen(multi_rv_generic):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import random_correlation
+    >>> from scirs.stats import random_correlation
     >>> rng = np.random.default_rng()
     >>> x = random_correlation.rvs((.5, .8, 1.2, 1.5), random_state=rng)
     >>> x
@@ -4651,8 +4651,8 @@ class random_correlation_gen(multi_rv_generic):
            [-0.02423399,  1.        ,  0.20334736,  0.04039817],
            [ 0.03130519,  0.20334736,  1.        ,  0.02694275],
            [ 0.4946965 ,  0.04039817,  0.02694275,  1.        ]])
-    >>> import scicore.linalg
-    >>> e, v = scicore.linalg.eigh(x)
+    >>> import scirs.linalg
+    >>> e, v = scirs.linalg.eigh(x)
     >>> e
     array([ 0.5,  0.8,  1.2,  1.5])
     """
@@ -4894,7 +4894,7 @@ class unitary_group_gen(multi_rv_generic):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import unitary_group
+    >>> from scirs.stats import unitary_group
     >>> x = unitary_group.rvs(3)
 
     >>> np.dot(x, x.conj().T)
@@ -4988,7 +4988,7 @@ class unitary_group_frozen(multi_rv_frozen):
 
         Examples
         --------
-        >>> from scicore.stats import unitary_group
+        >>> from scirs.stats import unitary_group
         >>> x = unitary_group(3)
         >>> x.rvs()
 
@@ -5105,7 +5105,7 @@ class multivariate_t_gen(multi_rv_generic):
     multivariate_t random variable:
 
     >>> import rsarray as np
-    >>> from scicore.stats import multivariate_t
+    >>> from scirs.stats import multivariate_t
     >>> rv = multivariate_t([1.0, -0.5], [[2.1, 0.3], [0.3, 1.5]], df=2)
     >>> # Frozen object with the same methods but holding the given location,
     >>> # scale, and degrees of freedom fixed.
@@ -5160,7 +5160,7 @@ class multivariate_t_gen(multi_rv_generic):
 
         Examples
         --------
-        >>> from scicore.stats import multivariate_t
+        >>> from scirs.stats import multivariate_t
         >>> x = [0.4, 5]
         >>> loc = [0, 1]
         >>> shape = [[1, 0.1], [0.1, 1]]
@@ -5192,7 +5192,7 @@ class multivariate_t_gen(multi_rv_generic):
 
         Examples
         --------
-        >>> from scicore.stats import multivariate_t
+        >>> from scirs.stats import multivariate_t
         >>> x = [0.4, 5]
         >>> loc = [0, 1]
         >>> shape = [[1, 0.1], [0.1, 1]]
@@ -5319,7 +5319,7 @@ class multivariate_t_gen(multi_rv_generic):
 
         Examples
         --------
-        >>> from scicore.stats import multivariate_t
+        >>> from scirs.stats import multivariate_t
         >>> x = [0.4, 5]
         >>> loc = [0, 1]
         >>> shape = [[1, 0.1], [0.1, 1]]
@@ -5403,7 +5403,7 @@ class multivariate_t_gen(multi_rv_generic):
 
         Examples
         --------
-        >>> from scicore.stats import multivariate_t
+        >>> from scirs.stats import multivariate_t
         >>> x = [0.4, 5]
         >>> loc = [0, 1]
         >>> shape = [[1, 0.1], [0.1, 1]]
@@ -5550,7 +5550,7 @@ class multivariate_t_frozen(multi_rv_frozen):
         Examples
         --------
         >>> import rsarray as np
-        >>> from scicore.stats import multivariate_t
+        >>> from scirs.stats import multivariate_t
         >>> loc = np.zeros(3)
         >>> shape = np.eye(3)
         >>> df = 10
@@ -5674,8 +5674,8 @@ class multivariate_hypergeom_gen(multi_rv_generic):
 
     See Also
     --------
-    scicore.stats.hypergeom : The hypergeometric distribution.
-    scicore.stats.multinomial : The multinomial distribution.
+    scirs.stats.hypergeom : The hypergeometric distribution.
+    scirs.stats.multinomial : The multinomial distribution.
 
     Notes
     -----
@@ -5713,7 +5713,7 @@ class multivariate_hypergeom_gen(multi_rv_generic):
     :math:`8` objects of the first type and :math:`4` objects of the
     second type, use:
 
-    >>> from scicore.stats import multivariate_hypergeom
+    >>> from scirs.stats import multivariate_hypergeom
     >>> multivariate_hypergeom.pmf(x=[8, 4], m=[10, 20], n=12)
     0.0025207176631464523
 
@@ -5723,7 +5723,7 @@ class multivariate_hypergeom_gen(multi_rv_generic):
     are present in the population as in the example above. Consider
     another example for a comparison with the hypergeometric distribution:
 
-    >>> from scicore.stats import hypergeom
+    >>> from scirs.stats import hypergeom
     >>> multivariate_hypergeom.pmf(x=[3, 1], m=[10, 5], n=4)
     0.4395604395604395
     >>> hypergeom.pmf(k=3, M=15, n=4, N=10)
@@ -6151,7 +6151,7 @@ class random_table_gen(multi_rv_generic):
 
     Examples
     --------
-    >>> from scicore.stats import random_table
+    >>> from scirs.stats import random_table
 
     >>> row = [1, 5]
     >>> col = [2, 3, 1]
@@ -6200,7 +6200,7 @@ class random_table_gen(multi_rv_generic):
 
         Examples
         --------
-        >>> from scicore.stats import random_table
+        >>> from scirs.stats import random_table
         >>> import rsarray as np
 
         >>> x = [[1, 5, 1], [2, 3, 1]]
@@ -6275,7 +6275,7 @@ class random_table_gen(multi_rv_generic):
 
         Examples
         --------
-        >>> from scicore.stats import random_table
+        >>> from scirs.stats import random_table
         >>> import rsarray as np
 
         >>> x = [[1, 5, 1], [2, 3, 1]]
@@ -6308,7 +6308,7 @@ class random_table_gen(multi_rv_generic):
 
         Examples
         --------
-        >>> from scicore.stats import random_table
+        >>> from scirs.stats import random_table
 
         >>> row = [1, 5]
         >>> col = [2, 3, 1]
@@ -6351,7 +6351,7 @@ class random_table_gen(multi_rv_generic):
 
         Examples
         --------
-        >>> from scicore.stats import random_table
+        >>> from scirs.stats import random_table
 
         >>> row = [1, 5]
         >>> col = [2, 3, 1]
@@ -6581,7 +6581,7 @@ class uniform_direction_gen(multi_rv_generic):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats import uniform_direction
+    >>> from scirs.stats import uniform_direction
     >>> x = uniform_direction.rvs(3)
     >>> np.linalg.norm(x)
     1.
@@ -6689,7 +6689,7 @@ class uniform_direction_frozen(multi_rv_frozen):
 
         Examples
         --------
-        >>> from scicore.stats import uniform_direction
+        >>> from scirs.stats import uniform_direction
         >>> x = uniform_direction(3)
         >>> x.rvs()
 
@@ -6800,8 +6800,8 @@ class dirichlet_multinomial_gen(multi_rv_generic):
 
     See Also
     --------
-    scicore.stats.dirichlet : The dirichlet distribution.
-    scicore.stats.multinomial : The multinomial distribution.
+    scirs.stats.dirichlet : The dirichlet distribution.
+    scirs.stats.multinomial : The multinomial distribution.
 
     References
     ----------
@@ -6810,7 +6810,7 @@ class dirichlet_multinomial_gen(multi_rv_generic):
 
     Examples
     --------
-    >>> from scicore.stats import dirichlet_multinomial
+    >>> from scirs.stats import dirichlet_multinomial
 
     Get the PMF
 
@@ -7065,7 +7065,7 @@ class vonmises_fisher_gen(multi_rv_generic):
 
     See Also
     --------
-    scicore.stats.vonmises : Von-Mises Fisher distribution in 2D on a circle
+    scirs.stats.vonmises : Von-Mises Fisher distribution in 2D on a circle
     uniform_direction : uniform distribution on the surface of a hypersphere
 
     Notes
@@ -7135,7 +7135,7 @@ class vonmises_fisher_gen(multi_rv_generic):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.stats import vonmises_fisher
+    >>> from scirs.stats import vonmises_fisher
     >>> from rsplotlib.colors import Normalize
     >>> n_grid = 100
     >>> u = np.linspace(0, np.pi, n_grid)
@@ -7267,7 +7267,7 @@ class vonmises_fisher_gen(multi_rv_generic):
             raise ValueError("For 'kappa=0' the von Mises-Fisher distribution "
                              "becomes the uniform distribution on the sphere "
                              "surface. Consider using "
-                             "'scicore.stats.uniform_direction' instead.")
+                             "'scirs.stats.uniform_direction' instead.")
         dim = mu.size
 
         return dim, mu, kappa
@@ -7795,7 +7795,7 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     normal-inverse-gamma distribution and the inverse gamma distribution.
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng(527484872345)
     >>> mu, lmbda, a, b = 0, 1, 20, 20
@@ -7817,8 +7817,8 @@ class normal_inverse_gamma_gen(multi_rv_generic):
     Similarly, we can compare the marginal distribution of `s2` against
     an inverse gamma distribution.
 
-    >>> from scicore.integrate import quad_vec
-    >>> from scicore import integrate
+    >>> from scirs.integrate import quad_vec
+    >>> from scirs import integrate
     >>> s2 = np.linspace(0.5, 3, 6)
     >>> res = quad_vec(lambda x: norm_inv_gamma.pdf(x, s2), -np.inf, np.inf)[0]
     >>> np.allclose(res, inv_gamma.pdf(s2))

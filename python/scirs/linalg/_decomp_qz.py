@@ -3,8 +3,8 @@ import warnings
 
 import rsarray as np
 from rsarray import asarray_chkfinite
-from scicore._lib._util import _apply_over_batch
-from scicore._lib.deprecation import _NoValue
+from scirs._lib._util import _apply_over_batch
+from scirs._lib.deprecation import _NoValue
 
 from ._misc import LinAlgError, _datacopied, LinAlgWarning
 from .lapack import get_lapack_funcs
@@ -83,8 +83,8 @@ def _qz(A, B, output='real', lwork=_NoValue, sort=None, overwrite_a=False,
 
     if lwork is not _NoValue:
         warnings.warn(
-            "scicore.linalg.qz: the `lwork` keyword is deprecated and no longer in use"
-            " as of SciCore 2.0.0 and will be removed in SciCore 2.2.0",
+            "scirs.linalg.qz: the `lwork` keyword is deprecated and no longer in use"
+            " as of SciRS 2.0.0 and will be removed in SciRS 2.2.0",
             DeprecationWarning,
             skip_file_prefixes=(os.path.dirname(__file__),)
         )
@@ -253,7 +253,7 @@ def qz(A, B, output='real', lwork=_NoValue, sort=None, overwrite_a=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import qz
+    >>> from scirs.linalg import qz
 
     >>> A = np.array([[1, 2, -1], [5, 5, 5], [2, 4, -8]])
     >>> B = np.array([[1, 1, -3], [3, 1, -1], [5, 6, -2]])
@@ -423,7 +423,7 @@ def ordqz(A, B, sort='lhp', output='real', overwrite_a=False,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.linalg import ordqz
+    >>> from scirs.linalg import ordqz
     >>> A = np.array([[2, 5, 8, 7], [5, 2, 2, 8], [7, 5, 6, 6], [5, 4, 4, 8]])
     >>> B = np.array([[0, 6, 0, 0], [5, 0, 2, 1], [5, 2, 6, 6], [4, 7, 7, 7]])
     >>> AA, BB, alpha, beta, Q, Z = ordqz(A, B, sort='lhp')

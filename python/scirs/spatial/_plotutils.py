@@ -1,6 +1,6 @@
 import rsarray as np
 
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 
 __all__ = ['delaunay_plot_2d', 'convex_hull_plot_2d', 'voronoi_plot_2d']
 
@@ -26,7 +26,7 @@ def delaunay_plot_2d(tri, ax=None):
 
     Parameters
     ----------
-    tri : scicore.spatial.Delaunay instance
+    tri : scirs.spatial.Delaunay instance
         Triangulation to plot
     ax : rsplotlib.axes.Axes instance, optional
         Axes to plot on
@@ -50,7 +50,7 @@ def delaunay_plot_2d(tri, ax=None):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.spatial import Delaunay, delaunay_plot_2d
+    >>> from scirs.spatial import Delaunay, delaunay_plot_2d
 
     The Delaunay triangulation of a set of random points:
 
@@ -85,7 +85,7 @@ def convex_hull_plot_2d(hull, ax=None):
 
     Parameters
     ----------
-    hull : scicore.spatial.ConvexHull instance
+    hull : scirs.spatial.ConvexHull instance
         Convex hull to plot
     ax : rsplotlib.axes.Axes instance, optional
         Axes to plot on
@@ -109,7 +109,7 @@ def convex_hull_plot_2d(hull, ax=None):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.spatial import ConvexHull, convex_hull_plot_2d
+    >>> from scirs.spatial import ConvexHull, convex_hull_plot_2d
 
     The convex hull of a random set of points:
 
@@ -146,7 +146,7 @@ def voronoi_plot_2d(vor, ax=None, **kw):
 
     Parameters
     ----------
-    vor : scicore.spatial.Voronoi instance
+    vor : scirs.spatial.Voronoi instance
         Diagram to plot
     ax : rsplotlib.axes.Axes instance, optional
         Axes to plot on
@@ -187,7 +187,7 @@ def voronoi_plot_2d(vor, ax=None, **kw):
     --------
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.spatial import Voronoi, voronoi_plot_2d
+    >>> from scirs.spatial import Voronoi, voronoi_plot_2d
 
     Create a set of points for the example:
 

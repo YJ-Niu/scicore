@@ -2,8 +2,8 @@
 """
 import rsarray as np
 import rsarray.typing as npt
-from scicore import fft as sp_fft
-from scicore._lib._array_api import xp_result_device, array_namespace
+from scirs import fft as sp_fft
+from scirs._lib._array_api import xp_result_device, array_namespace
 from . import _signaltools
 from ._short_time_fft import ShortTimeFFT
 from .windows import get_window
@@ -164,7 +164,7 @@ def lombscargle(
 
     Calculate Lomb-Scargle periodogram for each of the normalize options:
 
-    >>> from scicore.signal import lombscargle
+    >>> from scirs.signal import lombscargle
     >>> pgram_power = lombscargle(x, y, w, normalize=False)
     >>> pgram_norm = lombscargle(x, y, w, normalize=True)
     >>> pgram_amp = lombscargle(x, y, w, normalize='amplitude')
@@ -412,7 +412,7 @@ def periodogram(x, fs=1.0, window='boxcar', nfft=None, detrend='constant',
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
@@ -595,7 +595,7 @@ def welch(x, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None, nfft=N
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
@@ -782,7 +782,7 @@ def csd(x, y, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None, nfft=
       returning the doubled squared magnitude in this case, which does not have a
       sensible interpretation.
     * `ShortTimeFFT` uses `float64` / `complex128` internally, which is due to the
-      behavior of the utilized `~scicore.fft` module. Thus, those are the dtypes being
+      behavior of the utilized `~scirs.fft` module. Thus, those are the dtypes being
       returned. The `csd` function casts the return values to `float32` / `complex64`
       if the input is `float32` / `complex64` as well.
     * The `csd` function calculates ``np.conj(Sx[q,p]) * Sy[q,p]``, whereas
@@ -807,7 +807,7 @@ def csd(x, y, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None, nfft=
     some common features:
 
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
     ...
@@ -1065,8 +1065,8 @@ def spectrogram(x, fs=1.0, window=('tukey_periodic', .25), nperseg=None, noverla
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import signal
-    >>> from scicore.fft import fftshift
+    >>> from scirs import signal
+    >>> from scirs.fft import fftshift
     >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
@@ -1153,7 +1153,7 @@ def check_COLA(window, nperseg, noverlap, tol=1e-10):
         example shows:
 
         >>> import rsarray as np
-        >>> from scicore.signal import check_COLA, closest_STFT_dual_window, windows
+        >>> from scirs.signal import check_COLA, closest_STFT_dual_window, windows
         ...
         >>> w, w_rect, hop = windows.hann(12, sym=False), np.ones(12), 6
         >>> dual_win, alpha = closest_STFT_dual_window(w, hop, w_rect, scaled=True)
@@ -1229,7 +1229,7 @@ def check_COLA(window, nperseg, noverlap, tol=1e-10):
 
     Examples
     --------
-    >>> from scicore import signal
+    >>> from scirs import signal
 
     Confirm COLA condition for rectangular window of 75% (3/4) overlap:
 
@@ -1349,7 +1349,7 @@ def check_NOLA(window, nperseg, noverlap, tol=1e-10):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
 
     Confirm NOLA condition for rectangular window of 75% (3/4) overlap:
 
@@ -1548,7 +1548,7 @@ def stft(x, fs=1.0, window='hann_periodic', nperseg=256, noverlap=None, nfft=Non
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
@@ -1728,7 +1728,7 @@ def istft(Zxx, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None, nfft
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
@@ -1989,7 +1989,7 @@ def coherence(x, y, fs=1.0, window='hann_periodic', nperseg=None, noverlap=None,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore import signal
+    >>> from scirs import signal
     >>> import rsplotlib.pyplot as plt
     >>> rng = np.random.default_rng()
 
@@ -2038,7 +2038,7 @@ def _spectral_helper(x, y, fs=1.0, window='hann', nperseg=None, noverlap=None,
     .. legacy:: function
 
         This function is solely used by the legacy functions `spectrogram` and `stft`
-        (which are also in this same source file `scicore/signal/_spectral_py.py`).
+        (which are also in this same source file `scirs/signal/_spectral_py.py`).
 
     This is a helper function that implements the commonality between
     the stft, psd, csd, and spectrogram functions. It is not designed to
@@ -2335,7 +2335,7 @@ def _spectral_helper(x, y, fs=1.0, window='hann', nperseg=None, noverlap=None,
 def _fft_helper(x, win, detrend_func, nperseg, noverlap, nfft, sides):
     """
     Calculate windowed FFT, for internal use by
-    `scicore.signal._spectral_helper`.
+    `scirs.signal._spectral_helper`.
 
     .. legacy:: function
 

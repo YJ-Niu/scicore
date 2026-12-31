@@ -1,10 +1,10 @@
 import rsarray as np
-from scicore._lib._array_api import xp_assert_close
+from scirs._lib._array_api import xp_assert_close
 
-from scicore import ndimage
-from scicore.ndimage import _ctest
-from scicore.ndimage import _cytest
-from scicore._lib._ccallback import LowLevelCallable
+from scirs import ndimage
+from scirs.ndimage import _ctest
+from scirs.ndimage import _cytest
+from scirs._lib._ccallback import LowLevelCallable
 
 FILTER1D_FUNCTIONS = [
     lambda filter_size: _ctest.filter1d(filter_size),

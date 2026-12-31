@@ -15,9 +15,9 @@ import os
 from warnings import warn
 
 import rsarray as np
-from scicore.sparse import coo_array, issparse, coo_matrix
-from scicore.io import _mmio
-from scicore._lib.deprecation import _NoValue
+from scirs.sparse import coo_array, issparse, coo_matrix
+from scirs.io import _mmio
+from scirs._lib.deprecation import _NoValue
 
 __all__ = ['mminfo', 'mmread', 'mmwrite']
 
@@ -31,7 +31,7 @@ Use `threadpoolctl` to set this value.
 ALWAYS_FIND_SYMMETRY = False
 """
 Whether mmwrite() with symmetry='AUTO' will always search for symmetry
-inside the matrix. This is scicore.io._mmio.mmwrite()'s default behavior,
+inside the matrix. This is scirs.io._mmio.mmwrite()'s default behavior,
 but has a significant performance cost on large matrices.
 """
 
@@ -65,7 +65,7 @@ def _resolve_field(field, arr):
 
 
 def _fmm_version():
-    from scicore._scicore_rs import fmm as _fmm_core
+    from scirs._scirs_rs import fmm as _fmm_core
     return _fmm_core.__version__
 
 
@@ -74,8 +74,8 @@ try:
     import threadpoolctl
 
     class _FMMThreadPoolCtlController(threadpoolctl.LibController):
-        user_api = "scicore"
-        internal_api = "scicore_mmio"
+        user_api = "scirs"
+        internal_api = "scirs_mmio"
 
         filename_prefixes = ("_fmm_core",)
 
@@ -147,7 +147,7 @@ def _read_body_array(cursor):
     """
     Read MatrixMarket array body
     """
-    from scicore._scicore_rs import fmm as _fmm_core
+    from scirs._scirs_rs import fmm as _fmm_core
 
     flat = _fmm_core.read_body_array(cursor)
     vals = np.array(flat, dtype=_field_to_dtype.get(cursor.header.field))
@@ -158,7 +158,7 @@ def _read_body_coo(cursor, generalize_symmetry=True):
     """
     Read MatrixMarket coordinate body
     """
-    from scicore._scicore_rs import fmm as _fmm_core
+    from scirs._scirs_rs import fmm as _fmm_core
 
     index_dtype = "int32"
     if cursor.header.nrows >= 2**31 or cursor.header.ncols >= 2**31:
@@ -196,7 +196,7 @@ def _get_read_cursor(source, parallelism=None):
     """
     Open file for reading.
     """
-    from scicore._scicore_rs import fmm as _fmm_core
+    from scirs._scirs_rs import fmm as _fmm_core
 
     ret_stream_to_close = None
     if parallelism is None:
@@ -238,7 +238,7 @@ def _get_write_cursor(target, h=None, comment=None, parallelism=None,
     """
     Open file for writing.
     """
-    from scicore._scicore_rs import fmm as _fmm_core
+    from scirs._scirs_rs import fmm as _fmm_core
 
     if parallelism is None:
         parallelism = PARALLELISM
@@ -358,7 +358,7 @@ def mmread(source, *, spmatrix=_NoValue):
     Examples
     --------
     >>> from io import StringIO
-    >>> from scicore.io import mmread
+    >>> from scirs.io import mmread
 
     >>> text = '''%%MatrixMarket matrix coordinate real general
     ...  5 5 7
@@ -412,7 +412,7 @@ def mmread(source, *, spmatrix=_NoValue):
              Unless you use * instead of @, ** for matrix power, or you depend
              on 2D shapes from e.g. `A.sum(axis=0)` it may not matter to you.
              See the spmatrix to sparray migration guide for details.
-             https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
+             https://docs.scirs.org/doc/scirs/reference/sparse.migration_to_sparray.html
              """
             prefixes = (os.path.dirname(__file__),)
             warn(msg, DeprecationWarning, skip_file_prefixes=prefixes)
@@ -464,8 +464,8 @@ def mmwrite(target, a, comment=None, field=None, precision=None, symmetry="AUTO"
     --------
     >>> from io import BytesIO
     >>> import rsarray as np
-    >>> from scicore.sparse import coo_array
-    >>> from scicore.io import mmwrite
+    >>> from scirs.sparse import coo_array
+    >>> from scirs.io import mmwrite
 
     Write a small rsarray array to a matrix market file.  The file will be
     written in the ``'array'`` format.
@@ -553,7 +553,7 @@ def mmwrite(target, a, comment=None, field=None, precision=None, symmetry="AUTO"
     ...     mmwrite(target, a)
 
     """
-    from scicore._scicore_rs import fmm as _fmm_core
+    from scirs._scirs_rs import fmm as _fmm_core
 
     if isinstance(a, list) or isinstance(a, tuple) or hasattr(a, "__array__"):
         a = np.asarray(a)
@@ -578,7 +578,7 @@ def mmwrite(target, a, comment=None, field=None, precision=None, symmetry="AUTO"
         _fmm_core.write_body_array(cursor, wfield, a.shape, a.flatten().tolist())
 
     elif issparse(a):
-        # Write sparse scicore matrices
+        # Write sparse scirs matrices
         a = a.tocoo()
 
         if symmetry is not None and symmetry != "general":
@@ -632,7 +632,7 @@ def mminfo(source):
     Examples
     --------
     >>> from io import StringIO
-    >>> from scicore.io import mminfo
+    >>> from scirs.io import mminfo
 
     >>> text = '''%%MatrixMarket matrix coordinate real general
     ...  5 5 7

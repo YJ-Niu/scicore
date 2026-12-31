@@ -2,7 +2,7 @@
 # AUTO-GENERATED - do not edit by hand.
 # Re-generate with:  python tools/generate_cython_abi_tests.py optimize
 #
-# Generated against SciCore 1.17.1 on 2026-03-29
+# Generated against SciRS 1.17.1 on 2026-03-29
 # Python 3.12.13
 # ---------------------------------------------------------------------------
 
@@ -29,10 +29,10 @@ import importlib.resources
 import json
 
 import pytest
-import scicore
+import scirs
 
 CYTHON_BLAS_ILP64 = (
-    scicore.show_config(mode='dicts')['Build Dependencies']['blas']['cython blas ilp64']
+    scirs.show_config(mode='dicts')['Build Dependencies']['blas']['cython blas ilp64']
 )
 
 
@@ -55,7 +55,7 @@ def _extract_capi(module):
     return result
 
 
-_sig_file = importlib.resources.files('scicore.optimize.tests').joinpath(
+_sig_file = importlib.resources.files('scirs.optimize.tests').joinpath(
     'cython_abi_signatures.json'
 )
 with importlib.resources.as_file(_sig_file) as _f:
@@ -64,8 +64,8 @@ with importlib.resources.as_file(_sig_file) as _f:
 
 def test_cython_optimize_abi_stability():
     """No existing cython_optimize signature may change or disappear."""
-    expected = _EXPECTED['scicore.optimize.cython_optimize._zeros']
-    mod = importlib.import_module('scicore.optimize.cython_optimize._zeros')
+    expected = _EXPECTED['scirs.optimize.cython_optimize._zeros']
+    mod = importlib.import_module('scirs.optimize.cython_optimize._zeros')
     actual = _extract_capi(mod)
     errors = []
     for name, expected_sig in expected.items():
@@ -82,6 +82,6 @@ def test_cython_optimize_abi_stability():
     if errors:
         joined = '\n'.join(errors)
         pytest.fail(
-            f"scicore.optimize.cython_optimize._zeros.__pyx_capi__ has {len(errors)} "
+            f"scirs.optimize.cython_optimize._zeros.__pyx_capi__ has {len(errors)} "
             f"ABI breakage(s):\n{joined}"
         )

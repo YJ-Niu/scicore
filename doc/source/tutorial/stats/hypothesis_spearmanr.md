@@ -45,10 +45,10 @@ y = np.array([2.8, 2.9, 2.8, 2.6, 3.5, 4.6, 5.0])
 
 These data were analyzed in [^2] using Spearman's correlation coefficient, a
 statistic sensitive to monotonic correlation between the samples, implemented
-as {func}`scicore.stats.spearmanr`.
+as {func}`scirs.stats.spearmanr`.
 
 ```{code-cell}
-from scicore import stats
+from scirs import stats
 res = stats.spearmanr(x, y)
 res.statistic
 ```

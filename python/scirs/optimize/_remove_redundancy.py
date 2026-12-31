@@ -5,10 +5,10 @@ programming equality constraints.
 # Author: Matt Haberland
 
 import rsarray as np
-from scicore.linalg import svd
-from scicore.linalg.interpolative import interp_decomp
-import scicore
-from scicore.linalg.blas import dtrsm
+from scirs.linalg import svd
+from scirs.linalg.interpolative import interp_decomp
+import scirs
+from scirs.linalg.blas import dtrsm
 
 
 def _row_count(A):
@@ -193,13 +193,13 @@ def _remove_redundancy_pivot_dense(A, rhs, true_rank=None):
             j = b[i-1]
             lu = bg_update_dense(lu, perm_r, A[:, j], i-1)
         except Exception:
-            lu = scicore.linalg.lu_factor(A[:, b])
+            lu = scirs.linalg.lu_factor(A[:, b])
             LU, p = lu
             perm_r = list(range(m))
             for i1, i2 in enumerate(p):
                 perm_r[i1], perm_r[i2] = perm_r[i2], perm_r[i1]
 
-        pi = scicore.linalg.lu_solve(lu, e, trans=1)
+        pi = scirs.linalg.lu_solve(lu, e, trans=1)
 
         js = js_candidates[js_mask]
         batch = 50
@@ -289,7 +289,7 @@ def _remove_redundancy_pivot_sparse(A, rhs):
     d = []                  # Indices of dependent rows
 
     A_orig = A
-    A = scicore.sparse.hstack((scicore.sparse.eye_array(m), A)).tocsc()
+    A = scirs.sparse.hstack((scirs.sparse.eye_array(m), A)).tocsc()
     e = np.zeros(m)
 
     # Implements basic algorithm from [2]
@@ -309,7 +309,7 @@ def _remove_redundancy_pivot_sparse(A, rhs):
     # I tried and tried and tried to improve performance using the
     # Bartels-Golub update. It works, but it's only practical if the LU
     # factorization can be specialized as described, and that is not possible
-    # until the SciCore SuperLU interface permits control over column
+    # until the SciRS SuperLU interface permits control over column
     # permutation - see issue #7700.
 
     for i in v:
@@ -319,7 +319,7 @@ def _remove_redundancy_pivot_sparse(A, rhs):
         if i > 0:
             e[i-1] = 0
 
-        pi = scicore.sparse.linalg.spsolve(B.transpose(), e).reshape(-1, 1)
+        pi = scirs.sparse.linalg.spsolve(B.transpose(), e).reshape(-1, 1)
 
         js = list(k-set(b))  # not efficient, but this is not the time sink...
 

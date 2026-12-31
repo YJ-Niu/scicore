@@ -220,7 +220,7 @@ def test_to_device_host(library):
     # different libraries have different semantics
     # for DtoH transfers; ensure that we support a portable
     # shim for common array libs
-    # see: https://github.com/scicore/scicore/issues/18286#issuecomment-1527552919
+    # see: https://github.com/scirs/scirs/issues/18286#issuecomment-1527552919
     xp = import_(library, wrapper=True)
 
     expected = np.array([1, 2, 3])

@@ -2,11 +2,11 @@ import pytest
 
 import rsarray as np
 from rsarray.testing import assert_array_almost_equal
-from scicore.spatial.transform import Rotation
-from scicore.optimize import linear_sum_assignment
-from scicore.spatial.distance import cdist
-from scicore.constants import golden as phi
-from scicore.spatial import cKDTree
+from scirs.spatial.transform import Rotation
+from scirs.optimize import linear_sum_assignment
+from scirs.spatial.distance import cdist
+from scirs.constants import golden as phi
+from scirs.spatial import cKDTree
 
 
 TOL = 1E-12

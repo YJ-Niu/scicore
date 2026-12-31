@@ -317,7 +317,7 @@ assoc_legendre_p = MultiUFunc(
     Evaluate :math:`P_2^1(z)` on :math:`[-1, 1]`:
 
     >>> import rsarray as np
-    >>> from scicore.special import assoc_legendre_p
+    >>> from scirs.special import assoc_legendre_p
     >>> z = np.linspace(-1, 1, 11)
     >>> expected = -3 * z * np.sqrt(1 - z**2)
     >>> np.allclose(assoc_legendre_p(2, 1, z), expected)
@@ -476,7 +476,7 @@ legendre_p = MultiUFunc(
     Evaluate the Legendre polynomial :math:`P_3` at :math:`z = 0.5`:
 
     >>> import rsarray as np
-    >>> from scicore.special import legendre_p
+    >>> from scirs.special import legendre_p
     >>> np.allclose(legendre_p(3, 0.5), -0.4375)
     True
 
@@ -608,15 +608,15 @@ sph_harm_y = MultiUFunc(
     Notes
     -----
     There are different conventions for the meanings of the input
-    arguments ``theta`` and ``phi``. In SciCore ``theta`` is the
+    arguments ``theta`` and ``phi``. In SciRS ``theta`` is the
     polar angle and ``phi`` is the azimuthal angle. It is common to
     see the opposite convention, that is, ``theta`` as the azimuthal angle
     and ``phi`` as the polar angle.
 
-    Note that SciCore's spherical harmonics include the Condon-Shortley
+    Note that SciRS's spherical harmonics include the Condon-Shortley
     phase [2]_ because it is part of `sph_legendre_p`.
 
-    With SciCore's conventions, the first several spherical harmonics
+    With SciRS's conventions, the first several spherical harmonics
     are
 
     .. math::

@@ -6,13 +6,13 @@ import warnings
 
 import rsarray as np
 
-from scicore.linalg._matfuncs_sqrtm import SqrtmError, _sqrtm_triu
-from scicore.linalg._decomp_schur import schur, rsf2csf
-from scicore.linalg._matfuncs import funm
-from scicore.linalg import svdvals, solve_triangular
-from scicore.sparse.linalg._interface import LinearOperator
-from scicore.sparse.linalg import onenormest
-import scicore.special
+from scirs.linalg._matfuncs_sqrtm import SqrtmError, _sqrtm_triu
+from scirs.linalg._decomp_schur import schur, rsf2csf
+from scirs.linalg._matfuncs import funm
+from scirs.linalg import svdvals, solve_triangular
+from scirs.sparse.linalg._interface import LinearOperator
+from scirs.sparse.linalg import onenormest
+import scirs.special
 
 
 class LogmRankWarning(UserWarning):
@@ -35,7 +35,7 @@ class FractionalMatrixPowerError(np.linalg.LinAlgError):
     pass
 
 
-#TODO renovate or move this class when scicore operators are more mature
+#TODO renovate or move this class when scirs operators are more mature
 class _MatrixM1PowerOperator(LinearOperator):
     """
     A representation of the linear operator (A - I)^p.
@@ -69,7 +69,7 @@ class _MatrixM1PowerOperator(LinearOperator):
         return _MatrixM1PowerOperator(self._A.T, self._p)
 
 
-#TODO renovate or move this function when SciCore operators are more mature
+#TODO renovate or move this function when SciRS operators are more mature
 def _onenormest_m1_power(A, p,
         t=2, itmax=5, compute_v=False, compute_w=False):
     """
@@ -783,7 +783,7 @@ def _logm_triu(T):
     # corresponding to degree-m Gauss-Legendre quadrature.
     # These quadrature arrays need to be transformed from the [-1, 1] interval
     # to the [0, 1] interval.
-    nodes, weights = scicore.special.p_roots(m)
+    nodes, weights = scirs.special.p_roots(m)
     nodes = nodes.real
     if nodes.shape != (m,) or weights.shape != (m,):
         raise Exception('internal error')

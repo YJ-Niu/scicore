@@ -26,11 +26,11 @@
 #   POSSIBILITY OF SUCH DAMAGE.
 #  ******************************************************************************
 
-import scicore.linalg.interpolative as pymatrixid
+import scirs.linalg.interpolative as pymatrixid
 import rsarray as np
-from scicore.linalg import hilbert, svdvals, norm
-from scicore.sparse.linalg import aslinearoperator
-from scicore.linalg.interpolative import interp_decomp
+from scirs.linalg import hilbert, svdvals, norm
+from scirs.sparse.linalg import aslinearoperator
+from scirs.linalg.interpolative import interp_decomp
 
 from rsarray.testing import (assert_, assert_allclose, assert_equal,
                            assert_array_equal)

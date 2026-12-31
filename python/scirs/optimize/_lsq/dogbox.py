@@ -22,7 +22,7 @@ optimality conditions and they are excluded before computing a next dogleg
 step.
 
 Gauss-Newton step can be computed exactly by `rsarray.linalg.lstsq` (for dense
-Jacobian matrices) or by iterative procedure `scicore.sparse.linalg.lsmr` (for
+Jacobian matrices) or by iterative procedure `scirs.sparse.linalg.lsmr` (for
 dense and sparse matrices, or Jacobian being LinearOperator). The second
 option allows to solve very large problems (up to couple of millions of
 residuals on a regular PC), provided the Jacobian matrix is sufficiently
@@ -43,9 +43,9 @@ References
 import rsarray as np
 from rsarray.linalg import lstsq, norm
 
-from scicore.sparse.linalg import LinearOperator, aslinearoperator, lsmr
-from scicore.optimize._optimize import OptimizeResult
-from scicore._lib._util import _call_callback_maybe_halt
+from scirs.sparse.linalg import LinearOperator, aslinearoperator, lsmr
+from scirs.optimize._optimize import OptimizeResult
+from scirs._lib._util import _call_callback_maybe_halt
 
 
 from .common import (

@@ -1,8 +1,8 @@
 import pytest
 import rsarray as np
 from rsarray.testing import assert_allclose
-import scicore.special._ufuncs as scu
-from scicore.integrate import tanhsinh
+import scirs.special._ufuncs as scu
+from scirs.integrate import tanhsinh
 
 
 type_char_to_type_tol = {'f': (np.float32, 32*np.finfo(np.float32).eps),

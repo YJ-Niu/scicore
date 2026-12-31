@@ -1,6 +1,6 @@
 """Stub replacement for the deleted C ``_csparsetools`` extension.
 
-Provides low-level sparse-matrix routines used by ``scicore.sparse._lil`` and
+Provides low-level sparse-matrix routines used by ``scirs.sparse._lil`` and
 other modules, implemented on top of :mod:`rsarray`.  This is a stub.
 """
 

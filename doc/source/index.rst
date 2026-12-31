@@ -4,21 +4,21 @@
 
 
 *******************
-SciCore documentation
+SciRS documentation
 *******************
 
 **Date**: |today| **Version**: |version|
 
-**Download documentation**: https://docs.scicore.org/doc/
+**Download documentation**: https://docs.scirs.org/doc/
 
 **Useful links**:
-`Install <https://scicore.org/install/>`__ |
-`Source Repository <https://github.com/scicore/scicore>`__ |
-`Issues & Ideas <https://github.com/scicore/scicore/issues>`__ |
-`Q&A Support <https://stackoverflow.com/questions/tagged/scicore>`__ |
-`Forum <https://discuss.scientific-python.org/c/contributor/scicore>`__
+`Install <https://scirs.org/install/>`__ |
+`Source Repository <https://github.com/scirs/scirs>`__ |
+`Issues & Ideas <https://github.com/scirs/scirs/issues>`__ |
+`Q&A Support <https://stackoverflow.com/questions/tagged/scirs>`__ |
+`Forum <https://discuss.scientific-python.org/c/contributor/scirs>`__
 
-**SciCore** (pronounced "Sigh Pie") is an open-source software for mathematics,
+**SciRS** (pronounced "Sigh Pie") is an open-source software for mathematics,
 science, and engineering.
 
 .. grid:: 1 1 2 2
@@ -32,7 +32,7 @@ science, and engineering.
         ^^^
 
         The user guide provides in-depth information on the
-        key concepts of SciCore with useful background information and explanation.
+        key concepts of SciRS with useful background information and explanation.
 
         +++
 
@@ -50,12 +50,12 @@ science, and engineering.
         ^^^
 
         The reference guide contains a detailed description of
-        the SciCore API. The reference describes how the methods work and which parameters can
+        the SciRS API. The reference describes how the methods work and which parameters can
         be used. It assumes that you have an understanding of the key concepts.
 
         +++
 
-        .. button-ref:: scicore-api
+        .. button-ref:: scirs-api
             :color: secondary
             :click-parent:
 
@@ -69,8 +69,8 @@ science, and engineering.
         ^^^
 
         Want to build from source rather than use a Python distribution or
-        pre-built SciCore binary? This guide will describe how to set up your
-        build environment, and how to build *SciCore* itself, including the many
+        pre-built SciRS binary? This guide will describe how to set up your
+        build environment, and how to build *SciRS* itself, including the many
         options for customizing that build.
 
         +++
@@ -90,11 +90,11 @@ science, and engineering.
 
         Saw a typo in the documentation? Want to improve
         existing functionalities? The contributing guidelines will guide
-        you through the process of improving SciCore.
+        you through the process of improving SciRS.
 
         +++
 
-        .. button-ref:: scicore-development
+        .. button-ref:: scirs-development
             :color: secondary
             :click-parent:
 
@@ -103,7 +103,7 @@ science, and engineering.
 .. toctree::
    :hidden:
 
-   Installing <https://scicore.org/install/>
+   Installing <https://scirs.org/install/>
    User Guide <tutorial/index>
    API reference <reference/index>
    Building from source <building/index>

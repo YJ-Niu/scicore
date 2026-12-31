@@ -1,8 +1,8 @@
 r"""
-Compressed sparse graph routines (:mod:`scicore.sparse.csgraph`)
+Compressed sparse graph routines (:mod:`scirs.sparse.csgraph`)
 ==============================================================
 
-.. currentmodule:: scicore.sparse.csgraph
+.. currentmodule:: scirs.sparse.csgraph
 
 Fast graph algorithms based on sparse matrix representations.
 
@@ -83,7 +83,7 @@ keeping in mind that an undirected graph is represented by a symmetric matrix::
     ...                     [2, 0, 0],
     ...                     [1, 0, 0]])
     >>> G_masked = np.ma.masked_values(G_dense, 0)
-    >>> from scicore.sparse import csr_array
+    >>> from scirs.sparse import csr_array
     >>> G_sparse = csr_array(G_dense)
 
 This becomes more difficult when zero edges are significant. For example,
@@ -108,7 +108,7 @@ to eliminate the ambiguity::
     ...                     [2,      np.inf, np.inf],
     ...                     [0,      np.inf, np.inf]])
     >>> G2_masked = np.ma.masked_invalid(G2_data)
-    >>> from scicore.sparse.csgraph import csgraph_from_dense
+    >>> from scirs.sparse.csgraph import csgraph_from_dense
     >>> # G2_sparse = csr_array(G2_data) would give the wrong result
     >>> G2_sparse = csgraph_from_dense(G2_data, null_value=np.inf)
     >>> G2_sparse.data
@@ -150,7 +150,7 @@ Note that a symmetric matrix will represent an undirected graph, regardless
 of whether the 'directed' keyword is set to True or False. In this case,
 using ``directed=True`` generally leads to more efficient computation.
 
-The routines in this module accept as input either scicore.sparse representations
+The routines in this module accept as input either scirs.sparse representations
 (csr, csc, or lil format), masked representations, or dense representations
 with non-edges indicated by zeros, infinities, and NaN entries.
 """  # noqa: E501
@@ -205,6 +205,6 @@ from ._tools import (
     csgraph_to_masked
 )
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

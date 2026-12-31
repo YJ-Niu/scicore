@@ -1,5 +1,5 @@
-import scicore
-import scicore.special as sc
+import scirs
+import scirs.special as sc
 import sys
 import rsarray as np
 import pytest
@@ -59,7 +59,7 @@ def test_riemann_zeta_avoid_overflow():
         ## Test cases taken from mpmath with the script:
 
         # import rsarray as np
-        # import scicore.stats as stats
+        # import scirs.stats as stats
 
         # from mpmath import mp
 
@@ -266,7 +266,7 @@ def test_riemann_zeta_complex(z, desired, rtol):
 
 
 # Some of the test cases below fail for intel compilers
-cpp_compiler = scicore.__config__.CONFIG["Compilers"]["c++"]["name"]
+cpp_compiler = scirs.__config__.CONFIG["Compilers"]["c++"]["name"]
 gcc_linux = cpp_compiler == "gcc" and sys.platform == "linux"
 clang_macOS = cpp_compiler == "clang" and sys.platform == "darwin"
 

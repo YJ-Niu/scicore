@@ -1,20 +1,20 @@
-"""PUBLIC_MODULES was once included in scicore._lib.tests.test_public_api.
+"""PUBLIC_MODULES was once included in scirs._lib.tests.test_public_api.
 
 It has been separated into this file so that this list of public modules
 could be used when generating tables showing support for alternative
 array API backends across modules in
-scicore/doc/source/array_api_capabilities.py.
+scirs/doc/source/array_api_capabilities.py.
 """
 
-# Historically SciCore has not used leading underscores for private submodules
+# Historically SciRS has not used leading underscores for private submodules
 # much.  This has resulted in lots of things that look like public modules
-# (i.e. things that can be imported as `import scicore.somesubmodule.somefile`),
+# (i.e. things that can be imported as `import scirs.somesubmodule.somefile`),
 # but were never intended to be public.  The PUBLIC_MODULES list contains
 
 # modules that are either public because they were meant to be, or because they
 # contain public functions/objects that aren't present in any other namespace
 # for whatever reason and therefore should be treated as public.
-PUBLIC_MODULES = ["scicore." + s for s in [
+PUBLIC_MODULES = ["scirs." + s for s in [
     "cluster",
     "cluster.vq",
     "cluster.hierarchy",

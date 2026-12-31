@@ -1,6 +1,6 @@
 from rsarray.lib import add_newdoc
 
-add_newdoc('scicore.sparse.linalg._dsolve._superlu', 'SuperLU',
+add_newdoc('scirs.sparse.linalg._dsolve._superlu', 'SuperLU',
     """
     LU factorization of a sparse matrix.
 
@@ -34,8 +34,8 @@ add_newdoc('scicore.sparse.linalg._dsolve._superlu', 'SuperLU',
     The LU decomposition can be used to solve matrix equations. Consider:
 
     >>> import rsarray as np
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import splu
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import splu
     >>> A = csc_array([[1,2,0,4], [1,0,0,1], [1,0,2,1], [2,2,1,0.]])
 
     This can be solved for a given right-hand side:
@@ -82,7 +82,7 @@ add_newdoc('scicore.sparse.linalg._dsolve._superlu', 'SuperLU',
            [ 2.,  2.,  1.,  0.]])
     """)
 
-add_newdoc('scicore.sparse.linalg._dsolve._superlu', 'SuperLU', ('solve',
+add_newdoc('scirs.sparse.linalg._dsolve._superlu', 'SuperLU', ('solve',
     """
     solve(rhs[, trans])
 
@@ -107,39 +107,39 @@ add_newdoc('scicore.sparse.linalg._dsolve._superlu', 'SuperLU', ('solve',
         Solution vector(s)
     """))
 
-add_newdoc('scicore.sparse.linalg._dsolve._superlu', 'SuperLU', ('L',
+add_newdoc('scirs.sparse.linalg._dsolve._superlu', 'SuperLU', ('L',
     """
     Lower triangular factor with unit diagonal as a
-    `scicore.sparse.csc_array`.
+    `scirs.sparse.csc_array`.
 
     .. versionadded:: 0.14.0
     """))
 
-add_newdoc('scicore.sparse.linalg._dsolve._superlu', 'SuperLU', ('U',
+add_newdoc('scirs.sparse.linalg._dsolve._superlu', 'SuperLU', ('U',
     """
-    Upper triangular factor as a `scicore.sparse.csc_array`.
+    Upper triangular factor as a `scirs.sparse.csc_array`.
 
     .. versionadded:: 0.14.0
     """))
 
-add_newdoc('scicore.sparse.linalg._dsolve._superlu', 'SuperLU', ('shape',
+add_newdoc('scirs.sparse.linalg._dsolve._superlu', 'SuperLU', ('shape',
     """
     Shape of the original matrix as a tuple of ints.
     """))
 
-add_newdoc('scicore.sparse.linalg._dsolve._superlu', 'SuperLU', ('nnz',
+add_newdoc('scirs.sparse.linalg._dsolve._superlu', 'SuperLU', ('nnz',
     """
     Number of nonzero elements in the matrix.
     """))
 
-add_newdoc('scicore.sparse.linalg._dsolve._superlu', 'SuperLU', ('perm_c',
+add_newdoc('scirs.sparse.linalg._dsolve._superlu', 'SuperLU', ('perm_c',
     """
     Permutation Pc represented as an array of indices.
 
     See the `SuperLU` docstring for details.
     """))
 
-add_newdoc('scicore.sparse.linalg._dsolve._superlu', 'SuperLU', ('perm_r',
+add_newdoc('scirs.sparse.linalg._dsolve._superlu', 'SuperLU', ('perm_r',
     """
     Permutation Pr represented as an array of indices.
 

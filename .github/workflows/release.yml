@@ -31,10 +31,10 @@ jobs:
         shell: bash
         run: |
           VERSION=$(grep -m1 '^version = ' pyproject.toml | sed -E 's/version = "(.*)"/\1/')
-          if [[ -f python/scicore/version.py ]]; then
-            sed -i.bak "s/^version = \".*\"/version = \"$VERSION\"/" python/scicore/version.py
-            rm -f python/scicore/version.py.bak
-            echo "  -> python/scicore/version.py updated to $VERSION"
+          if [[ -f python/scirs/version.py ]]; then
+            sed -i.bak "s/^version = \".*\"/version = \"$VERSION\"/" python/scirs/version.py
+            rm -f python/scirs/version.py.bak
+            echo "  -> python/scirs/version.py updated to $VERSION"
           fi
 
       - name: Build wheels (${{ matrix.target }})
@@ -70,10 +70,10 @@ jobs:
         shell: bash
         run: |
           VERSION=$(grep -m1 '^version = ' pyproject.toml | sed -E 's/version = "(.*)"/\1/')
-          if [[ -f python/scicore/version.py ]]; then
-            sed -i.bak "s/^version = \".*\"/version = \"$VERSION\"/" python/scicore/version.py
-            rm -f python/scicore/version.py.bak
-            echo "  -> python/scicore/version.py updated to $VERSION"
+          if [[ -f python/scirs/version.py ]]; then
+            sed -i.bak "s/^version = \".*\"/version = \"$VERSION\"/" python/scirs/version.py
+            rm -f python/scirs/version.py.bak
+            echo "  -> python/scirs/version.py updated to $VERSION"
           fi
 
       - name: Build wheel (py${{ matrix.python-version }})
@@ -107,10 +107,10 @@ jobs:
         shell: bash
         run: |
           VERSION=$(grep -m1 '^version = ' pyproject.toml | sed -E 's/version = "(.*)"/\1/')
-          if [[ -f python/scicore/version.py ]]; then
-            sed -i.bak "s/^version = \".*\"/version = \"$VERSION\"/" python/scicore/version.py
-            rm -f python/scicore/version.py.bak
-            echo "  -> python/scicore/version.py updated to $VERSION"
+          if [[ -f python/scirs/version.py ]]; then
+            sed -i.bak "s/^version = \".*\"/version = \"$VERSION\"/" python/scirs/version.py
+            rm -f python/scirs/version.py.bak
+            echo "  -> python/scirs/version.py updated to $VERSION"
           fi
 
       - name: Build universal2 wheel (py${{ matrix.python-version }})
@@ -135,10 +135,10 @@ jobs:
         shell: bash
         run: |
           VERSION=$(grep -m1 '^version = ' pyproject.toml | sed -E 's/version = "(.*)"/\1/')
-          if [[ -f python/scicore/version.py ]]; then
-            sed -i.bak "s/^version = \".*\"/version = \"$VERSION\"/" python/scicore/version.py
-            rm -f python/scicore/version.py.bak
-            echo "  -> python/scicore/version.py updated to $VERSION"
+          if [[ -f python/scirs/version.py ]]; then
+            sed -i.bak "s/^version = \".*\"/version = \"$VERSION\"/" python/scirs/version.py
+            rm -f python/scirs/version.py.bak
+            echo "  -> python/scirs/version.py updated to $VERSION"
           fi
 
       - name: Build sdist
@@ -173,7 +173,7 @@ jobs:
           name: wheels-linux-x86_64
           path: dist
 
-      # scicore's only runtime dependency: the wheel below is installed with
+      # scirs's only runtime dependency: the wheel below is installed with
       # --no-deps, so the verification suite needs rsarray from PyPI — same
       # pin as ci.yml's "Install rsarray" step (the suite relies on the 1.2.6
       # fixes; see pyproject.toml).
@@ -192,7 +192,7 @@ jobs:
           pip install pytest
 
       - name: Run verification suite
-        run: python -m pytest -q test/test_rust_migrations.py test/test_scicore
+        run: python -m pytest -q test/test_rust_migrations.py test/test_scirs
 
   # ---------------- 发布到 PyPI（仅标签 / Release 触发）----------------
   publish:

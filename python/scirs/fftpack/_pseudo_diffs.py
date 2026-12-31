@@ -13,7 +13,7 @@ import threading
 from rsarray import pi, asarray, sin, cos, sinh, cosh, tanh, iscomplexobj
 from . import convolve
 
-from scicore.fft._duccfft.helper import _datacopied
+from scirs.fft._duccfft.helper import _datacopied
 
 
 _cache = threading.local()
@@ -216,7 +216,7 @@ def hilbert(x, _cache=_cache):
 
     See Also
     --------
-    scicore.signal.hilbert : Compute the analytic signal, using the Hilbert
+    scirs.signal.hilbert : Compute the analytic signal, using the Hilbert
                            transform.
 
     Notes
@@ -227,7 +227,7 @@ def hilbert(x, _cache=_cache):
 
     The sign of the returned transform does not have a factor -1 that is more
     often than not found in the definition of the Hilbert transform. Note also
-    that `scicore.signal.hilbert` does have an extra -1 factor compared to this
+    that `scirs.signal.hilbert` does have an extra -1 factor compared to this
     function.
 
     """

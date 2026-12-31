@@ -15,7 +15,7 @@ import math
 from warnings import warn
 
 import rsarray as np
-from scicore._lib._array_api import array_namespace, xp_capabilities
+from scirs._lib._array_api import array_namespace, xp_capabilities
 from ._dcsrch import DCSRCH
 
 __all__ = ['LineSearchWarning', 'line_search_wolfe1', 'line_search_wolfe2',
@@ -189,7 +189,7 @@ line_search = line_search_wolfe1
 # Pure-Python Wolfe line and scalar searches
 #------------------------------------------------------------------------------
 
-# Note: `line_search_wolfe2` is the public `scicore.optimize.line_search`
+# Note: `line_search_wolfe2` is the public `scirs.optimize.line_search`
 
 @xp_capabilities(
     skip_backends=[
@@ -286,7 +286,7 @@ def line_search_wolfe2(f, myfprime, xk, pk, gfk=None, old_fval=None,
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.optimize import line_search
+    >>> from scirs.optimize import line_search
 
     An objective function and its gradient are defined.
 

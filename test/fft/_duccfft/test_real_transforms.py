@@ -8,7 +8,7 @@ from rsarray.testing import (
 import pytest
 from pytest import raises as assert_raises
 
-from scicore.fft._duccfft.realtransforms import (
+from scirs.fft._duccfft.realtransforms import (
     dct, idct, dst, idst, dctn, idctn, dstn, idstn)
 
 fftpack_test_dir = join(dirname(__file__), '..', '..', '..', 'fftpack', 'tests')

@@ -1,6 +1,6 @@
 """Nearly exact trust-region optimization subproblem."""
 import rsarray as np
-from scicore.linalg import (norm, get_lapack_funcs, solve_triangular,
+from scirs.linalg import (norm, get_lapack_funcs, solve_triangular,
                           cho_solve)
 from ._trustregion import (_minimize_trust_region, BaseQuadraticSubproblem)
 
@@ -213,7 +213,7 @@ class IterativeSubproblem(BaseQuadraticSubproblem):
     UPDATE_COEFF = 0.01
 
     # The subproblem may iterate infinitely for problematic
-    # cases (see https://github.com/scicore/scicore/issues/12513).
+    # cases (see https://github.com/scirs/scirs/issues/12513).
     # When the `maxiter` setting is None, we need to apply a
     # default. An ad-hoc number (though tested quite extensively)
     # is 25, which is set below. To restore the old behavior (which
@@ -254,7 +254,7 @@ class IterativeSubproblem(BaseQuadraticSubproblem):
                              ", use np.inf to mean infinite.")
 
         # Get Lapack function for cholesky decomposition.
-        # The implemented SciCore wrapper does not return
+        # The implemented SciRS wrapper does not return
         # the incomplete factorization needed by the method.
         self.cholesky, = get_lapack_funcs(('potrf',), (self.hess,))
 

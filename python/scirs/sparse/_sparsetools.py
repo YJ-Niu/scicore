@@ -1,6 +1,6 @@
 """Stub replacement for the deleted C ``_sparsetools`` extension.
 
-Provides the sparse-matrix low-level routines used by ``scicore.sparse``,
+Provides the sparse-matrix low-level routines used by ``scirs.sparse``,
 implemented on top of :mod:`rsarray`.  This is a stub: performance-critical
 routines should later be ported to Rust under ``rust/src/``.
 """
@@ -17,7 +17,7 @@ def _as_rs(arr):
 # ----- CSR -----
 
 def csr_matvec(M, N, indptr, indices, data, x, y):
-    """y = A x for CSR matrix (scicore-compatible signature).
+    """y = A x for CSR matrix (scirs-compatible signature).
 
     ``y`` is pre-allocated (length M) and filled in place.
     """
@@ -29,7 +29,7 @@ def csr_matvec(M, N, indptr, indices, data, x, y):
 
 
 def csr_matvecs(M, N, n_vecs, indptr, indices, data, x, y):
-    """Y = A X for CSR matrix (scicore-compatible signature).
+    """Y = A X for CSR matrix (scirs-compatible signature).
 
     ``x``/``y`` are raveled row-major buffers of shape (N, n_vecs) and
     (M, n_vecs); ``y`` is filled in place.
@@ -43,7 +43,7 @@ def csr_matvecs(M, N, n_vecs, indptr, indices, data, x, y):
 
 
 def csc_matvec(M, N, indptr, indices, data, x, y):
-    """y = A x for CSC matrix A (scicore-compatible signature).
+    """y = A x for CSC matrix A (scirs-compatible signature).
 
     ``indptr`` is per column, ``indices[k]`` is the row; ``y`` is
     pre-allocated (length M) and filled in place.
@@ -56,7 +56,7 @@ def csc_matvec(M, N, indptr, indices, data, x, y):
 
 
 def csc_matvecs(M, N, n_vecs, indptr, indices, data, x, y):
-    """Y = A X for CSC matrix A (scicore-compatible signature).
+    """Y = A X for CSC matrix A (scirs-compatible signature).
 
     ``x``/``y`` are raveled row-major buffers of shape (N, n_vecs) and
     (M, n_vecs); ``y`` is filled in place.
@@ -71,11 +71,11 @@ def csc_matvecs(M, N, n_vecs, indptr, indices, data, x, y):
 
 def _csr_merge_rows(M, N, A_indptr, A_indices, A_data, B_indptr, B_indices, B_data,
                     C_indptr, C_indices, C_data, op, inner=False):
-    """Row-wise merge of two CSR matrices (scicore ``csr_*_csr`` core).
+    """Row-wise merge of two CSR matrices (scirs ``csr_*_csr`` core).
 
     Outer (default) emits every column present in either row, treating
     missing entries as 0; inner emits only columns present in both rows
-    (scicore ``csr_eldiv_csr`` semantics).  Returns the actual nnz; the
+    (scirs ``csr_eldiv_csr`` semantics).  Returns the actual nnz; the
     caller's ``_binopt`` wrapper prunes the pre-allocated tail.
     """
     nnz = 0
@@ -142,14 +142,14 @@ def csr_multiply_csr(M, N, A_indptr, A_indices, A_data, B_indptr, B_indices, B_d
 
 def csr_eldiv_csr(M, N, A_indptr, A_indices, A_data, B_indptr, B_indices, B_data,
                   C_indptr, C_indices, C_data):
-    """Elementwise division, keeping only entries present in both (scicore)."""
+    """Elementwise division, keeping only entries present in both (scirs)."""
     return _csr_merge_rows(M, N, A_indptr, A_indices, A_data, B_indptr, B_indices,
                            B_data, C_indptr, C_indices, C_data,
                            lambda a, b: a / b, inner=True)
 
 
 def csr_todense(M, N, indptr, indices, data, out):
-    """Scicore-compatible ``csr_todense``: scatter CSR rows into a 2-D buffer.
+    """Scirs-compatible ``csr_todense``: scatter CSR rows into a 2-D buffer.
 
     ``out`` is a 2-D array (C-contiguous, possibly a transposed view);
     logical entry ``(i, j)`` receives ``data[j]`` for each stored column
@@ -168,7 +168,7 @@ def csr_count_blocks(indptr, indices, blockdim):
 
 
 def csr_tocsc(M, N, indptr, indices, data, csc_indptr, csc_indices, csc_data):
-    """Convert CSR(M, N) to CSC (scicore-compatible, in-place fill).
+    """Convert CSR(M, N) to CSC (scirs-compatible, in-place fill).
 
     Input is CSR storage; the three output buffers are pre-allocated by
     the caller and filled here (rows of the CSC = columns of the CSR).
@@ -232,7 +232,7 @@ def csr_eliminate_zeros(M, N, indptr, indices, data):
 # ----- COO -----
 
 def coo_tocsr(M, N, nnz, major, minor, data, indptr, indices, out_data):
-    """Scicore-compatible ``coo_tocsr``: fill pre-allocated CSR buffers.
+    """Scirs-compatible ``coo_tocsr``: fill pre-allocated CSR buffers.
 
     Pure rsarray replacement for the C ``coo_tocsr``.  Entries are
     scattered in input order (stable within each row) and duplicate
@@ -263,7 +263,7 @@ def coo_todense(M, N, nnz, row, col, data, out, fortran):
     """
     # Scatter with a plain loop: rsarray's in-place fancy indexing with
     # repeated indices (``out[idx] += data``) only applies each update
-    # once, so duplicate coordinates would lose contributions.  scicore's
+    # once, so duplicate coordinates would lose contributions.  scirs's
     # C coo_todense accumulates duplicates.
     for k in range(nnz):
         if fortran:
@@ -304,7 +304,7 @@ def dia_matvecs(offsets, data, shape, x, y):
 
 def dia_tocsr(M, N, num_diags, num_diag_vals, offsets, data, order,
               out_data, out_indices, out_indptr):
-    """scicore-compatible ``dia_tocsr``: fill pre-allocated CSR buffers.
+    """scirs-compatible ``dia_tocsr``: fill pre-allocated CSR buffers.
 
     Diagonals are emitted in ``order`` (argsort of offsets) so columns
     come out sorted; explicit zeros are dropped.  Returns the actual
@@ -336,7 +336,7 @@ def dia_tocsr(M, N, num_diags, num_diag_vals, offsets, data, order,
 def expandptr(N, indptr, indices):
     """Fill ``indices`` so that ``indices[indptr[i]:indptr[i + 1]] == i``.
 
-    scicore-compatible ``expandptr`` (used when converting compressed
+    scirs-compatible ``expandptr`` (used when converting compressed
     formats back to COO).
     """
     for i in range(N):
@@ -393,7 +393,7 @@ def csr_column_index2(col_order, col_offsets, nnz, indices, data, res_indices, r
 
 
 def csr_diagonal(k, M, N, indptr, indices, data, out):
-    """k-th diagonal of a CSR matrix (scicore-compatible, fills ``out``).
+    """k-th diagonal of a CSR matrix (scirs-compatible, fills ``out``).
 
     ``out[i] = A[i, i + k]`` for ``k >= 0`` and ``out[i] = A[i - k, i]``
     for ``k < 0``; positions without a stored entry become 0.  ``out`` is

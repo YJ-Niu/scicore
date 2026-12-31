@@ -1,9 +1,9 @@
 """
 ================================
-Datasets (:mod:`scicore.datasets`)
+Datasets (:mod:`scirs.datasets`)
 ================================
 
-.. currentmodule:: scicore.datasets
+.. currentmodule:: scirs.datasets
 
 Dataset Methods
 ===============
@@ -28,7 +28,7 @@ Utility Methods
 Usage of Datasets
 =================
 
-SciCore dataset methods can be simply called as follows: ``'<dataset-name>()'``
+SciRS dataset methods can be simply called as follows: ``'<dataset-name>()'``
 This downloads the dataset files over the network once, and saves the cache,
 before returning a `rsarray.ndarray` object representing the dataset.
 
@@ -40,10 +40,10 @@ into the particular dataset method documentation above.
 How dataset retrieval and storage works
 =======================================
 
-SciCore dataset files are stored within individual GitHub repositories under the
-SciCore GitHub organization, following a naming convention as
-``'dataset-<name>'``, for example `scicore.datasets.face` files live at
-https://github.com/scicore/dataset-face.  The `scicore.datasets` submodule utilizes
+SciRS dataset files are stored within individual GitHub repositories under the
+SciRS GitHub organization, following a naming convention as
+``'dataset-<name>'``, for example `scirs.datasets.face` files live at
+https://github.com/scirs/dataset-face.  The `scirs.datasets` submodule utilizes
 and depends on `Pooch <https://www.fatiando.org/pooch/latest/>`_, a Python
 package built to simplify fetching data files. Pooch uses these repos to
 retrieve the respective dataset files when calling the dataset function.
@@ -51,21 +51,21 @@ retrieve the respective dataset files when calling the dataset function.
 A registry of all the datasets, essentially a mapping of filenames with their
 SHA256 hash and repo urls are maintained, which Pooch uses to handle and verify
 the downloads on function call. After downloading the dataset once, the files
-are saved in the system cache directory under ``'scicore-data'``.
+are saved in the system cache directory under ``'scirs-data'``.
 
 Dataset cache locations may vary on different platforms.
 
 For macOS::
 
-    '~/Library/Caches/scicore-data'
+    '~/Library/Caches/scirs-data'
 
 For Linux and other Unix-like platforms::
 
-    '~/.cache/scicore-data'  # or the value of the XDG_CACHE_HOME env var, if defined
+    '~/.cache/scirs-data'  # or the value of the XDG_CACHE_HOME env var, if defined
 
 For Windows::
 
-    'C:\\Users\\<user>\\AppData\\Local\\<AppAuthor>\\scicore-data\\Cache'
+    'C:\\Users\\<user>\\AppData\\Local\\<AppAuthor>\\scirs-data\\Cache'
 
 
 In environments with constrained network connectivity for various security
@@ -85,6 +85,6 @@ __all__ = ['ascent', 'electrocardiogram', 'face',
            'download_all', 'clear_cache']
 
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

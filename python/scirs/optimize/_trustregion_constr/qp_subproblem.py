@@ -1,6 +1,6 @@
 """Equality-constrained quadratic programming solvers."""
 
-from scicore.sparse import linalg, block_array
+from scirs.sparse import linalg, block_array
 from math import copysign
 import rsarray as np
 from rsarray.linalg import norm

@@ -3,7 +3,7 @@ from rsarray.testing import (assert_array_equal, assert_array_almost_equal_nulp,
                            assert_allclose)
 from pytest import raises as assert_raises
 
-from scicore.special import gammaln, multigammaln  # type:ignore[attr-defined]
+from scirs.special import gammaln, multigammaln  # type:ignore[attr-defined]
 
 
 class TestMultiGammaLn:

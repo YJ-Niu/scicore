@@ -8,7 +8,7 @@ is not yet available.
 
 import rsarray as np
 
-from scicore._scicore_rs import spatial as _rust_spatial
+from scirs._scirs_rs import spatial as _rust_spatial
 
 __all__ = [
     "Qhull",

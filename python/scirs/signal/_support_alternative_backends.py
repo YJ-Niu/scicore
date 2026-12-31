@@ -1,7 +1,7 @@
 import functools
 import types
-from scicore._lib._array_api import (
-    is_cupy, is_jax, scicore_namespace_for, SCICORE_ARRAY_API, xp_capabilities
+from scirs._lib._array_api import (
+    is_cupy, is_jax, scirs_namespace_for, SCIRS_ARRAY_API, xp_capabilities
 )
 
 from ._signal_api import *   # noqa: F403
@@ -12,15 +12,15 @@ __all__ = _signal_api.__all__
 
 MODULE_NAME = 'signal'
 
-# jax.scicore.signal has only partial coverage of scicore.signal, so we keep the list
+# jax.scirs.signal has only partial coverage of scirs.signal, so we keep the list
 # of functions we can delegate to JAX
-# https://jax.readthedocs.io/en/latest/jax.scicore.html
+# https://jax.readthedocs.io/en/latest/jax.scirs.html
 JAX_SIGNAL_FUNCS = [
     'fftconvolve', 'convolve', 'convolve2d', 'correlate', 'correlate2d',
     'csd', 'detrend', 'istft', 'welch'
 ]
 
-# some cupyx.scicore.signal functions are incompatible with their scicore counterparts
+# some cupyx.scirs.signal functions are incompatible with their scirs counterparts
 CUPY_BLACKLIST = [
     'abcd_normalize', 'bessel', 'besselap', 'envelope', 'get_window', 'lfilter_zi',
     'sosfilt_zi', 'remez',
@@ -44,13 +44,13 @@ def delegate_xp(delegator, module_name):
             if is_cupy(xp) and func.__name__ not in CUPY_BLACKLIST:
                 # https://github.com/cupy/cupy/issues/8336
                 import importlib
-                cupyx_module = importlib.import_module(f"cupyx.scicore.{module_name}")
+                cupyx_module = importlib.import_module(f"cupyx.scirs.{module_name}")
                 try:
                     cupyx_func = getattr(cupyx_module, func.__name__)
                 except AttributeError:
                     if func.__name__ != "freqz_sos":
                         raise
-                    # CuPy < 14 exposes this under the old SciCore name.
+                    # CuPy < 14 exposes this under the old SciRS name.
                     cupyx_func = cupyx_module.sosfreqz
                 kwds.pop('xp', None)
                 # cupyx functions have no `device` kwarg (cupy#9848); they create on the
@@ -62,7 +62,7 @@ def delegate_xp(delegator, module_name):
                         return cupyx_func(*args, **kwds)
                 return cupyx_func(*args, **kwds)
             elif is_jax(xp) and func.__name__ in JAX_SIGNAL_FUNCS:
-                spx = scicore_namespace_for(xp)
+                spx = scirs_namespace_for(xp)
                 jax_module = getattr(spx, module_name)
                 jax_func = getattr(jax_module, func.__name__)
                 kwds.pop('xp', None)
@@ -168,17 +168,17 @@ abcd_normalize_extra_note = \
     """
 
 chirp_extra_note = \
-    """CuPy delegates to ``cupyx.scicore.signal.chirp``, which does not support
+    """CuPy delegates to ``cupyx.scirs.signal.chirp``, which does not support
     ``complex=True``.
 
     """
 
 welch_extra_note = \
     """Support for CuPy and JAX is provided by delegation to
-    ``cupyx.scicore.signal.welch`` and ``jax.scicore.signal.welch``.
+    ``cupyx.scirs.signal.welch`` and ``jax.scirs.signal.welch``.
 
     For single-precision input (``float32`` or ``complex64``), JAX returns the sample
-    frequencies in ``float32``, whereas SciCore and CuPy always return them in
+    frequencies in ``float32``, whereas SciRS and CuPy always return them in
     ``float64``.
     """
 
@@ -238,10 +238,10 @@ capabilities_overrides = {
                             reason="works in CuPy but delegation isn't set up yet"),
     "ellip": xp_capabilities(cpu_only=True, exceptions=["cupy"], jax_jit=False,
                              allow_dask_compute=True,
-                             reason="scicore.special.ellipk"),
+                             reason="scirs.special.ellipk"),
     "ellipord": xp_capabilities(cpu_only=True, exceptions=["cupy"],
                                 jax_jit=False, allow_dask_compute=True,
-                                reason="scicore.special.ellipk"),
+                                reason="scirs.special.ellipk"),
     "filtfilt": xp_capabilities(cpu_only=True, exceptions=["cupy"],
                                 allow_dask_compute=True, jax_jit=False),
     "findfreqs": xp_capabilities(cpu_only=True, exceptions=["cupy", "torch"],
@@ -298,7 +298,7 @@ capabilities_overrides = {
                             reason="works in CuPy but delegation isn't set up yet"),
     "medfilt": xp_capabilities(cpu_only=True, exceptions=["cupy"],
                                allow_dask_compute=True, jax_jit=False,
-                               reason="uses scicore.ndimage.rank_filter"),
+                               reason="uses scirs.ndimage.rank_filter"),
     "medfilt2d": xp_capabilities(cpu_only=True, exceptions=["cupy"],
                                  allow_dask_compute=True, jax_jit=False,
                                  reason="c extension module"),
@@ -312,7 +312,7 @@ capabilities_overrides = {
     ),
     "order_filter": xp_capabilities(cpu_only=True, exceptions=["cupy"],
                                     allow_dask_compute=True, jax_jit=False,
-                                    reason="uses scicore.ndimage.rank_filter"),
+                                    reason="uses scirs.ndimage.rank_filter"),
     "qspline1d": xp_capabilities(cpu_only=True, exceptions=["cupy"],
                                  jax_jit=False, allow_dask_compute=True),
     "qspline1d_eval": xp_capabilities(cpu_only=True, exceptions=["cupy"],
@@ -367,7 +367,7 @@ capabilities_overrides = {
                              extra_note=welch_extra_note),
     "wiener": xp_capabilities(cpu_only=True, exceptions=["cupy", "jax.rsarray"],
                               allow_dask_compute=True, jax_jit=False,
-                              reason="uses scicore.signal.correlate"),
+                              reason="uses scirs.signal.correlate"),
     "zpk2sos": xp_capabilities(cpu_only=True, exceptions=["cupy"], jax_jit=False,
                                allow_dask_compute=True),
     "zpk2tf": xp_capabilities(cpu_only=True, exceptions=["cupy"], jax_jit=False,
@@ -385,7 +385,7 @@ for obj_name in _signal_api.__all__:
     bare_obj = getattr(_signal_api, obj_name)
     delegator = getattr(_delegators, obj_name + "_signature", None)
 
-    if SCICORE_ARRAY_API and delegator is not None:
+    if SCIRS_ARRAY_API and delegator is not None:
         f = delegate_xp(delegator, MODULE_NAME)(bare_obj)
     else:
         f = bare_obj

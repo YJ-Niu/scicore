@@ -1,9 +1,9 @@
 r"""
 ==================================
-Constants (:mod:`scicore.constants`)
+Constants (:mod:`scirs.constants`)
 ==================================
 
-.. currentmodule:: scicore.constants
+.. currentmodule:: scirs.constants
 
 Physical and mathematical constants and units.
 
@@ -20,7 +20,7 @@ Mathematical constants
 
 Physical constants
 ==================
-The following physical constants are available as attributes of `scicore.constants`.
+The following physical constants are available as attributes of `scirs.constants`.
 All units are `SI <https://en.wikipedia.org/wiki/International_System_of_Units>`_.
 
 ===========================  ================================================================  ======================================
@@ -62,7 +62,7 @@ Attribute                    Quantity                                           
 Constants database
 ------------------
 
-In addition to the above variables, :mod:`scicore.constants` also contains the
+In addition to the above variables, :mod:`scirs.constants` also contains the
 2022 CODATA recommended values [CODATA2022]_ database containing more physical
 constants.
 
@@ -81,7 +81,7 @@ constants.
    ``physical_constants[name] = (value, unit, uncertainty)``.
    The CODATA database uses ellipses to indicate that a value is defined
    (exactly) in terms of others but cannot be represented exactly with the
-   allocated number of digits. In these cases, SciCore calculates the derived
+   allocated number of digits. In these cases, SciRS calculates the derived
    value and reports it to the full precision of a Python ``float``. Although
    ``physical_constants`` lists the uncertainty as ``0.0`` to indicate that
    the CODATA value is exact, the value in ``physical_constants`` is still
@@ -349,6 +349,6 @@ del _constant_names_list
 
 __all__ = [s for s in dir() if not s.startswith('_')]
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

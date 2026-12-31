@@ -4,8 +4,8 @@ Smoke test "array_like" inputs.
 All cases here are rsarray-only: a list's namespace is `rsarray`.
 """
 import rsarray as np
-from scicore import ndimage
-from scicore._lib._array_api import xp_assert_close
+from scirs import ndimage
+from scirs._lib._array_api import xp_assert_close
 
 
 def _assert_same_result(result, expected):

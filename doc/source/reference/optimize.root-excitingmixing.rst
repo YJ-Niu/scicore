@@ -3,6 +3,6 @@
 root(method='excitingmixing')
 --------------------------------------------
 
-.. scicore-optimize:function:: scicore.optimize.root
-   :impl: scicore.optimize._root._root_excitingmixing_doc
+.. scirs-optimize:function:: scirs.optimize.root
+   :impl: scirs.optimize._root._root_excitingmixing_doc
    :method: excitingmixing

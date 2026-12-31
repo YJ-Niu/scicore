@@ -1,6 +1,6 @@
 import rsplotlib.pyplot as plt
 import rsarray as np
-from scicore.fft import fft, fftfreq, irfft, rfft, rfftfreq
+from scirs.fft import fft, fftfreq, irfft, rfft, rfftfreq
 
 # Create signals:
 x0 = np.array([4, 1, 0, 1])

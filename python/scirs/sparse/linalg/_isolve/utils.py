@@ -5,7 +5,7 @@ __all__ = []
 
 from rsarray import asanyarray, asarray, array, zeros
 
-from scicore.sparse.linalg._interface import aslinearoperator, LinearOperator, \
+from scirs.sparse.linalg._interface import aslinearoperator, LinearOperator, \
      IdentityOperator
 
 _coerce_rules = {('f','f'):'f', ('f','d'):'d', ('f','F'):'F',

@@ -3,7 +3,7 @@ import tracemalloc
 import rsarray as np
 from rsarray.testing import assert_equal
 import pytest
-from scicore.sparse import coo_array, lil_array
+from scirs.sparse import coo_array, lil_array
 
 pytestmark = pytest.mark.thread_unsafe
 

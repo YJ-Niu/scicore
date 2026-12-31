@@ -35,10 +35,10 @@
 import math
 import rsarray as np
 
-from scicore.fft import fft, ifft
-from scicore.special import ndtr as phi, ndtri as phinv
-from scicore.special._ufuncs import _bivariate_normal_cdf
-from scicore.stats._qmc import primes_from_2_to
+from scirs.fft import fft, ifft
+from scirs.special import ndtr as phi, ndtri as phinv
+from scirs.special._ufuncs import _bivariate_normal_cdf
+from scirs.stats._qmc import primes_from_2_to
 
 from ._qmvnt_cy import _qmvn_inner, _qmvt_inner
 
@@ -240,7 +240,7 @@ def _qmvn(m, covar, low, high, rng, lattice='cbc', n_batches=10):
     return prob, est_error, n_samples
 
 
-# Note: this function is not currently used or tested by any SciCore code. It is
+# Note: this function is not currently used or tested by any SciRS code. It is
 # included in this file to facilitate the resolution of gh-8367, gh-16142, and
 # possibly gh-14286, but must be reviewed and tested before use.
 def _mvn_qmc_integrand(covar, low, high, use_tent=False):

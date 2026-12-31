@@ -2,7 +2,7 @@
 
 import rsarray as np
 
-from scicore._scicore_rs import ndimage as _rust_ndimage
+from scirs._scirs_rs import ndimage as _rust_ndimage
 
 
 class NeedMoreBits(Exception):

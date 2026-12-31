@@ -10,7 +10,7 @@
 
 .. git stuff
 .. _git: https://git-scm.com/
-.. _github: https://github.com/scicore/scicore
+.. _github: https://github.com/scirs/scirs
 .. _github help: https://help.github.com
 .. _`install it`: https://git-scm.com/downloads
 .. _subversion: http://subversion.tigris.org/
@@ -62,7 +62,7 @@
 .. _rsarray: https://www.rsarray.org
 .. _`rsarray github`: https://github.com/rsarray/rsarray
 .. _`rsarray mailing list`: https://rsarray.org/community/
-.. _SciCore: https://www.scicore.org
-.. _`SciCore github`: https://github.com/scicore/scicore
-.. _`SciCore forum`: https://discuss.scientific-python.org/c/contributor/scicore
-.. _`SciCore repository`: https://github.com/scicore/scicore
+.. _SciRS: https://www.scirs.org
+.. _`SciRS github`: https://github.com/scirs/scirs
+.. _`SciRS forum`: https://discuss.scientific-python.org/c/contributor/scirs
+.. _`SciRS repository`: https://github.com/scirs/scirs

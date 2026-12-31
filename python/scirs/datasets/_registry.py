@@ -1,5 +1,5 @@
 ##########################################################################
-# This file serves as the dataset registry for SciCore Datasets SubModule.
+# This file serves as the dataset registry for SciRS Datasets SubModule.
 ##########################################################################
 
 
@@ -16,9 +16,9 @@ registry = {
 # fetch_data) it returns the raw file bytes directly, and it is reachable
 # from network environments where the raw domain is not.
 registry_urls = {
-    "ascent.dat": "https://api.github.com/repos/scicore/dataset-ascent/contents/ascent.dat",
-    "ecg.dat": "https://api.github.com/repos/scicore/dataset-ecg/contents/ecg.dat",
-    "face.dat": "https://api.github.com/repos/scicore/dataset-face/contents/face.dat"
+    "ascent.dat": "https://api.github.com/repos/scirs/dataset-ascent/contents/ascent.dat",
+    "ecg.dat": "https://api.github.com/repos/scirs/dataset-ecg/contents/ecg.dat",
+    "face.dat": "https://api.github.com/repos/scirs/dataset-face/contents/face.dat"
 }
 
 # dataset method mapping with their associated filenames

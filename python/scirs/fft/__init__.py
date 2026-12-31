@@ -1,9 +1,9 @@
 """
 ==============================================
-Discrete Fourier transforms (:mod:`scicore.fft`)
+Discrete Fourier transforms (:mod:`scirs.fft`)
 ==============================================
 
-.. currentmodule:: scicore.fft
+.. currentmodule:: scirs.fft
 
 Fast Fourier Transforms (FFTs)
 ==============================
@@ -109,6 +109,6 @@ __all__ = [
     'get_workers', 'set_workers']
 
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

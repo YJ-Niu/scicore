@@ -3,10 +3,10 @@ Method agnostic utility functions for linear programming
 """
 
 import rsarray as np
-import scicore.sparse as sps
+import scirs.sparse as sps
 from warnings import warn
 from ._optimize import OptimizeWarning
-from scicore.optimize._remove_redundancy import (
+from scirs.optimize._remove_redundancy import (
     _remove_redundancy_svd, _remove_redundancy_pivot_sparse,
     _remove_redundancy_pivot_dense, _remove_redundancy_id
     )
@@ -218,7 +218,7 @@ def _clean_inputs(lp):
 
     Parameters
     ----------
-    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scirs.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.
@@ -253,7 +253,7 @@ def _clean_inputs(lp):
 
     Returns
     -------
-    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scirs.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.
@@ -505,7 +505,7 @@ def _presolve(lp, rr, rr_method, tol=1e-9):
 
     Parameters
     ----------
-    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scirs.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.
@@ -546,7 +546,7 @@ def _presolve(lp, rr, rr_method, tol=1e-9):
 
     Returns
     -------
-    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scirs.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.
@@ -953,7 +953,7 @@ def _parse_linprog(lp, options, meth):
 
     Parameters
     ----------
-    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scirs.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.
@@ -999,7 +999,7 @@ def _parse_linprog(lp, options, meth):
 
     Returns
     -------
-    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scirs.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.
@@ -1080,7 +1080,7 @@ def _get_Abc(lp, c0):
 
     Parameters
     ----------
-    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scirs.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.
@@ -1349,7 +1349,7 @@ def _postsolve(x, postsolve_args, complete=False):
         Data needed by _postsolve to convert the solution to the standard-form
         problem into the solution to the original problem, including:
 
-    lp : A `scicore.optimize._linprog_util._LPProblem` consisting of the following fields:
+    lp : A `scirs.optimize._linprog_util._LPProblem` consisting of the following fields:
 
         c : 1D array
             The coefficients of the linear objective function to be minimized.

@@ -8,17 +8,17 @@ import math
 import rsarray as np
 from rsarray import inf
 
-from scicore._lib._array_api import xp_capabilities, xp_promote
-from scicore._lib._util import _rng_spawn
-from scicore._lib._docscrape import ClassDoc, RsarrayDocString
-from scicore._external import array_api_extra as xpx
-from scicore import special, stats
-from scicore.special._ufuncs import _log1mexp
-from scicore.differentiate import derivative
-from scicore.integrate import tanhsinh as _tanhsinh, nsum
-from scicore.optimize import elementwise
-from scicore.stats._probability_distribution import _ProbabilityDistribution
-from scicore.stats import qmc
+from scirs._lib._array_api import xp_capabilities, xp_promote
+from scirs._lib._util import _rng_spawn
+from scirs._lib._docscrape import ClassDoc, RsarrayDocString
+from scirs._external import array_api_extra as xpx
+from scirs import special, stats
+from scirs.special._ufuncs import _log1mexp
+from scirs.differentiate import derivative
+from scirs.integrate import tanhsinh as _tanhsinh, nsum
+from scirs.optimize import elementwise
+from scirs.stats._probability_distribution import _ProbabilityDistribution
+from scirs.stats import qmc
 
 # in case we need to distinguish between None and not specified
 # Typically this is used to determine whether the tolerance has been set by the
@@ -27,7 +27,7 @@ from scicore.stats import qmc
 # only whether this has been defined or not. This is not intended to be the
 # best possible logic; the intent is to establish the structure, which can
 # be refined in follow-up work.
-# See https://github.com/scicore/scicore/pull/21050#discussion_r1714195433.
+# See https://github.com/scirs/scirs/pull/21050#discussion_r1714195433.
 _null = object()
 def _isnull(x):
     return type(x) is object or x is None
@@ -160,7 +160,7 @@ class _Domain(ABC):
     symbols = {np.inf: r"\infty", -np.inf: r"-\infty",
                np.pi: r"\pi", -np.pi: r"-\pi", 2*np.pi: r"2\pi"}
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     @abstractmethod
@@ -467,7 +467,7 @@ class _IntegerInterval(_Interval):
         # This doesn't work well for cases where ``a`` is floating point
         # number large enough that ``nextafter(a, inf) > a + 1``, and
         # similarly for ``b`` and nextafter(b, -inf). There may not be any
-        # distributions fit for SciCore where we would actually need to handle these
+        # distributions fit for SciRS where we would actually need to handle these
         # cases though.
         ap1 = f"{a} + 1" if a_str else f"{a + 1}"
         bm1 = f"{b} - 1" if b_str else f"{b - 1}"
@@ -536,7 +536,7 @@ class _Parameter(ABC):
 
    """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(GenericAlias)
 
     def __init__(self, name, *, domain, symbol=None, typical=None):
@@ -1348,8 +1348,8 @@ def _generate_example(dist_family):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore import stats
-    >>> from scicore.stats import {name}
+    >>> from scirs import stats
+    >>> from scirs.stats import {name}
     >>> X = {instantiation}
 
     For convenience, the ``plot`` method can be used to visualize the density
@@ -1969,7 +1969,7 @@ class UnivariateDistribution(_ProbabilityDistribution):
     ## Input validation
 
     def _validate_order(self, order, fname='moment', min_order=0):
-        # Yet another integer validating function. Unlike others in SciCore, it
+        # Yet another integer validating function. Unlike others in SciRS, it
         # Is quite flexible about what is allowed as an integer, and it
         # raises a distribution-specific error message to facilitate
         # identification of the source of the error.
@@ -2110,7 +2110,7 @@ class UnivariateDistribution(_ProbabilityDistribution):
         # bracket; it may terminate with `fl < fm < fr` (and, e.g. `xl < xm < xr` but
         # all very close to `a`. In this case, we assume the function is unimodal, and
         # the optimum is at the endpoint.
-        # TODO: see https://github.com/scicore/scicore/pull/25210#discussion_r3295327858
+        # TODO: see https://github.com/scirs/scirs/pull/25210#discussion_r3295327858
         x_at_boundary = res.status == -1
         fl, fm, fr = res_b.f_bracket
         x_at_left = x_at_boundary & (fl <= fm)
@@ -2133,7 +2133,7 @@ class UnivariateDistribution(_ProbabilityDistribution):
         # answer is that there are multiple ways a use might wish to evaluate a method,
         # and simply overriding the method with a formula is not always the best option.
         # For more complete discussion of the considerations, see:
-        # https://github.com/scicore/scicore/pull/21050#discussion_r1707798901
+        # https://github.com/scirs/scirs/pull/21050#discussion_r1707798901
         method = getattr(self.__class__, method_name, None)
         super_method = getattr(UnivariateDistribution, method_name, None)
         return method is not super_method
@@ -3027,7 +3027,7 @@ class UnivariateDistribution(_ProbabilityDistribution):
     # Common keyword options include:
     # method - a string that indicates which method should be used to compute
     #          the quantity (e.g. a formula or numerical integration).
-    # rng - the rsarray Generator/SciCore QMCEngine object to used for drawing numbers.
+    # rng - the rsarray Generator/SciRS QMCEngine object to used for drawing numbers.
     #
     # Input/output validation is included in each function, since there is
     # little code to be shared.
@@ -3493,7 +3493,7 @@ class UnivariateDistribution(_ProbabilityDistribution):
 
         >>> import rsarray as np
         >>> import rsplotlib.pyplot as plt
-        >>> from scicore import stats
+        >>> from scirs import stats
         >>> X = stats.Normal(mu=1., sigma=2.)
 
         Plot the PDF over the central 99.9% of the distribution.
@@ -4165,8 +4165,8 @@ def make_distribution(dist):
     the input defines a ``pmf`` method. Like any subclass of `UnivariateDistribution`,
     it must be instantiated (i.e. by passing all shape parameters as keyword arguments)
     before use. Once instantiated, the resulting object will have the same interface as
-    any other instance of `UnivariateDistribution`; e.g., `scicore.stats.Normal`,
-    `scicore.stats.Binomial`.
+    any other instance of `UnivariateDistribution`; e.g., `scirs.stats.Normal`,
+    `scirs.stats.Binomial`.
 
     .. note::
 
@@ -4183,8 +4183,8 @@ def make_distribution(dist):
         with the following attributes:
 
         __make_distribution_version__ : str
-            A string containing the version number of SciCore in which this interface
-            is defined. The preferred interface may change in future SciCore versions,
+            A string containing the version number of SciRS in which this interface
+            is defined. The preferred interface may change in future SciRS versions,
             in which case support for an old interface version may be deprecated
             and eventually removed.
         parameters : dict or tuple
@@ -4274,16 +4274,16 @@ def make_distribution(dist):
     The documentation of `UnivariateDistribution` is not rendered. See below for
     an example of how to instantiate the class (i.e. pass all shape parameters of
     `dist` to the initializer as keyword arguments). Documentation of all methods
-    is identical to that of `scicore.stats.Normal`. Use ``help`` on the returned
+    is identical to that of `scirs.stats.Normal`. Use ``help`` on the returned
     class or its methods for more information.
 
     Examples
     --------
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore import stats, special
+    >>> from scirs import stats, special
 
-    Create a `ContinuousDistribution` from `scicore.stats.loguniform`.
+    Create a `ContinuousDistribution` from `scirs.stats.loguniform`.
 
     >>> LogUniform = stats.make_distribution(stats.loguniform)
     >>> X = LogUniform(a=1.0, b=3.0)
@@ -4588,7 +4588,7 @@ def _make_distribution_rv_generic(dist):
 
     support_etc = _combine_docs(CustomDistribution, include_examples=False).lstrip()
     docs = [
-        f"This class represents `scicore.stats.{dist.name}` as a subclass of "
+        f"This class represents `scirs.stats.{dist.name}` as a subclass of "
         f"`{new_class}`.",
         f"The `repr`/`str` of class instances is `{repr_str}`.",
         f"The PDF of the distribution is defined {support_etc}"
@@ -4956,12 +4956,12 @@ def truncate(X, lb=-np.inf, ub=np.inf):
 
     Examples
     --------
-    Compare against `scicore.stats.truncnorm`, which truncates a standard normal,
+    Compare against `scirs.stats.truncnorm`, which truncates a standard normal,
     *then* shifts and scales it.
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> loc, scale, lb, ub = 1, 2, -2, 2
     >>> X = stats.truncnorm(lb, ub, loc, scale)
     >>> Y = scale * stats.truncate(stats.Normal(), lb, ub) + loc
@@ -5270,8 +5270,8 @@ class OrderStatisticDistribution(TransformedDistribution):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore import stats
-    >>> from scicore.stats._distribution_infrastructure import OrderStatisticDistribution
+    >>> from scirs import stats
+    >>> from scirs.stats._distribution_infrastructure import OrderStatisticDistribution
     >>>
     >>> X = stats.Normal()
     >>> data = X.sample(shape=(10000, 5))
@@ -5417,7 +5417,7 @@ def order_statistic(X, /, *, r, n):
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>>
     >>> X = stats.Normal()
     >>> data = X.sample(shape=(10000, 5))
@@ -5536,7 +5536,7 @@ class Mixture(_ProbabilityDistribution):
     A mixture of normal distributions:
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> import rsplotlib.pyplot as plt
     >>> X1 = stats.Normal(mu=-2, sigma=1)
     >>> X2 = stats.Normal(mu=2, sigma=1)
@@ -6093,7 +6093,7 @@ def abs(X, /):
     Suppose we have a normally distributed random variable :math:`X`:
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> X = stats.Normal()
 
     We wish to have a random variable :math:`Y` distributed according to
@@ -6136,7 +6136,7 @@ def exp(X, /):
     Suppose we have a normally distributed random variable :math:`X`:
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> X = stats.Normal()
 
     We wish to have a lognormally distributed random variable :math:`Y`,
@@ -6183,7 +6183,7 @@ def log(X, /):
     Suppose we have a gamma distributed random variable :math:`X`:
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> Gamma = stats.make_distribution(stats.gamma)
     >>> X = Gamma(a=1.0)
 

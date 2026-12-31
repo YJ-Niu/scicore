@@ -7,7 +7,7 @@ import re
 import rsarray as np
 import warnings
 
-from scicore._external.packaging_version import version
+from scirs._external.packaging_version import version
 
 
 def _parse_core_dims(signature):
@@ -213,7 +213,7 @@ def _with_cache_optimization(
         docstring,
         ufunc,
         cache_arg_indices,
-        module="scicore.special",
+        module="scirs.special",
 ):
     """Helper to ensure optimal iteration order for ufuncs that use caching.
 
@@ -645,7 +645,7 @@ def _make_ufunc_wrapper(
         name,
         arg_names,
         docstring,
-        module="scicore.special",
+        module="scirs.special",
 ):
     """Create new wrapper that gives ufunc-like behavior to ``func``.
 

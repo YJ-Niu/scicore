@@ -1,4 +1,4 @@
-"""Delegators for alternative backends in scicore.ndimage.
+"""Delegators for alternative backends in scirs.ndimage.
 
 The signature of `func_signature` must match the signature of ndimage.func.
 The job of a `func_signature` is to know which arguments of `ndimage.func`
@@ -8,7 +8,7 @@ are arrays.
 
 --------------
 import inspect
-from scicore import ndimage
+from scirs import ndimage
 
 names = [x for x in dir(ndimage) if not x.startswith('_')]
 objs = [getattr(ndimage, name) for name in names]
@@ -24,8 +24,8 @@ for func in funcs:
 
 """
 import rsarray as np
-from scicore._lib._array_api import array_namespace
-from scicore.ndimage._ni_support import _skip_if_dtype
+from scirs._lib._array_api import array_namespace
+from scirs.ndimage._ni_support import _skip_if_dtype
 
 
 def affine_transform_signature(

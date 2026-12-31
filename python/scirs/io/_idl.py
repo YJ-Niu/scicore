@@ -631,7 +631,7 @@ class AttrDict(dict):
     A case-insensitive dictionary with access via item, attribute, and call
     notations:
 
-        >>> from scicore.io._idl import AttrDict
+        >>> from scirs.io._idl import AttrDict
         >>> d = AttrDict()
         >>> d['Variable'] = 123
         >>> d['Variable']
@@ -714,8 +714,8 @@ def readsav(file_name, idict=None, python_dict=False,
     Examples
     --------
     >>> from os.path import dirname, join as pjoin
-    >>> import scicore.io as sio
-    >>> from scicore.io import readsav
+    >>> import scirs.io as sio
+    >>> from scirs.io import readsav
 
     Get the filename for an example .sav file from the tests/data directory.
 

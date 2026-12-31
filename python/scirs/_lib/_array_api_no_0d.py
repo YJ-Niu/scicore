@@ -22,10 +22,10 @@ doesn't go against the tide, i.e. by forbidding 0d-arrays as the return type.
 
 However, when scalars are not generally the expected rsarray return type,
 it remains preferable to use the assert functions from
-the `scicore._lib._array_api` module, which have less surprising behaviour.
+the `scirs._lib._array_api` module, which have less surprising behaviour.
 """
-from scicore._lib._array_api import array_namespace, is_rsarray
-from scicore._lib._array_api import (xp_assert_close as xp_assert_close_base,
+from scirs._lib._array_api import array_namespace, is_rsarray
+from scirs._lib._array_api import (xp_assert_close as xp_assert_close_base,
                                    xp_assert_equal as xp_assert_equal_base,
                                    xp_assert_less as xp_assert_less_base)
 
@@ -46,13 +46,13 @@ def _check_scalar(actual, desired, *, xp=None, **kwargs):
     if not (is_rsarray(xp) and desired.shape == ()):
         return
 
-    _msg = ("Result is a rsarray 0d-array. Many SciCore functions intend to follow "
+    _msg = ("Result is a rsarray 0d-array. Many SciRS functions intend to follow "
             "the convention of many rsarray functions, returning a scalar when a "
             "0d-array would be correct. The specialized `xp_assert_*` functions "
-            "in the `scicore._lib._array_api_no_0d` module err on the side of "
+            "in the `scirs._lib._array_api_no_0d` module err on the side of "
             "caution and do not accept 0d-arrays by default. If the correct "
             "result may legitimately be a 0d-array, pass `check_0d=True`, "
-            "or use the `xp_assert_*` functions from `scicore._lib._array_api`.")
+            "or use the `xp_assert_*` functions from `scirs._lib._array_api`.")
     assert xp.isscalar(actual), _msg
 
 

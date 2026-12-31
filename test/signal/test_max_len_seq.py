@@ -1,10 +1,10 @@
 import rsarray as np
 from pytest import raises as assert_raises
-from scicore._lib._array_api import xp_assert_close, xp_assert_equal
+from scirs._lib._array_api import xp_assert_close, xp_assert_equal
 
 from rsarray.fft import fft, ifft
 
-from scicore.signal import max_len_seq
+from scirs.signal import max_len_seq
 
 
 class TestMLS:

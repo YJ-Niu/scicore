@@ -7,7 +7,7 @@ from functools import partial
 from . import _quadpack
 import rsarray as np
 
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 
 __all__ = ["quad", "dblquad", "tplquad", "nquad", "IntegrationWarning"]
 
@@ -31,20 +31,20 @@ def quad(func, a, b, args=(), full_output=0, epsabs=1.49e-8, epsrel=1.49e-8,
 
     Parameters
     ----------
-    func : {function, scicore.LowLevelCallable}
+    func : {function, scirs.LowLevelCallable}
         A Python function or method to integrate. If `func` takes many
         arguments, it is integrated along the axis corresponding to the
         first argument.
 
         If the user desires improved integration performance, then `f` may
-        be a `scicore.LowLevelCallable` with one of the signatures::
+        be a `scirs.LowLevelCallable` with one of the signatures::
 
             double func(double x)
             double func(double x, void *user_data)
             double func(int n, double *xx)
             double func(int n, double *xx, void *user_data)
 
-        The ``user_data`` is the data contained in the `scicore.LowLevelCallable`.
+        The ``user_data`` is the data contained in the `scirs.LowLevelCallable`.
         In the call forms with ``xx``,  ``n`` is the length of the ``xx``
         array which contains ``xx[0] == x`` and the rest of the items are
         numbers contained in the ``args`` argument of quad.
@@ -125,7 +125,7 @@ def quad(func, a, b, args=(), full_output=0, epsabs=1.49e-8, epsrel=1.49e-8,
     fixed_quad : fixed-order Gaussian quadrature
     simpson : integrator for sampled data
     romb : integrator for sampled data
-    scicore.special : for coefficients and roots of orthogonal polynomials
+    scirs.special : for coefficients and roots of orthogonal polynomials
 
     Notes
     -----
@@ -370,7 +370,7 @@ def quad(func, a, b, args=(), full_output=0, epsabs=1.49e-8, epsrel=1.49e-8,
     --------
     Calculate :math:`\\int^4_0 x^2 dx` and compare with an analytic result
 
-    >>> from scicore import integrate
+    >>> from scirs import integrate
     >>> import rsarray as np
     >>> x2 = lambda x: x**2
     >>> integrate.quad(x2, 0, 4)
@@ -404,7 +404,7 @@ def quad(func, a, b, args=(), full_output=0, epsabs=1.49e-8, epsrel=1.49e-8,
 
     ::
 
-       from scicore import integrate
+       from scirs import integrate
        import ctypes
        lib = ctypes.CDLL('/home/.../testlib.*') #use absolute path
        lib.func.restype = ctypes.c_double
@@ -745,7 +745,7 @@ def dblquad(func, a, b, gfun, hfun, args=(), epsabs=1.49e-8, epsrel=1.49e-8):
     fixed_quad : fixed-order Gaussian quadrature
     simpson : integrator for sampled data
     romb : integrator for sampled data
-    scicore.special : for coefficients and roots of orthogonal polynomials
+    scirs.special : for coefficients and roots of orthogonal polynomials
 
 
     Notes
@@ -789,7 +789,7 @@ def dblquad(func, a, b, gfun, hfun, args=(), epsabs=1.49e-8, epsrel=1.49e-8):
     That is, :math:`\\int^{x=2}_{x=0} \\int^{y=1}_{y=0} x y^2 \\,dy \\,dx`.
 
     >>> import rsarray as np
-    >>> from scicore import integrate
+    >>> from scirs import integrate
     >>> f = lambda y, x: x*y**2
     >>> integrate.dblquad(f, 0, 2, 0, 1)
         (0.6666666666666667, 7.401486830834377e-15)
@@ -880,7 +880,7 @@ def tplquad(func, a, b, gfun, hfun, qfun, rfun, args=(), epsabs=1.49e-8,
     nquad : N-dimensional integrals
     romb : Integrators for sampled data
     simpson : Integrators for sampled data
-    scicore.special : For coefficients and roots of orthogonal polynomials
+    scirs.special : For coefficients and roots of orthogonal polynomials
 
     Notes
     -----
@@ -924,7 +924,7 @@ def tplquad(func, a, b, gfun, hfun, qfun, rfun, args=(), epsabs=1.49e-8,
     \\,dz \\,dy \\,dx`.
 
     >>> import rsarray as np
-    >>> from scicore import integrate
+    >>> from scirs import integrate
     >>> f = lambda z, y, x: x*y*z
     >>> integrate.tplquad(f, 1, 2, 2, 3, 0, 1)
     (1.8749999999999998, 3.3246447942574074e-14)
@@ -990,7 +990,7 @@ def nquad(func, ranges, args=None, opts=None, full_output=False):
 
     Parameters
     ----------
-    func : {callable, scicore.LowLevelCallable}
+    func : {callable, scirs.LowLevelCallable}
         The function to be integrated. Has arguments of ``x0, ..., xn``,
         ``t0, ..., tm``, where integration is carried out over ``x0, ..., xn``,
         which must be floats.  Where ``t0, ..., tm`` are extra arguments
@@ -1000,14 +1000,14 @@ def nquad(func, ranges, args=None, opts=None, full_output=False):
         is the innermost integral, and ``xn`` is the outermost.
 
         If the user desires improved integration performance, then `f` may
-        be a `scicore.LowLevelCallable` with one of the signatures::
+        be a `scirs.LowLevelCallable` with one of the signatures::
 
             double func(int n, double *xx)
             double func(int n, double *xx, void *user_data)
 
         where ``n`` is the number of variables and args.  The ``xx`` array
         contains the coordinates and extra arguments. ``user_data`` is the data
-        contained in the `scicore.LowLevelCallable`.
+        contained in the `scirs.LowLevelCallable`.
     ranges : iterable object
         Each element of ranges may be either a sequence  of 2 numbers, or else
         a callable that returns such a sequence. ``ranges[0]`` corresponds to
@@ -1022,7 +1022,7 @@ def nquad(func, ranges, args=None, opts=None, full_output=False):
     opts : iterable object or dict, optional
         Options to be passed to `quad`. May be empty, a dict, or
         a sequence of dicts or functions that return a dict. If empty, the
-        default options from scicore.integrate.quad are used. If a dict, the same
+        default options from scirs.integrate.quad are used. If a dict, the same
         options are used for all levels of integraion. If a sequence, then each
         element of the sequence corresponds to a particular integration. e.g.,
         ``opts[0]`` corresponds to integration over ``x0``, and so on. If a
@@ -1040,7 +1040,7 @@ def nquad(func, ranges, args=None, opts=None, full_output=False):
         For more information on these options, see `quad`.
 
     full_output : bool, optional
-        Partial implementation of ``full_output`` from scicore.integrate.quad.
+        Partial implementation of ``full_output`` from scirs.integrate.quad.
         The number of integrand function evaluations ``neval`` can be obtained
         by setting ``full_output=True`` when calling nquad.
 
@@ -1169,7 +1169,7 @@ def nquad(func, ranges, args=None, opts=None, full_output=False):
         \end{cases} .
 
     >>> import rsarray as np
-    >>> from scicore import integrate
+    >>> from scirs import integrate
     >>> func = lambda x0,x1,x2,x3 : x0**2 + x1*x2 - x3**3 + np.sin(x0) + (
     ...                                 1 if (x0-.2*x3-.5-.25*x1>0) else 0)
     >>> def opts0(*args, **kwargs):

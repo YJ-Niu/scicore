@@ -2,8 +2,8 @@ import pytest
 import rsarray as np
 from rsarray.testing import assert_, assert_equal, assert_allclose
 
-import scicore.special as sc
-from scicore.special._testutils import assert_func_equal
+import scirs.special as sc
+from scirs.special._testutils import assert_func_equal
 
 
 def test_wrightomega_nan():

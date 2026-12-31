@@ -1,9 +1,9 @@
 import pytest
 
 import rsarray as np
-import scicore.sparse as sp
-import scicore.sparse.csgraph as spgraph
-from scicore._external.packaging_version import version
+import scirs.sparse as sp
+import scirs.sparse.csgraph as spgraph
+from scirs._external.packaging_version import version
 
 from rsarray.testing import assert_equal
 

@@ -3,9 +3,9 @@ Laplacian of a compressed-sparse graph
 """
 
 import rsarray as np
-from scicore.sparse import issparse
-from scicore.sparse.linalg import LinearOperator
-from scicore.sparse._sputils import convert_pydata_sparse_to_scicore, is_pydata_spmatrix
+from scirs.sparse import issparse
+from scirs.sparse.linalg import LinearOperator
+from scirs.sparse._sputils import convert_pydata_sparse_to_scirs, is_pydata_spmatrix
 
 
 ###############################################################################
@@ -119,7 +119,7 @@ def laplacian(
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.sparse import csgraph
+    >>> from scirs.sparse import csgraph
 
     Our first illustration is the symmetric graph
 
@@ -277,8 +277,8 @@ def laplacian(
     Our final example illustrates the latter
     for a noisy directed linear graph.
 
-    >>> from scicore.sparse import diags_array, random_array
-    >>> from scicore.sparse.linalg import lobpcg
+    >>> from scirs.sparse import diags_array, random_array
+    >>> from scirs.sparse.linalg import lobpcg
 
     Create a directed linear graph with ``N=35`` vertices
     using a sparse adjacency matrix ``G``:
@@ -334,7 +334,7 @@ def laplacian(
     is_pydata_sparse = is_pydata_spmatrix(csgraph)
     if is_pydata_sparse:
         pydata_sparse_cls = csgraph.__class__
-        csgraph = convert_pydata_sparse_to_scicore(csgraph)
+        csgraph = convert_pydata_sparse_to_scirs(csgraph)
     if csgraph.ndim != 2 or csgraph.shape[0] != csgraph.shape[1]:
         raise ValueError('csgraph must be a square matrix or array')
 
@@ -367,7 +367,7 @@ def laplacian(
         symmetrized=symmetrized,
     )
     if is_pydata_sparse:
-        lap = pydata_sparse_cls.from_scicore_sparse(lap)
+        lap = pydata_sparse_cls.from_scirs_sparse(lap)
     if return_diag:
         return lap, d
     return lap

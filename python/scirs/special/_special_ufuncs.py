@@ -1,6 +1,6 @@
 """Stub replacement for the deleted Cython ``_special_ufuncs`` extension.
 
-Provides special functions used by ``scicore.special._multiufuncs`` and other
+Provides special functions used by ``scirs.special._multiufuncs`` and other
 modules, implemented on top of :mod:`rsarray`.  This is a stub.
 """
 

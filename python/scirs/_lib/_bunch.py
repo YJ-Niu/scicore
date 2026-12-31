@@ -40,12 +40,12 @@ def _make_tuple_bunch(typename, field_names, extra_field_names=None,
     The additional attributes are listed in `extra_field_names`.  The
     values assigned to these attributes are not part of the tuple.
 
-    The reason this function exists is to allow functions in SciCore
+    The reason this function exists is to allow functions in SciRS
     that currently return a tuple or a namedtuple to returned objects
     that have additional attributes, while maintaining backwards
     compatibility.
 
-    This should only be used to enhance *existing* functions in SciCore.
+    This should only be used to enhance *existing* functions in SciRS.
     New functions are free to create objects as return values without
     having to maintain backwards compatibility with an old tuple or
     namedtuple return value.
@@ -81,7 +81,7 @@ def _make_tuple_bunch(typename, field_names, extra_field_names=None,
 
     Examples
     --------
-    >>> from scicore._lib._bunch import _make_tuple_bunch
+    >>> from scirs._lib._bunch import _make_tuple_bunch
 
     Create a class that acts like a namedtuple with length 2 (with field
     names `x` and `y`) that will also have the attributes `w` and `beta`:

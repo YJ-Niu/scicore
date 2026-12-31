@@ -1,7 +1,7 @@
 """Bounded-variable least-squares algorithm."""
 import rsarray as np
 from rsarray.linalg import norm, lstsq
-from scicore.optimize._optimize import OptimizeResult
+from scirs.optimize._optimize import OptimizeResult
 
 from .common import print_header_linear, print_iteration_linear
 

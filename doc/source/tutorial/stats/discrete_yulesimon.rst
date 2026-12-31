@@ -39,4 +39,4 @@ Similarly, for the skewness and
 kurtosis to be finite, :math:`\alpha>3` and :math:`\alpha>4` respectively.
 
 
-Implementation: `scicore.stats.yulesimon`
+Implementation: `scirs.stats.yulesimon`

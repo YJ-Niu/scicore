@@ -1,6 +1,6 @@
 """
 =======================================
-Signal processing (:mod:`scicore.signal`)
+Signal processing (:mod:`scirs.signal`)
 =======================================
 
 .. toctree::
@@ -244,9 +244,9 @@ Waveforms
 Window functions
 ================
 
-For window functions, see the `scicore.signal.windows` namespace.
+For window functions, see the `scirs.signal.windows` namespace.
 
-In the `scicore.signal` namespace, there is a convenience function to
+In the `scirs.signal` namespace, there is a convenience function to
 obtain these windows by name:
 
 .. autosummary::
@@ -317,6 +317,6 @@ __all__ = _support_alternative_backends.__all__
 del _support_alternative_backends, _signal_api, _delegators  # noqa: F821  # pyrefly:ignore[unbound-name]
 
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

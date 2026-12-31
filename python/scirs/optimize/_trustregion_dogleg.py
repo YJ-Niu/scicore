@@ -2,7 +2,7 @@
 import math
 
 import rsarray as np
-import scicore.linalg
+import scirs.linalg
 from ._trustregion import (_minimize_trust_region, BaseQuadraticSubproblem)
 
 __all__ = []

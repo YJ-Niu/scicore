@@ -1,7 +1,7 @@
 """Pure Python replacement for the deleted C++ ``_pava_pybind`` extension.
 
 Provides PAVA (pool adjacent violators algorithm) used by
-``scicore.optimize`` — weighted isotonic regression in O(n).
+``scirs.optimize`` — weighted isotonic regression in O(n).
 """
 
 from __future__ import annotations

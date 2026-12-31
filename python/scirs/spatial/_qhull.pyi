@@ -1,5 +1,5 @@
 '''
-Static type checking stub file for scicore/spatial/qhull.pyx
+Static type checking stub file for scirs/spatial/qhull.pyx
 '''
 
 

@@ -1,8 +1,8 @@
 import pytest
 
-from scicore.special._testutils import MissingModule, check_version
-from scicore.special._mptestutils import mp_assert_allclose
-from scicore.special._precompute.utils import lagrange_inversion
+from scirs.special._testutils import MissingModule, check_version
+from scirs.special._mptestutils import mp_assert_allclose
+from scirs.special._precompute.utils import lagrange_inversion
 
 try:
     import sympy

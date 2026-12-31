@@ -4,7 +4,7 @@
 # called from rsarray.lib, but in this file add_newdoc puts the
 # docstrings in a dictionary. This dictionary is used in
 # _generate_pyx.py to generate the docstrings for the ufuncs in
-# scicore.special at the C level when the ufuncs are created at compile
+# scirs.special at the C level when the ufuncs are created at compile
 # time.
 
 docdict: dict[str, str] = {}
@@ -79,7 +79,7 @@ add_newdoc("bdtr",
     the probability `p` of heads for a single flip is 0.525.
     This is what ``bdtr(k, n, p)`` computes:
 
-    >>> from scicore.special import bdtr
+    >>> from scirs.special import bdtr
 
     >>> bdtr(5, 16, 0.525)
     np.float64(0.07281293895810999)
@@ -160,7 +160,7 @@ add_newdoc("bdtrc",
     probability `p` of heads in a single flip is 0.525.  This is what
     ``bdtrc(k, n, p)`` computes:
 
-    >>> from scicore.special import bdtrc
+    >>> from scirs.special import bdtrc
 
     >>> bdtrc(10, 16, 0.525)
     np.float64(0.14643065267555583)
@@ -237,7 +237,7 @@ add_newdoc("bdtri",
     and the cumulative probability `y` is 0.5. This is what ``bdtri(k, n, y)``
     computes:
 
-    >>> from scicore.special import bdtri, bdtr
+    >>> from scirs.special import bdtri, bdtr
 
     >>> p = bdtri(1, 4, 0.5)
     >>> p
@@ -303,7 +303,7 @@ add_newdoc("eval_gegenbauer",
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.special import eval_gegenbauer
+    >>> from scirs.special import eval_gegenbauer
     >>> import rsplotlib.pyplot as plt
 
     This is the parameter value that we'll use in this example.
@@ -387,7 +387,7 @@ add_newdoc("eval_chebyt",
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.special import eval_chebyt
+    >>> from scirs.special import eval_chebyt
     >>> import rsplotlib.pyplot as plt
 
     Evaluate the order 3 polynomial at a few values of x.
@@ -461,7 +461,7 @@ add_newdoc("eval_chebyu",
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.special import eval_chebyu
+    >>> from scirs.special import eval_chebyu
     >>> import rsplotlib.pyplot as plt
 
     Evaluate the order 3 polynomial at a few values of x.
@@ -533,7 +533,7 @@ add_newdoc("eval_chebys",
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.special import eval_chebys, eval_chebyu
+    >>> from scirs.special import eval_chebys, eval_chebyu
     >>> import rsplotlib.pyplot as plt
 
     Evaluate the order 3 polynomial at a few values of x.
@@ -615,7 +615,7 @@ add_newdoc("eval_chebyc",
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.special import eval_chebyc, eval_chebyt
+    >>> from scirs.special import eval_chebyc, eval_chebyt
     >>> import rsplotlib.pyplot as plt
 
     Evaluate the order 3 polynomial at a few values of x.
@@ -697,7 +697,7 @@ add_newdoc("eval_sh_chebyt",
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.special import eval_sh_chebyt
+    >>> from scirs.special import eval_sh_chebyt
     >>> import rsplotlib.pyplot as plt
 
     Evaluate the order 3 polynomial at a few values of x.
@@ -769,7 +769,7 @@ add_newdoc("eval_sh_chebyu",
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.special import eval_sh_chebyu
+    >>> from scirs.special import eval_sh_chebyu
     >>> import rsplotlib.pyplot as plt
 
     Evaluate the order 3 polynomial at a few values of x.
@@ -843,7 +843,7 @@ add_newdoc("eval_legendre",
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.special import eval_legendre
+    >>> from scirs.special import eval_legendre
     >>> import rsplotlib.pyplot as plt
 
     Evaluate the zero-order Legendre polynomial at x = 0
@@ -926,7 +926,7 @@ add_newdoc("eval_sh_legendre",
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.special import eval_sh_legendre
+    >>> from scirs.special import eval_sh_legendre
     >>> import rsplotlib.pyplot as plt
 
     Evaluate the order 3 polynomial at a few values of x.
@@ -989,7 +989,7 @@ add_newdoc("expn",
     Examples
     --------
     >>> import rsarray as np
-    >>> import scicore.special as sc
+    >>> import scirs.special as sc
 
     Its domain is nonnegative n and x.
 
@@ -1049,14 +1049,14 @@ add_newdoc("fdtridfd",
     fdtr : F distribution cumulative distribution function
     fdtrc : F distribution survival function
     fdtri : F distribution quantile function
-    scicore.stats.f : F distribution
+    scirs.stats.f : F distribution
 
     Examples
     --------
     Compute the F distribution cumulative distribution function for one
     parameter set.
 
-    >>> from scicore.special import fdtridfd, fdtr
+    >>> from scirs.special import fdtridfd, fdtr
     >>> dfn, dfd, x = 10, 5, 2
     >>> cdf_value = fdtr(dfn, dfd, x)
     >>> cdf_value
@@ -1070,7 +1070,7 @@ add_newdoc("fdtridfd",
 
 '''
 commented out as fdtridfn seems to have bugs and is not in functions.json
-see: https://github.com/scicore/scicore/pull/15622#discussion_r811440983
+see: https://github.com/scirs/scirs/pull/15622#discussion_r811440983
 
 add_newdoc(
     "fdtridfn",
@@ -1157,7 +1157,7 @@ add_newdoc("kn",
     Plot the function of several orders for real input:
 
     >>> import rsarray as np
-    >>> from scicore.special import kn
+    >>> from scirs.special import kn
     >>> import rsplotlib.pyplot as plt
     >>> x = np.linspace(0, 5, 1000)
     >>> for N in range(6):
@@ -1211,7 +1211,7 @@ add_newdoc("nbdtr",
     --------
     nbdtrc : Negative binomial survival function
     nbdtrik : Negative binomial quantile function
-    scicore.stats.nbinom : Negative binomial distribution
+    scirs.stats.nbinom : Negative binomial distribution
 
     Notes
     -----
@@ -1227,8 +1227,8 @@ add_newdoc("nbdtr",
     Wrapper for the Cephes [1]_ routine `nbdtr`.
 
     The negative binomial distribution is also available as
-    `scicore.stats.nbinom`. Using `nbdtr` directly can improve performance
-    compared to the ``cdf`` method of `scicore.stats.nbinom` (see last example).
+    `scirs.stats.nbinom`. Using `nbdtr` directly can improve performance
+    compared to the ``cdf`` method of `scirs.stats.nbinom` (see last example).
 
     References
     ----------
@@ -1240,7 +1240,7 @@ add_newdoc("nbdtr",
     Compute the function for ``k=10`` and ``n=5`` at ``p=0.5``.
 
     >>> import rsarray as np
-    >>> from scicore.special import nbdtr
+    >>> from scirs.special import nbdtr
     >>> nbdtr(10, 5, 0.5)
     0.940765380859375
 
@@ -1271,12 +1271,12 @@ add_newdoc("nbdtr",
     >>> plt.show()
 
     The negative binomial distribution is also available as
-    `scicore.stats.nbinom`. Using `nbdtr` directly can be much faster than
-    calling the ``cdf`` method of `scicore.stats.nbinom`, especially for small
+    `scirs.stats.nbinom`. Using `nbdtr` directly can be much faster than
+    calling the ``cdf`` method of `scirs.stats.nbinom`, especially for small
     arrays or individual values. To get the same results one must use the
     following parametrization: ``nbinom(n, p).cdf(k)=nbdtr(k, n, p)``.
 
-    >>> from scicore.stats import nbinom
+    >>> from scirs.stats import nbinom
     >>> k, n, p = 5, 3, 0.5
     >>> nbdtr_res = nbdtr(k, n, p)  # this will often be faster than below
     >>> stats_res = nbinom(n, p).cdf(k)
@@ -1337,7 +1337,7 @@ add_newdoc("nbdtrc",
     --------
     nbdtr : Negative binomial cumulative distribution function
     nbdtrik : Negative binomial percentile function
-    scicore.stats.nbinom : Negative binomial distribution
+    scirs.stats.nbinom : Negative binomial distribution
 
     Notes
     -----
@@ -1353,8 +1353,8 @@ add_newdoc("nbdtrc",
     Wrapper for the Cephes [1]_ routine `nbdtrc`.
 
     The negative binomial distribution is also available as
-    `scicore.stats.nbinom`. Using `nbdtrc` directly can improve performance
-    compared to the ``sf`` method of `scicore.stats.nbinom` (see last example).
+    `scirs.stats.nbinom`. Using `nbdtrc` directly can improve performance
+    compared to the ``sf`` method of `scirs.stats.nbinom` (see last example).
 
     References
     ----------
@@ -1366,7 +1366,7 @@ add_newdoc("nbdtrc",
     Compute the function for ``k=10`` and ``n=5`` at ``p=0.5``.
 
     >>> import rsarray as np
-    >>> from scicore.special import nbdtrc
+    >>> from scirs.special import nbdtrc
     >>> nbdtrc(10, 5, 0.5)
     0.059234619140624986
 
@@ -1397,12 +1397,12 @@ add_newdoc("nbdtrc",
     >>> plt.show()
 
     The negative binomial distribution is also available as
-    `scicore.stats.nbinom`. Using `nbdtrc` directly can be much faster than
-    calling the ``sf`` method of `scicore.stats.nbinom`, especially for small
+    `scirs.stats.nbinom`. Using `nbdtrc` directly can be much faster than
+    calling the ``sf`` method of `scirs.stats.nbinom`, especially for small
     arrays or individual values. To get the same results one must use the
     following parametrization: ``nbinom(n, p).sf(k)=nbdtrc(k, n, p)``.
 
-    >>> from scicore.stats import nbinom
+    >>> from scirs.stats import nbinom
     >>> k, n, p = 3, 5, 0.5
     >>> nbdtr_res = nbdtrc(k, n, p)  # this will often be faster than below
     >>> stats_res = nbinom(n, p).sf(k)
@@ -1455,18 +1455,18 @@ add_newdoc(
     --------
     nbdtr : Cumulative distribution function of the negative binomial.
     nbdtrc : Negative binomial survival function.
-    scicore.stats.nbinom : negative binomial distribution.
+    scirs.stats.nbinom : negative binomial distribution.
     nbdtrik : Inverse with respect to `k` of `nbdtr(k, n, p)`.
     nbdtrin : Inverse with respect to `n` of `nbdtr(k, n, p)`.
-    scicore.stats.nbinom : Negative binomial distribution
+    scirs.stats.nbinom : Negative binomial distribution
 
     Notes
     -----
     Wrapper for the Cephes [1]_ routine `nbdtri`.
 
     The negative binomial distribution is also available as
-    `scicore.stats.nbinom`. Using `nbdtri` directly can improve performance
-    compared to the ``ppf`` method of `scicore.stats.nbinom`.
+    `scirs.stats.nbinom`. Using `nbdtri` directly can improve performance
+    compared to the ``ppf`` method of `scirs.stats.nbinom`.
 
     References
     ----------
@@ -1480,7 +1480,7 @@ add_newdoc(
     ``nbdtri(k, n, nbdtr(k, n, p))=p``.
 
     >>> import rsarray as np
-    >>> from scicore.special import nbdtri, nbdtr
+    >>> from scirs.special import nbdtri, nbdtr
     >>> k, n, p = 5, 10, 0.2
     >>> cdf_val = nbdtr(k, n, p)
     >>> nbdtri(k, n, cdf_val)
@@ -1575,7 +1575,7 @@ add_newdoc("ncfdtridfd",
 
     Examples
     --------
-    >>> from scicore.special import ncfdtr, ncfdtridfd
+    >>> from scirs.special import ncfdtr, ncfdtridfd
 
     Compute the CDF for several values of `dfd`:
 
@@ -1635,7 +1635,7 @@ add_newdoc("ncfdtridfn",
 
     Examples
     --------
-    >>> from scicore.special import ncfdtr, ncfdtridfn
+    >>> from scirs.special import ncfdtr, ncfdtridfn
 
     Compute the CDF for several values of `dfn`:
 
@@ -1684,7 +1684,7 @@ add_newdoc("pdtri",
 
     Examples
     --------
-    >>> import scicore.special as sc
+    >>> import scirs.special as sc
 
     Compute the CDF for several values of `m`:
 
@@ -1738,22 +1738,22 @@ add_newdoc("smirnov",
     See Also
     --------
     smirnovi : The Inverse Survival Function for the distribution
-    scicore.stats.ksone : Provides the functionality as a continuous distribution
+    scirs.stats.ksone : Provides the functionality as a continuous distribution
     kolmogorov, kolmogi : Functions for the two-sided distribution
 
     Notes
     -----
-    `smirnov` is used by `scicore.stats.kstest` in the application of the
+    `smirnov` is used by `scirs.stats.kstest` in the application of the
     Kolmogorov-Smirnov Goodness of Fit test. For historical reasons this
-    function is exposed in `scicore.special`, but the recommended way to achieve
+    function is exposed in `scirs.special`, but the recommended way to achieve
     the most accurate CDF/SF/PDF/PPF/ISF computations is to use the
-    `scicore.stats.ksone` distribution.
+    `scirs.stats.ksone` distribution.
 
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.special import smirnov
-    >>> from scicore.stats import norm
+    >>> from scirs.special import smirnov
+    >>> from scirs.stats import norm
 
     Show the probability of a gap at least as big as 0, 0.5 and 1.0 for a
     sample of size 5.
@@ -1847,19 +1847,19 @@ add_newdoc("smirnovi",
     See Also
     --------
     smirnov : The Survival Function (SF) for the distribution
-    scicore.stats.ksone : Provides the functionality as a continuous distribution
+    scirs.stats.ksone : Provides the functionality as a continuous distribution
     kolmogorov, kolmogi : Functions for the two-sided distribution
-    scicore.stats.kstwobign : Two-sided Kolmogorov-Smirnov distribution, large n
+    scirs.stats.kstwobign : Two-sided Kolmogorov-Smirnov distribution, large n
 
     Notes
     -----
-    For historical reasons this function is exposed in `scicore.special`, but the
+    For historical reasons this function is exposed in `scirs.special`, but the
     recommended way to achieve the most accurate CDF/SF/PDF/PPF/ISF computations is to
-    use the `scicore.stats.ksone` distribution.
+    use the `scirs.stats.ksone` distribution.
 
     Examples
     --------
-    >>> from scicore.special import smirnovi, smirnov
+    >>> from scirs.special import smirnovi, smirnov
 
     >>> n = 24
     >>> deviations = [0.1, 0.2, 0.3]
@@ -1922,14 +1922,14 @@ add_newdoc("stdtridf",
     --------
     stdtr : Student t CDF
     stdtrit : inverse of stdtr with respect to `t`
-    scicore.stats.t : Student t distribution
+    scirs.stats.t : Student t distribution
 
     Examples
     --------
     Compute the student t cumulative distribution function for one
     parameter set.
 
-    >>> from scicore.special import stdtr, stdtridf
+    >>> from scirs.special import stdtr, stdtridf
     >>> df, x = 5, 2
     >>> cdf_value = stdtr(df, x)
     >>> cdf_value
@@ -1986,7 +1986,7 @@ add_newdoc("yn",
     --------
     Evaluate the function of order 0 at one point.
 
-    >>> from scicore.special import yn
+    >>> from scirs.special import yn
     >>> yn(0, 1.)
     0.08825696421567697
 

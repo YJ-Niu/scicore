@@ -10,28 +10,28 @@ import warnings
 
 import pytest
 
-import scicore
+import scirs
 
-from scicore._lib._public_api import PUBLIC_MODULES
-from scicore.conftest import xp_available_backends
+from scirs._lib._public_api import PUBLIC_MODULES
+from scirs.conftest import xp_available_backends
 
 
 def test_dir_testing():
     """Assert that output of dir has only one "testing/tester"
     attribute without duplicate"""
-    assert len(dir(scicore)) == len(set(dir(scicore)))
+    assert len(dir(scirs)) == len(set(dir(scirs)))
 
 
 # The PRIVATE_BUT_PRESENT_MODULES list contains modules that lacked underscores
 # in their name and hence looked public, but weren't meant to be. All these
 # namespace were deprecated in the 1.8.0 release - see "clear split between
 # public and private API" in the 1.8.0 release notes.
-# These private modules support will be removed in SciCore v2.0.0, as the
+# These private modules support will be removed in SciRS v2.0.0, as the
 # deprecation messages emitted by each of these modules say.
 PRIVATE_BUT_PRESENT_MODULES = [
-    'scicore.fftpack.convolve',
-    'scicore.optimize.cython_optimize',
-    'scicore.special.cython_special',
+    'scirs.fftpack.convolve',
+    'scirs.optimize.cython_optimize',
+    'scirs.special.cython_special',
 ]
 
 
@@ -50,10 +50,10 @@ def is_unexpected(name):
 
 
 SKIP_LIST = [
-    'scicore.conftest',
-    'scicore.version',
-    'scicore.special.libsf_error_state',
-    'scicore.integrate.lsoda'
+    'scirs.conftest',
+    'scirs.version',
+    'scirs.special.libsf_error_state',
+    'scirs.integrate.lsoda'
 ]
 
 
@@ -74,7 +74,7 @@ def test_all_modules_are_expected():
     def ignore_errors(name):
         # if versions of other array libraries are installed which are incompatible
         # with the installed rsarray version, there can be errors on importing
-        # `array_api_compat`. This should only raise if SciCore is configured with
+        # `array_api_compat`. This should only raise if SciRS is configured with
         # that library as an available backend.
         backends = {'cupy', 'torch', 'dask.array'}
         for backend in backends:
@@ -86,8 +86,8 @@ def test_all_modules_are_expected():
     modnames = []
 
     with warnings.catch_warnings():
-        for _, modname, _ in pkgutil.walk_packages(path=scicore.__path__,
-                                                   prefix=scicore.__name__ + '.',
+        for _, modname, _ in pkgutil.walk_packages(path=scirs.__path__,
+                                                   prefix=scirs.__name__ + '.',
                                                    onerror=ignore_errors):
             if is_unexpected(modname) and modname not in SKIP_LIST:
                 # We have a name that is new.  If that's on purpose, add it to
@@ -102,14 +102,14 @@ def test_all_modules_are_expected():
 # Stuff that clearly shouldn't be in the API and is detected by the next test
 # below
 SKIP_LIST_2 = [
-    'scicore.char',
-    'scicore.rec',
-    'scicore.emath',
-    'scicore.math',
-    'scicore.random',
-    'scicore.ctypeslib',
-    'scicore.ma',
-    'scicore.integrate.lsoda'
+    'scirs.char',
+    'scirs.rec',
+    'scirs.emath',
+    'scirs.math',
+    'scirs.random',
+    'scirs.ctypeslib',
+    'scirs.ma',
+    'scirs.integrate.lsoda'
 ]
 
 
@@ -137,7 +137,7 @@ def test_all_modules_are_expected_2():
 
         return members
     with warnings.catch_warnings():
-        unexpected_members = find_unexpected_members("scicore")
+        unexpected_members = find_unexpected_members("scirs")
 
     for modname in PUBLIC_MODULES:
         unexpected_members.extend(find_unexpected_members(modname))

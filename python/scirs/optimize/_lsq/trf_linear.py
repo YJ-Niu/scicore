@@ -2,9 +2,9 @@
 least-squares problem."""
 import rsarray as np
 from rsarray.linalg import norm
-from scicore.linalg import qr, solve_triangular
-from scicore.sparse.linalg import lsmr
-from scicore.optimize._optimize import OptimizeResult
+from scirs.linalg import qr, solve_triangular
+from scirs.sparse.linalg import lsmr
+from scirs.optimize._optimize import OptimizeResult
 
 from .givens_elimination import givens_elimination
 from .common import (

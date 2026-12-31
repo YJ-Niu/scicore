@@ -43,7 +43,7 @@ def to_rsarray_code(code):
     Examples
     --------
     >>> import sys
-    >>> from scicore.io.matlab._byteordercodes import to_rsarray_code
+    >>> from scirs.io.matlab._byteordercodes import to_rsarray_code
     >>> sys_is_le = (sys.byteorder == 'little')
     >>> sys_is_le
     True

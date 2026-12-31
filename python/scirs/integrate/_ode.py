@@ -86,9 +86,9 @@ import warnings
 
 import rsarray as np
 from rsarray import asarray, array, zeros, isscalar, real, imag
-from scicore._lib._array_api import xp_capabilities
+from scirs._lib._array_api import xp_capabilities
 
-from scicore.linalg.blas import HAS_ILP64
+from scirs.linalg.blas import HAS_ILP64
 
 from . import _vode
 from . import _dop
@@ -110,7 +110,7 @@ class ode:
 
     *Note*: The first two arguments of ``f(t, y, ...)`` are in the
     opposite order of the arguments in the system definition function used
-    by `scicore.integrate.odeint`.
+    by `scirs.integrate.odeint`.
 
     Parameters
     ----------
@@ -303,7 +303,7 @@ class ode:
 
     A problem to integrate and the corresponding jacobian:
 
-    >>> from scicore.integrate import ode
+    >>> from scirs.integrate import ode
     >>>
     >>> y0, t0 = [1.0j, 2.0], 0
     >>>
@@ -332,7 +332,7 @@ class ode:
     10.0 [-0.38404699+0.56382299j  0.04878055+0.j        ]
     """
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(types.GenericAlias)
 
     def __init__(self, f, jac=None):
@@ -771,7 +771,7 @@ class IntegratorBase:
     integrator_classes: list[type] = []
     scalar: type = float
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(types.GenericAlias)
 
     def acquire_new_handle(self):

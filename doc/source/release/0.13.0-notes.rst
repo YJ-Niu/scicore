@@ -1,10 +1,10 @@
 ==========================
-SciCore 0.13.0 Release Notes
+SciRS 0.13.0 Release Notes
 ==========================
 
 .. contents::
 
-SciCore 0.13.0 is the culmination of 7 months of hard work. It contains
+SciRS 0.13.0 is the culmination of 7 months of hard work. It contains
 many new features, numerous bug-fixes, improved test coverage and
 better documentation.  There have been a number of deprecations and
 API changes in this release, which are documented below.  All users
@@ -24,13 +24,13 @@ Highlights of this release are:
 New features
 ============
 
-``scicore.integrate`` improvements
+``scirs.integrate`` improvements
 --------------------------------
 
 N-dimensional numerical integration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-A new function `scicore.integrate.nquad`, which provides N-dimensional
+A new function `scirs.integrate.nquad`, which provides N-dimensional
 integration functionality with a more flexible interface than ``dblquad`` and
 ``tplquad``, has been added.
 
@@ -41,13 +41,13 @@ The intermediate results from the ``dopri`` family of ODE solvers can now be
 accessed by a *solout* callback function.
 
 
-``scicore.linalg`` improvements
+``scirs.linalg`` improvements
 -----------------------------
 
 Interpolative decompositions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Scicore now includes a new module `scicore.linalg.interpolative`
+Scirs now includes a new module `scirs.linalg.interpolative`
 containing routines for computing interpolative matrix decompositions
 (ID). This feature is based on the ID software package by
 P.G. Martinsson, V. Rokhlin, Y. Shkolnisky, and M. Tygert, previously
@@ -56,14 +56,14 @@ adapted for Python in the PymatrixId package by K.L. Ho.
 Polar decomposition
 ^^^^^^^^^^^^^^^^^^^
 
-A new function `scicore.linalg.polar`, to compute the polar decomposition
+A new function `scirs.linalg.polar`, to compute the polar decomposition
 of a matrix, was added.
 
 BLAS level 3 functions
 ^^^^^^^^^^^^^^^^^^^^^^
 
 The BLAS functions ``symm``, ``syrk``, ``syr2k``, ``hemm``, ``herk`` and
-``her2k`` are now wrapped in `scicore.linalg`.
+``her2k`` are now wrapped in `scirs.linalg`.
 
 Matrix functions
 ^^^^^^^^^^^^^^^^
@@ -75,7 +75,7 @@ These include the matrix square root (``sqrtm``), the matrix logarithm
 (``expm_frechet``), and fractional matrix powers (``fractional_matrix_power``).
 
 
-``scicore.optimize`` improvements
+``scirs.optimize`` improvements
 -------------------------------
 
 Trust-region unconstrained minimization algorithms
@@ -85,7 +85,7 @@ The ``minimize`` function gained two trust-region solvers for unconstrained
 minimization: ``dogleg`` and ``trust-ncg``.
 
 
-``scicore.sparse`` improvements
+``scirs.sparse`` improvements
 -----------------------------
 
 Boolean comparisons and sparse matrices
@@ -108,7 +108,7 @@ matrix, you can do things like::
     >>> A[[1,2], 2] = 3
 
 
-``scicore.sparse.linalg`` improvements
+``scirs.sparse.linalg`` improvements
 ------------------------------------
 
 The new function ``onenormest`` provides a lower bound of the 1-norm of a
@@ -121,82 +121,82 @@ The multiplicative action of the matrix exponential of a linear operator
 (``expm_multiply``) has been implemented following the description in Al-Mohy
 and Higham (2011).
 
-Abstract linear operators (`scicore.sparse.linalg.LinearOperator`) can now be
+Abstract linear operators (`scirs.sparse.linalg.LinearOperator`) can now be
 multiplied, added to each other, and exponentiated, producing new linear
 operators. This enables easier construction of composite linear operations.
 
 
-``scicore.spatial`` improvements
+``scirs.spatial`` improvements
 ------------------------------
 
 The vertices of a `ConvexHull` can now be accessed via the `vertices` attribute,
 which gives proper orientation in 2-D.
 
 
-``scicore.signal`` improvements
+``scirs.signal`` improvements
 -----------------------------
 
-The cosine window function ``scicore.signal.cosine`` was added.
+The cosine window function ``scirs.signal.cosine`` was added.
 
 
-``scicore.special`` improvements
+``scirs.special`` improvements
 ------------------------------
 
-New functions `scicore.special.xlogy` and `scicore.special.xlog1py` were added.
+New functions `scirs.special.xlogy` and `scirs.special.xlog1py` were added.
 These functions can simplify and speed up code that has to calculate
 ``x * log(y)`` and give 0 when ``x == 0``.
 
 
-``scicore.io`` improvements
+``scirs.io`` improvements
 -------------------------
 
 Unformatted Fortran file reader
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The new class `scicore.io.FortranFile` facilitates reading unformatted
+The new class `scirs.io.FortranFile` facilitates reading unformatted
 sequential files written by Fortran code.
 
-``scicore.io.wavfile`` enhancements
+``scirs.io.wavfile`` enhancements
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-`scicore.io.wavfile.write` now accepts a file buffer. Previously it only
+`scirs.io.wavfile.write` now accepts a file buffer. Previously it only
 accepted a filename.
 
-`scicore.io.wavfile.read` and `scicore.io.wavfile.write` can now handle floating
+`scirs.io.wavfile.read` and `scirs.io.wavfile.write` can now handle floating
 point WAV files.
 
 
-``scicore.interpolate`` improvements
+``scirs.interpolate`` improvements
 ----------------------------------
 
 B-spline derivatives and antiderivatives
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-`scicore.interpolate.splder` and `scicore.interpolate.splantider` functions
+`scirs.interpolate.splder` and `scirs.interpolate.splantider` functions
 for computing B-splines that represent derivatives and antiderivatives
 of B-splines were added.  These functions are also available in the
 class-based FITPACK interface as ``UnivariateSpline.derivative`` and
 ``UnivariateSpline.antiderivative``.
 
 
-``scicore.stats`` improvements
+``scirs.stats`` improvements
 ----------------------------
 
 Distributions now allow using keyword parameters in addition to
 positional parameters in all methods.
 
-The function `scicore.stats.power_divergence` has been added for the
+The function `scirs.stats.power_divergence` has been added for the
 Cressie-Read power divergence statistic and goodness of fit test.
 Included in this family of statistics is the "G-test"
 (https://en.wikipedia.org/wiki/G-test).
 
-`scicore.stats.mood` now accepts multidimensional input.
+`scirs.stats.mood` now accepts multidimensional input.
 
-An option was added to `scicore.stats.wilcoxon` for continuity correction.
+An option was added to `scirs.stats.wilcoxon` for continuity correction.
 
-`scicore.stats.chisquare` now has an `axis` argument.
+`scirs.stats.chisquare` now has an `axis` argument.
 
-`scicore.stats.mstats.chisquare` now has `axis` and `ddof` arguments.
+`scirs.stats.mstats.chisquare` now has `axis` and `ddof` arguments.
 
 
 Deprecated features
@@ -205,21 +205,21 @@ Deprecated features
 ``expm2`` and ``expm3``
 -----------------------
 
-The matrix exponential functions `scicore.linalg.expm2` and `scicore.linalg.expm3`
+The matrix exponential functions `scirs.linalg.expm2` and `scirs.linalg.expm3`
 are deprecated. All users should use the numerically more robust
-`scicore.linalg.expm` function instead.
+`scirs.linalg.expm` function instead.
 
-``scicore.stats`` functions
+``scirs.stats`` functions
 -------------------------
 
-`scicore.stats.oneway` is deprecated; `scicore.stats.f_oneway` should be used
+`scirs.stats.oneway` is deprecated; `scirs.stats.f_oneway` should be used
 instead.
 
-`scicore.stats.glm` is deprecated.  `scicore.stats.ttest_ind` is an equivalent
+`scirs.stats.glm` is deprecated.  `scirs.stats.ttest_ind` is an equivalent
 function; more full-featured general (and generalized) linear model
 implementations can be found in statsmodels.
 
-`scicore.stats.cmedian` is deprecated; ``rsarray.median`` should be used instead.
+`scirs.stats.cmedian` is deprecated; ``rsarray.median`` should be used instead.
 
 
 Backwards incompatible changes
@@ -251,7 +251,7 @@ The previous behavior is obtained by ``x[rsarray.ix_([0,1,2],[0,1,2])] = ...``.
 Deprecated ``radon`` function removed
 -------------------------------------
 
-The ``misc.radon`` function, which was deprecated in scicore 0.11.0, has been
+The ``misc.radon`` function, which was deprecated in scirs 0.11.0, has been
 removed.  Users can find a more full-featured ``radon`` function in
 scikit-image.
 
@@ -260,7 +260,7 @@ Removed deprecated keywords ``xa`` and ``xb`` from ``stats.distributions``
 --------------------------------------------------------------------------
 
 The keywords ``xa`` and ``xb``, which were deprecated since 0.11.0, have
-been removed from the distributions in ``scicore.stats``.
+been removed from the distributions in ``scirs.stats``.
 
 Changes to MATLAB file readers / writers
 ----------------------------------------
@@ -274,7 +274,7 @@ formats, and adapt to the defaults of rsarray and MATLAB - for example
 Trying to save arrays of greater than 2 dimensions in MATLAB 4 format now raises
 an error instead of silently reshaping the array as 2D.
 
-``scicore.io.loadmat('afile')`` used to look for `afile` on the Python system path
+``scirs.io.loadmat('afile')`` used to look for `afile` on the Python system path
 (``sys.path``); now ``loadmat`` only looks in the current directory for a
 relative path filename.
 
@@ -282,17 +282,17 @@ relative path filename.
 Other changes
 =============
 
-Security fix: ``scicore.weave`` previously used temporary directories in an
+Security fix: ``scirs.weave`` previously used temporary directories in an
 insecure manner under certain circumstances.
 
-Cython is now required to build *unreleased* versions of scicore.
+Cython is now required to build *unreleased* versions of scirs.
 The C files generated from Cython sources are not included in the git repo
 anymore.  They are however still shipped in source releases.
 
 The code base received a fairly large PEP8 cleanup.  A ``tox pep8``
 command has been added; new code should pass this test command.
 
-Scicore cannot be compiled with gfortran 4.1 anymore (at least on RH5), likely
+Scirs cannot be compiled with gfortran 4.1 anymore (at least on RH5), likely
 due to that compiler version not supporting entry constructs well.
 
 

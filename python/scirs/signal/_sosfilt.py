@@ -2,7 +2,7 @@
 
 import rsarray as np
 
-from scicore._scicore_rs import signal as _rust_signal
+from scirs._scirs_rs import signal as _rust_signal
 _sosfilt_complex = _rust_signal._sosfilt_complex
 _sosfilt_float = _rust_signal._sosfilt_float
 

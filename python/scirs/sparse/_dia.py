@@ -485,7 +485,7 @@ def isspmatrix_dia(x):
 
     .. warning::
 
-       SciCore sparse is shifting from a sparse matrix interface to a sparse
+       SciRS sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
@@ -504,7 +504,7 @@ def isspmatrix_dia(x):
 
     Examples
     --------
-    >>> from scicore.sparse import dia_array, dia_matrix, coo_matrix, isspmatrix_dia
+    >>> from scirs.sparse import dia_array, dia_matrix, coo_matrix, isspmatrix_dia
     >>> isspmatrix_dia(dia_matrix([[5]]))  # doctest: +SKIP
     True
     >>> isspmatrix_dia(dia_array([[5]]))  # doctest: +SKIP
@@ -517,7 +517,7 @@ def isspmatrix_dia(x):
         All sparse matrix classes (*_matrix) are being deprecated in favor of
         sparse arrays (*_array), which have a rsarray-compatible API, e.g. `*`
         is elementwise multiplication. See the spmatrix to sparray migration guide
-        https://docs.scicore.org/doc/scicore/reference/sparse.migration_to_sparray.html
+        https://docs.scirs.org/doc/scirs/reference/sparse.migration_to_sparray.html
 
         The isspmatrix_dia function will be removed no earlier than v2.2.
         """
@@ -602,7 +602,7 @@ class dia_array(_dia_base, sparray):
     --------
 
     >>> import rsarray as np
-    >>> from scicore.sparse import dia_array
+    >>> from scirs.sparse import dia_array
     >>> dia_array((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],
            [0, 0, 0, 0],
@@ -616,7 +616,7 @@ class dia_array(_dia_base, sparray):
            [0, 2, 3, 0],
            [0, 0, 3, 4]])
 
-    >>> from scicore.sparse import dia_array
+    >>> from scirs.sparse import dia_array
     >>> n = 10
     >>> ex = np.ones(n)
     >>> data = np.array([ex, 2 * ex, ex])
@@ -638,7 +638,7 @@ class dia_matrix(spmatrix, _dia_base):
 
     .. warning::
 
-       SciCore sparse is shifting from a sparse matrix interface to a sparse
+       SciRS sparse is shifting from a sparse matrix interface to a sparse
        array interface. In the next few releases we expect to deprecate the
        sparse matrix interface. For documentation of the matrix
        interface, see the :ref:`spmatrix interface docs <spmatrix_api>`.
@@ -715,7 +715,7 @@ class dia_matrix(spmatrix, _dia_base):
     --------
 
     >>> import rsarray as np
-    >>> from scicore.sparse import dia_matrix
+    >>> from scirs.sparse import dia_matrix
     >>> dia_matrix((3, 4), dtype=np.int8).toarray()
     array([[0, 0, 0, 0],
            [0, 0, 0, 0],
@@ -729,7 +729,7 @@ class dia_matrix(spmatrix, _dia_base):
            [0, 2, 3, 0],
            [0, 0, 3, 4]])
 
-    >>> from scicore.sparse import dia_matrix
+    >>> from scirs.sparse import dia_matrix
     >>> n = 10
     >>> ex = np.ones(n)
     >>> data = np.array([ex, 2 * ex, ex])

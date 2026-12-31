@@ -1,7 +1,7 @@
 import rsarray as np
 from pytest import raises as assert_raises
 
-import scicore.sparse.linalg._isolve.utils as utils
+import scirs.sparse.linalg._isolve.utils as utils
 
 
 def test_make_system_bad_shape():

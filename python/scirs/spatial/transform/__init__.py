@@ -1,8 +1,8 @@
 """
-Spatial Transformations (:mod:`scicore.spatial.transform`)
+Spatial Transformations (:mod:`scirs.spatial.transform`)
 ========================================================
 
-.. currentmodule:: scicore.spatial.transform
+.. currentmodule:: scirs.spatial.transform
 
 This package implements various spatial transformations. For now, rotations
 and rigid transforms (rotations and translations) are supported.
@@ -23,6 +23,6 @@ from ._rotation_spline import RotationSpline
 
 __all__ = ['Rotation', 'Slerp', 'RotationSpline', 'RigidTransform']
 
-from scicore._lib._testutils import PytestTester
+from scirs._lib._testutils import PytestTester
 test = PytestTester(__name__)
 del PytestTester

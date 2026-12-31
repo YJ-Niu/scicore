@@ -1,17 +1,17 @@
 import threading
 import rsarray as np
 
-from scicore._lib._array_api import (array_namespace, xp_capabilities, xp_size,
+from scirs._lib._array_api import (array_namespace, xp_capabilities, xp_size,
                                    xp_device,
                                    xp_promote, is_lazy_array, is_jax, is_marray,
                                    _count_nonmasked)
-from scicore._lib._bunch import _make_tuple_bunch
-import scicore._external.array_api_extra as xpx
-from scicore import special
-from scicore.stats._resampling import PermutationMethod, permutation_test
-from scicore.stats._stats_py import _rankdata, _get_pvalue, _SimpleNormal
-from scicore.stats._morestats import wilcoxon_result_unpacker, wilcoxon_outputs
-from scicore.stats._wilcoxon import _correction_sign
+from scirs._lib._bunch import _make_tuple_bunch
+import scirs._external.array_api_extra as xpx
+from scirs import special
+from scirs.stats._resampling import PermutationMethod, permutation_test
+from scirs.stats._stats_py import _rankdata, _get_pvalue, _SimpleNormal
+from scirs.stats._morestats import wilcoxon_result_unpacker, wilcoxon_outputs
+from scirs.stats._wilcoxon import _correction_sign
 from ._axis_nan_policy import _axis_nan_policy_factory
 
 class _MWU:
@@ -78,7 +78,7 @@ class _MWU:
 
     # build_sigma_array and build_u_freqs_array adapted from code
     # by @toobaz with permission. Thanks to @andreasloe for the suggestion.
-    # See https://github.com/scicore/scicore/pull/4933#issuecomment-1898082691
+    # See https://github.com/scirs/scirs/pull/4933#issuecomment-1898082691
     def build_sigma_array(self, a):
         n1, n2 = self.n1, self.n2
         if a + 1 <= self.s_array.size:
@@ -329,7 +329,7 @@ def mannwhitneyu(x, y, use_continuity=True, alternative="two-sided",
     ``R1 = U1 + x.shape[axis] * (x.shape[axis] + 1) / 2``.
 
     `mannwhitneyu` is for independent samples. For related / paired samples,
-    consider `scicore.stats.wilcoxon`.
+    consider `scirs.stats.wilcoxon`.
 
     `method` ``'exact'`` is recommended when there are no ties and when either
     sample size is less than 8 [1]_. The implementation follows the algorithm
@@ -342,11 +342,11 @@ def mannwhitneyu(x, y, use_continuity=True, alternative="two-sided",
 
     The Mann-Whitney U test is a non-parametric version of the t-test for
     independent samples. When the means of samples from the populations
-    are normally distributed, consider `scicore.stats.ttest_ind`.
+    are normally distributed, consider `scirs.stats.ttest_ind`.
 
     See Also
     --------
-    scicore.stats.wilcoxon, scicore.stats.ttest_ind
+    scirs.stats.wilcoxon, scirs.stats.ttest_ind
 
     References
     ----------
@@ -385,7 +385,7 @@ def mannwhitneyu(x, y, use_continuity=True, alternative="two-sided",
     data, we can compare the observed test statistic against the *exact*
     distribution of the test statistic under the null hypothesis.
 
-    >>> from scicore.stats import mannwhitneyu
+    >>> from scirs.stats import mannwhitneyu
     >>> U1, p = mannwhitneyu(males, females, method="exact")
     >>> print(U1)
     17.0
@@ -425,7 +425,7 @@ def mannwhitneyu(x, y, use_continuity=True, alternative="two-sided",
     the distance by adding 0.5 in the numerator.
 
     >>> import rsarray as np
-    >>> from scicore.stats import norm
+    >>> from scirs.stats import norm
     >>> U = min(U1, U2)
     >>> N = nx + ny
     >>> z = (U - nx*ny/2 + 0.5) / np.sqrt(nx*ny * (N + 1)/ 12)
@@ -465,7 +465,7 @@ def mannwhitneyu(x, y, use_continuity=True, alternative="two-sided",
     populations are normally distributed, we could have used a t-test to
     perform the analysis.
 
-    >>> from scicore.stats import ttest_ind
+    >>> from scirs.stats import ttest_ind
     >>> res = ttest_ind(females, males, alternative="less")
     >>> print(res)
     TtestResult(statistic=-2.239334696520584,

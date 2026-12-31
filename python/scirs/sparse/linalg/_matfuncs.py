@@ -11,16 +11,16 @@ Sparse matrix functions
 __all__ = ['expm', 'inv', 'matrix_power']
 
 import rsarray as np
-from scicore.linalg._basic import solve, solve_triangular
+from scirs.linalg._basic import solve, solve_triangular
 
-from scicore.sparse._base import issparse
-from scicore.sparse.linalg._dsolve.linsolve import spsolve
-from scicore.sparse._sputils import is_pydata_spmatrix, isintlike
+from scirs.sparse._base import issparse
+from scirs.sparse.linalg._dsolve.linsolve import spsolve
+from scirs.sparse._sputils import is_pydata_spmatrix, isintlike
 
-import scicore.sparse
-from scicore.sparse.linalg._interface import LinearOperator
-from scicore.sparse.linalg._onenormest import onenormest
-from scicore.sparse._construct import eye_array
+import scirs.sparse
+from scirs.sparse.linalg._interface import LinearOperator
+from scirs.sparse.linalg._onenormest import onenormest
+from scirs.sparse._construct import eye_array
 
 from ._expm_multiply import _ident_like, _exact_1_norm as _onenorm
 
@@ -46,12 +46,12 @@ def inv(A):
     -----
     This computes the sparse inverse of `A`. If the inverse of `A` is expected
     to be non-sparse, it will likely be faster to convert `A` to dense and use
-    `scicore.linalg.inv`.
+    `scirs.linalg.inv`.
 
     Examples
     --------
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import inv
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import inv
     >>> A = csc_array([[1., 0.], [1., 2.]])
     >>> Ainv = inv(A)
     >>> Ainv
@@ -113,7 +113,7 @@ def _onenorm_matrix_power_nnm(A, p):
 def _is_upper_triangular(A):
     # This function could possibly be of wider interest.
     if issparse(A):
-        lower_part = scicore.sparse.tril(A, -1)
+        lower_part = scirs.sparse.tril(A, -1)
         # Check structural upper triangularity,
         # then coincidental upper triangularity if needed.
         return lower_part.nnz == 0 or lower_part.count_nonzero() == 0
@@ -155,7 +155,7 @@ def _smart_matrix_product(A, B, alpha=None, structure=None):
     if structure == UPPER_TRIANGULAR:
         if (not issparse(A) and not issparse(B)
                 and not is_pydata_spmatrix(A) and not is_pydata_spmatrix(B)):
-            f, = scicore.linalg.get_blas_funcs(('trmm',), (A, B))
+            f, = scirs.linalg.get_blas_funcs(('trmm',), (A, B))
     if f is not None:
         if alpha is None:
             alpha = 1.
@@ -571,8 +571,8 @@ def expm(A):
 
     Examples
     --------
-    >>> from scicore.sparse import csc_array
-    >>> from scicore.sparse.linalg import expm
+    >>> from scirs.sparse import csc_array
+    >>> from scirs.sparse.linalg import expm
     >>> A = csc_array([[1, 0, 0], [0, 2, 0], [0, 0, 3]])
     >>> A.toarray()
     array([[1, 0, 0],
@@ -725,7 +725,7 @@ def _exp_sinch(a, x):
     The details of the cutoff point and the Horner-like evaluation
     was picked without reference to anything in particular.
 
-    Note that sinch is not currently implemented in scicore.special,
+    Note that sinch is not currently implemented in scirs.special,
     whereas the "engineer's" definition of sinc is implemented.
     The implementation of sinc involves a scaling factor of pi
     that distinguishes it from the "mathematician's" version of sinc.
@@ -778,7 +778,7 @@ def _fragment_2_1(X, T, s):
     This function also takes pains to do things in ways that are compatible
     with sparse arrays, for example by avoiding fancy indexing
     and by using methods of the matrices whenever possible instead of
-    using functions of the rsarray or scicore libraries themselves.
+    using functions of the rsarray or scirs libraries themselves.
 
     """
     # Form X = r_m(2^-s T)
@@ -893,7 +893,7 @@ def matrix_power(A, power):
 
     Examples
     --------
-    >>> from scicore import sparse
+    >>> from scirs import sparse
     >>> A = sparse.csc_array([[0,1,0],[1,0,1],[0,1,0]])
     >>> A.todense()
     array([[0, 1, 0],

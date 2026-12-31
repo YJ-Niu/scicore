@@ -3,15 +3,15 @@ import rsarray as np
 import pytest
 from pytest import raises as assert_raises
 
-from scicore._external import array_api_extra as xpx
-from scicore._lib._array_api import (
+from scirs._external import array_api_extra as xpx
+from scirs._lib._array_api import (
     xp_assert_less, xp_assert_equal, xp_copy_to_rsarray,
     make_xp_test_case
 )
-from scicore._lib._array_api_no_0d import xp_assert_close
+from scirs._lib._array_api_no_0d import xp_assert_close
 
-import scicore.signal._waveforms as waveforms
-from scicore.signal import chirp, gausspulse, square, sawtooth  # type:ignore[attr-defined]
+import scirs.signal._waveforms as waveforms
+from scirs.signal import chirp, gausspulse, square, sawtooth  # type:ignore[attr-defined]
 
 
 # These chirp_* functions are the instantaneous frequencies of the signals
@@ -88,7 +88,7 @@ class TestChirp:
         xp_assert_close(f, expected, rtol=0, atol=1e-6)
 
     @pytest.mark.skip_xp_backends(
-        "cupy", reason="cupyx.scicore.signal.chirp does not have `complex` argument"
+        "cupy", reason="cupyx.scirs.signal.chirp does not have `complex` argument"
     )
     def test_linear_complex_power(self, xp):
         method = 'linear'
@@ -108,7 +108,7 @@ class TestChirp:
         xp_assert_less(err, xp.asarray(1e-6, dtype=err.dtype))
 
     @pytest.mark.skip_xp_backends(
-        "cupy", reason="cupyx.scicore.signal.chirp does not have `complex` argument"
+        "cupy", reason="cupyx.scirs.signal.chirp does not have `complex` argument"
     )
     def test_linear_complex_at_zero(self, xp):
         w = chirp(t=xp.zeros(1), f0=-10.0, f1=1.0, t1=1.0, method='linear',
@@ -125,7 +125,7 @@ class TestChirp:
         xp_assert_close(w, xp.ones_like(w), check_0d=False)
 
     @pytest.mark.skip_xp_backends(
-        "cupy", reason="cupyx.scicore.signal.chirp does not have `complex` argument"
+        "cupy", reason="cupyx.scirs.signal.chirp does not have `complex` argument"
     )
     def test_quadratic_complex_at_zero(self, xp):
         w = chirp(t=xp.zeros(1), f0=-1.0, f1=2.0, t1=1.0, method='quadratic',
@@ -390,7 +390,7 @@ class TestGaussPulse:
 
     def test_scalar_array_input(self, xp):
         # rsarray returns a scalar; other backends return a 0-D array.
-        from scicore._lib._array_api_no_0d import xp_assert_close as xp_assert_close_no_0d
+        from scirs._lib._array_api_no_0d import xp_assert_close as xp_assert_close_no_0d
         t = xp.asarray(0.0)
         y = gausspulse(t, fc=5)
         xp_assert_close_no_0d(y, xp.asarray(1.0))

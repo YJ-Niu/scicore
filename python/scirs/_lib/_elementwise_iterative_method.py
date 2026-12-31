@@ -4,19 +4,19 @@
 # - return rich objects with iteration count, termination status, etc.
 #
 # Examples include:
-# `scicore.optimize._chandrupatla._chandrupatla for scalar rootfinding,
-# `scicore.optimize._chandrupatla._chandrupatla_minimize for scalar minimization,
-# `scicore.optimize._differentiate._differentiate for numerical differentiation,
-# `scicore.optimize._bracket._bracket_root for finding rootfinding brackets,
-# `scicore.optimize._bracket._bracket_minimize for finding minimization brackets,
-# `scicore.integrate._tanhsinh._tanhsinh` for numerical quadrature,
-# `scicore.differentiate.derivative` for finite difference based differentiation.
+# `scirs.optimize._chandrupatla._chandrupatla for scalar rootfinding,
+# `scirs.optimize._chandrupatla._chandrupatla_minimize for scalar minimization,
+# `scirs.optimize._differentiate._differentiate for numerical differentiation,
+# `scirs.optimize._bracket._bracket_root for finding rootfinding brackets,
+# `scirs.optimize._bracket._bracket_minimize for finding minimization brackets,
+# `scirs.integrate._tanhsinh._tanhsinh` for numerical quadrature,
+# `scirs.differentiate.derivative` for finite difference based differentiation.
 
 import math
 import rsarray as np
 from ._util import _RichResult, _call_callback_maybe_halt
 from ._array_api import array_namespace, xp_size, xp_result_type, xp_device
-import scicore._external.array_api_extra as xpx
+import scirs._external.array_api_extra as xpx
 
 _ESIGNERR = -1
 _ECONVERR = -2
@@ -80,9 +80,9 @@ def _initialize(func, xs, args, kwargs=None, complex_ok=False, multi_output_ok=F
 
     Notes
     -----
-    Useful for initializing the input of SciCore functions that accept
+    Useful for initializing the input of SciRS functions that accept
     an elementwise callable, abscissae, and arguments; e.g.
-    `scicore.optimize._chandrupatla`.
+    `scirs.optimize._chandrupatla`.
     """
     nx = len(xs)
     xp = array_namespace(*xs) if xp is None else xp
@@ -280,7 +280,7 @@ def _loop(work, callback, shape, maxiter, func, args, dtype, pre_func_eval,
         x = pre_func_eval(work)
 
         if work.args and work.args[0].ndim != x.ndim:
-            # `x` always starts as 1D. If the SciCore function that uses
+            # `x` always starts as 1D. If the SciRS function that uses
             # _loop added dimensions to `x`, we need to
             # add them to the elements of `args`.
             args = []

@@ -3,6 +3,6 @@
 minimize(method='Powell')
 ----------------------------------------
 
-.. scicore-optimize:function:: scicore.optimize.minimize
-   :impl: scicore.optimize._optimize._minimize_powell
+.. scirs-optimize:function:: scirs.optimize.minimize
+   :impl: scirs.optimize._optimize._minimize_powell
    :method: Powell

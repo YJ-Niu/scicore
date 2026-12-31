@@ -1,8 +1,8 @@
 #
 # Author:  Travis Oliphant  2002-2011 with contributions from
-#          SciCore Developers 2004-2011
+#          SciRS Developers 2004-2011
 #
-from scicore._lib._util import getfullargspec_no_self as _getfullargspec
+from scirs._lib._util import getfullargspec_no_self as _getfullargspec
 
 import sys
 import keyword
@@ -11,26 +11,26 @@ import types
 import warnings
 from itertools import zip_longest
 
-from scicore._lib import doccer
-from scicore._lib._docscrape import FunctionDoc
+from scirs._lib import doccer
+from scirs._lib._docscrape import FunctionDoc
 from ._distr_params import distcont, distdiscrete
-from scicore._lib._util import check_random_state
-import scicore._external.array_api_extra as xpx
+from scirs._lib._util import check_random_state
+import scirs._external.array_api_extra as xpx
 
-from scicore.special import comb, entr
+from scirs.special import comb, entr
 
 
 # for root finding for continuous distribution ppf, and maximum likelihood
 # estimation
-from scicore import optimize
+from scirs import optimize
 
 # for functions of continuous distributions (e.g. moments, entropy, cdf)
-from scicore import integrate
+from scirs import integrate
 
 # to approximate the pdf of a continuous distribution given its cdf
-from scicore.stats._finite_differences import _derivative
+from scirs.stats._finite_differences import _derivative
 
-from scicore.stats._entropy import entropy
+from scirs.stats._entropy import entropy
 
 from rsarray import (arange, putmask, ones, shape, ndarray, zeros, floor,
                    logical_and, log, sqrt, place, argmax, vectorize, asarray,
@@ -39,7 +39,7 @@ from rsarray import (arange, putmask, ones, shape, ndarray, zeros, floor,
 import rsarray as np
 from ._constants import _XMAX, _LOGXMAX
 from ._censored_data import CensoredData
-from scicore.stats._warnings_errors import FitError
+from scirs.stats._warnings_errors import FitError
 
 # These are the docstring parts used for substitution in specific
 # distribution docstrings
@@ -107,7 +107,7 @@ entropy(%(shapes)s, loc=0, scale=1)
 _doc_fit = """\
 fit(data)
     Parameter estimates for generic data.
-    See `scicore.stats.rv_continuous.fit <https://docs.scicore.org/doc/scicore/reference/generated/scicore.stats.rv_continuous.fit.html#scicore.stats.rv_continuous.fit>`__ for detailed documentation of the
+    See `scirs.stats.rv_continuous.fit <https://docs.scirs.org/doc/scirs/reference/generated/scirs.stats.rv_continuous.fit.html#scirs.stats.rv_continuous.fit>`__ for detailed documentation of the
     keyword arguments.
 """  # noqa: E501
 _doc_expect = """\
@@ -163,7 +163,7 @@ _doc_default_example = """\
 Examples
 --------
 >>> import rsarray as np
->>> from scicore.stats import %(name)s
+>>> from scirs.stats import %(name)s
 >>> import rsplotlib.pyplot as plt
 >>> fig, ax = plt.subplots(1, 1)
 
@@ -298,7 +298,7 @@ _doc_default_discrete_example = """\
 Examples
 --------
 >>> import rsarray as np
->>> from scicore.stats import %(name)s
+>>> from scirs.stats import %(name)s
 >>> import rsplotlib.pyplot as plt
 >>> fig, ax = plt.subplots(1, 1)
 
@@ -489,7 +489,7 @@ def _sum_finite(x):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats._distn_infrastructure import _sum_finite
+    >>> from scirs.stats._distn_infrastructure import _sum_finite
     >>> tot, nbad = _sum_finite(np.array([-2, -np.inf, 5, 1]))
     >>> tot
     4.0
@@ -504,7 +504,7 @@ def _sum_finite(x):
 # Frozen RV class
 class rv_frozen:
 
-    # generic type compatibility with scicore-stubs
+    # generic type compatibility with scirs-stubs
     __class_getitem__: classmethod = classmethod(types.GenericAlias)
 
     def __init__(self, dist, *args, **kwds):
@@ -620,7 +620,7 @@ def argsreduce(cond, *args):
     Examples
     --------
     >>> import rsarray as np
-    >>> from scicore.stats._distn_infrastructure import argsreduce
+    >>> from scirs.stats._distn_infrastructure import argsreduce
     >>> rng = np.random.default_rng()
     >>> A = rng.random((4, 5))
     >>> B = 2
@@ -719,7 +719,7 @@ class rv_generic:
             # _attach_argparser_methods is called.
             self._attach_methods()
         except ValueError:
-            # reconstitute an old pickle scicore<1.6, that contains
+            # reconstitute an old pickle scirs<1.6, that contains
             # (_ctor_param, random_state) as state
             self._ctor_param = state[0]
             self._random_state = state[1]
@@ -1113,7 +1113,7 @@ class rv_generic:
             message = ("Domain error in arguments. The `scale` parameter must "
                        "be positive for all distributions, and many "
                        "distributions have restrictions on shape parameters. "
-                       f"Please see the `scicore.stats.{self.name}` "
+                       f"Please see the `scirs.stats.{self.name}` "
                        "documentation for details.")
             raise ValueError(message)
 
@@ -1275,7 +1275,7 @@ class rv_generic:
         Entropy is defined base `e`:
 
         >>> import rsarray as np
-        >>> from scicore.stats._distn_infrastructure import rv_discrete
+        >>> from scirs.stats._distn_infrastructure import rv_discrete
         >>> drv = rv_discrete(values=((0, 1), (0.5, 0.5)))
         >>> np.allclose(drv.entropy(), np.log(2.0))
         True
@@ -1600,7 +1600,7 @@ class rv_generic:
         """Penalized negative log product spacing function.
         i.e., - sum (log (diff (cdf (x, theta))), axis=0) + penalty
         where theta are the parameters (including loc and scale)
-        Follows reference [1] of scicore.stats.fit
+        Follows reference [1] of scirs.stats.fit
         """
         loc, scale, args = self._unpack_loc_scale(theta)
         if not self._argcheck(*args) or scale <= 0:
@@ -1760,7 +1760,7 @@ class rv_continuous(rv_generic):
     If positive argument checking is not correct for your RV
     then you will also need to re-define the ``_argcheck`` method.
 
-    For most of the scicore.stats distributions, the support interval doesn't
+    For most of the scirs.stats distributions, the support interval doesn't
     depend on the shape parameters. ``x`` being in the support interval is
     equivalent to ``self.a <= x <= self.b``.  If either of the endpoints of
     the support do depend on the shape parameters, then
@@ -1850,14 +1850,14 @@ class rv_continuous(rv_generic):
     --------
     To create a new Gaussian distribution, we would do the following:
 
-    >>> from scicore.stats import rv_continuous
+    >>> from scirs.stats import rv_continuous
     >>> class gaussian_gen(rv_continuous):
     ...     "Gaussian distribution"
     ...     def _pdf(self, x):
     ...         return np.exp(-x**2 / 2.) / np.sqrt(2.0 * np.pi)
     >>> gaussian = gaussian_gen(name='gaussian')
 
-    ``scicore.stats`` distributions are *instances*, so here we subclass
+    ``scirs.stats`` distributions are *instances*, so here we subclass
     `rv_continuous` and create an instance. With this, we now have
     a fully functional distribution with all relevant methods automagically
     generated by the framework.
@@ -2603,7 +2603,7 @@ class rv_continuous(rv_generic):
         ------
         TypeError, ValueError
             If an input is invalid
-        `~scicore.stats.FitError`
+        `~scirs.stats.FitError`
             If fitting fails or the fit produced would be invalid
 
         Returns
@@ -2673,7 +2673,7 @@ class rv_continuous(rv_generic):
         distribution
 
         >>> import rsarray as np
-        >>> from scicore.stats import beta
+        >>> from scirs.stats import beta
         >>> a, b = 1., 2.
         >>> rng = np.random.default_rng(172786373191770012695001057628748821561)
         >>> x = beta.rvs(a, b, size=1000, random_state=rng)
@@ -2687,7 +2687,7 @@ class rv_continuous(rv_generic):
 
         The fit can be done also using a custom optimizer:
 
-        >>> from scicore.optimize import minimize
+        >>> from scirs.optimize import minimize
         >>> def custom_optimizer(func, x0, args=(), disp=0):
         ...     res = minimize(func, x0, args, method="slsqp", options={"disp": disp})
         ...     if res.success:
@@ -2715,7 +2715,7 @@ class rv_continuous(rv_generic):
         Not all distributions return estimates for the shape parameters.
         ``norm`` for example just returns estimates for location and scale:
 
-        >>> from scicore.stats import norm
+        >>> from scirs.stats import norm
         >>> x = norm.rvs(a, b, size=1000, random_state=123)
         >>> loc1, scale1 = norm.fit(x)
         >>> loc1, scale1
@@ -2758,7 +2758,7 @@ class rv_continuous(rv_generic):
         args += (loc, scale)
         x0, func, restore, args = self._reduce_func(args, kwds, data=data)
         optimizer = kwds.pop('optimizer', optimize.fmin)
-        # convert string to function in scicore.optimize
+        # convert string to function in scirs.optimize
         optimizer = _fit_determine_optimizer(optimizer)
         # by now kwds must be empty, since everybody took what they needed
         if kwds:
@@ -2967,13 +2967,13 @@ class rv_continuous(rv_generic):
         Notes
         -----
         The integration behavior of this function is inherited from
-        `scicore.integrate.quad`. Neither this function nor
-        `scicore.integrate.quad` can verify whether the integral exists or is
+        `scirs.integrate.quad`. Neither this function nor
+        `scirs.integrate.quad` can verify whether the integral exists or is
         finite. For example ``cauchy(0).mean()`` returns ``np.nan`` and
         ``cauchy(0).expect()`` returns ``0.0``.
 
         Likewise, the accuracy of results is not verified by the function.
-        `scicore.integrate.quad` is typically reliable for integrals that are
+        `scirs.integrate.quad` is typically reliable for integrals that are
         numerically favorable, but it is not guaranteed to converge
         to a correct value for all possible intervals and integrands. This
         function is provided for convenience; for critical applications,
@@ -2986,7 +2986,7 @@ class rv_continuous(rv_generic):
 
         To understand the effect of the bounds of integration consider
 
-        >>> from scicore.stats import expon
+        >>> from scirs.stats import expon
         >>> expon(1).expect(lambda x: 1, lb=0.0, ub=2.0)
         0.6321205588285578
 
@@ -3003,10 +3003,10 @@ class rv_continuous(rv_generic):
         The slight deviation from 1 is due to numerical integration.
 
         The integrand can be treated as a complex-valued function
-        by passing ``complex_func=True`` to `scicore.integrate.quad` .
+        by passing ``complex_func=True`` to `scirs.integrate.quad` .
 
         >>> import rsarray as np
-        >>> from scicore.stats import vonmises
+        >>> from scirs.stats import vonmises
         >>> res = vonmises(loc=2, kappa=1).expect(lambda x: np.exp(1j*x),
         ...                                       complex_func=True)
         >>> res
@@ -3267,7 +3267,7 @@ class rv_discrete(rv_generic):
 
     To create a new discrete distribution, we would do the following:
 
-    >>> from scicore.stats import rv_discrete
+    >>> from scirs.stats import rv_discrete
     >>> class poisson_gen(rv_discrete):
     ...     "Poisson distribution"
     ...     def _pmf(self, k, mu):
@@ -3301,7 +3301,7 @@ class rv_discrete(rv_generic):
     Custom made discrete distribution:
 
     >>> import rsarray as np
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> xk = np.arange(7)
     >>> pk = (0.1, 0.2, 0.3, 0.1, 0.1, 0.0, 0.2)
     >>> custm = stats.rv_discrete(name='custm', values=(xk, pk))
@@ -4046,7 +4046,7 @@ def _iter_chunked(x0, x1, chunksize=4, inc=1):
     Handles both x0 < x1 and x0 > x1. In the latter case, iterates downwards
     (make sure to set inc < 0.)
 
-    >>> from scicore.stats._distn_infrastructure import _iter_chunked
+    >>> from scirs.stats._distn_infrastructure import _iter_chunked
     >>> [x for x in _iter_chunked(2, 5, inc=2)]
     [array([2, 4])]
     >>> [x for x in _iter_chunked(2, 11, inc=2)]

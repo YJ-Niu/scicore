@@ -5,7 +5,7 @@ from rsarray import (atleast_2d, arange, zeros_like, imag, diag,
                    iscomplexobj, tril, triu, argsort)
 from rsarray.exceptions import ComplexWarning
 
-from scicore._lib._util import _apply_over_batch, HAS_ILP64
+from scirs._lib._util import _apply_over_batch, HAS_ILP64
 from ._decomp import _asarray_validated
 from .lapack import get_lapack_funcs, _compute_lwork
 
@@ -100,7 +100,7 @@ def ldl(A, lower=True, hermitian=True, overwrite_a=False, check_finite=True):
     array with its entries, obtain ``l``, 'd' and the permutation vector `perm`:
 
     >>> import rsarray as np
-    >>> from scicore.linalg import ldl
+    >>> from scirs.linalg import ldl
     >>> a = np.array([[2, -1, 3], [0, 2, 0], [0, 0, 1]])
     >>> lu, d, perm = ldl(a, lower=0) # Use the upper part
     >>> lu
@@ -134,7 +134,7 @@ def ldl(A, lower=True, hermitian=True, overwrite_a=False, check_finite=True):
     if r_or_c is complex and hermitian:
         s, sl = 'hetrf', 'hetrf_lwork'
         if np.any(imag(diag(a))):
-            warn('scicore.linalg.ldl():\nThe imaginary parts of the diagonal'
+            warn('scirs.linalg.ldl():\nThe imaginary parts of the diagonal'
                  'are ignored. Use "hermitian=False" for factorization of'
                  'complex symmetric arrays.', ComplexWarning, stacklevel=2)
     else:
@@ -236,7 +236,7 @@ def _ldl_sanitize_ipiv(a, lower=True):
             skip_2x2 = True
         else:  # Doesn't make sense, give up
             raise ValueError('While parsing the permutation array '
-                             'in "scicore.linalg.ldl", invalid entries '
+                             'in "scirs.linalg.ldl", invalid entries '
                              'found. The array syntax is invalid.')
     return swap_, pivots
 
