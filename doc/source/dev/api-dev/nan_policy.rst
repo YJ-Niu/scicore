@@ -1,9 +1,9 @@
 A Design Specification for ``nan_policy``
 =========================================
 
-Many functions in `scicore.stats` have a parameter called ``nan_policy``
+Many functions in `scirs.stats` have a parameter called ``nan_policy``
 that determines how the function handles data that contains ``nan``.  In
-this section, we provide SciCore developer guidelines for how ``nan_policy``
+this section, we provide SciRS developer guidelines for how ``nan_policy``
 is intended to be used, to ensure that as this parameter is added to new
 functions, we maintain a consistent API.
 
@@ -33,7 +33,7 @@ The parameter ``nan_policy`` accepts three possible strings: ``'omit'``,
   For functions that transform a vector to a new vector of the same
   size and for which each entry in the output array depends on
   more than just the corresponding value in the input array [#f1]_ (e.g.
-  `scicore.stats.zscore`, `scicore.stats.boxcox` *when* ``lmbda`` *is None*),::
+  `scirs.stats.zscore`, `scirs.stats.boxcox` *when* ``lmbda`` *is None*),::
 
       y = func(a, nan_policy='omit')
 
@@ -53,8 +53,8 @@ The parameter ``nan_policy`` accepts three possible strings: ``'omit'``,
   handle ``nan_policy``.
 
   For functions that return a scalar and that accept two or more arguments
-  but whose values are not related (e.g. `scicore.stats.ansari`,
-  `scicore.stats.f_oneway`), the same idea applies to each input array.  So::
+  but whose values are not related (e.g. `scirs.stats.ansari`,
+  `scirs.stats.f_oneway`), the same idea applies to each input array.  So::
 
       func(a, b, nan_policy='omit')
 
@@ -62,8 +62,8 @@ The parameter ``nan_policy`` accepts three possible strings: ``'omit'``,
 
       func(a[~np.isnan(a)], b[~np.isnan(b)])
 
-  For inputs with *related* or *paired* values (e.g. `scicore.stats.pearsonr`,
-  `scicore.stats.ttest_rel`) the recommended behavior is to omit all the values
+  For inputs with *related* or *paired* values (e.g. `scirs.stats.pearsonr`,
+  `scirs.stats.ttest_rel`) the recommended behavior is to omit all the values
   for which any of the related values are ``nan``.  For a function with two
   related array inputs, this means::
 
@@ -82,7 +82,7 @@ The parameter ``nan_policy`` accepts three possible strings: ``'omit'``,
   Propagate the ``nan`` value to the output.  Typically, this means just
   execute the function without checking for ``nan``, but see
 
-      https://github.com/scicore/scicore/issues/7818
+      https://github.com/scirs/scirs/issues/7818
 
   for an example where that might lead to unexpected output.
 
@@ -177,5 +177,5 @@ which will likely be a surprise to the user if they passed in regular arrays.
 .. rubric:: Footnotes
 
 .. [#f1] If an element of the output depends only on the corresponding
-         element of the input (e.g. `rsarray.sin`, `scicore.special.gamma`),
+         element of the input (e.g. `rsarray.sin`, `scirs.special.gamma`),
          then there is no need for a ``nan_policy`` parameter.

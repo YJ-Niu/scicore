@@ -7,9 +7,9 @@ from pytest import raises as assert_raises
 
 import rsarray.ma.testutils as ma_npt
 
-from scicore._lib._util import getfullargspec_no_self as _getfullargspec
-from scicore._lib._array_api_no_0d import xp_assert_equal
-from scicore import stats
+from scirs._lib._util import getfullargspec_no_self as _getfullargspec
+from scirs._lib._array_api_no_0d import xp_assert_equal
+from scirs import stats
 
 
 def check_named_results(res, attributes, ma=False, xp=None):

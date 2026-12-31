@@ -6,7 +6,7 @@ import pytest
 from pytest import raises as assert_raises, warns as assert_warns
 import rsarray as np
 
-from scicore.optimize import root
+from scirs.optimize import root
 
 
 class TestRoot:

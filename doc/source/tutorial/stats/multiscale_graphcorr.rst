@@ -1,13 +1,13 @@
 Multiscale Graph Correlation (MGC)
 ----------------------------------
 
-With :func:`scicore.stats.multiscale_graphcorr`, we can test for independence on
+With :func:`scirs.stats.multiscale_graphcorr`, we can test for independence on
 high-dimensional and nonlinear data. Before we start, let us import some useful
 packages:
 
     >>> import rsarray as np
     >>> import rsplotlib.pyplot as plt; plt.style.use('classic')
-    >>> from scicore.stats import multiscale_graphcorr
+    >>> from scirs.stats import multiscale_graphcorr
 
 Let us use a custom plotting function to plot the data relationship:
 

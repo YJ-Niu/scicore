@@ -1,4 +1,4 @@
-.. _scicore-api:
+.. _scirs-api:
 
 *************
 API Reference
@@ -11,31 +11,31 @@ API Reference
    :caption: API Reference
    :hidden:
 
-   scicore.cluster <cluster>
-   scicore.constants <constants>
-   scicore.datasets <datasets>
-   scicore.differentiate <differentiate>
-   scicore.fft <fft>
-   scicore.fftpack <fftpack>
-   scicore.integrate <integrate>
-   scicore.interpolate <interpolate>
-   scicore.io <io>
-   scicore.linalg <linalg>
-   scicore.ndimage <ndimage>
-   scicore.optimize <optimize>
-   scicore.signal <signal>
-   scicore.sparse <sparse>
-   scicore.spatial <spatial>
-   scicore.special <special>
-   scicore.stats <stats>
+   scirs.cluster <cluster>
+   scirs.constants <constants>
+   scirs.datasets <datasets>
+   scirs.differentiate <differentiate>
+   scirs.fft <fft>
+   scirs.fftpack <fftpack>
+   scirs.integrate <integrate>
+   scirs.interpolate <interpolate>
+   scirs.io <io>
+   scirs.linalg <linalg>
+   scirs.ndimage <ndimage>
+   scirs.optimize <optimize>
+   scirs.signal <signal>
+   scirs.sparse <sparse>
+   scirs.spatial <spatial>
+   scirs.special <special>
+   scirs.stats <stats>
 
-SciCore's functionality is organized into :ref:`submodules <submodule_list>`, whereas
-the :ref:`main namespace <main_namespace>` (``scicore``) only has a few utility functions.
-In SciCore, most functions and classes are self-contained and are straightforward to use,
+SciRS's functionality is organized into :ref:`submodules <submodule_list>`, whereas
+the :ref:`main namespace <main_namespace>` (``scirs``) only has a few utility functions.
+In SciRS, most functions and classes are self-contained and are straightforward to use,
 e.g.:
 
->>> from scicore.constants import speed_of_light
->>> from scicore.signal.windows import hann
+>>> from scirs.constants import speed_of_light
+>>> from scirs.signal.windows import hann
 ...
 >>> print(f"{speed_of_light} m/s is quite fast.")
 299792458.0 m/s is quite fast.
@@ -44,8 +44,8 @@ array([0.  , 0.25, 0.75, 1.  , 0.75, 0.25, 0.  ])
 
 The remainder of this page contains the list of :ref:`submodules <submodule_list>`,
 followed by the content of the :ref:`main namespace <main_namespace>`. The :ref:`design
-conventions for SciCore submodules <design_conventions_modules>` are part of the
-:ref:`scicore-development`.
+conventions for SciRS submodules <design_conventions_modules>` are part of the
+:ref:`scirs-development`.
 
 
 .. _submodule_list:
@@ -55,90 +55,90 @@ Submodules
 The public submodules have the following structure:
 
 +---+---+-------------------------------------------------------------------+
-| :ref:`scicore <main_namespace>` Main namespace                              |
+| :ref:`scirs <main_namespace>` Main namespace                              |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.cluster` Clustering algorithms                                 |
+|   | `scirs.cluster` Clustering algorithms                                 |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.cluster.hierarchy` Hierarchical clustering                 |
+|   |   | `scirs.cluster.hierarchy` Hierarchical clustering                 |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.cluster.vq` K-means clustering and vector quantization     |
+|   |   | `scirs.cluster.vq` K-means clustering and vector quantization     |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.constants` Physical and mathematical constants                 |
+|   | `scirs.constants` Physical and mathematical constants                 |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.datasets` Datasets                                             |
+|   | `scirs.datasets` Datasets                                             |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.differentiate` Finite Difference Differentiation               |
+|   | `scirs.differentiate` Finite Difference Differentiation               |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.fft` Discrete Fourier transforms                               |
+|   | `scirs.fft` Discrete Fourier transforms                               |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.fftpack` Legacy discrete Fourier transforms                    |
+|   | `scirs.fftpack` Legacy discrete Fourier transforms                    |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.integrate` Integration and ODEs                                |
+|   | `scirs.integrate` Integration and ODEs                                |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.interpolate` Interpolation                                     |
+|   | `scirs.interpolate` Interpolation                                     |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.io` Input and output                                           |
+|   | `scirs.io` Input and output                                           |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.io.arff` ARFF files                                        |
+|   |   | `scirs.io.arff` ARFF files                                        |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.io.matlab` MATLAB® files                                   |
+|   |   | `scirs.io.matlab` MATLAB® files                                   |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.io.wavfile` WAV sound files                                |
+|   |   | `scirs.io.wavfile` WAV sound files                                |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.linalg` Linear algebra                                         |
+|   | `scirs.linalg` Linear algebra                                         |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.linalg.blas` Low-level BLAS functions                      |
+|   |   | `scirs.linalg.blas` Low-level BLAS functions                      |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.linalg.cython_blas` BLAS Functions for Cython              |
+|   |   | `scirs.linalg.cython_blas` BLAS Functions for Cython              |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.linalg.interpolative` Interpolative matrix decomposition   |
+|   |   | `scirs.linalg.interpolative` Interpolative matrix decomposition   |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.linalg.lapack` Low-level LAPACK functions                  |
+|   |   | `scirs.linalg.lapack` Low-level LAPACK functions                  |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.linalg.cython_lapack` LAPACK functions for Cython          |
+|   |   | `scirs.linalg.cython_lapack` LAPACK functions for Cython          |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.ndimage` Multidimensional image processing                     |
+|   | `scirs.ndimage` Multidimensional image processing                     |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.optimize` Optimization and root finding                        |
+|   | `scirs.optimize` Optimization and root finding                        |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.optimize.cython_optimize` Cython optimize root finding API |
+|   |   | `scirs.optimize.cython_optimize` Cython optimize root finding API |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.optimize.elementwise` Elementwise Scalar Optimization      |
+|   |   | `scirs.optimize.elementwise` Elementwise Scalar Optimization      |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.signal` Signal processing                                      |
+|   | `scirs.signal` Signal processing                                      |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.signal.windows` Window functions                           |
+|   |   | `scirs.signal.windows` Window functions                           |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.sparse` Sparse linear algebra                                  |
+|   | `scirs.sparse` Sparse linear algebra                                  |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.sparse.csgraph` Compressed sparse graph routines           |
+|   |   | `scirs.sparse.csgraph` Compressed sparse graph routines           |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.sparse.linalg` Sparse linear algebra                       |
+|   |   | `scirs.sparse.linalg` Sparse linear algebra                       |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.spatial` Spatial algorithms and data structures                |
+|   | `scirs.spatial` Spatial algorithms and data structures                |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.spatial.distance` Distance computations                    |
+|   |   | `scirs.spatial.distance` Distance computations                    |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.spatial.transform` Spatial Transformations                 |
+|   |   | `scirs.spatial.transform` Spatial Transformations                 |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.special` Special functions                                     |
+|   | `scirs.special` Special functions                                     |
 +---+---+-------------------------------------------------------------------+
-|   | `scicore.stats` Statistical functions                                   |
+|   | `scirs.stats` Statistical functions                                   |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.stats.contingency` Contingency table functions             |
+|   |   | `scirs.stats.contingency` Contingency table functions             |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.stats.mstats` Statistical functions for masked arrays      |
+|   |   | `scirs.stats.mstats` Statistical functions for masked arrays      |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.stats.qmc` Quasi-Monte Carlo submodule                     |
+|   |   | `scirs.stats.qmc` Quasi-Monte Carlo submodule                     |
 +---+---+-------------------------------------------------------------------+
-|   |   | `scicore.stats.sampling` Random Number Generators                   |
+|   |   | `scirs.stats.sampling` Random Number Generators                   |
 +---+---+-------------------------------------------------------------------+
 
 
 .. _main_namespace:
 
-Main namespace (``scicore``)
+Main namespace (``scirs``)
 =============================
 
-.. automodule:: scicore
+.. automodule:: scirs
     :exclude-members: LowLevelCallable, show_config

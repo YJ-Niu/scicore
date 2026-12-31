@@ -3,6 +3,6 @@
 minimize(method='COBYLA')
 ----------------------------------------
 
-.. scicore-optimize:function:: scicore.optimize.minimize
-   :impl: scicore.optimize._cobyla_py._minimize_cobyla
+.. scirs-optimize:function:: scirs.optimize.minimize
+   :impl: scirs.optimize._cobyla_py._minimize_cobyla
    :method: COBYLA

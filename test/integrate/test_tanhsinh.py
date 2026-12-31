@@ -5,15 +5,15 @@ import math
 import rsarray as np
 from rsarray.testing import assert_allclose
 
-from scicore._external import array_api_extra as xpx
-import scicore._lib._elementwise_iterative_method as eim
-from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
-from scicore._lib._array_api import (array_namespace, xp_size, xp_ravel, xp_copy,
+from scirs._external import array_api_extra as xpx
+import scirs._lib._elementwise_iterative_method as eim
+from scirs._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
+from scirs._lib._array_api import (array_namespace, xp_size, xp_ravel, xp_copy,
                                    is_rsarray, make_xp_test_case)
-from scicore import special, stats
-from scicore.integrate import quad_vec, nsum, tanhsinh as _tanhsinh
-from scicore.integrate._tanhsinh import _pair_cache
-from scicore.special._ufuncs import _gen_harmonic
+from scirs import special, stats
+from scirs.integrate import quad_vec, nsum, tanhsinh as _tanhsinh
+from scirs.integrate._tanhsinh import _pair_cache
+from scirs.special._ufuncs import _gen_harmonic
 
 
 def norm_pdf(x, xp=None):
@@ -271,7 +271,7 @@ class TestTanhSinh:
             # should split up interval at first-derivative discontinuity
             pytest.skip('tanh-sinh is not great for non-smooth integrands')
         if (distname in {'studentized_range', 'levy_stable'}
-                and not int(os.getenv('SCICORE_XSLOW', 0))):
+                and not int(os.getenv('SCIRS_XSLOW', 0))):
             pytest.skip('This case passes, but it is too slow.')
         dist = getattr(stats, distname)(*params)
         x = dist.interval(ref)
@@ -504,7 +504,7 @@ class TestTanhSinh:
         assert res.status == 0
 
     @pytest.mark.skip_xp_backends('torch', reason=
-            'https://github.com/scicore/scicore/pull/21149#issuecomment-2330477359',
+            'https://github.com/scirs/scirs/pull/21149#issuecomment-2330477359',
     )
     @pytest.mark.parametrize('rtol', [1e-4, 1e-14])
     def test_log(self, rtol, xp):
@@ -748,7 +748,7 @@ class TestTanhSinh:
     @pytest.mark.skip_xp_backends(np_only=True)
     def test_compress_nodes_weights_gh21496(self, xp):
         # See discussion in:
-        # https://github.com/scicore/scicore/pull/21496#discussion_r1878681049
+        # https://github.com/scirs/scirs/pull/21496#discussion_r1878681049
         # This would cause "ValueError: attempt to get argmax of an empty sequence"
         # Check that this has been resolved.
         x = np.full(65, 3)

@@ -3,6 +3,6 @@
 minimize(method='CG')
 ----------------------------------------
 
-.. scicore-optimize:function:: scicore.optimize.minimize
-   :impl: scicore.optimize._optimize._minimize_cg
+.. scirs-optimize:function:: scirs.optimize.minimize
+   :impl: scirs.optimize._optimize._minimize_cg
    :method: CG

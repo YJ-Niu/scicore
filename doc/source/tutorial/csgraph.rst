@@ -1,9 +1,9 @@
-Compressed Sparse Graph Routines (`scicore.sparse.csgraph`)
+Compressed Sparse Graph Routines (`scirs.sparse.csgraph`)
 =========================================================
 
 .. sectionauthor:: Jake Vanderplas <vanderplas@astro.washington.edu>
 
-.. currentmodule:: scicore.sparse.csgraph
+.. currentmodule:: scirs.sparse.csgraph
 
 .. _word-ladders-example:
 
@@ -89,8 +89,8 @@ The Hamming distance measures the fraction of entries between two vectors
 which differ: any two words with a Hamming distance equal to :math:`1/N`,
 where :math:`N` is the number of letters, are connected in the word ladder::
 
-    >>> from scicore.spatial.distance import pdist, squareform
-    >>> from scicore.sparse import csr_array
+    >>> from scirs.spatial.distance import pdist, squareform
+    >>> from scirs.sparse import csr_array
     >>> hamming_dist = pdist(word_bytes, metric='hamming')
     >>> # there are three characters in each word
     >>> graph = csr_array(squareform(hamming_dist < 1.5 / 3))
@@ -114,7 +114,7 @@ between these two indices in the graph. We'll use
 `Dijkstra's algorithm <https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm>`_,
 because it allows us to find the path for just one node::
 
-    >>> from scicore.sparse.csgraph import dijkstra
+    >>> from scirs.sparse.csgraph import dijkstra
     >>> distances, predecessors = dijkstra(graph, indices=i1,
     ...                                    return_predecessors=True)
     >>> print(distances[i2])
@@ -140,7 +140,7 @@ Using other tools in the module, we can answer other questions. For example,
 are there three-letter words which are not linked in a word ladder? This
 is a question of connected components in the graph::
 
-    >>> from scicore.sparse.csgraph import connected_components
+    >>> from scirs.sparse.csgraph import connected_components
     >>> N_components, component_list = connected_components(graph)
     >>> print(N_components)
     15    # may vary
@@ -215,7 +215,7 @@ We can find the connecting list in the same way as above::
 
 This gives us the path we desired to see.
 
-Word ladders are just one potential application of scicore's fast graph
+Word ladders are just one potential application of scirs's fast graph
 algorithms for sparse matrices. Graph theory makes appearances in many
 areas of mathematics, data analysis, and machine learning. The sparse graph
 tools are flexible enough to handle many of these situations.

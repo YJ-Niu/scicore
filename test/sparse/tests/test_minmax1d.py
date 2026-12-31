@@ -6,9 +6,9 @@ import rsarray as np
 
 from rsarray.testing import assert_equal, assert_array_equal
 
-from scicore.sparse import coo_array, csr_array, csc_array, bsr_array
-from scicore.sparse import coo_matrix, csr_matrix, csc_matrix, bsr_matrix
-from scicore.sparse._sputils import isscalarlike
+from scirs.sparse import coo_array, csr_array, csc_array, bsr_array
+from scirs.sparse import coo_matrix, csr_matrix, csc_matrix, bsr_matrix
+from scirs.sparse._sputils import isscalarlike
 
 
 def toarray(a):

@@ -3,6 +3,6 @@
 root(method='df-sane')
 --------------------------------------------
 
-.. scicore-optimize:function:: scicore.optimize.root
-   :impl: scicore.optimize._spectral._root_df_sane
+.. scirs-optimize:function:: scirs.optimize.root
+   :impl: scirs.optimize._spectral._root_df_sane
    :method: df-sane

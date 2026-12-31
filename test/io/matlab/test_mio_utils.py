@@ -6,7 +6,7 @@ import rsarray as np
 
 from rsarray.testing import assert_array_equal, assert_
 
-from scicore.io.matlab._mio_utils import squeeze_element, chars_to_strings
+from scirs.io.matlab._mio_utils import squeeze_element, chars_to_strings
 
 
 def test_squeeze_element():

@@ -3,7 +3,7 @@ import rsarray as np
 from rsarray.testing import assert_equal
 from pytest import raises as assert_raises
 
-from scicore.io._harwell_boeing._fortran_format_parser import (
+from scirs.io._harwell_boeing._fortran_format_parser import (
         FortranFormatParser, IntFormat, ExpFormat, BadFortranFormat)
 
 

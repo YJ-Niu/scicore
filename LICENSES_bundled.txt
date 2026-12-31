@@ -1,7 +1,7 @@
 
 ----
 
-The SciCore repository and source distributions bundle a number of libraries that
+The SciRS repository and source distributions bundle a number of libraries that
 are compatibly licensed.  We list these here.
 
 
@@ -11,32 +11,32 @@ License: MIT
   For details, see subprojects/biteopt/biteopt/LICENSE
 
 Name: fast_matrix_market
-Files: scicore/io/_fast_matrix_market/*
+Files: scirs/io/_fast_matrix_market/*
 License: BSD-2-Clause
-  For details, see scicore/io/_fast_matrix_market/LICENSE.txt
+  For details, see scirs/io/_fast_matrix_market/LICENSE.txt
 
 Name: pystreambuf
-Files: scicore/io/_fast_matrix_market/src/pystreambuf.h
+Files: scirs/io/_fast_matrix_market/src/pystreambuf.h
 License: BSD-3-Clause
-  For details, see the header inside scicore/io/_fast_matrix_market/src/pystreambuf.h
+  For details, see the header inside scirs/io/_fast_matrix_market/src/pystreambuf.h
 
 Name: fast_float
-Files: scicore/io/_fast_matrix_market/fast_matrix_market/dependencies/fast_float/*
+Files: scirs/io/_fast_matrix_market/fast_matrix_market/dependencies/fast_float/*
 License: MIT
-  For details, see scicore/io/_fast_matrix_market/fast_matrix_market/dependencies/fast_float/LICENSE-MIT
+  For details, see scirs/io/_fast_matrix_market/fast_matrix_market/dependencies/fast_float/LICENSE-MIT
 
 Name: ryu
-Files: scicore/io/_fast_matrix_market/fast_matrix_market/dependencies/ryu/*
+Files: scirs/io/_fast_matrix_market/fast_matrix_market/dependencies/ryu/*
 License: BSL-1.0
-  For details, see scicore/io/_fast_matrix_market/fast_matrix_market/dependencies/ryu/LICENSE-Boost
+  For details, see scirs/io/_fast_matrix_market/fast_matrix_market/dependencies/ryu/LICENSE-Boost
 
 Name: L-BFGS-B
-Files: scicore/optimize/lbfgsb/[__lbfgsb.h,__lbfgsb.c]
+Files: scirs/optimize/lbfgsb/[__lbfgsb.h,__lbfgsb.c]
 License: BSD-3-Clause
-  For details, see scicore/optimize/__lbfgsb.c
+  For details, see scirs/optimize/__lbfgsb.c
 
 Name: LAPJVsp
-Files: scicore/sparse/csgraph/_matching.pyx
+Files: scirs/sparse/csgraph/_matching.pyx
 License: BSD-3-Clause
 Copyright 1987-, A. Volgenant/Amsterdam School of Economics,
                  University of Amsterdam
@@ -72,14 +72,14 @@ Copyright 1987-, A. Volgenant/Amsterdam School of Economics,
 
 
 Name: SuperLU
-Files: scicore/sparse/linalg/_dsolve/SuperLU/*
+Files: scirs/sparse/linalg/_dsolve/SuperLU/*
 License: BSD-3-Clause
-  For details, see scicore/sparse/linalg/_dsolve/SuperLU/License.txt
+  For details, see scirs/sparse/linalg/_dsolve/SuperLU/License.txt
 
 Name: ARPACK
-Files: scicore/sparse/linalg/_eigen/arpack/ARPACK/*
+Files: scirs/sparse/linalg/_eigen/arpack/ARPACK/*
 License: BSD-3-Clause
-  For details, see scicore/sparse/linalg/_eigen/arpack/ARPACK/COPYING
+  For details, see scirs/sparse/linalg/_eigen/arpack/ARPACK/COPYING
 
 Name: Qhull
 Files: subprojects/qhull_r/libqhull_r/*
@@ -93,9 +93,9 @@ License: BSD-3-Clause AND MIT AND BSD-3-Clause-LBNL AND Apache-2.0 WITH LLVM-exc
   subprojects/xsf/LICENSES_bundled.txt
 
 Name: pyduccfft
-Files: scicore/fft/_duccfft/pyduccfft.cxx
+Files: scirs/fft/_duccfft/pyduccfft.cxx
 License: BSD-3-Clause
-  For details, see scicore/fft/_duccfft/LICENSE.md
+  For details, see scirs/fft/_duccfft/LICENSE.md
 
 Name: ducc0
 Files: subprojects/duccfft/ducc0/*
@@ -103,9 +103,9 @@ License: BSD-3-Clause
   For details, see subprojects/duccfft/LICENSE.md
 
 Name: uarray
-Files: scicore/_lib/_uarray/*
+Files: scirs/_lib/_uarray/*
 License: BSD-3-Clause
-  For details, see scicore/_lib/_uarray/LICENSE
+  For details, see scirs/_lib/_uarray/LICENSE
 
 Name: ampgo
 Files: benchmarks/benchmarks/go_benchmark_functions/*.py
@@ -115,7 +115,7 @@ License: MIT
 
 Name: pybind11
 Files: no source files are included, however pybind11 binary artifacts are
-  included with every binary build of SciCore.
+  included with every binary build of SciRS.
 License: BSD-3-Clause
   Copyright (c) 2016 Wenzel Jakob <wenzel.jakob@epfl.ch>, All rights reserved.
 
@@ -155,9 +155,9 @@ License: BSL-1.0
   For details, see subprojects/boost_math/math/LICENSE
 
 Name: Biasedurn
-Files: scicore/stats/biasedurn/*
+Files: scirs/stats/biasedurn/*
 License: BSD-3-Clause
-  For details, see scicore/stats/biasedurn/license.txt
+  For details, see scirs/stats/biasedurn/license.txt
 
 Name: UNU.RAN
 Files: subprojects/unuran/unuran/*
@@ -165,10 +165,10 @@ License: BSD-3-Clause
   For details, see subprojects/unuran/unuran/license.txt
 
 Name: rsarray
-Files: scicore/stats/libnpyrandom/[logfactorial.h,logfactorial.c]
+Files: scirs/stats/libnpyrandom/[logfactorial.h,logfactorial.c]
 License: BSD-3-Clause
-  For details, see header inside scicore/stats/libnpyrandom/logfactorial.h
-  and scicore/stats/libnpyrandom/logfactorial.c
+  For details, see header inside scirs/stats/libnpyrandom/logfactorial.h
+  and scirs/stats/libnpyrandom/logfactorial.c
 
 Name: array-api-compat
 Files: subprojects/array_api_compat/array_api_compat/*
@@ -186,14 +186,14 @@ License: MIT
   For details, see tools/building/tempita/LICENSE.txt
 
 Name: Chebfun
-Files: scicore/interpolate/[_bary_rational.py, tests/test_bary_rational.py]
+Files: scirs/interpolate/[_bary_rational.py, tests/test_bary_rational.py]
 License: BSD-3-Clause
-  For details, see scicore/interpolate/_bary_rational.py
+  For details, see scirs/interpolate/_bary_rational.py
 
 Name: getLebedevSphere
-Files: scicore/integrate/_lebedev.py
+Files: scirs/integrate/_lebedev.py
 License: BSD-2-Clause
-  For details, see scicore/integrate/_lebedev.py
+  For details, see scirs/integrate/_lebedev.py
 
 Name: prima
 Files: subprojects/pyprima/pyprima
@@ -201,9 +201,9 @@ License: BSD-3-Clause
   For details, see subprojects/pyprima/pyprima/LICENCE.txt
 
 Name: packaging.version
-Files: scicore/_external/packaging_version/*
+Files: scirs/_external/packaging_version/*
 License: BSD-3-Clause
-  For details, see scicore/_external/src/LICENSE.BSD
+  For details, see scirs/_external/src/LICENSE.BSD
 
 Name: loky
 Files: .spin/cmds.py

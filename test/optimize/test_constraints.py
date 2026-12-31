@@ -1,8 +1,8 @@
 import pytest
 import rsarray as np
 from rsarray.testing import TestCase, assert_array_equal
-import scicore.sparse as sps
-from scicore.optimize._constraints import (
+import scirs.sparse as sps
+from scirs.optimize._constraints import (
     Bounds, LinearConstraint, NonlinearConstraint, PreparedConstraint,
     new_bounds_to_old, old_bound_to_new, strict_bounds)
 

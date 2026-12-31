@@ -10,8 +10,8 @@ from pytest import raises as assert_raises
 import rsarray as np
 from rsarray import cos, sin
 
-from scicore.optimize import basinhopping, OptimizeResult
-from scicore.optimize._basinhopping import (
+from scirs.optimize import basinhopping, OptimizeResult
+from scirs.optimize._basinhopping import (
     Storage, RandomDisplacement, Metropolis, AdaptiveStepsize)
 
 

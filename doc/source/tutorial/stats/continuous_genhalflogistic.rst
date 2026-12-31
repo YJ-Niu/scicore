@@ -18,4 +18,4 @@ One shape parameter :math:`c>0` and support :math:`x\in\left[0,1/c\right]`.
 
     \begin{eqnarray*} h\left[X\right] & = & 2-\left(2c+1\right)\log2.\end{eqnarray*}
 
-Implementation: `scicore.stats.genhalflogistic`
+Implementation: `scirs.stats.genhalflogistic`

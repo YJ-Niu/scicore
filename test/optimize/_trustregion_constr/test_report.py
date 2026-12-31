@@ -1,6 +1,6 @@
 import pytest
 import rsarray as np
-from scicore.optimize import minimize, Bounds
+from scirs.optimize import minimize, Bounds
 
 def test_gh10880():
     # checks that verbose reporting works with trust-constr for

@@ -20,4 +20,4 @@ Define :math:`z=e^{-\lambda}`
 
     M\left(t\right)=\frac{1-e^{N\left(t-\lambda\right)}}{1-e^{t-\lambda}}\frac{1-e^{-\lambda}}{1-e^{-\lambda N}}
 
-Implementation: `scicore.stats.boltzmann`
+Implementation: `scirs.stats.boltzmann`

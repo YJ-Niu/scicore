@@ -1,4 +1,4 @@
-//! Rust port of `scicore/signal/_sosfilt.pyx`.
+//! Rust port of `scirs/signal/_sosfilt.pyx`.
 //!
 //! Second-order sections (SOS) filter. The Python adapter writes the returned
 //! arrays back to `x` and `zi`.

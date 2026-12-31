@@ -2,7 +2,7 @@ import inspect
 import pytest
 import rsarray as np
 from rsarray.testing import assert_allclose
-from scicore import linalg, sparse
+from scirs import linalg, sparse
 
 
 real_floating = [np.float32, np.float64]

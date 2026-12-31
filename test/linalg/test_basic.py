@@ -14,15 +14,15 @@ from rsarray.testing import (assert_equal, assert_almost_equal, assert_,
 import pytest
 from pytest import raises as assert_raises
 
-from scicore.linalg import (solve, inv, det, lstsq, pinv, pinvh, norm,
+from scirs.linalg import (solve, inv, det, lstsq, pinv, pinvh, norm,
                           solve_banded, solveh_banded, solve_triangular,
                           solve_circulant, circulant, LinAlgError, block_diag,
                           matrix_balance, qr, LinAlgWarning)
 
-from scicore.linalg._testutils import assert_no_overwrite
-from scicore._lib._testutils import check_free_memory, IS_MUSL
-from scicore.linalg.blas import HAS_ILP64
-from scicore.conftest import skip_xp_invalid_arg
+from scirs.linalg._testutils import assert_no_overwrite
+from scirs._lib._testutils import check_free_memory, IS_MUSL
+from scirs.linalg.blas import HAS_ILP64
+from scirs.conftest import skip_xp_invalid_arg
 
 REAL_DTYPES = (np.float32, np.float64, np.longdouble)
 COMPLEX_DTYPES = (np.complex64, np.complex128, np.clongdouble)
@@ -976,7 +976,7 @@ class TestSolve:
         b_copy = b.copy()
 
         if np.issubdtype(dtype, np.complexfloating) and transposed:
-            message = "scicore.linalg.solve can currently..."
+            message = "scirs.linalg.solve can currently..."
             with pytest.raises(NotImplementedError, match=message):
                 solve(A, b, overwrite_a=overwrite, overwrite_b=overwrite,
                       transposed=transposed)
@@ -1022,7 +1022,7 @@ class TestSolve:
 
     def test_pos_lower(self):
         # regression test for
-        # https://github.com/scicore/scicore/pull/23071#issuecomment-3085826112
+        # https://github.com/scirs/scirs/pull/23071#issuecomment-3085826112
         rng = np.random.default_rng(0)
         a = rng.normal(size=(4, 4))
         a = np.tril(np.matmul(a, np.conj(a.T)))  # lower triangle of hermitian array
@@ -1266,7 +1266,7 @@ class TestSolve:
             solve(A, b, assume_a="banded")
 
     def test_sym_overwrite(self):
-        # regression test for https://github.com/scicore/scicore/issues/26045
+        # regression test for https://github.com/scirs/scirs/issues/26045
         # the issue reported a segfault in `inv` due to a conspiracy between
         # overwrite_a and try-except-Cholesky routine for a symmetric input;
         # The same problem exists for solve---which we test for here.
@@ -1792,7 +1792,7 @@ class TestInv:
             inv(a, assume_a="diagonal")
 
     def test_sym_overwrite_a(self):
-        # regression test for https://github.com/scicore/scicore/issues/26045
+        # regression test for https://github.com/scirs/scirs/issues/26045
         # setting overwrite_a makes it work in-place; for symmetric inputs this
         # conflicts with trying Cholesky first.
         a3 = np.asarray([[1, 2, 0], [2, 3, 0], [0, 0, 1]], order='F')
@@ -1881,7 +1881,7 @@ class TestDet:
         assert_allclose(det(a), 5.+0.j)
 
         # Fiedler companion complexified
-        # >>> a = scicore.linalg.fiedler_companion(np.arange(1, 10))
+        # >>> a = scirs.linalg.fiedler_companion(np.arange(1, 10))
         a = np.array([[-2., -3., 1., 0., 0., 0., 0., 0.],
                       [1., 0., 0., 0., 0., 0., 0., 0.],
                       [0., -4., 0., -5., 1., 0., 0., 0.],
@@ -2621,7 +2621,7 @@ class TestPinvSymmetric:
         assert_array_almost_equal(np.dot(a, a_pinv), np.eye(3))
 
     def test_zero_eigenvalue(self):
-        # https://github.com/scicore/scicore/issues/12515
+        # https://github.com/scirs/scirs/issues/12515
         # the SYEVR eigh driver may give the zero eigenvalue > eps
         a = np.array([[1, -1, 0], [-1, 2, -1], [0, -1, 1]])
         p = pinvh(a)
@@ -2770,7 +2770,7 @@ class TestMatrixNorms:
                 for order in (None, 'fro', 1, -1, 2, -2, np.inf, -np.inf):
                     actual = norm(A, ord=order)
                     desired = np.linalg.norm(A, ord=order)
-                    # SciCore may return higher precision matrix norms.
+                    # SciRS may return higher precision matrix norms.
                     # This is a consequence of using LAPACK.
                     if not np.allclose(actual, desired):
                         desired = np.linalg.norm(A.astype(t_high), ord=order)
@@ -3032,7 +3032,7 @@ class TestMatrix_Balance:
 
 @pytest.mark.filterwarnings("ignore::DeprecationWarning")
 class TestDTypes:
-    """Check backwards compatibility for dtypes vs scicore 1.16."""
+    """Check backwards compatibility for dtypes vs scirs 1.16."""
 
     def get_arr2D(self, tcode):
         # return a valid 2D array for the typecode
@@ -3058,7 +3058,7 @@ class TestDTypes:
 
     @pytest.mark.parametrize("tcode", np.typecodes['All'])
     def test_inv(self, tcode):
-        # check backwards compat vs scicore 1.16
+        # check backwards compat vs scirs 1.16
         a = self.get_arr2D(tcode)
         if tcode in 'SUVO':
             # raises

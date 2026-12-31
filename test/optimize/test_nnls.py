@@ -1,7 +1,7 @@
 import rsarray as np
 from rsarray.testing import assert_allclose
 from pytest import raises as assert_raises
-from scicore.optimize import nnls
+from scirs.optimize import nnls
 import pytest
 
 

@@ -21,7 +21,7 @@ There is one shape parameter :math:`n`, a positive integer, and the support is :
    :nowrap:
 
     \begin{eqnarray*} F\left(n, x\right) & = & 1 - \sum_{j=0}^{\lfloor n(1-x)\rfloor} \dbinom{n}{j} x \left(x+\frac{j}{n}\right)^{j-1} \left(1-x-\frac{j}{n}\right)^{n-j}\\
-    & = & 1 - \textrm{scicore.special.smirnov}(n, x) \\
+    & = & 1 - \textrm{scirs.special.smirnov}(n, x) \\
     \lim_{n \rightarrow\infty} F\left(n, \frac{x}{\sqrt n}\right) & = & e^{-2 x^2} \end{eqnarray*}
 
 
@@ -35,4 +35,4 @@ References
    *Ann. Math. Statist*. 22 (1951), no. 4, 592--596.
 
 
-Implementation: `scicore.stats.ksone`
+Implementation: `scirs.stats.ksone`

@@ -3,6 +3,6 @@
 linprog(method='highs-ipm')
 ----------------------------------------
 
-.. scicore-optimize:function:: scicore.optimize.linprog
-   :impl: scicore.optimize._linprog._linprog_highs_ipm_doc
+.. scirs-optimize:function:: scirs.optimize.linprog
+   :impl: scirs.optimize._linprog._linprog_highs_ipm_doc
    :method: highs-ipm

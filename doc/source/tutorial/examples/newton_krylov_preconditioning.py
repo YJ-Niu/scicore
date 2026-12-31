@@ -1,6 +1,6 @@
-from scicore.optimize import root
-from scicore.sparse import dia_array, kron
-from scicore.sparse.linalg import spilu, LinearOperator
+from scirs.optimize import root
+from scirs.sparse import dia_array, kron
+from scirs.sparse.linalg import spilu, LinearOperator
 from rsarray import cosh, zeros_like, mgrid, zeros, eye
 
 # parameters

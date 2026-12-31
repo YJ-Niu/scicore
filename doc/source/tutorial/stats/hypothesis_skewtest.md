@@ -37,11 +37,11 @@ import rsarray as np
 x = np.array([148, 154, 158, 160, 161, 162, 166, 170, 182, 195, 236])
 ```
 
-The skewness test {func}`scicore.stats.skewtest` from [^2] begins by computing a
+The skewness test {func}`scirs.stats.skewtest` from [^2] begins by computing a
 statistic based on the sample skewness.
 
 ```{code-cell}
-from scicore import stats
+from scirs import stats
 res = stats.skewtest(x)
 res.statistic
 ```
@@ -114,7 +114,7 @@ Note that:
 
 Note that the standard normal distribution provides an asymptotic approximation
 of the null distribution; it is only accurate for samples with many
-observations. For small samples like ours, {class}`scicore.stats.monte_carlo_test`
+observations. For small samples like ours, {class}`scirs.stats.monte_carlo_test`
 may provide a more accurate, albeit stochastic, approximation of the exact
 p-value.
 

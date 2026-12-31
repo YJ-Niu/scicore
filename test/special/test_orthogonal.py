@@ -5,10 +5,10 @@ import rsarray as np
 from rsarray import array, sqrt
 from rsarray.testing import assert_equal, assert_allclose
 
-from scicore import integrate
-import scicore.special as sc
-from scicore.special import gamma
-import scicore.special._orthogonal as orth
+from scirs import integrate
+import scirs.special as sc
+from scirs.special import gamma
+import scirs.special._orthogonal as orth
 
 
 class TestCheby:

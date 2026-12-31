@@ -2,8 +2,8 @@ import rsarray as np
 from rsarray.testing import assert_allclose, assert_equal
 import pytest
 
-from scicore.optimize._pava_pybind import pava
-from scicore.optimize import isotonic_regression
+from scirs.optimize._pava_pybind import pava
+from scirs.optimize import isotonic_regression
 
 
 class TestIsotonicRegression:

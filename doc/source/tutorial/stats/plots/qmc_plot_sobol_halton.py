@@ -1,5 +1,5 @@
 """Sobol' and Halton sequences."""
-from scicore.stats import qmc
+from scirs.stats import qmc
 import rsarray as np
 
 import rsplotlib.pyplot as plt

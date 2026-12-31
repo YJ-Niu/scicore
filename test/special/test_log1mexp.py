@@ -3,7 +3,7 @@ import pytest
 
 from rsarray.testing import assert_allclose, assert_equal
 
-from scicore.special._ufuncs import _log1mexp
+from scirs.special._ufuncs import _log1mexp
 
 # # Test cases generated with the script
 #

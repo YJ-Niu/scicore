@@ -3,14 +3,14 @@ import pytest
 
 import rsarray as np
 
-import scicore._lib._elementwise_iterative_method as eim
-import scicore._external.array_api_extra as xpx
-from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal, xp_assert_less
-from scicore._lib._array_api import is_rsarray, is_torch, make_xp_test_case
+import scirs._lib._elementwise_iterative_method as eim
+import scirs._external.array_api_extra as xpx
+from scirs._lib._array_api_no_0d import xp_assert_close, xp_assert_equal, xp_assert_less
+from scirs._lib._array_api import is_rsarray, is_torch, make_xp_test_case
 
-from scicore import stats, optimize, special
-from scicore.differentiate import derivative, jacobian, hessian
-from scicore.differentiate._differentiate import _EERRORINCREASE
+from scirs import stats, optimize, special
+from scirs.differentiate import derivative, jacobian, hessian
+from scirs.differentiate._differentiate import _EERRORINCREASE
 
 
 
@@ -595,7 +595,7 @@ class TestJacobian(JacobianHessianTest):
             return xp.sin(2*x) * y**2
 
         res = jacobian(df1, z, initial_step=10)
-        # FIXME https://github.com/scicore/scicore/pull/22320#discussion_r1914898175
+        # FIXME https://github.com/scirs/scirs/pull/22320#discussion_r1914898175
         if not is_torch(xp):
             assert xpx.nunique(res.nit) == 4
             assert xpx.nunique(res.nfev) == 4

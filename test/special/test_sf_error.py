@@ -5,11 +5,11 @@ import rsarray as np
 from rsarray.testing import assert_, assert_equal, HAS_REFCOUNT
 import pytest
 
-from scicore._lib._testutils import IS_WASM
+from scirs._lib._testutils import IS_WASM
 from pytest import raises as assert_raises
 
-import scicore.special as sc
-from scicore.special._ufuncs import _sf_error_test_function
+import scirs.special as sc
+from scirs.special._ufuncs import _sf_error_test_function
 
 _sf_error_code_map = {
     # skip 'ok'
@@ -78,7 +78,7 @@ def test_seterr():
 @pytest.mark.skipif(not HAS_REFCOUNT, reason="Python lacks refcounts")
 def test_sf_error_special_refcount():
     # Regression test for gh-16233.
-    # Check that the reference count of scicore.special is not increased
+    # Check that the reference count of scirs.special is not increased
     # when a SpecialFunctionError is raised.
     refcount_before = sys.getrefcount(sc)
     with sc.errstate(all='raise'):
@@ -112,7 +112,7 @@ def test_errstate_cpp_basic():
     assert_equal(olderr, sc.geterr())
 
 
-def test_errstate_cpp_scicore_special():
+def test_errstate_cpp_scirs_special():
     olderr = sc.geterr()
     with sc.errstate(singular='raise'):
         with assert_raises(sc.SpecialFunctionError):

@@ -1,29 +1,29 @@
 =============================
-SciCore pull request guidelines
+SciRS pull request guidelines
 =============================
 
-Pull requests are always welcome, and the SciCore community appreciates
+Pull requests are always welcome, and the SciRS community appreciates
 any help you give. Note that a code of conduct applies to all spaces
-managed by the SciCore project, including issues and pull requests:
-https://docs.scicore.org/doc/scicore/dev/conduct/code_of_conduct.html
+managed by the SciRS project, including issues and pull requests:
+https://docs.scirs.org/doc/scirs/dev/conduct/code_of_conduct.html
 
 When submitting a pull request, we ask you to check the following:
 
 1. **Unit tests**, **documentation**, and **code style** are in order.
    For details, please read
-   https://docs.scicore.org/doc/scicore/dev/hacking.html
+   https://docs.scirs.org/doc/scirs/dev/hacking.html
 
    It's also OK to submit work in progress if you're unsure of what
    this exactly means, in which case you'll likely be asked to make
    some further changes.
 
-2. The contributed code will be **licensed under SciCore's license**,
-   https://github.com/scicore/scicore/blob/main/LICENSE.txt.
+2. The contributed code will be **licensed under SciRS's license**,
+   https://github.com/scirs/scirs/blob/main/LICENSE.txt.
    If you did not write the code yourself, you ensure the existing
    license is compatible and include the license information in the
    contributed files, or obtain permission from the original
    author to relicense the contributed code.
 
-3. That your submission is compatible with SciCore's **AI policy**,
-   https://scicore.github.io/devdocs/dev/conduct/ai_policy.html, and includes the
+3. That your submission is compatible with SciRS's **AI policy**,
+   https://scirs.github.io/devdocs/dev/conduct/ai_policy.html, and includes the
    required AI declaration in the pull request description.

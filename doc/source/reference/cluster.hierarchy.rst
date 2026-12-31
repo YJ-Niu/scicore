@@ -1,4 +1,4 @@
-.. automodule:: scicore.cluster.hierarchy
+.. automodule:: scirs.cluster.hierarchy
    :no-members:
    :no-inherited-members:
    :no-special-members:

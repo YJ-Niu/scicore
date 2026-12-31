@@ -1,8 +1,8 @@
 import rsarray as np
 import pytest
 from rsarray.testing import assert_array_almost_equal
-from scicore.sparse import csr_array
-from scicore.sparse.csgraph import csgraph_from_dense, csgraph_to_dense, reconstruct_path
+from scirs.sparse import csr_array
+from scirs.sparse.csgraph import csgraph_from_dense, csgraph_to_dense, reconstruct_path
 
 
 def test_csgraph_from_dense():

@@ -3,7 +3,7 @@
 import pytest
 import rsarray as np
 from rsarray.testing import assert_equal, assert_array_equal
-from scicore.stats import CensoredData
+from scirs.stats import CensoredData
 
 
 class TestCensoredData:

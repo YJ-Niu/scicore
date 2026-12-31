@@ -24,4 +24,4 @@ In the limiting case of :math:`n = 1`, the beta-binomial distribution reduces to
 
     f(k; 1, a, b) = \begin{cases}a / (a + b) & \text{if}\; k = 0 \\b / (a + b) & \text{if}\; k = 1\end{cases}
 
-Implementation: `scicore.stats.betabinom`
+Implementation: `scirs.stats.betabinom`

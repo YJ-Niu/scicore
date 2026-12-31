@@ -10,7 +10,7 @@ from rsarray.testing import assert_equal, assert_, assert_array_equal
 import pytest
 from pytest import raises, warns
 
-from scicore.io import wavfile
+from scirs.io import wavfile
 
 
 def datafile(fn):

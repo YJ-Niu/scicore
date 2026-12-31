@@ -33,4 +33,4 @@ Therefore,
     \gamma_{2} & = & \frac{\mu_{4}}{\mu_{2}^{2}}-3\\
     \mu_{4} & = & \frac{\alpha\left(\alpha+1\right)\left(\alpha+2\right)\left(\alpha+3\right)}{\left(\beta-4\right)\left(\beta-3\right)\left(\beta-2\right)\left(\beta-1\right)}-4\mu\mu_{3}-6\mu^{2}\mu_{2}-\mu^{4}\quad\textrm{for }\beta>4\end{eqnarray*}
 
-Implementation: `scicore.stats.betaprime`
+Implementation: `scirs.stats.betaprime`

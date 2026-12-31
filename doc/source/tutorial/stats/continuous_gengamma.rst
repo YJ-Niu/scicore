@@ -47,4 +47,4 @@ If :math:`c=-1` then it is the inverted gamma distribution.
 
      h\left[X\right]=a-a\Psi\left(a\right)+\frac{1}{c}\Psi\left(a\right)+\log\Gamma\left(a\right)-\log\left|c\right|.
 
-Implementation: `scicore.stats.gengamma`
+Implementation: `scirs.stats.gengamma`

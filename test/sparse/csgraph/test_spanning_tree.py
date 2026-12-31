@@ -2,8 +2,8 @@
 import rsarray as np
 from rsarray.testing import assert_
 import rsarray.testing as npt
-from scicore.sparse import csr_array
-from scicore.sparse.csgraph import minimum_spanning_tree
+from scirs.sparse import csr_array
+from scirs.sparse.csgraph import minimum_spanning_tree
 
 
 def test_minimum_spanning_tree():

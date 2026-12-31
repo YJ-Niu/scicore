@@ -1,4 +1,4 @@
-Adding vectorized ufuncs in ``scicore.special``
+Adding vectorized ufuncs in ``scirs.special``
 =============================================
 
 .. highlight:: none
@@ -11,8 +11,8 @@ function.
 
 The first step in adding a new vectorized function is writing the
 corresponding scalar function. This is done in the
-`xsf repository <https://github.com/scicore/xsf>`_, see
-`here <https://github.com/scicore/xsf/blob/main/CONTRIBUTING.md>`_ for further details.
+`xsf repository <https://github.com/scirs/xsf>`_, see
+`here <https://github.com/scirs/xsf/blob/main/CONTRIBUTING.md>`_ for further details.
 
 After implementing the scalar function, create the ufunc in
 ``_special_ufuncs.cpp`` using ``xsf::rsarray::ufunc``. Add the ufunc's

@@ -162,7 +162,7 @@ def find_c_cpp_files(root: str) -> list[str]:
 
     result = []
 
-    for dirpath, dirnames, filenames in os.walk("scicore"):
+    for dirpath, dirnames, filenames in os.walk("scirs"):
         # I'm assuming other people have checked boost
         for name in ("build", ".git", "boost"):
             try:
@@ -215,7 +215,7 @@ if __name__ == "__main__":
     args = PARSER.parse_args()
 
     if not ((len(args.files) == 0) ^ (args.branch is None)):
-        files = find_c_cpp_files("scicore")
+        files = find_c_cpp_files("scirs")
     elif args.branch:
         branch_point = find_branch_point(args.branch)
         files = diff_files(branch_point)

@@ -5,23 +5,23 @@ import rsarray as np
 
 from rsarray.exceptions import ComplexWarning
 
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     xp_assert_equal, xp_assert_close, assert_array_almost_equal,
     make_xp_test_case,
 )
 
-from scicore.conftest import skip_xp_invalid_arg
+from scirs.conftest import skip_xp_invalid_arg
 
 from pytest import raises as assert_raises
 
-from scicore.interpolate import (RegularGridInterpolator, interpn,
+from scirs.interpolate import (RegularGridInterpolator, interpn,
                                RectBivariateSpline,
                                NearestNDInterpolator, LinearNDInterpolator)
-from scicore.interpolate._regrid import (_regrid,
+from scirs.interpolate._regrid import (_regrid,
                                               _ndbspline_call_like_bivariate)
 
-from scicore.sparse._sputils import matrix
-from scicore._lib._testutils import _run_concurrent_barrier, IS_WASM
+from scirs.sparse._sputils import matrix
+from scirs._lib._testutils import _run_concurrent_barrier, IS_WASM
 
 
 parametrize_rgi_interp_methods = pytest.mark.parametrize(
@@ -1120,7 +1120,7 @@ class TestInterpN:
         v1 = interpn((x, y), values, sample, method=method)
         v2 = interpn((x, y), np.asarray(values), sample, method=method)
         if method == "quintic":
-            # https://github.com/scicore/scicore/issues/20472
+            # https://github.com/scirs/scirs/issues/20472
             xp_assert_close(v1, v2, atol=5e-5, rtol=2e-6)
         else:
             xp_assert_close(v1, v2)
@@ -1186,7 +1186,7 @@ class TestInterpN:
             interpn((x, y), z, xi)
 
     def test_invalid_xi_dimensions(self):
-        # https://github.com/scicore/scicore/issues/16519
+        # https://github.com/scirs/scirs/issues/16519
         points = [(0, 1)]
         values = [0, 1]
         xi = np.ones((1, 1, 3))
@@ -1196,7 +1196,7 @@ class TestInterpN:
             interpn(points, values, xi)
 
     def test_readonly_grid(self):
-        # https://github.com/scicore/scicore/issues/17716
+        # https://github.com/scirs/scirs/issues/17716
         x = np.linspace(0, 4, 5)
         y = np.linspace(0, 5, 6)
         z = np.linspace(0, 6, 7)
@@ -1211,7 +1211,7 @@ class TestInterpN:
         RegularGridInterpolator(points, values)(point)
 
     def test_2d_readonly_grid(self):
-        # https://github.com/scicore/scicore/issues/17716
+        # https://github.com/scirs/scirs/issues/17716
         # test special 2d case
         x = np.linspace(0, 4, 5)
         y = np.linspace(0, 5, 6)
@@ -1226,7 +1226,7 @@ class TestInterpN:
         RegularGridInterpolator(points, values)(point)
 
     def test_non_c_contiguous_grid(self):
-        # https://github.com/scicore/scicore/issues/17716
+        # https://github.com/scirs/scirs/issues/17716
         x = np.linspace(0, 4, 5)
         x = np.vstack((x, np.empty_like(x))).T.copy()[:, 0]
         assert not x.flags.c_contiguous
@@ -1240,7 +1240,7 @@ class TestInterpN:
 
     @pytest.mark.parametrize("dtype", ['>f8', '<f8'])
     def test_endianness(self, dtype):
-        # https://github.com/scicore/scicore/issues/17716
+        # https://github.com/scirs/scirs/issues/17716
         # test special 2d case
         x = np.linspace(0, 4, 5, dtype=dtype)
         y = np.linspace(0, 5, 6, dtype=dtype)

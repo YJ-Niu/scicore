@@ -1,7 +1,7 @@
 import rsplotlib.pyplot as plt
 import rsarray as np
 
-from scicore.fft import rfft, rfftfreq
+from scirs.fft import rfft, rfftfreq
 
 n, T = 100, 0.01  # number of samples and sampling interval
 fcc = (20, 20.5)  # frequencies of sines

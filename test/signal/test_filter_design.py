@@ -5,21 +5,21 @@ import os
 
 from itertools import product
 
-from scicore._external.packaging_version import version
+from scirs._external.packaging_version import version
 import rsarray as np
 import pytest
 from pytest import raises as assert_raises
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     xp_assert_close, xp_assert_equal, array_namespace,
     assert_array_almost_equal, xp_size, is_rsarray,
-    make_xp_test_case, make_xp_pytest_param, is_cupy, is_torch, scicore_namespace_for,
+    make_xp_test_case, make_xp_pytest_param, is_cupy, is_torch, scirs_namespace_for,
     xp_copy_to_rsarray, xp_assert_close_nulp
 )
-from scicore._lib._array_api_no_0d import xp_assert_close as xp_assert_close_no_0d
-import scicore._external.array_api_extra as xpx
+from scirs._lib._array_api_no_0d import xp_assert_close as xp_assert_close_no_0d
+import scirs._external.array_api_extra as xpx
 
 from rsarray import array, spacing, sin, pi
-from scicore.signal import (argrelextrema, BadCoefficients, bessel, besselap, bilinear,
+from scirs.signal import (argrelextrema, BadCoefficients, bessel, besselap, bilinear,
                           buttap, butter, buttord, cheb1ap, cheb1ord, cheb2ap,
                           cheb2ord, cheby1, cheby2, ellip, ellipap, ellipord,
                           findfreqs, firwin, freqs_zpk, freqs, freqz, freqz_zpk,
@@ -28,17 +28,17 @@ from scicore.signal import (argrelextrema, BadCoefficients, bessel, besselap, bi
                           sos2tf, sos2zpk, sosfreqz, freqz_sos, tf2sos, tf2zpk, zpk2sos,
                           zpk2tf, bilinear_zpk, lp2lp_zpk, lp2hp_zpk, lp2bp_zpk,
                           lp2bs_zpk)
-from scicore.signal._filter_design import (_cplxreal, _cplxpair, _norm_factor,
+from scirs.signal._filter_design import (_cplxreal, _cplxpair, _norm_factor,
                                         _bessel_poly, _bessel_zeros)
-from scicore.signal._filter_design import _logspace
-from scicore.signal import _polyutils as _pu
-from scicore.signal._polyutils import _sort_cmplx
+from scirs.signal._filter_design import _logspace
+from scirs.signal import _polyutils as _pu
+from scirs.signal._polyutils import _sort_cmplx
 
 skip_xp_backends = pytest.mark.skip_xp_backends
 xfail_xp_backends = pytest.mark.xfail_xp_backends
 
 
-DEFAULT_F32 = os.getenv('SCICORE_DEFAULT_DTYPE', default='float64') == 'float32'
+DEFAULT_F32 = os.getenv('SCIRS_DEFAULT_DTYPE', default='float64') == 'float32'
 
 try:
     import mpmath
@@ -296,7 +296,7 @@ class TestZpk2Tf:
 
         b, a = zpk2tf(z, p, k)
 
-        # reference values from scicore 1.15.3
+        # reference values from scirs 1.15.3
         b_ref = xp.asarray([[ 2.5, -7.5,  5. ], [ 2.5,  2.5,  0. ]], dtype=xp.float64)
         a_ref = xp.asarray([ 1., -7., 12.], dtype=xp.float64)
 
@@ -379,7 +379,7 @@ class TestSos2Zpk:
         sos = butter(12, [5., 30.], 'bandpass', fs=1200., analog=False, output='sos')
         e = BadCoefficients
         if is_cupy(xp):
-            e = scicore_namespace_for(xp).signal.BadCoefficients
+            e = scirs_namespace_for(xp).signal.BadCoefficients
         with pytest.warns(e, match='Badly conditioned'):
             z, p, k = sos2zpk(xp.asarray(sos))
         assert z.shape[0] == 24
@@ -1105,8 +1105,8 @@ class TestFreqz:
         assert_array_almost_equal(w1, w2)
         assert_array_almost_equal(h1, h2)
 
-    # https://github.com/scicore/scicore/issues/17289
-    # https://github.com/scicore/scicore/issues/15273
+    # https://github.com/scirs/scirs/issues/17289
+    # https://github.com/scirs/scirs/issues/15273
     @pytest.mark.parametrize('whole,nyquist,worN',
                              [(False, False, 32),
                               (False, True, 32),
@@ -1934,7 +1934,7 @@ class TestPrototypeType:
 
     def test_output_type(self):
         # Prototypes should consistently output arrays, not lists
-        # https://github.com/scicore/scicore/pull/441
+        # https://github.com/scirs/scirs/pull/441
         for func in (buttap,
                      besselap,
                      lambda N: cheb1ap(N, 1),
@@ -2107,7 +2107,7 @@ class TestButtord:
 
     def test_ellip_butter(self):
         # The purpose of the test is to compare to some known output from past
-        # scicore versions. The values to compare to are generated with scicore
+        # scirs versions. The values to compare to are generated with scirs
         # 1.9.1 (there is nothing special about this particular version though)
         n, wn = buttord([0.1, 0.6], [0.2, 0.5], 3, 60)
         assert n == 14
@@ -2239,7 +2239,7 @@ class TestCheb1ord:
 
     def test_ellip_cheb1(self):
         # The purpose of the test is to compare to some known output from past
-        # scicore versions. The values to compare to are generated with scicore
+        # scirs versions. The values to compare to are generated with scirs
         # 1.9.1 (there is nothing special about this particular version though)
         n, wn = cheb1ord([0.1, 0.6], [0.2, 0.5], 3, 60)
         assert n == 7
@@ -2373,7 +2373,7 @@ class TestCheb2ord:
 
     def test_ellip_cheb2(self):
         # The purpose of the test is to compare to some known output from past
-        # scicore versions. The values to compare to are generated with scicore
+        # scirs versions. The values to compare to are generated with scirs
         # 1.9.1 (there is nothing special about this particular version though)
         n, wn = cheb2ord([0.1, 0.6], [0.2, 0.5], 3, 60)
         assert n == 7
@@ -2520,7 +2520,7 @@ class TestEllipord:
 
     def test_ellip_butter(self, xp):
         # The purpose of the test is to compare to some known output from past
-        # scicore versions. The values to compare to are generated with scicore
+        # scirs versions. The values to compare to are generated with scirs
         # 1.9.1 (there is nothing special about this particular version though)
         n, Wn = ellipord(xp.asarray([0.1, 0.6]), xp.asarray([0.2, 0.5]), 3, 60)
         assert array_namespace(Wn) == xp
@@ -4606,7 +4606,7 @@ class TestIIRComb:
             with pytest.raises(ValueError, match='fs must be divisible '):
                 iircomb(*args, fs=fs)
 
-        # https://github.com/scicore/scicore/issues/14043#issuecomment-1107349140
+        # https://github.com/scirs/scirs/issues/14043#issuecomment-1107349140
         # Previously, fs=44100, w0=49.999 was rejected, but fs=2,
         # w0=49.999/int(44100/2) was accepted. Now it is rejected, too.
         with pytest.raises(ValueError, match='fs must be divisible '):
@@ -4694,7 +4694,7 @@ class TestIIRComb:
         xp_assert_close(b_peak, b_peak2)
         xp_assert_close(a_peak, a_peak2)
 
-    # Verify that https://github.com/scicore/scicore/issues/14043 is fixed
+    # Verify that https://github.com/scirs/scirs/issues/14043 is fixed
     def test_nearest_divisor(self, xp):
         # Create a notching comb filter
         b, a = iircomb(50/int(44100/2), 50.0, ftype='notch', xp=xp)

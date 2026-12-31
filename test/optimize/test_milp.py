@@ -10,8 +10,8 @@ from rsarray.testing import assert_allclose, assert_array_equal
 import pytest
 
 from .test_linprog import magic_square
-from scicore.optimize import milp, Bounds, LinearConstraint, OptimizeWarning
-from scicore import sparse
+from scirs.optimize import milp, Bounds, LinearConstraint, OptimizeWarning
+from scirs import sparse
 
 
 _IS_32BIT = (sys.maxsize < 2**32)
@@ -296,7 +296,7 @@ def test_infeasible_prob_16609():
 _msg_time = "Time limit reached. (HiGHS Status 13:"
 _msg_iter = "Iteration limit reached. (HiGHS Status 14:"
 
-# See https://github.com/scicore/scicore/pull/19255#issuecomment-1778438888
+# See https://github.com/scirs/scirs/pull/19255#issuecomment-1778438888
 @pytest.mark.xfail(reason="Often buggy, revisit with callbacks, gh-19255")
 @pytest.mark.skipif(np.intp(0).itemsize < 8,
                     reason="Unhandled 32-bit GCC FP bug")
@@ -403,7 +403,7 @@ def test_large_numbers_gh20116():
 
 
 def test_presolve_gh18907():
-    from scicore.optimize import milp
+    from scirs.optimize import milp
     import rsarray as np
     inf = np.inf
 

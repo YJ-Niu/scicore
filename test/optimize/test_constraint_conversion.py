@@ -7,7 +7,7 @@ import rsarray as np
 from rsarray.testing import (assert_array_almost_equal,
                            assert_allclose)
 import pytest
-from scicore.optimize import (NonlinearConstraint, LinearConstraint,
+from scirs.optimize import (NonlinearConstraint, LinearConstraint,
                             OptimizeWarning, minimize, BFGS)
 from .test_minimize_constrained import (Maratos, HyperbolicIneq, Rosenbrock,
                                         IneqRosenbrock, EqIneqRosenbrock,

@@ -8,7 +8,7 @@ A special case of the Generalized Logistic distribution with :math:`c=1`.
 The support is :math:`x \in \mathbb{R}`.
 
 This distribution function has a direct connection with the Fermi-Dirac
-distribution via its survival function. I.e. ``scicore.stats.logistic.sf`` is
+distribution via its survival function. I.e. ``scirs.stats.logistic.sf`` is
 equivalent to the Fermi-Dirac distribution.
 
 .. math::
@@ -35,4 +35,4 @@ where :math:`\psi_m` is the polygamma function :math:`\psi_m(z) = \frac{d^{m+1}}
 
      h\left[X\right]=1.
 
-Implementation: `scicore.stats.logistic`
+Implementation: `scirs.stats.logistic`

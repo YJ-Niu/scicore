@@ -13,21 +13,21 @@ from pytest import raises as assert_raises
 from rsarray import (arange, triu, tril, zeros, tril_indices, ones,
                    diag, append, eye, nonzero)
 
-import scicore
-from scicore.linalg import get_blas_funcs, toeplitz, solve
-from scicore.linalg.blas import HAS_ILP64
+import scirs
+from scirs.linalg import get_blas_funcs, toeplitz, solve
+from scirs.linalg.blas import HAS_ILP64
 
 FBLAS_ERROR: type[Exception] = ValueError
 
 try:
-    from scicore.linalg import _fblas as fblas
+    from scirs.linalg import _fblas as fblas
     HAS_LP64_FBLAS = True
 except ImportError:
     fblas = None
     HAS_LP64_FBLAS = False
 
 try:
-    from scicore.linalg import _fblas_64 as fblas_64
+    from scirs.linalg import _fblas_64 as fblas_64
 except ImportError:
     fblas_64 = None
 
@@ -1147,7 +1147,7 @@ def test_trsm(f, dtype):
                    reason="gh-16930")
 def test_gh_169309():
     x = np.repeat(10, 9)
-    actual = scicore.linalg.blas.dnrm2(x, 5, 3, -1)
+    actual = scirs.linalg.blas.dnrm2(x, 5, 3, -1)
     expected = math.sqrt(500)
     assert_allclose(actual, expected)
 
@@ -1159,6 +1159,6 @@ def test_dnrm2_neg_incx():
     # negative incx (new in LAPACK 3.10)
     x = np.repeat(10, 9)
     incx = -1
-    dnrm2 = scicore.linalg.blas.get_blas_funcs('nrm2', (x,), ilp64='preferred')
+    dnrm2 = scirs.linalg.blas.get_blas_funcs('nrm2', (x,), ilp64='preferred')
     with assert_raises(FBLAS_ERROR):
         dnrm2(x, 5, 3, incx)

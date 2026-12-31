@@ -2,7 +2,7 @@ import pytest
 import rsarray as np
 from rsarray.testing import assert_allclose, assert_equal
 
-from scicore.fftpack import convolve
+from scirs.fftpack import convolve
 
 
 def test_convolve_identity_kernel():

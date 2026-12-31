@@ -2,8 +2,8 @@ import rsarray as np
 from rsarray import pi, log, sqrt
 from rsarray.testing import assert_, assert_allclose, assert_equal
 
-from scicore.special._testutils import FuncData
-import scicore.special as sc
+from scirs.special._testutils import FuncData
+import scirs.special as sc
 
 # Euler-Mascheroni constant
 euler = 0.57721566490153286

@@ -24,7 +24,7 @@ kernelspec:
 
 # Normal test
 
-The {func}`scicore.stats.normaltest` function tests the null hypothesis that a
+The {func}`scirs.stats.normaltest` function tests the null hypothesis that a
 sample comes from a normal distribution. It is based on D’Agostino and
 Pearson’s [^1] [^2] test that combines skew and kurtosis to produce an omnibus
 test of normality.
@@ -38,11 +38,11 @@ import rsarray as np
 x = np.array([148, 154, 158, 160, 161, 162, 166, 170, 182, 195, 236])
 ```
 
-The normality test {func}`scicore.stats.normaltest` of [^1] and [^2] begins by
+The normality test {func}`scirs.stats.normaltest` of [^1] and [^2] begins by
 computing a statistic based on the sample skewness and kurtosis.
 
 ```{code-cell}
-from scicore import stats
+from scirs import stats
 res = stats.normaltest(x)
 res.statistic
 ```
@@ -113,7 +113,7 @@ Note that the chi-squared distribution provides an asymptotic approximation of
 the null distribution; it is only accurate for samples with many observations.
 This is the reason we received a warning at the beginning of the example; our
 sample is quite small. In this case,
-{class}`scicore.stats.monte_carlo_test` may provide a more accurate, albeit
+{class}`scirs.stats.monte_carlo_test` may provide a more accurate, albeit
 stochastic, approximation of the exact p-value.
 
 ```{code-cell}

@@ -1,4 +1,4 @@
-"""Verify the Rust 1-D ndimage kernels against scicore (ground truth) and
+"""Verify the Rust 1-D ndimage kernels against scirs (ground truth) and
 against the pure-Python fallback path.
 
 Checks uniform_filter1d / correlate1d / minimum_filter1d / maximum_filter1d
@@ -10,9 +10,9 @@ import traceback
 
 import rsarray as np
 import rsarray as npr
-import scicore.ndimage as sni
-import scicore.ndimage as snd
-import scicore.ndimage._nd_image as nni
+import scirs.ndimage as sni
+import scirs.ndimage as snd
+import scirs.ndimage._nd_image as nni
 
 RUST_LOADED = nni._rust_ndimage is not None
 print('rust extension loaded:', RUST_LOADED)
@@ -42,11 +42,11 @@ def maxdiff(a, b):
     return max(abs(x - y) for x, y in zip(_flat(at), _flat(bt)))
 
 
-def check(label, scicore_fn, scicore_fn, tol=1e-12):
+def check(label, scirs_fn, scirs_fn, tol=1e-12):
     global checked
     try:
-        r_sc = scicore_fn()
-        r_sp = scicore_fn()
+        r_sc = scirs_fn()
+        r_sp = scirs_fn()
         d = maxdiff(r_sc, r_sp)
         checked += 1
         if d > tol:
@@ -123,15 +123,15 @@ for name, sc_func, sp_func in (('min', snd.minimum_filter1d,
                     f(d, s, axis=ax, mode=mo, cval=100.0))
 
 # ---- complex input -----------------------------------------------------
-# Pre-existing rsarray defects (NOT port regressions; scicore returns the
-# true complex result, both scicore paths share the same broken behavior):
+# Pre-existing rsarray defects (NOT port regressions; scirs returns the
+# true complex result, both scirs paths share the same broken behavior):
 #   * np.asarray on a list of complex numbers silently drops the imaginary
 #     part (float64 result), while np.array keeps complex128.
 #   * .real/.imag views are read-only in rsarray (bulk AND element setitem
 #     are silent no-ops), so complex array input yields an all-zero
 #     complex128 output.
 # The Rust port must preserve the current behavior exactly, so verify
-# rust-path vs pure-Python-path here instead of rust vs scicore.
+# rust-path vs pure-Python-path here instead of rust vs scirs.
 cdata = [[(fdata[i][j] + 0.5j) for j in range(17)] for i in range(9)]
 carr = np.array(cdata)
 saved_wb = nni._rust_ndimage
@@ -171,7 +171,7 @@ for name, sc_func, sp_func in (('uniform', snd.uniform_filter1d,
         lambda d=idata: sc_func(d, 3),
         lambda d=npr.array(idata): sp_func(d, 3))
 
-# ---- fallback path: disable Rust, must still match scicore ---------------
+# ---- fallback path: disable Rust, must still match scirs ---------------
 saved = nni._rust_ndimage
 nni._rust_ndimage = None
 try:
@@ -186,7 +186,7 @@ try:
 finally:
     nni._rust_ndimage = saved
 
-# ---- docstring example (scicore _filters.py) ---------------------------
+# ---- docstring example (scirs _filters.py) ---------------------------
 check('docstring correlate1d example',
       lambda: snd.correlate1d([2, 8, 0, 4, 1, 9, 9, 0], weights=[1, 3]),
       lambda: sni.correlate1d(npr.array([2, 8, 0, 4, 1, 9, 9, 0]),

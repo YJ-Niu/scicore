@@ -22,4 +22,4 @@ The support is :math:`x\geq0`.
 
 where :math:`I\left(x;a,b\right)=I_{x}\left(a,b\right)` is the regularized incomplete Beta function.
 
-Implementation: `scicore.stats.f`
+Implementation: `scirs.stats.f`

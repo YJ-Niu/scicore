@@ -1,8 +1,8 @@
 import pytest
 import rsarray as np
 from rsarray.testing import assert_equal, assert_allclose
-from scicore import stats
-from scicore.stats import _survival
+from scirs import stats
+from scirs.stats import _survival
 
 
 def _kaplan_meier_reference(times, censored):

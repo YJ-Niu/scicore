@@ -3,7 +3,7 @@ import pytest
 import threading
 from rsarray.testing import assert_allclose, assert_equal
 
-from scicore.optimize import (
+from scirs.optimize import (
     Bounds,
     LinearConstraint,
     NonlinearConstraint,

@@ -1,66 +1,66 @@
-SciCore
+SciRS
 =======
 
 .. image:: https://img.shields.io/badge/powered%20by-rsarray-blue.svg
   :target: https://github.com/YJ-Niu/rsarray
-.. image:: https://img.shields.io/pypi/v/scicore
-  :target: https://pypi.org/project/scicore/
+.. image:: https://img.shields.io/pypi/v/scirs
+  :target: https://pypi.org/project/scirs/
 .. image:: https://img.shields.io/badge/python-3.10%2B-blue
 .. image:: https://img.shields.io/badge/built%20with-Rust-orange
   :target: https://www.rust-lang.org/
 
-**SciCore** is a fundamental library for scientific computing in Python, built on
+**SciRS** is a fundamental library for scientific computing in Python, built on
 `rsarray <https://github.com/YJ-Niu/rsarray>`__ — a Rust-backed array library.
 It provides the familiar module layout (linalg, optimize, signal, stats, …),
 migrates compiled kernels to Rust incrementally, and uses rsarray as its array
 backend throughout.
 
-The import name is ``scicore``::
+The import name is ``scirs``::
 
-    pip install scicore
-    python -c "import scicore.linalg"
+    pip install scirs
+    python -c "import scirs.linalg"
 
 Quick Start
 -----------
 
 Install from PyPI::
 
-    pip install scicore
+    pip install scirs
 
-Use any SciCore module directly::
+Use any SciRS module directly::
 
-    import scicore.linalg as la
-    import scicore.optimize as opt
-    import scicore.signal as sig
-    import scicore.stats as stats
+    import scirs.linalg as la
+    import scirs.optimize as opt
+    import scirs.signal as sig
+    import scirs.stats as stats
 
 Modules
 -------
 
-SciCore ships the following modules:
+SciRS ships the following modules:
 
-- ``scicore.linalg`` — linear algebra (BLAS/LAPACK)
-- ``scicore.optimize`` — optimization and root finding
-- ``scicore.signal`` — signal processing
-- ``scicore.stats`` — statistics
-- ``scicore.integrate`` — integration and ODEs
-- ``scicore.interpolate`` — interpolation
-- ``scicore.fft`` / ``scicore.fftpack`` — Fourier transforms
-- ``scicore.sparse`` — sparse matrices
-- ``scicore.spatial`` — spatial structures and distances
-- ``scicore.special`` — special functions
-- ``scicore.ndimage`` — n-dimensional image processing
-- ``scicore.cluster`` — clustering
-- ``scicore.io`` — I/O utilities
-- ``scicore.datasets`` — sample datasets
-- ``scicore.constants`` — physical constants
-- ``scicore.differentiate`` — differentiation
+- ``scirs.linalg`` — linear algebra (BLAS/LAPACK)
+- ``scirs.optimize`` — optimization and root finding
+- ``scirs.signal`` — signal processing
+- ``scirs.stats`` — statistics
+- ``scirs.integrate`` — integration and ODEs
+- ``scirs.interpolate`` — interpolation
+- ``scirs.fft`` / ``scirs.fftpack`` — Fourier transforms
+- ``scirs.sparse`` — sparse matrices
+- ``scirs.spatial`` — spatial structures and distances
+- ``scirs.special`` — special functions
+- ``scirs.ndimage`` — n-dimensional image processing
+- ``scirs.cluster`` — clustering
+- ``scirs.io`` — I/O utilities
+- ``scirs.datasets`` — sample datasets
+- ``scirs.constants`` — physical constants
+- ``scirs.differentiate`` — differentiation
 
 Why
 ---
 
 Classic scientific-computing stacks ship compiled kernels written in C, C++,
-Cython and Fortran. SciCore keeps the algorithms, migrates those kernels to
+Cython and Fortran. SciRS keeps the algorithms, migrates those kernels to
 Rust incrementally, and uses rsarray as its array backend. Two consequences
 worth knowing up front:
 
@@ -77,8 +77,8 @@ worth knowing up front:
   Other C, C++, Cython, and Fortran production extensions are still being
   replaced.
 - **Recomputation over incremental update.** Where a classic stack keeps a
-  factorisation up to date with Givens rotations (``scicore.linalg.qr_update``
-  and friends), SciCore recomputes the factorisation. The results match, but
+  factorisation up to date with Givens rotations (``scirs.linalg.qr_update``
+  and friends), SciRS recomputes the factorisation. The results match, but
   the complexity is ``O(m n²)`` rather than ``O(m n)``. Each affected function
   says so in its docstring.
 
@@ -94,7 +94,7 @@ Building from source
 --------------------
 
 The build is driven by **maturin**: it compiles the pyo3 crate in ``rust/``
-into the ``scicore._scicore_rs`` extension and packages the ``python/`` tree
+into the ``scirs._scirs_rs`` extension and packages the ``python/`` tree
 into a wheel.
 
 There is a helper that does the whole thing and installs the result into
@@ -126,7 +126,7 @@ Clone the repository::
 
     git clone --recursive https://github.com/YJ-Niu/scicore.git
 
-The ``--recursive`` flag initializes the doc submodule (scicore-mathjax for
+The ``--recursive`` flag initializes the doc submodule (scirs-mathjax for
 formula rendering in the docs).
 
 Run the Rust unit tests from the workspace root::
@@ -134,9 +134,9 @@ Run the Rust unit tests from the workspace root::
     cd rust
     cargo test --workspace
 
-The repository's SciCore-owned Python tests live in ``test/`` and
+The repository's SciRS-owned Python tests live in ``test/`` and
 ``tools/``. ``pytest.ini`` limits ``python -m pytest`` to those tests so the
-vendored compatibility test corpus is not run as if it were a SciCore suite.
+vendored compatibility test corpus is not run as if it were a SciRS suite.
 The Python tests cover the rsarray migration and Rust-backed Python adapters;
 the Rust workspace tests cover each migrated kernel.
 

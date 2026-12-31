@@ -12,10 +12,10 @@ from rsarray.testing import (assert_equal, assert_allclose,
 import pytest
 from pytest import raises as assert_raises
 
-from scicore._lib._testutils import IS_WASM
-import scicore.sparse
-import scicore.io._mmio
-import scicore.io._fast_matrix_market as fmm
+from scirs._lib._testutils import IS_WASM
+import scirs.sparse
+import scirs.io._mmio
+import scirs.io._fast_matrix_market as fmm
 
 
 parametrize_args = [('integer', 'int'),
@@ -25,7 +25,7 @@ pytestmark = pytest.mark.thread_unsafe
 
 
 # Run the entire test suite on both _mmio and _fast_matrix_market implementations
-@pytest.fixture(scope='module', params=(scicore.io._mmio, fmm), autouse=True)
+@pytest.fixture(scope='module', params=(scirs.io._mmio, fmm), autouse=True)
 def implementations(request):
     global mminfo
     global mmread
@@ -73,7 +73,7 @@ class TestMMIOArray:
 
     def test_64bit_integer(self):
         a = array([[2**31, 2**32], [2**63-2, 2**63-1]], dtype=np.int64)
-        if (np.intp(0).itemsize < 8) and mmwrite == scicore.io._mmio.mmwrite:
+        if (np.intp(0).itemsize < 8) and mmwrite == scirs.io._mmio.mmwrite:
             assert_raises(OverflowError, mmwrite, self.fn, a)
         else:
             self.check_exact(a, (2, 2, 4, 'array', 'integer', 'general'))
@@ -154,7 +154,7 @@ class TestMMIOArray:
             """
         text = textwrap.dedent(s).encode('ascii')
         with pytest.raises(ValueError, match='not of length 2'):
-            scicore.io.mmread(io.BytesIO(text))
+            scirs.io.mmread(io.BytesIO(text))
 
     def test_gh13634_non_skew_symmetric_int(self):
         self.check_exact(array([[1, 2], [-2, 99]], dtype=np.int32),
@@ -187,96 +187,96 @@ class TestMMIOSparseCSR(TestMMIOArray):
 
     @pytest.mark.parametrize('typeval, dtype', parametrize_args)
     def test_simple_integer(self, typeval, dtype):
-        self.check_exact(scicore.sparse.csr_array([[1, 2], [3, 4]], dtype=dtype),
+        self.check_exact(scirs.sparse.csr_array([[1, 2], [3, 4]], dtype=dtype),
                          (2, 2, 4, 'coordinate', typeval, 'general'))
 
     def test_32bit_integer(self):
-        a = scicore.sparse.csr_array(array([[2**31-1, -2**31+2],
+        a = scirs.sparse.csr_array(array([[2**31-1, -2**31+2],
                                           [2**31-3, 2**31-4]],
                                          dtype=np.int32))
         self.check_exact(a, (2, 2, 4, 'coordinate', 'integer', 'general'))
 
     def test_64bit_integer(self):
-        a = scicore.sparse.csr_array(array([[2**32+1, 2**32+1],
+        a = scirs.sparse.csr_array(array([[2**32+1, 2**32+1],
                                           [-2**63+2, 2**63-2]],
                                          dtype=np.int64))
-        if (np.intp(0).itemsize < 8) and mmwrite == scicore.io._mmio.mmwrite:
+        if (np.intp(0).itemsize < 8) and mmwrite == scirs.io._mmio.mmwrite:
             assert_raises(OverflowError, mmwrite, self.fn, a)
         else:
             self.check_exact(a, (2, 2, 4, 'coordinate', 'integer', 'general'))
 
     def test_32bit_unsigned_integer(self):
-        a = scicore.sparse.csr_array(array([[2**31-1, 2**31-2],
+        a = scirs.sparse.csr_array(array([[2**31-1, 2**31-2],
                                           [2**31-3, 2**31-4]],
                                          dtype=np.uint32))
         self.check_exact(a, (2, 2, 4, 'coordinate', 'unsigned-integer', 'general'))
 
     def test_64bit_unsigned_integer(self):
-        a = scicore.sparse.csr_array(array([[2**32+1, 2**32+1],
+        a = scirs.sparse.csr_array(array([[2**32+1, 2**32+1],
                                           [2**64-2, 2**64-1]],
                                          dtype=np.uint64))
         self.check_exact(a, (2, 2, 4, 'coordinate', 'unsigned-integer', 'general'))
 
     @pytest.mark.parametrize('typeval, dtype', parametrize_args)
     def test_simple_upper_triangle_integer(self, typeval, dtype):
-        self.check_exact(scicore.sparse.csr_array([[0, 1], [0, 0]], dtype=dtype),
+        self.check_exact(scirs.sparse.csr_array([[0, 1], [0, 0]], dtype=dtype),
                          (2, 2, 1, 'coordinate', typeval, 'general'))
 
     @pytest.mark.parametrize('typeval, dtype', parametrize_args)
     def test_simple_lower_triangle_integer(self, typeval, dtype):
-        self.check_exact(scicore.sparse.csr_array([[0, 0], [1, 0]], dtype=dtype),
+        self.check_exact(scirs.sparse.csr_array([[0, 0], [1, 0]], dtype=dtype),
                          (2, 2, 1, 'coordinate', typeval, 'general'))
 
     @pytest.mark.parametrize('typeval, dtype', parametrize_args)
     def test_simple_rectangular_integer(self, typeval, dtype):
-        self.check_exact(scicore.sparse.csr_array([[1, 2, 3], [4, 5, 6]], dtype=dtype),
+        self.check_exact(scirs.sparse.csr_array([[1, 2, 3], [4, 5, 6]], dtype=dtype),
                          (2, 3, 6, 'coordinate', typeval, 'general'))
 
     def test_simple_rectangular_float(self):
-        self.check(scicore.sparse.csr_array([[1, 2], [3.5, 4], [5, 6]]),
+        self.check(scirs.sparse.csr_array([[1, 2], [3.5, 4], [5, 6]]),
                    (3, 2, 6, 'coordinate', 'real', 'general'))
 
     def test_simple_float(self):
-        self.check(scicore.sparse.csr_array([[1, 2], [3, 4.0]]),
+        self.check(scirs.sparse.csr_array([[1, 2], [3, 4.0]]),
                    (2, 2, 4, 'coordinate', 'real', 'general'))
 
     def test_simple_complex(self):
-        self.check(scicore.sparse.csr_array([[1, 2], [3, 4j]]),
+        self.check(scirs.sparse.csr_array([[1, 2], [3, 4j]]),
                    (2, 2, 4, 'coordinate', 'complex', 'general'))
 
     @pytest.mark.parametrize('typeval, dtype', parametrize_args)
     def test_simple_symmetric_integer(self, typeval, dtype):
-        self.check_exact(scicore.sparse.csr_array([[1, 2], [2, 4]], dtype=dtype),
+        self.check_exact(scirs.sparse.csr_array([[1, 2], [2, 4]], dtype=dtype),
                          (2, 2, 3, 'coordinate', typeval, 'symmetric'))
 
     def test_simple_skew_symmetric_integer(self):
-        self.check_exact(scicore.sparse.csr_array([[0, 2], [-2, 0]]),
+        self.check_exact(scirs.sparse.csr_array([[0, 2], [-2, 0]]),
                          (2, 2, 1, 'coordinate', 'integer', 'skew-symmetric'))
 
     def test_simple_skew_symmetric_float(self):
-        self.check(scicore.sparse.csr_array(array([[0, 2], [-2.0, 0]], 'f')),
+        self.check(scirs.sparse.csr_array(array([[0, 2], [-2.0, 0]], 'f')),
                    (2, 2, 1, 'coordinate', 'real', 'skew-symmetric'))
 
     def test_simple_hermitian_complex(self):
-        self.check(scicore.sparse.csr_array([[1, 2+3j], [2-3j, 4]]),
+        self.check(scirs.sparse.csr_array([[1, 2+3j], [2-3j, 4]]),
                    (2, 2, 3, 'coordinate', 'complex', 'hermitian'))
 
     def test_random_symmetric_float(self):
         sz = (20, 20)
         a = np.random.random(sz)
         a = a + transpose(a)
-        a = scicore.sparse.csr_array(a)
+        a = scirs.sparse.csr_array(a)
         self.check(a, (20, 20, 210, 'coordinate', 'real', 'symmetric'))
 
     def test_random_rectangular_float(self):
         sz = (20, 15)
         a = np.random.random(sz)
-        a = scicore.sparse.csr_array(a)
+        a = scirs.sparse.csr_array(a)
         self.check(a, (20, 15, 300, 'coordinate', 'real', 'general'))
 
     @pytest.mark.filterwarnings("ignore:.* is being repl:DeprecationWarning")
     def test_simple_pattern(self):
-        a = scicore.sparse.csr_array([[0, 1.5], [3.0, 2.5]])
+        a = scirs.sparse.csr_array([[0, 1.5], [3.0, 2.5]])
         p = np.zeros_like(a.toarray())
         p[a.toarray() > 0] = 1
         info = (2, 2, 3, 'coordinate', 'pattern', 'general')
@@ -285,23 +285,23 @@ class TestMMIOSparseCSR(TestMMIOArray):
 
         b = mmread(self.fn, spmatrix=False)
         assert_array_almost_equal(p, b.toarray())
-        assert isinstance(b, scicore.sparse.sparray)
+        assert isinstance(b, scirs.sparse.sparray)
 
         with pytest.deprecated_call(match="The value `spmatrix=True"):
             b = mmread(self.fn, spmatrix=True)
             assert_array_almost_equal(p, b.toarray())
-            assert isinstance(b, scicore.sparse.spmatrix)
+            assert isinstance(b, scirs.sparse.spmatrix)
 
         with pytest.deprecated_call(match="The default value"):
             b = mmread(self.fn)  # chk default
-            assert not isinstance(b, scicore.sparse.sparray)
+            assert not isinstance(b, scirs.sparse.sparray)
 
     def test_gh13634_non_skew_symmetric_int(self):
-        a = scicore.sparse.csr_array([[1, 2], [-2, 99]], dtype=np.int32)
+        a = scirs.sparse.csr_array([[1, 2], [-2, 99]], dtype=np.int32)
         self.check_exact(a, (2, 2, 4, 'coordinate', 'integer', 'general'))
 
     def test_gh13634_non_skew_symmetric_float(self):
-        a = scicore.sparse.csr_array([[1, 2], [-2, 99.]], dtype=np.float32)
+        a = scirs.sparse.csr_array([[1, 2], [-2, 99.]], dtype=np.float32)
         self.check(a, (2, 2, 4, 'coordinate', 'real', 'general'))
 
 
@@ -383,7 +383,7 @@ class TestMMIOReadLargeIntegers:
         with open(self.fn, 'w') as f:
             f.write(example)
         assert_equal(mminfo(self.fn), info)
-        if ((over32 and (np.intp(0).itemsize < 8) and mmwrite == scicore.io._mmio.mmwrite)
+        if ((over32 and (np.intp(0).itemsize < 8) and mmwrite == scirs.io._mmio.mmwrite)
             or over64):
             assert_raises(OverflowError, mmread, self.fn)
         else:
@@ -641,9 +641,9 @@ class TestMMIOCoordinate:
                         (5, 5, 8, 'coordinate', 'real', 'general'))
 
     def test_empty_write_read(self):
-        # https://github.com/scicore/scicore/issues/1410 (Trac #883)
+        # https://github.com/scirs/scirs/issues/1410 (Trac #883)
 
-        b = scicore.sparse.coo_array((10, 10))
+        b = scirs.sparse.coo_array((10, 10))
         mmwrite(self.fn, b)
 
         assert_equal(mminfo(self.fn),
@@ -663,7 +663,7 @@ class TestMMIOCoordinate:
         J = array([0, 3, 1, 2, 1, 3, 4, 4])
         V = array([1.0, 6.0, 10.5, 0.015, 250.5, -280.0, 33.32, 12.0])
 
-        b = scicore.sparse.coo_array((V, (I, J)), shape=(5, 5))
+        b = scirs.sparse.coo_array((V, (I, J)), shape=(5, 5))
 
         mmwrite(self.fn, b)
 
@@ -687,7 +687,7 @@ class TestMMIOCoordinate:
         J = array([0, 3, 1, 2, 1, 3, 4, 4])
         V = array([1.0, 6.0, 10.5, 0.015, 250.5, -280.0, 33.32, 12.0])
 
-        b = scicore.sparse.coo_array((V, (I, J)), shape=(5, 5))
+        b = scirs.sparse.coo_array((V, (I, J)), shape=(5, 5))
 
         mmwrite(self.fn, b)
 
@@ -705,7 +705,7 @@ class TestMMIOCoordinate:
         J = array([0, 3, 1, 2, 1, 3, 4, 4])
         V = array([1.0, 6.0, 10.5, 0.015, 250.5, -280.0, 33.32, 12.0])
 
-        b = scicore.sparse.coo_array((V, (I, J)), shape=(5, 5))
+        b = scirs.sparse.coo_array((V, (I, J)), shape=(5, 5))
 
         mmwrite(self.fn, b)
 
@@ -721,7 +721,7 @@ class TestMMIOCoordinate:
         V = array([1.0 + 3j, 6.0 + 2j, 10.50 + 0.9j, 0.015 + -4.4j,
                    250.5 + 0j, -280.0 + 5j, 33.32 + 6.4j, 12.00 + 0.8j])
 
-        b = scicore.sparse.coo_array((V, (I, J)), shape=(5, 5))
+        b = scirs.sparse.coo_array((V, (I, J)), shape=(5, 5))
 
         mmwrite(self.fn, b)
 
@@ -741,11 +741,11 @@ class TestMMIOCoordinate:
         J = array([0, 3, 1, 2, 1, 3, 4, 4])
 
         V = array([1.0, 6.0, 10.5, 0.015, 250.5, -280.0, 33.32, 12.0])
-        mats.append(scicore.sparse.coo_array((V, (I, J)), shape=(5, 5)))
+        mats.append(scirs.sparse.coo_array((V, (I, J)), shape=(5, 5)))
 
         V = array([1.0 + 3j, 6.0 + 2j, 10.50 + 0.9j, 0.015 + -4.4j,
                    250.5 + 0j, -280.0 + 5j, 33.32 + 6.4j, 12.00 + 0.8j])
-        mats.append(scicore.sparse.coo_array((V, (I, J)), shape=(5, 5)))
+        mats.append(scirs.sparse.coo_array((V, (I, J)), shape=(5, 5)))
 
         for mat in mats:
             expected = mat.toarray()
@@ -762,11 +762,11 @@ class TestMMIOCoordinate:
             for precision in test_precisions:
                 # construct sparse matrix with test value at last main diagonal
                 n = 10**precision + 1
-                A = scicore.sparse.dok_array((n, n))
+                A = scirs.sparse.dok_array((n, n))
                 A[n-1, n-1] = value
                 # write matrix with test precision and read again
                 mmwrite(self.fn, A, precision=precision)
-                A = scicore.io.mmread(self.fn, spmatrix=False)
+                A = scirs.io.mmread(self.fn, spmatrix=False)
                 # check for right entries in matrix
                 assert_array_equal(A.row, [n-1])
                 assert_array_equal(A.col, [n-1])
@@ -787,7 +787,7 @@ class TestMMIOCoordinate:
             """
         text = textwrap.dedent(s).encode('ascii')
         with pytest.raises(ValueError, match='not of length 3'):
-            scicore.io.mmread(io.BytesIO(text))
+            scirs.io.mmread(io.BytesIO(text))
 
 
 def test_gh11389():
@@ -836,26 +836,26 @@ def test_threadpoolctl():
     import threadpoolctl
 
     # Ensure the extension module _fmm_core is loaded.
-    from scicore.io._fast_matrix_market import _fmm_core  # noqa: F401
+    from scirs.io._fast_matrix_market import _fmm_core  # noqa: F401
 
     with threadpoolctl.threadpool_limits(limits=4):
         assert_equal(fmm.PARALLELISM, 4)
 
-    with threadpoolctl.threadpool_limits(limits=2, user_api='scicore'):
+    with threadpoolctl.threadpool_limits(limits=2, user_api='scirs'):
         assert_equal(fmm.PARALLELISM, 2)
 
 
-def test_scicore_threadpoolctl_version():
+def test_scirs_threadpoolctl_version():
     check_threadpoolctl()
 
     import threadpoolctl
 
     # Ensure the extension module _fmm_core is loaded.
-    from scicore.io._fast_matrix_market import _fmm_core
-    with threadpoolctl.threadpool_limits(limits=4, user_api='scicore'):
+    from scirs.io._fast_matrix_market import _fmm_core
+    with threadpoolctl.threadpool_limits(limits=4, user_api='scirs'):
         ctls = threadpoolctl.threadpool_info()
         for ctl in ctls:
-            if ctl['user_api'] == 'scicore' and ctl['internal_api'] == 'scicore_mmio':
+            if ctl['user_api'] == 'scirs' and ctl['internal_api'] == 'scirs_mmio':
                 assert ctl['version'] == _fmm_core.__version__
 
 

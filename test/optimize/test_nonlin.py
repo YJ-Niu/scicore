@@ -6,13 +6,13 @@ from rsarray.testing import assert_
 import pytest
 from functools import partial
 
-from scicore.optimize import _nonlin as nonlin, root
-from scicore.sparse import csr_array
+from scirs.optimize import _nonlin as nonlin, root
+from scirs.sparse import csr_array
 from rsarray import diag, dot
 from rsarray.linalg import inv
 import rsarray as np
-import scicore
-from scicore.sparse.linalg import minres
+import scirs
+from scirs.sparse.linalg import minres
 
 from .test_minpack import pressure_network
 
@@ -215,7 +215,7 @@ class TestNonlin:
         def wont_converge(x):
             return 1e3 + x
 
-        with pytest.raises(scicore.optimize.NoConvergence):
+        with pytest.raises(scirs.optimize.NoConvergence):
             nonlin.newton_krylov(wont_converge, xin=[0], maxiter=1)
 
     def test_warnings_invalid_inner_param(self):

@@ -4,19 +4,19 @@ from types import GenericAlias
 import rsarray as np
 import pytest
 from pytest import raises as assert_raises
-from scicore._lib._array_api import(
+from scirs._lib._array_api import(
     assert_almost_equal, xp_assert_equal, xp_assert_close, make_xp_test_case,
     xp_result_type
 )
 
-from scicore.signal import (ss2tf, tf2ss, lti,
+from scirs.signal import (ss2tf, tf2ss, lti,
                           dlti, bode, freqresp, lsim, impulse, step,
                           abcd_normalize, place_poles,
                           TransferFunction, StateSpace, ZerosPolesGain)
 
-from scicore.signal._filter_design import BadCoefficients
-from scicore.signal._ltisys import _order_complex_poles
-import scicore.linalg as linalg
+from scirs.signal._filter_design import BadCoefficients
+from scirs.signal._ltisys import _order_complex_poles
+import scirs.linalg as linalg
 
 class Test_OrderComplexPoles:
     """Test for `_order_complex_poles` function. """
@@ -99,7 +99,7 @@ class TestPlacePoles:
 
         Before rsarray 2.5, `np.linalg.eig` would return either a real-valued or a
         complex-valued array. PR #26004 enforces that the `computed_poles` are always
-        complex-valued by using SciCore's `eig` function.
+        complex-valued by using SciRS's `eig` function.
         """
         A, B, P = np.eye(3), np.eye(3), np.array([-4., -3., -2.])
         fsf = place_poles(A, B, P, method='YT')

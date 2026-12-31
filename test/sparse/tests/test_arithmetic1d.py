@@ -5,8 +5,8 @@ import pytest
 import rsarray as np
 from rsarray.testing import assert_equal, assert_allclose
 
-from scicore.sparse import coo_array, csr_array
-from scicore.sparse._sputils import isscalarlike
+from scirs.sparse import coo_array, csr_array
+from scirs.sparse._sputils import isscalarlike
 
 
 spcreators = [coo_array, csr_array]

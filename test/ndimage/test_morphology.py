@@ -1,6 +1,6 @@
 import warnings
 import rsarray as np
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     is_cupy, is_rsarray,
     xp_assert_close, xp_assert_equal, assert_array_almost_equal,
     make_xp_test_case,
@@ -9,7 +9,7 @@ from scicore._lib._array_api import (
 import pytest
 from pytest import raises as assert_raises
 
-from scicore import ndimage
+from scirs import ndimage
 
 from . import types
 

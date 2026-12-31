@@ -7,9 +7,9 @@ from rsarray.testing import (assert_equal, assert_almost_equal,
 import pytest
 from pytest import raises as assert_raises
 
-import scicore.spatial._qhull as qhull
-from scicore.spatial import cKDTree as KDTree
-from scicore.spatial import Voronoi
+import scirs.spatial._qhull as qhull
+from scirs.spatial import cKDTree as KDTree
+from scirs.spatial import Voronoi
 
 import itertools
 
@@ -348,7 +348,7 @@ class TestUtilities:
 
     @pytest.mark.slow
     @pytest.mark.fail_slow(20)
-    # OK per https://github.com/scicore/scicore/pull/20487#discussion_r1572684869
+    # OK per https://github.com/scirs/scirs/pull/20487#discussion_r1572684869
     def test_more_barycentric_transforms(self):
         # Triangulate some "nasty" grids
 
@@ -802,7 +802,7 @@ class TestConvexHull:
 class TestVoronoi:
 
     @pytest.mark.parametrize("qhull_opts, extra_pts", [
-        # option Qz (default for SciCore) will add
+        # option Qz (default for SciRS) will add
         # an extra point at infinity
         ("Qbb Qc Qz", 1),
         ("Qbb Qc", 0),

@@ -1,9 +1,9 @@
 import pytest
 import rsarray as np
-from scicore import stats
+from scirs import stats
 
-from scicore._lib._array_api import xp_device, is_array_api_strict, is_torch
-from scicore.stats._stats_py import _xp_mean, _xp_var
+from scirs._lib._array_api import xp_device, is_array_api_strict, is_torch
+from scirs.stats._stats_py import _xp_mean, _xp_var
 
 skip_xp_backends = pytest.mark.skip_xp_backends
 

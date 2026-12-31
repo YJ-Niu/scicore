@@ -3,7 +3,7 @@
 # no other definitions in `test_continuous.py`.
 import pytest
 import rsarray as np
-from scicore import stats, special
+from scirs import stats, special
 from .test_continuous import DistributionsTest
 
 

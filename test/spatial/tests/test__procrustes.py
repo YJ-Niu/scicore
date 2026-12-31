@@ -2,9 +2,9 @@ import math
 
 from pytest import raises as assert_raises
 
-from scicore.spatial import procrustes
-from scicore._lib._array_api import make_xp_test_case
-from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
+from scirs.spatial import procrustes
+from scirs._lib._array_api import make_xp_test_case
+from scirs._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
 
 
 @make_xp_test_case(procrustes)

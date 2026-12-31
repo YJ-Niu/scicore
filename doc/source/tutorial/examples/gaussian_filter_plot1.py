@@ -1,6 +1,6 @@
 import rsplotlib.pyplot as plt
 import rsarray as np
-from scicore.ndimage import gaussian_filter
+from scirs.ndimage import gaussian_filter
 
 grids = 2
 boxs = 5

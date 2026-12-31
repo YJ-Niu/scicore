@@ -24,9 +24,9 @@ env/
 rust/target/
 target/
 # 由 maturin 构建生成的扩展模块，不入库
-python/scicore/**/*.so
-python/scicore/**/*.dylib
-python/scicore/**/*.pyd
+python/scirs/**/*.so
+python/scirs/**/*.dylib
+python/scirs/**/*.pyd
 
 # --- 文档构建 -------------------------------------------------------------
 doc/build/

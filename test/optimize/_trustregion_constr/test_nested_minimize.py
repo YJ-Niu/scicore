@@ -1,6 +1,6 @@
 import pytest
 import rsarray as np
-from scicore.optimize import minimize, NonlinearConstraint, rosen, rosen_der
+from scirs.optimize import minimize, NonlinearConstraint, rosen, rosen_der
 
 
 # Ignore this warning about inefficient use of Hessians

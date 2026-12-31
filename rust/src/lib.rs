@@ -82,7 +82,7 @@ mod testutil {
 }
 
 #[pymodule]
-fn _scicore_rs(module: &Bound<'_, PyModule>) -> PyResult<()> {
+fn _scirs_rs(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let py = module.py();
 
     let lib = PyModule::new(py, "_lib")?;

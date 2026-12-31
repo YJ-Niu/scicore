@@ -4,7 +4,7 @@ import platform
 
 import rsarray as np
 from rsarray.testing import assert_array_almost_equal, assert_
-from scicore.sparse import csr_matrix, csc_matrix, lil_array, csr_array, csc_array
+from scirs.sparse import csr_matrix, csc_matrix, lil_array, csr_array, csc_array
 
 import pytest
 

@@ -7,7 +7,7 @@ from rsarray.testing import assert_allclose, assert_equal
 import rsarray as np
 from math import pow
 
-from scicore import optimize
+from scirs import optimize
 
 
 class TestTnc:

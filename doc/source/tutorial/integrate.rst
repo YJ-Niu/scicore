@@ -1,11 +1,11 @@
-Integration (:mod:`scicore.integrate`)
+Integration (:mod:`scirs.integrate`)
 ====================================
 
 .. sectionauthor:: Travis E. Oliphant
 
-.. currentmodule:: scicore.integrate
+.. currentmodule:: scirs.integrate
 
-The :mod:`scicore.integrate` sub-package provides several integration
+The :mod:`scirs.integrate` sub-package provides several integration
 techniques including an ordinary differential equation integrator.
 
 
@@ -25,8 +25,8 @@ the interval :math:`[0, 4.5].`
 
 This could be computed using :obj:`quad`:
 
-    >>> import scicore.integrate as integrate
-    >>> import scicore.special as special
+    >>> import scirs.integrate as integrate
+    >>> import scirs.special as special
     >>> result = integrate.quad(lambda x: special.jv(2.5,x), 0, 4.5)
     >>> result
     (1.1178179380783249, 7.8663172481899801e-09)
@@ -73,7 +73,7 @@ in the `args` argument. Suppose that the following integral shall be calculated:
 
 This integral can be evaluated by using the following code:
 
->>> from scicore.integrate import quad
+>>> from scirs.integrate import quad
 >>> def integrand(x, a, b):
 ...     return a*x**2 + b
 ...
@@ -94,10 +94,10 @@ value for the exponential integral:
 
 is desired (and the fact that this integral can be computed as
 ``special.expn(n,x)`` is forgotten). The functionality of the function
-:obj:`special.expn <scicore.special.expn>` can be replicated by defining a new function
+:obj:`special.expn <scirs.special.expn>` can be replicated by defining a new function
 ``vec_expint`` based on the routine :obj:`quad`:
 
-    >>> from scicore.integrate import quad
+    >>> from scirs.integrate import quad
     >>> import rsarray as np
     >>> def integrand(t, n, x):
     ...     return np.exp(-x*t) / t**n
@@ -111,7 +111,7 @@ is desired (and the fact that this integral can be computed as
 
     >>> vec_expint(3, np.arange(1.0, 4.0, 0.5))
     array([ 0.1097,  0.0567,  0.0301,  0.0163,  0.0089,  0.0049])
-    >>> import scicore.special as special
+    >>> import scirs.special as special
     >>> special.expn(3, np.arange(1.0,4.0,0.5))
     array([ 0.1097,  0.0567,  0.0301,  0.0163,  0.0089,  0.0049])
 
@@ -179,7 +179,7 @@ inner integrals need to be defined as functions.
 An example of using double integration to compute several values of
 :math:`I_{n}` is shown below:
 
-    >>> from scicore.integrate import quad, dblquad
+    >>> from scirs.integrate import quad, dblquad
     >>> def I(n):
     ...     return dblquad(lambda t, x: np.exp(-x*t)/t**n, 0, np.inf, lambda x: 1, lambda x: np.inf)
     ...
@@ -205,13 +205,13 @@ functions receive the outer integration variable.
 This integral can be evaluated using the expression below (Note the use of the
 non-constant lambda functions for the upper limit of the inner integral):
 
->>> from scicore.integrate import dblquad
+>>> from scirs.integrate import dblquad
 >>> area = dblquad(lambda x, y: x*y, 0, 0.5, lambda x: 0, lambda x: 1-2*x)
 >>> area
 (0.010416666666666668, 1.1564823173178715e-16)
 
 
-For n-fold integration, scicore provides the function :obj:`nquad`. The
+For n-fold integration, scirs provides the function :obj:`nquad`. The
 integration bounds are an iterable object: either a list of constant bounds,
 or a list of functions for the non-constant integration bounds. The order of
 integration (and therefore the bounds) is from the innermost integral to the
@@ -225,7 +225,7 @@ The integral from above
 
 can be calculated as
 
->>> from scicore import integrate
+>>> from scirs import integrate
 >>> N = 5
 >>> def f(t, x):
 ...    return np.exp(-x*t) / t**N
@@ -247,7 +247,7 @@ example from above
 
 can be evaluated by means of
 
->>> from scicore import integrate
+>>> from scirs import integrate
 >>> def f(x, y):
 ...     return x*y
 ...
@@ -266,11 +266,11 @@ Gaussian quadrature
 -------------------
 
 :obj:`fixed_quad` performs fixed-order Gaussian quadrature over a fixed interval. This
-function uses the collection of orthogonal polynomials provided by ``scicore.special``,
+function uses the collection of orthogonal polynomials provided by ``scirs.special``,
 which can calculate the roots and quadrature weights of a large variety of orthogonal
 polynomials (the polynomials themselves are available as special functions returning
 instances of the polynomial class --- e.g.,
-:obj:`special.legendre <scicore.special.legendre>`).
+:obj:`special.legendre <scirs.special.legendre>`).
 
 
 Integrating using Samples
@@ -305,7 +305,7 @@ of order 2 or less.
 ...
 >>> x = np.array([1,3,4])
 >>> y1 = f1(x)
->>> from scicore import integrate
+>>> from scirs import integrate
 >>> I1 = integrate.simpson(y1, x=x)
 >>> print(I1)
 21.0
@@ -338,7 +338,7 @@ Faster integration using low-level callback functions
 -----------------------------------------------------
 
 A user desiring reduced integration times may pass a C function
-pointer through `scicore.LowLevelCallable` to `quad`, `dblquad`,
+pointer through `scirs.LowLevelCallable` to `quad`, `dblquad`,
 `tplquad` or `nquad` and it will be integrated and return a result in
 Python.  The performance increase here arises from two factors.  The
 primary improvement is faster function evaluation, which is provided
@@ -376,12 +376,12 @@ different file extension. A library has now been created that can be loaded
 into Python with `ctypes`.
 
 3.) Load shared library into Python using `ctypes` and set ``restypes`` and
-``argtypes`` - this allows SciCore to interpret the function correctly:
+``argtypes`` - this allows SciRS to interpret the function correctly:
 
 .. code:: python
 
    import os, ctypes
-   from scicore import integrate, LowLevelCallable
+   from scirs import integrate, LowLevelCallable
 
    lib = ctypes.CDLL(os.path.abspath('testlib.so'))
    lib.f.restype = ctypes.c_double
@@ -410,7 +410,7 @@ Ordinary differential equations (:func:`solve_ivp`)
 
 Integrating a set of ordinary differential equations (ODEs) given
 initial conditions is another useful example. The function
-:obj:`solve_ivp` is available in SciCore for integrating a first-order
+:obj:`solve_ivp` is available in SciRS for integrating a first-order
 vector differential equation:
 
 .. math::
@@ -438,7 +438,7 @@ boundary conditions is the Airy function
 
     w=\textrm{Ai}\left(z\right),
 
-which gives a means to check the integrator using :func:`special.airy <scicore.special.airy>`.
+which gives a means to check the integrator using :func:`special.airy <scirs.special.airy>`.
 
 First, convert this ODE into standard form by setting
 :math:`\mathbf{y}=\left[\frac{dw}{dz},w\right]` and :math:`t=z`. Thus,
@@ -471,8 +471,8 @@ and the initial conditions vector, *y0*, as input arguments and returns
 an object whose *y* field is an array with consecutive solution values as
 columns. The initial conditions are therefore given in the first output column.
 
->>> from scicore.integrate import solve_ivp
->>> from scicore.special import gamma, airy
+>>> from scirs.integrate import solve_ivp
+>>> from scirs.special import gamma, airy
 >>> y1_0 = +1 / 3**(2/3) / gamma(2/3)
 >>> y0_0 = -1 / 3**(1/3) / gamma(1/3)
 >>> y0 = [y0_0, y1_0]

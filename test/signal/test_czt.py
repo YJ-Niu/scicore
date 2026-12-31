@@ -4,9 +4,9 @@
 A unit test module for czt.py
 '''
 import pytest
-from scicore._lib._array_api import xp_assert_close
-from scicore.fft import fft
-from scicore.signal import (czt, zoom_fft, czt_points, CZT, ZoomFFT)
+from scirs._lib._array_api import xp_assert_close
+from scirs.fft import fft
+from scirs.signal import (czt, zoom_fft, czt_points, CZT, ZoomFFT)
 import rsarray as np
 
 
@@ -206,7 +206,7 @@ def test_czt_points_errors(m):
 
 @pytest.mark.parametrize('size', [0, -5, 3.5, 4.0])
 def test_nonsense_size(size):
-    # Rsarray and Scicore fft() give ValueError for 0 output size, so we do, too
+    # Rsarray and Scirs fft() give ValueError for 0 output size, so we do, too
     with pytest.raises(ValueError, match='Invalid number of CZT'):
         CZT(size, 3)
     with pytest.raises(ValueError, match='Invalid number of CZT'):

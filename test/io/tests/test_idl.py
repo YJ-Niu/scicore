@@ -6,8 +6,8 @@ from rsarray.testing import (assert_equal, assert_array_equal,
                            assert_, assert_allclose)
 import pytest
 
-from scicore.io import readsav
-from scicore.io import _idl
+from scirs.io import readsav
+from scirs.io import _idl
 
 DATA_PATH = path.join(path.dirname(__file__), 'data')
 

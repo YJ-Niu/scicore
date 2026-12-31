@@ -2,7 +2,7 @@
 
 import rsarray as np
 from rsarray.testing import assert_allclose
-import scicore.linalg.cython_blas as cython_blas
+import scirs.linalg.cython_blas as cython_blas
 
 from ilp64_test_package._consumer import (
     consumer_ddot,
@@ -15,7 +15,7 @@ from ilp64_test_package._consumer import (
 
 
 class TestBlasIntSize:
-    def test_blas_int_matches_scicore(self):
+    def test_blas_int_matches_scirs(self):
         expected = cython_blas._blas_int_size()
         assert consumer_blas_int_size() == expected
 

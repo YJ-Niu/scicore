@@ -1,4 +1,4 @@
-.. automodule:: scicore.stats.sampling
+.. automodule:: scirs.stats.sampling
    :no-members:
    :no-inherited-members:
    :no-special-members:

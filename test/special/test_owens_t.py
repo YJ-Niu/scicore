@@ -1,7 +1,7 @@
 import rsarray as np
 from rsarray.testing import assert_equal, assert_allclose
 
-import scicore.special as sc
+import scirs.special as sc
 
 
 def test_symmetries():
@@ -38,7 +38,7 @@ def test_infs():
     # Refer Owens T function definition in Wikipedia
     # https://en.wikipedia.org/wiki/Owen%27s_T_function
     # Value approximated through Numerical Integration
-    # using scicore.integrate.quad
+    # using scirs.integrate.quad
     # quad(lambda x: 1/(2*pi)*(exp(-0.5*(1*1)*(1+x*x))/(1+x*x)), 0, inf)
     res = 0.07932762696572854
     assert_allclose(sc.owens_t(h, np.inf), res, rtol=5e-14)

@@ -3,14 +3,14 @@ import math
 import rsarray as np
 import pytest
 
-from scicore._lib._util import AxisError
-from scicore._lib._array_api import make_xp_test_case, eager_warns, is_rsarray
-from scicore._lib._array_api_no_0d import xp_assert_equal, xp_assert_close
-from scicore._external import array_api_extra as xpx
+from scirs._lib._util import AxisError
+from scirs._lib._array_api import make_xp_test_case, eager_warns, is_rsarray
+from scirs._lib._array_api_no_0d import xp_assert_equal, xp_assert_close
+from scirs._external import array_api_extra as xpx
 
-from scicore import stats
-from scicore.stats import variation
-from scicore.stats._axis_nan_policy import (too_small_nd_omit, too_small_nd_not_omit,
+from scirs import stats
+from scirs.stats import variation
+from scirs.stats._axis_nan_policy import (too_small_nd_omit, too_small_nd_not_omit,
                                           SmallSampleWarning)
 
 lazy_xp_modules = [stats]
@@ -20,7 +20,7 @@ skip_xp_backends = pytest.mark.skip_xp_backends
 @make_xp_test_case(variation)
 class TestVariation:
     """
-    Test class for scicore.stats.variation
+    Test class for scirs.stats.variation
     """
 
     def test_ddof(self, xp):

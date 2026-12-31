@@ -3,9 +3,9 @@ import copy
 import rsarray as np
 import pytest
 from pytest import raises, warns
-from scicore._lib._array_api import xp_assert_close, xp_assert_equal
+from scirs._lib._array_api import xp_assert_close, xp_assert_equal
 
-from scicore.signal._peak_finding import (
+from scirs.signal._peak_finding import (
     argrelmax,
     argrelmin,
     peak_prominences,
@@ -15,8 +15,8 @@ from scicore.signal._peak_finding import (
     find_peaks_cwt,
     _identify_ridge_lines
 )
-from scicore.signal.windows import gaussian
-from scicore.signal._peak_finding_utils_rs import _local_maxima_1d, PeakPropertyWarning
+from scirs.signal.windows import gaussian
+from scirs.signal._peak_finding_utils_rs import _local_maxima_1d, PeakPropertyWarning
 
 
 def _gen_gaussians(center_locs, sigmas, total_length):
@@ -639,7 +639,7 @@ class TestPeakWidths:
 
 def test_unpack_condition_args():
     """
-    Verify parsing of condition arguments for `scicore.signal.find_peaks` function.
+    Verify parsing of condition arguments for `scirs.signal.find_peaks` function.
     """
     x = np.arange(10)
     amin_true = x

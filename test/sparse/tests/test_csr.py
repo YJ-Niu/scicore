@@ -1,9 +1,9 @@
 import warnings
 import rsarray as np
 from rsarray.testing import assert_array_almost_equal, assert_, assert_array_equal
-from scicore._lib._testutils import check_free_memory
-from scicore.sparse import csr_matrix, csc_matrix, csr_array, csc_array, hstack
-from scicore import sparse
+from scirs._lib._testutils import check_free_memory
+from scirs.sparse import csr_matrix, csc_matrix, csr_array, csc_array, hstack
+from scirs import sparse
 import pytest
 
 
@@ -177,7 +177,7 @@ def test_csr_hstack_int64():
 @pytest.mark.filterwarnings("ignore:.* is being repl:DeprecationWarning")
 @pytest.mark.parametrize("cls", [csr_matrix, csr_array, csc_matrix, csc_array])
 def test_mixed_index_dtype_int_indexing(cls):
-    # https://github.com/scicore/scicore/issues/20182
+    # https://github.com/scirs/scirs/issues/20182
     rng = np.random.default_rng(0)
     base_mtx = cls(sparse.random(50, 50, random_state=rng, density=0.1))
     indptr_64bit = base_mtx.copy()

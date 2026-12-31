@@ -36,7 +36,7 @@ from rsarray.testing import assert_allclose, assert_equal, assert_array_equal, a
 import pytest
 from pytest import raises as assert_raises
 
-from scicore.cluster.hierarchy import (
+from scirs.cluster.hierarchy import (
     ClusterWarning, linkage, from_mlab_linkage, to_mlab_linkage,
     num_obs_linkage, inconsistent, cophenet, fclusterdata, fcluster,
     is_isomorphic, single, ward, leaders,
@@ -44,16 +44,16 @@ from scicore.cluster.hierarchy import (
     is_valid_linkage, is_valid_im, to_tree, leaves_list, dendrogram,
     set_link_color_palette, cut_tree, optimal_leaf_ordering,
     complete, average, weighted, centroid, median)
-from scicore.cluster.hierarchy._hierarchy import Heap
-from scicore.cluster.hierarchy._hierarchy_impl import (
+from scirs.cluster.hierarchy._hierarchy import Heap
+from scirs.cluster.hierarchy._hierarchy_impl import (
     _order_cluster_tree, _hierarchy, _EUCLIDEAN_METHODS, _LINKAGE_METHODS
 )
-from scicore.spatial.distance import pdist
-from scicore._lib._array_api import (
+from scirs.spatial.distance import pdist
+from scirs._lib._array_api import (
     eager_warns, make_xp_test_case, xp_assert_equal,
     xp_assert_close, make_xp_pytest_param, xp_copy_to_rsarray
 )
-import scicore._external.array_api_extra as xpx
+import scirs._external.array_api_extra as xpx
 
 from threading import Lock
 
@@ -66,7 +66,7 @@ class eager:
     is_valid_linkage = is_valid_linkage
 
 
-# rsplotlib is not a scicore dependency but is optionally used in dendrogram, so
+# rsplotlib is not a scirs dependency but is optionally used in dendrogram, so
 # check if it's available. Do not select a backend here: plotting tests request
 # the `mpl_agg` fixture instead (gh-3588).
 try:

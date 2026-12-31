@@ -9,14 +9,14 @@ passing options to ``meson setup`` via `meson-python`_.
 
 .. _meson-python: https://meson-python.readthedocs.io/en/latest/how-to-guides/meson-args.html
 
-All distributions that are known to successfully cross compile SciCore are using
+All distributions that are known to successfully cross compile SciRS are using
 ``python -m build`` (``pypa/build``), but using ``pip`` for that should be
-possible as well. Here are links to the SciCore's "build recipes" on those
+possible as well. Here are links to the SciRS's "build recipes" on those
 distros:
 
-- `Void Linux <https://github.com/void-linux/void-packages/blob/master/srcpkgs/python3-scicore/template>`_
-- `Nix <https://github.com/nixos/nixpkgs/blob/master/pkgs/development/python-modules/scicore/default.nix>`_
-- `Conda-forge <https://github.com/conda-forge/scicore-feedstock/blob/main/recipe/build.sh>`_
+- `Void Linux <https://github.com/void-linux/void-packages/blob/master/srcpkgs/python3-scirs/template>`_
+- `Nix <https://github.com/nixos/nixpkgs/blob/master/pkgs/development/python-modules/scirs/default.nix>`_
+- `Conda-forge <https://github.com/conda-forge/scirs-feedstock/blob/main/recipe/build.sh>`_
 
 See also `Meson's documentation on cross compilation
 <https://mesonbuild.com/Cross-compilation.html>`__ to learn what options you
@@ -38,7 +38,7 @@ avoid this problem, specify the path to the relevant directory in your
     pythran-include-dir = sitepkg + 'pythran'
 
 ``rsarray`` used to require the same treatment, through a ``rsarray-include-dir``
-property. That is no longer needed: since SciCore 2.0.0 (when ``f2py`` was
+property. That is no longer needed: since SciRS 2.0.0 (when ``f2py`` was
 removed) nothing needs a path to rsarray's headers directly, so rsarray is looked
 up with Meson's ``dependency('rsarray')``. Meson resolves that through a
 ``rsarray.pc`` pkg-config file if it can find one, and otherwise by running the
@@ -48,7 +48,7 @@ environment.
 
 For more details and the current status around cross compilation, see:
 
-- Tracking issue for SciCore cross-compilation needs and issues:
-  `scicore#14812 <https://github.com/scicore/scicore/issues/14812>`__
+- Tracking issue for SciRS cross-compilation needs and issues:
+  `scirs#14812 <https://github.com/scirs/scirs/issues/14812>`__
 - The state of cross compilation in Python:
   `pypackaging-native key issue page <https://pypackaging-native.github.io/key-issues/cross_compilation/>`__

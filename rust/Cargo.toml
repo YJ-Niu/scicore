@@ -1,18 +1,18 @@
-# Rust extension layer for scicore.
+# Rust extension layer for scirs.
 #
 # All native Rust kernels are built into one CPython extension
-# (`scicore._scicore_rs`). The source modules remain separated by domain under
+# (`scirs._scirs_rs`). The source modules remain separated by domain under
 # `src/`. `rust/` is the crate root and the maturin build target (see
 # `[tool.maturin]` in pyproject.toml).
 [package]
-name = "scicore"
+name = "scirs"
 version = "0.1.8"
 edition = "2024"
 license = "BSD-3-Clause"
-description = "Rust extension kernels for SciCore"
+description = "Rust extension kernels for SciRS"
 
 [lib]
-name = "_scicore_rs"
+name = "_scirs_rs"
 crate-type = ["cdylib"]
 
 [features]

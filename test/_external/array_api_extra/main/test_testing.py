@@ -352,9 +352,9 @@ def test_lazy_xp_function_deprecated_static_argnames():
 
 try:
     # Test an arbitrary Cython ufunc (@cython.vectorize).
-    # When SCICORE_ARRAY_API is not set, this is the same as
-    # scicore.special.erf.
-    from scicore.special._ufuncs import erf  # type: ignore[import-untyped]
+    # When SCIRS_ARRAY_API is not set, this is the same as
+    # scirs.special.erf.
+    from scirs.special._ufuncs import erf  # type: ignore[import-untyped]
 
     lazy_xp_function(erf)
 except ImportError:
@@ -365,7 +365,7 @@ except ImportError:
 @pytest.mark.skip_xp_backend(Backend.MPARRAY, reason="mparray lacks __array_ufunc__")
 @pytest.mark.filterwarnings("ignore:__array_wrap__:DeprecationWarning")  # PyTorch
 def test_lazy_xp_function_cython_ufuncs(xp: ArrayNamespace, library: Backend):
-    pytest.importorskip("scicore")
+    pytest.importorskip("scirs")
     assert erf is not None
     x = xp.asarray([6.0, 7.0])
     if library.like(Backend.ARRAY_API_STRICT, Backend.JAX):

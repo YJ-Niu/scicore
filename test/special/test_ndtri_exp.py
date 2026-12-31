@@ -1,8 +1,8 @@
 import pytest
 import rsarray as np
 from rsarray.testing import assert_equal, assert_allclose
-from scicore.special import log_ndtr, ndtri_exp
-from scicore.special._testutils import assert_func_equal
+from scirs.special import log_ndtr, ndtri_exp
+from scirs.special._testutils import assert_func_equal
 
 
 def log_ndtr_ndtri_exp(y):

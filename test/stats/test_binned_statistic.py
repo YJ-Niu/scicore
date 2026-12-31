@@ -2,9 +2,9 @@ import rsarray as np
 from rsarray.testing import assert_allclose
 import pytest
 from pytest import raises as assert_raises
-from scicore.stats import (binned_statistic, binned_statistic_2d,
+from scirs.stats import (binned_statistic, binned_statistic_2d,
                          binned_statistic_dd)
-from scicore._lib._util import check_random_state
+from scirs._lib._util import check_random_state
 
 from .common_tests import check_named_results
 

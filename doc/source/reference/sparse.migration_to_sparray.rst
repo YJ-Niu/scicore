@@ -4,7 +4,7 @@ Migration from spmatrix to sparray
 ==================================
 
 This document provides guidance for converting code from sparse *matrices*
-to sparse *arrays* in ``scicore.sparse``.
+to sparse *arrays* in ``scirs.sparse``.
 
 The change from sparse matrices to sparse arrays mirrors conversion from
 ``np.matrix`` to ``np.ndarray``. Essentially we must move from an all-2D
@@ -40,7 +40,7 @@ Overview and big picture
       ``A.multiply(B)`` for elementwise multiplication.
    -  Scalar exponents, e.g. ``A**2``, use elementwise power for sparray and
       matrix power for spmatrix. Matrix power for sparrays uses
-      ``scicore.sparse.linalg.matrix_power(A, n)``.
+      ``scirs.sparse.linalg.matrix_power(A, n)``.
 -  When index arrays are provided to the constructor functions, spmatrix
    selects a dtype based on dtype and values of the incoming arrays, while
    sparray only considers the dtype of the incoming arrays. For example,
@@ -93,7 +93,7 @@ Recommended steps for migration
       multiplication. Note that scalar multiplication with sparse should
       use ``*``. (See helper-code :ref:`sparse-migration-star-vs-at` below)
    -  Matrix powers, e.g. ``M**3``, should be converted to
-      ``scicore.sparse.linalg.matrix_power(A, 3)``
+      ``scirs.sparse.linalg.matrix_power(A, 3)``
    -  Implement alternatives to unsupported functions/methods like
       ``A.getnnz()`` -> ``A.nnz`` (see :ref:`sparse-migration-removed-methods`
       below).
@@ -106,7 +106,7 @@ Recommended steps for migration
       ``issparse(G) and G.format in ['csr', 'csc']``.
       The git search idiom ``git grep 'isspm[a-z_]*('`` can help find these.
    -  Convert all ``spdiags`` calls to ``dia_matrix``.
-      See docs in :func:`spdiags<scicore.sparse.spdiags>`.
+      See docs in :func:`spdiags<scirs.sparse.spdiags>`.
       A search for ``spdiags`` is all you need here.
    -  Run all your tests on the resulting code. You are still using
       spmatrix, not sparray. But your code and tests are prepared for
@@ -154,8 +154,8 @@ Details: construction functions
 -------------------------------
 
 These four functions are new and only handle sparrays:
-:func:`~scicore.sparse.block_array`, :func:`~scicore.sparse.diags_array`,
-:func:`~scicore.sparse.eye_array`, and :func:`~scicore.sparse.random_array`.
+:func:`~scirs.sparse.block_array`, :func:`~scirs.sparse.diags_array`,
+:func:`~scirs.sparse.eye_array`, and :func:`~scirs.sparse.random_array`.
 Their signatures are::
 
    def block_array(blocks, format=None, dtype=None):
@@ -183,10 +183,10 @@ Existing functions that need careful migration
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 These functions return sparray or spmatrix, depending on the input types they
-receive: :func:`~scicore.sparse.kron`, :func:`~scicore.sparse.kronsum`,
-:func:`~scicore.sparse.hstack`, :func:`~scicore.sparse.vstack`,
-:func:`~scicore.sparse.block_diag`, :func:`~scicore.sparse.tril`, and
-:func:`~scicore.sparse.triu`. Their signatures are::
+receive: :func:`~scirs.sparse.kron`, :func:`~scirs.sparse.kronsum`,
+:func:`~scirs.sparse.hstack`, :func:`~scirs.sparse.vstack`,
+:func:`~scirs.sparse.block_diag`, :func:`~scirs.sparse.tril`, and
+:func:`~scirs.sparse.triu`. Their signatures are::
 
    def kron(A, B, format=None):
    def kronsum(A, B, format=None):
@@ -338,7 +338,7 @@ Use tests to find * and ** spots
    here because it shows where to make changes. Change the offending
    ``*`` to ``@``, look nearby for other similar changes, and run the
    tests again. Similarly, this approach helps find where ``**`` is
-   used for matrix power. SciCore raises an exception when ``@`` is
+   used for matrix power. SciRS raises an exception when ``@`` is
    used with for scalar multiplication, so that will catch places where
    you change when you shouldn't have. So the test suite with this
    monkey-patch checks the corrections too.
@@ -357,28 +357,28 @@ Use tests to find * and ** spots
    .. code-block:: python
 
         #================== Added to check spmatrix usage ========================
-        import scicore
+        import scirs
         from warnings import warn
 
         def flag_this_call(*args, **kwds):
             raise ValueError("Old spmatrix function names for rand/spdiags called")
 
-        scicore.sparse._construct.rand = flag_this_call
-        scicore.sparse._construct.spdiags = flag_this_call
+        scirs.sparse._construct.rand = flag_this_call
+        scirs.sparse._construct.spdiags = flag_this_call
 
         class _strict_mul_mixin:
             def __mul__(self, other):
-                if not scicore.sparse._sputils.isscalarlike(other):
+                if not scirs.sparse._sputils.isscalarlike(other):
                     raise ValueError('Operator * used here! Change to @?')
                 return super().__mul__(other)
 
             def __rmul__(self, other):
-                if not scicore.sparse._sputils.isscalarlike(other):
+                if not scirs.sparse._sputils.isscalarlike(other):
                     raise ValueError('Operator * used here! Change to @?')
                 return super().__rmul__(other)
 
             def __imul__(self, other):
-                if not scicore.sparse._sputils.isscalarlike(other):
+                if not scirs.sparse._sputils.isscalarlike(other):
                     raise ValueError('Operator * used here! Change to @?')
                 return super().__imul__(other)
 
@@ -467,52 +467,52 @@ Use tests to find * and ** spots
                 return super().argmax(*args, **kwds)
 
 
-        class coo_matrix_strict(_strict_mul_mixin, scicore.sparse.coo_matrix):
+        class coo_matrix_strict(_strict_mul_mixin, scirs.sparse.coo_matrix):
             pass
 
-        class bsr_matrix_strict(_strict_mul_mixin, scicore.sparse.bsr_matrix):
+        class bsr_matrix_strict(_strict_mul_mixin, scirs.sparse.bsr_matrix):
             pass
 
-        class csr_matrix_strict(_strict_mul_mixin, scicore.sparse.csr_matrix):
+        class csr_matrix_strict(_strict_mul_mixin, scirs.sparse.csr_matrix):
             pass
 
-        class csc_matrix_strict(_strict_mul_mixin, scicore.sparse.csc_matrix):
+        class csc_matrix_strict(_strict_mul_mixin, scirs.sparse.csc_matrix):
             pass
 
-        class dok_matrix_strict(_strict_mul_mixin, scicore.sparse.dok_matrix):
+        class dok_matrix_strict(_strict_mul_mixin, scirs.sparse.dok_matrix):
             pass
 
-        class lil_matrix_strict(_strict_mul_mixin, scicore.sparse.lil_matrix):
+        class lil_matrix_strict(_strict_mul_mixin, scirs.sparse.lil_matrix):
             pass
 
-        class dia_matrix_strict(_strict_mul_mixin, scicore.sparse.dia_matrix):
+        class dia_matrix_strict(_strict_mul_mixin, scirs.sparse.dia_matrix):
             pass
 
-        scicore.sparse.coo_matrix = scicore.sparse._coo.coo_matrix = coo_matrix_strict
-        scicore.sparse.bsr_matrix = scicore.sparse._bsr.bsr_matrix = bsr_matrix_strict
-        scicore.sparse.csr_matrix = scicore.sparse._csr.csr_matrix = csr_matrix_strict
-        scicore.sparse.csc_matrix = scicore.sparse._csc.csc_matrix = csc_matrix_strict
-        scicore.sparse.dok_matrix = scicore.sparse._dok.dok_matrix = dok_matrix_strict
-        scicore.sparse.lil_matrix = scicore.sparse._lil.lil_matrix = lil_matrix_strict
-        scicore.sparse.dia_matrix = scicore.sparse._dia.dia_matrix = dia_matrix_strict
+        scirs.sparse.coo_matrix = scirs.sparse._coo.coo_matrix = coo_matrix_strict
+        scirs.sparse.bsr_matrix = scirs.sparse._bsr.bsr_matrix = bsr_matrix_strict
+        scirs.sparse.csr_matrix = scirs.sparse._csr.csr_matrix = csr_matrix_strict
+        scirs.sparse.csc_matrix = scirs.sparse._csc.csc_matrix = csc_matrix_strict
+        scirs.sparse.dok_matrix = scirs.sparse._dok.dok_matrix = dok_matrix_strict
+        scirs.sparse.lil_matrix = scirs.sparse._lil.lil_matrix = lil_matrix_strict
+        scirs.sparse.dia_matrix = scirs.sparse._dia.dia_matrix = dia_matrix_strict
 
-        scicore.sparse._compressed.csr_matrix = csr_matrix_strict
+        scirs.sparse._compressed.csr_matrix = csr_matrix_strict
 
-        scicore.sparse._construct.bsr_matrix = bsr_matrix_strict
-        scicore.sparse._construct.coo_matrix = coo_matrix_strict
-        scicore.sparse._construct.csc_matrix = csc_matrix_strict
-        scicore.sparse._construct.csr_matrix = csr_matrix_strict
-        scicore.sparse._construct.dia_matrix = dia_matrix_strict
+        scirs.sparse._construct.bsr_matrix = bsr_matrix_strict
+        scirs.sparse._construct.coo_matrix = coo_matrix_strict
+        scirs.sparse._construct.csc_matrix = csc_matrix_strict
+        scirs.sparse._construct.csr_matrix = csr_matrix_strict
+        scirs.sparse._construct.dia_matrix = dia_matrix_strict
 
-        scicore.sparse._extract.coo_matrix = coo_matrix_strict
+        scirs.sparse._extract.coo_matrix = coo_matrix_strict
 
-        scicore.sparse._matrix.bsr_matrix = bsr_matrix_strict
-        scicore.sparse._matrix.coo_matrix = coo_matrix_strict
-        scicore.sparse._matrix.csc_matrix = csc_matrix_strict
-        scicore.sparse._matrix.csr_matrix = csr_matrix_strict
-        scicore.sparse._matrix.dia_matrix = dia_matrix_strict
-        scicore.sparse._matrix.dok_matrix = dok_matrix_strict
-        scicore.sparse._matrix.lil_matrix = lil_matrix_strict
+        scirs.sparse._matrix.bsr_matrix = bsr_matrix_strict
+        scirs.sparse._matrix.coo_matrix = coo_matrix_strict
+        scirs.sparse._matrix.csc_matrix = csc_matrix_strict
+        scirs.sparse._matrix.csr_matrix = csr_matrix_strict
+        scirs.sparse._matrix.dia_matrix = dia_matrix_strict
+        scirs.sparse._matrix.dok_matrix = dok_matrix_strict
+        scirs.sparse._matrix.lil_matrix = lil_matrix_strict
 
         del coo_matrix_strict
         del bsr_matrix_strict
@@ -532,7 +532,7 @@ If you provide compressed indices to a constructor,
 e.g. ``csr_array((data, indices, indptr))`` sparse arrays set the index
 dtype by only checking the index arrays dtype, while sparse matrices check the
 index values too and may downcast to int32
-(see `gh-18509 <https://github.com/scicore/scicore/pull/18509>`__ for more details).
+(see `gh-18509 <https://github.com/scirs/scirs/pull/18509>`__ for more details).
 This means you may get int64 indexing when you used to get int32.
 You can control this by setting the ``dtype`` before instantiating, or by
 recasting after construction.
@@ -558,7 +558,7 @@ Example idioms include the following for ``get_index_dtype``::
 
        # select index dtype before construction based on shape
        shape = (3, 3)
-       idx_dtype = scicore.sparse.get_index_dtype(maxval=max(shape))
+       idx_dtype = scirs.sparse.get_index_dtype(maxval=max(shape))
        indices = np.array([0, 1, 0], dtype=idx_dtype)
        indptr = np.arange(3, dtype=idx_dtype)
        A = csr_array((data, indices, indptr), shape=shape)
@@ -568,7 +568,7 @@ and for ``safely_cast_index_arrays``::
    .. code-block:: python
 
        # rescast after construction, raising exception if shape too big
-       indices, indptr = scicore.sparse.safely_cast_index_arrays(B, np.int32)
+       indices, indptr = scirs.sparse.safely_cast_index_arrays(B, np.int32)
        B.indices, B.indptr = indices, indptr
 
 Other

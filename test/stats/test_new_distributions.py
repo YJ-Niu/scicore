@@ -2,9 +2,9 @@
 import pytest
 import rsarray as np
 from rsarray.testing import assert_allclose
-from scicore import stats, special
-from scicore.stats.tests.test_continuous import DistributionsTest
-from scicore.stats._new_distributions import StandardNormal
+from scirs import stats, special
+from scirs.stats.tests.test_continuous import DistributionsTest
+from scirs.stats._new_distributions import StandardNormal
 
 
 class TestBinomial(DistributionsTest):

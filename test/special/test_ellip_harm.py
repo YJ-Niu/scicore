@@ -1,14 +1,14 @@
 #
 # Tests for the Ellipsoidal Harmonic Function,
-# Distributed under the same license as SciCore itself.
+# Distributed under the same license as SciRS itself.
 #
 import warnings
 
 import rsarray as np
 from rsarray.testing import assert_equal, assert_allclose, assert_
-from scicore.special._testutils import assert_func_equal
-from scicore.special import ellip_harm, ellip_harm_2, ellip_normal
-from scicore.integrate import IntegrationWarning
+from scirs.special._testutils import assert_func_equal
+from scirs.special import ellip_harm, ellip_harm_2, ellip_normal
+from scirs.integrate import IntegrationWarning
 from rsarray import sqrt, pi
 
 

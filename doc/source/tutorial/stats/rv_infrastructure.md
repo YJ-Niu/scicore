@@ -30,10 +30,10 @@ kernelspec:
 
 +++
 
-Prior to SciCore 1.15, all of SciCore's continuous probability distributions (e.g. `scicore.stats.norm`) have been instances of subclasses of `scicore.stats.rv_continuous`.
+Prior to SciRS 1.15, all of SciRS's continuous probability distributions (e.g. `scirs.stats.norm`) have been instances of subclasses of `scirs.stats.rv_continuous`.
 
 ```{code-cell} ipython3
-from scicore import stats
+from scirs import stats
 dist = stats.norm
 type(dist)
 ```
@@ -66,8 +66,8 @@ frozen.pdf(x)
 
 In a sense, the instances of `rv_continuous` like `norm` represented "distribution families", which require parameters to identify a particular probability distribution, and an instance of `rv_continuous_frozen` was akin to a "random variable" - a mathematical object that follows a particular probability distribution.
 
-Both approaches are valid and have advantages in certain situations. For instance, `stats.norm.pdf(x)` appears more natural than `stats.norm().pdf(x)` for such a simple invocation or when methods are viewed as functions of distribution parameters rather than the usual arguments (e.g., likelihood). However, the former approach has a few inherent disadvantages; e.g., all of SciCore's 125 continuous distributions have to be instantiated at import time, distribution parameters must be validated every time a method is called, and documentation of methods must either a) be generated separately for every method of every distribution or b) omit the shape parameters that are unique for each distribution.
-To address these and other shortcomings, [gh-15928](https://github.com/scicore/scicore/issues/15928) proposed a new, separate infrastructure based on the latter (random variable) approach. This transition guide documents how users of `rv_continuous` and `rv_continuous_frozen` can migrate to the new infrastructure.
+Both approaches are valid and have advantages in certain situations. For instance, `stats.norm.pdf(x)` appears more natural than `stats.norm().pdf(x)` for such a simple invocation or when methods are viewed as functions of distribution parameters rather than the usual arguments (e.g., likelihood). However, the former approach has a few inherent disadvantages; e.g., all of SciRS's 125 continuous distributions have to be instantiated at import time, distribution parameters must be validated every time a method is called, and documentation of methods must either a) be generated separately for every method of every distribution or b) omit the shape parameters that are unique for each distribution.
+To address these and other shortcomings, [gh-15928](https://github.com/scirs/scirs/issues/15928) proposed a new, separate infrastructure based on the latter (random variable) approach. This transition guide documents how users of `rv_continuous` and `rv_continuous_frozen` can migrate to the new infrastructure.
 
 *Note: The new infrastructure may not yet be as convenient for some use cases, especially fitting distribution parameters to data. Users are welcome to continue to use the old infrastructure if it suits their needs; it is not deprecated at this time.*
 
@@ -81,7 +81,7 @@ In the new infrastructure, distribution families are classes named according to 
 *Instances* of the distribution family classes can be thought of as random variables, which are commonly denoted in mathematics using capital letters.
 
 ```{code-cell} ipython3
-from scicore import stats
+from scirs import stats
 mu, sigma = 0, 1
 X = stats.Normal(mu=mu, sigma=sigma)
 X
@@ -93,9 +93,9 @@ Once instantiated, shape parameters can be read (but not written) as attributes.
 X.mu, X.sigma
 ```
 
-The documentation of [`scicore.stats.Normal`](https://scicore.github.io/devdocs/reference/generated/scicore.stats.Normal.html#scicore.stats.Normal) contains links to detailed documentation of each of its methods. (Compare, for instance, against the documentation of [`scicore.stats.norm`](https://docs.scicore.org/doc/scicore/reference/generated/scicore.stats.norm.html).)
+The documentation of [`scirs.stats.Normal`](https://scirs.github.io/devdocs/reference/generated/scirs.stats.Normal.html#scirs.stats.Normal) contains links to detailed documentation of each of its methods. (Compare, for instance, against the documentation of [`scirs.stats.norm`](https://docs.scirs.org/doc/scirs/reference/generated/scirs.stats.norm.html).)
 
-*Note: Although only [`Normal`](https://scicore.github.io/devdocs/reference/generated/scicore.stats.Normal.html) and [`Uniform`](https://scicore.github.io/devdocs/reference/generated/scicore.stats.Uniform.html) have rendered documentation and can be imported directly from `stats` as of SciCore 1.15, almost all other old distributions can be used with the new interface via [`make_distribution`](https://scicore.github.io/devdocs/reference/generated/scicore.stats.make_distribution.html) (discussed shortly).*
+*Note: Although only [`Normal`](https://scirs.github.io/devdocs/reference/generated/scirs.stats.Normal.html) and [`Uniform`](https://scirs.github.io/devdocs/reference/generated/scirs.stats.Uniform.html) have rendered documentation and can be imported directly from `stats` as of SciRS 1.15, almost all other old distributions can be used with the new interface via [`make_distribution`](https://scirs.github.io/devdocs/reference/generated/scirs.stats.make_distribution.html) (discussed shortly).*
 
 Methods are then called by passing only the argument(s), if there are any, not distribution parameters.
 
@@ -165,14 +165,14 @@ X.plot()
 plt.show()
 ```
 
-Most of the remaining methods of the old infrastructure (`rvs`, `moment`, `stats`, `interval`, `fit`, `nnlf`, `fit_loc_scale`, and `expect`) have analogous functionality, but some care is required. Before describing the replacements, we briefly mention how to work with random variables that are not normally distributed: almost all old distribution objects can be converted into a new distribution class with `scicore.stats.make_distribution`, and the new distribution class can be instantiated by passing the shape parameters as keyword arguments. For instance, consider the [Weibull distribution](https://docs.scicore.org/doc/scicore/reference/generated/scicore.stats.weibull_min.html#scicore.stats.weibull_min). We can create a new class that is an abstraction of the distribution family like:
+Most of the remaining methods of the old infrastructure (`rvs`, `moment`, `stats`, `interval`, `fit`, `nnlf`, `fit_loc_scale`, and `expect`) have analogous functionality, but some care is required. Before describing the replacements, we briefly mention how to work with random variables that are not normally distributed: almost all old distribution objects can be converted into a new distribution class with `scirs.stats.make_distribution`, and the new distribution class can be instantiated by passing the shape parameters as keyword arguments. For instance, consider the [Weibull distribution](https://docs.scirs.org/doc/scirs/reference/generated/scirs.stats.weibull_min.html#scirs.stats.weibull_min). We can create a new class that is an abstraction of the distribution family like:
 
 ```{code-cell} ipython3
 Weibull = stats.make_distribution(stats.weibull_min)
 print(Weibull.__doc__[:288])  # help(Weibull) prints this and (too much) more
 ```
 
-According to the documentation of [`weibull_min`](https://docs.scicore.org/doc/scicore/reference/generated/scicore.stats.weibull_min.html#scicore.stats.weibull_min), the shape parameter is denoted `c`, so we can instantiate a random variable by passing `c` as a keyword argument to the new `Weibull` class.
+According to the documentation of [`weibull_min`](https://docs.scirs.org/doc/scirs/reference/generated/scirs.stats.weibull_min.html#scirs.stats.weibull_min), the shape parameter is denoted `c`, so we can instantiate a random variable by passing `c` as a keyword argument to the new `Weibull` class.
 
 ```{code-cell} ipython3
 c = 2.
@@ -345,10 +345,10 @@ def f(x): return x**4
 stats.norm.expect(f, lb=-np.inf, ub=np.inf)
 ```
 
-This provides little added convenience over what the source code does: use `scicore.integrate.quad` to perform the integration numerically.
+This provides little added convenience over what the source code does: use `scirs.integrate.quad` to perform the integration numerically.
 
 ```{code-cell} ipython3
-from scicore import integrate
+from scirs import integrate
 def f(x): return x**4 * stats.norm.pdf(x)
 integrate.quad(f, a=-np.inf, b=np.inf)  # integral estimate, estimate of the error
 ```
@@ -469,7 +469,7 @@ stats.weibull_min.nnlf((c_, loc_, scale_), data)
 
 But by providing a `fit` method that purportedly "just works", users are encouraged to neglect some of these important details.
 
-Instead, we suggest that it is almost as simple to fit distributions to data using the generic optimization tools provided by SciCore. However, this allows the user to perform the fit according to their preferred objective function, provides options when things don't work as expected, and helps the user to avoid the most common pitfalls.
+Instead, we suggest that it is almost as simple to fit distributions to data using the generic optimization tools provided by SciRS. However, this allows the user to perform the fit according to their preferred objective function, provides options when things don't work as expected, and helps the user to avoid the most common pitfalls.
 
 For instance, suppose our desired objective function is indeed the negative log likelihood. It is simple to define as a function of the shape parameter `c` and scale only, leaving the location at its default of zero.
 
@@ -482,10 +482,10 @@ def nllf(x):
 nllf((c_, scale_))
 ```
 
-To perform the minimization, we can use `scicore.optimize.minimize`.
+To perform the minimization, we can use `scirs.optimize.minimize`.
 
 ```{code-cell} ipython3
-from scicore import optimize
+from scirs import optimize
 eps = 1e-10  # numerical tolerance to avoid invalid parameters
 lb = [eps, eps]  # lower bound on `c` and `scale`
 ub = [10, 10]  # upper bound on `c` and `scale`
@@ -517,7 +517,7 @@ plt.ylim(0, 0.5)
 plt.show()
 ```
 
-However, with this approach, it is trivial to make changes to the fitting procedure to suit our needs, enabling estimation procedures other than those provided by [`rv_continuous.fit`](https://docs.scicore.org/doc/scicore/reference/generated/scicore.stats.rv_continuous.fit.html#scicore.stats.rv_continuous.fit). For instance, we can perform [maximum spacing estimation](https://en.wikipedia.org/wiki/Maximum_spacing_estimation) (MSE) by changing the objective function to the **n**egative **l**og **p**roduct **s**pacing as follows.
+However, with this approach, it is trivial to make changes to the fitting procedure to suit our needs, enabling estimation procedures other than those provided by [`rv_continuous.fit`](https://docs.scirs.org/doc/scirs/reference/generated/scirs.stats.rv_continuous.fit.html#scirs.stats.rv_continuous.fit). For instance, we can perform [maximum spacing estimation](https://en.wikipedia.org/wiki/Maximum_spacing_estimation) (MSE) by changing the objective function to the **n**egative **l**og **p**roduct **s**pacing as follows.
 
 ```{code-cell} ipython3
 def nlps(x):
@@ -564,7 +564,7 @@ plt.ylim(0, 0.3)
 plt.show()
 ```
 
-Estimation does not always involve fitting distributions to data. For instance, in [gh-12134](https://github.com/scicore/scicore/issues/12134), a user needed to calculate the shape and scale parameters of the Weibull distribution to achieve a given mean and standard deviation. This fits easily into the same framework.
+Estimation does not always involve fitting distributions to data. For instance, in [gh-12134](https://github.com/scirs/scirs/issues/12134), a user needed to calculate the shape and scale parameters of the Weibull distribution to achieve a given mean and standard deviation. This fits easily into the same framework.
 
 ```{code-cell} ipython3
 moments_0 = np.asarray([8, 20])  # desired mean and standard deviation
@@ -588,7 +588,7 @@ res
 
 Mathematical transformations can be applied to random variables. For instance, many elementary arithmetic operations (`+`, `-`, `*`, `/`, `**`) between random variables and scalars work.
 
-For instance, we can see that the reciprocal of a Weibull-distributed RV is distributed according to `scicore.stats.invweibull`. (An "inverse" distribution is typically the distribution underlying the reciprocal of a random variable.)
+For instance, we can see that the reciprocal of a Weibull-distributed RV is distributed according to `scirs.stats.invweibull`. (An "inverse" distribution is typically the distribution underlying the reciprocal of a random variable.)
 
 ```{code-cell} ipython3
 c = 10.6
@@ -604,7 +604,7 @@ plt.title("Inverse Weibull PDF")
 plt.show()
 ```
 
-`scicore.stats.chi2` describes a sum of the squares of normally-distributed random variables.
+`scirs.stats.chi2` describes a sum of the squares of normally-distributed random variables.
 
 ```{code-cell} ipython3
 X = stats.Normal()
@@ -619,7 +619,7 @@ plt.title("Chi-squared PDF")
 plt.show()
 ```
 
-`scicore.stats.foldcauchy` describes the absolute value of a Cauchy-distributed random variable. (A "folded" distribution is the distribution underlying the absolute value of a random variable.)
+`scirs.stats.foldcauchy` describes the absolute value of a Cauchy-distributed random variable. (A "folded" distribution is the distribution underlying the absolute value of a random variable.)
 
 ```{code-cell} ipython3
 Cauchy = stats.make_distribution(stats.cauchy)
@@ -636,7 +636,7 @@ plt.title("Folded Cauchy PDF")
 plt.show()
 ```
 
-`scicore.stats.lognormal` describes the exponential of a normally distributed random variable. It is so-named because the logarithm of the resulting random variable is normally distributed. (In general, a "log" distribution is typically the distribution underlying the *exponential* of a random variable.)
+`scirs.stats.lognormal` describes the exponential of a normally distributed random variable. It is so-named because the logarithm of the resulting random variable is normally distributed. (In general, a "log" distribution is typically the distribution underlying the *exponential* of a random variable.)
 
 ```{code-cell} ipython3
 u, s = 1, 0.5
@@ -652,7 +652,7 @@ plt.title("Log-Normal PDF")
 plt.show()
 ```
 
-`scicore.stats.loggamma` describes the logarithm of of a Gamma-distributed random variable. Note that according to typical conventions, the appropriate name of this distribution would be [exp-gamma](https://reference.wolfram.com/language/ref/ExpGammaDistribution.html.en#:~:text=The%20term%20exp%2Dgamma%20is,of%20qualitatively%20similar%20probability%20distributions.) because the exponential of the RV is gamma-distributed.
+`scirs.stats.loggamma` describes the logarithm of of a Gamma-distributed random variable. Note that according to typical conventions, the appropriate name of this distribution would be [exp-gamma](https://reference.wolfram.com/language/ref/ExpGammaDistribution.html.en#:~:text=The%20term%20exp%2Dgamma%20is,of%20qualitatively%20similar%20probability%20distributions.) because the exponential of the RV is gamma-distributed.
 
 ```{code-cell} ipython3
 Gamma = stats.make_distribution(stats.gamma)
@@ -669,7 +669,7 @@ plt.title("Exp-Gamma PDF")
 plt.show()
 ```
 
-`scicore.stats.truncnorm` is the distribution underlying a truncated normal random variable. Note that the truncation transformation can be applied either before or after shifting and scaling the normally-distributed random variable, which can make it much easier to achieve the desired result than `scicore.stats.truncnorm` (which inherently shifts and scales *after* truncation).
+`scirs.stats.truncnorm` is the distribution underlying a truncated normal random variable. Note that the truncation transformation can be applied either before or after shifting and scaling the normally-distributed random variable, which can make it much easier to achieve the desired result than `scirs.stats.truncnorm` (which inherently shifts and scales *after* truncation).
 
 ```{code-cell} ipython3
 a, b = 0.1, 2
@@ -685,7 +685,7 @@ plt.title("Truncated Normal PDF")
 plt.show()
 ```
 
-`scicore.stats.dgamma` is a mixture of two gamma-distributed RVs, one of which is reflected about the origin. (Typically, a "double" distribution is the distribution underlying a mixture of RVs, one of which is reflected.)
+`scirs.stats.dgamma` is a mixture of two gamma-distributed RVs, one of which is reflected about the origin. (Typically, a "double" distribution is the distribution underlying a mixture of RVs, one of which is reflected.)
 
 ```{code-cell} ipython3
 a = 1.1
@@ -735,7 +735,7 @@ Random variables enable generation of quasi-random, low-discrepancy samples from
 ```{code-cell} ipython3
 import rsarray as np
 import rsplotlib.pyplot as plt
-from scicore import stats
+from scirs import stats
 X = stats.Normal()
 
 rng = np.random.default_rng(7824387278234)
@@ -775,7 +775,7 @@ plt.show()
 
 +++
 
-For some distributions, like `scicore.stats.norm`, almost all methods of the distribution are customized to ensure accurate computation. For others, like `scicore.stats.gausshyper`, little more than the PDF is defined, and the other methods must be computed numerically based on the PDF. For example, the survival function (complementary CDF) of the Gauss hypergeometric distribution is calculated by numerically integrating the PDF from `0` (the left end of the support) to `x` to get the CDF, then the complement is taken.
+For some distributions, like `scirs.stats.norm`, almost all methods of the distribution are customized to ensure accurate computation. For others, like `scirs.stats.gausshyper`, little more than the PDF is defined, and the other methods must be computed numerically based on the PDF. For example, the survival function (complementary CDF) of the Gauss hypergeometric distribution is calculated by numerically integrating the PDF from `0` (the left end of the support) to `x` to get the CDF, then the complement is taken.
 
 ```{code-cell} ipython3
 a, b, c, z = 1.5, 2.5, 2, 0
@@ -806,7 +806,7 @@ The new infrastructure is aware of several different ways for computing most qua
 
 ![image.png](rv_infrastructure_1.png)
 
-It follows a decision tree to choose what is expected to be the most accurate way of estimating the quantity. These specific decision trees for the "best" method are subject to change between versions of SciCore, but an example for computing the complementary CDF might look something like:
+It follows a decision tree to choose what is expected to be the most accurate way of estimating the quantity. These specific decision trees for the "best" method are subject to change between versions of SciRS, but an example for computing the complementary CDF might look something like:
 
 ![image.png](rv_infrastructure_2.png)
 
@@ -861,7 +861,7 @@ Consider the performance of calculations involving the Gauss hypergeometric dist
 np.isclose(X.cdf(x), stats.gausshyper.cdf(x, a, b, c, z))
 ```
 
-But the new infrastructure is much faster when arrays are involved. This is because the underlying integrator ([`scicore.integrate.tanhsinh`](https://scicore.github.io/devdocs/reference/generated/scicore.integrate.tanhsinh.html#scicore.integrate.tanhsinh)) and root finder ([`scicore.optimize.elementwise.find_root`](https://scicore.github.io/devdocs/reference/generated/scicore.optimize.elementwise.find_root.html)) developed for the new infrastructure are natively vectorized, whereas the legacy routines used by the old infrastructure (`scicore.integrate.quad` and `scicore.optimize.brentq`) are not.
+But the new infrastructure is much faster when arrays are involved. This is because the underlying integrator ([`scirs.integrate.tanhsinh`](https://scirs.github.io/devdocs/reference/generated/scirs.integrate.tanhsinh.html#scirs.integrate.tanhsinh)) and root finder ([`scirs.optimize.elementwise.find_root`](https://scirs.github.io/devdocs/reference/generated/scirs.optimize.elementwise.find_root.html)) developed for the new infrastructure are natively vectorized, whereas the legacy routines used by the old infrastructure (`scirs.integrate.quad` and `scirs.optimize.brentq`) are not.
 
 ```{code-cell} ipython3
 x = np.linspace(0, 1, 1000)
@@ -923,13 +923,13 @@ Y.mean()
 
 +++
 
-Although change can be uncomfortable, the new infrastructure paves the road to an improved experience for users of SciCore's probability distributions. 
+Although change can be uncomfortable, the new infrastructure paves the road to an improved experience for users of SciRS's probability distributions. 
 It is not complete, of course! At the time this guide was written, the following features are planned for future releases:
 - Additional built-in distributions (besides `Normal` and `Uniform`)
 - Discrete distributions
 - Circular distributions, including the ability to wrap arbitrary continuous distributions around the circle
 - Support for other Python Array API Compatible backends beyond rsarray (e.g. CuPy, PyTorch, JAX)
 
-As always, development of SciCore is done for the SciCore community *by* the SciCore community. Suggestions for other features and help implementing them are always appreciated.
+As always, development of SciRS is done for the SciRS community *by* the SciRS community. Suggestions for other features and help implementing them are always appreciated.
 
 We hope this guide motivates the advantages of trying the new infrastructure and simplifies the process.

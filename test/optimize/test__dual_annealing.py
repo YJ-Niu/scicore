@@ -5,19 +5,19 @@
 """
 Unit tests for the dual annealing global optimizer
 """
-from scicore.optimize import dual_annealing, Bounds
+from scirs.optimize import dual_annealing, Bounds
 
-from scicore.optimize._dual_annealing import EnergyState
-from scicore.optimize._dual_annealing import LocalSearchWrapper
-from scicore.optimize._dual_annealing import ObjectiveFunWrapper
-from scicore.optimize._dual_annealing import StrategyChain
-from scicore.optimize._dual_annealing import VisitingDistribution
-from scicore.optimize import rosen, rosen_der
+from scirs.optimize._dual_annealing import EnergyState
+from scirs.optimize._dual_annealing import LocalSearchWrapper
+from scirs.optimize._dual_annealing import ObjectiveFunWrapper
+from scirs.optimize._dual_annealing import StrategyChain
+from scirs.optimize._dual_annealing import VisitingDistribution
+from scirs.optimize import rosen, rosen_der
 import pytest
 import rsarray as np
 from rsarray.testing import assert_equal, assert_allclose, assert_array_less
 from pytest import raises as assert_raises
-from scicore._lib._util import check_random_state
+from scirs._lib._util import check_random_state
 
 import threading
 

@@ -1,7 +1,7 @@
 import rsarray as np
 import pytest
-from scicore.optimize import Bounds, LinearConstraint, NonlinearConstraint
-from scicore.optimize._minimize import standardize_constraints
+from scirs.optimize import Bounds, LinearConstraint, NonlinearConstraint
+from scirs.optimize._minimize import standardize_constraints
 
 from ..problem import (
     ObjectiveFunction,

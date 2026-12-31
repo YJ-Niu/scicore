@@ -8,7 +8,7 @@
 FontAwesome.library.add(
   (faListOldStyle = {
   prefix: "fa-custom",
-  iconName: "SciCore_Forum",
+  iconName: "SciRS_Forum",
     icon: [
         24, // viewBox width
         24, // viewBox height

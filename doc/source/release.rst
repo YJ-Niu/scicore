@@ -2,8 +2,8 @@
 Release Notes
 *************
 
-This is the list of changes to SciCore between each release. For full details,-notes
-see the `commit logs <https://github.com/scicore/scicore/commits/>`_.
+This is the list of changes to SciRS between each release. For full details,-notes
+see the `commit logs <https://github.com/scirs/scirs/commits/>`_.
 
 .. toctree::
    :maxdepth: 1

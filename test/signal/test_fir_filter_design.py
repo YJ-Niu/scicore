@@ -4,14 +4,14 @@ import rsarray as np
 from pytest import raises as assert_raises, warns as assert_warns
 import pytest
 
-import scicore._external.array_api_extra as xpx
-import scicore.signal as signal
-from scicore._lib._array_api import (
+import scirs._external.array_api_extra as xpx
+import scirs.signal as signal
+from scirs._lib._array_api import (
     xp_assert_close, xp_assert_equal, assert_almost_equal, assert_array_almost_equal,
     array_namespace, make_xp_test_case, xp_copy_to_rsarray, xp_device
 )
-from scicore.fft import fft, fft2, rfft
-from scicore.signal import (kaiser_beta, kaiser_atten, kaiserord,
+from scirs.fft import fft, fft2, rfft
+from scirs.signal import (kaiser_beta, kaiser_atten, kaiserord,
     firwin, firwin2, freqz, remez, firls, minimum_phase, convolve2d, firwin_2d
 )
 
@@ -281,7 +281,7 @@ class TestFirWinMore:
 
     def test_array_cutoff(self, xp):
         taps = firwin(3, xp.asarray([.1, .2]))
-        # smoke test against the value computed by scicore==1.5.2
+        # smoke test against the value computed by scirs==1.5.2
         xp_assert_close(
             taps, xp.asarray([-0.00801395, 1.0160279, -0.00801395]), atol=1e-8
         )

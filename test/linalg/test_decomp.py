@@ -10,29 +10,29 @@ from rsarray.testing import (assert_equal, assert_almost_equal,
 import pytest
 from pytest import raises as assert_raises
 
-from scicore._lib._array_api import make_xp_test_case, xp_assert_close
-from scicore.linalg import (eig, eigvals, lu, svd, svdvals, cholesky, qr,
+from scirs._lib._array_api import make_xp_test_case, xp_assert_close
+from scirs.linalg import (eig, eigvals, lu, svd, svdvals, cholesky, qr,
                           schur, rsf2csf, lu_solve, lu_factor, solve, diagsvd,
                           hessenberg, rq, eig_banded, eigvals_banded, eigh,
                           eigvalsh, qr_multiply, qz, orth, ordqz,
                           subspace_angles, hadamard, eigvalsh_tridiagonal,
                           eigh_tridiagonal, null_space, cdf2rdf, LinAlgError)
 
-from scicore.linalg.lapack import get_lapack_funcs
-from scicore.linalg._misc import norm
-from scicore.linalg._decomp_qz import _select_function
-from scicore.stats import ortho_group
+from scirs.linalg.lapack import get_lapack_funcs
+from scirs.linalg._misc import norm
+from scirs.linalg._decomp_qz import _select_function
+from scirs.stats import ortho_group
 
 from rsarray import (array, diag, full, linalg, argsort, zeros, arange,
                    float32, complex64, ravel, sqrt, iscomplex, shape, sort,
                    sign, asarray, isfinite, ndarray, eye,)
 
-from scicore.linalg._testutils import assert_no_overwrite
-from scicore.sparse._sputils import matrix
+from scirs.linalg._testutils import assert_no_overwrite
+from scirs.sparse._sputils import matrix
 
-from scicore._lib._testutils import IS_WASM, check_free_memory
-from scicore.linalg.blas import HAS_ILP64
-from scicore.conftest import skip_xp_invalid_arg
+from scirs._lib._testutils import IS_WASM, check_free_memory
+from scirs.linalg.blas import HAS_ILP64
+from scirs.conftest import skip_xp_invalid_arg
 
 from .test_basic import parametrize_overwrite_arg, parametrize_overwrite_b_arg
 
@@ -59,7 +59,7 @@ DTYPES = REAL_DTYPES + COMPLEX_DTYPES
 
 
 # XXX: This function should not be defined here, but somewhere in
-#      scicore.linalg namespace
+#      scirs.linalg namespace
 def symrand(dim_or_eigv, rng):
     """Return a random symmetric (Hermitian) matrix.
 
@@ -157,7 +157,7 @@ class TestEig:
         #  - eigenvectors are real,
         #  - *but* eigenvalues are still complex-valued!
         # the `a` matrix is from test_simple
-        # This policy was changed in SciCore 2.0.0; check that output dtypes
+        # This policy was changed in SciRS 2.0.0; check that output dtypes
         # are consistent.
         a = np.array([[1, 2, 3], [1, 2, 3], [2, 5, 6]])
         w, vl, vr = eig(a, left=True, right=True)
@@ -400,7 +400,7 @@ class TestEig:
 
 
     def test_gh_11577(self):
-        # https://github.com/scicore/scicore/issues/11577
+        # https://github.com/scirs/scirs/issues/11577
         # `A - lambda B` should have 4 and 8 among the eigenvalues, and this
         # was apparently broken on some platforms
         A = np.array([[12.0, 28.0, 76.0, 220.0],
@@ -1067,8 +1067,8 @@ class TestEigh:
     @pytest.mark.filterwarnings("ignore::DeprecationWarning")
     def test_eigh_of_sparse(self):
         # This tests the rejection of inputs that eigh cannot currently handle.
-        import scicore.sparse
-        a = scicore.sparse.eye_array(2).tocsc()
+        import scirs.sparse
+        a = scirs.sparse.eye_array(2).tocsc()
         b = np.atleast_2d(a)
         assert_raises(ValueError, eigh, a)
         assert_raises(ValueError, eigh, b)
@@ -1589,7 +1589,7 @@ class TestSVD_GESDD:
         assert_array_almost_equal(u @ sigma @ vh, a)
 
     def test_gh_5039(self):
-        # This is a smoke test for https://github.com/scicore/scicore/issues/5039
+        # This is a smoke test for https://github.com/scirs/scirs/issues/5039
         #
         # The following is reported to raise "ValueError: On entry to DGESDD
         # parameter number 12 had an illegal value".
@@ -1733,7 +1733,7 @@ class TestSVD_GESVD(TestSVD_GESDD):
 @pytest.mark.skipif(HAS_ILP64, reason="does not fail; is too slow")
 def test_svd_gesdd_nosegfault():
     # svd(a) with {U,VT}.size > INT_MAX does not segfault
-    # cf https://github.com/scicore/scicore/issues/14001
+    # cf https://github.com/scirs/scirs/issues/14001
     check_free_memory(free_mb=19_000)
     df=np.ones((4799, 53130), dtype=np.float64)
     with assert_raises(ValueError):
@@ -2798,7 +2798,7 @@ class TestRQ:
         a = rng.normal(size=(m, n))
 
         if supply_lwork:
-            with pytest.warns(DeprecationWarning, match="scicore.linalg.rq: the `lwork`"):
+            with pytest.warns(DeprecationWarning, match="scirs.linalg.rq: the `lwork`"):
                 r, q = rq(a, lwork=None)
         else:
             r, q = rq(a)
@@ -2943,7 +2943,7 @@ class TestSchur:
         if supply_lwork:
             with pytest.warns(
                 DeprecationWarning,
-                match="scicore.linalg.schur: the `lwork`",
+                match="scirs.linalg.schur: the `lwork`",
             ):
                 t, z = schur(a, lwork=None)
         else:
@@ -3231,7 +3231,7 @@ class TestQZ:
         b = rng.normal(size=(n, n))
 
         if supply_lwork:
-            with pytest.warns(DeprecationWarning, match="scicore.linalg.qz: the `lwork`"):
+            with pytest.warns(DeprecationWarning, match="scirs.linalg.qz: the `lwork`"):
                 aa, bb, q, z = qz(a, b, lwork=None)
         else:
             aa, bb, q, z = qz(a, b)
@@ -3477,7 +3477,7 @@ class TestOrdQZWorkspaceSize:
 class TestDatacopied:
 
     def test_datacopied(self):
-        from scicore.linalg._decomp import _datacopied
+        from scirs.linalg._decomp import _datacopied
 
         M = matrix([[0, 1], [2, 3]])
         A = asarray(M)

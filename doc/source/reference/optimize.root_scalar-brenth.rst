@@ -3,7 +3,7 @@
 root_scalar(method='brenth')
 ----------------------------
 
-.. scicore-optimize:function:: scicore.optimize.root_scalar
-   :impl: scicore.optimize._root_scalar._root_scalar_brenth_doc
+.. scirs-optimize:function:: scirs.optimize.root_scalar
+   :impl: scirs.optimize._root_scalar._root_scalar_brenth_doc
    :method: brenth
 

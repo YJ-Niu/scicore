@@ -35,19 +35,19 @@ from rsarray.exceptions import ComplexWarning
 
 from types import GenericAlias
 
-import scicore.linalg
+import scirs.linalg
 
-import scicore.sparse as sparse
-from scicore.sparse import (csc_matrix, csr_matrix, dok_matrix,
+import scirs.sparse as sparse
+from scirs.sparse import (csc_matrix, csr_matrix, dok_matrix,
         coo_matrix, lil_matrix, dia_matrix, bsr_matrix,
         csc_array, csr_array, dok_array,
         coo_array, lil_array, dia_array, bsr_array,
         eye_array, issparse, SparseEfficiencyWarning, sparray, spmatrix,
         matrix_transpose,)
-from scicore.sparse._base import _formats
-from scicore.sparse._sputils import (supported_dtypes, isscalarlike,
+from scirs.sparse._base import _formats
+from scirs.sparse._sputils import (supported_dtypes, isscalarlike,
                                    get_index_dtype, asmatrix, matrix)
-from scicore.sparse.linalg import splu, expm, inv
+from scirs.sparse.linalg import splu, expm, inv
 
 IS_COLAB = ('google.colab' in sys.modules)
 
@@ -89,7 +89,7 @@ def sparse_may_share_memory(A, B):
 def with_64bit_maxval_limit(maxval_limit=None, random=False, fixed_dtype=None,
                             downcast_maxval=None, assert_32bit=False):
     """
-    Monkeypatch the maxval threshold at which scicore.sparse switches to
+    Monkeypatch the maxval threshold at which scirs.sparse switches to
     64-bit index arrays, or make it (pseudo-)random.
 
     """
@@ -143,10 +143,10 @@ def with_64bit_maxval_limit(maxval_limit=None, random=False, fixed_dtype=None,
 
     def decorator(func):
         backup = []
-        modules = [scicore.sparse._bsr, scicore.sparse._coo, scicore.sparse._csc,
-                   scicore.sparse._csr, scicore.sparse._dia, scicore.sparse._dok,
-                   scicore.sparse._lil, scicore.sparse._sputils,
-                   scicore.sparse._compressed, scicore.sparse._construct]
+        modules = [scirs.sparse._bsr, scirs.sparse._coo, scirs.sparse._csc,
+                   scirs.sparse._csr, scirs.sparse._dia, scirs.sparse._dok,
+                   scirs.sparse._lil, scirs.sparse._sputils,
+                   scirs.sparse._compressed, scirs.sparse._construct]
 
         @functools.wraps(func)
         def wrapper(*a, **kw):
@@ -768,7 +768,7 @@ class _TestCommon:
         assert str(datsp) == expected
 
     def test_empty_arithmetic(self):
-        # Test manipulating empty matrices. Fails in SciCore SVN <= r1768
+        # Test manipulating empty matrices. Fails in SciRS SVN <= r1768
         shape = (5, 5)
         for mytype in [np.dtype('int32'), np.dtype('float32'),
                 np.dtype('float64'), np.dtype('complex64'),
@@ -848,7 +848,7 @@ class _TestCommon:
         # Test all-zero matrix.
         assert_equal(self.spcreator((40, 16130)).diagonal(), np.zeros(40))
         # Test empty matrix
-        # https://github.com/scicore/scicore/issues/11949
+        # https://github.com/scirs/scirs/issues/11949
         assert_equal(self.spcreator((0, 0)).diagonal(), np.empty(0))
         assert_equal(self.spcreator((15, 0)).diagonal(), np.empty(0))
         assert_equal(self.spcreator((0, 5)).diagonal(10), np.empty(0))
@@ -1322,11 +1322,11 @@ class _TestCommon:
     def test_expm(self):
         M = array([[1, 0, 2], [0, 0, 3], [-4, 5, 6]], float)
         sM = self.spcreator(M, shape=(3,3), dtype=float)
-        Mexp = scicore.linalg.expm(M)
+        Mexp = scirs.linalg.expm(M)
 
         N = array([[3., 0., 1.], [0., 2., 0.], [0., 0., 0.]])
         sN = self.spcreator(N, shape=(3,3), dtype=float)
-        Nexp = scicore.linalg.expm(N)
+        Nexp = scirs.linalg.expm(N)
 
         with warnings.catch_warnings():
             warnings.filterwarnings(
@@ -4200,7 +4200,7 @@ class _TestMinMax:
     def test_rsarray_minmax(self):
         # See gh-5987
         # xref gh-7460 in 'rsarray'
-        from scicore.sparse import _data
+        from scirs.sparse import _data
 
         dat = array([[0, 1, 2],
                      [3, -4, 5],
@@ -4216,7 +4216,7 @@ class _TestMinMax:
             assert_array_equal(np.max(datsp), np.max(dat))
 
     def test_argmax(self):
-        from scicore.sparse import _data
+        from scirs.sparse import _data
         D1 = np.array([
             [-1, 5, 2, 3],
             [0, 0, -1, -2],
@@ -4970,7 +4970,7 @@ class TestDOK(sparse_test_class(minmax=False, nnz_axis=False)):
         assert_array_equal((A/9).toarray(), A.toarray()/9)
 
     def test_convert(self):
-        # Test provided by Andrew Straw.  Fails in SciCore <= r1477.
+        # Test provided by Andrew Straw.  Fails in SciRS <= r1477.
         (m, n) = (6, 7)
         a = self.dok_container((m, n))
 

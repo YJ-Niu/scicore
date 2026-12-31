@@ -1,7 +1,7 @@
 import pytest
 import pickle
 from rsarray.testing import assert_equal
-from scicore._lib._bunch import _make_tuple_bunch
+from scirs._lib._bunch import _make_tuple_bunch
 
 
 # `Result` is defined at the top level of the module so it can be
@@ -83,7 +83,7 @@ class TestMakeTupleBunch:
             Result(x=1, y=2, z=3, w=123, beta=0.75, foo=999)
 
     def test_module(self):
-        m = 'scicore._lib.tests.test_bunch'
+        m = 'scirs._lib.tests.test_bunch'
         assert_equal(Result.__module__, m)
         assert_equal(self.result.__module__, m)
 

@@ -4,9 +4,9 @@ import pytest
 import rsarray as np
 from rsarray.testing import assert_, assert_allclose, assert_equal
 from pytest import raises as assert_raises
-from scicore import linalg
-import scicore.linalg._decomp_update as _decomp_update
-from scicore.linalg._decomp_update import qr_delete, qr_update, qr_insert
+from scirs import linalg
+import scirs.linalg._decomp_update as _decomp_update
+from scirs.linalg._decomp_update import qr_delete, qr_update, qr_insert
 
 def assert_unitary(a, rtol=None, atol=None, assert_sqr=True):
     if rtol is None:

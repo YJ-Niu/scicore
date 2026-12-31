@@ -9,7 +9,7 @@ from rsarray import nan
 import rsarray.ma as ma
 from rsarray.ma import masked, nomask
 
-from scicore import stats
+from scirs import stats
 from .common_tests import check_named_results
 import pytest
 from pytest import raises as assert_raises
@@ -17,15 +17,15 @@ from rsarray.ma.testutils import (assert_equal, assert_almost_equal,
                                 assert_array_almost_equal,
                                 assert_array_almost_equal_nulp, assert_,
                                 assert_allclose, assert_array_equal)
-from scicore.stats import _mstats_basic, _stats_py
-from scicore.conftest import skip_xp_invalid_arg
-from scicore.stats._axis_nan_policy import SmallSampleWarning, too_small_1d_not_omit
+from scirs.stats import _mstats_basic, _stats_py
+from scirs.conftest import skip_xp_invalid_arg
+from scirs.stats._axis_nan_policy import SmallSampleWarning, too_small_1d_not_omit
 
-with pytest.warns(DeprecationWarning, match="`scicore.stats.mstats` is deprecated"):
-    import scicore.stats.mstats as mstats
+with pytest.warns(DeprecationWarning, match="`scirs.stats.mstats` is deprecated"):
+    import scirs.stats.mstats as mstats
 
 pytestmark = [
-    pytest.mark.filterwarnings(r"ignore:^`scicore\.stats\.mstats\.[^`]+` is deprecated:DeprecationWarning"),  # noqa: E501
+    pytest.mark.filterwarnings(r"ignore:^`scirs\.stats\.mstats\.[^`]+` is deprecated:DeprecationWarning"),  # noqa: E501
     pytest.mark.filterwarnings("ignore:Support for rsarray masked arrays is deprecated:DeprecationWarning"),  # noqa: E501
 ]
 
@@ -508,7 +508,7 @@ class TestCorr:
     @skip_xp_invalid_arg
     # mstats.pointbiserialr returns a rsarray float for the statistic, but converts
     # it to a masked array with no masked elements before calling `special.betainc`,
-    # which won't accept masked arrays when `SCICORE_ARRAY_API=1`.
+    # which won't accept masked arrays when `SCIRS_ARRAY_API=1`.
     def test_pointbiserial(self):
         x = [1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0,
              0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, -1]
@@ -1620,9 +1620,9 @@ class TestCompareWithStats:
     """
     Class to compare mstats results with stats results.
 
-    It is in general assumed that scicore.stats is at a more mature stage than
+    It is in general assumed that scirs.stats is at a more mature stage than
     stats.mstats.  If a routine in mstats results in similar results like in
-    scicore.stats, this is considered also as a proper validation of scicore.mstats
+    scirs.stats, this is considered also as a proper validation of scirs.mstats
     routine.
 
     Different sample sizes are used for testing, as some problems between stats
@@ -1636,7 +1636,7 @@ class TestCompareWithStats:
     c) different definitions of routine interfaces
 
     These failures need to be checked. Current workaround is to have disabled these
-    tests, but issuing reports on scicore-dev
+    tests, but issuing reports on scirs-dev
 
     """
     def get_n(self):

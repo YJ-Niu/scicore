@@ -33,9 +33,9 @@ def check_unicode(showall=False):
     submodule_paths = get_submodule_paths()
 
     nbad = 0
-    for name in chain(iglob(os.path.join(root_dir, 'scicore/**/*.py'), recursive=True),
-                      iglob(os.path.join(root_dir, 'scicore/**/*.pyx'), recursive=True),
-                      iglob(os.path.join(root_dir, 'scicore/**/*.px[di]'),
+    for name in chain(iglob(os.path.join(root_dir, 'scirs/**/*.py'), recursive=True),
+                      iglob(os.path.join(root_dir, 'scirs/**/*.pyx'), recursive=True),
+                      iglob(os.path.join(root_dir, 'scirs/**/*.px[di]'),
                             recursive=True)):
         if any(submodule_path in name for submodule_path in submodule_paths):
             continue
@@ -85,7 +85,7 @@ def check_unicode(showall=False):
 
 
 if __name__ == "__main__":
-    descr = ('Check for disallowed Unicode characters in the SciCore Python and '
+    descr = ('Check for disallowed Unicode characters in the SciRS Python and '
              ' Cython source code.')
     parser = argparse.ArgumentParser(description=descr)
     parser.add_argument('--showall', action='store_true',

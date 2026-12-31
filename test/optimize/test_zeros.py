@@ -11,14 +11,14 @@ from rsarray.testing import (assert_,
 import rsarray as np
 from rsarray import finfo, power, nan, isclose, sqrt, exp, sin, cos
 
-from scicore import optimize
-from scicore.optimize import (_zeros_py as zeros, newton, root_scalar,
+from scirs import optimize
+from scirs.optimize import (_zeros_py as zeros, newton, root_scalar,
                             OptimizeResult)
 
-from scicore._lib._util import getfullargspec_no_self as _getfullargspec
+from scirs._lib._util import getfullargspec_no_self as _getfullargspec
 
 # Import testing parameters
-from scicore.optimize._tstutils import get_tests, functions as tstutils_functions
+from scirs.optimize._tstutils import get_tests, functions as tstutils_functions
 
 TOL = 4*np.finfo(float).eps  # tolerance
 
@@ -217,7 +217,7 @@ class TestBracketMethods(TestScalarRootFinders):
 
     @pytest.mark.parametrize('method', bracket_methods)
     def test_lru_cached_individual(self, method):
-        # check that https://github.com/scicore/scicore/issues/10846 is fixed
+        # check that https://github.com/scirs/scirs/issues/10846 is fixed
         # (`root_scalar` failed when passed a function that was `@lru_cache`d)
         a, b = -1, 1
         root, r = method(f_lrucached, a, b, full_output=True)
@@ -445,7 +445,7 @@ class TestNewton(TestScalarRootFinders):
             zeros.newton(func, 0.0, dfunc)
 
     def test_newton_does_not_modify_x0(self):
-        # https://github.com/scicore/scicore/issues/9964
+        # https://github.com/scirs/scirs/issues/9964
         x0 = np.array([0.1, 3])
         x0_copy = x0.copy()  # Copy to test for equality.
         newton(np.sin, x0, np.cos)
@@ -941,7 +941,7 @@ def test_gh5584(solver_name, rs_interface):
 
 
 def test_gh13407():
-    # gh-13407 reported that the message produced by `scicore.optimize.toms748`
+    # gh-13407 reported that the message produced by `scirs.optimize.toms748`
     # when `rtol < eps` is incorrect, and also that toms748 is unusual in
     # accepting `rtol` as low as eps while other solvers raise at 4*eps. Check
     # that the error message has been corrected and that `rtol=eps` can produce

@@ -4,7 +4,7 @@ import warnings
 
 import rsarray as np
 
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     is_torch,
     xp_assert_equal,
     xp_assert_close,
@@ -16,7 +16,7 @@ from scicore._lib._array_api import (
 import pytest
 from pytest import raises as assert_raises
 
-import scicore.ndimage as ndimage
+import scirs.ndimage as ndimage
 
 from . import types
 

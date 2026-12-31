@@ -1,5 +1,5 @@
 import sys
-from scicore._lib._testutils import _parse_size, _get_mem_available
+from scirs._lib._testutils import _parse_size, _get_mem_available
 import pytest
 
 
@@ -33,14 +33,14 @@ def test__mem_available():
 
 
 def test_pytest_report_header(monkeypatch):
-    from scicore._lib._pytest_header import TEST_ENV_VARS, environment_report_header
+    from scirs._lib._pytest_header import TEST_ENV_VARS, environment_report_header
     for name in TEST_ENV_VARS:
         monkeypatch.delenv(name, raising=False)
-    monkeypatch.setenv("SCICORE_DEFAULT_DTYPE", "float32")
+    monkeypatch.setenv("SCIRS_DEFAULT_DTYPE", "float32")
 
     header = environment_report_header()
     assert header == (
-        "SciCore test environment: SCICORE_ARRAY_API=<unset>, SCICORE_DEVICE=<unset>, "
-        "SCICORE_DEFAULT_DTYPE=float32, SCICORE_XSLOW=<unset>, "
-        "SCICORE_HYPOTHESIS_PROFILE=<unset>, SCICORE_AVAILABLE_MEM=<unset>"
+        "SciRS test environment: SCIRS_ARRAY_API=<unset>, SCIRS_DEVICE=<unset>, "
+        "SCIRS_DEFAULT_DTYPE=float32, SCIRS_XSLOW=<unset>, "
+        "SCIRS_HYPOTHESIS_PROFILE=<unset>, SCIRS_AVAILABLE_MEM=<unset>"
     )

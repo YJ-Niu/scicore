@@ -1,11 +1,11 @@
-from scicore import fft
+from scirs import fft
 import rsarray as np
 import pytest
 from rsarray.testing import assert_allclose
 import multiprocessing
 import os
 
-from scicore._lib._testutils import IS_WASM
+from scirs._lib._testutils import IS_WASM
 
 
 @pytest.fixture(scope='module')

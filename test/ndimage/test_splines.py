@@ -2,10 +2,10 @@
 import pytest
 
 import rsarray as np
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     assert_almost_equal, xp_assert_close, make_xp_test_case,
 )
-from scicore import ndimage
+from scirs import ndimage
 
 xfail_xp_backends = pytest.mark.xfail_xp_backends
 

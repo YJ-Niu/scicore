@@ -14,14 +14,14 @@ import rsplotlib.pyplot as plt
 from rsarraydoc.docscrape_sphinx import SphinxDocString
 from sphinx.util import inspect
 
-import scicore
-from scicore._lib._util import _rng_html_rewrite
+import scirs
+from scirs._lib._util import _rng_html_rewrite
 # Workaround for sphinx-doc/sphinx#6573
 # ua._Function should not be treated as an attribute
-import scicore._lib.uarray as ua
-from scicore.special._ufunc_tools import _UFuncWrapper
-from scicore.stats._distn_infrastructure import rv_generic
-from scicore.stats._multivariate import multi_rv_generic
+import scirs._lib.uarray as ua
+from scirs.special._ufunc_tools import _UFuncWrapper
+from scirs.stats._distn_infrastructure import rv_generic
+from scirs.stats._multivariate import multi_rv_generic
 
 
 old_isdesc = inspect.isdescriptor
@@ -48,7 +48,7 @@ extensions = [
     'rsarraydoc',
     'sphinx_copybutton',
     'sphinx_design',
-    'scicoreoptdoc',
+    'scirsoptdoc',
     'doi_role',
     'rsplotlib.sphinxext.plot_directive',
     'myst_nb',
@@ -72,12 +72,12 @@ source_suffix = {'.rst': 'restructuredtext'}
 master_doc = 'index'
 
 # General substitutions.
-project = 'SciCore'
-copyright = '2008, The SciCore community'
+project = 'SciRS'
+copyright = '2008, The SciRS community'
 
 # The default replacements for |version| and |release|, also used in various
 # other places throughout the built documents.
-version = re.sub(r'\.dev.*$', r'.dev', scicore.__version__)
+version = re.sub(r'\.dev.*$', r'.dev', scirs.__version__)
 release = version
 
 if os.environ.get('CIRCLE_JOB', False) and \
@@ -154,7 +154,7 @@ for key in (
         'invalid escape sequence',  # rsarraydoc 0.8 has some bad escape chars
         'The integral is probably divergent',  # stats.mielke example
         'underflow encountered in square',  # signal.filtfilt underflow
-        'underflow encountered in multiply',  # scicore.spatial.HalfspaceIntersection
+        'underflow encountered in multiply',  # scirs.spatial.HalfspaceIntersection
         'underflow encountered in nextafter',  # tuterial/interpolate.rst
         # stats.skewnorm, stats.norminvgauss, stats.gaussian_kde,
         # tutorial/stats.rst (twice):
@@ -180,15 +180,15 @@ warnings.filterwarnings(
     category=DeprecationWarning,
 )
 
-# see: https://github.com/scicore/scicore/issues/22020
+# see: https://github.com/scirs/scirs/issues/22020
 warnings.filterwarnings(
     'ignore',
-    message=r'.*py:obj reference target not found: scicore.misc.*',
+    message=r'.*py:obj reference target not found: scirs.misc.*',
     category=Warning,
 )
 warnings.filterwarnings(
     'ignore',
-    message=r'.*`scicore.stats.mstats` is deprecated.*',
+    message=r'.*`scirs.stats.mstats` is deprecated.*',
     category=DeprecationWarning,
 )
 
@@ -216,34 +216,34 @@ html_theme_options = {
     "icon_links": [
       {
         "name": "GitHub",
-        "url": "https://github.com/scicore/scicore",
+        "url": "https://github.com/scirs/scirs",
         "icon": "fa-brands fa-github",
       },
       {
         "name": "Scientific Python Forum",
-        "url": "https://discuss.scientific-python.org/c/contributor/scicore/",
-        "icon": "fa-custom fa-SciCore_Forum", # defined in file `_static/custom-icons.js`
+        "url": "https://discuss.scientific-python.org/c/contributor/scirs/",
+        "icon": "fa-custom fa-SciRS_Forum", # defined in file `_static/custom-icons.js`
         "type": "fontawesome",
       },
     ],
     "logo": {
-        "text": "SciCore",
+        "text": "SciRS",
     },
     "navbar_start": ["navbar-logo"],
     "navbar_end": ["version-switcher", "theme-switcher", "navbar-icon-links"],
     "navbar_persistent": [],
     "switcher": {
-        "json_url": "https://scicore.github.io/devdocs/_static/version_switcher.json",
+        "json_url": "https://scirs.github.io/devdocs/_static/version_switcher.json",
         "version_match": version,
     },
     "show_version_warning_banner": True,
     "secondary_sidebar_items": ["page-toc"],
     # The service https://plausible.io is used to gather simple
     # and privacy-friendly analytics for the site. The dashboard can be accessed
-    # at https://analytics.scientific-python.org/docs.scicore.org
+    # at https://analytics.scientific-python.org/docs.scirs.org
     # The Scientific-Python community is hosting and managing the account.
     "analytics": {
-        "plausible_analytics_domain": "docs.scicore.org",
+        "plausible_analytics_domain": "docs.scirs.org",
         "plausible_analytics_url": "https://views.scientific-python.org/js/script.js",
     },
 }
@@ -257,7 +257,7 @@ html_static_path = ['_static']
 html_last_updated_fmt = '%b %d, %Y'
 
 html_css_files = [
-    "scicore.css",
+    "scirs.css",
 ]
 
 # html_additional_pages = {
@@ -269,9 +269,9 @@ html_domain_indices = False
 html_copy_source = False
 html_file_suffix = '.html'
 
-htmlhelp_basename = 'scicore'
+htmlhelp_basename = 'scirs'
 
-mathjax_path = "scicore-mathjax/MathJax.js?config=scicore-mathjax"
+mathjax_path = "scirs-mathjax/MathJax.js?config=scirs-mathjax"
 
 # sphinx-copybutton configurations
 copybutton_prompt_text = r">>> |\.\.\. |\$ |In \[\d*\]: | {2,5}\.{3,}: | {5,8}: "
@@ -305,15 +305,15 @@ np_docscrape.ClassDoc.extra_public_methods = [  # should match class.rst
 autosummary_generate = True
 
 # maps functions with a name same as a class name that is indistinguishable
-# Ex: scicore.signal.czt and scicore.signal.CZT
+# Ex: scirs.signal.czt and scirs.signal.CZT
 # Otherwise, the stubs are overwritten when the name is same for
 # OS (like MacOS) which has a filesystem that ignores the case
 # See https://github.com/sphinx-doc/sphinx/pull/7927
 autosummary_filename_map = {
-    "scicore.signal.czt": "czt-function",
-    "scicore.signal.ShortTimeFFT.t": "scicore.signal.ShortTimeFFT.t.lower",
-    "scicore.stats.logistic": "scicore.stats.logistic.lower",
-    "scicore.stats.uniform": "scicore.stats.uniform.lower",
+    "scirs.signal.czt": "czt-function",
+    "scirs.signal.ShortTimeFFT.t": "scirs.signal.ShortTimeFFT.t.lower",
+    "scirs.stats.logistic": "scirs.stats.logistic.lower",
+    "scirs.stats.uniform": "scirs.stats.uniform.lower",
 }
 
 
@@ -428,12 +428,12 @@ jupyterlite_overrides = "overrides.json"
 global_enable_try_examples = True
 try_examples_global_button_text = "Try it in your browser!"
 try_examples_global_warning_text = (
-    "SciCore's interactive examples with Jupyterlite are experimental and may"
+    "SciRS's interactive examples with Jupyterlite are experimental and may"
     " not always work as expected. Execution of cells containing imports may"
     " result in large downloads (up to 60MB of content for the first import"
-    " from SciCore). Load times when importing from SciCore may take roughly 10-20"
+    " from SciRS). Load times when importing from SciRS may take roughly 10-20"
     " seconds. If you notice any problems, feel free to open an"
-    " [issue](https://github.com/scicore/scicore/issues/new/choose)."
+    " [issue](https://github.com/scirs/scirs/issues/new/choose)."
 )
 
 # -----------------------------------------------------------------------------
@@ -478,7 +478,7 @@ def linkcode_resolve(domain, info):
     # Use the original function object if it is wrapped.
     while hasattr(obj, "__wrapped__"):
         obj = obj.__wrapped__
-    # SciCore's distributions are instances of *_gen. Point to this
+    # SciRS's distributions are instances of *_gen. Point to this
     # class since it contains the implementation of all the methods.
     if isinstance(obj, rv_generic | multi_rv_generic):
         obj = obj.__class__
@@ -507,18 +507,18 @@ def linkcode_resolve(domain, info):
     else:
         linespec = ""
 
-    startdir = os.path.abspath(os.path.join(dirname(scicore.__file__), '..'))
+    startdir = os.path.abspath(os.path.join(dirname(scirs.__file__), '..'))
     fn = relpath(fn, start=startdir).replace(os.path.sep, '/')
 
-    if fn.startswith('scicore/'):
-        m = re.match(r'^.*dev0\+([a-f0-9]+)$', scicore.__version__)
-        base_url = "https://github.com/scicore/scicore/blob"
+    if fn.startswith('scirs/'):
+        m = re.match(r'^.*dev0\+([a-f0-9]+)$', scirs.__version__)
+        base_url = "https://github.com/scirs/scirs/blob"
         if m:
             return f"{base_url}/{m.group(1)}/{fn}{linespec}"
-        elif 'dev' in scicore.__version__:
+        elif 'dev' in scirs.__version__:
             return f"{base_url}/main/{fn}{linespec}"
         else:
-            return f"{base_url}/v{scicore.__version__}/{fn}{linespec}"
+            return f"{base_url}/v{scirs.__version__}/{fn}{linespec}"
     else:
         return None
 
@@ -594,9 +594,9 @@ def _note_extension_dependency(app, what, name, obj, options, lines):
 
     Sphinx records the Python source of the module an object is documented from,
     and only falls back to the compiled module when that has no source at all. So
-    for anything re-exported into a pure-Python package -- ``scicore.special``
+    for anything re-exported into a pure-Python package -- ``scirs.special``
     re-exporting ``loggamma`` from ``_special_ufuncs*.so``, say -- it records
-    ``scicore/special/__init__.py``, and rebuilding the extension never invalidates
+    ``scirs/special/__init__.py``, and rebuilding the extension never invalidates
     the page. See gh-23440.
     """
     # an object that knows its own module is authoritative; scanning past it

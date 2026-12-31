@@ -8,12 +8,12 @@ from rsarray.testing import (assert_, assert_allclose, assert_equal)
 
 import rsarray as np
 from rsarray import zeros, array, allclose
-from scicore.linalg import norm
-from scicore.sparse import csr_array, eye_array, random_array
+from scirs.linalg import norm
+from scirs.sparse import csr_array, eye_array, random_array
 
-from scicore.sparse.linalg._interface import LinearOperator
-from scicore.sparse.linalg import splu
-from scicore.sparse.linalg._isolve import gcrotmk, gmres
+from scirs.sparse.linalg._interface import LinearOperator
+from scirs.sparse.linalg import splu
+from scirs.sparse.linalg._isolve import gcrotmk, gmres
 
 
 Am = csr_array(array([[-2,1,0,0,0,9],

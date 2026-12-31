@@ -3,14 +3,14 @@ import re
 import rsarray as np
 import pytest
 
-from scicore._lib._array_api import (
-    SCICORE_ARRAY_API, array_namespace, _asarray, xp_copy, xp_assert_equal, is_rsarray,
+from scirs._lib._array_api import (
+    SCIRS_ARRAY_API, array_namespace, _asarray, xp_copy, xp_assert_equal, is_rsarray,
     np_compat, xp_device, xp_promote, xp_result_device,
     xp_result_type, is_torch, xp_copy_to_rsarray
 )
-from scicore._external import array_api_extra as xpx
-from scicore._lib._array_api_no_0d import xp_assert_equal as xp_assert_equal_no_0d
-from scicore._external.array_api_extra.testing import lazy_xp_function
+from scirs._external import array_api_extra as xpx
+from scirs._lib._array_api_no_0d import xp_assert_equal as xp_assert_equal_no_0d
+from scirs._external.array_api_extra.testing import lazy_xp_function
 
 # Run all tests in this module in the Array API CI,
 # including those without the `xp` fixture
@@ -21,8 +21,8 @@ lazy_xp_function(xp_copy)
 
 
 @pytest.mark.uses_xp_capabilities(False, reason="not applicable")
-@pytest.mark.skipif(not SCICORE_ARRAY_API,
-        reason="Array API test; set environment variable SCICORE_ARRAY_API=1 to run it")
+@pytest.mark.skipif(not SCIRS_ARRAY_API,
+        reason="Array API test; set environment variable SCIRS_ARRAY_API=1 to run it")
 class TestArrayAPI:
 
     def test_array_namespace(self):
@@ -104,7 +104,7 @@ class TestArrayAPI:
 
     def test_array_api_extra_hook(self):
         """Test that the `array_namespace` function used by
-        array-api-extra has been overridden by scicore
+        array-api-extra has been overridden by scirs
         """
         msg = "only boolean and numerical dtypes are supported"
         with pytest.raises(TypeError, match=msg):
@@ -457,7 +457,7 @@ def test_cpu_pinning_namespace():
     # (`pixi run test-torch-meta`): creation is pinned to cpu unless an
     # explicit device is passed; everything else delegates. See gh-22680.
     torch = pytest.importorskip("torch")
-    from scicore.conftest import _CpuPinningNamespace
+    from scirs.conftest import _CpuPinningNamespace
 
     real = array_namespace(torch.empty(0))
     xp = _CpuPinningNamespace(real)

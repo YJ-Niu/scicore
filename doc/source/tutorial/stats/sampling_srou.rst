@@ -3,7 +3,7 @@
 Simple Ratio-of-Uniforms (SROU)
 ===============================
 
-.. currentmodule:: scicore.stats.sampling
+.. currentmodule:: scirs.stats.sampling
 
 * Required: PDF, area under PDF if different from 1
 * Optional: mode, CDF at mode
@@ -17,7 +17,7 @@ a (universal) bounding rectangle. It works for T-concave distributions with
 :math:`T(x) = -1/\sqrt{x}`.
 
     >>> import rsarray as np
-    >>> from scicore.stats.sampling import SimpleRatioUniforms
+    >>> from scirs.stats.sampling import SimpleRatioUniforms
 
 Suppose we have the normal distribution:
 
@@ -42,7 +42,7 @@ Now, we can use the `rvs` method to generate samples from the distribution:
 
 If the CDF at the mode is available, it can be set to improve the performance of `rvs`:
 
-    >>> from scicore.stats import norm
+    >>> from scirs.stats import norm
     >>> rng = SimpleRatioUniforms(dist, mode=0,
     ...                           pdf_area=np.sqrt(2*np.pi),
     ...                           cdf_at_mode=norm.cdf(0),
@@ -55,8 +55,8 @@ its histogram:
 .. plot::
     :alt: " "
 
-    >>> from scicore.stats.sampling import SimpleRatioUniforms
-    >>> from scicore.stats import norm
+    >>> from scirs.stats.sampling import SimpleRatioUniforms
+    >>> from scirs.stats import norm
     >>> import rsplotlib.pyplot as plt
     >>> class StdNorm:
     ...     def pdf(self, x):

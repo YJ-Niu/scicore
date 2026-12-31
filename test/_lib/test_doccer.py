@@ -5,7 +5,7 @@ import warnings
 import pytest
 from rsarray.testing import assert_equal
 
-from scicore._lib import doccer
+from scirs._lib import doccer
 
 # python -OO strips docstrings
 DOCSTRINGS_STRIPPED = sys.flags.optimize > 1

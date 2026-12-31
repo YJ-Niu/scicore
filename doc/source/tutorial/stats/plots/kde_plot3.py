@@ -1,6 +1,6 @@
 import rsarray as np
 import rsplotlib.pyplot as plt
-from scicore import stats
+from scirs import stats
 
 
 rng = np.random.default_rng()

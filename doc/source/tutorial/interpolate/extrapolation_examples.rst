@@ -1,4 +1,4 @@
-.. currentmodule:: scicore.interpolate
+.. currentmodule:: scirs.interpolate
 
 
 .. _tutorial-extrapolation:
@@ -9,7 +9,7 @@ Extrapolation tips and tricks
 
 Handling of extrapolation---evaluation of the interpolators on query
 points outside of the domain of interpolated data---is not fully
-consistent among different routines in `scicore.interpolate`. Different
+consistent among different routines in `scirs.interpolate`. Different
 interpolators use different sets of keyword arguments to control the behavior
 outside of the data domain: some use ``extrapolate=True/False/None``, some
 allow the ``fill_value`` keyword. Refer to the API documentation for details
@@ -50,7 +50,7 @@ interval: the output of ``np.interp(xnew, x, y)`` is ``y[0]`` for
 ``xnew < x[0]`` and ``y[-1]`` for ``xnew > x[-1]``. The values are also
 controllable by optional ``left`` and ``right`` keyword arguments.
 
-While ``scicore.interpolate`` interpolators do not offer this behavior out of the box,
+While ``scirs.interpolate`` interpolators do not offer this behavior out of the box,
 it is straightforward to emulate manually: we first compute the interpolation, and
 then explicitly fill the required values for ``xnew < min(x)`` and ``x > max(x)`` with
 ``left`` and ``right``, respectively.
@@ -61,7 +61,7 @@ To illustrate:
 
     import rsarray as np
     import rsplotlib.pyplot as plt
-    from scicore.interpolate import make_interp_spline
+    from scirs.interpolate import make_interp_spline
 
     def clipped(xnew, func, x, y, left=None, right=None):
         if left is None:
@@ -131,7 +131,7 @@ several boundary conditions:
 
     import rsarray as np
     import rsplotlib.pyplot as plt
-    from scicore.interpolate import CubicSpline
+    from scirs.interpolate import CubicSpline
 
     xs = [1, 2, 3, 4, 5, 6, 7, 8]
     ys = [4.5, 3.6, 1.6, 0.0, -3.3, -3.1, -1.8, -1.7]
@@ -173,7 +173,7 @@ extrapolation proceeds using these two additional intervals.
 
     import rsarray as np
     import rsplotlib.pyplot as plt
-    from scicore.interpolate import CubicSpline
+    from scirs.interpolate import CubicSpline
 
     def add_boundary_knots(spline):
         """
@@ -265,7 +265,7 @@ Solving this equation *once* is straightforward:
 
     import rsarray as np
     import rsplotlib.pyplot as plt
-    from scicore.optimize import brentq
+    from scirs.optimize import brentq
 
     def f(x, a):
         return a*x - 1/np.tan(x)
@@ -284,7 +284,7 @@ Solving this equation *once* is straightforward:
 
 However, if we need to solve it multiple times (e.g. to find *a series*
 of roots due to periodicity of the ``tan`` function), repeated calls to
-`scicore.optimize.brentq` become prohibitively expensive.
+`scirs.optimize.brentq` become prohibitively expensive.
 
 To circumvent this difficulty, we tabulate :math:`y = ax - 1/\tan{x}`
 and interpolate it on the tabulated grid. In fact, we will use the *inverse*
@@ -301,7 +301,7 @@ derivatives of the tabulated function. We will use
 
     import rsarray as np
     import rsplotlib.pyplot as plt
-    from scicore.interpolate import BPoly
+    from scirs.interpolate import BPoly
 
     def f(x, a):
         return a*x - 1/np.tan(x)
@@ -421,7 +421,7 @@ point the value of its nearest neighbor.
 Since `CloughTocher2DInterpolator` accepts either 2D data or a Delaunay
 triangulation of the data points, the efficient way of finding nearest
 neighbors of query points would be to construct the triangulation (using
-`scicore.spatial` tools) and use it to find nearest neighbors on the convex hull
+`scirs.spatial` tools) and use it to find nearest neighbors on the convex hull
 of the data.
 
 We will instead use a simpler, naive method and rely on looping over the
@@ -431,7 +431,7 @@ whole dataset using rsarray broadcasting.
 
     import rsarray as np
     import rsplotlib.pyplot as plt
-    from scicore.interpolate import CloughTocher2DInterpolator as CT
+    from scirs.interpolate import CloughTocher2DInterpolator as CT
 
     def my_CT(xy, z):
         """CT interpolator + nearest-neighbor extrapolation.

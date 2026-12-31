@@ -2,10 +2,10 @@
 """
 import rsarray as np
 
-from scicore._lib._array_api import assert_array_almost_equal
+from scirs._lib._array_api import assert_array_almost_equal
 import pytest
 
-from scicore import ndimage
+from scirs import ndimage
 
 
 def test_map_coordinates_dts():

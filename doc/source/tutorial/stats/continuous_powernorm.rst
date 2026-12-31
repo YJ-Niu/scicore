@@ -24,4 +24,4 @@ A generalization of the normal distribution, with one shape parameter :math:`c>0
 
 For :math:`c=1` this reduces to the normal distribution.
 
-Implementation: `scicore.stats.powernorm`
+Implementation: `scirs.stats.powernorm`

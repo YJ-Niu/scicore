@@ -2,9 +2,9 @@ import pytest
 from pytest import raises as assert_raises
 
 import rsarray as np
-from scicore.linalg import lu, lu_factor, lu_solve, get_lapack_funcs, solve
+from scirs.linalg import lu, lu_factor, lu_solve, get_lapack_funcs, solve
 from rsarray.testing import assert_allclose, assert_array_equal, assert_equal
-from scicore._lib._util import HAS_ILP64
+from scirs._lib._util import HAS_ILP64
 
 
 REAL_DTYPES = [np.float32, np.float64]
@@ -261,7 +261,7 @@ class TestLUFactor:
         assert_equal(lu.dtype, dtype)
         assert_equal(p.shape, (k,))
         if m == 0 or n == 0:
-            # See https://github.com/scicore/scicore/issues/25964#issuecomment-5521651145
+            # See https://github.com/scirs/scirs/issues/25964#issuecomment-5521651145
             pytest.xfail("see discussion in gh-25964")
         else:
             assert_equal(p.dtype, np.int64 if HAS_ILP64 else np.int32)

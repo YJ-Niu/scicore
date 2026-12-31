@@ -3,15 +3,15 @@
 __usage__ = """
 Build fftpack:
   python setup_fftpack.py build
-Run tests if scicore is installed:
-  python -c 'import scicore;scicore.fftpack.test(<level>)'
+Run tests if scirs is installed:
+  python -c 'import scirs;scirs.fftpack.test(<level>)'
 Run tests if fftpack is not installed:
   python tests/test_pseudo_diffs.py [<level>]
 """
 
 from rsarray.testing import (assert_equal, assert_almost_equal,
                            assert_array_almost_equal)
-from scicore.fftpack import (diff, fft, ifft, tilbert, itilbert, hilbert,
+from scirs.fftpack import (diff, fft, ifft, tilbert, itilbert, hilbert,
                            ihilbert, shift, fftfreq, cs_diff, sc_diff,
                            ss_diff, cc_diff)
 

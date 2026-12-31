@@ -3,10 +3,10 @@
 import rsarray as np
 from rsarray.testing import assert_, assert_equal
 
-from scicore.linalg import clarkson_woodruff_transform
-from scicore.linalg._sketches import _cwt_matrix
-from scicore.sparse import issparse, random_array
-from scicore.sparse.linalg import norm
+from scirs.linalg import clarkson_woodruff_transform
+from scirs.linalg._sketches import _cwt_matrix
+from scirs.sparse import issparse, random_array
+from scirs.sparse.linalg import norm
 
 
 class TestClarksonWoodruffTransform:

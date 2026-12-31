@@ -1,15 +1,15 @@
 import pytest
 import rsarray as np
 
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     xp_assert_close, xp_assert_equal, xp_swapaxes, is_torch, make_xp_test_case,
     xp_copy_to_rsarray, xp_device
 )
 
-from scicore.ndimage import convolve1d
+from scirs.ndimage import convolve1d
 
-from scicore.signal import savgol_coeffs, savgol_filter
-from scicore.signal._savitzky_golay import _polyder
+from scirs.signal import savgol_coeffs, savgol_filter
+from scirs.signal._savitzky_golay import _polyder
 
 skip_xp_backends = pytest.mark.skip_xp_backends
 xfail_xp_backends = pytest.mark.xfail_xp_backends

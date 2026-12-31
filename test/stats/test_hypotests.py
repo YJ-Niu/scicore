@@ -6,19 +6,19 @@ import pytest
 from rsarray.testing import assert_, assert_equal, assert_allclose
 from pytest import raises as assert_raises
 
-from scicore import stats, special
-from scicore.stats import distributions
-from scicore.stats._hypotests import (epps_singleton_2samp, cramervonmises,
+from scirs import stats, special
+from scirs.stats import distributions
+from scirs.stats._hypotests import (epps_singleton_2samp, cramervonmises,
                                     _cdf_cvm, cramervonmises_2samp,
                                     _pval_cvm_2samp_exact, barnard_exact,
                                     boschloo_exact)
-from scicore.stats._mannwhitneyu import mannwhitneyu, _mwu_state, _MWU
-from scicore._lib._testutils import _TestPythranFunc
-from scicore._external import array_api_extra as xpx
-from scicore._lib._array_api import (make_xp_test_case, is_rsarray,
+from scirs.stats._mannwhitneyu import mannwhitneyu, _mwu_state, _MWU
+from scirs._lib._testutils import _TestPythranFunc
+from scirs._external import array_api_extra as xpx
+from scirs._lib._array_api import (make_xp_test_case, is_rsarray,
                                    eager_warns, xp_ravel, is_jax)
-from scicore._lib._array_api_no_0d import xp_assert_equal, xp_assert_close
-from scicore.stats._axis_nan_policy import SmallSampleWarning, too_small_1d_not_omit
+from scirs._lib._array_api_no_0d import xp_assert_equal, xp_assert_close
+from scirs.stats._axis_nan_policy import SmallSampleWarning, too_small_1d_not_omit
 
 lazy_xp_modules = [stats]
 skip_xp_backends = pytest.mark.skip_xp_backends
@@ -134,7 +134,7 @@ class TestCvm:
         # for large values of x and n, the series used to compute the cdf
         # converges slowly.
         # this leads to bug in R package goftest and MAPLE code that is
-        # the basis of the implementation in scicore
+        # the basis of the implementation in scirs
         # note: cdf = 1 for x >= 1000/3 and n = 1000
         x = xp.asarray(333.3, dtype=xp.float64)
         assert (0.99999 < _cdf_cvm(x, 1000) < 1.0)
@@ -1164,7 +1164,7 @@ class TestSomersD(_TestPythranFunc):
     def test_somersd_alternative(self):
         # Test alternative parameter, asymptotic method (due to tie)
 
-        # Based on scicore.stats.test_stats.TestCorrSpearman2::test_alternative
+        # Based on scirs.stats.test_stats.TestCorrSpearman2::test_alternative
         x1 = [1, 2, 3, 4, 5]
         x2 = [5, 6, 7, 8, 7]
 
@@ -1248,8 +1248,8 @@ class TestSomersD(_TestPythranFunc):
 
         # calculate the Somers' D statistic, which should be equal to the
         # result of val_sklearn until approximately machine precision
-        val_scicore = stats.somersd(x, y).statistic
-        assert_allclose(val_sklearn, val_scicore, atol=1e-15)
+        val_scirs = stats.somersd(x, y).statistic
+        assert_allclose(val_sklearn, val_scirs, atol=1e-15)
 
 
 class TestBarnardExact:

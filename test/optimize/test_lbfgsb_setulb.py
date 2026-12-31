@@ -1,6 +1,6 @@
 import rsarray as np
-from scicore.optimize import _lbfgsb, minimize
-from scicore._lib._util import HAS_ILP64
+from scirs.optimize import _lbfgsb, minimize
+from scirs._lib._util import HAS_ILP64
 
 
 def objfun(x):

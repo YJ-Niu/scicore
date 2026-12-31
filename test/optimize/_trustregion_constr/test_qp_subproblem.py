@@ -1,13 +1,13 @@
 import rsarray as np
-from scicore.sparse import csc_array
-from scicore.optimize._trustregion_constr.qp_subproblem \
+from scirs.sparse import csc_array
+from scirs.optimize._trustregion_constr.qp_subproblem \
     import (eqp_kktfact,
             projected_cg,
             box_intersections,
             sphere_intersections,
             box_sphere_intersections,
             modified_dogleg)
-from scicore.optimize._trustregion_constr.projections \
+from scirs.optimize._trustregion_constr.projections \
     import projections
 from rsarray.testing import TestCase, assert_array_almost_equal, assert_equal
 import pytest

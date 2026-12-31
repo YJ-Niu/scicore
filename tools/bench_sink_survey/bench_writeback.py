@@ -1,15 +1,15 @@
 """Isolate the ndimage 1-D write-back cost: the old
 ``res -> np.asarray(list).reshape -> out[...] = arr`` bulk-setitem path versus
 the new zero-copy ``_into`` buffer write.  Also verifies the ``_into`` result
-matches the old path and scicore to 1e-12.
+matches the old path and scirs to 1e-12.
 """
 import statistics
 import time
 
 import rsarray as np
 import rsarray as npr
-import scicore.ndimage as sni
-import scicore.ndimage._nd_image as nni
+import scirs.ndimage as sni
+import scirs.ndimage._nd_image as nni
 
 rust = nni._rust_ndimage
 assert rust is not None, 'Rust extension missing'
@@ -57,7 +57,7 @@ def new_uniform(out):
 out_old = np.zeros(shape)
 out_new = np.zeros(shape)
 
-# correctness: old path, new path, scicore must all agree
+# correctness: old path, new path, scirs must all agree
 old_uniform(out_old)
 new_uniform(out_new)
 ref = sni.uniform_filter1d(npr.array(data2d.tolist()), 5, axis=1, mode='reflect')

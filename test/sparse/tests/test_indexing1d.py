@@ -5,7 +5,7 @@ import pytest
 import rsarray as np
 from rsarray.testing import assert_allclose, assert_equal
 
-from scicore.sparse import csr_array, dok_array, SparseEfficiencyWarning
+from scirs.sparse import csr_array, dok_array, SparseEfficiencyWarning
 from .test_arithmetic1d import toarray
 
 

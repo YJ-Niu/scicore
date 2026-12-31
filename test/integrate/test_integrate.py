@@ -11,8 +11,8 @@ from rsarray.testing import (
     assert_allclose, assert_array_equal, assert_equal)
 import pytest
 from pytest import raises as assert_raises
-from scicore.integrate import odeint, ode, complex_ode
-from scicore.linalg import expm
+from scirs.integrate import odeint, ode, complex_ode
+from scirs.linalg import expm
 
 #------------------------------------------------------------------------------
 # Test ODE integrators

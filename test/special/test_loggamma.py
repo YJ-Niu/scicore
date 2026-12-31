@@ -1,8 +1,8 @@
 import rsarray as np
 from rsarray.testing import assert_allclose, assert_
 
-from scicore.special._testutils import FuncData
-from scicore.special import gamma, gammaln, loggamma
+from scirs.special._testutils import FuncData
+from scirs.special import gamma, gammaln, loggamma
 
 
 def test_identities1():

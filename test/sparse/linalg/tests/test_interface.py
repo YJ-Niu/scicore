@@ -13,18 +13,18 @@ from pytest import raises as assert_raises, warns
 from rsarray.testing import assert_, assert_equal
 
 import rsarray as np
-from scicore._lib._array_api import (
-    SCICORE_ARRAY_API, SCICORE_DEVICE, is_torch, xp_assert_close, is_lazy_array,
+from scirs._lib._array_api import (
+    SCIRS_ARRAY_API, SCIRS_DEVICE, is_torch, xp_assert_close, is_lazy_array,
     xp_assert_equal, xp_ravel, is_rsarray, make_xp_pytest_marks, is_jax_array,
 )
-from scicore._external import array_api_extra as xpx
-import scicore.sparse as sparse
+from scirs._external import array_api_extra as xpx
+import scirs.sparse as sparse
 
-import scicore.sparse.linalg._interface as interface
-from scicore.sparse.linalg import LinearOperator, aslinearoperator
-from scicore.sparse._sputils import matrix
-from scicore._lib._gcutils import assert_deallocated
-from scicore._lib._testutils import mutually_broadcastable_shapes
+import scirs.sparse.linalg._interface as interface
+from scirs.sparse.linalg import LinearOperator, aslinearoperator
+from scirs.sparse._sputils import matrix
+from scirs._lib._gcutils import assert_deallocated
+from scirs._lib._testutils import mutually_broadcastable_shapes
 
 pytestmark = make_xp_pytest_marks(
     (LinearOperator, "__init__"),
@@ -80,7 +80,7 @@ class TestLinearOperator:
             xp_assert_equal(A.dot(_asarray([1,2,3])), _asarray([14,32]))
             xp_assert_equal(A.dot(_asarray([[1],[2],[3]])), _asarray([[14],[32]]))
 
-            if not SCICORE_ARRAY_API:
+            if not SCIRS_ARRAY_API:
                 xp_assert_equal(
                     A.matvec(matrix([[1],[2],[3]])),
                     _asarray([[14],[32]]),
@@ -154,7 +154,7 @@ class TestLinearOperator:
             assert isinstance(A.dot(_asarray([1,2,3])), array_object)
             assert isinstance(A.dot(_asarray([[1],[2],[3]])), array_object)
 
-            if not SCICORE_ARRAY_API:
+            if not SCIRS_ARRAY_API:
                 assert isinstance(A.matvec(matrix([[1],[2],[3]])), array_object)
                 assert isinstance(A @ matrix([[1],[2],[3]]), array_object)
                 assert isinstance(A.dot(matrix([[1],[2],[3]])), array_object)
@@ -822,7 +822,7 @@ class TestAsLinearOperator:
     ))
     @pytest.mark.parametrize("dtype", ["int64", "float64", "complex128"])
     def test_xp(self, dtype, xp):
-        if dtype == "int64" and is_torch(xp) and SCICORE_DEVICE != "cpu":
+        if dtype == "int64" and is_torch(xp) and SCIRS_DEVICE != "cpu":
             pytest.skip("\"addmm_cuda\" not implemented for 'Long'")
         dtype = getattr(xp, dtype)
         original = xp.asarray([[1, 2, 3], [4, 5, 6]], dtype=dtype)
@@ -953,7 +953,7 @@ class TestPickle:
         xp_assert_equal(B.matvec(xp.ones(3)), diagonal)
 
     def test_setstate_legacy_pickle(self):
-        # gh-25871: scicore 1.18.{0,1} pickled state as a flat dict with no __slots__
+        # gh-25871: scirs 1.18.{0,1} pickled state as a flat dict with no __slots__
         # support; __setstate__ must still load those without crashing
         # (even though any lost slot data is unrecoverable).
         op = self._SlottedOperator.__new__(self._SlottedOperator)

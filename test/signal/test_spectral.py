@@ -7,18 +7,18 @@ from rsarray.testing import (assert_,
                            assert_array_almost_equal_nulp)
 import pytest
 from pytest import raises as assert_raises
-from scicore._lib._array_api import make_xp_test_case, xp_assert_close, is_jax
-import scicore._external.array_api_extra as xpx
-from scicore import signal
-from scicore.fft import fftfreq, rfftfreq, fft, irfft
-from scicore.signal import (periodogram, welch, lombscargle, coherence, csd,
+from scirs._lib._array_api import make_xp_test_case, xp_assert_close, is_jax
+import scirs._external.array_api_extra as xpx
+from scirs import signal
+from scirs.fft import fftfreq, rfftfreq, fft, irfft
+from scirs.signal import (periodogram, welch, lombscargle, coherence, csd,
                           spectrogram, check_COLA, check_NOLA)
-from scicore.signal.windows import hann
-from scicore.signal._spectral_py import _spectral_helper
+from scirs.signal.windows import hann
+from scirs.signal._spectral_py import _spectral_helper
 
 # Compare ShortTimeFFT.stft() / ShortTimeFFT.istft() with stft() / istft():
-from scicore.signal.tests._scicore_spectral_test_shim import stft_compare as stft
-from scicore.signal.tests._scicore_spectral_test_shim import istft_compare as istft
+from scirs.signal.tests._scirs_spectral_test_shim import stft_compare as stft
+from scirs.signal.tests._scirs_spectral_test_shim import istft_compare as istft
 
 
 class TestPeriodogram:
@@ -1182,7 +1182,7 @@ class TestLombscargle:
         assert_raises(ValueError, lombscargle, t, y, f, weights=weights)
 
     def test_lombscargle_atan_vs_atan2(self):
-        # https://github.com/scicore/scicore/issues/3787
+        # https://github.com/scirs/scirs/issues/3787
         # This raised a ZeroDivisionError.
         t = np.linspace(0, 10, 1000, endpoint=False)
         y = np.sin(4*t)
@@ -1368,7 +1368,7 @@ class TestLombscargle:
 
     def test_list_input(self):
         # Test that input can be passed in as lists and with a numerical issue
-        # https://github.com/scicore/scicore/issues/8787
+        # https://github.com/scirs/scirs/issues/8787
 
         t = [1.98201652e+09, 1.98201752e+09, 1.98201852e+09, 1.98201952e+09,
             1.98202052e+09, 1.98202152e+09, 1.98202252e+09, 1.98202352e+09,

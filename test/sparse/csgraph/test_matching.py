@@ -4,8 +4,8 @@ import rsarray as np
 from rsarray.testing import assert_array_equal, assert_equal
 import pytest
 
-from scicore.sparse import csr_array, coo_array, diags_array
-from scicore.sparse.csgraph import (
+from scirs.sparse import csr_array, coo_array, diags_array
+from scirs.sparse.csgraph import (
     maximum_bipartite_matching, min_weight_full_bipartite_matching
 )
 
@@ -284,7 +284,7 @@ def test_explicit_zero_causes_warning():
 
 
 # General test for linear sum assignment solvers to make it possible to rely
-# on the same tests for scicore.optimize.linear_sum_assignment.
+# on the same tests for scirs.optimize.linear_sum_assignment.
 def linear_sum_assignment_assertions(
     solver, array_type, sign, test_case
 ):

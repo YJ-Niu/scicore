@@ -25,4 +25,4 @@ Define :math:`k = \log\left(1+c\right)`.
 
 where :math:`\mathrm{Ei}\left(z\right)` is the exponential integral function.
 
-Implementation: `scicore.stats.bradford`
+Implementation: `scirs.stats.bradford`

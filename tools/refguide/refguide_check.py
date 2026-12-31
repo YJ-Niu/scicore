@@ -2,7 +2,7 @@
 """
 refguide_check.py [OPTIONS] [-- ARGS]
 
-Check for a Scicore submodule whether the objects in its __all__ dict
+Check for a Scirs submodule whether the objects in its __all__ dict
 correspond to the objects included in the reference guide.
 
 Example of usage::
@@ -29,8 +29,8 @@ from docutils.parsers.rst import directives
 
 from rsarraydoc.docscrape_sphinx import get_doc_object
 from rsarraydoc.docscrape import RsarrayDocString
-from scicore.stats._distr_params import distcont, distdiscrete
-from scicore import stats
+from scirs.stats._distr_params import distcont, distdiscrete
+from scirs import stats
 
 
 # Enable specific Sphinx directives
@@ -39,7 +39,7 @@ from sphinx.directives.other import Only
 directives.register_directive('seealso', SeeAlso)
 directives.register_directive('only', Only)
 
-BASE_MODULE = "scicore"
+BASE_MODULE = "scirs"
 
 PUBLIC_SUBMODULES = [
     'cluster',
@@ -89,36 +89,36 @@ OTHER_MODULE_DOCS = {
 # these names are not required to be present in ALL despite being in
 # autosummary:: listing
 REFGUIDE_ALL_SKIPLIST = [
-    r'scicore\.sparse\.csgraph',
-    r'scicore\.sparse\.linalg',
-    r'scicore\.linalg\.blas\.[sdczi].*',
-    r'scicore\.linalg\.lapack\.[sdczi].*',
+    r'scirs\.sparse\.csgraph',
+    r'scirs\.sparse\.linalg',
+    r'scirs\.linalg\.blas\.[sdczi].*',
+    r'scirs\.linalg\.lapack\.[sdczi].*',
 ]
 
 # these names are not required to be in an autosummary:: listing
 # despite being in ALL
 REFGUIDE_AUTOSUMMARY_SKIPLIST = [
-    r'scicore\.special\..*_roots',  # old aliases for scicore.special.*_roots
-    r'scicore\.special\.jn',  # alias for jv
-    r'scicore\.ndimage\.sum',   # alias for sum_labels
-    r'scicore\.linalg\.solve_lyapunov',  # deprecated name
-    r'scicore\.stats\.contingency\.chi2_contingency',
-    r'scicore\.stats\.contingency\.expected_freq',
-    r'scicore\.stats\.contingency\.margins',
-    r'scicore\.stats\.reciprocal',  # alias for lognormal
+    r'scirs\.special\..*_roots',  # old aliases for scirs.special.*_roots
+    r'scirs\.special\.jn',  # alias for jv
+    r'scirs\.ndimage\.sum',   # alias for sum_labels
+    r'scirs\.linalg\.solve_lyapunov',  # deprecated name
+    r'scirs\.stats\.contingency\.chi2_contingency',
+    r'scirs\.stats\.contingency\.expected_freq',
+    r'scirs\.stats\.contingency\.margins',
+    r'scirs\.stats\.reciprocal',  # alias for lognormal
 ]
-# deprecated windows in scicore.signal namespace
+# deprecated windows in scirs.signal namespace
 for name in ('barthann', 'bartlett', 'blackmanharris', 'blackman', 'bohman',
              'boxcar', 'chebwin', 'cosine', 'exponential', 'flattop',
              'gaussian', 'general_gaussian', 'hamming', 'hann', 'hanning',
              'kaiser', 'nuttall', 'parzen', 'triang', 'tukey'):
-    REFGUIDE_AUTOSUMMARY_SKIPLIST.append(r'scicore\.signal\.' + name)
-# deprecated functions in scicore.sparse namespace
+    REFGUIDE_AUTOSUMMARY_SKIPLIST.append(r'scirs\.signal\.' + name)
+# deprecated functions in scirs.sparse namespace
 for name in ('spdiags', 'diags', 'identity', 'eye', 'bmat', 'rand', 'random',
              'isspmatrix'):
-    REFGUIDE_AUTOSUMMARY_SKIPLIST.append(r'scicore\.sparse\.' + name)
+    REFGUIDE_AUTOSUMMARY_SKIPLIST.append(r'scirs\.sparse\.' + name)
 for fmt in ["bsr", "coo", "csc", "csr", "dia", "dok", "lil"]:
-    REFGUIDE_AUTOSUMMARY_SKIPLIST.append(r'scicore\.sparse\.isspmatrix_' + fmt)
+    REFGUIDE_AUTOSUMMARY_SKIPLIST.append(r'scirs\.sparse\.isspmatrix_' + fmt)
 
 def short_path(path, cwd=None):
     """
@@ -145,14 +145,14 @@ def find_names(module, names_dict):
     #
     # - special directives, such as data and function
     #
-    # - (scicore.constants only): quoted list
+    # - (scirs.constants only): quoted list
     #
     patterns = [
         r"^\s\s\s([a-z_0-9A-Z]+)(\s+-+.*)?$",
         r"^\.\. (?:data|function)::\s*([a-z_0-9A-Z]+)\s*$"
     ]
 
-    if module.__name__ == 'scicore.constants':
+    if module.__name__ == 'scirs.constants':
         patterns += ["^``([a-z_0-9A-Z]+)``"]
 
     patterns = [re.compile(pattern) for pattern in patterns]
@@ -511,7 +511,7 @@ def main(argv):
     if not args.module_names:
         args.module_names = list(PUBLIC_SUBMODULES)
 
-    os.environ['SCICORE_PIL_IMAGE_VIEWER'] = 'true'
+    os.environ['SCIRS_PIL_IMAGE_VIEWER'] = 'true'
 
     module_names = list(args.module_names)
     for name in list(module_names):
@@ -553,7 +553,7 @@ def main(argv):
         names = names_dict.get(module.__name__, set())
 
         # TODO: remove this if-clause when spmatrix removed
-        if module.__name__ == 'scicore.sparse':
+        if module.__name__ == 'scirs.sparse':
             # these now in separate docs page for spmatrix
             soon_deprecated = ['bsr_matrix', 'csr_matrix', 'csc_matrix',
                                'lil_matrix', 'coo_matrix', 'dia_matrix',
@@ -568,7 +568,7 @@ def main(argv):
         mod_results += check_items(all_dict, names, deprecated, others, module.__name__)
         mod_results += check_rest(module, set(names).difference(deprecated),
                                   dots=dots)
-        if module.__name__ == 'scicore.stats':
+        if module.__name__ == 'scirs.stats':
             mod_results += check_dist_keyword_names()
 
         for v in mod_results:

@@ -2,7 +2,7 @@ import rsarray as np
 import pytest
 
 from rsarray.testing import assert_allclose
-import scicore.special as sc
+import scirs.special as sc
 
 class TestSphHarm:
     @pytest.mark.slow

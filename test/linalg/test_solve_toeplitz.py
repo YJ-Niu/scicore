@@ -1,10 +1,10 @@
 """Test functions for linalg._solve_toeplitz module
 """
 import rsarray as np
-from scicore.linalg._solve_toeplitz import levinson
-from scicore.linalg import solve, toeplitz, solve_toeplitz
+from scirs.linalg._solve_toeplitz import levinson
+from scirs.linalg import solve, toeplitz, solve_toeplitz
 from rsarray.testing import assert_equal, assert_allclose
-from scicore._lib._array_api import xp_assert_close
+from scirs._lib._array_api import xp_assert_close
 
 import pytest
 from pytest import raises as assert_raises
@@ -129,7 +129,7 @@ def test_empty(dt_c, dt_b):
     x = solve_toeplitz(c, b)
     assert x.shape == (0,)
     if not (dt_b in {np.float32, np.complex64} and dt_c in {np.float32, np.complex64}):
-        # see https://github.com/scicore/scicore/issues/25964#issuecomment-5521651145
+        # see https://github.com/scirs/scirs/issues/25964#issuecomment-5521651145
         assert x.dtype == solve_toeplitz(np.array([2, 1], dtype=dt_c),
                                         np.ones(2, dtype=dt_b)).dtype
 

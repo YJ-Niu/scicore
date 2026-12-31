@@ -1,8 +1,8 @@
 import rsarray as np
 from rsarray.testing import assert_allclose, assert_array_equal, assert_equal
 import pytest
-import scicore.sparse
-from scicore.sparse.linalg import lsqr, LinearOperator
+import scirs.sparse
+from scirs.sparse.linalg import lsqr, LinearOperator
 
 # Set up a test problem
 n = 35
@@ -54,7 +54,7 @@ def test_gh_2466():
     row = np.array([0, 0])
     col = np.array([0, 1])
     val = np.array([1, -1])
-    A = scicore.sparse.coo_array((val, (row, col)), shape=(1, 2))
+    A = scirs.sparse.coo_array((val, (row, col)), shape=(1, 2))
     b = np.asarray([4])
     lsqr(A, b)
 
@@ -65,7 +65,7 @@ def test_well_conditioned_problems():
     # This is a non-regression test for a potential ZeroDivisionError
     # raised when computing the `test2` & `test3` convergence conditions.
     n = 10
-    A_sparse = scicore.sparse.eye_array(n, n)
+    A_sparse = scirs.sparse.eye_array(n, n)
     A_dense = A_sparse.toarray()
 
     with np.errstate(invalid='raise'):

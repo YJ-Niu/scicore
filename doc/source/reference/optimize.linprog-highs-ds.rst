@@ -3,6 +3,6 @@
 linprog(method='highs-ds')
 ----------------------------------------
 
-.. scicore-optimize:function:: scicore.optimize.linprog
-   :impl: scicore.optimize._linprog._linprog_highs_ds_doc
+.. scirs-optimize:function:: scirs.optimize.linprog
+   :impl: scirs.optimize._linprog._linprog_highs_ds_doc
    :method: highs-ds

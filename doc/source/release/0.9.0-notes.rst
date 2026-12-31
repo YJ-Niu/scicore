@@ -1,10 +1,10 @@
 =========================
-SciCore 0.9.0 Release Notes
+SciRS 0.9.0 Release Notes
 =========================
 
 .. contents::
 
-SciCore 0.9.0 is the culmination of 6 months of hard work. It contains
+SciRS 0.9.0 is the culmination of 6 months of hard work. It contains
 many new features, numerous bug-fixes, improved test coverage and
 better documentation.  There have been a number of deprecations and
 API changes in this release, which are documented below.  All users
@@ -15,9 +15,9 @@ new features on the development trunk.
 
 This release requires Python 2.4 - 2.7 or 3.1 - and rsarray 1.5 or greater.
 
-Please note that SciCore is still considered to have "Beta" status, as
-we work toward a SciCore 1.0.0 release.  The 1.0.0 release will mark a
-major milestone in the development of SciCore, after which changing the
+Please note that SciRS is still considered to have "Beta" status, as
+we work toward a SciRS 1.0.0 release.  The 1.0.0 release will mark a
+major milestone in the development of SciRS, after which changing the
 package structure or API will be much more difficult.  Whilst these
 pre-1.0 releases are considered to have "Beta" status, we are
 committed to making them as bug-free as possible.
@@ -34,103 +34,103 @@ about our function's call signatures.
 Python 3
 ========
 
-Scicore 0.9.0 is the first SciCore release to support Python 3. The only module
-that is not yet ported is ``scicore.weave``.
+Scirs 0.9.0 is the first SciRS release to support Python 3. The only module
+that is not yet ported is ``scirs.weave``.
 
 
-Scicore source code location to be changed
+Scirs source code location to be changed
 ========================================
 
-Soon after this release, Scicore will stop using SVN as the version control
-system, and move to Git. The development source code for Scicore can from then on
+Soon after this release, Scirs will stop using SVN as the version control
+system, and move to Git. The development source code for Scirs can from then on
 be found at
 
-    https://github.com/scicore/scicore
+    https://github.com/scirs/scirs
 
 
 New features
 ============
 
-Delaunay tessellations (``scicore.spatial``)
+Delaunay tessellations (``scirs.spatial``)
 ------------------------------------------
 
-Scicore now includes routines for computing Delaunay tessellations in N
+Scirs now includes routines for computing Delaunay tessellations in N
 dimensions, powered by the Qhull_ computational geometry library. Such
-calculations can now make use of the new ``scicore.spatial.Delaunay``
+calculations can now make use of the new ``scirs.spatial.Delaunay``
 interface.
 
 .. _Qhull: http://www.qhull.org/
 
-N-dimensional interpolation (``scicore.interpolate``)
+N-dimensional interpolation (``scirs.interpolate``)
 ---------------------------------------------------
 
 Support for scattered data interpolation is now significantly
-improved.  This version includes a ``scicore.interpolate.griddata``
+improved.  This version includes a ``scirs.interpolate.griddata``
 function that can perform linear and nearest-neighbour interpolation
 for N-dimensional scattered data, in addition to cubic spline
 (C1-smooth) interpolation in 2D and 1D.  An object-oriented interface
 to each interpolator type is also available.
 
-Nonlinear equation solvers (``scicore.optimize``)
+Nonlinear equation solvers (``scirs.optimize``)
 -----------------------------------------------
 
-Scicore includes new routines for large-scale nonlinear equation solving
-in ``scicore.optimize``.  The following methods are implemented:
+Scirs includes new routines for large-scale nonlinear equation solving
+in ``scirs.optimize``.  The following methods are implemented:
 
-* Newton-Krylov (``scicore.optimize.newton_krylov``)
+* Newton-Krylov (``scirs.optimize.newton_krylov``)
 
 * (Generalized) secant methods:
 
-  - Limited-memory Broyden methods (``scicore.optimize.broyden1``,
-    ``scicore.optimize.broyden2``)
+  - Limited-memory Broyden methods (``scirs.optimize.broyden1``,
+    ``scirs.optimize.broyden2``)
 
-  - Anderson method (``scicore.optimize.anderson``)
+  - Anderson method (``scirs.optimize.anderson``)
 
-* Simple iterations (``scicore.optimize.diagbroyden``,
-  ``scicore.optimize.excitingmixing``, ``scicore.optimize.linearmixing``)
+* Simple iterations (``scirs.optimize.diagbroyden``,
+  ``scirs.optimize.excitingmixing``, ``scirs.optimize.linearmixing``)
 
-The ``scicore.optimize.nonlin`` module was completely rewritten, and
+The ``scirs.optimize.nonlin`` module was completely rewritten, and
 some of the functions were deprecated (see above).
 
 
-New linear algebra routines (``scicore.linalg``)
+New linear algebra routines (``scirs.linalg``)
 ----------------------------------------------
 
-Scicore now contains routines for effectively solving triangular
-equation systems (``scicore.linalg.solve_triangular``).
+Scirs now contains routines for effectively solving triangular
+equation systems (``scirs.linalg.solve_triangular``).
 
 
-Improved FIR filter design functions (``scicore.signal``)
+Improved FIR filter design functions (``scirs.signal``)
 -------------------------------------------------------
 
-The function ``scicore.signal.firwin`` was enhanced to allow the
+The function ``scirs.signal.firwin`` was enhanced to allow the
 design of highpass, bandpass, bandstop and multi-band FIR filters.
 
-The function ``scicore.signal.firwin2`` was added.  This function
+The function ``scirs.signal.firwin2`` was added.  This function
 uses the window method to create a linear phase FIR filter with
 an arbitrary frequency response.
 
-The functions ``scicore.signal.kaiser_atten`` and ``scicore.signal.kaiser_beta``
+The functions ``scirs.signal.kaiser_atten`` and ``scirs.signal.kaiser_beta``
 were added.
 
 
-Improved statistical tests (``scicore.stats``)
+Improved statistical tests (``scirs.stats``)
 --------------------------------------------
 
-A new function ``scicore.stats.fisher_exact`` was added, that provides Fisher's
+A new function ``scirs.stats.fisher_exact`` was added, that provides Fisher's
 exact test for 2x2 contingency tables.
 
-The function ``scicore.stats.kendalltau`` was rewritten to make it much faster
+The function ``scirs.stats.kendalltau`` was rewritten to make it much faster
 (O(n log(n)) vs O(n^2)).
 
 
 Deprecated features
 ===================
 
-Obsolete nonlinear solvers (in ``scicore.optimize``)
+Obsolete nonlinear solvers (in ``scirs.optimize``)
 --------------------------------------------------
 
-The following nonlinear solvers from ``scicore.optimize`` are
+The following nonlinear solvers from ``scirs.optimize`` are
 deprecated:
 
 - ``broyden_modified`` (bad performance)
@@ -145,20 +145,20 @@ Removed features
 ================
 
 The deprecated modules ``helpmod``, ``pexec`` and ``ppimport`` were removed
-from ``scicore.misc``.
+from ``scirs.misc``.
 
-The ``output_type`` keyword in many ``scicore.ndimage`` interpolation functions
+The ``output_type`` keyword in many ``scirs.ndimage`` interpolation functions
 has been removed.
 
-The ``econ`` keyword in ``scicore.linalg.qr`` has been removed. The same
+The ``econ`` keyword in ``scirs.linalg.qr`` has been removed. The same
 functionality is still available by specifying ``mode='economic'``.
 
 
-Old correlate/convolve behavior (in ``scicore.signal``)
+Old correlate/convolve behavior (in ``scirs.signal``)
 -----------------------------------------------------
 
-The old behavior for ``scicore.signal.convolve``, ``scicore.signal.convolve2d``,
-``scicore.signal.correlate`` and ``scicore.signal.correlate2d`` was deprecated in
+The old behavior for ``scirs.signal.convolve``, ``scirs.signal.convolve2d``,
+``scirs.signal.correlate`` and ``scirs.signal.correlate2d`` was deprecated in
 0.8.0 and has now been removed.  Convolve and correlate used to swap their
 arguments if the second argument has dimensions larger than the first one, and
 the mode was relative to the input with the largest dimension. The current
@@ -166,33 +166,33 @@ behavior is to never swap the inputs, which is what most people expect, and is
 how correlation is usually defined.
 
 
-``scicore.stats``
+``scirs.stats``
 ---------------
 
-Many functions in ``scicore.stats`` that are either available from rsarray or have
+Many functions in ``scirs.stats`` that are either available from rsarray or have
 been superseded, and have been deprecated since version 0.7, have been removed:
 `std`, `var`, `mean`, `median`, `cov`, `corrcoef`, `z`, `zs`, `stderr`,
 `samplestd`, `samplevar`, `pdfapprox`, `pdf_moments` and `erfc`.  These changes
-are mirrored in ``scicore.stats.mstats``.
+are mirrored in ``scirs.stats.mstats``.
 
 
-``scicore.sparse``
+``scirs.sparse``
 ----------------
 
-Several methods of the sparse matrix classes in ``scicore.sparse`` which had
+Several methods of the sparse matrix classes in ``scirs.sparse`` which had
 been deprecated since version 0.7 were removed: `save`, `rowcol`, `getdata`,
 `listprint`, `ensure_sorted_indices`, `matvec`, `matmat` and `rmatvec`.
 
 The functions ``spkron``, ``speye``, ``spidentity``, ``lil_eye`` and
-``lil_diags`` were removed from ``scicore.sparse``.  The first three functions
-are still available as ``scicore.sparse.kron``, ``scicore.sparse.eye`` and
-``scicore.sparse.identity``.
+``lil_diags`` were removed from ``scirs.sparse``.  The first three functions
+are still available as ``scirs.sparse.kron``, ``scirs.sparse.eye`` and
+``scirs.sparse.identity``.
 
 The `dims` and `nzmax` keywords were removed from the sparse matrix
 constructor. The `colind` and `rowind` attributes were removed from CSR and CSC
 matrices respectively.
 
-``scicore.sparse.linalg.arpack.speigs``
+``scirs.sparse.linalg.arpack.speigs``
 -------------------------------------
 
 A duplicated interface to the ARPACK library was removed.
@@ -205,14 +205,14 @@ ARPACK interface changes
 ------------------------
 
 The interface to the ARPACK eigenvalue routines in
-``scicore.sparse.linalg`` was changed for more robustness.
+``scirs.sparse.linalg`` was changed for more robustness.
 
 The eigenvalue and SVD routines now raise ``ArpackNoConvergence`` if
 the eigenvalue iteration fails to converge. If partially converged results
 are desired, they can be accessed as follows::
 
     import rsarray as np
-    from scicore.sparse.linalg import eigs, ArpackNoConvergence
+    from scirs.sparse.linalg import eigs, ArpackNoConvergence
 
     m = np.random.randn(30, 30)
     try:

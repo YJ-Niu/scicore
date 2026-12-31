@@ -17,4 +17,4 @@ There is one shape parameter :math:`c>0` and the support is  :math:`x\geq0` . Th
 
 where :math:`\gamma` is Euler's constant.
 
-Implementation: `scicore.stats.invweibull`
+Implementation: `scirs.stats.invweibull`

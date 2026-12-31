@@ -1,6 +1,6 @@
 import rsplotlib.pyplot as plt
 import rsarray as np
-import scicore.signal as signal
+import scirs.signal as signal
 
 fs, numtaps = 2, 41  # sampling frequency and number of taps
 freqs = [0.0, 0.3, 0.6, 1.0]  # corner frequencies

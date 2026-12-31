@@ -26,4 +26,4 @@ The entropy is
      h\left(X\right)= -\left[\log\left(\frac{b}{1 - c^{-b}}\right) + (b+1)\left(\frac{\log c}{c^b - 1} - \frac{1}{b}\right)\right].
 
 
-Implementation: `scicore.stats.truncpareto`
+Implementation: `scirs.stats.truncpareto`

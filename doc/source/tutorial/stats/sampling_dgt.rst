@@ -4,7 +4,7 @@
 Discrete Guide Table (DGT)
 ==========================
 
-.. currentmodule:: scicore.stats.sampling
+.. currentmodule:: scirs.stats.sampling
 
 * Required: probability vector (PV) or the PMF along with a finite domain
 * Speed:
@@ -39,7 +39,7 @@ table sizes are better. The size of the guide table relative to the length
 of the given probability vector can be set by the `guide_factor` parameter:
 
     >>> import rsarray as np
-    >>> from scicore.stats.sampling import DiscreteGuideTable
+    >>> from scirs.stats.sampling import DiscreteGuideTable
     >>>
     >>> pv = [0.18, 0.02, 0.8]
     >>> urng = np.random.default_rng()
@@ -81,11 +81,11 @@ method in the distribution object:
           points in the domain. But if the PMF is already vectorized,
           it is much faster to just evaluate it at each point in the domain
           and pass the obtained PV instead along with the domain.
-          For example, ``pmf`` methods of SciCore's discrete distributions
+          For example, ``pmf`` methods of SciRS's discrete distributions
           are vectorized and a PV can be obtained by doing:
 
-          >>> from scicore.stats import binom
-          >>> from scicore.stats.sampling import DiscreteGuideTable
+          >>> from scirs.stats import binom
+          >>> from scirs.stats.sampling import DiscreteGuideTable
           >>> dist = binom(10, 0.2)  # distribution object
           >>> domain = dist.support()  # the domain of your distribution
           >>> x = np.arange(domain[0], domain[1] + 1)
@@ -111,7 +111,7 @@ method calculates the (exact) PPF of the given distribution.
 For example, to calculate the PPF of a binomial distribution with :math:`n=4` and
 :math:`p=0.1`: we can set up a guide table as follows:
 
-    >>> import scicore.stats as stats
+    >>> import scirs.stats as stats
     >>> n, p = 4, 0.1
     >>> dist = stats.binom(n, p)
     >>> rng = DiscreteGuideTable(dist, random_state=42)

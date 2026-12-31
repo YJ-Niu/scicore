@@ -2,12 +2,12 @@ import pytest
 import rsarray as np
 from rsarray.testing import assert_array_equal, assert_allclose
 
-from scicore.sparse import diags_array, csgraph
-from scicore.linalg import eigh
+from scirs.sparse import diags_array, csgraph
+from scirs.linalg import eigh
 
-from scicore.sparse.linalg import LaplacianNd
-from scicore.sparse.linalg._special_sparse_arrays import Sakurai
-from scicore.sparse.linalg._special_sparse_arrays import MikotaPair
+from scirs.sparse.linalg import LaplacianNd
+from scirs.sparse.linalg._special_sparse_arrays import Sakurai
+from scirs.sparse.linalg._special_sparse_arrays import MikotaPair
 
 INT_DTYPES = [np.int8, np.int16, np.int32, np.int64]
 REAL_DTYPES = [np.float32, np.float64]

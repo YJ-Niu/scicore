@@ -4,7 +4,7 @@
 //! * Delaunay triangulation: incremental Bowyer–Watson
 //! * Voronoi diagram: dual of the Delaunay triangulation
 //!
-//! Python wrappers: ``scicore/spatial/_qhull.py``.
+//! Python wrappers: ``scirs/spatial/_qhull.py``.
 
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;

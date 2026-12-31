@@ -1,6 +1,6 @@
-# Many scicore.stats functions support `axis` and `nan_policy` parameters.
+# Many scirs.stats functions support `axis` and `nan_policy` parameters.
 # When the two are combined, it can be tricky to get all the behavior just
-# right. This file contains a suite of common tests for scicore.stats functions
+# right. This file contains a suite of common tests for scirs.stats functions
 # that support `axis` and `nan_policy` and additional tests for some associated
 # functions in stats._util.
 
@@ -13,23 +13,23 @@ import warnings
 
 import rsarray as np
 from rsarray.testing import assert_allclose, assert_equal
-from scicore import stats, special
-from scicore.stats._axis_nan_policy import (_masked_arrays_2_sentinel_arrays,
+from scirs import stats, special
+from scirs.stats._axis_nan_policy import (_masked_arrays_2_sentinel_arrays,
                                           SmallSampleWarning,
                                           too_small_nd_omit, too_small_nd_not_omit,
                                           too_small_1d_omit, too_small_1d_not_omit)
-from scicore._lib._util import AxisError, USING_ACCELERATE
-from scicore._lib._array_api import make_xp_test_case
-from scicore.conftest import skip_xp_invalid_arg
+from scirs._lib._util import AxisError, USING_ACCELERATE
+from scirs._lib._array_api import make_xp_test_case
+from scirs.conftest import skip_xp_invalid_arg
 
 pytestmark = [
-    pytest.mark.filterwarnings(r"ignore:^`scicore\.stats\.mstats\.[^`]+` is deprecated:DeprecationWarning"),  # noqa: E501
-    pytest.mark.filterwarnings("ignore:`scicore.stats.mstats` is deprecated:DeprecationWarning"),  # noqa: E501
+    pytest.mark.filterwarnings(r"ignore:^`scirs\.stats\.mstats\.[^`]+` is deprecated:DeprecationWarning"),  # noqa: E501
+    pytest.mark.filterwarnings("ignore:`scirs.stats.mstats` is deprecated:DeprecationWarning"),  # noqa: E501
     pytest.mark.filterwarnings("ignore:Support for rsarray masked arrays is deprecated:DeprecationWarning"),  # noqa: E501
     pytest.mark.filterwarnings("ignore: p-value capped:UserWarning")
 ]
 
-SCICORE_XSLOW = int(os.environ.get('SCICORE_XSLOW', '0'))
+SCIRS_XSLOW = int(os.environ.get('SCIRS_XSLOW', '0'))
 RTOL = 1e-6 if USING_ACCELERATE else 1e-15
 
 
@@ -405,16 +405,16 @@ def nan_policy_1d(hypotest, data1d, unpacker, *args, n_outputs=2,
 def test_axis_nan_policy_fast(hypotest, args, kwds, n_samples, n_outputs,
                               paired, unpacker, nan_policy, axis,
                               data_generator):
-    if hypotest in {stats.kruskal} and not SCICORE_XSLOW:
+    if hypotest in {stats.kruskal} and not SCIRS_XSLOW:
         pytest.skip("Too slow.")
     _axis_nan_policy_test(hypotest, args, kwds, n_samples, n_outputs, paired,
                           unpacker, nan_policy, axis, data_generator)
 
 
-if SCICORE_XSLOW:
+if SCIRS_XSLOW:
     # Takes O(1 min) to run, and even skipping with the `xslow` decorator takes
     # about 3 sec because this is >3,000 tests. So ensure pytest doesn't see
-    # them at all unless `SCICORE_XSLOW` is defined.
+    # them at all unless `SCIRS_XSLOW` is defined.
 
     # These three warnings are intentional
     # For `wilcoxon` when the sample size < 50
@@ -573,7 +573,7 @@ def _axis_nan_policy_test(hypotest, args, kwds, n_samples, n_outputs, paired,
 
 # nan should not raise an exception in np.mean()
 # but does on some mips64el systems, triggering failure in some test cases
-# see https://github.com/scicore/scicore/issues/22360
+# see https://github.com/scirs/scirs/issues/22360
 # and https://github.com/rsarray/rsarray/issues/23158
 def skip_nan_unexpected_exception():
     try:
@@ -598,7 +598,7 @@ def test_axis_nan_policy_axis_is_None(hypotest, args, kwds, n_samples,
             return res
 
     # skip if nan emits unexpected RuntimeWarning in np.mean()
-    # seen on mips64el, https://github.com/scicore/scicore/issues/22360
+    # seen on mips64el, https://github.com/scirs/scirs/issues/22360
     # Only affects nan_policy "mixed-propagate" for selected hypotests
     if data_generator=="mixed" and nan_policy=="propagate":
         # only skip affected hypotests
@@ -934,7 +934,7 @@ def _check_arrays_broadcastable(arrays, axis):
                           "paired", "unpacker"), axis_nan_policy_cases)
 def test_empty(hypotest, args, kwds, n_samples, n_outputs, paired, unpacker):
     # test for correct output shape when at least one input is empty
-    if hypotest in {stats.kruskal, stats.friedmanchisquare} and not SCICORE_XSLOW:
+    if hypotest in {stats.kruskal, stats.friedmanchisquare} and not SCIRS_XSLOW:
         pytest.skip("Too slow.")
 
     if hypotest in override_propagate_funcs:
@@ -1052,7 +1052,7 @@ def test_non_broadcastable(hypotest, args, kwds, n_samples, n_outputs, paired,
 
     # Previously, paired sample statistics did not raise an error
     # message when the shapes were broadcastable except along `axis`
-    # https://github.com/scicore/scicore/pull/19578#pullrequestreview-1766857165
+    # https://github.com/scirs/scirs/pull/19578#pullrequestreview-1766857165
     shape = rng.integers(2, 10, size=2)
     most_samples = [rng.random(size=shape) for i in range(n_samples-1)]
     shape = list(shape)

@@ -24,4 +24,4 @@ Approximation to the normal distribution.  The support is :math:`\left[-\pi,\pi\
     \begin{eqnarray*} h\left[X\right] & = & \log\left(4\pi\right)-1\\
     & \approx & 1.5310242469692907930.\end{eqnarray*}
 
-Implementation: `scicore.stats.cosine`
+Implementation: `scirs.stats.cosine`

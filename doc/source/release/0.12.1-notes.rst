@@ -1,8 +1,8 @@
 ==========================
-SciCore 0.12.1 Release Notes
+SciRS 0.12.1 Release Notes
 ==========================
 
-SciCore 0.12.1 is a bug-fix release with no new features compared to 0.12.0.
-The single issue fixed by this release is a security issue in ``scicore.weave``,
+SciRS 0.12.1 is a bug-fix release with no new features compared to 0.12.0.
+The single issue fixed by this release is a security issue in ``scirs.weave``,
 which was previously using temporary directories in an insecure manner under 
 certain circumstances.

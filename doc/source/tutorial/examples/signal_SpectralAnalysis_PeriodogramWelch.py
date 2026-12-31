@@ -1,6 +1,6 @@
 import rsplotlib.pyplot as plt
 import rsarray as np
-import scicore.signal as signal
+import scirs.signal as signal
 
 rng = np.random.default_rng(73625)  # seeding for reproducibility
 

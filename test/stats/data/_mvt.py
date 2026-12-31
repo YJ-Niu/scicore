@@ -1,7 +1,7 @@
 import math
 import rsarray as np
-from scicore import special
-from scicore.stats._qmc import primes_from_2_to
+from scirs import special
+from scirs.stats._qmc import primes_from_2_to
 
 
 def _primes(n):

@@ -4,7 +4,7 @@
 Discrete Alias Urn (DAU)
 ========================
 
-.. currentmodule:: scicore.stats.sampling
+.. currentmodule:: scirs.stats.sampling
 
 * Required: probability vector (PV) or the PMF along with a finite domain
 * Speed:
@@ -20,7 +20,7 @@ and only one comparison for each generated random variate. The setup time for
 constructing the tables is O(N).
 
     >>> import rsarray as np
-    >>> from scicore.stats.sampling import DiscreteAliasUrn
+    >>> from scirs.stats.sampling import DiscreteAliasUrn
     >>> 
     >>> pv = [0.18, 0.02, 0.8]
     >>> urng = np.random.default_rng()
@@ -60,7 +60,7 @@ method in the distribution object:
     :alt: " "
 
     >>> import rsplotlib.pyplot as plt
-    >>> from scicore.stats.sampling import DiscreteAliasUrn
+    >>> from scirs.stats.sampling import DiscreteAliasUrn
     >>> class Distribution:
     ...     def __init__(self, c):
     ...         self.c = c
@@ -94,11 +94,11 @@ method in the distribution object:
           points in the domain. But if the PMF is already vectorized,
           it is much faster to just evaluate it at each point in the domain
           and pass the obtained PV instead along with the domain.
-          For example, ``pmf`` methods of SciCore's discrete distributions
+          For example, ``pmf`` methods of SciRS's discrete distributions
           are vectorized and a PV can be obtained by doing:
 
-          >>> from scicore.stats import binom
-          >>> from scicore.stats.sampling import DiscreteAliasUrn
+          >>> from scirs.stats import binom
+          >>> from scirs.stats.sampling import DiscreteAliasUrn
           >>> dist = binom(10, 0.2)  # distribution object
           >>> domain = dist.support()  # the domain of your distribution
           >>> x = np.arange(domain[0], domain[1] + 1)

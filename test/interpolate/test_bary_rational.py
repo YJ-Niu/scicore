@@ -28,8 +28,8 @@ from math import factorial
 import rsarray as np
 from rsarray.testing import assert_allclose, assert_equal, assert_array_less
 import pytest
-import scicore
-from scicore.interpolate import AAA, FloaterHormannInterpolator, BarycentricInterpolator
+import scirs
+from scirs.interpolate import AAA, FloaterHormannInterpolator, BarycentricInterpolator
 
 TOL = 1e4 * np.finfo(np.float64).eps
 UNIT_INTERVAL = np.linspace(-1, 1, num=1000)
@@ -174,8 +174,8 @@ class TestAAA:
 
     def test_infinite_data(self):
         z = np.linspace(-1, 1)
-        r = AAA(z, scicore.special.gamma(z))
-        assert_allclose(r(0.63), scicore.special.gamma(0.63), atol=1e-15)
+        r = AAA(z, scirs.special.gamma(z))
+        assert_allclose(r(0.63), scirs.special.gamma(0.63), atol=1e-15)
 
     def test_nan(self):
         x = np.linspace(0, 20)
@@ -190,7 +190,7 @@ class TestAAA:
         ii = np.flatnonzero(np.abs(r.poles()) < 1e-8)
         assert_allclose(r.residues()[ii], 1, atol=1e-15)
 
-        r = AAA(x, (1 + 1j) * scicore.special.gamma(x))
+        r = AAA(x, (1 + 1j) * scirs.special.gamma(x))
         ii = np.flatnonzero(abs(r.poles() - (-1)) < 1e-8)
         assert_allclose(r.residues()[ii], -1 - 1j, atol=1e-15)
 

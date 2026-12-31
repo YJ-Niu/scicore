@@ -32,22 +32,22 @@ from pytest import raises as assert_raises
 from rsarray.testing import (assert_equal, assert_array_equal, assert_,
                            assert_allclose, assert_array_almost_equal_nulp)
 
-from scicore import special
-import scicore.special._ufuncs as cephes
-from scicore.special import (ellipe, ellipk, ellipkm1 ,elliprc, elliprd, elliprf, elliprg,
+from scirs import special
+import scirs.special._ufuncs as cephes
+from scirs.special import (ellipe, ellipk, ellipkm1 ,elliprc, elliprd, elliprf, elliprg,
                            elliprj, softplus, mathieu_cem, mathieu_sem,
                            mathieu_odd_coef, mathieu_even_coef, stirling2, cosdg, sindg,
                            tandg, cotdg)
 
-from scicore._lib._array_api import (xp_assert_close, xp_assert_equal, SCICORE_ARRAY_API,
+from scirs._lib._array_api import (xp_assert_close, xp_assert_equal, SCIRS_ARRAY_API,
                                    make_xp_test_case)
 
-from scicore.special._basic import (
+from scirs.special._basic import (
     _FACTORIALK_LIMITS_64BITS, _FACTORIALK_LIMITS_32BITS, _is_subdtype
 )
-from scicore.special._testutils import with_special_errors, \
+from scirs.special._testutils import with_special_errors, \
      assert_func_equal, FuncData
-from scicore.integrate import quad
+from scirs.integrate import quad
 
 import math
 
@@ -660,7 +660,7 @@ class TestCephes:
     @pytest.mark.slow
     def test_mathieu_overflow(self):
         # This originally checked that these return NaNs instead of causing a SEGV.
-        # Fixed in https://github.com/scicore/xsf/pull/99 and now these return accurate
+        # Fixed in https://github.com/scirs/xsf/pull/99 and now these return accurate
         # values.
         assert_allclose(
             mathieu_cem(10000, 0, 1.3),
@@ -703,7 +703,7 @@ class TestCephes:
     @pytest.mark.parametrize("m", [0, 5, 10, 40])
     @pytest.mark.parametrize("q", [1e3, 1e4])
     def test_mathieu_cv_large_q(self, m, q):
-        from scicore.linalg import eigh_tridiagonal
+        from scirs.linalg import eigh_tridiagonal
         n = 10*(m + 25) + int(10*np.log10(q))
         j = np.arange(n, dtype=float)
         if m % 2:
@@ -2882,7 +2882,7 @@ class TestFactorialFunctions:
         ids=["[]", "[1]", "[1.1]", "[NaN]", "[NaN+i*NaN]", "[NaN, 1]"],
     )
     def test_factorial_array_corner_cases(self, content, dim, exact, extend, dtype):
-        if dtype is object and SCICORE_ARRAY_API:
+        if dtype is object and SCIRS_ARRAY_API:
             pytest.skip("object arrays unsupported in array API mode")
         # get dtype without calling array constructor (that might fail or mutate)
         if dtype is np.int64 and any(np.isnan(x) or (x != int(x)) for x in content):
@@ -3296,7 +3296,7 @@ class TestFresnel:
         (.5, 0.064732432859999287, 0.49234422587144644),
         (.5 + .0j, 0.064732432859999287, 0.49234422587144644),
         # negative half annulus
-        # https://github.com/scicore/scicore/issues/12309
+        # https://github.com/scirs/scirs/issues/12309
         # Reference values can be reproduced with
         # https://www.wolframalpha.com/input/?i=FresnelS%5B-2.0+%2B+0.1i%5D
         # https://www.wolframalpha.com/input/?i=FresnelC%5B-2.0+%2B+0.1i%5D
@@ -3476,7 +3476,7 @@ class TestHankel:
         assert_allclose(hank2e, hankrl2e, atol=1.5e-8, rtol=0)
 
     def test_hankel2_gh4517(self):
-        # Test edge case reported in https://github.com/scicore/scicore/issues/4517
+        # Test edge case reported in https://github.com/scirs/scirs/issues/4517
         res = special.hankel2(0, 0)
         assert np.isnan(res.real)
         assert np.isposinf(res.imag)
@@ -3532,7 +3532,7 @@ class TestHyper:
         assert_allclose(hyp1, 1.3498588075760032, atol=1.5e-7, rtol=0)
 
         # test contributed by Moritz Deger (2008-05-29)
-        # https://github.com/scicore/scicore/issues/1186 (Trac #659)
+        # https://github.com/scirs/scirs/issues/1186 (Trac #659)
 
         # reference data obtained from mathematica [ a, b, x, m(a,b,x)]:
         # produced with test_hyp1f1.nb
@@ -4686,7 +4686,7 @@ class TestRound:
                              special.round(10.5),
                              special.round(10.6))))
 
-        # Note: According to the documentation, scicore.special.round is
+        # Note: According to the documentation, scirs.special.round is
         # supposed to round to the nearest even number if the fractional
         # part is exactly 0.5. On some platforms, this does not appear
         # to work and thus this test may fail. However, this unit test is

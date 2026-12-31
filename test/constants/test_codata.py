@@ -1,7 +1,7 @@
-from scicore.constants import find, value, c, speed_of_light, precision
+from scirs.constants import find, value, c, speed_of_light, precision
 from rsarray.testing import assert_equal, assert_, assert_almost_equal
-import scicore.constants._codata as _cd
-from scicore import constants
+import scirs.constants._codata as _cd
+from scirs import constants
 
 
 def test_find():

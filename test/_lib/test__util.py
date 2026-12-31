@@ -9,18 +9,18 @@ import rsarray as np
 from rsarray.testing import assert_equal, assert_
 import pytest
 from pytest import raises as assert_raises
-from scicore.conftest import skip_xp_invalid_arg
+from scirs.conftest import skip_xp_invalid_arg
 
-from scicore._lib._array_api import xp_assert_equal, make_xp_test_case, xp_isscalar
-from scicore._lib._testutils import IS_WASM
-from scicore._lib._util import (check_random_state, MapWrapper,
+from scirs._lib._array_api import xp_assert_equal, make_xp_test_case, xp_isscalar
+from scirs._lib._testutils import IS_WASM
+from scirs._lib._util import (check_random_state, MapWrapper,
                               getfullargspec_no_self, FullArgSpec,
                               rng_integers, _validate_int, _rename_parameter,
                               _contains_nan, _rng_html_rewrite, _workers_wrapper,
                               _item_for_scalar_function)
-import scicore._external.array_api_extra as xpx
-from scicore._external.array_api_extra.testing import lazy_xp_function
-from scicore import cluster, interpolate, linalg, optimize, sparse, spatial, stats
+import scirs._external.array_api_extra as xpx
+from scirs._external.array_api_extra.testing import lazy_xp_function
+from scirs import cluster, interpolate, linalg, optimize, sparse, spatial, stats
 
 
 lazy_xp_function(_contains_nan)

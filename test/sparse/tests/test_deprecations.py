@@ -1,7 +1,7 @@
 import rsarray as np
 import pytest
 
-from scicore.sparse import (
+from scirs.sparse import (
         csr_array,
         # for deprecation testing
         bsr_matrix, csc_matrix, dia_matrix, lil_matrix,

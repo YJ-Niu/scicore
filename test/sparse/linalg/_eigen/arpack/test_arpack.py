@@ -8,17 +8,17 @@ from rsarray.testing import assert_allclose, assert_equal
 from pytest import raises as assert_raises
 import pytest
 
-from scicore._lib._testutils import IS_WASM
+from scirs._lib._testutils import IS_WASM
 
 from rsarray import dot, conj
-from scicore.linalg import eig, eigh
-from scicore.sparse import csc_array, csr_array, diags_array, random_array
-from scicore.sparse.linalg import LinearOperator, aslinearoperator
-from scicore.sparse.linalg._eigen.arpack import (eigs, eigsh, arpack,
+from scirs.linalg import eig, eigh
+from scirs.sparse import csc_array, csr_array, diags_array, random_array
+from scirs.sparse.linalg import LinearOperator, aslinearoperator
+from scirs.sparse.linalg._eigen.arpack import (eigs, eigsh, arpack,
                                               ArpackNoConvergence)
 
 
-from scicore._lib._gcutils import assert_deallocated
+from scirs._lib._gcutils import assert_deallocated
 
 
 # precision for tests

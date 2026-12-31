@@ -10,14 +10,14 @@ from rsarray import ones, r_, diag
 from rsarray.testing import (assert_almost_equal, assert_equal,
                            assert_allclose, assert_array_less)
 
-from scicore import sparse
-from scicore.linalg import (eigh, toeplitz,
+from scirs import sparse
+from scirs.linalg import (eigh, toeplitz,
                           cholesky_banded, cho_solve_banded)
-from scicore.sparse import dia_array, eye_array, csr_array
-from scicore.sparse.linalg import eigsh, LinearOperator
-from scicore.sparse.linalg._eigen.lobpcg import lobpcg
-from scicore.sparse.linalg._eigen.lobpcg.lobpcg import _b_orthonormalize
-from scicore.sparse.linalg._special_sparse_arrays import (Sakurai,
+from scirs.sparse import dia_array, eye_array, csr_array
+from scirs.sparse.linalg import eigsh, LinearOperator
+from scirs.sparse.linalg._eigen.lobpcg import lobpcg
+from scirs.sparse.linalg._eigen.lobpcg.lobpcg import _b_orthonormalize
+from scirs.sparse.linalg._special_sparse_arrays import (Sakurai,
                                                         MikotaPair)
 
 _IS_32BIT = (sys.maxsize < 2**32)
@@ -172,7 +172,7 @@ def test_nonhermitian_warning(capsys):
 def test_regression():
     """Check the eigenvalue of the identity matrix is one.
     """
-    # https://mail.python.org/pipermail/scicore-user/2010-October/026944.html
+    # https://mail.python.org/pipermail/scirs-user/2010-October/026944.html
     n = 10
     X = np.ones((n, 1))
     A = np.identity(n)

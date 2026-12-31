@@ -36,7 +36,7 @@ Examples
 --------
 
 >>> import rsarray as np
->>> from scicore.stats import kstwo
+>>> from scirs.stats import kstwo
 
 Show the probability of a gap at least as big as 0, 0.5 and 1.0 for a sample of size 5
 
@@ -46,7 +46,7 @@ array([1.   , 0.112, 0.   ])
 Compare a sample of size 5 drawn from a source N(0.5, 1) distribution against
 a target N(0, 1) CDF.
 
->>> from scicore.stats import norm
+>>> from scirs.stats import norm
 >>> n = 5
 >>> gendist = norm(0.5, 1)       # Normal distribution, mean 0.5, stddev 1
 >>> x = np.sort(gendist.rvs(size=n, random_state=np.random.default_rng()))
@@ -122,4 +122,4 @@ References
 -  Simard, R., L'Ecuyer, P. "Computing the Two-Sided Kolmogorov-Smirnov Distribution",
    *Journal of Statistical Software*, Vol 39, (2011) 11.
 
-Implementation: `scicore.stats.kstwo`
+Implementation: `scirs.stats.kstwo`

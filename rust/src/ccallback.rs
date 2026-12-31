@@ -1,9 +1,9 @@
-//! Rust port of the PyCapsule helpers from `scicore/_lib/_ccallback_c.pyx`.
+//! Rust port of the PyCapsule helpers from `scirs/_lib/_ccallback_c.pyx`.
 //!
-//! `scicore._lib._ccallback.LowLevelCallable` only needs `get_raw_capsule`,
+//! `scirs._lib._ccallback.LowLevelCallable` only needs `get_raw_capsule`,
 //! `get_capsule_signature` and `check_capsule`; those are provided here.
 //! The `test_*` / `plus1_*` helpers of the original module exist solely for
-//! `scicore/_lib/tests/test_ccallback.py` and are not part of the port.
+//! `scirs/_lib/tests/test_ccallback.py` and are not part of the port.
 
 use std::ffi::{CStr, CString, c_char, c_double, c_int, c_long, c_short, c_void};
 
@@ -152,8 +152,8 @@ fn check_capsule(item: &Bound<'_, PyAny>) -> bool {
 }
 
 // ---------------------------------------------------------------------------
-// Test helpers.  `scicore/_lib/tests/test_ccallback.py` and
-// `scicore/integrate/tests/test_quadpack.py` drive these through ctypes, which
+// Test helpers.  `scirs/_lib/tests/test_ccallback.py` and
+// `scirs/integrate/tests/test_quadpack.py` drive these through ctypes, which
 // is exactly the C ABI Rust can export natively.
 // ---------------------------------------------------------------------------
 

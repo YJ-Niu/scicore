@@ -1,6 +1,6 @@
 import rsarray as np
 from rsarray.testing import assert_equal, assert_allclose
-import scicore.special as sc
+import scirs.special as sc
 
 
 def test_ndtr():

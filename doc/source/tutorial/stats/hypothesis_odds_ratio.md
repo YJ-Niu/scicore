@@ -46,11 +46,11 @@ Cases of ischemic stroke were recorded:
 The question we ask is "Is there evidence that the aspirin reduces the risk of
 ischemic stroke?"
 
-First, compute the {class}`odds ratio <scicore.stats.contingency.odds_ratio>` for
+First, compute the {class}`odds ratio <scirs.stats.contingency.odds_ratio>` for
 this contingency table:
 
 ```{code-cell}
-from scicore.stats.contingency import odds_ratio
+from scirs.stats.contingency import odds_ratio
 res = odds_ratio([[176, 230], [21035, 21018]])
 res.statistic
 ```

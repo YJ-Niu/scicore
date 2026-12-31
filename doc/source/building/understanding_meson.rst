@@ -1,7 +1,7 @@
 Understanding Meson
 ===================
 
-Building SciCore relies on the following tools, which can be considered part of
+Building SciRS relies on the following tools, which can be considered part of
 the build system:
 
 - ``meson``: the Meson build system, installable as a pure Python package from
@@ -23,7 +23,7 @@ Building with Meson happens in stages:
 - A configure stage (``meson setup``) to detect compilers, dependencies and
   build options, and create the build directory and ``build.ninja`` file,
 - A compile stage (``meson compile`` or ``ninja``), where the extension modules
-  that are part of a built SciCore package get compiled,
+  that are part of a built SciRS package get compiled,
 - An install stage (``meson install``) to install the installable files from
   the source and build directories to the target install directory,
 
@@ -53,10 +53,10 @@ stages separately.*
 
 Assume we're starting from a clean repo and a fully set up conda environment::
 
-  git clone git@github.com:scicore/scicore.git
+  git clone git@github.com:scirs/scirs.git
   git submodule update --init
   conda env create -f environment.yml
-  conda activate scicore-dev
+  conda activate scirs-dev
 
 To now run the configure stage of the build and instruct Meson to put the build
 artifacts in ``build/`` and a local install under ``build-install/`` relative
@@ -74,28 +74,28 @@ out-of-place, so those builds will not interfere with each other. You can for
 example have a GCC build, a Clang build and a debug build in different
 directories.
 
-To then install SciCore into the prefix (``build-install/`` here, but note that
+To then install SciRS into the prefix (``build-install/`` here, but note that
 that's just an arbitrary name we picked here)::
 
   meson install -C build
 
-It will then install to ``build-install/lib/python3.11/site-packages/scicore``,
+It will then install to ``build-install/lib/python3.11/site-packages/scirs``,
 which is not on your Python path, so to add it do (*again, this is for learning
 purposes, using ``PYTHONPATH`` explicitly is typically not the best idea*)::
 
   export PYTHONPATH=$PWD/build-install/lib/python3.11/site-packages/
 
-Now we should be able to import ``scicore`` and run the tests. Remembering that
+Now we should be able to import ``scirs`` and run the tests. Remembering that
 we need to move out of the root of the repo to ensure we pick up the package
-and not the local ``scicore/`` source directory::
+and not the local ``scirs/`` source directory::
 
   cd doc
-  python -c "from scicore import constants as s; s.test()"
+  python -c "from scirs import constants as s; s.test()"
 
 The above runs the tests for a single module, ``constants``. Other ways of
 running the tests should also work, for example::
 
-  pytest --pyargs scicore
+  pytest --pyargs scirs
 
 The full test suite should pass, without any build warnings on Linux (with the
 GCC version for which ``-Werror`` is enforced in CI at least) and with at most

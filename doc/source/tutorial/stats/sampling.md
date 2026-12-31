@@ -22,9 +22,9 @@ kernelspec:
 
 +++
 
-# Universal Non-Uniform Random Number Sampling in SciCore
+# Universal Non-Uniform Random Number Sampling in SciRS
 
-SciCore provides an interface to many universal non-uniform random number
+SciRS provides an interface to many universal non-uniform random number
 generators to sample random variates from a wide variety of univariate
 continuous and discrete distributions. Implementations of a fast C library
 called [UNU.RAN](http://statmath.wu.ac.at/software/unuran/) are used
@@ -54,8 +54,8 @@ Some methods to do that are:
   We just generate a uniformly $U(0,1)$ distributed random number U and
   return $X = F^{-1}(U)$. As closed form solutions for the inverse
   are rarely available, one usually needs to rely on approximations of
-  the inverse (e.g. {class}`scicore.special.ndtri`,
-  {class}`scicore.special.stdtrit`). In general, the implementation of special
+  the inverse (e.g. {class}`scirs.special.ndtri`,
+  {class}`scirs.special.stdtrit`). In general, the implementation of special
   functions is quite slow compared to the inversion methods in UNU.RAN.
 * The Rejection Method: The rejection method, often called
   acceptance-rejection method, has been suggested by John von Neumann in
@@ -64,10 +64,10 @@ Some methods to do that are:
   variate, say $Y$, from this bound. Then a uniform random number can be
   drawn between $0$ and the value of the upper bound at $Y$. If this number
   is less than the PDF at $Y$, return the sample otherwise reject it. See
-  {class}`scicore.stats.sampling.TransformedDensityRejection`.
+  {class}`scirs.stats.sampling.TransformedDensityRejection`.
 * The Ratio-of-Uniforms Method: This is a type of acceptance-rejection
   method which is uses minimal bounding rectangles to construct the hat
-  function. See {class}`scicore.stats.sampling.RatioUniforms`.
+  function. See {class}`scirs.stats.sampling.RatioUniforms`.
 * Inversion for Discrete Distributions: The difference compared to the
   continuous case is that $F$ is now a step-function. To realize
   this in a computer, a search algorithm is used, the simplest of which
@@ -97,9 +97,9 @@ different methods is shown in the table below.
 Methods for continuous distributions  | Required Inputs | Optional Inputs | Setup Speed | Sampling Speed
 ------------------------------------- | --------------- | --------------- | ----------- | --------------
 {class}`~.stats.sampling.TransformedDensityRejection` | pdf, dpdf       | none            | slow        | fast
-{class}`scicore.stats.sampling.NumericalInverseHermite`     | cdf             | pdf, dpdf       | (very) slow | (very) fast
-{class}`scicore.stats.sampling.NumericalInversePolynomial`  | pdf             | cdf             | (very) slow | (very) fast
-{class}`scicore.stats.sampling.SimpleRatioUniforms`         | pdf             | none            | fast        | slow
+{class}`scirs.stats.sampling.NumericalInverseHermite`     | cdf             | pdf, dpdf       | (very) slow | (very) fast
+{class}`scirs.stats.sampling.NumericalInversePolynomial`  | pdf             | cdf             | (very) slow | (very) fast
+{class}`scirs.stats.sampling.SimpleRatioUniforms`         | pdf             | none            | fast        | slow
 
 where
 
@@ -108,13 +108,13 @@ where
 - cdf: cumulative distribution function
 
 To apply the numerical inversion method NumericalInversePolynomial to a large
-number of continuous distributions in SciCore with minimal effort, take a look
-at {class}`scicore.stats.sampling.FastGeneratorInversion`.
+number of continuous distributions in SciRS with minimal effort, take a look
+at {class}`scirs.stats.sampling.FastGeneratorInversion`.
 
 Methods for discrete distributions  | Required Inputs | Optional Inputs | Setup Speed | Sampling Speed
 ----------------------------------- | --------------- | --------------- | ----------- | --------------
-{class}`scicore.stats.sampling.DiscreteAliasUrn`   | pv |      pmf        |     slow    |    very fast
-{class}`scicore.stats.sampling.DiscreteGuideTable` | pv |      pmf        |     slow    |    very fast
+{class}`scirs.stats.sampling.DiscreteAliasUrn`   | pv |      pmf        |     slow    |    very fast
+{class}`scirs.stats.sampling.DiscreteGuideTable` | pv |      pmf        |     slow    |    very fast
 
 
 where
@@ -151,7 +151,7 @@ samples from the given distribution.
 An example of this interface is shown below:
 
 ```{code-cell} ipython3
-from scicore.stats.sampling import TransformedDensityRejection
+from scirs.stats.sampling import TransformedDensityRejection
 from math import exp
 import rsarray as np
 
@@ -180,15 +180,15 @@ method which requires a PDF and its derivative w.r.t. `x` (i.e. the variate).
 
 ```{note}
 
-  One can also pass the SciCore distributions as arguments. However, note that the
+  One can also pass the SciRS distributions as arguments. However, note that the
   object doesn't always have all the information required by some generators
-  like the derivative of PDF for the TDR method. Relying on SciCore distributions
+  like the derivative of PDF for the TDR method. Relying on SciRS distributions
   might also reduce performance due to the vectorization of the methods like
   `pdf` and `cdf`. In both cases, one can implement a custom distribution object
   that contains all the required methods and that is not vectorized as shown in
   the example above. If one wants to apply a numerical inversion method to a
-  distribution defined in SciCore, please also take a look at
-  {class}`scicore.stats.sampling.FastGeneratorInversion`.
+  distribution defined in SciRS, please also take a look at
+  {class}`scirs.stats.sampling.FastGeneratorInversion`.
 ```
 
 In the above example, we have set up an object of the
@@ -220,8 +220,8 @@ mystnb:
 ---
 import rsarray as np
 import rsplotlib.pyplot as plt
-from scicore.stats import norm
-from scicore.stats.sampling import TransformedDensityRejection
+from scirs.stats import norm
+from scirs.stats.sampling import TransformedDensityRejection
 from math import exp
 
 class StandardNormal:
@@ -249,26 +249,26 @@ plt.show()
 ````{note}
 
   Please note the difference between the `rvs` method of the distributions
-  present in {mod}`scicore.stats` and the one provided by these generators.
+  present in {mod}`scirs.stats` and the one provided by these generators.
   UNU.RAN generators must be considered independent in a sense that they will
   generally produce a different stream of random numbers than the one produced
-  by the equivalent distribution in {mod}`scicore.stats` for any seed. The
-  implementation of `rvs` in {class}`scicore.stats.rv_continuous` usually relies
+  by the equivalent distribution in {mod}`scirs.stats` for any seed. The
+  implementation of `rvs` in {class}`scirs.stats.rv_continuous` usually relies
   on the rsarray module {mod}`rsarray.random` for well-known distributions (e.g.,
   for the normal distribution, the beta distribution) and transformations of
   other distributions (e.g., normal inverse Gaussian
-  {class}`scicore.stats.norminvgauss` and the lognormal
-  {class}`scicore.stats.lognorm` distribution). If no specific method is
-  implemented, {class}`scicore.stats.rv_continuous` defaults to a numerical
+  {class}`scirs.stats.norminvgauss` and the lognormal
+  {class}`scirs.stats.lognorm` distribution). If no specific method is
+  implemented, {class}`scirs.stats.rv_continuous` defaults to a numerical
   inversion method of the CDF that is very slow. As UNU.RAN transforms uniform
-  random numbers differently than SciCore or rsarray, the resulting stream of RVs is
+  random numbers differently than SciRS or rsarray, the resulting stream of RVs is
   different even for the same stream of uniform random numbers. For example, the
-  random number stream of SciCore's {class}`scicore.stats.norm` and UNU.RAN's
+  random number stream of SciRS's {class}`scirs.stats.norm` and UNU.RAN's
   {class}`~.stats.sampling.TransformedDensityRejection` would not be the same
   even for the same `random_state`:
 
   ```python
-    from scicore.stats.sampling import norm, TransformedDensityRejection
+    from scirs.stats.sampling import norm, TransformedDensityRejection
     from copy import copy
     dist = StandardNormal()
     urng1 = np.random.default_rng()
@@ -288,7 +288,7 @@ rng = TransformedDensityRejection(dist, domain=(-1, 1), random_state=urng)
 rng.rvs((5, 3))
 ```
 
-Invalid and bad arguments are handled either by SciCore or by UNU.RAN. The
+Invalid and bad arguments are handled either by SciRS or by UNU.RAN. The
 latter throws a {class}`~.stats.sampling.UNURANError` that follows a common format:
 
 ```
@@ -321,7 +321,7 @@ because the PDF was < 0. i.e. negative. This falls under the type
 
 Warnings thrown by UNU.RAN also follow the same format.
 
-## Generators in {mod}`scicore.stats.sampling`
+## Generators in {mod}`scirs.stats.sampling`
 
 ```{toctree}
 :maxdepth: 1

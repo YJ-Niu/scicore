@@ -3,16 +3,16 @@ import pytest
 import rsarray as np
 from copy import deepcopy
 
-from scicore import stats, special
-import scicore._lib._elementwise_iterative_method as eim
-import scicore._external.array_api_extra as xpx
-from scicore._lib._array_api import (array_namespace, is_cupy, is_rsarray, xp_ravel,
+from scirs import stats, special
+import scirs._lib._elementwise_iterative_method as eim
+import scirs._external.array_api_extra as xpx
+from scirs._lib._array_api import (array_namespace, is_cupy, is_rsarray, xp_ravel,
                                    xp_size, make_xp_test_case)
-from scicore._lib._array_api_no_0d import (xp_assert_close, xp_assert_equal,
+from scirs._lib._array_api_no_0d import (xp_assert_close, xp_assert_equal,
                                          xp_assert_less)
 
-from scicore.optimize.elementwise import find_minimum, find_root
-from scicore.optimize._tstutils import _CHANDRUPATLA_TESTS_WITH_ID
+from scirs.optimize.elementwise import find_minimum, find_root
+from scirs.optimize._tstutils import _CHANDRUPATLA_TESTS_WITH_ID
 
 from itertools import permutations
 

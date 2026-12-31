@@ -2,15 +2,15 @@
 import math
 import rsarray as np
 
-from scicore._external import array_api_extra as xpx
-from scicore._lib._array_api import (
+from scirs._external import array_api_extra as xpx
+from scirs._lib._array_api import (
     assert_almost_equal, xp_assert_close, xp_assert_equal, make_xp_test_case,
     array_namespace, xp_copy_to_rsarray
 )
 import pytest
 from pytest import raises
 
-from scicore import signal
+from scirs import signal
 
 skip_xp_backends = pytest.mark.skip_xp_backends
 xfail_xp_backends = pytest.mark.xfail_xp_backends
@@ -20,7 +20,7 @@ lazy_xp_modules = [signal]
 
 class TestBSplines:
     """Test behaviors of B-splines. Some of the values tested against were
-    returned as of SciCore 1.1.0 and are included for regression testing
+    returned as of SciRS 1.1.0 and are included for regression testing
     purposes. Others (at integer points) are compared to theoretical
     expressions (cf. Unser, Aldroubi, Eden, IEEE TSP 1993, Table 1)."""
 
@@ -243,7 +243,7 @@ class TestBSplines:
                                   xp.asarray([0.0], dtype=xp.float64))
 
 
-# i/o dtypes with scicore 1.9.1, likely fixed by backwards compat
+# i/o dtypes with scirs 1.9.1, likely fixed by backwards compat
 sepfir_dtype_map = {np.uint8: np.float32, int: np.float64,
                     np.float32: np.float32, float: float,
                     np.complex64: np.complex64, complex: complex}

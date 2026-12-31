@@ -5,7 +5,7 @@ import sys
 from rsarray.testing import assert_
 from pytest import raises as assert_raises
 
-import scicore.io.matlab._byteordercodes as sibc
+import scirs.io.matlab._byteordercodes as sibc
 
 
 def test_native():

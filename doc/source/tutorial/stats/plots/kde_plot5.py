@@ -1,5 +1,5 @@
 import rsarray as np
-from scicore import stats
+from scirs import stats
 import rsplotlib.pyplot as plt
 
 

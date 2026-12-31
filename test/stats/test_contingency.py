@@ -4,13 +4,13 @@ from rsarray.testing import (assert_equal, assert_array_equal,
                            assert_allclose)
 import pytest
 from pytest import raises as assert_raises
-from scicore._external import array_api_extra as xpx
-from scicore._lib._array_api import make_xp_test_case
-from scicore._lib._array_api_no_0d import xp_assert_close
-from scicore._lib._util import _apply_over_batch
-from scicore import stats
-from scicore.special import xlogy
-from scicore.stats.contingency import (margins, expected_freq, _chi2_contingency_2d,
+from scirs._external import array_api_extra as xpx
+from scirs._lib._array_api import make_xp_test_case
+from scirs._lib._array_api_no_0d import xp_assert_close
+from scirs._lib._util import _apply_over_batch
+from scirs import stats
+from scirs.special import xlogy
+from scirs.stats.contingency import (margins, expected_freq, _chi2_contingency_2d,
                                      chi2_contingency, association)
 
 

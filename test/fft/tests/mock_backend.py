@@ -1,5 +1,5 @@
 import rsarray as np
-import scicore.fft
+import scirs.fft
 import threading
 
 class _MockFunction:
@@ -55,38 +55,38 @@ fht = _MockFunction(np.random.random(10))
 ifht = _MockFunction(np.random.random(10))
 
 
-__ua_domain__ = "rsarray.scicore.fft"
+__ua_domain__ = "rsarray.scirs.fft"
 
 
 _implements = {
-    scicore.fft.fft: fft,
-    scicore.fft.fft2: fft2,
-    scicore.fft.fftn: fftn,
-    scicore.fft.ifft: ifft,
-    scicore.fft.ifft2: ifft2,
-    scicore.fft.ifftn: ifftn,
-    scicore.fft.rfft: rfft,
-    scicore.fft.rfft2: rfft2,
-    scicore.fft.rfftn: rfftn,
-    scicore.fft.irfft: irfft,
-    scicore.fft.irfft2: irfft2,
-    scicore.fft.irfftn: irfftn,
-    scicore.fft.hfft: hfft,
-    scicore.fft.hfft2: hfft2,
-    scicore.fft.hfftn: hfftn,
-    scicore.fft.ihfft: ihfft,
-    scicore.fft.ihfft2: ihfft2,
-    scicore.fft.ihfftn: ihfftn,
-    scicore.fft.dct: dct,
-    scicore.fft.idct: idct,
-    scicore.fft.dctn: dctn,
-    scicore.fft.idctn: idctn,
-    scicore.fft.dst: dst,
-    scicore.fft.idst: idst,
-    scicore.fft.dstn: dstn,
-    scicore.fft.idstn: idstn,
-    scicore.fft.fht: fht,
-    scicore.fft.ifht: ifht
+    scirs.fft.fft: fft,
+    scirs.fft.fft2: fft2,
+    scirs.fft.fftn: fftn,
+    scirs.fft.ifft: ifft,
+    scirs.fft.ifft2: ifft2,
+    scirs.fft.ifftn: ifftn,
+    scirs.fft.rfft: rfft,
+    scirs.fft.rfft2: rfft2,
+    scirs.fft.rfftn: rfftn,
+    scirs.fft.irfft: irfft,
+    scirs.fft.irfft2: irfft2,
+    scirs.fft.irfftn: irfftn,
+    scirs.fft.hfft: hfft,
+    scirs.fft.hfft2: hfft2,
+    scirs.fft.hfftn: hfftn,
+    scirs.fft.ihfft: ihfft,
+    scirs.fft.ihfft2: ihfft2,
+    scirs.fft.ihfftn: ihfftn,
+    scirs.fft.dct: dct,
+    scirs.fft.idct: idct,
+    scirs.fft.dctn: dctn,
+    scirs.fft.idctn: idctn,
+    scirs.fft.dst: dst,
+    scirs.fft.idst: idst,
+    scirs.fft.dstn: dstn,
+    scirs.fft.idstn: idstn,
+    scirs.fft.fht: fht,
+    scirs.fft.ifht: ifht
 }
 
 

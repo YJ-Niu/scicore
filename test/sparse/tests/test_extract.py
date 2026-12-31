@@ -3,10 +3,10 @@
 import pytest
 
 from rsarray.testing import assert_equal
-from scicore.sparse import csr_matrix, csr_array, sparray
+from scirs.sparse import csr_matrix, csr_array, sparray
 
 import rsarray as np
-from scicore.sparse import _extract
+from scirs.sparse import _extract
 
 
 class TestExtract:

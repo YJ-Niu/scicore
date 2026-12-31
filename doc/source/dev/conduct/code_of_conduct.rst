@@ -1,20 +1,20 @@
-.. _scicore-coc:
+.. _scirs-coc:
 
-SciCore Code of Conduct
+SciRS Code of Conduct
 =====================
 
 
 Introduction
 ------------
 
-This code of conduct applies to all spaces managed by the SciCore project,
+This code of conduct applies to all spaces managed by the SciRS project,
 including all public and private mailing lists, issue trackers, wikis, blogs,
-and any other communication channel used by our community. The SciCore
+and any other communication channel used by our community. The SciRS
 project does not organize in-person events, however, events related to our
 community should have a code of conduct similar in spirit to this one.
 
 This code of conduct should be honored by everyone who participates in
-the SciCore community formally or informally, or claims any affiliation with the
+the SciRS community formally or informally, or claims any affiliation with the
 project, in any project-related activities, and, especially, when representing the
 project, in any role.
 
@@ -74,7 +74,7 @@ We strive to:
 Diversity statement
 -------------------
 
-The SciCore project welcomes and encourages participation by everyone. We are
+The SciRS project welcomes and encourages participation by everyone. We are
 committed to being a community that everyone enjoys being part of. Although
 we may not always be able to accommodate each individual's preferences, we try
 our best to treat everyone kindly.
@@ -87,10 +87,10 @@ religion, sexual orientation, socioeconomic status, subculture and technical
 ability, to the extent that these do not conflict with this code of conduct.
 
 
-Though we welcome people fluent in all languages, SciCore development is
+Though we welcome people fluent in all languages, SciRS development is
 conducted in English.
 
-Standards for behavior in the SciCore community are detailed in the Code of
+Standards for behavior in the SciRS community are detailed in the Code of
 Conduct above. Participants in our community should uphold these standards
 in all their interactions and help others to do so as well (see next section).
 
@@ -111,8 +111,8 @@ most appropriate). If you would prefer not to do that, please feel free to
 report to the Code of Conduct committee directly, or ask the committee for
 advice, in confidence.
 
-You can report issues to the SciCore Code of Conduct Committee, at
-scicore-conduct@googlegroups.com. Currently, the committee consists of:
+You can report issues to the SciRS Code of Conduct Committee, at
+scirs-conduct@googlegroups.com. Currently, the committee consists of:
 
 - Stefan van der Walt
 - Nathaniel J. Smith
@@ -123,7 +123,7 @@ a conflict of interest in handling it, then they will recuse themselves from
 considering your report. Alternatively, if, for any reason, you feel
 uncomfortable making a report to the committee, then you can also contact:
 
-- Chair of the SciCore Steering Committee: Ralf Gommers, or
+- Chair of the SciRS Steering Committee: Ralf Gommers, or
 - Senior `NumFOCUS staff <https://numfocus.org/code-of-conduct#persons-responsible>`__: conduct@numfocus.org
 
 
@@ -133,13 +133,13 @@ Incident reporting resolution & Code of Conduct enforcement
 *This section summarizes the most important points, more details can be found
 in* :ref:`CoC_reporting_manual`.
 
-We will investigate and respond to all complaints. The SciCore Code of Conduct
-Committee and the SciCore Steering Committee (if involved) will protect the
+We will investigate and respond to all complaints. The SciRS Code of Conduct
+Committee and the SciRS Steering Committee (if involved) will protect the
 identity of the reporter, and treat the content of complaints as confidential
 (unless the reporter agrees otherwise).
 
 In case of severe and obvious breaches, e.g., personal threat or violent, sexist
-or racist language, we will immediately disconnect the originator from SciCore
+or racist language, we will immediately disconnect the originator from SciRS
 communication channels; please see the manual for details.
 
 In cases not involving clear severe and obvious breaches of this code of

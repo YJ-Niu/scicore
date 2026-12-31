@@ -1,6 +1,6 @@
 import rsarray as np
-from scicore.linalg import bandwidth, issymmetric, ishermitian
-from scicore.conftest import skip_xp_invalid_arg
+from scirs.linalg import bandwidth, issymmetric, ishermitian
+from scirs.conftest import skip_xp_invalid_arg
 import pytest
 from pytest import raises
 from rsarray.testing import assert_equal

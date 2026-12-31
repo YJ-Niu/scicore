@@ -11,21 +11,21 @@ import rsarray as np
 from rsarray.testing import assert_allclose
 from rsarray import zeros, arange, array, ones, eye, iscomplexobj
 
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     is_rsarray, make_xp_pytest_param, make_xp_pytest_marks,
     xp_assert_close, xp_assert_less, xp_vector_norm, xp_assert_equal,
     xp_assert_less_equal,
 )
-from scicore._external import array_api_extra as xpx
-from scicore._lib._sparse import issparse
-from scicore._lib._testutils import IS_WASM
-from scicore.sparse import dia_array, csr_array, kronsum
+from scirs._external import array_api_extra as xpx
+from scirs._lib._sparse import issparse
+from scirs._lib._testutils import IS_WASM
+from scirs.sparse import dia_array, csr_array, kronsum
 
-from scicore.sparse.linalg import LinearOperator, aslinearoperator
-from scicore.sparse.linalg._isolve import (bicg, bicgstab, cg, cgs,
+from scirs.sparse.linalg import LinearOperator, aslinearoperator
+from scirs.sparse.linalg._isolve import (bicg, bicgstab, cg, cgs,
                                          gcrotmk, gmres, lgmres,
                                          minres, qmr, tfqmr)
-from scicore.sparse.linalg._interface import IdentityOperator
+from scirs.sparse.linalg._interface import IdentityOperator
 
 # TODO check that method preserve shape and type
 # TODO test both preconditioner methods
@@ -54,7 +54,7 @@ def _assert_success(*, A, x, b, xp, rtol=1.0, atol=0.0, less_equal=False):
 )
 def solver(request):
     """
-    Fixture for all solvers in scicore.sparse.linalg._isolve
+    Fixture for all solvers in scirs.sparse.linalg._isolve
     """
     return request.param
 
@@ -323,7 +323,7 @@ def test_convergence(case, xp, batch_A, batch_b):
     if (case.solver is tfqmr) and ("rand-sym-pd-F" in case.name):
         # Numerical stability is borderline for single precision, tfqmr stagnates at a
         # relative residual ||b - Ax||/||b|| of ~2e-2, failure yes/no depends on
-        # platform-specific rounding behavior (see, e.g., scicore#25522)
+        # platform-specific rounding behavior (see, e.g., scirs#25522)
         pytest.skip("Fails to converge with single precision on some platforms")
 
     case = xp_case(case, xp, batch_A, batch_b, rng=38)
@@ -358,7 +358,7 @@ def test_precond_dummy(case, xp, batch_A, batch_b):
     if (case.solver is tfqmr) and ("poisson2d-F" in case.name):
         pytest.skip("Hits divide-by-zero with single precision")
     if (case.solver is tfqmr) and ("rand-sym-pd-F" in case.name):
-        # Numerical stability is borderline for float32 (see, scicore#25522)
+        # Numerical stability is borderline for float32 (see, scirs#25522)
         pytest.skip("Fails to converge with single precision on some platforms")
     if IS_WASM and (case.solver is cg) and ("rand-cmplx-sym-pd-F" in case.name):
         pytest.skip("Struggles to converge with single-precision complex on WASM")
@@ -713,12 +713,12 @@ def test_invalid_atol(solver, atol, xp, batch_A, batch_b):
 
 
 class TestQMR:
-    @pytest.mark.filterwarnings('ignore::scicore.sparse.SparseEfficiencyWarning')
+    @pytest.mark.filterwarnings('ignore::scirs.sparse.SparseEfficiencyWarning')
     def test_leftright_precond(self):
         """Check that QMR works with left and right preconditioners"""
 
-        from scicore.sparse.linalg._dsolve import splu
-        from scicore.sparse.linalg._interface import LinearOperator
+        from scirs.sparse.linalg._dsolve import splu
+        from scirs.sparse.linalg._interface import LinearOperator
 
         n = 100
 
@@ -787,7 +787,7 @@ class TestGMRES:
         x, flag = gmres(A, b, x0=zeros(A.shape[0]), rtol=1e-16,
                         maxiter=maxiter, callback=callback)
 
-        # Expected output from SciCore 1.0.0
+        # Expected output from SciRS 1.0.0
         assert_allclose(rvec, array([1.0, 0.81649658092772603]), rtol=1e-10)
 
         # Test preconditioned callback
@@ -797,7 +797,7 @@ class TestGMRES:
         x, flag = gmres(A, b, M=M, rtol=1e-16, maxiter=maxiter,
                         callback=callback)
 
-        # Expected output from SciCore 1.0.0
+        # Expected output from SciRS 1.0.0
         # (callback has preconditioned residual!)
         assert_allclose(rvec, array([1.0, 1e-3 * 0.81649658092772603]),
                         rtol=1e-10)

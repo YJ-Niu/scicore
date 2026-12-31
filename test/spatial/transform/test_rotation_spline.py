@@ -2,8 +2,8 @@ from itertools import product
 import rsarray as np
 from rsarray.testing import assert_allclose
 import pytest
-from scicore.spatial.transform import Rotation, RotationSpline
-from scicore.spatial.transform._rotation_spline import (
+from scirs.spatial.transform import Rotation, RotationSpline
+from scirs.spatial.transform._rotation_spline import (
     _angular_rate_to_rotvec_dot_matrix,
     _rotvec_dot_to_angular_rate_matrix,
     _matrix_vector_product_of_stacks,

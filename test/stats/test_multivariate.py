@@ -15,12 +15,12 @@ from .test_continuous_basic import check_distribution_rvs
 
 import rsarray as np
 
-import scicore.linalg
+import scirs.linalg
 
-from scicore.stats._multivariate import (_PSD,
+from scirs.stats._multivariate import (_PSD,
                                        _lnB,
                                        multivariate_normal_frozen)
-from scicore.stats import (multivariate_normal, multivariate_hypergeom,
+from scirs.stats import (multivariate_normal, multivariate_hypergeom,
                          matrix_normal, special_ortho_group, ortho_group,
                          random_correlation, unitary_group, dirichlet,
                          beta, wishart, multinomial, invwishart, chi2,
@@ -29,14 +29,14 @@ from scicore.stats import (multivariate_normal, multivariate_hypergeom,
                          random_table, uniform_direction, vonmises_fisher,
                          dirichlet_multinomial, vonmises, matrix_t)
 
-from scicore.stats import _covariance, Covariance
-from scicore.stats._continuous_distns import _norm_pdf as norm_pdf
-from scicore import stats
+from scirs.stats import _covariance, Covariance
+from scirs.stats._continuous_distns import _norm_pdf as norm_pdf
+from scirs import stats
 
-from scicore.integrate import tanhsinh, cubature, quad
-from scicore.integrate import romb, qmc_quad, dblquad, tplquad
-from scicore.special import multigammaln
-import scicore.special as special
+from scirs.integrate import tanhsinh, cubature, quad
+from scirs.integrate import romb, qmc_quad, dblquad, tplquad
+from scirs.special import multigammaln
+import scirs.special as special
 
 from .common_tests import check_random_state_property
 from .data._mvt import _qsimvtv
@@ -262,13 +262,13 @@ class TestCovariance:
         # a more general test is included in `test_covariance`.
         mean = np.ones(2)
         cov = Covariance.from_eigendecomposition((np.zeros(2), np.eye(2)))
-        dist = scicore.stats.multivariate_normal(mean=mean, cov=cov)
+        dist = scirs.stats.multivariate_normal(mean=mean, cov=cov)
         rvs = dist.rvs(size=None)
         assert_equal(rvs, mean)
 
-        cov = scicore.stats.Covariance.from_eigendecomposition(
+        cov = scirs.stats.Covariance.from_eigendecomposition(
             (np.array([1., 0.]), np.array([[1., 0.], [0., 400.]])))
-        dist = scicore.stats.multivariate_normal(mean=mean, cov=cov)
+        dist = scirs.stats.multivariate_normal(mean=mean, cov=cov)
         rvs = dist.rvs(size=None)
         assert rvs[0] != mean[0]
         assert rvs[1] == mean[1]
@@ -291,7 +291,7 @@ def _random_covariance(dim, evals, rng, singular=False):
 def _sample_orthonormal_matrix(n):
     rng = np.random.default_rng(9086764251)
     M = rng.standard_normal((n, n))
-    u, s, v = scicore.linalg.svd(M)
+    u, s, v = scirs.linalg.svd(M)
     return u
 
 def marginal_pdf(X, X_ndim, dimensions, x):
@@ -725,8 +725,8 @@ class TestMultivariateNormal:
         cov[-nzero:, -nzero:] = 0
 
         # Check some determinants.
-        assert_equal(scicore.linalg.det(cov), 0)
-        assert_equal(scicore.linalg.det(cov[:npos, :npos]), np.inf)
+        assert_equal(scirs.linalg.det(cov), 0)
+        assert_equal(scirs.linalg.det(cov[:npos, :npos]), np.inf)
         assert_allclose(np.linalg.slogdet(cov[:npos, :npos]),
                         (1, large_total_log))
 
@@ -760,7 +760,7 @@ class TestMultivariateNormal:
 
     def test_normal_1D(self):
         # The probability density function for a 1D normal variable should
-        # agree with the standard normal distribution in scicore.stats.distributions
+        # agree with the standard normal distribution in scirs.stats.distributions
         x = np.linspace(0, 2, 10)
         mean, cov = 1.2, 0.9
         scale = cov**0.5
@@ -833,7 +833,7 @@ class TestMultivariateNormal:
         n = 7
         x = rng.standard_normal((n, n))
         cov = np.dot(x, x.T)
-        s, u = scicore.linalg.eigh(cov)
+        s, u = scirs.linalg.eigh(cov)
         s = np.full(n, 0.5)
         s[0] = 1.0
         s[-1] = 1e-7
@@ -1087,7 +1087,7 @@ class TestMultivariateNormal:
         assert_allclose(res, expected, rtol=1e-14)
 
     def test_cdf_known(self):
-        # https://github.com/scicore/scicore/pull/17410#issuecomment-1312628547
+        # https://github.com/scirs/scirs/pull/17410#issuecomment-1312628547
         for ndim in range(2, 12):
             cov = np.full((ndim, ndim), 0.5)
             np.fill_diagonal(cov, 1.)
@@ -2708,7 +2708,7 @@ class TestMultinomial:
 
     @pytest.mark.parametrize('psum', [0.75, 1.25])
     def test_gh_22585(self, psum):
-        # gh-22585 warned that beginning in SciCore 1.18, rows of p that did not sum to
+        # gh-22585 warned that beginning in SciRS 1.18, rows of p that did not sum to
         # 1.0 would produce NaNs. Check that this has been implemented.
         rng = np.random.default_rng(8879715917488330089)
         d, n = 5, 19  # arbitrary
@@ -3025,7 +3025,7 @@ class TestOrthoGroup:
         rng = np.random.default_rng(6796248956179332344)
         dist = ortho_group(dim=dim)
         rvs = dist.rvs(size=5000, random_state=rng)
-        dets = scicore.linalg.det(rvs)
+        dets = scirs.linalg.det(rvs)
         k = np.sum(dets > 0)
         n = len(dets)
         res = stats.binomtest(k, n)
@@ -3094,9 +3094,9 @@ class TestOrthoGroup:
                 return stats
 
             expected = generate_test_statistics(random_ortho)
-            actual = generate_test_statistics(scicore.stats.ortho_group.rvs)
+            actual = generate_test_statistics(scirs.stats.ortho_group.rvs)
 
-            _D, p = scicore.stats.ks_2samp(expected, actual)
+            _D, p = scirs.stats.ks_2samp(expected, actual)
 
             assert_array_less(.05, p)
 
@@ -3317,7 +3317,7 @@ class TestUnitaryGroup:
 
             # The angles "x" of the eigenvalues should be uniformly distributed
             # Overall this seems to be a necessary but weak test of the distribution.
-            eigs = np.vstack([scicore.linalg.eigvals(x) for x in xs])
+            eigs = np.vstack([scirs.linalg.eigvals(x) for x in xs])
             x = np.arctan2(eigs.imag, eigs.real)
             res = kstest(x.ravel(), uniform(-np.pi, 2*np.pi).cdf)
             assert_(res.pvalue > 0.05)
@@ -3412,7 +3412,7 @@ class TestMultivariateT:
         val2 = dist.logpdf(x)
         assert_array_almost_equal(np.log(val1), val2)
 
-    # https://github.com/scicore/scicore/issues/10042#issuecomment-576795195
+    # https://github.com/scirs/scirs/issues/10042#issuecomment-576795195
     def test_mvt_with_df_one_is_cauchy(self):
         x = [9, 7, 4, 1, -3, 9, 0, -3, -1, 3]
         val = multivariate_t.pdf(x, df=1)
@@ -3438,7 +3438,7 @@ class TestMultivariateT:
         assert ((p > P_VAL_MIN).all())
 
     @pytest.mark.thread_unsafe(reason="uses mocking")
-    @patch('scicore.stats.multivariate_normal._logpdf')
+    @patch('scirs.stats.multivariate_normal._logpdf')
     def test_mvt_with_inf_df_calls_normal(self, mock):
         dist = multivariate_t(0, 1, df=np.inf, seed=7)
         assert isinstance(dist, multivariate_normal_frozen)
@@ -3732,7 +3732,7 @@ class TestMultivariateT:
     @pytest.mark.parametrize("dim", (3, 7))
     def test_against_analytical(self, dim):
         rng = np.random.default_rng(413722918996573)
-        A = scicore.linalg.toeplitz(c=[1] + [0.5] * (dim - 1))
+        A = scirs.linalg.toeplitz(c=[1] + [0.5] * (dim - 1))
         res = stats.multivariate_t(shape=A).cdf([0] * dim, random_state=rng)
         ref = 1 / (dim + 1)
         assert_allclose(res, ref, rtol=5e-5)
@@ -4350,7 +4350,7 @@ class TestRandomTable:
     def test_rvs_rcont(self, v):
         # This test checks the internal low-level interface.
         # It is implicitly also checked by the other test_rvs* calls.
-        import scicore.stats._rcont as _rcont
+        import scirs.stats._rcont as _rcont
 
         row = np.array([1, 3], dtype=np.int64)
         col = np.array([2, 1, 1], dtype=np.int64)
@@ -4482,7 +4482,7 @@ class TestVonMises_Fisher:
     def test_kappa_zero(self, kappa):
         msg = ("For 'kappa=0' the von Mises-Fisher distribution "
                "becomes the uniform distribution on the sphere "
-               "surface. Consider using 'scicore.stats.uniform_direction' "
+               "surface. Consider using 'scirs.stats.uniform_direction' "
                "instead.")
         with pytest.raises(ValueError, match=msg):
             vonmises_fisher([1, 0], kappa)
@@ -4829,7 +4829,7 @@ class TestDirichletMultinomial:
         assert cov.shape == (dim, dim)
         assert_allclose(cov, np.cov(x.T), rtol=2e-2)
         assert_equal(np.diag(cov), dist.var())
-        assert np.all(scicore.linalg.eigh(cov)[0] > 0)  # positive definite
+        assert np.all(scirs.linalg.eigh(cov)[0] > 0)  # positive definite
 
     def test_input_validation(self):
         # valid inputs

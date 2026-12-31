@@ -4,10 +4,10 @@ import math
 import rsarray as np
 import pytest
 
-from scicore.fft._fftlog import fht, ifht, fhtoffset
-from scicore.special import poch
+from scirs.fft._fftlog import fht, ifht, fhtoffset
+from scirs.special import poch
 
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     xp_assert_close, xp_assert_less, make_xp_test_case, make_xp_pytest_param
 )
 

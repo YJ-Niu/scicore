@@ -2,9 +2,9 @@ import pytest
 import rsarray as np
 from rsarray.testing import assert_allclose
 from pytest import raises as assert_raises
-from scicore import sparse
+from scirs import sparse
 
-from scicore.sparse import csgraph
+from scirs.sparse import csgraph
 
 
 def check_int_type(mat):

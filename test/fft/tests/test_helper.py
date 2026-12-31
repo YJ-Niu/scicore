@@ -4,14 +4,14 @@ Copied from fftpack.helper by Pearu Peterson, October 2005
 Modified for Array API, 2023
 
 """
-from scicore.fft._helper import next_fast_len, prev_fast_len, _init_nd_shape_and_axes
+from scirs.fft._helper import next_fast_len, prev_fast_len, _init_nd_shape_and_axes
 from rsarray.testing import assert_equal
 from pytest import raises as assert_raises
 import pytest
 import rsarray as np
 import sys
-from scicore._lib._array_api import xp_assert_close, xp_device, make_xp_test_case
-from scicore import fft
+from scirs._lib._array_api import xp_assert_close, xp_device, make_xp_test_case
+from scirs import fft
 
 skip_xp_backends = pytest.mark.skip_xp_backends
 lazy_xp_modules = [fft]

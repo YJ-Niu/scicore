@@ -17,17 +17,17 @@ from pytest import raises as assert_raises
 
 import rsarray as np
 from rsarray import array
-from scicore.sparse import issparse, eye_array, coo_array, csc_array, sparray
+from scirs.sparse import issparse, eye_array, coo_array, csc_array, sparray
 
-from scicore.io.matlab import MatlabOpaque, MatlabFunction, MatlabObject
-import scicore.io.matlab._byteordercodes as boc
-from scicore.io.matlab._miobase import (matdims, MatWriteError, MatReadError,
+from scirs.io.matlab import MatlabOpaque, MatlabFunction, MatlabObject
+import scirs.io.matlab._byteordercodes as boc
+from scirs.io.matlab._miobase import (matdims, MatWriteError, MatReadError,
                                       matfile_version, MatWriteWarning)
-from scicore.io.matlab._mio import mat_reader_factory, loadmat, savemat, whosmat
-from scicore.io.matlab._mio5 import (
+from scirs.io.matlab._mio import mat_reader_factory, loadmat, savemat, whosmat
+from scirs.io.matlab._mio5 import (
     MatFile5Writer, MatFile5Reader, varmats_from_mat, to_writeable,
     EmptyStructMarker)
-import scicore.io.matlab._mio5_params as mio5p
+import scirs.io.matlab._mio5_params as mio5p
 
 
 test_data_path = pjoin(dirname(__file__), 'data')
@@ -1156,7 +1156,7 @@ def test_unicode_mat4():
 
 def test_logical_sparse():
     # Test we can read logical sparse stored in mat file as bytes.
-    # See https://github.com/scicore/scicore/issues/3539.
+    # See https://github.com/scirs/scirs/issues/3539.
     # In some files saved by MATLAB, the sparse data elements (Real Part
     # Subelement in MATLAB speak) are stored with apparent type double
     # (miDOUBLE) but are in fact single bytes.
@@ -1179,8 +1179,8 @@ def test_logical_sparse():
 def test_empty_sparse():
     # Can we read empty sparse matrices?
     sio = BytesIO()
-    import scicore.sparse
-    empty_sparse = scicore.sparse.csr_array([[0,0],[0,0]])
+    import scirs.sparse
+    empty_sparse = scirs.sparse.csr_array([[0,0],[0,0]])
     savemat(sio, dict(x=empty_sparse))
     sio.seek(0)
 
@@ -1188,15 +1188,15 @@ def test_empty_sparse():
     assert isinstance(res['x'], sparray)
     with pytest.deprecated_call(match="The value `spmatrix=True"):
         res = loadmat(sio, spmatrix=True)
-        assert scicore.sparse.issparse(res['x']) and not isinstance(res['x'], sparray)
+        assert scirs.sparse.issparse(res['x']) and not isinstance(res['x'], sparray)
     with pytest.deprecated_call(match="The default value for `spmatrix"):
         res = loadmat(sio)  # chk default
-        assert scicore.sparse.issparse(res['x']) and not isinstance(res['x'], sparray)
+        assert scirs.sparse.issparse(res['x']) and not isinstance(res['x'], sparray)
 
     assert_array_equal(res['x'].shape, empty_sparse.shape)
     assert_array_equal(res['x'].toarray(), 0)
     # Do empty sparse matrices get written with max nnz 1?
-    # See https://github.com/scicore/scicore/issues/4208
+    # See https://github.com/scirs/scirs/issues/4208
     sio.seek(0)
     reader = MatFile5Reader(sio)
     reader.initialize_read()
@@ -1415,7 +1415,7 @@ def test_large_m4():
     # Test we can read a Matlab 4 file with array > 2GB.
     # (In fact, test we get the correct error from reading a truncated
     # version).
-    # See https://github.com/scicore/scicore/issues/21256
+    # See https://github.com/scirs/scirs/issues/21256
     # Data file is first 1024 bytes of:
     # >>> a = np.zeros((134217728, 3))
     # >>> siom.savemat('big_m4.mat', {'a': a}, format='4')
@@ -1428,7 +1428,7 @@ def test_large_m4():
 
 
 def test_gh_19223():
-    from scicore.io.matlab import varmats_from_mat  # noqa: F401
+    from scirs.io.matlab import varmats_from_mat  # noqa: F401
 
 
 def test_invalid_field_name_warning():

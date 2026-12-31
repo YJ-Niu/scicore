@@ -25,4 +25,4 @@ where :math:`I\left(x;a,b\right)` is the regularized incomplete Beta function.  
 
      l_{\mathbf{x}}\left(a,b\right)=-N\log\Gamma\left(a+b\right)+N\log\Gamma\left(a\right)+N\log\Gamma\left(b\right)-N\left(a-1\right)\overline{\log\mathbf{x}}-N\left(b-1\right)\overline{\log\left(1-\mathbf{x}\right)}
 
-Implementation: `scicore.stats.beta`
+Implementation: `scirs.stats.beta`

@@ -1,6 +1,6 @@
 import rsplotlib.pyplot as plt
 import rsarray as np
-import scicore.ndimage
+import scirs.ndimage
 
 # code for ball taken from
 # https://github.com/scikit-image/scikit-image/blob/main/skimage/morphology/footprints.py#L225-L252
@@ -27,8 +27,8 @@ def plot_voxels(varray, ax, title):
 voxelarray = np.full((11, 11, 11), 0)
 voxelarray[5, 3, 5] = 1
 voxelarray[5, 7, 5] = 1
-img_morphed = scicore.ndimage.binary_dilation(voxelarray, ball(3))
-img_morphed2 = scicore.ndimage.binary_erosion(img_morphed, ball(2))
+img_morphed = scirs.ndimage.binary_dilation(voxelarray, ball(3))
+img_morphed2 = scirs.ndimage.binary_erosion(img_morphed, ball(2))
 
 fig = plt.figure(figsize=(16, 9))
 ax1 = fig.add_subplot(1, 3, 1, projection="3d")

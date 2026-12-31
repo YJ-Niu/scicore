@@ -1,8 +1,8 @@
 import pytest
 from rsarray.testing import assert_allclose, assert_
 import rsarray as np
-from scicore.integrate import ode, RK23, RK45, DOP853
-from scicore.integrate._ivp import dop853_coefficients
+from scirs.integrate import ode, RK23, RK45, DOP853
+from scirs.integrate._ivp import dop853_coefficients
 
 
 @pytest.mark.parametrize("solver", [RK23, RK45, DOP853])

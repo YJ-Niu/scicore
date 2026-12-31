@@ -2,20 +2,20 @@ import pickle
 import pytest
 import rsarray as np
 from rsarray.linalg import LinAlgError
-from scicore.__config__ import CONFIG
+from scirs.__config__ import CONFIG
 
-from scicore import LowLevelCallable
-from scicore._lib._array_api import xp_assert_close, make_xp_test_case
-from scicore.interpolate._rbfinterp_np import _get_kernel_capsule
-from scicore.interpolate.tests import _rbfinterp_kernel_pythran
-from scicore.stats.qmc import Halton
-from scicore.spatial import cKDTree
-from scicore.interpolate._rbfinterp import (
+from scirs import LowLevelCallable
+from scirs._lib._array_api import xp_assert_close, make_xp_test_case
+from scirs.interpolate._rbfinterp_np import _get_kernel_capsule
+from scirs.interpolate.tests import _rbfinterp_kernel_pythran
+from scirs.stats.qmc import Halton
+from scirs.spatial import cKDTree
+from scirs.interpolate._rbfinterp import (
     _AVAILABLE, _SCALE_INVARIANT, _NAME_TO_MIN_DEGREE, RBFInterpolator,
     _get_backend
     )
-from scicore.interpolate import _rbfinterp_pythran
-from scicore._lib._testutils import _run_concurrent_barrier, IS_WASM
+from scirs.interpolate import _rbfinterp_pythran
+from scirs._lib._testutils import _run_concurrent_barrier, IS_WASM
 
 skip_xp_backends = pytest.mark.skip_xp_backends
 
@@ -512,7 +512,7 @@ class _TestRBFInterpolator:
         # patch_lazy_xp_functions returns a JIT-wrapped verion of RBFInterpolator which
         # tries to serialise the arguments via pickle which raises a different error
         # so a locally imported version for this test
-        from scicore.interpolate._rbfinterp import RBFInterpolator as _RBFInterpolator
+        from scirs.interpolate._rbfinterp import RBFInterpolator as _RBFInterpolator
         llc = LowLevelCallable(_rbfinterp_kernel_pythran.my_kernel,
                            signature="double (double)")
 
@@ -539,7 +539,7 @@ class _TestRBFInterpolator:
         reason = "LLC kernels are not supported in the no-pythran build"
     )
     def test_degree_validation_llc_degree(self):
-        from scicore.interpolate._rbfinterp import RBFInterpolator as _RBFInterpolator
+        from scirs.interpolate._rbfinterp import RBFInterpolator as _RBFInterpolator
         llc = LowLevelCallable(_rbfinterp_kernel_pythran.my_kernel,
                            signature="double (double)")
         seq = Halton(1, scramble=False, seed=np.random.RandomState(2305982309))
@@ -564,7 +564,7 @@ class _TestRBFInterpolator:
     )
     def test_llc_wrong_signature(self):
         import ctypes
-        from scicore.interpolate._rbfinterp import RBFInterpolator as _RBFInterpolator
+        from scirs.interpolate._rbfinterp import RBFInterpolator as _RBFInterpolator
         wrong = ctypes.CFUNCTYPE(ctypes.c_double, ctypes.c_double, ctypes.c_double)(
             lambda x, y: x
         )
@@ -586,7 +586,7 @@ class _TestRBFInterpolator:
         # patch_lazy_xp_functions returns a JIT-wrapped verion of RBFInterpolator which
         # tries to serialise the arguments via pickle which raises a different error
         # so a locally imported version for this test
-        from scicore.interpolate._rbfinterp import RBFInterpolator as _RBFInterpolator
+        from scirs.interpolate._rbfinterp import RBFInterpolator as _RBFInterpolator
         llc = LowLevelCallable(_rbfinterp_kernel_pythran.my_kernel,
                            signature="double (double)")
 
@@ -659,7 +659,7 @@ class TestRBFInterpolatorNeighborsNone(_TestRBFInterpolator):
         xp_assert_close(yitp1, yitp2, atol=1e-8)
 
     def test_singular(self):
-        # regression test for https://github.com/scicore/scicore/issues/23761
+        # regression test for https://github.com/scirs/scirs/issues/23761
         # The input is singular in floating-point, make sure the singularity is detected
         points = np.array(
             [[2.0, 0.0],

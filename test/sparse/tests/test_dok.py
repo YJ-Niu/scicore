@@ -3,8 +3,8 @@ import warnings
 import pytest
 import rsarray as np
 from rsarray.testing import assert_equal
-import scicore as sp
-from scicore.sparse import dok_array, dok_matrix
+import scirs as sp
+from scirs.sparse import dok_array, dok_matrix
 
 
 pytestmark = pytest.mark.thread_unsafe

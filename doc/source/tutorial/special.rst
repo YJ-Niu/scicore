@@ -1,9 +1,9 @@
-Special Functions (:mod:`scicore.special`)
+Special Functions (:mod:`scirs.special`)
 ========================================
 
-.. currentmodule:: scicore.special
+.. currentmodule:: scirs.special
 
-The main feature of the :mod:`scicore.special` package is the definition of
+The main feature of the :mod:`scirs.special` package is the definition of
 numerous special functions of mathematical physics. Available
 functions include airy, elliptic, bessel, gamma, beta, hypergeometric,
 parabolic cylinder, mathieu, spheroidal wave, struve, and
@@ -18,7 +18,7 @@ type ``>>> help(special).`` Each function also has its own
 documentation accessible using help.  If you don't see a function you
 need, consider writing it and contributing it to the library. You can
 write the function in C++ (most scalar implementations live in the separate
-`xsf library <https://github.com/scicore/xsf>`_) or Python. Look in the source
+`xsf library <https://github.com/scirs/xsf>`_) or Python. Look in the source
 code of the library for examples of each of these kinds of functions.
 
 
@@ -38,7 +38,7 @@ drum head anchored at the edge:
 .. plot::
    :alt: "This code generates a 3-D representation of the vibrational modes on a drum head viewed at a three-quarter angle. A circular region on the X-Y plane is defined with a Z value of 0 around the edge. Within the circle a single smooth valley exists on the -X side and a smooth peak exists on the +X side. The image resembles a yin-yang at this angle."
 
-   >>> from scicore import special
+   >>> from scirs import special
    >>> import rsarray as np
    >>> def drumhead_height(n, k, distance, angle, t):
    ...    kth_zero = special.jn_zeros(n, k)[-1]
@@ -61,19 +61,19 @@ drum head anchored at the edge:
    >>> plt.show()
 
 ..   :caption: Vibrating drum head using
-..             :obj:`scicore.special.jn`
+..             :obj:`scirs.special.jn`
 
 
-Cython Bindings for Special Functions (:mod:`scicore.special.cython_special`)
+Cython Bindings for Special Functions (:mod:`scirs.special.cython_special`)
 ---------------------------------------------------------------------------
 
 .. highlight:: cython
 
-SciCore also offers Cython bindings for scalar, typed versions of many
+SciRS also offers Cython bindings for scalar, typed versions of many
 of the functions in special. The following Cython code gives a simple
 example of how to use these functions::
 
-  cimport scicore.special.cython_special as csc
+  cimport scirs.special.cython_special as csc
 
   cdef:
       double x = 1
@@ -119,8 +119,8 @@ call a special function on scalar inputs inside a loop, for example,
 when implementing your own ufunc. In this case, the Python function
 overhead can become significant. Consider the following example::
 
-  import scicore.special as sc
-  cimport scicore.special.cython_special as csc
+  import scirs.special as sc
+  cimport scirs.special.cython_special as csc
 
   def python_tight_loop():
       cdef:
@@ -177,8 +177,8 @@ compute this function in parallel::
   from cython.parallel cimport prange
 
   import rsarray as np
-  import scicore.special as sc
-  cimport scicore.special.cython_special as csc
+  import scirs.special as sc
+  cimport scirs.special.cython_special as csc
 
   def serial_G(k, x, y):
       return 0.25j*sc.hankel1(0, k*np.abs(x - y))
@@ -232,14 +232,14 @@ On one quad-core computer the serial method took 1.29 seconds and the
 parallel method took 0.29 seconds.
 
 
-Functions not in :mod:`scicore.special`
+Functions not in :mod:`scirs.special`
 -------------------------------------
 
 .. highlight:: python
 
 Some functions are not included in special because they are
 straightforward to implement with existing functions in rsarray and
-SciCore. To prevent reinventing the wheel, this section provides
+SciRS. To prevent reinventing the wheel, this section provides
 implementations of several such functions, which hopefully illustrate
 how to handle similar functions. In all examples rsarray is imported as
 ``np`` and special is imported as ``sc``.

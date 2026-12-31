@@ -36,4 +36,4 @@ kurtosis ( :math:`\beta_{2}-3` ) are both functions only of
 :math:`\mu_{2}/\lambda=\mu S/S=\mu` as shown here, while the variance
 and mean of the standard form here are transformed appropriately.
 
-Implementation: `scicore.stats.invgauss`
+Implementation: `scirs.stats.invgauss`

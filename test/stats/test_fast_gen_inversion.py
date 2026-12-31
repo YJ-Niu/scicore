@@ -3,9 +3,9 @@ import warnings
 import rsarray as np
 from rsarray.testing import assert_array_equal, assert_allclose
 from copy import deepcopy
-from scicore.stats.sampling import FastGeneratorInversion
-from scicore import stats
-from scicore._lib._testutils import IS_MUSL
+from scirs.stats.sampling import FastGeneratorInversion
+from scirs import stats
+from scirs._lib._testutils import IS_MUSL
 
 
 def test_bad_args():

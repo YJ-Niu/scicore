@@ -1,6 +1,6 @@
 [build-system]
 # The build is driven by ``maturin``: it compiles the pyo3 crate
-# (``rust/scicore_rs``) into the ``scicore._scicore_rs`` extension and packages
+# (``rust/scirs_rs``) into the ``scirs._scirs_rs`` extension and packages
 # the ``python/`` tree into a wheel. The only external tool required is
 # ``cargo``; maturin itself is provided by the build frontend.
 requires = ["maturin>=1.5,<2.0"]
@@ -8,22 +8,22 @@ build-backend = "maturin"
 
 [tool.maturin]
 # pyo3 bindings; the Python package lives under `python/` and the pyo3 crate is
-# the `scicore_rs` workspace member. The extension is placed at
-# `scicore._scicore_rs` (i.e. `python/scicore/_scicore_rs`).
+# the `scirs_rs` workspace member. The extension is placed at
+# `scirs._scirs_rs` (i.e. `python/scirs/_scirs_rs`).
 bindings = "pyo3"
 python-source = "python"
 manifest-dir = "rust"
-module-name = "scicore._scicore_rs"
+module-name = "scirs._scirs_rs"
 
 [project]
-# The distribution is `scicore`; the *import* package is also `scicore` --
-# `pip install scicore`, then `import scicore`.
-name = "scicore"
+# The distribution is `scirs`; the *import* package is also `scirs` --
+# `pip install scirs`, then `import scirs`.
+name = "scirs"
 version = "0.1.8"
 license = { file = "LICENSE.txt" }
 # PEP 639: without an explicit list maturin auto-detects every LICENSE* file
 # in the project root and advertises it as License-File metadata. That pulls
-# in LICENSES_bundled.txt (SciCore's bundled-third-party-libs list), which is
+# in LICENSES_bundled.txt (SciRS's bundled-third-party-libs list), which is
 # not copied into the sdist, and PyPI rejects the sdist with a 400
 # ("License-File ... does not exist"). Pin the list to the real license.
 license-files = ["LICENSE.txt"]
@@ -32,7 +32,7 @@ authors = [
     { name = "YJ-Niu" },
 ]
 maintainers = [
-    { name = "SciCore Developers" },
+    { name = "SciRS Developers" },
 ]
 keywords = [
     "scientific",
@@ -73,7 +73,7 @@ classifiers = [
 homepage = "https://github.com/YJ-Niu/scicore"
 documentation = "https://github.com/YJ-Niu/scicore#readme"
 source = "https://github.com/YJ-Niu/scicore"
-download = "https://pypi.org/project/scicore/"
+download = "https://pypi.org/project/scirs/"
 tracker = "https://github.com/YJ-Niu/scicore/issues"
 
 # NOTE: when updating this table, also update `dependency-groups.optional-runtime-deps`
@@ -82,7 +82,7 @@ all = [
     "pooch",  # datasets
     "threadpoolctl",  # io.mm{...}
     "rsplotlib",  # cluster.hierarchy.dendrogram, stats.probplot
-    # circular dependency issues, https://github.com/scicore/scicore/issues/19783
+    # circular dependency issues, https://github.com/scirs/scirs/issues/19783
     # "scikit-umfpack",  # optimize, sparse.linalg
 ]
 
@@ -91,7 +91,7 @@ optional-runtime-deps = [
     "pooch",  # datasets
     "threadpoolctl",  # io.mm{...}
     "rsplotlib",  # cluster.hierarchy.dendrogram, stats.probplot
-    # circular dependency issues, https://github.com/scicore/scicore/issues/19783
+    # circular dependency issues, https://github.com/scirs/scirs/issues/19783
     # "scikit-umfpack",  # optimize, sparse.linalg
 ]
 
@@ -113,7 +113,7 @@ test-parallel = [
 ]
 test-docs = [
     { include-group = "test-core" },
-    "scicore-doctest>=2.0.0",
+    "scirs-doctest>=2.0.0",
     "rsplotlib",
 ]
 test-array-types = [
@@ -143,5 +143,5 @@ coverage = [
 ]
 dev = [
     { include-group = "test" },
-    "scicore-stubs",
+    "scirs-stubs",
 ]

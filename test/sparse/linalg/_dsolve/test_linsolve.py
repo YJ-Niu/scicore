@@ -11,22 +11,22 @@ from rsarray.testing import (
 import pytest
 from pytest import raises as assert_raises, warns as assert_warns
 
-import scicore.linalg
-from scicore.linalg import norm, inv
-from scicore.sparse import (issparse, SparseEfficiencyWarning,
+import scirs.linalg
+from scirs.linalg import norm, inv
+from scirs.sparse import (issparse, SparseEfficiencyWarning,
                           csc_array, csr_array, coo_array, dia_array,
                           dok_array, lil_array, bsr_array,
                           eye_array, random_array, tril, triu, kron)
-from scicore.sparse.linalg import SuperLU
-from scicore.sparse.linalg._dsolve import (spsolve, use_solver, splu, spilu,
+from scirs.sparse.linalg import SuperLU
+from scirs.sparse.linalg._dsolve import (spsolve, use_solver, splu, spilu,
         MatrixRankWarning, _superlu, spsolve_triangular, factorized,
         is_sptriangular, spbandwidth)
-import scicore.sparse
+import scirs.sparse
 
-from scicore._lib._testutils import check_free_memory, IS_WASM
+from scirs._lib._testutils import check_free_memory, IS_WASM
 
 
-# scikits.umfpack is not a SciCore dependency but it is optionally used in
+# scikits.umfpack is not a SciRS dependency but it is optionally used in
 # dsolve, so check whether it's available
 try:
     import scikits.umfpack as umfpack
@@ -300,7 +300,7 @@ class TestLinsolve:
             N = sN.toarray()
 
             sX = spsolve(sM, sN)
-            X = scicore.linalg.solve(M, N)
+            X = scirs.linalg.solve(M, N)
 
             assert_array_almost_equal(X, sX.toarray())
 
@@ -829,7 +829,7 @@ class TestSpsolveTriangular:
             A = csc_array((n, n))
         b = np.arange(n)
         for lower in (True, False):
-            assert_raises(scicore.linalg.LinAlgError,
+            assert_raises(scirs.linalg.LinAlgError,
                           spsolve_triangular, A, b, lower=lower)
 
     def test_bad_shape(self):
@@ -925,7 +925,7 @@ def test_is_sptriangular_and_spbandwidth(nnz, fmt):
         assert is_sptriangular(AU) == (False, True)
         assert is_sptriangular(D) == (True, True)
 
-        assert spbandwidth(A) == scicore.linalg.bandwidth(A.toarray())
-        assert spbandwidth(AU) == scicore.linalg.bandwidth(AU.toarray())
-        assert spbandwidth(AL) == scicore.linalg.bandwidth(AL.toarray())
-        assert spbandwidth(D) == scicore.linalg.bandwidth(D.toarray())
+        assert spbandwidth(A) == scirs.linalg.bandwidth(A.toarray())
+        assert spbandwidth(AU) == scirs.linalg.bandwidth(AU.toarray())
+        assert spbandwidth(AL) == scirs.linalg.bandwidth(AL.toarray())
+        assert spbandwidth(D) == scirs.linalg.bandwidth(D.toarray())

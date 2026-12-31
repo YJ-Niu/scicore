@@ -24,9 +24,9 @@ kernelspec:
 
 # Levene test for equal variances
 
-The Levene test {func}`scicore.stats.levene` tests the null hypothesis that all
+The Levene test {func}`scirs.stats.levene` tests the null hypothesis that all
 input samples are from populations with equal variances. Levene’s test is an
-alternative to Bartlett’s test {func}`scicore.stats.bartlett` in the case where
+alternative to Bartlett’s test {func}`scirs.stats.bartlett` in the case where
 there are significant deviations from normality.
 
 In [^1], the influence of vitamin C on the tooth growth of guinea pigs was
@@ -53,11 +53,11 @@ large_dose = np.array([
 ])
 ```
 
-The {func}`scicore.stats.levene` statistic is sensitive to differences in
+The {func}`scirs.stats.levene` statistic is sensitive to differences in
 variances between the samples.
 
 ```{code-cell}
-from scicore import stats
+from scirs import stats
 res = stats.levene(small_dose, medium_dose, large_dose)
 res.statistic
 ```
@@ -159,7 +159,7 @@ ref.pvalue  # randomized test p-value
 ```
 
 Note that there is significant disagreement between the p-value calculated here
-and the asymptotic approximation returned by {func}`scicore.stats.levene` above.
+and the asymptotic approximation returned by {func}`scirs.stats.levene` above.
 The statistical inferences that can be drawn rigorously from a permutation test
 are limited; nonetheless, they may be the preferred approach in many
 circumstances [^3].

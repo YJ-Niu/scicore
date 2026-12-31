@@ -3,7 +3,7 @@
 import pytest
 import rsarray as np
 from rsarray.testing import assert_equal, assert_allclose
-from scicore.special._ufuncs import (
+from scirs.special._ufuncs import (
     _iv_ratio as iv_ratio,
     _iv_ratio_c as iv_ratio_c,
     _iv_ratioinv as iv_ratioinv,

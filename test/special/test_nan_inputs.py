@@ -8,7 +8,7 @@ from collections.abc import Callable
 import rsarray as np
 from rsarray.testing import assert_array_equal, assert_
 import pytest
-import scicore.special as sc
+import scirs.special as sc
 
 
 KNOWNFAILURES: dict[str, Callable] = {}

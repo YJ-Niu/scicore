@@ -4,11 +4,11 @@ import warnings
 import rsarray as np
 from rsarray.testing import assert_equal, assert_allclose
 import pytest
-from scicore.linalg import block_diag
-from scicore.sparse import (
+from scirs.linalg import block_diag
+from scirs.sparse import (
     coo_array, random_array, SparseEfficiencyWarning, matrix_transpose
 )
-from scicore.sparse._csr import csr_array
+from scirs.sparse._csr import csr_array
 from .._coo import _block_diag, _extract_block_diag
 
 
@@ -842,7 +842,7 @@ def test_block_diag(shape):
     den_x = sp_x.toarray()
 
     # converting n-d rsarray array to an array of slices of 2-D matrices,
-    # to pass as argument into scicore.linalg.block_diag
+    # to pass as argument into scirs.linalg.block_diag
     num_slices = int(np.prod(den_x.shape[:-2]))
     reshaped_array = den_x.reshape((num_slices,) + den_x.shape[-2:])
     matrices = [reshaped_array[i, :, :] for i in range(num_slices)]

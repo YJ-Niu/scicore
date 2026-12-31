@@ -1,7 +1,7 @@
 .. _core-dev-guide:
 
 ==========================
-SciCore Core Developer Guide
+SciRS Core Developer Guide
 ==========================
 
 .. include:: decisions.rst.inc

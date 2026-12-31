@@ -4,11 +4,11 @@ import warnings
 
 import rsarray as np
 from pytest import raises as assert_raises
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     assert_array_almost_equal, assert_almost_equal, xp_assert_close, xp_assert_equal,
 )
 
-from scicore.signal import (dlsim, dstep, dimpulse, tf2zpk, lti, dlti,
+from scirs.signal import (dlsim, dstep, dimpulse, tf2zpk, lti, dlti,
                           StateSpace, TransferFunction, ZerosPolesGain,
                           dfreqresp, dbode, BadCoefficients)
 

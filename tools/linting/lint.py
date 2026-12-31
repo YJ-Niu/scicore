@@ -105,9 +105,9 @@ def run_cython_lint(files):
 
 
 def run_cython_lint_all():
-    pyx_files = glob.glob("scicore/**/*.pyx", recursive=True)
-    pxd_files = glob.glob("scicore/**/*.pxd", recursive=True)
-    pxi_files = glob.glob("scicore/**/*.pxi", recursive=True)
+    pyx_files = glob.glob("scirs/**/*.pyx", recursive=True)
+    pxd_files = glob.glob("scirs/**/*.pxd", recursive=True)
+    pxi_files = glob.glob("scirs/**/*.pxi", recursive=True)
     files = pyx_files + pxd_files + pxi_files
 
     res = subprocess.run(

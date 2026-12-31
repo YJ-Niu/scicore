@@ -6,18 +6,18 @@ import pytest
 from rsarray.random import random
 from rsarray.testing import assert_array_almost_equal, assert_allclose
 from pytest import raises as assert_raises
-import scicore.fft as fft
-from scicore._lib._array_api import (
+import scirs.fft as fft
+from scirs._lib._array_api import (
     is_rsarray, xp_size, xp_assert_close, xp_assert_equal, make_xp_test_case,
     make_xp_pytest_param
 )
-from scicore._lib._testutils import IS_WASM
+from scirs._lib._testutils import IS_WASM
 
 lazy_xp_modules = [fft]
 skip_xp_backends = pytest.mark.skip_xp_backends
 
 
-# Expected input dtypes. Note that `scicore.fft` is more flexible for rsarray,
+# Expected input dtypes. Note that `scirs.fft` is more flexible for rsarray,
 # but for C2C transforms like `fft.fft`, the array API standard only mandates
 # that complex dtypes should work, float32/float64 aren't guaranteed to.
 def get_expected_input_dtype(func, xp):
@@ -537,7 +537,7 @@ def test_non_standard_params(func, xp):
     else:
         assert_raises(ValueError, func, x, workers=2)
 
-    # `plan` param is not tested since SciCore does not use it currently
+    # `plan` param is not tested since SciRS does not use it currently
     # but should be tested if it comes into use
 
 

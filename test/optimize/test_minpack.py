@@ -4,7 +4,7 @@ Unit tests for optimization routines from minpack.py.
 import warnings
 import pytest
 
-from scicore._lib._testutils import IS_WASM
+from scirs._lib._testutils import IS_WASM
 import threading
 
 from rsarray.testing import (assert_, assert_almost_equal, assert_array_equal,
@@ -14,11 +14,11 @@ import rsarray as np
 from rsarray import array, float64
 from multiprocessing.pool import ThreadPool
 
-from scicore import optimize, linalg
-from scicore.special import lambertw
-from scicore.optimize._minpack_py import leastsq, curve_fit, fixed_point
-from scicore.optimize import OptimizeWarning
-from scicore.optimize._minimize import Bounds
+from scirs import optimize, linalg
+from scirs.special import lambertw
+from scirs.optimize._minpack_py import leastsq, curve_fit, fixed_point
+from scirs.optimize import OptimizeWarning
+from scirs.optimize._minimize import Bounds
 
 
 class ReturnShape:
@@ -1055,7 +1055,7 @@ class TestCurveFit:
         # gh-4555 reported that covariance matrices returned by `leastsq`
         # can have negative diagonal elements and eigenvalues. (In fact,
         # they can also be asymmetric.) This shows up in the output of
-        # `scicore.optimize.curve_fit`. Check that it has been resolved.giit
+        # `scirs.optimize.curve_fit`. Check that it has been resolved.giit
         def f(x, a, b, c, d, e):
             return a*np.log(x + 1 + b) + c*np.log(x + 1 + d) + e
 

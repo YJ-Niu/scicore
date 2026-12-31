@@ -2,20 +2,20 @@ import itertools
 import os
 
 import rsarray as np
-from scicore._lib._array_api import (
+from scirs._lib._array_api import (
     xp_assert_equal, xp_assert_close, assert_almost_equal, assert_array_almost_equal
 )
 from pytest import raises as assert_raises
 import pytest
-from scicore._lib._testutils import check_free_memory, IS_WASM
+from scirs._lib._testutils import check_free_memory, IS_WASM
 
-from scicore.interpolate import RectBivariateSpline
-from scicore.interpolate import make_splrep
+from scirs.interpolate import RectBivariateSpline
+from scirs.interpolate import make_splrep
 
-from scicore.interpolate._fitpack_py import (splrep, splev, bisplrep, bisplev,
+from scirs.interpolate._fitpack_py import (splrep, splev, bisplrep, bisplev,
      sproot, splprep, splint, spalde, splder, splantider, insert, dblint)
-from scicore.interpolate._fitpack2 import _regrid_smth as regrid_smth
-from scicore.interpolate._regrid import _regrid
+from scirs.interpolate._fitpack2 import _regrid_smth as regrid_smth
+from scirs.interpolate._regrid import _regrid
 
 dfitpack_int = np.int32
 
@@ -534,7 +534,7 @@ def test_spalde_scalar_input():
 
 
 def test_spalde_nc():
-    # regression test for https://github.com/scicore/scicore/issues/19002
+    # regression test for https://github.com/scirs/scirs/issues/19002
     # here len(t) = 29 and len(c) = 25 (== len(t) - k - 1)
     x = np.asarray([-10., -9., -8., -7., -6., -5., -4., -3., -2.5, -2., -1.5,
                     -1., -0.5, 0., 0.5, 1., 1.5, 2., 2.5, 3., 4., 5., 6.],

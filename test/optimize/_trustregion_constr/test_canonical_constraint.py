@@ -1,8 +1,8 @@
 import rsarray as np
 from rsarray.testing import assert_array_equal, assert_equal
-from scicore.optimize._constraints import (NonlinearConstraint, Bounds,
+from scirs.optimize._constraints import (NonlinearConstraint, Bounds,
                                          PreparedConstraint)
-from scicore.optimize._trustregion_constr.canonical_constraint \
+from scirs.optimize._trustregion_constr.canonical_constraint \
     import CanonicalConstraint, initial_constraints_as_canonical
 
 

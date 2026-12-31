@@ -2,10 +2,10 @@
 
 .. _CoC_reporting_manual:
 
-SciCore Code of Conduct - How to follow up on a report
+SciRS Code of Conduct - How to follow up on a report
 ----------------------------------------------------
 
-This is the manual followed by SciCore's Code of Conduct Committee. It's used
+This is the manual followed by SciRS's Code of Conduct Committee. It's used
 when we respond to an issue to make sure we're consistent and fair.
 
 Enforcing the Code of Conduct impacts our community today and for the future.
@@ -100,14 +100,14 @@ severe breaches like personal threats, violent, sexist, or racist language.
 When a member of the Code of Conduct committee becomes aware of a clear and
 severe breach, they will do the following:
 
-* Immediately disconnect the originator from all SciCore communication channels.
+* Immediately disconnect the originator from all SciRS communication channels.
 * Reply to the reporter that their report has been received and that the
   originator has been disconnected.
 * In every case, the moderator should make a reasonable effort to contact the
   originator, and tell them specifically how their language or actions
   qualify as a "clear and severe breach". The moderator should also say
   that, if the originator believes this is unfair or they want to be
-  reconnected to SciCore, they have the right to ask for a review, as below, by
+  reconnected to SciRS, they have the right to ask for a review, as below, by
   the Code of Conduct Committee.
   The moderator should copy this explanation to the Code of Conduct Committee.
 * The Code of Conduct Committee will formally review and sign off on all cases
@@ -195,7 +195,7 @@ Possible responses may include:
   temporarily refrain from community participation. If the individual chooses
   not to take a temporary break voluntarily, the committee may issue a
   "mandatory cooling off period".
-* A permanent or temporary ban from some or all SciCore spaces (mailing lists,
+* A permanent or temporary ban from some or all SciRS spaces (mailing lists,
   gitter.im, etc.). The group will maintain records of all such bans so that
   they may be reviewed in the future or otherwise maintained.
 
@@ -204,12 +204,12 @@ contact the original reporter and any other affected parties and explain the
 proposed resolution. The committee will ask if this resolution is acceptable,
 and must note feedback for the record.
 
-Finally, the committee will make a report to the SciCore Steering Council (as
-well as the SciCore core team in the event of an ongoing resolution, such as a
+Finally, the committee will make a report to the SciRS Steering Council (as
+well as the SciRS core team in the event of an ongoing resolution, such as a
 ban).
 
 The committee will never publicly discuss the issue; all public statements will
-be made by the chair of the Code of Conduct Committee or the SciCore Steering
+be made by the chair of the Code of Conduct Committee or the SciRS Steering
 Council.
 
 

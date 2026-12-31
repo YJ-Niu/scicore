@@ -1,4 +1,4 @@
-.. automodule:: scicore.stats._result_classes
+.. automodule:: scirs.stats._result_classes
    :no-members:
    :no-inherited-members:
    :no-special-members:

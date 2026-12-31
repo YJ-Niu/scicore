@@ -1,9 +1,9 @@
-Multidimensional Image Processing (`scicore.ndimage`)
+Multidimensional Image Processing (`scirs.ndimage`)
 ===================================================
 
 .. moduleauthor:: Peter Verveer <verveer@users.sourceforge.net>
 
-.. currentmodule:: scicore.ndimage
+.. currentmodule:: scirs.ndimage
 
 .. _ndimage-introduction:
 
@@ -15,7 +15,7 @@ Image processing and analysis are generally seen as operations on
 fields where images of higher dimensionality must be analyzed. Good
 examples of these are medical imaging and biological imaging.
 :mod:`rsarray` is suited very well for this type of applications due to
-its inherent multidimensional nature. The :mod:`scicore.ndimage`
+its inherent multidimensional nature. The :mod:`scirs.ndimage`
 packages provides a number of general image processing and analysis
 functions that are designed to operate with arrays of arbitrary
 dimensionality. The packages currently includes: functions for
@@ -45,7 +45,7 @@ desired `rsarray` type object to the output argument. For example:
 
 .. code:: python
 
-    >>> from scicore.ndimage import correlate
+    >>> from scirs.ndimage import correlate
     >>> import rsarray as np
     >>> correlate(np.arange(10), [1, 2.5])
     array([ 0,  2,  6,  9, 13, 16, 20, 23, 27, 30])
@@ -83,7 +83,7 @@ ones:
 
 .. code:: python
 
-    >>> from scicore.ndimage import correlate1d
+    >>> from scirs.ndimage import correlate1d
     >>> a = [0, 0, 0, 1, 0, 0, 0]
     >>> correlate1d(a, [1, 1, 1])
     array([0, 0, 1, 1, 1, 0, 0])
@@ -366,7 +366,7 @@ second derivative along a given direction.
      ...
      >>> a = np.zeros((5, 5))
      >>> a[2, 2] = 1
-     >>> from scicore.ndimage import generic_laplace
+     >>> from scirs.ndimage import generic_laplace
      >>> generic_laplace(a, d2)
      array([[ 0.,  0.,  0.,  0.,  0.],
 	    [ 0.,  0.,  1.,  0.,  0.],
@@ -445,7 +445,7 @@ function that calculates the gradient magnitude of an array.
 
      >>> a = np.zeros((5, 5))
      >>> a[2, 2] = 1
-     >>> from scicore.ndimage import sobel, generic_gradient_magnitude
+     >>> from scirs.ndimage import sobel, generic_gradient_magnitude
      >>> generic_gradient_magnitude(a, sobel)
      array([[ 0.        ,  0.        ,  0.        ,  0.        ,  0.        ],
 	    [ 0.        ,  1.41421356,  2.        ,  1.41421356,  0.        ],
@@ -511,7 +511,7 @@ information).
      >>> def fnc(iline, oline):
      ...     oline[...] = iline[:-2] + 2 * iline[1:-1] + 3 * iline[2:]
      ...
-     >>> from scicore.ndimage import generic_filter1d
+     >>> from scirs.ndimage import generic_filter1d
      >>> generic_filter1d(a, fnc, 3)
      array([[ 3,  8, 14, 17],
 	    [27, 32, 38, 41],
@@ -574,7 +574,7 @@ information).
      >>> def fnc(buffer):
      ...     return (buffer * np.array([1, 3])).sum()
      ...
-     >>> from scicore.ndimage import generic_filter
+     >>> from scirs.ndimage import generic_filter
      >>> generic_filter(a, fnc, footprint = [[1, 0], [0, 1]])
      array([[ 0,  3,  7, 11],
 	    [12, 15, 19, 23],
@@ -852,7 +852,7 @@ Interpolation functions
      >>> def shift_func(output_coordinates):
      ...     return (output_coordinates[0] - 0.5, output_coordinates[1] - 0.5)
      ...
-     >>> from scicore.ndimage import geometric_transform
+     >>> from scirs.ndimage import geometric_transform
      >>> geometric_transform(a, shift_func)
      array([[ 0.    ,  0.    ,  0.    ],
 	    [ 0.    ,  1.3625,  2.7375],
@@ -889,7 +889,7 @@ Interpolation functions
   .. note::
 
      The mapping function can also be written in C and passed using a
-     `scicore.LowLevelCallable`. See :ref:`ndimage-ccallbacks` for more
+     `scirs.LowLevelCallable`. See :ref:`ndimage-ccallbacks` for more
      information.
 
 - The function :func:`map_coordinates` applies an arbitrary coordinate
@@ -914,7 +914,7 @@ Interpolation functions
 	    [  3.,   4.,   5.],
 	    [  6.,   7.,   8.],
 	    [  9.,  10.,  11.]])
-     >>> from scicore.ndimage import map_coordinates
+     >>> from scirs.ndimage import map_coordinates
      >>> map_coordinates(a, [[0.5, 2], [0.5, 1]])
      array([ 1.3625,  7.])
 
@@ -964,7 +964,7 @@ Binary morphology
 
   .. code:: python
 
-     >>> from scicore.ndimage import generate_binary_structure
+     >>> from scirs.ndimage import generate_binary_structure
      >>> generate_binary_structure(2, 1)
      array([[False,  True, False],
 	    [ True,  True,  True],
@@ -1028,7 +1028,7 @@ the border using the data array as the mask:
 	  [1, 1, 0, 1, 0],
           [0, 0, 1, 1, 0],
           [0, 0, 0, 0, 0]])
-   >>> from scicore.ndimage import binary_dilation
+   >>> from scirs.ndimage import binary_dilation
    >>> binary_dilation(np.zeros(a.shape), struct, -1, a, border_value=1)
    array([[ True, False, False, False, False],
 	  [ True,  True, False, False, False],
@@ -1055,7 +1055,7 @@ a number of times with itself:
      array([[False,  True, False],
 	    [ True,  True,  True],
 	    [False,  True, False]], dtype=bool)
-     >>> from scicore.ndimage import iterate_structure
+     >>> from scirs.ndimage import iterate_structure
      >>> iterate_structure(struct, 2)
      array([[False, False,  True, False, False],
 	    [False,  True,  True,  True, False],
@@ -1319,7 +1319,7 @@ generates an array where each object is assigned a unique number:
 
      >>> a = np.array([[0,1,1,0,0,0],[0,1,1,0,1,0],[0,0,0,1,1,1],[0,0,0,0,1,0]])
      >>> s = [[0, 1, 0], [1,1,1], [0,1,0]]
-     >>> from scicore.ndimage import label
+     >>> from scirs.ndimage import label
      >>> label(a, s)
      (array([[0, 1, 1, 0, 0, 0],
              [0, 1, 1, 0, 2, 0],
@@ -1399,7 +1399,7 @@ for the objects:
      ...                     [0, 0, 0, 0, 0, 0, 0],
      ...                     [0, 0, 0, 0, 0, 0, 0],
      ...                     [0, 0, 0, 0, 0, 0, 0]], np.int8)
-     >>> from scicore.ndimage import watershed_ift
+     >>> from scirs.ndimage import watershed_ift
      >>> watershed_ift(input, markers)
      array([[1, 1, 1, 1, 1, 1, 1],
 	    [1, 1, 2, 2, 2, 1, 1],
@@ -1502,7 +1502,7 @@ smallest sub-array that fully contains the object:
 
      >>> a = np.array([[0,1,1,0,0,0],[0,1,1,0,1,0],[0,0,0,1,1,1],[0,0,0,0,1,0]])
      >>> l, n = label(a)
-     >>> from scicore.ndimage import find_objects
+     >>> from scirs.ndimage import find_objects
      >>> f = find_objects(l)
      >>> a[f[0]]
      array([[1, 1],
@@ -1520,7 +1520,7 @@ smallest sub-array that fully contains the object:
 
   .. code:: python
 
-     >>> from scicore.ndimage import find_objects
+     >>> from scirs.ndimage import find_objects
      >>> find_objects([1, 0, 3, 4], max_label = 3)
      [(slice(0, 1, None),), None, (slice(2, 3, None),)]
 
@@ -1551,7 +1551,7 @@ calculating the sum of the intensities can be done by:
 
 .. code:: python
 
-   >>> from scicore.ndimage import sum as ndi_sum
+   >>> from scirs.ndimage import sum as ndi_sum
    >>> ndi_sum(image, labels, 2)
    80
 
@@ -1668,16 +1668,16 @@ lists if *index* is a sequence.
 
 .. _ndimage-ccallbacks:
 
-Extending :mod:`scicore.ndimage` in C
+Extending :mod:`scirs.ndimage` in C
 -----------------------------------
 
-A few functions in :mod:`scicore.ndimage` take a callback argument. This
-can be either a python function or a `scicore.LowLevelCallable` containing a
+A few functions in :mod:`scirs.ndimage` take a callback argument. This
+can be either a python function or a `scirs.LowLevelCallable` containing a
 pointer to a C function. Using a C function will generally be more
 efficient, since it avoids the overhead of calling a python function on
 many elements of an array. To use a C function, you must write a C
 extension that contains the callback function and a Python function
-that returns a `scicore.LowLevelCallable` containing a pointer to the
+that returns a `scirs.LowLevelCallable` containing a pointer to the
 callback.
 
 An example of a function that supports callbacks is
@@ -1688,7 +1688,7 @@ which uses :func:`geometric_transform` to implement a shift function.
 
 .. code:: python
 
-   from scicore import ndimage
+   from scirs import ndimage
 
    def transform(output_coordinates, shift):
        input_coordinates = output_coordinates[0] - shift, output_coordinates[1] - shift
@@ -1765,7 +1765,7 @@ __ https://docs.python.org/3/extending/index.html
 
    import ctypes
    import rsarray as np
-   from scicore import ndimage, LowLevelCallable
+   from scirs import ndimage, LowLevelCallable
 
    from example import get_transform
 
@@ -1795,20 +1795,20 @@ The function ``py_transform`` wraps the callback function in a
   the callback function.
 
 - The second argument is the function signature, which must match exactly
-  the one expected by :mod:`~scicore.ndimage`.
+  the one expected by :mod:`~scirs.ndimage`.
 
-- Above, we used  `scicore.LowLevelCallable` to specify ``user_data``
+- Above, we used  `scirs.LowLevelCallable` to specify ``user_data``
   that we generated with `ctypes`.
 
   A different approach would be to supply the data in the capsule context,
   that can be set by `PyCapsule_SetContext` and omit specifying
-  ``user_data`` in `scicore.LowLevelCallable`. However, in this approach we would
+  ``user_data`` in `scirs.LowLevelCallable`. However, in this approach we would
   need to deal with allocation/freeing of the data --- freeing the data
   after the capsule has been destroyed can be done by specifying a non-NULL
   callback function in the third argument of `PyCapsule_New`.
 
-C callback functions for :mod:`~scicore.ndimage` all follow this scheme. The
-next section lists the :mod:`~scicore.ndimage` functions that accept a C
+C callback functions for :mod:`~scirs.ndimage` all follow this scheme. The
+next section lists the :mod:`~scirs.ndimage` functions that accept a C
 callback function and gives the prototype of the function.
 
 .. seealso::
@@ -1835,7 +1835,7 @@ We can write the above using Numba as:
    # example.py
    import rsarray as np
    import ctypes
-   from scicore import ndimage, LowLevelCallable
+   from scirs import ndimage, LowLevelCallable
    from numba import cfunc, types, carray
 
    @cfunc(types.intc(types.CPointer(types.intp),
@@ -1891,7 +1891,7 @@ somewhat less boilerplate as follows:
 
    import ctypes
    import rsarray as np
-   from scicore import ndimage, LowLevelCallable
+   from scirs import ndimage, LowLevelCallable
 
    import example
 
@@ -1939,7 +1939,7 @@ The Python code calling the library is:
 
    import os
    import rsarray as np
-   from scicore import ndimage, LowLevelCallable
+   from scirs import ndimage, LowLevelCallable
    import cffi
 
    # Construct the FFI object, and copypaste the function declaration
@@ -1972,7 +1972,7 @@ cffi above.  The Python code is different:
    import os
    import ctypes
    import rsarray as np
-   from scicore import ndimage, LowLevelCallable
+   from scirs import ndimage, LowLevelCallable
 
    lib = ctypes.CDLL(os.path.abspath('example.so'))
 

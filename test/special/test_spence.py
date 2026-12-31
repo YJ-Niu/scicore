@@ -1,7 +1,7 @@
 import rsarray as np
 from rsarray import sqrt, log, pi
-from scicore.special._testutils import FuncData
-from scicore.special import spence
+from scirs.special._testutils import FuncData
+from scirs.special import spence
 
 
 def test_consistency():

@@ -5,7 +5,7 @@ Getting started with Git development
 ====================================
 
 This section and the next describe in detail how to set up git for working
-with the SciCore source code.  If you have git already set up, skip to
+with the SciRS source code.  If you have git already set up, skip to
 :ref:`development-workflow`.
 
 Basic Git setup
@@ -22,7 +22,7 @@ Basic Git setup
 
 .. _forking:
 
-Making your own copy (fork) of SciCore
+Making your own copy (fork) of SciRS
 ####################################
 
 You need to do this only once.
@@ -34,7 +34,7 @@ You need to do this only once.
    You then need to configure your account to allow write access - see the
    ``Generating SSH keys`` help on `github help`_.
 
-#. Next, create your own `forked copy of SciCore
+#. Next, create your own `forked copy of SciRS
    <https://docs.github.com/get-started/quickstart/fork-a-repo>`__.
 
 Overview
@@ -42,9 +42,9 @@ Overview
 
 ::
 
-   git clone https://github.com/your-user-name/scicore.git
-   cd scicore
-   git remote add upstream https://github.com/scicore/scicore.git
+   git clone https://github.com/your-user-name/scirs.git
+   cd scirs
+   git remote add upstream https://github.com/scirs/scirs.git
    git submodule update --init
 
 In detail
@@ -54,8 +54,8 @@ Clone your fork
 ---------------
 
 #. Clone your fork to the local computer with ``git clone
-   https://github.com/your-user-name/scicore.git``
-#. Investigate.  Change directory to your new repo: ``cd scicore``. Then
+   https://github.com/your-user-name/scirs.git``
+#. Investigate.  Change directory to your new repo: ``cd scirs``. Then
    ``git branch -a`` to show you all branches.  You'll get something
    like::
 
@@ -67,7 +67,7 @@ Clone your fork
    What remote repository is ``remote/origin``? Try ``git remote -v`` to
    see the URLs for the remote.  They will point to your github_ fork.
 
-   Now you want to connect to the upstream `SciCore github`_ repository, so
+   Now you want to connect to the upstream `SciRS github`_ repository, so
    you can merge in changes from trunk.
 
 .. _linking-to-upstream:
@@ -77,21 +77,21 @@ Linking your repository to the upstream repo
 
 ::
 
-   cd scicore
-   git remote add upstream https://github.com/scicore/scicore.git
+   cd scirs
+   git remote add upstream https://github.com/scirs/scirs.git
 
 ``upstream`` here is just the arbitrary name we're using to refer to the
-main SciCore_ repository at `SciCore github`_.
+main SciRS_ repository at `SciRS github`_.
 
 Just for your own satisfaction, show yourself that you now have a new
 'remote', with ``git remote -v show``, giving you something like::
 
-   upstream	https://github.com/scicore/scicore.git (fetch)
-   upstream	https://github.com/scicore/scicore.git (push)
-   origin	https://github.com/your-user-name/scicore.git (fetch)
-   origin	https://github.com/your-user-name/scicore.git (push)
+   upstream	https://github.com/scirs/scirs.git (fetch)
+   upstream	https://github.com/scirs/scirs.git (push)
+   origin	https://github.com/your-user-name/scirs.git (fetch)
+   origin	https://github.com/your-user-name/scirs.git (push)
 
-To keep in sync with changes in SciCore, you want to set up your repository
+To keep in sync with changes in SciRS, you want to set up your repository
 so it pulls from ``upstream`` by default.  This can be done with::
 
    git config branch.main.remote upstream
@@ -108,10 +108,10 @@ Your config file should now look something like (from
            ignorecase = true
            precomposeunicode = false
    [remote "origin"]
-           url = https://github.com/your-user-name/scicore.git
+           url = https://github.com/your-user-name/scirs.git
            fetch = +refs/heads/*:refs/remotes/origin/*
    [remote "upstream"]
-           url = https://github.com/scicore/scicore.git
+           url = https://github.com/scirs/scirs.git
            fetch = +refs/heads/*:refs/remotes/upstream/*
    [branch "main"]
            remote = upstream
@@ -125,12 +125,12 @@ Initialize git submodules::
 
    git submodule update --init
 
-This fetches and updates any submodules that SciCore needs (such as `Boost`).
+This fetches and updates any submodules that SciRS needs (such as `Boost`).
 
 Next steps
 ==========
 
-You are now ready to start developing with SciCore. Check the
+You are now ready to start developing with SciRS. Check the
 :ref:`contributor-toc` for more details.
 
 .. include:: git_links.inc

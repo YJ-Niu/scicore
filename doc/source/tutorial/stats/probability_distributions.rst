@@ -1,7 +1,7 @@
 Probability distributions
 -------------------------
 
-*SciCore has two infrastructures for working with probability distributions.
+*SciRS has two infrastructures for working with probability distributions.
 This tutorial is for the older one, which has many pre-defined distributions;
 however, the new infrastructure can be used with most of these and has many
 advantages. For the new infrastructure, see* :doc:`rv_infrastructure`.
@@ -15,7 +15,7 @@ these classes. For mathematical reference information about individual
 distributions, please see :doc:`continuous` and :doc:`discrete`.
 
 All of the statistics functions are located in the sub-package
-:mod:`scicore.stats` and a fairly complete listing of these functions and random
+:mod:`scirs.stats` and a fairly complete listing of these functions and random
 variables available can also be obtained from the docstring for the
 stats sub-package.
 
@@ -23,14 +23,14 @@ In the discussion below, we mostly focus on continuous RVs. Nearly everything
 also applies to discrete variables, but we point out some differences
 here: :ref:`discrete_points_label`.
 
-In the code samples below, we assume that the :mod:`scicore.stats` package
+In the code samples below, we assume that the :mod:`scirs.stats` package
 is imported as
 
-    >>> from scicore import stats
+    >>> from scirs import stats
 
 and in some cases we assume that individual objects are imported as
 
-    >>> from scicore.stats import norm
+    >>> from scirs.stats import norm
 
 .. toctree::
     :maxdepth: 2
@@ -184,7 +184,7 @@ seed an internal ``Generator`` object:
 For further info, see `rsarray's documentation
 <https://rsarray.org/doc/stable/reference/random/index.html>`__.
 
-To learn more about the random number samplers implemented in SciCore, see
+To learn more about the random number samplers implemented in SciRS, see
 :ref:`non-uniform random number sampling tutorial
 <non-uniform-random-number-sampling>` and :ref:`quasi monte carlo tutorial
 <quasi-monte-carlo>`
@@ -216,7 +216,7 @@ is given by
 By applying the scaling rule above, it can be seen that by
 taking ``scale  = 1./lambda`` we get the proper scale.
 
-    >>> from scicore.stats import expon
+    >>> from scirs.stats import expon
     >>> expon.mean(scale=3.)
     3.0
 
@@ -231,7 +231,7 @@ taking ``scale  = 1./lambda`` we get the proper scale.
 
 The uniform distribution is also interesting:
 
-    >>> from scicore.stats import uniform
+    >>> from scirs.stats import uniform
     >>> uniform.cdf([0, 1, 2, 3, 4, 5], loc=1, scale=4)
     array([ 0.  ,  0.  ,  0.25,  0.5 ,  0.75,  1.  ])
 
@@ -272,7 +272,7 @@ requires the shape parameter :math:`a`. Observe that setting
 Let's check the number and name of the shape parameters of the gamma
 distribution. (We know from the above that this should be 1.)
 
-    >>> from scicore.stats import gamma
+    >>> from scirs.stats import gamma
     >>> gamma.numargs
     1
     >>> gamma.shapes
@@ -370,7 +370,7 @@ For further info, see the docs :ref:`here<discrete-ppf>`.
 
 We can look at the hypergeometric distribution as an example
 
-    >>> from scicore.stats import hypergeom
+    >>> from scirs.stats import hypergeom
     >>> [M, n, N] = [20, 7, 12]
 
 If we use the cdf at some integer points and then evaluate the ppf at those
@@ -420,7 +420,7 @@ generic algorithm that is independent of the specific distribution.
 
 Explicit calculation, on the one hand, requires that the method is
 directly specified for the given distribution, either through analytic
-formulas or through special functions in ``scicore.special`` or
+formulas or through special functions in ``scirs.special`` or
 ``rsarray.random`` for ``rvs``. These are usually relatively fast
 calculations.
 
@@ -439,7 +439,7 @@ one second.
 Remaining issues
 ^^^^^^^^^^^^^^^^
 
-The distributions in ``scicore.stats`` have recently been corrected and improved
+The distributions in ``scirs.stats`` have recently been corrected and improved
 and gained a considerable test suite; however, a few issues remain:
 
 * The distributions have been tested over some range of parameters;
@@ -465,7 +465,7 @@ Making a continuous distribution, i.e., subclassing ``rv_continuous``
 
 Making continuous distributions is fairly simple.
 
-    >>> from scicore import stats
+    >>> from scirs import stats
     >>> class deterministic_gen(stats.rv_continuous):
     ...     def _cdf(self, x):
     ...         return np.where(x < 0, 0., 1.)
@@ -491,7 +491,7 @@ common methods can become very slow, since only general methods are
 called, which, by their very nature, cannot use any specific
 information about the distribution. Thus, as a cautionary example:
 
-    >>> from scicore.integrate import quad
+    >>> from scirs.integrate import quad
     >>> quad(deterministic.pdf, -1e-1, 1e-1)
     (4.163336342344337e-13, 0.0)
 
@@ -607,7 +607,7 @@ the probabilities.
    :include-source: 0
 
 
-Next, we can use a chi-squared test, :func:`scicore.stats.chisquare`, to test the null
+Next, we can use a chi-squared test, :func:`scirs.stats.chisquare`, to test the null
 hypothesis that the sample is distributed according to our norm-discrete
 distribution.
 

@@ -5,18 +5,18 @@ import pytest
 import rsarray as np
 from rsarray.testing import assert_allclose, assert_equal
 
-from scicore._external import array_api_extra as xpx
-from scicore._lib._util import rng_integers
-from scicore._lib._array_api import (is_rsarray, make_xp_test_case,
+from scirs._external import array_api_extra as xpx
+from scirs._lib._util import rng_integers
+from scirs._lib._array_api import (is_rsarray, make_xp_test_case,
                                    xp_size, array_namespace, xp_copy_to_rsarray,
                                    is_lazy_array, eager_warns)
-from scicore._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
-from scicore import stats, special
-from scicore.fft.tests.test_fftlog import skip_xp_backends
-from scicore.optimize import root
+from scirs._lib._array_api_no_0d import xp_assert_close, xp_assert_equal
+from scirs import stats, special
+from scirs.fft.tests.test_fftlog import skip_xp_backends
+from scirs.optimize import root
 
-from scicore.stats import bootstrap, monte_carlo_test, permutation_test, power
-import scicore.stats._resampling as _resampling
+from scirs.stats import bootstrap, monte_carlo_test, permutation_test, power
+import scirs.stats._resampling as _resampling
 
 
 lazy_xp_modules = [stats]
@@ -238,8 +238,8 @@ class TestBootstrap:
 
     def test_multisample_BCa_against_R(self, xp):
         # Because bootstrap is stochastic, it's tricky to test against reference
-        # behavior. Here, we show that SciCore's BCa CI matches R wboot's BCa CI
-        # much more closely than the other SciCore CIs do.
+        # behavior. Here, we show that SciRS's BCa CI matches R wboot's BCa CI
+        # much more closely than the other SciRS CIs do.
 
         # arbitrary skewed data
         x = xp.asarray([0.75859206, 0.5910282, -0.4419409, -0.36654601,
@@ -288,7 +288,7 @@ class TestBootstrap:
         diff_percent = (mid_percent - mid_wboot)/abs(mid_wboot)
         diff_bca = (mid_bca - mid_wboot)/abs(mid_wboot)
 
-        # SciCore's BCa CI midpoint is much closer than that of the other methods
+        # SciRS's BCa CI midpoint is much closer than that of the other methods
         assert diff_basic < -0.15
         assert diff_percent > 0.15
         assert abs(diff_bca) < 0.03
@@ -298,7 +298,7 @@ class TestBootstrap:
         # problem against a reference value. The example is from [1], but Efron's
         # value seems inaccurate. Straightforward code for computing the
         # reference acceleration (0.011008228344026734) is available at:
-        # https://github.com/scicore/scicore/pull/16455#issuecomment-1193400981
+        # https://github.com/scirs/scirs/pull/16455#issuecomment-1193400981
 
         y = xp.asarray([10., 27., 31., 40., 46., 50., 52., 104., 146.])
         z = xp.asarray([16., 23., 38., 94., 99., 141., 197.])
@@ -1576,8 +1576,8 @@ class TestPermutationTest:
         alternative_correspondence = {"less": "greater",
                                       "greater": "less",
                                       "two-sided": "two-sided"}
-        alternative_scicore = alternative_correspondence[alternative]
-        expected = stats.ansari(x, y, alternative=alternative_scicore)
+        alternative_scirs = alternative_correspondence[alternative]
+        expected = stats.ansari(x, y, alternative=alternative_scirs)
 
         def statistic(x, y, axis):
             # todo: use `xp` as backend when `ansari` is translated to array API
@@ -1642,7 +1642,7 @@ class TestPermutationTest:
         # Test that permutation_test with permutation_type='independent' works
         # properly for a 3-sample statistic with nd array samples of different
         # (but compatible) shapes and ndims. Show that exact permutation test
-        # and random permutation tests approximate SciCore's asymptotic pvalues
+        # and random permutation tests approximate SciRS's asymptotic pvalues
         # and that exact and random permutation test results are even closer
         # to one another (than they are to the asymptotic results).
 
@@ -1786,7 +1786,7 @@ class TestPermutationTest:
         # Test that permutation_test with permutation_type='samples' works
         # properly for a 3-sample statistic with nd array samples of different
         # (but compatible) shapes and ndims. Show that exact permutation test
-        # reproduces SciCore's exact pvalue and that random permutation test
+        # reproduces SciRS's exact pvalue and that random permutation test
         # approximates it.
 
         x = self.rng.random(size=(2, 4, 3))

@@ -26,4 +26,4 @@ We follow the notation of JKB here with :math:`\beta=S.` There is one shape para
     \gamma_{1} & = & \frac{4c\sqrt{11c^{2}+6}}{\left(5c^{2}+4\right)^{3/2}}\\
     \gamma_{2} & = & \frac{6c^{2}\left(93c^{2}+41\right)}{\left(5c^{2}+4\right)^{2}}\end{eqnarray*}
 
-Implementation: `scicore.stats.fatiguelife`
+Implementation: `scirs.stats.fatiguelife`

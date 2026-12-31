@@ -12,4 +12,4 @@
 
 This is an ndarray wrapper for a native MATLAB object. This class is not meant
 to be instantiated directly, but can be used for type checking
-:func:`scicore.io.loadmat` outputs.
+:func:`scirs.io.loadmat` outputs.

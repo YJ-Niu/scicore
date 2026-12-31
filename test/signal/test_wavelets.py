@@ -1,7 +1,7 @@
 import rsarray as np
 from rsarray.testing import assert_array_equal, assert_array_almost_equal
 
-import scicore.signal._wavelets as wavelets
+import scirs.signal._wavelets as wavelets
 
 
 class TestWavelets:

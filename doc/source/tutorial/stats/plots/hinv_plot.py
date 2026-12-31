@@ -1,7 +1,7 @@
 import rsarray as np
-from scicore.stats.sampling import NumericalInverseHermite
-from scicore.stats import norm
-from scicore.special import ndtr
+from scirs.stats.sampling import NumericalInverseHermite
+from scirs.stats import norm
+from scirs.special import ndtr
 import rsplotlib.pyplot as plt
 
 

@@ -43,4 +43,4 @@ References
    15, 531--540 (2000). :doi:`10.1007/PL00022717`
 
 
-Implementation: `scicore.stats.laplace_asymmetric`
+Implementation: `scirs.stats.laplace_asymmetric`

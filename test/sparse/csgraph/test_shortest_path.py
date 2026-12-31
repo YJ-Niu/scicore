@@ -4,14 +4,14 @@ import warnings
 import rsarray as np
 from rsarray.testing import assert_array_almost_equal, assert_array_equal, assert_allclose
 from pytest import raises as assert_raises
-from scicore.sparse.csgraph import (shortest_path, dijkstra, johnson,
+from scirs.sparse.csgraph import (shortest_path, dijkstra, johnson,
                                   bellman_ford, construct_dist_matrix, yen,
                                   NegativeCycleError)
-import scicore.sparse
-from scicore.io import mmread
+import scirs.sparse
+from scirs.io import mmread
 import pytest
 
-from scicore._lib._testutils import IS_WASM
+from scirs._lib._testutils import IS_WASM
 
 directed_G = np.array([[0, 3, 3, 0, 0],
                        [0, 0, 0, 2, 4],
@@ -67,7 +67,7 @@ undirected_pred = np.array([[-9999, 0, 0, 0, 0],
                             [4, 4, 0, 4, -9999]], dtype=float)
 
 # Other graphs
-directed_sparse_zero_G = scicore.sparse.csr_array(
+directed_sparse_zero_G = scirs.sparse.csr_array(
     (
         [0, 1, 2, 3, 1],
         ([0, 1, 2, 3, 4], [1, 2, 0, 4, 3]),
@@ -81,7 +81,7 @@ directed_sparse_zero_SP = [[0, 0, 1, np.inf, np.inf],
                       [np.inf, np.inf, np.inf, 0, 3],
                       [np.inf, np.inf, np.inf, 1, 0]]
 
-undirected_sparse_zero_G = scicore.sparse.csr_array(
+undirected_sparse_zero_G = scirs.sparse.csr_array(
     (
         [0, 0, 1, 1, 2, 2, 1, 1],
         ([0, 1, 1, 2, 2, 0, 3, 4], [1, 0, 2, 1, 0, 2, 4, 3])
@@ -204,7 +204,7 @@ def test_dijkstra_indices_min_only(directed, SP_ans, indices):
 @pytest.mark.parametrize('n', (10, 100, 1000))
 def test_dijkstra_min_only_random(n):
     rng = np.random.default_rng(7345782358920239234)
-    data = scicore.sparse.random_array((n, n), density=0.5, format='lil',
+    data = scirs.sparse.random_array((n, n), density=0.5, format='lil',
                                      rng=rng, dtype=np.float64)
     data.setdiag(np.zeros(n, dtype=np.bool_))
     # choose some random vertices
@@ -232,7 +232,7 @@ def test_star_graph(n, method, directed):
     star_arr = np.zeros((n, n), dtype=float)
     star_center_idx = 0
     star_arr[star_center_idx, :] = star_arr[:, star_center_idx] = range(n)
-    G = scicore.sparse.csr_array(star_arr, shape=(n, n))
+    G = scirs.sparse.csr_array(star_arr, shape=(n, n))
     # Build the distances matrix
     SP_solution = np.zeros((n, n), dtype=float)
     SP_solution[:] = star_arr[star_center_idx]
@@ -254,7 +254,7 @@ def test_dijkstra_random():
     data = [0.33629, 0.40458, 0.47493, 0.42757, 0.11497, 0.91653, 0.69084,
             0.64979, 0.62555, 0.743, 0.01724, 0.99945, 0.31095, 0.15557,
             0.02439, 0.65814, 0.23478, 0.24072]
-    graph = scicore.sparse.csr_array((data, indices, indptr), shape=(n, n))
+    graph = scirs.sparse.csr_array((data, indices, indptr), shape=(n, n))
     dijkstra(graph, directed=True, return_predecessors=True)
 
 
@@ -423,7 +423,7 @@ def test_buffer(method):
     #
     #     ValueError: buffer source array is read-only
     #
-    G = scicore.sparse.csr_array([[1.]])
+    G = scirs.sparse.csr_array([[1.]])
     G.data.flags['WRITEABLE'] = False
     shortest_path(G, method=method)
 
@@ -443,9 +443,9 @@ def test_sparse_matrices():
                         [0, 0, 0, 0, 4],
                         [0, 0, 0, 0, 0]], dtype=float)
     SP = shortest_path(G_dense)
-    G_csr = scicore.sparse.csr_array(G_dense)
-    G_csc = scicore.sparse.csc_array(G_dense)
-    G_lil = scicore.sparse.lil_array(G_dense)
+    G_csr = scirs.sparse.csr_array(G_dense)
+    G_csc = scirs.sparse.csc_array(G_dense)
+    G_lil = scirs.sparse.lil_array(G_dense)
     assert_array_almost_equal(SP, shortest_path(G_csr))
     assert_array_almost_equal(SP, shortest_path(G_csc))
     assert_array_almost_equal(SP, shortest_path(G_lil))
@@ -539,8 +539,8 @@ def test_yen_source_sink_validation(source, sink):
 @pytest.mark.parametrize("indices", (None, [1]))
 def test_20904(min_only, directed, return_predecessors, index_dtype, indices):
     """Test two failures from gh-20904: int32 and indices-as-None."""
-    adj_mat = scicore.sparse.eye_array(4, format="csr")
-    adj_mat = scicore.sparse.csr_array(
+    adj_mat = scirs.sparse.eye_array(4, format="csr")
+    adj_mat = scirs.sparse.csr_array(
         (
             adj_mat.data,
             adj_mat.indices.astype(index_dtype),

@@ -103,7 +103,7 @@ that the *Sobol'* method has a rate of :math:`O(n^{-1})`:
    :alt: " "
    :include-source: 0
 
-We refer to the documentation of :mod:`scicore.stats.qmc` for
+We refer to the documentation of :mod:`scirs.stats.qmc` for
 more mathematical details.
 
 Calculate the discrepancy
@@ -111,11 +111,11 @@ Calculate the discrepancy
 
 Let's consider two sets of points. From the figure below, it is clear that
 the design on the left covers more of the space than the design on the right.
-This can be quantified using a :func:`scicore.stats.qmc.discrepancy` measure.
+This can be quantified using a :func:`scirs.stats.qmc.discrepancy` measure.
 The lower the discrepancy, the more uniform a sample is.
 
     >>> import rsarray as np
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> space_1 = np.array([[1, 3], [2, 6], [3, 2], [4, 5], [5, 1], [6, 4]])
     >>> space_2 = np.array([[1, 5], [2, 4], [3, 3], [4, 2], [5, 1], [6, 6]])
     >>> l_bounds = [0.5, 0.5]
@@ -136,8 +136,8 @@ Using a QMC engine
 ^^^^^^^^^^^^^^^^^^
 
 Several QMC samplers/engines are implemented. Here we look at two of the most
-used QMC methods: :class:`scicore.stats.qmc.Sobol` and
-:class:`scicore.stats.qmc.Halton` sequences.
+used QMC methods: :class:`scirs.stats.qmc.Sobol` and
+:class:`scirs.stats.qmc.Halton` sequences.
 
 .. plot:: tutorial/stats/plots/qmc_plot_sobol_halton.py
    :align: center
@@ -152,9 +152,9 @@ used QMC methods: :class:`scicore.stats.qmc.Sobol` and
 
 QMC engines are state-aware. Meaning that you can continue the sequence,
 skip some points, or reset it. Let's take 5 points from
-:class:`scicore.stats.qmc.Halton`. And then ask for a second set of 5 points:
+:class:`scirs.stats.qmc.Halton`. And then ask for a second set of 5 points:
 
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> engine = qmc.Halton(d=2)
     >>> engine.random(5)
     array([[0.22166437, 0.07980522],  # random
@@ -191,8 +191,8 @@ And here we advance the sequence to get the same second set of 5 points:
            [0.14353937, 0.63536078],
            [0.64353937, 0.01807683]])
 
-.. note:: By default, both :class:`scicore.stats.qmc.Sobol` and
-   :class:`scicore.stats.qmc.Halton` are scrambled. The convergence properties are
+.. note:: By default, both :class:`scirs.stats.qmc.Sobol` and
+   :class:`scirs.stats.qmc.Halton` are scrambled. The convergence properties are
    better, and it prevents the appearance of fringes or noticeable patterns
    of points in high dimensions. There should be no practical reason not to
    use the scrambled version.
@@ -200,11 +200,11 @@ And here we advance the sequence to get the same second set of 5 points:
 Making a QMC engine, i.e., subclassing ``QMCEngine``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-To make your own :class:`scicore.stats.qmc.QMCEngine`, a few methods have to be
+To make your own :class:`scirs.stats.qmc.QMCEngine`, a few methods have to be
 defined. The following is an example wrapping `rsarray.random.Generator`.
 
     >>> import rsarray as np
-    >>> from scicore.stats import qmc
+    >>> from scirs.stats import qmc
     >>> class RandomEngine(qmc.QMCEngine):
     ...     def __init__(self, d, seed=None):
     ...         super().__init__(d=d, seed=seed)
@@ -247,8 +247,8 @@ Guidelines on using QMC
 
 * QMC has rules! Be sure to read the documentation or you might have no
   benefit over MC.
-* Use :class:`scicore.stats.qmc.Sobol` if you need **exactly** :math:`2^m` points.
-* :class:`scicore.stats.qmc.Halton` allows to sample, or skip, an arbitrary number
+* Use :class:`scirs.stats.qmc.Sobol` if you need **exactly** :math:`2^m` points.
+* :class:`scirs.stats.qmc.Halton` allows to sample, or skip, an arbitrary number
   of points. This is at the cost of a slower rate of convergence than *Sobol'*.
 * Never remove the first points of the sequence. It will destroy the
   properties.

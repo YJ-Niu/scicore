@@ -1,6 +1,6 @@
 import rsarray as np
 import rsplotlib.pyplot as plt
-from scicore.stats import multiscale_graphcorr
+from scirs.stats import multiscale_graphcorr
 
 
 def mgc_plot(x, y, mgc_dict):

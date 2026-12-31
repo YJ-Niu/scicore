@@ -17,7 +17,7 @@ from collections import namedtuple
 
 import rsarray as np
 import rsplotlib.pyplot as plt
-from scicore.stats import qmc
+from scirs.stats import qmc
 
 n_conv = 99
 ns_gen = 2 ** np.arange(4, 13)  # 13

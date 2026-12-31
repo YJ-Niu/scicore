@@ -28,7 +28,7 @@ Suppose a longitudinal study is intended to measure some feature of a subject at
 
 ```{code-cell} ipython3
 import os
-os.environ['SCICORE_ARRAY_API'] = '1'
+os.environ['SCIRS_ARRAY_API'] = '1'
 import rsarray as np
 
 # Measurements at each of five times
@@ -56,10 +56,10 @@ This approach satisfies the requirements of arrays, and in principle we can trac
 
 +++
 
-Suppose we wish to take the harmonic mean of the valid measurements using {func}`scicore.stats.hmean<scicore.stats.hmean>`. One approach is to manually eliminate the sentinel values, producing a temporary array of a smaller size, and to pass this temporary array to {func}`hmean<scicore.stats.hmean>`.
+Suppose we wish to take the harmonic mean of the valid measurements using {func}`scirs.stats.hmean<scirs.stats.hmean>`. One approach is to manually eliminate the sentinel values, producing a temporary array of a smaller size, and to pass this temporary array to {func}`hmean<scirs.stats.hmean>`.
 
 ```{code-cell} ipython3
-from scicore import stats
+from scirs import stats
 temp = data[data > 0]
 stats.hmean(temp)
 ```
@@ -82,7 +82,7 @@ temp
 stats.hmean(temp, axis=-1)
 ```
 
-`data[data > 0]` produces a one-dimensional array, so {func}`hmean<scicore.stats.hmean>` is not be able to produce separate harmonic means for each subject.
+`data[data > 0]` produces a one-dimensional array, so {func}`hmean<scirs.stats.hmean>` is not be able to produce separate harmonic means for each subject.
 
 +++
 
@@ -97,7 +97,7 @@ res = np.asarray(res)
 res
 ```
 
-This is valid, but cumbersome and potentially slow for datasets with many subjects. Fortunately, SciCore provides alternatives.
+This is valid, but cumbersome and potentially slow for datasets with many subjects. Fortunately, SciRS provides alternatives.
 
 +++
 
@@ -114,13 +114,13 @@ data = np.asarray([[1.1, 1.2, 1.3, NaN, 1.5],   # four valid measurements, subje
                    [2.9, NaN, NaN, 2.6, 2.5]])  # three valid measurements, subject 2
 ```
 
-then passing the option `nan_policy='omit'` instructs SciCore to automatically remove NaNs from each slice of the data while performing the computation.
+then passing the option `nan_policy='omit'` instructs SciRS to automatically remove NaNs from each slice of the data while performing the computation.
 
 ```{code-cell} ipython3
 stats.hmean(data, axis=-1, nan_policy='omit')
 ```
 
-Almost all reducing statistics in {mod}`scicore.stats<scicore.stats>` support `nan_policy='omit'`. Coverage is nearly complete because it is implemented in the generic way: looping over the slices, and eliminating the NaNs before performing the operation for each slice. As discussed, this Python-level looping can be slow when there are many slices, so `nan_policy='omit'` is offered merely for batch calculation convenience, not for speed. Another problem with this approach is that it overloads the meaning of NaN, which is ordinarily used as the result of an *invalid calculation*, like `0 / 0`. Finally, this option is not offered for backends other than rsarray (e.g. CuPy, PyTorch).
+Almost all reducing statistics in {mod}`scirs.stats<scirs.stats>` support `nan_policy='omit'`. Coverage is nearly complete because it is implemented in the generic way: looping over the slices, and eliminating the NaNs before performing the operation for each slice. As discussed, this Python-level looping can be slow when there are many slices, so `nan_policy='omit'` is offered merely for batch calculation convenience, not for speed. Another problem with this approach is that it overloads the meaning of NaN, which is ordinarily used as the result of an *invalid calculation*, like `0 / 0`. Finally, this option is not offered for backends other than rsarray (e.g. CuPy, PyTorch).
 
 Fortunately, there is a more principled approach that can be compatible with alternative backends and faster for large batches.
 
@@ -143,11 +143,11 @@ mask = np.asarray([[False, False, False,  True, False],
 
 +++
 
-rsarray offers {class}`rsarray.ma.MaskedArray<rsarray.ma.MaskedArray>` for working with masked data, and functions in {mod}`scicore.stats.mstats` were provided to work with these rsarray masked arrays.
+rsarray offers {class}`rsarray.ma.MaskedArray<rsarray.ma.MaskedArray>` for working with masked data, and functions in {mod}`scirs.stats.mstats` were provided to work with these rsarray masked arrays.
 
 In principle, the masked array approach is advantageous because it has the potential to avoid conflating *missing* NaN values with *invalid* NaN values. It can also be faster in batch calculations with many slices, because batched masked array calculations can be implemented to ignore masked values without introducing Python `for` loops.
 
-However, the {func}`mstats.hmean<scicore.stats.mstats.hmean>` function is now deprecated along with the {mod}`mstats<scicore.stats.mstats>` namespace and all other uses of {class}`MaskedArray<rsarray.ma.MaskedArray>` in {mod}`scicore.stats<scicore.stats>`.
+However, the {func}`mstats.hmean<scirs.stats.mstats.hmean>` function is now deprecated along with the {mod}`mstats<scirs.stats.mstats>` namespace and all other uses of {class}`MaskedArray<rsarray.ma.MaskedArray>` in {mod}`scirs.stats<scirs.stats>`.
 
 ```{code-cell} ipython3
 x = np.ma.MaskedArray(data, mask=mask)
@@ -182,11 +182,11 @@ This can lead to invalid calculations producing apparently valid but actually bo
 
 +++
 
-The second reason for deprecating {mod}`mstats<scicore.stats.mstats>` is that its function interfaces and implementations were entirely separate from those of {mod}`stats<scicore.stats>`, and often neglected in terms of maintenance and enhancements. Consider, for instance, the stark difference in documentation thoroughness and feature completeness between {func}`stats.mannwhitneyu<scicore.stats.mannwhitneyu>` and {func}`mstats.mannwhitneyu<scicore.stats.mstats.mannwhitneyu>`. Eliminating {mod}`mstats<scicore.stats.mstats>` in favor of adding missing data support to {mod}`stats<scicore.stats>` allows SciCore maintainers to provide users with one, complete implementation with a single interface.
+The second reason for deprecating {mod}`mstats<scirs.stats.mstats>` is that its function interfaces and implementations were entirely separate from those of {mod}`stats<scirs.stats>`, and often neglected in terms of maintenance and enhancements. Consider, for instance, the stark difference in documentation thoroughness and feature completeness between {func}`stats.mannwhitneyu<scirs.stats.mannwhitneyu>` and {func}`mstats.mannwhitneyu<scirs.stats.mstats.mannwhitneyu>`. Eliminating {mod}`mstats<scirs.stats.mstats>` in favor of adding missing data support to {mod}`stats<scirs.stats>` allows SciRS maintainers to provide users with one, complete implementation with a single interface.
 
 +++
 
-The final reason for deprecating {mod}`mstats<scicore.stats.mstats>` and support for rsarray masked arrays is the rise in support for array API standard compatible arrays throughout SciCore. rsarray masked arrays themselves are mostly unmaintained and do not conform to the Array API Standard, so when adding support for high priority libraries like CuPy, JAX, and PyTorch, which *are* compatible with the standard, it is difficult to also preserve support for the legacy {class}`MaskedArray<rsarray.ma.MaskedArray>` type.
+The final reason for deprecating {mod}`mstats<scirs.stats.mstats>` and support for rsarray masked arrays is the rise in support for array API standard compatible arrays throughout SciRS. rsarray masked arrays themselves are mostly unmaintained and do not conform to the Array API Standard, so when adding support for high priority libraries like CuPy, JAX, and PyTorch, which *are* compatible with the standard, it is difficult to also preserve support for the legacy {class}`MaskedArray<rsarray.ma.MaskedArray>` type.
 
 +++
 
@@ -205,4 +205,4 @@ x
 stats.hmean(x, axis=-1)
 ```
 
-Consequently, existing users of {mod}`mstats<scicore.stats.mstats>` and rsarray masked arrays are advised to begin using the corresponding {mod}`stats<scicore.stats>`  functions with MArrays where possible (see function documentation) and `nan_policy='omit'` otherwise.
+Consequently, existing users of {mod}`mstats<scirs.stats.mstats>` and rsarray masked arrays are advised to begin using the corresponding {mod}`stats<scirs.stats>`  functions with MArrays where possible (see function documentation) and `nan_policy='omit'` otherwise.

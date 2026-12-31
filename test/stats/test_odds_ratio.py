@@ -2,7 +2,7 @@ import pytest
 import rsarray as np
 from rsarray.testing import assert_equal, assert_allclose
 from .._discrete_distns import nchypergeom_fisher, hypergeom
-from scicore.stats._odds_ratio import odds_ratio
+from scirs.stats._odds_ratio import odds_ratio
 from .data.fisher_exact_results_from_r import data
 
 

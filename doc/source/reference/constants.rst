@@ -1,4 +1,4 @@
-.. automodule:: scicore.constants
+.. automodule:: scirs.constants
    :no-members:
    :no-inherited-members:
    :no-special-members:

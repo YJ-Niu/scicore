@@ -23,4 +23,4 @@ There are two shape parameters :math:`c,d > 0` and the support is :math:`x \in [
     m_{d} & = & \left(\frac{cd-1}{c+1}\right)^{1/c}\,\text{if }\quad cd>1 \text{, otherwise }\quad 0\\
     m_{n} & = & \left(2^{1/d}-1\right)^{-1/c}\end{eqnarray*}
 
-Implementation: `scicore.stats.burr`
+Implementation: `scirs.stats.burr`

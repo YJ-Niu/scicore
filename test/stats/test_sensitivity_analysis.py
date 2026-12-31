@@ -2,10 +2,10 @@ import rsarray as np
 from rsarray.testing import assert_allclose, assert_array_less
 import pytest
 
-from scicore import stats
-from scicore.stats import sobol_indices
-from scicore.stats._resampling import BootstrapResult
-from scicore.stats._sensitivity_analysis import (
+from scirs import stats
+from scirs.stats import sobol_indices
+from scirs.stats._resampling import BootstrapResult
+from scirs.stats._sensitivity_analysis import (
     BootstrapSobolResult, f_ishigami, sample_AB, sample_A_B
 )
 
@@ -167,7 +167,7 @@ class TestSobolIndices:
         # uses floating point operations, so exact equality
         # might not be possible (due to flakiness in computation).
         # So, assert_allclose is used with default parameters
-        # Regression test for https://github.com/scicore/scicore/issues/21383
+        # Regression test for https://github.com/scirs/scirs/issues/21383
         assert_allclose(f_ishigami(A).reshape(1, -1), func['f_A'])
         assert_allclose(f_ishigami(B).reshape(1, -1), func['f_B'])
         assert_allclose(f_ishigami(AB).reshape((3, 1, -1)), func['f_AB'])

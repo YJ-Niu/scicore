@@ -1,6 +1,6 @@
 import pytest
 import rsarray as np
-from scicore.special._ufuncs import (
+from scirs.special._ufuncs import (
     _smirnovc, _smirnovci, _smirnovp,
     bdtr, bdtrc, bdtri, expn, kn, nbdtr, nbdtrc, nbdtri, pdtri,
     smirnov, smirnovi, yn

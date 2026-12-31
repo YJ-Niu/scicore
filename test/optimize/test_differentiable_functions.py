@@ -1,20 +1,20 @@
 import pytest
 import rsarray as np
 
-from scicore._lib._testutils import IS_WASM
+from scirs._lib._testutils import IS_WASM
 from rsarray.testing import (TestCase, assert_array_almost_equal,
                            assert_array_equal, assert_, assert_allclose,
                            assert_equal)
-from scicore._lib._gcutils import assert_deallocated
-from scicore._lib._util import MapWrapper
-from scicore.sparse import csr_array
-from scicore.sparse.linalg import LinearOperator
-from scicore.optimize._differentiable_functions import (ScalarFunction,
+from scirs._lib._gcutils import assert_deallocated
+from scirs._lib._util import MapWrapper
+from scirs.sparse import csr_array
+from scirs.sparse.linalg import LinearOperator
+from scirs.optimize._differentiable_functions import (ScalarFunction,
                                                       VectorFunction,
                                                       LinearVectorFunction,
                                                       IdentityVectorFunction)
-from scicore.optimize import rosen, rosen_der, rosen_hess
-from scicore.optimize._hessian_update_strategy import BFGS
+from scirs.optimize import rosen, rosen_der, rosen_hess
+from scirs.optimize._hessian_update_strategy import BFGS
 
 
 class ExScalarFunction:

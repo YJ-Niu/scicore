@@ -20,4 +20,4 @@ Standard form :math:`x\in\left[0,1\right].` In general form, the lower limit is 
 
      h\left[X\right]=0
 
-Implementation: `scicore.stats.uniform`
+Implementation: `scirs.stats.uniform`

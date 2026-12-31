@@ -13,4 +13,4 @@ There are two shape parameters :math:`a\in\mathbb{R}` and :math:`b>0`, and the s
     F\left(x;a,b\right) & = & \Phi\left(a+b\log\frac{x}{1-x}\right)\\
     G\left(q;a,b\right) & = & \frac{1}{1+\exp\left(-\frac{1}{b}\left(\Phi^{-1}\left(q\right)-a\right)\right)}\end{eqnarray*}
 
-Implementation: `scicore.stats.johnsonsb`
+Implementation: `scirs.stats.johnsonsb`

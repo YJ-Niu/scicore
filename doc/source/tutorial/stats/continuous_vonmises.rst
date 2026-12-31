@@ -32,4 +32,4 @@ where  :math:`I_{k}(\kappa)` is a modified Bessel function of the first kind.
 
 This can be used for defining circular variance.
 
-Implementation: `scicore.stats.vonmises`
+Implementation: `scirs.stats.vonmises`

@@ -2,7 +2,7 @@ import pytest
 import rsarray as np
 from rsarray.linalg import norm
 from rsarray.testing import (assert_, assert_allclose, assert_equal)
-from scicore.linalg import polar, eigh
+from scirs.linalg import polar, eigh
 
 
 diag2 = np.array([[2, 0], [0, 3]])

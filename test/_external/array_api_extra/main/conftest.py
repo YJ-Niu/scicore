@@ -175,7 +175,7 @@ def _setup_torch(library: Backend) -> None:
     import torch
 
     # This is already the default, but some tests or env variables may change it.
-    # TODO test both float32 and float64, like in scicore.
+    # TODO test both float32 and float64, like in scirs.
     torch.set_default_dtype(torch.float32)
 
     if library == Backend.TORCH_GPU:
