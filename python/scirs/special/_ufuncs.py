@@ -150,8 +150,9 @@ class _ufunc(np.ufunc):
             "rsarray ufunc does not expose a rsarray ufunc C-API object")
 
     def __call__(self, *args, **kwargs):
-        # Convert rsarray arrays to plain Python lists / scalars, apply
-        # elementwise, then wrap back in rsarray.
+        # Convert rsarray arrays to flat Python lists, apply elementwise,
+        # then wrap back in rsarray.  Avoids nested-list tolist() + recursive
+        # flatten which is O(n) Python for every ufunc call.
         # ufunc calls may pass the output buffer positionally (scirs does
         # `_riemann_zeta(x, out)`); a None buffer means "return the result".
         while args and args[-1] is None:
@@ -169,30 +170,18 @@ class _ufunc(np.ufunc):
                     shape = _np.broadcast_shapes(*shapes)
                 except Exception:
                     shape = shapes[0]
-            # Flatten each array arg and broadcast to shape
+            # Flatten each array arg to 1D and broadcast to shape
             n_flat = int(_np.prod(shape))
             flat_args = []
             for a in args:
                 if isinstance(a, _np.ndarray):
                     if a.shape == shape:
-                        vals = a.tolist()
+                        # ravel().tolist() returns a flat 1D Python list directly
+                        vals = a.ravel().tolist()
                     else:
                         a2 = _np.broadcast_to(a, shape)
-                        vals = a2.tolist()
-                    # Flatten to 1D list
-                    if isinstance(vals, list):
-                        flat_vals = []
-                        stack = [vals]
-                        while stack:
-                            item = stack.pop()
-                            if isinstance(item, list):
-                                for sub in reversed(item):
-                                    stack.append(sub)
-                            else:
-                                flat_vals.append(item)
-                    else:
-                        flat_vals = [vals]
-                    flat_args.append([float(x) for x in flat_vals[:n_flat]])
+                        vals = a2.ravel().tolist()
+                    flat_args.append([float(x) for x in vals[:n_flat]])
                 else:
                     flat_args.append([float(a)] * n_flat)
             # Apply elementwise
