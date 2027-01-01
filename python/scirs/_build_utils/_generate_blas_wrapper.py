@@ -79,6 +79,7 @@ def generate_file_wrapper(sigs, accelerate, ilp64):
     file_text.append(CPP_GUARD_END)
     return ''.join(file_text)
 
+
 def make_all(outdir,
              blas_signature_file=None,
              lapack_signature_file=None,
