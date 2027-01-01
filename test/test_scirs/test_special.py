@@ -41,8 +41,6 @@ def test_sinc():
     assert np.isclose(sp.sinc(0.5), np.sin(np.pi / 2) / (np.pi / 2))
 
 
-# ---------------- not yet ported / broken ----------------
-
 def test_erfinv():
     assert np.isclose(sp.erfinv(sp.erf(0.7)), 0.7, rtol=1e-10)
 
@@ -71,22 +69,6 @@ def test_bessel_j0_j1_y0():
     assert np.isclose(sp.y0(1.0), 0.08825696421567695, rtol=1e-9)
 
 
-def test_roots_legendre():
-    x, w = sp.roots_legendre(5)
-    # roots of P_5 (Gauss-Legendre nodes) and the quadrature weights
-    expected_x = [-0.906179845938654, -0.5384693101056831, 0.0,
-                  0.5384693101056831, 0.906179845938654]
-    expected_w = [0.23692688505618908, 0.47862867049936647,
-                  0.5688888888888889, 0.47862867049936647, 0.23692688505618908]
-    assert np.allclose(sorted(x), expected_x, atol=1e-12)
-    assert np.allclose(sorted(w), sorted(expected_w), atol=1e-12)
-
-
-def test_roots_hermite():
-    x, _ = sp.roots_hermite(3)
-    assert np.allclose(np.sort(x), np.sort([0.0, -np.sqrt(1.5), np.sqrt(1.5)]), atol=1e-12)
-
-
 def test_eval_legendre():
     x = 0.4
     assert np.isclose(sp.eval_legendre(2, x), (3 * x**2 - 1) / 2)
@@ -101,6 +83,28 @@ def test_logsumexp():
     x = np.array([1.0, 2.0, 3.0])
     expected = np.log(np.exp(1.0) + np.exp(2.0) + np.exp(3.0))
     assert np.isclose(sp.logsumexp(x), expected, rtol=1e-12)
+
+
+def test_logsumexp_2d():
+    # logsumexp along an axis
+    x = np.array([[1.0, 2.0], [3.0, 4.0]])
+    # Column 0: log(e^1 + e^3), Column 1: log(e^2 + e^4)
+    expected_0 = np.log(np.exp(1.0) + np.exp(3.0))
+    expected_1 = np.log(np.exp(2.0) + np.exp(4.0))
+    result = sp.logsumexp(x, axis=0)
+    assert np.allclose(result, [expected_0, expected_1], rtol=1e-12)
+    # Row 0: log(e^1 + e^2), Row 1: log(e^3 + e^4)
+    expected_r0 = np.log(np.exp(1.0) + np.exp(2.0))
+    expected_r1 = np.log(np.exp(3.0) + np.exp(4.0))
+    result = sp.logsumexp(x, axis=1)
+    assert np.allclose(result, [expected_r0, expected_r1], rtol=1e-12)
+
+
+def test_logsumexp_weights():
+    x = np.array([1.0, 2.0, 3.0])
+    b = np.array([0.5, 1.0, 0.5])
+    expected = np.log(0.5 * np.exp(1.0) + 1.0 * np.exp(2.0) + 0.5 * np.exp(3.0))
+    assert np.isclose(sp.logsumexp(x, b=b), expected, rtol=1e-12)
 
 
 def test_rel_entr_xlogy():
@@ -132,3 +136,19 @@ def test_exprel():
 def test_chebyt():
     t = sp.chebyt(2)
     assert np.isclose(t(0.5), -0.5)  # T_2(0.5) = 2*(0.25) - 1 = -0.5
+
+
+def test_roots_legendre():
+    x, w = sp.roots_legendre(5)
+    # roots of P_5 (Gauss-Legendre nodes) and the quadrature weights
+    expected_x = [-0.906179845938654, -0.5384693101056831, 0.0,
+                  0.5384693101056831, 0.906179845938654]
+    expected_w = [0.23692688505618908, 0.47862867049936647,
+                  0.5688888888888889, 0.47862867049936647, 0.23692688505618908]
+    assert np.allclose(sorted(x), expected_x, atol=1e-12)
+    assert np.allclose(sorted(w), sorted(expected_w), atol=1e-12)
+
+
+def test_roots_hermite():
+    x, _ = sp.roots_hermite(3)
+    assert np.allclose(np.sort(x), np.sort([0.0, -np.sqrt(1.5), np.sqrt(1.5)]), atol=1e-12)

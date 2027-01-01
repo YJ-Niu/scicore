@@ -211,10 +211,14 @@ def _logsumexp(a, b, *, axis, return_sign, xp):
 
     # Find element with maximum real part, since this is what affects the magnitude
     # of the exponential. Possible enhancement: include log of `b` magnitude in `a`.
+    # Make a private copy of `a` to avoid mutating the caller's array when we set
+    # max elements to -inf below (rsarray `at().set(copy=True)` does not reliably
+    # copy because scirs' compat layer strips `copy` from asarray kwargs).
+    a = xp.array(a, copy=True)
     a_max, i_max = _elements_and_indices_with_max_real(a, axis=axis, xp=xp)
 
     # for precision, these terms are separated out of the main sum.
-    a = xpx.at(a, i_max).set(-xp.inf, copy=True if b is None else None)
+    a = xpx.at(a, i_max).set(-xp.inf, copy=False)
     i_max_dt = xp.astype(i_max, a.dtype)
     # This is an inefficient way of getting `m` because it is the sum of a sparse
     # array; however, this is the simplest way I can think of to get the right shape.
