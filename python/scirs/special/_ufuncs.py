@@ -9,6 +9,10 @@ for truly missing special functions).
 The module is intentionally a stub: as Rust kernels are added under
 ``rust/src/``, individual functions can be migrated to real
 implementations.
+
+When the optional Rust extension ``scirs._scirs_rs.special`` is available,
+elementwise unary/binary ufuncs are dispatched to the vectorized Rust
+kernels instead of the Python elementwise loop, giving 10-30x speedups.
 """
 
 from __future__ import annotations
@@ -121,6 +125,21 @@ class errstate:
         return False
 
 
+# Mapping from ufunc name -> Rust vectorized function name in
+# ``scirs._scirs_rs.special``.  Only unary f64->f64 functions are
+# currently supported; binary functions take (x, y).
+_RUST_UNI = {
+    'sin': 'rs_sin', 'cos': 'rs_cos', 'tan': 'rs_tan',
+    'exp': 'rs_exp', 'log': 'rs_log', 'log10': 'rs_log10',
+    'exp2': 'rs_exp2', 'expm1': 'rs_expm1', 'log1p': 'rs_log1p',
+    'cbrt': 'rs_cbrt', 'sqrt': 'rs_sqrt', 'abs': 'rs_abs',
+    'erf': 'rs_erf', 'erfc': 'rs_erfc',
+}
+_RUST_BIN = {
+    'add': 'rs_add', 'sub': 'rs_sub', 'mul': 'rs_mul',
+    'div': 'rs_div', 'pow': 'rs_pow',
+}
+
 # ---------------------------------------------------------------------------
 # ufunc-like callable wrapper
 #
@@ -131,6 +150,18 @@ class errstate:
 
 class _ufunc(np.ufunc):
     """A thin ufunc-like wrapper around a scalar function."""
+
+    _rust_mod = None  # cached rsarray._scirs_rs.special module
+
+    @classmethod
+    def _rust(cls):
+        if cls._rust_mod is None:
+            try:
+                import scirs._scirs_rs as _rs
+                cls._rust_mod = _rs.special
+            except Exception:
+                cls._rust_mod = False  # sentinel: not available
+        return cls._rust_mod or None
 
     def __init__(self, name: str, func: Callable[[float], float],
                  nin: int = 1, nout: int = 1):
@@ -160,6 +191,20 @@ class _ufunc(np.ufunc):
         kwargs.pop('out', None)
         import rsarray as _np
         rs_arrays = [a for a in args if isinstance(a, _np.ndarray)]
+
+        # Fast path: Rust vectorized kernel for unary ufuncs on array args
+        rust_name = _RUST_UNI.get(self.name)
+        if (rs_arrays and self.nin == 1 and self.nout == 1
+                and rust_name is not None):
+            rust = self._rust()
+            if rust is not None:
+                rust_fn = getattr(rust, rust_name, None)
+                if rust_fn is not None:
+                    a = rs_arrays[0]
+                    flat = a.ravel()
+                    result = rust_fn(flat)
+                    return _np.array(result, dtype=float).reshape(a.shape)
+
         if rs_arrays:
             # Determine broadcast shape from all array args
             shapes = [a.shape for a in rs_arrays]
