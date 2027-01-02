@@ -34,6 +34,7 @@ mod reordering;
 mod rgi;
 mod sobol;
 mod sosfilt;
+mod special;
 mod spherical_voronoi;
 mod spline;
 mod upfirdn_apply;
@@ -155,6 +156,10 @@ fn _scirs_rs(module: &Bound<'_, PyModule>) -> PyResult<()> {
     let io = PyModule::new(py, "io")?;
     mio_utils::register(&io)?;
     module.add("io", io)?;
+
+    let special_mod = PyModule::new(py, "special")?;
+    special::register(&special_mod)?;
+    module.add("special", special_mod)?;
 
     let fmm_mod = PyModule::new(py, "fmm")?;
     fmm::register(&fmm_mod)?;

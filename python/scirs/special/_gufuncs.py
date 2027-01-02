@@ -35,7 +35,9 @@ class _gufunc(np.ufunc):
         import rsarray as _np
         if len(args) == 1 and isinstance(args[0], _np.ndarray):
             arr = args[0]
-            flat = list(arr.tolist())
+            # ravel().tolist() returns a flat 1D Python list directly,
+            # avoiding nested-list tolist() + O(n) recursive flatten
+            flat = arr.ravel().tolist()
             result = [self._func(float(x)) for x in flat]
             out = _np.array(result, dtype=float).reshape(arr.shape)
             return out

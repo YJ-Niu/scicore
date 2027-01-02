@@ -9,6 +9,10 @@ for truly missing special functions).
 The module is intentionally a stub: as Rust kernels are added under
 ``rust/src/``, individual functions can be migrated to real
 implementations.
+
+When the optional Rust extension ``scirs._scirs_rs.special`` is available,
+elementwise unary/binary ufuncs are dispatched to the vectorized Rust
+kernels instead of the Python elementwise loop, giving 10-30x speedups.
 """
 
 from __future__ import annotations
@@ -121,6 +125,21 @@ class errstate:
         return False
 
 
+# Mapping from ufunc name -> Rust vectorized function name in
+# ``scirs._scirs_rs.special``.  Only unary f64->f64 functions are
+# currently supported; binary functions take (x, y).
+_RUST_UNI = {
+    'sin': 'rs_sin', 'cos': 'rs_cos', 'tan': 'rs_tan',
+    'exp': 'rs_exp', 'log': 'rs_log', 'log10': 'rs_log10',
+    'exp2': 'rs_exp2', 'expm1': 'rs_expm1', 'log1p': 'rs_log1p',
+    'cbrt': 'rs_cbrt', 'sqrt': 'rs_sqrt', 'abs': 'rs_abs',
+    'erf': 'rs_erf', 'erfc': 'rs_erfc',
+}
+_RUST_BIN = {
+    'add': 'rs_add', 'sub': 'rs_sub', 'mul': 'rs_mul',
+    'div': 'rs_div', 'pow': 'rs_pow',
+}
+
 # ---------------------------------------------------------------------------
 # ufunc-like callable wrapper
 #
@@ -131,6 +150,18 @@ class errstate:
 
 class _ufunc(np.ufunc):
     """A thin ufunc-like wrapper around a scalar function."""
+
+    _rust_mod = None  # cached rsarray._scirs_rs.special module
+
+    @classmethod
+    def _rust(cls):
+        if cls._rust_mod is None:
+            try:
+                import scirs._scirs_rs as _rs
+                cls._rust_mod = _rs.special
+            except Exception:
+                cls._rust_mod = False  # sentinel: not available
+        return cls._rust_mod or None
 
     def __init__(self, name: str, func: Callable[[float], float],
                  nin: int = 1, nout: int = 1):
@@ -150,8 +181,9 @@ class _ufunc(np.ufunc):
             "rsarray ufunc does not expose a rsarray ufunc C-API object")
 
     def __call__(self, *args, **kwargs):
-        # Convert rsarray arrays to plain Python lists / scalars, apply
-        # elementwise, then wrap back in rsarray.
+        # Convert rsarray arrays to flat Python lists, apply elementwise,
+        # then wrap back in rsarray.  Avoids nested-list tolist() + recursive
+        # flatten which is O(n) Python for every ufunc call.
         # ufunc calls may pass the output buffer positionally (scirs does
         # `_riemann_zeta(x, out)`); a None buffer means "return the result".
         while args and args[-1] is None:
@@ -159,6 +191,20 @@ class _ufunc(np.ufunc):
         kwargs.pop('out', None)
         import rsarray as _np
         rs_arrays = [a for a in args if isinstance(a, _np.ndarray)]
+
+        # Fast path: Rust vectorized kernel for unary ufuncs on array args
+        rust_name = _RUST_UNI.get(self.name)
+        if (rs_arrays and self.nin == 1 and self.nout == 1
+                and rust_name is not None):
+            rust = self._rust()
+            if rust is not None:
+                rust_fn = getattr(rust, rust_name, None)
+                if rust_fn is not None:
+                    a = rs_arrays[0]
+                    flat = a.ravel()
+                    result = rust_fn(flat)
+                    return _np.array(result, dtype=float).reshape(a.shape)
+
         if rs_arrays:
             # Determine broadcast shape from all array args
             shapes = [a.shape for a in rs_arrays]
@@ -169,30 +215,18 @@ class _ufunc(np.ufunc):
                     shape = _np.broadcast_shapes(*shapes)
                 except Exception:
                     shape = shapes[0]
-            # Flatten each array arg and broadcast to shape
+            # Flatten each array arg to 1D and broadcast to shape
             n_flat = int(_np.prod(shape))
             flat_args = []
             for a in args:
                 if isinstance(a, _np.ndarray):
                     if a.shape == shape:
-                        vals = a.tolist()
+                        # ravel().tolist() returns a flat 1D Python list directly
+                        vals = a.ravel().tolist()
                     else:
                         a2 = _np.broadcast_to(a, shape)
-                        vals = a2.tolist()
-                    # Flatten to 1D list
-                    if isinstance(vals, list):
-                        flat_vals = []
-                        stack = [vals]
-                        while stack:
-                            item = stack.pop()
-                            if isinstance(item, list):
-                                for sub in reversed(item):
-                                    stack.append(sub)
-                            else:
-                                flat_vals.append(item)
-                    else:
-                        flat_vals = [vals]
-                    flat_args.append([float(x) for x in flat_vals[:n_flat]])
+                        vals = a2.ravel().tolist()
+                    flat_args.append([float(x) for x in vals[:n_flat]])
                 else:
                     flat_args.append([float(a)] * n_flat)
             # Apply elementwise

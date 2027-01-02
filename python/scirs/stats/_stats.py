@@ -101,53 +101,47 @@ def _local_covariance(distx, disty, rank_distx, rank_disty):
     rank_distx = np.asarray(rank_distx, dtype='int64') - 1
     rank_disty = np.asarray(rank_disty, dtype='int64') - 1
 
-    dx = np.asarray(distx).tolist()
-    dy = np.asarray(disty).tolist()
-    rx = np.asarray(rank_distx).tolist()
-    ry = np.asarray(rank_disty).tolist()
+    dx = np.asarray(distx, dtype='float64')
+    dy = np.asarray(disty, dtype='float64')
+    rx = np.asarray(rank_distx, dtype='int64')
+    ry = np.asarray(rank_disty, dtype='int64')
 
-    n = len(dx)
-    nx = int(np.max(rank_distx)) + 1
-    ny = int(np.max(rank_disty)) + 1
+    n = dx.shape[0]
+    m = dx.shape[1]
+    nx = int(np.max(rx)) + 1
+    ny = int(np.max(ry)) + 1
 
-    cov = [[0.0] * ny for _ in range(nx)]
-    ex = [0.0] * nx
-    ey = [0.0] * ny
+    # cov[k, l] = sum over i where rx[i]==k and ry[i]==l of sum_j dx[i,j]*dy[i,j]
+    # Use bincount with weights for the scatter-add:
+    # flat_idx = rx * ny + ry  (each row i maps to one flat index)
+    # weight_i = sum_j dx[i,j] * dy[i,j]
+    flat = rx * ny + ry  # (n,)
+    row_dot = np.sum(dx * dy, axis=1)  # (n,)
+    cov_flat = np.bincount(flat, weights=row_dot, minlength=nx * ny)
+    cov = cov_flat.reshape(nx, ny)
 
-    # sum element-wise products of A and B grouped by their ranks
-    for i in range(n):
-        dxi, dyi, rxi, ryi = dx[i], dy[i], rx[i], ry[i]
-        for j in range(n):
-            a = dxi[j]
-            b = dyi[j]
-            k = rxi[j]
-            l = ryi[j]
-            cov[k][l] += a * b
-            ex[k] += a
-            ey[l] += b
+    # ex[k] = sum over i where rx[i]==k of sum_j dx[i,j]
+    row_sum_x = np.sum(dx, axis=1)  # (n,)
+    ex = np.bincount(rx, weights=row_sum_x, minlength=nx)
+
+    # ey[l] = sum over i where ry[i]==l of sum_j dy[i,j]
+    row_sum_y = np.sum(dy, axis=1)  # (n,)
+    ey = np.bincount(ry, weights=row_sum_y, minlength=ny)
 
     # cumulative sums along column 0 and row 0
-    for k in range(1, nx):
-        cov[k][0] += cov[k - 1][0]
-        ex[k] += ex[k - 1]
-    for l in range(1, ny):
-        cov[0][l] += cov[0][l - 1]
-        ey[l] += ey[l - 1]
+    cov[:, 0] = np.cumsum(cov[:, 0])
+    ex = np.cumsum(ex)
+    cov[0, :] = np.cumsum(cov[0, :])
+    ey = np.cumsum(ey)
 
     # 2-D prefix sum (the covariance map)
-    for k in range(nx - 1):
-        for l in range(ny - 1):
-            cov[k + 1][l + 1] += cov[k + 1][l] + cov[k][l + 1] - cov[k][l]
+    cov = np.cumsum(np.cumsum(cov, axis=0), axis=1)
 
-    # center the covariances
+    # center the covariances: cov[k, l] -= ex[k] * ey[l] / n2
     n2 = float(n * n)
-    for k in range(nx):
-        exk = ex[k]
-        row = cov[k]
-        for l in range(ny):
-            row[l] -= exk * ey[l] / n2
+    cov = cov - np.outer(ex, ey) / n2
 
-    return np.array(cov)
+    return cov
 
 
 def _local_correlations(distx, disty, global_corr='mgc'):
